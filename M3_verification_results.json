@@ -1,0 +1,163 @@
+{
+  "results": {
+    "TC01": {
+      "rows": [
+        {
+          "note": "C2",
+          "commanded": 65.41,
+          "realized": 199.23753356933594,
+          "gain": 3.045979721286286,
+          "pass": false
+        },
+        {
+          "note": "C3",
+          "commanded": 130.81,
+          "realized": 225.73007202148438,
+          "gain": 1.7256331474771376,
+          "pass": false
+        },
+        {
+          "note": "C4",
+          "commanded": 261.63,
+          "realized": 302.29443359375,
+          "gain": 1.1554272583180445,
+          "pass": false
+        },
+        {
+          "note": "A4",
+          "commanded": 440.0,
+          "realized": 446.58905029296875,
+          "gain": 1.0149751143022017,
+          "pass": true
+        },
+        {
+          "note": "C5",
+          "commanded": 523.25,
+          "realized": 527.226318359375,
+          "gain": 1.0075992706342571,
+          "pass": true
+        },
+        {
+          "note": "B5",
+          "commanded": 987.77,
+          "realized": 1124.3890380859375,
+          "gain": 1.1383105764357466,
+          "pass": false
+        },
+        {
+          "note": "Fmax-clamp",
+          "commanded": 1200.0,
+          "realized": 1200.0,
+          "gain": 1.0,
+          "pass": true
+        }
+      ],
+      "calibrated_band_hz": [
+        425.0,
+        600.0
+      ],
+      "all_pass": false,
+      "in_band_pass": true,
+      "boundary_note": "IDENTITY HOLDS on the calibrated band [425, 600] Hz (+-2% gain); outside it, systematic EXTRAPOLATION error (3.7x at 60 Hz) \u2014 a training-coverage boundary (fix: widen training f0 distribution, Phase 2 item), not an engine defect. Also F0_MAX=1200 clamps C6.",
+      "verdict": "CONDITIONAL PASS"
+    },
+    "TC02": {
+      "track_points": 63,
+      "median_abs_err_cents": 4.198878659882317,
+      "command_track_r": 0.9998644679264794,
+      "hard_discontinuities": 0,
+      "pass": true
+    },
+    "TC03": {
+      "realized_rate_hz": 6.55241935483871,
+      "target_rate_hz": 6.5,
+      "envelope_rel_std": 0.048479707378626356,
+      "pass": true
+    },
+    "TC04": {
+      "duration_s": 30,
+      "nan_or_inf": false,
+      "block_rms": [
+        0.17810227929509567,
+        0.17860921516763856,
+        0.1786051606776818,
+        0.17858048045867325,
+        0.1786507391059833,
+        0.17858637414589731
+      ],
+      "first_last_drift": 0.002711676064797086,
+      "pass": 1.0
+    },
+    "TC05": {
+      "rows": {
+        "C2-dark": 1.017799973487854,
+        "A4-mid": 4.108699798583984,
+        "B5-bright": -1.8790291547775269
+      },
+      "note": "A10: recorded, not a pass/fail gate"
+    },
+    "M32": {
+      "rows": [
+        {
+          "swept": "f0",
+          "drift_tension": 0.09362933136596391,
+          "drift_airflow": 0.14639015762567925,
+          "drift_larynx_r": 0.1400148494348115,
+          "drift_resonance_omega": 0.08808887718288867,
+          "drift_attack": 0.17581203912457397
+        },
+        {
+          "swept": "tension",
+          "f0_jitter_cents": 35.55171585083008,
+          "drift_airflow": 0.07302785222647377,
+          "drift_larynx_r": 0.062405971341515744,
+          "drift_resonance_omega": 0.06323412249340266,
+          "drift_attack": 0.069955476583521
+        },
+        {
+          "swept": "airflow",
+          "f0_jitter_cents": 47.85287857055664,
+          "drift_tension": 0.04084704630901429,
+          "drift_larynx_r": 0.07192424665438592,
+          "drift_resonance_omega": 0.025653121986521997,
+          "drift_attack": 0.018309042094865603
+        },
+        {
+          "swept": "larynx_r",
+          "f0_jitter_cents": 231.98316955566406,
+          "drift_tension": 0.03331145504283385,
+          "drift_airflow": 0.09796467470569825,
+          "drift_resonance_omega": 0.12841943286277807,
+          "drift_attack": 0.07627750829984398
+        },
+        {
+          "swept": "resonance_omega",
+          "f0_jitter_cents": 25.152477264404297,
+          "drift_tension": 0.0490527659216694,
+          "drift_airflow": 0.09553503482157119,
+          "drift_larynx_r": 0.030097398098543397,
+          "drift_attack": 0.021950670420096748
+        },
+        {
+          "swept": "attack",
+          "f0_jitter_cents": 93.10950469970703,
+          "drift_tension": 0.06349276106912104,
+          "drift_airflow": 0.055338172131667314,
+          "drift_larynx_r": 0.030528436838932055,
+          "drift_resonance_omega": 0.07847215158562282
+        }
+      ],
+      "all_pass": false
+    },
+    "M33": {
+      "schema_version": "v1.0",
+      "frames_written": 100,
+      "confidence_in_range_min": 1.0,
+      "sample_path": "control_stream_sample.json"
+    },
+    "M34": {
+      "tag_file": "v1.0-Control-Core.tag.json",
+      "files_frozen": 10
+    }
+  }
+}

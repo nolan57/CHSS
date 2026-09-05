@@ -1,0 +1,64 @@
+{
+  "tag": "v1.0-Control-Core",
+  "date": "2026-09-05",
+  "engine": "DSS v6 (LF glottal + dual-formant tract + RMS normalizer)",
+  "frozen_files_sha256_16": {
+    "run_phase1.py": "200263487b0de3b9a6d8145dfbb6ed8965064e2809636bcc6dc8b5589a8af3ab",
+    "dss_model_v6.py": "187fd1631c3f70cede8b678d6068e9750e435b4895ae8d347aba363289dabe4c",
+    "dss_model_v5.py": "8bd9a12fb54b8d8047dd2e15cfb6724ff7a2186e4e922effc63275bb8eae54cc",
+    "differentiable/diff_glottal.py": "7ac763e133f0843bedb86fbfae6a87919f380b3bc887d8e3a0805df53d1c5c27",
+    "dss_control_stream.py": "136dcffae796765db6b313d5f5d84f7b2099738503ee94521b82c318f139c76d",
+    "dss_config.py": "19038ee0832a1775dfa7a8acd93106d3ee56cce0244ea12cd4ab759c8d0763c6",
+    "dss_train.py": "69b00f74294131aa393b8fae114c90a547ba668b8c54d34eaf40f9f30d1c6e73",
+    "eval_phase1.py": "d894d64c2b48900dbf8f1210f2f3d28e4b88e6f99dca3f71c49ed5ab2f86b478",
+    "analyze_phase15.py": "3c39abe81b05dfc59c33ae0539ab01b57bb56986ec5fdaf04b578cf855bac792",
+    "enhancement_layer.py": "e33e203977695cd60a345ef5ffe8e97bb91f131a2a51f879ea3e8c4f427f273d"
+  },
+  "branch_protection": "no direct changes for sound-quality reasons; bug fixes only (crash/NaN/overflow); quality tweaks require written approval with A10 risk analysis + rollback plan",
+  "note": "git repo not initialized on this machine; apply `git init` + `git tag v1.0-Control-Core` when migrating to VCS",
+  "environment_fingerprint": {
+    "python": "3.10.20",
+    "pytorch": "2.13.0+cpu",
+    "numpy": "1.26.4",
+    "platform": "Windows-10-10.0.29648-SP0",
+    "cuda": false
+  },
+  "training_distribution_stats": {
+    "f0": {
+      "min": 263.0418395996094,
+      "max": 630.4849853515625,
+      "mean": 439.96630859375,
+      "std": 50.5633430480957
+    },
+    "tension": {
+      "min": 2.8073787689208984e-05,
+      "max": 0.9999620318412781,
+      "mean": 0.5024319291114807,
+      "std": 0.28801339864730835
+    },
+    "airflow": {
+      "min": 0.00018894672393798828,
+      "max": 0.9998887181282043,
+      "mean": 0.4955650866031647,
+      "std": 0.28752604126930237
+    },
+    "larynx_r": {
+      "min": 0.00012350082397460938,
+      "max": 0.9998865723609924,
+      "mean": 0.500612735748291,
+      "std": 0.28824737668037415
+    },
+    "resonance_omega": {
+      "min": 0.07860414683818817,
+      "max": 1.1779570579528809,
+      "mean": 0.6256666779518127,
+      "std": 0.3193230926990509
+    },
+    "attack": {
+      "min": 7.218122482299805e-05,
+      "max": 0.9999619722366333,
+      "mean": 0.5025666952133179,
+      "std": 0.2894594967365265
+    }
+  }
+}

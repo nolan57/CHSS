@@ -1,0 +1,20 @@
+{
+  "sample_id": "golden_sample_A4_dark",
+  "engine": "dss_model_v6 @ dss_phase1_v6_best.pth (step 3000)",
+  "params": {
+    "f0": 440.0,
+    "tension": 0.5,
+    "airflow": 0.5,
+    "larynx_height": 0.5,
+    "resonance_omega": 0.5,
+    "attack": 0.05
+  },
+  "seed": 7,
+  "audio_length": 16000,
+  "sample_rate": 16000,
+  "mosnet": 4.109,
+  "baseline_natural_tts": 2.603,
+  "delta": 1.506,
+  "significance": "A10 immunity zone anchor: mid-low F0 + mid-dark timbre",
+  "audio": "DSS_project/listen_test/ (TC-05 A4-mid render)"
+}

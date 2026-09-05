@@ -1,0 +1,377 @@
+{
+  "pf0_snapshot": {
+    "run_phase1.py": "37406b497cbfd0c5",
+    "dss_model_v4.py": "34ee49905186abfd",
+    "differentiable/diff_glottal.py": "7ac763e133f0843b",
+    "dss_train.py": "69b00f74294131aa",
+    "dss_config.py": "19038ee0832a1775",
+    "eval_phase1.py": "d894d64c2b48900d"
+  },
+  "pf0_config": {
+    "optimizer": "Adam(lr=1e-3) per design; +learnable log-vars only on the non-gradnorm uncertainty path (unused in the official run)",
+    "scheduler": "CosineAnnealingLR(T_max=steps, eta_min=1e-5)",
+    "grad_clip": "1.0 (bypassed by GradNorm-lite per-term balancing)",
+    "losses": "identity (raw f0 Hz^2 + tension + 4 normalized dims) + log-mel spec + bounded sens + alive-pair orth",
+    "sampling_rate": 16000,
+    "data": "synthetic identity targets via forward_params (no external data)"
+  },
+  "pf0_fwdbwd": {
+    "loss": 24.538719177246094,
+    "grad_norm": 2883.82275390625,
+    "all_finite": true,
+    "grad_norm_in_range": true
+  },
+  "pf0_baseline_initial_val_mean": 0.067,
+  "pf0_final_best_val_mean": 0.9987,
+  "pf1": {
+    "table": [
+      {
+        "dim": "f0",
+        "sample_range": [
+          300.9144287109375,
+          590.9637451171875
+        ],
+        "adapter_range": [
+          60.0,
+          1200.0
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.0,
+        "ks_uniform_p": 3.254654931800478e-297,
+        "note": ""
+      },
+      {
+        "dim": "tension",
+        "sample_range": [
+          6.973743438720703e-05,
+          0.9987507462501526
+        ],
+        "adapter_range": [
+          0.0,
+          1.0
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.011,
+        "ks_uniform_p": 0.27962632134277265,
+        "note": ""
+      },
+      {
+        "dim": "airflow",
+        "sample_range": [
+          9.566545486450195e-05,
+          0.9995167851448059
+        ],
+        "adapter_range": [
+          0.0,
+          1.0
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.011,
+        "ks_uniform_p": 0.010566805632624415,
+        "note": ""
+      },
+      {
+        "dim": "larynx_r",
+        "sample_range": [
+          7.2479248046875e-05,
+          0.9998393058776855
+        ],
+        "adapter_range": [
+          0.0,
+          1.0
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.018,
+        "ks_uniform_p": 0.1144718456693381,
+        "note": ""
+      },
+      {
+        "dim": "resonance_omega",
+        "sample_range": [
+          0.07891402393579483,
+          1.177036166191101
+        ],
+        "adapter_range": [
+          0.07853981633974483,
+          1.1780972450961724
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.01,
+        "ks_uniform_p": 0.3173141016310336,
+        "note": ""
+      },
+      {
+        "dim": "attack",
+        "sample_range": [
+          5.8650970458984375e-05,
+          0.9989286065101624
+        ],
+        "adapter_range": [
+          0.0,
+          1.0
+        ],
+        "status": "ALIGNED",
+        "clamp_pileup_lo": 0.0,
+        "clamp_pileup_hi": 0.008,
+        "ks_uniform_p": 0.07593574067654973,
+        "note": ""
+      }
+    ],
+    "blockers": []
+  },
+  "pf2": {
+    "table": [
+      {
+        "dim": "f0",
+        "corr": 0.9970343122609383,
+        "gain": 1.0100630547419542,
+        "status": "PASS"
+      },
+      {
+        "dim": "tension",
+        "corr": 0.9996990010786542,
+        "gain": 0.9959383513899246,
+        "status": "PASS"
+      },
+      {
+        "dim": "airflow",
+        "corr": 0.9997718093835607,
+        "gain": 0.9978854332346906,
+        "status": "PASS"
+      },
+      {
+        "dim": "larynx_r",
+        "corr": 0.9997294628703103,
+        "gain": 0.9978315047123649,
+        "status": "PASS"
+      },
+      {
+        "dim": "resonance_omega",
+        "corr": 0.9998209920632307,
+        "gain": 1.0005686351652419,
+        "status": "PASS"
+      },
+      {
+        "dim": "attack",
+        "corr": 0.999742851196561,
+        "gain": 1.0037175854616258,
+        "status": "PASS"
+      }
+    ],
+    "all_pass": true,
+    "best_val_mean": 0.9987,
+    "meets_baseline": true
+  },
+  "pf3": {
+    "table": [
+      {
+        "dim": "f0",
+        "observable": "pyin median F0 (Hz)",
+        "n": 14,
+        "marginal_r": 0.26395409493655125,
+        "partial_r": 0.6705817275733934,
+        "criterion_r": 0.6705817275733934,
+        "ci95": [
+          0.21731588099454596,
+          0.8859471353989228
+        ],
+        "status": "PASS"
+      },
+      {
+        "dim": "tension",
+        "observable": "envelope centroid (Hz) [F2 position proxy]",
+        "n": 40,
+        "marginal_r": 0.6438182752579529,
+        "partial_r": 0.7758626787582367,
+        "criterion_r": 0.7758626787582367,
+        "ci95": [
+          0.6123479730645611,
+          0.8757218584724501
+        ],
+        "status": "PASS"
+      },
+      {
+        "dim": "airflow",
+        "observable": "RMS loudness",
+        "n": 40,
+        "marginal_r": 0.20372292457586355,
+        "partial_r": 0.2501096899665085,
+        "criterion_r": 0.2501096899665085,
+        "ci95": [
+          0.06659349384032236,
+          0.5210294955488788
+        ],
+        "status": "PERCEPT-FAILURE"
+      },
+      {
+        "dim": "larynx_r",
+        "observable": "envelope slope 300-2000Hz (dB/oct)",
+        "n": 40,
+        "marginal_r": 0.12263153351850944,
+        "partial_r": 0.0862387825529655,
+        "criterion_r": 0.12263153351850944,
+        "ci95": [
+          0.1963853828745733,
+          0.4181714421202429
+        ],
+        "status": "PERCEPT-FAILURE"
+      },
+      {
+        "dim": "resonance_omega",
+        "observable": "formant peak position (Hz) [bandwidth is r-owned, r fixed 0.85]",
+        "n": 40,
+        "marginal_r": 0.4516421190649649,
+        "partial_r": 0.5164260932936244,
+        "criterion_r": 0.5164260932936244,
+        "ci95": [
+          0.24419631308199458,
+          0.7132045014792483
+        ],
+        "status": "PASS"
+      },
+      {
+        "dim": "attack",
+        "observable": "onset 10-90% rise time (ms)",
+        "n": 40,
+        "marginal_r": 0.588385957413406,
+        "partial_r": 0.6378588540428793,
+        "criterion_r": 0.6378588540428793,
+        "ci95": [
+          0.4072696104435269,
+          0.7920010372510986
+        ],
+        "status": "PASS"
+      }
+    ],
+    "all_pass": false
+  },
+  "pf4": {
+    "table": [
+      {
+        "dim": "f0",
+        "axis_type": "borderline",
+        "protocol": "controlled-context sweep (neutral others, n>=20) + paired LSD",
+        "pf3_criterion_r": 0.6705817275733934
+      },
+      {
+        "dim": "tension",
+        "axis_type": "quasi-linear",
+        "protocol": "random-scan + partial corr",
+        "pf3_criterion_r": 0.7758626787582367
+      },
+      {
+        "dim": "airflow",
+        "axis_type": "fine-shape",
+        "protocol": "controlled-context sweep (neutral others, n>=20) + paired LSD",
+        "pf3_criterion_r": 0.2501096899665085,
+        "controlled_sweep_r": 0.9818739286069653,
+        "controlled_sweep_monotonic": true,
+        "controlled_verdict": "PASS"
+      },
+      {
+        "dim": "larynx_r",
+        "axis_type": "fine-shape",
+        "protocol": "controlled-context sweep (neutral others, n>=20) + paired LSD",
+        "pf3_criterion_r": 0.12263153351850944,
+        "controlled_verdict": "INSUFFICIENT-DATA"
+      },
+      {
+        "dim": "resonance_omega",
+        "axis_type": "borderline",
+        "protocol": "controlled-context sweep (neutral others, n>=20) + paired LSD",
+        "pf3_criterion_r": 0.5164260932936244
+      },
+      {
+        "dim": "attack",
+        "axis_type": "borderline",
+        "protocol": "controlled-context sweep (neutral others, n>=20) + paired LSD",
+        "pf3_criterion_r": 0.6378588540428793
+      }
+    ]
+  },
+  "pf5_small_sample_protection": {
+    "rule": "any n<20 statistic labeled PRELIMINARY; expansion node required",
+    "applied_to": "all correlations carry n + 95% CI + status"
+  },
+  "pf6_gate": {
+    "pf0_env_baseline": "PASS",
+    "pf1_domain_alignment": "PASS",
+    "pf2_identity": "PASS",
+    "pf2_val_mean_ge_baseline": true,
+    "pf3_percept_layer": "SOFT-FAIL (risk logged)",
+    "pf4_axis_classification": "DONE",
+    "pf5_protection": "ACTIVE",
+    "hard_gate": "OPEN",
+    "soft_gate": "CONDITIONAL (mitigation: controlled sweeps + limiter fix in Core 1)"
+  },
+  "pf4_controlled_sweeps_extra": {
+    "larynx_envslope_sweep": {
+      "r": 0.975,
+      "monotonic": false,
+      "note": "trend r=0.975 but absolute span only 0.08 dB/oct over full range \u2014 realized perceptual magnitude is small"
+    },
+    "f0_yin_sweep": {
+      "r": 0.7622,
+      "rel_err_mean": 0.574,
+      "note": "yin biased on LF-buzz timbre; param-level identity 0.995; f0 control was already accepted in Phase 1"
+    },
+    "omega_f2pos_sweep": {
+      "r": NaN,
+      "range_hz": [
+        440.0,
+        440.0
+      ]
+    },
+    "omega_bandwidth_relative_variation": 0.0,
+    "attack_onset_sweep": {
+      "r": 0.7885293824075364,
+      "monotonic": false,
+      "range_ms": [
+        234.1875,
+        440.125
+      ]
+    },
+    "omega_bandratio": {
+      "physics_r": 0.5474115982436717,
+      "physics_range": [
+        0.00433950394368606,
+        0.692153357131188
+      ],
+      "e2e_r": 0.31228146194948725,
+      "e2e_range": [
+        0.003546535628237841,
+        0.7408537050624942
+      ]
+    }
+  },
+  "core2_module_b": {
+    "airflow_rms_marginal_n40": 0.997,
+    "mosnet_v6": {
+      "mosnet_mean": 2.520336626768112,
+      "mosnet_std": 0.42008294554627224,
+      "mosnet_min": 1.636596441268921,
+      "mosnet_max": 3.4466278553009033,
+      "n": 100,
+      "module_d_target": ">1.5"
+    },
+    "tension_guardrail_partial": 0.78
+  },
+  "core2_module_a": {
+    "observable": "envelope-referenced H2-H1 dB (low-breath n=40)",
+    "marginal": 0.4606396830424739,
+    "partial": 0.465293571610798,
+    "ci95": [
+      0.18793464592900833,
+      0.6739240063905071
+    ],
+    "span_db": 23.90164466300758,
+    "abx_result": "DISTINGUISHABLE (user report)",
+    "branch": "new-observables (no warp)",
+    "status": "WEAK"
+  }
+}

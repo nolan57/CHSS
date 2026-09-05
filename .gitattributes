@@ -1,0 +1,13 @@
+data_pipeline/s2_failure_review.html filter=lfs diff=lfs merge=lfs -text
+data_pipeline/s2_alignment_report.json filter=lfs diff=lfs merge=lfs -text
+data_pipeline/measured_corpus.npz filter=lfs diff=lfs merge=lfs -text
+data_pipeline/data03_stg2_real_geo_merged/stg2_corpus_merged.npz filter=lfs diff=lfs merge=lfs -text
+cpp/ai_vel.onnx filter=lfs diff=lfs merge=lfs -text
+data_pipeline/opensinger_full_run.log filter=lfs diff=lfs merge=lfs -text
+data_pipeline/measured_corpus_v42.npz filter=lfs diff=lfs merge=lfs -text
+data_pipeline/data03_stg2_real_geo/stg2_corpus_real.npz filter=lfs diff=lfs merge=lfs -text
+data_pipeline/avid_meta_Metadata_with_labels_SENT.csv filter=lfs diff=lfs merge=lfs -text
+yueding_012_render/full_dfts_geo_k.csv filter=lfs diff=lfs merge=lfs -text
+pf3_audios_cache.npy filter=lfs diff=lfs merge=lfs -text
+data_pipeline/avid_zip_index.json filter=lfs diff=lfs merge=lfs -text
+data_pipeline/data03_stg2_real_geo/geo_library.npz filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,17 @@
+checkpoint step 1000  val |r| f0/tn = [0.9958740579767188, 0.9362181018532562]
+|r| F0->pyinF0      = 0.9962
+|r| Tension->centroid= 0.0779  (theory mapping)
+|r| Tension->centroid partial (ctl other 5 dims) = 0.1533
+|r| Tension->H2/H1dB= 0.0000  (physics-matched feature)
+|r| Tension->RMS     = 0.1748  (informational)
+|r| Airflow->RMS     = 0.4269  (informational, Phase-2 dim)
+Scoring 100 files from eval_samples_v3lf ...
+  [50/100]
+  [100/100]
+MOSNet mean=0.700
+Jacobian over 16 val points: rank min/max = 6/6 (full rank = 6), median κ = 424.4, median cos_max(corrected) = 1.000
+neuron activity: {'backbone_layer1': 0.5126953125, 'backbone_layer2': 0.328125, 'backbone_layer3_output': 68.45877075195312}
+grad norms (adapter): min=1.11e+03 max=4.29e+03
+authority: tension centroid range 24.3 Hz vs context noise σ 43.4 Hz -> ratio 0.56
+
+PHASE 1 VERDICT: FAIL {'f0_r_ge_035': True, 'tension_r_ge_035_centroid': False, 'tension_r_ge_035_h2h1': False, 'tension_r_ge_035_centroid_partial': False, 'tension_pass_either': False, 'mosnet_gt_2': False, 'jacobian_full_rank_all_points': True}

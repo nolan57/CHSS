@@ -1,0 +1,103 @@
+{
+  "search": {
+    "n_evals": 51,
+    "best_params": {
+      "tilt_gain_db": -3.0,
+      "tilt_corner": 3000.0,
+      "asp_gain": 0.0,
+      "shelf_gain_db": 0.0,
+      "shelf_corner": 2875.0,
+      "comp_th": 0.5,
+      "comp_ratio": 2.5
+    },
+    "best_cal_mosnet": 1.1535662267357112,
+    "history_tail": [
+      [
+        "R2:tilt_corner",
+        -1.2364730894565583,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.11249999999999999,
+          "shelf_gain_db": 3.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ],
+      [
+        "R2:asp_gain",
+        1.1516768004745246,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.0,
+          "shelf_gain_db": 3.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ],
+      [
+        "R2:shelf_gain_db",
+        1.1535662267357112,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.0,
+          "shelf_gain_db": 0.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ],
+      [
+        "R2:shelf_corner",
+        1.1535662267357112,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.0,
+          "shelf_gain_db": 0.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ],
+      [
+        "R2:comp_th",
+        1.1535662267357112,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.0,
+          "shelf_gain_db": 0.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ],
+      [
+        "R2:comp_ratio",
+        1.1535662267357112,
+        {
+          "tilt_gain_db": -3.0,
+          "tilt_corner": 3000.0,
+          "asp_gain": 0.0,
+          "shelf_gain_db": 0.0,
+          "shelf_corner": 2875.0,
+          "comp_th": 0.5,
+          "comp_ratio": 2.5
+        }
+      ]
+    ]
+  },
+  "final_100": {
+    "mosnet_enhanced": 1.226461339890957,
+    "mosnet_baseline": 2.520336641073227,
+    "max_peak": 0.9900000000000001,
+    "max_clip_frac": 0.0,
+    "airflow_rms_r": 0.02197563546888057,
+    "tension_env_centroid_partial": 0.0333608113642732
+  }
+}

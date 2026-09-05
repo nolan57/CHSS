@@ -1,0 +1,98 @@
+{
+  "C1_original_adapter_batch_forward": {
+    "pass": false,
+    "evidence": "mat1 and mat2 shapes cannot be multiplied (1x32 and 128x1)"
+  },
+  "C1_crash_detail": {
+    "root_cause": "heads receive h[:, i] shape (B,) into Linear(128,1): mat1(B) x mat2(128,1) invalid for B != 128. Original dss_train.py cannot execute any batch step.",
+    "error": "mat1 and mat2 shapes cannot be multiplied (1x32 and 128x1)"
+  },
+  "C1_softplus_positive_patched": {
+    "pass": true,
+    "evidence": "f0\u2208[406.7,422.4] r\u2208[0.431,0.470] \u03c9\u2208[1.539,1.614]"
+  },
+  "C1_softplus_grad_alive_patched": {
+    "pass": true,
+    "evidence": "max |grad| on tension head at extreme input = 3.676e+02"
+  },
+  "C2_poles_inside_unit_circle": {
+    "pass": true,
+    "evidence": "|p1,2| = r \u2208 [0.554, 0.884] < 1 by construction"
+  },
+  "C2_impulse_response_decays": {
+    "pass": true,
+    "evidence": "energy first quarter 3.467e-03 vs last quarter 0.000e+00"
+  },
+  "C2_biquad_gradients": {
+    "pass": true,
+    "evidence": "max|dy/dr|=7.394e+01, max|dy/d\u03c9|=2.910e+01, finite"
+  },
+  "C3_original_f0_deadzone": {
+    "pass": false,
+    "evidence": "100% of raw softplus(x)\u22480.7 < F0_MIN=60.0 \u2192 clamp gradient 0 \u2192 F0 unlearnable (defect confirmed)"
+  },
+  "C3_deadzone_detail": {
+    "f0_raw_softplus_mean": -0.09124557673931122,
+    "F0_MIN": 60.0,
+    "fraction_clamped": 1.0,
+    "root_cause": "softplus(init)\u22480.69 << F0_MIN=60 \u2192 clamp(60,1200) zeroes gradient"
+  },
+  "C3_f0_loss_backward_patched": {
+    "pass": true,
+    "evidence": "loss=2911.36 (target~440Hz), max|grad|=1.806e+03 \u2014 direct parameter MSE propagates (no F0 extractor in graph)"
+  },
+  "C4_dead_detection": {
+    "pass": true,
+    "evidence": "forced-dead ratio=0.0000 < 0.10, monitor triggered & logged"
+  },
+  "C4_reinit_recovery": {
+    "pass": true,
+    "evidence": "ratio after bias reinit = 0.8125"
+  },
+  "C4_layer3_semantics": {
+    "note": "backbone_layer3_output reports mean|h| (not ratio); threshold check compares it with 0.10 as if it were a ratio \u2014 semantics mismatch (minor)"
+  },
+  "C5_original_loss_batch_forward": {
+    "pass": false,
+    "evidence": "diag(): Supports 1D or 2D tensors. Got 3D"
+  },
+  "C5_crash_detail": {
+    "root_cause": "jacobian_decouple_loss calls torch.diag(JtJ) with JtJ (batch,6,6) \u2014 torch.diag supports 1D/2D only. Crashes for any batch>1: the original training loop cannot compute its loss.",
+    "error": "diag(): Supports 1D or 2D tensors. Got 3D"
+  },
+  "C5_loss_components": {
+    "pass": true,
+    "evidence": "f0=1428.22 spec=73.305 \u2014 finite & differentiable"
+  },
+  "C5_jacobian_losses_have_gradient": {
+    "pass": false,
+    "evidence": "sens.requires_grad=False; decouple crashes: diag(): Supports 1D or 2D tensors. Got 3D \u2014 no_grad makes them inert AND diag(3D) crashes (2 defects)"
+  },
+  "C5_inert_jacobian_detail": {
+    "root_cause": "jacobian losses wrap perturbed forwards in torch.no_grad() \u2192 no grad_fn \u2192 \u03bb_sens/\u03bb_decouple contribute nothing to backward; decouple additionally crashes on batch>1 (torch.diag 3D)",
+    "impact": "Phase-1 goals \u03c3_min(J) / decoupling are not actually optimized"
+  },
+  "C5_jacobian_fix_carries_gradient": {
+    "pass": true,
+    "evidence": "no_grad removed + torch.diagonal(dim1,dim2): sens.grad_fn=True, dec.grad_fn=True"
+  },
+  "C5_loss_weights": {
+    "pass": true,
+    "evidence": "\u03bb_f0=1.0 \u03bb_spec=1.0 \u03bb_sens=0.1 \u03bb_dec=0.01 (per PHASE0_CHANGES.md)"
+  },
+  "C6_jacobian_diagnostics": {
+    "pass": true,
+    "evidence": "\u03c3_min(JtJ)=3.156e-05 \u03ba=7901573.0 rank=5 cos_max=224.762 (0.2s @ len512)"
+  },
+  "C6_batch_semantics": {
+    "note": "compute_jacobian_diagnostics overwrites per-element metrics in a loop \u2014 only the last batch element is reported (minor, use batch=1)"
+  },
+  "C6_timing_probe": {
+    "audio_length": 512,
+    "fwd+bwd_seconds": 0.06
+  },
+  "summary": {
+    "passed": 12,
+    "total": 16
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "correlations": {
+    "f0_to_pyinF0": 0.996406243778301,
+    "tension_to_centroid": 0.11337701439894719,
+    "tension_to_h2h1": 0.0,
+    "tension_to_centroid_partial": 0.015840343717781348,
+    "tension_to_rms": 0.6301681000018149,
+    "airflow_to_rms": 0.4606390013497429
+  },
+  "authority_analysis": {
+    "per_dim_centroid_sweep_hz": {
+      "f0": 826.8604655208846,
+      "tension": 183.52241699461672,
+      "airflow": 25.66344207625997,
+      "larynx_r": 27.63818257266638,
+      "omega": 24.940868362666833,
+      "attack": 16.680633683215888
+    },
+    "context_centroid_std_hz": 43.7243005691956,
+    "tension_authority_ratio": 4.1972636407112915
+  },
+  "mosnet": {
+    "mean": 0.5306374501995742,
+    "std": 0.7812770236045168,
+    "min": -1.5818958282470703,
+    "max": 2.406440496444702
+  },
+  "jacobian_per_point": [
+    {
+      "sigma_min": 0.5464297533035278,
+      "sigma_max": 386.0530090332031,
+      "kappa": 706.500732421875,
+      "rank": 6,
+      "cos_max_corrected": 0.999910295009613,
+      "cos_mean_corrected": 0.9929649233818054
+    },
+    {
+      "sigma_min": 0.3462970554828644,
+      "sigma_max": 317.5649719238281,
+      "kappa": 917.030517578125,
+      "rank": 6,
+      "cos_max_corrected": 0.9990978240966797,
+      "cos_mean_corrected": 0.9512882828712463
+    },
+    {
+      "sigma_min": 0.5978409051895142,
+      "sigma_max": 488.47698974609375,
+      "kappa": 817.0685424804688,
+      "rank": 6,
+      "cos_max_corrected": 0.9999912977218628,
+      "cos_mean_corrected": 0.9809454083442688
+    },
+    {
+      "sigma_min": 0.4572676420211792,
+      "sigma_max": 523.3933715820312,
+      "kappa": 1144.610595703125,
+      "rank": 6,
+      "cos_max_corrected": 0.9999507069587708,
+      "cos_mean_corrected": 0.9691893458366394
+    },
+    {
+      "sigma_min": 0.3738623559474945,
+      "sigma_max": 266.10845947265625,
+      "kappa": 711.7819213867188,
+      "rank": 6,
+      "cos_max_corrected": 0.9992923140525818,
+      "cos_mean_corrected": 0.9835636615753174
+    },
+    {
+      "sigma_min": 0.44890594482421875,
+      "sigma_max": 191.29859924316406,
+      "kappa": 426.14404296875,
+      "rank": 6,
+      "cos_max_corrected": 0.9868089556694031,
+      "cos_mean_corrected": 0.6418845057487488
+    },
+    {
+      "sigma_min": 0.6824091076850891,
+      "sigma_max": 383.9140930175781,
+      "kappa": 562.58642578125,
+      "rank": 6,
+      "cos_max_corrected": 0.9999212622642517,
+      "cos_mean_corrected": 0.8867378830909729
+    },
+    {
+      "sigma_min": 0.7573195695877075,
+      "sigma_max": 672.877197265625,
+      "kappa": 888.4983520507812,
+      "rank": 6,
+      "cos_max_corrected": 0.9998930096626282,
+      "cos_mean_corrected": 0.8254901170730591
+    },
+    {
+      "sigma_min": 0.4599493443965912,
+      "sigma_max": 129.34388732910156,
+      "kappa": 281.21331787109375,
+      "rank": 6,
+      "cos_max_corrected": 0.9998286366462708,
+      "cos_mean_corrected": 0.8273900747299194
+    },
+    {
+      "sigma_min": 0.353322297334671,
+      "sigma_max": 195.90814208984375,
+      "kappa": 554.4743041992188,
+      "rank": 6,
+      "cos_max_corrected": 0.9993423819541931,
+      "cos_mean_corrected": 0.9749330878257751
+    },
+    {
+      "sigma_min": 0.4707258939743042,
+      "sigma_max": 254.5615997314453,
+      "kappa": 540.7852172851562,
+      "rank": 6,
+      "cos_max_corrected": 0.9999232888221741,
+      "cos_mean_corrected": 0.9608549475669861
+    },
+    {
+      "sigma_min": 0.6881783604621887,
+      "sigma_max": 177.11813354492188,
+      "kappa": 257.3724365234375,
+      "rank": 6,
+      "cos_max_corrected": 0.997488796710968,
+      "cos_mean_corrected": 0.9378078579902649
+    },
+    {
+      "sigma_min": 0.41901010274887085,
+      "sigma_max": 186.6748809814453,
+      "kappa": 445.5140380859375,
+      "rank": 6,
+      "cos_max_corrected": 0.998087465763092,
+      "cos_mean_corrected": 0.815759003162384
+    },
+    {
+      "sigma_min": 0.25980374217033386,
+      "sigma_max": 193.53689575195312,
+      "kappa": 744.9349975585938,
+      "rank": 6,
+      "cos_max_corrected": 0.9999868869781494,
+      "cos_mean_corrected": 0.8587005734443665
+    },
+    {
+      "sigma_min": 0.40727755427360535,
+      "sigma_max": 322.4278869628906,
+      "kappa": 791.666259765625,
+      "rank": 6,
+      "cos_max_corrected": 0.9999110698699951,
+      "cos_mean_corrected": 0.9478142857551575
+    },
+    {
+      "sigma_min": 0.5058885812759399,
+      "sigma_max": 448.51019287109375,
+      "kappa": 886.5789794921875,
+      "rank": 6,
+      "cos_max_corrected": 0.9999653697013855,
+      "cos_mean_corrected": 0.9930395483970642
+    }
+  ],
+  "jacobian_rank_min": 6,
+  "neuron_activity": {
+    "backbone_layer1": 0.5,
+    "backbone_layer2": 0.3125,
+    "backbone_layer3_output": 68.96778869628906
+  },
+  "gradient_health_head_norms": {
+    "adapter.backbone.0.weight": 703.205322265625,
+    "adapter.backbone.0.bias": 617.3278198242188,
+    "adapter.backbone.2.weight": 1356.1170654296875,
+    "adapter.backbone.2.bias": 566.7510986328125,
+    "adapter.backbone.4.weight": 350.43597412109375,
+    "adapter.backbone.4.bias": 417.5775146484375,
+    "adapter.f0_head.0.weight": 550.4891357421875,
+    "adapter.f0_head.0.bias": 698.7453002929688
+  },
+  "phase1_checks": {
+    "f0_r_ge_035": true,
+    "tension_r_ge_035_centroid": false,
+    "tension_r_ge_035_h2h1": false,
+    "tension_r_ge_035_centroid_partial": false,
+    "tension_pass_either": false,
+    "mosnet_gt_2": false,
+    "jacobian_full_rank_all_points": true
+  },
+  "verdict": "FAIL",
+  "falsifiability_6_2": {
+    "criterion_1_jacobian_rank_full": true,
+    "note": "criterion 2 (cos(nabla)<=0.1 all rounds) is an M2.1/VITS-path criterion; criterion 4 (ABX) requires human listeners \u2014 out of scope"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "ABX: listen to A then B per trial; judge if distinguishable (X=A or B). 3 trials x 5 repetitions; >80% correct = distinguishable",
+  "trials": [
+    {
+      "trial": 0,
+      "context": "f0=220.0, tension=0.5",
+      "A": "larynx=0.0",
+      "B": "larynx=1.0"
+    },
+    {
+      "trial": 1,
+      "context": "f0=330.0, tension=0.3",
+      "A": "larynx=0.0",
+      "B": "larynx=1.0"
+    },
+    {
+      "trial": 2,
+      "context": "f0=440.0, tension=0.7",
+      "A": "larynx=0.0",
+      "B": "larynx=1.0"
+    }
+  ]
+}

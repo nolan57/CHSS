@@ -1,0 +1,29 @@
+checkpoint step 3000 val_r [0.9974945945802616, 0.9998091105968981]
+realized identity: {'f0': (0.997, 0.99), 'tension': (1.0, 1.0), 'airflow': (1.0, 1.0), 'larynx_r': (1.0, 1.0), 'resonance_omega': (1.0, 1.0), 'attack': (1.0, 0.99)}
+{
+ "tension_env_centroid": {
+  "marginal": 0.5460068808226154,
+  "partial": 0.7795961912836902
+ },
+ "larynx_env_slope": {
+  "marginal": 0.17676126904600478,
+  "partial": 0.2689535701515523,
+  "lownoise": {
+   "n": 12,
+   "marginal": 0.3521942515122432,
+   "partial": 0.5395097597073075
+  }
+ },
+ "larynx_h2h1_raw": {
+  "marginal": 0.21142016547057976,
+  "lownoise": {
+   "n": 12,
+   "marginal": 0.2880619678105113
+  }
+ }
+}
+listen ctx0 (f0=220.0, larynx=0.3): adjacent LSD ['141.8', '97.1', '81.2', '65.2', '56.0', '44.5'] dB, endpoint 388.3 dB
+listen ctx1 (f0=330.0, larynx=0.7): adjacent LSD ['136.8', '98.6', '81.9', '65.3', '56.5', '45.6'] dB, endpoint 385.5 dB
+listen ctx2 (f0=440.0, larynx=0.5): adjacent LSD ['130.6', '106.0', '84.6', '65.5', '56.6', '45.4'] dB, endpoint 381.8 dB
+
+saved phase1_5_analysis.json; stimuli in listen_test/

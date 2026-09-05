@@ -1,0 +1,18 @@
+calibration subset: 20 audios
+baseline (defaults): MOSNet -1.9114
+  [R1] tilt_gain_db=-2.250 -> MOSNet -1.8528 *
+  [R1] tilt_corner=2500.000 -> MOSNet -1.8501 *
+  [R1] asp_gain=0.075 -> MOSNet -1.5347 *
+  [R1] asp_gain=0.112 -> MOSNet -1.3121 *
+  [R1] shelf_gain_db=3.000 -> MOSNet -1.2719 *
+  [R1] shelf_corner=2875.000 -> MOSNet -1.2586 *
+round 1 done: best -1.2586
+  [R2] tilt_gain_db=-3.000 -> MOSNet -1.2367 *
+  [R2] tilt_corner=3000.000 -> MOSNet -1.2365 *
+  [R2] asp_gain=0.000 -> MOSNet 1.1517 *
+  [R2] shelf_gain_db=0.000 -> MOSNet 1.1536 *
+round 2 done: best 1.1536
+
+FINAL: enhanced MOSNet 1.2265 (baseline 2.5203) max_peak 0.990 max_clip 0.0000
+airflow RMS |r| = 0.022; tension centroid partial = 0.033
+saved phase2_5_search_results.json + enhancement_params.json
