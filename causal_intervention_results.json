@@ -1,0 +1,43 @@
+{
+ "checkpoint": "D:\\Docs\\SS\\DSS_project\\checkpoints\\adapter_causal_s3_final.pth",
+ "results": [
+  {
+   "do": "tension+20%",
+   "f0_cents": 0.028214785682453683,
+   "rel_drift": {
+    "tension": 0.2183687388896942,
+    "airflow": 0.00013405084609985352,
+    "larynx_r": 8.988380432128906e-05,
+    "resonance_omega": 0.0005955043902350323,
+    "attack": 0.00015014410018920898
+   },
+   "pass": true
+  },
+  {
+   "do": "airflow+20%",
+   "f0_cents": 0.007837514977423781,
+   "rel_drift": {
+    "tension": 0.00021086633205413818,
+    "airflow": 0.21786734461784363,
+    "larynx_r": 0.00018596649169921875,
+    "resonance_omega": 0.00020022249603410253,
+    "attack": 3.316998481750488e-05
+   },
+   "pass": true
+  },
+  {
+   "do": "larynx_r+20%",
+   "f0_cents": 0.01458991788271173,
+   "rel_drift": {
+    "tension": 0.00020647048950195312,
+    "airflow": 0.00016620755195617676,
+    "larynx_r": 0.21887722611427307,
+    "resonance_omega": 0.000157630326488574,
+    "attack": 0.0003445744514465332
+   },
+   "pass": true
+  }
+ ],
+ "tension_f0_direction_cents": 0.004340781305261957,
+ "all_pass": true
+}

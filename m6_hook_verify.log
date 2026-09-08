@@ -1,0 +1,8 @@
+[verify] loaded m6_final.pth (trained 1200 steps, alpha=0.129)
+[PASS] M6.0-01 y_final dims aligned with y_dsp  ((1, 1, 16000))
+[PASS] M6.0-01 four branch outputs produced
+[PASS] M6.0-01 gradients backpropagate to every component  (dead: none)
+[PASS] M6.0-02 branches band-separated on real segments (each ≥ 60% in-band energy)  (R_timing=0.93 | R_periodicity=0.83 | R_resonance=0.91 | R_noise=0.95)
+[PASS] M6.0-03 different Zbio -> different residual texture (rel diff ≥ 0.05)  (rel=0.737)
+============================================================
+RESULT: 5/5 passed

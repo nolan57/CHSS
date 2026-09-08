@@ -1,0 +1,27 @@
+{
+ "f0_roundtrip": {
+  "median_abs_cents": 28.203695776941547,
+  "gate": 25,
+  "pass": false
+ },
+ "rms_airflow_monotonicity": {
+  "r": 0.9997186912675499,
+  "gate": 0.5,
+  "pass": true
+ },
+ "centroid_tension_monotonicity": {
+  "r": -0.34892273081292624,
+  "gate": 0.5,
+  "pass": false
+ },
+ "tilt_larynx_monotonicity": {
+  "r": 0.5919956121121054,
+  "gate": 0.3,
+  "pass": true
+ },
+ "egg_cq_tension_evidence": {
+  "mean_r": -0.03134651719862498,
+  "note": "re-verification \u2460 evidence (informational; centroid proxy expected weak)",
+  "pass": true
+ }
+}

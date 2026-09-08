@@ -1,0 +1,17 @@
+D:\Docs\SS\DSS_project\train_adapter_v2.py:93: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  {k: float(mse(p[k], c[:, i])) for i, k in enumerate(NAMES)})
+[S1    1] id=830.37866 orth=0.4458 jac=0.00000 | Xtalk->f0(cents) tn=8.9 af=15.5 lr=9.6 om=32.0 at=26.0 | worst corr=0.064
+[S1  200] id=326.69565 orth=0.4472 jac=0.00000 | Xtalk->f0(cents) tn=51.1 af=68.9 lr=68.2 om=44.4 at=135.2 | worst corr=0.656
+[S1  400] id=246.02785 orth=0.4062 jac=0.00000 | Xtalk->f0(cents) tn=134.6 af=118.4 lr=93.7 om=125.7 at=227.9 | worst corr=0.783
+[S1  600] id=127.05008 orth=0.4156 jac=0.00000 | Xtalk->f0(cents) tn=255.8 af=197.0 lr=247.6 om=151.5 at=333.7 | worst corr=0.882
+[S1  800] id=132.24657 orth=0.4313 jac=0.00000 | Xtalk->f0(cents) tn=380.7 af=239.5 lr=326.7 om=168.2 at=463.7 | worst corr=0.908
+[S1 1000] id=74.88486 orth=0.4470 jac=0.00000 | Xtalk->f0(cents) tn=436.0 af=226.4 lr=391.6 om=172.9 at=442.8 | worst corr=0.939
+[S2    1] id=73.45129 orth=0.4409 jac=4262.50781 | Xtalk->f0(cents) tn=378.8 af=375.8 lr=547.4 om=138.7 at=527.9 | worst corr=0.814
+[S2  200] id=14.92116 orth=0.6077 jac=1762.75085 | Xtalk->f0(cents) tn=231.9 af=263.8 lr=247.1 om=137.8 at=279.1 | worst corr=0.972
+[S2  400] id=25.34469 orth=0.7272 jac=1106.23364 | Xtalk->f0(cents) tn=125.8 af=181.4 lr=291.1 om=138.4 at=199.4 | worst corr=0.977
+[S3    1] id=23.86944 orth=0.7488 jac=996.58630 | Xtalk->f0(cents) tn=245.2 af=242.3 lr=206.7 om=305.1 at=223.4 | worst corr=0.985
+[S3  200] id=12.39454 orth=0.7998 jac=800.09344 | Xtalk->f0(cents) tn=123.2 af=267.5 lr=208.5 om=350.1 at=280.3 | worst corr=0.988
+
+FINAL cross-talk ->f0 (cents): {'tension': 123.2, 'airflow': 267.5, 'larynx_r': 208.5, 'resonance_omega': 350.1, 'attack': 280.3}
+FINAL identity: {'f0': {'corr': 0.9868033101971916, 'gain': 1.0097069445160591}, 'tension': {'corr': 0.9867679617959342, 'gain': 0.9545249641915646}, 'airflow': {'corr': 0.9865086955766951, 'gain': 0.9594410596420717}, 'larynx_r': {'corr': 0.9904173699886573, 'gain': 0.9928519533378821}, 'resonance_omega': {'corr': 0.992543174682794, 'gain': 0.9940345123493761}, 'attack': {'corr': 0.9909361488761339, 'gain': 0.9451365939066136}}

@@ -1,0 +1,37 @@
+{
+ "results": [
+  {
+   "name": "M6.0-01 y_final dims aligned with y_dsp",
+   "pass": true,
+   "detail": "(1, 1, 16000)"
+  },
+  {
+   "name": "M6.0-01 four branch outputs produced",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "M6.0-01 gradients backpropagate to every component",
+   "pass": true,
+   "detail": "dead: none"
+  },
+  {
+   "name": "M6.0-02 branches band-separated on real segments (each \u2265 60% in-band energy)",
+   "pass": true,
+   "detail": "R_timing=0.93 | R_periodicity=0.83 | R_resonance=0.91 | R_noise=0.95"
+  },
+  {
+   "name": "M6.0-03 different Zbio -> different residual texture (rel diff \u2265 0.05)",
+   "pass": true,
+   "detail": "rel=0.737"
+  }
+ ],
+ "band_fractions": {
+  "R_timing": 0.9320933296493974,
+  "R_periodicity": 0.8295824237652698,
+  "R_resonance": 0.9149817802306932,
+  "R_noise": 0.9544366702127747
+ },
+ "cond_rel_diff": 0.7366393208503723,
+ "alpha": 0.12949718534946442
+}

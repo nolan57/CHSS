@@ -1,0 +1,13 @@
+[M5] measured corpus: controls (240, 1000, 6) | train 192 / test 48 seqs (held-out speakers [4, 9])
+[M5] steps=2400 boundaries=(200.0, 600.0, 1200.0) hidden=64 gradnorm=1
+D:\Docs\SS\DSS_project\train_bio_latent.py:312: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  print(f"[{cfg['name']:>14} {step:5d}] recon={float(l_recon):.5f} "
+[      I-warmup     0] recon=0.27089 kl=0.0772 (b=0.100) causal=0.000000 aux=0.0962 aco=27.4933 smooth=0.9981 bio=0.0008 adv=0.0000 | val recon=0.25645 R2 mean=-0.1037 max=-0.0110
+[  II-discovery   400] recon=0.00267 kl=0.9323 (b=0.075) causal=8.928300 aux=0.2996 aco=34.3921 smooth=0.9921 bio=0.0001 adv=0.6929 | val recon=0.04163 R2 mean=-0.4456 max=0.2727
+[III-constraint   800] recon=0.08003 kl=11.1465 (b=0.050) causal=0.001662 aux=0.0089 aco=10.8468 smooth=0.1677 bio=0.0000 adv=0.3103 | val recon=0.33889 R2 mean=0.5495 max=0.9759
+[   IV-finetune  1200] recon=0.07017 kl=9.0619 (b=0.050) causal=0.000418 aux=0.0073 aco=7.6669 smooth=0.1748 bio=0.0000 adv=0.4284 | val recon=0.34496 R2 mean=0.4791 max=0.8516
+[   IV-finetune  1600] recon=0.08916 kl=9.9432 (b=0.050) causal=0.000110 aux=0.0052 aco=6.5705 smooth=0.1656 bio=0.0000 adv=0.3225 | val recon=0.33920 R2 mean=0.5350 max=0.7776
+[   IV-finetune  2000] recon=0.05696 kl=9.9149 (b=0.050) causal=0.000102 aux=0.0091 aco=6.0904 smooth=0.1661 bio=0.0000 adv=0.2904 | val recon=0.33930 R2 mean=0.5422 max=0.6851
+[   IV-finetune  2399] recon=0.05477 kl=9.8918 (b=0.050) causal=0.000075 aux=0.0043 aco=8.9571 smooth=0.1560 bio=0.0000 adv=0.3101 | val recon=0.32496 R2 mean=0.5513 max=0.7559
+[M5] saved D:\Docs\SS\DSS_project\checkpoints\bio_latent_final.pth

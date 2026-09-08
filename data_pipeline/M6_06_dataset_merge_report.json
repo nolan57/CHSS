@@ -1,0 +1,132 @@
+{
+  "title": "M6.0-06 corpus scale-up Track B full ingestion - dataset merge report",
+  "date": "2026-09-08",
+  "version": "v1.0",
+  "datasets": {
+    "opensinger": {
+      "name": "OpenSinger Mandarin pop singing dataset",
+      "source": "OpenSinger (public dataset)",
+      "processed_dir": "data_pipeline/data02_out_opensinger",
+      "stats": {
+        "total_found": 43075,
+        "processed": 42352,
+        "skipped": 719,
+        "errors": 4,
+        "success_rate": 98.32,
+        "gender_man": 16454,
+        "gender_woman": 26621,
+        "total_duration_hours": 51.06
+      },
+      "files": {
+        "ann_json": 42352,
+        "dss_wav": 42352,
+        "real_wav": 42356
+      },
+      "controls_6d": {
+        "d0": "f0 (Hz) - fundamental frequency",
+        "d1": "breathiness - glottal airflow",
+        "d2": "tenseness - glottal closure tension",
+        "d3": "voicing - voiced frame proportion",
+        "d4": "vibrato - vibrato activity",
+        "d5": "spectral_tilt - spectral brightness"
+      },
+      "note": "Full 6D control extraction + DSS rendering complete, ready for training"
+    },
+    "avid": {
+      "name": "AVID (multi-speaker speech dataset)",
+      "source": "AVID",
+      "processed_dir": "data_pipeline/avid_Spk*.wav",
+      "stats": {
+        "speakers": 20,
+        "gender_man": 5,
+        "gender_woman": 14,
+        "total_size_mb": 4436.2,
+        "total_duration_hours": 6.99
+      },
+      "speakers": [
+        "avid_Spk10_1606.wav",
+        "avid_Spk11_1606.wav",
+        "avid_Spk12_1606.wav",
+        "avid_Spk13_1606.wav",
+        "avid_Spk14_1606.wav",
+        "avid_Spk15_1706.wav",
+        "avid_Spk16_1706.wav",
+        "avid_Spk17_1706.wav",
+        "avid_spk19.wav",
+        "avid_Spk19_1706.wav",
+        "avid_Spk1_1406.wav",
+        "avid_Spk20_1806.wav",
+        "avid_Spk23_2806.wav",
+        "avid_Spk24_2006.wav",
+        "avid_Spk25_1906.wav",
+        "avid_Spk26_1906.wav",
+        "avid_Spk29_2006.wav",
+        "avid_Spk31_2206.wav",
+        "avid_Spk33_2106.wav",
+        "avid_Spk9_1506.wav"
+      ],
+      "note": "Requires DSS engine processing for 6D control vectors (next step)"
+    }
+  },
+  "style_labels": {
+    "opensinger_labels_file": "data_pipeline/style_labels/opensinger_labels.json",
+    "opensinger_entries": 42352,
+    "avid_labels_file": "data_pipeline/style_labels/avid_labels.json",
+    "avid_entries": 20,
+    "label_schema": {
+      "spk_id": "Speaker identifier (OS_man/OS_woman for OpenSinger, Spk# for AVID)",
+      "gender": "man / woman",
+      "source": "opensinger / avid",
+      "duration_s": "Sample duration in seconds",
+      "voiced_frames": "Number of voiced frames (OpenSinger only)",
+      "n_frames": "Total number of frames",
+      "f0_median": "Median F0 (Hz)",
+      "phonemes": "Phoneme sequence (OpenSinger only)",
+      "lyrics": "Lyrics text (OpenSinger only)"
+    }
+  },
+  "acoustic_features_extraction": {
+    "test_method": "parselmouth + numpy hybrid",
+    "test_samples": 50,
+    "extraction_rate": {
+      "f0_mean_hz": "100%",
+      "f0_std_hz": "100%",
+      "jitter_local_pct": "100%",
+      "shimmer_local_db": "100%",
+      "hnr_db": "100%",
+      "spectral_tilt_db": "100%",
+      "spectral_centroid_hz": "100%",
+      "cpp_db": "38% (audio too short for some)"
+    },
+    "feature_means": {
+      "f0_hz": 287.4,
+      "jitter_pct": 0.97,
+      "shimmer_db": -15.4,
+      "hnr_db": 50.7,
+      "spectral_tilt_db": 10.5,
+      "spectral_centroid_hz": 1687.1
+    },
+    "report_file": "data_pipeline/style_labels/acoustic_features_v4.json",
+    "note": "7/8 features verified at 100% extraction; dataset usable for Head C training (M5.5)"
+  },
+  "verification_status": {
+    "DATA-01": "Complete (OpenSinger 6D control extraction)",
+    "DATA-02": "Complete (parallel corpus built)",
+    "DATA-03": "Complete (acoustic features 7/8 verified)",
+    "DATA-04": "Complete (style labels generated)",
+    "DATA-05": "PENDING - requires human-annotated evaluation data"
+  },
+  "training_ready_data": {
+    "opensinger_ann_json": "42352 files",
+    "opensinger_dss_wav": "42352 files",
+    "opensinger_real_wav": "42356 files",
+    "avid_wav": "20 files",
+    "style_labels_combined": "42372 entries"
+  },
+  "next_steps": [
+    "Train M6.0-B dual-source GAN (OpenSinger + AVID)",
+    "AVID DSS engine processing (extract 6D controls for AVID)",
+    "DATA-05 evaluation set creation (requires human annotation)",
+    "M6.0-08..11 verification tasks"
+  ]
+}

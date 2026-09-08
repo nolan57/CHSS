@@ -1,0 +1,255 @@
+{
+ "checkpoint": "D:\\Docs\\SS\\DSS_project\\checkpoints\\bio_latent_final.pth",
+ "results": [
+  {
+   "category": "A",
+   "name": "max normalized acceleration < 0.5 (smooth trajectories)",
+   "pass": true,
+   "detail": "max|acc|=0.086"
+  },
+  {
+   "category": "A",
+   "name": "discontinuity rate ~ 0 (|vel|>0.2 frames < 1%)",
+   "pass": true,
+   "detail": "rate=0.000%"
+  },
+  {
+   "category": "B",
+   "name": "tension -> closure quotient coupling (r > 0.5)",
+   "pass": true,
+   "detail": "r=0.999"
+  },
+  {
+   "category": "B",
+   "name": "airflow -> turbulence coupling (r > 0.5)",
+   "pass": false,
+   "detail": "r=-0.998"
+  },
+  {
+   "category": "B",
+   "name": "larynx -> spectral tilt responds (span > 0.2 sigma)",
+   "pass": true,
+   "detail": "span=6.236"
+  },
+  {
+   "category": "C",
+   "name": "styles produce distinct bio states (dist > 0.0114)",
+   "pass": false,
+   "detail": "0.0026 | gate from measured corpus (0.5 x min between-speaker dist)"
+  },
+  {
+   "category": "C",
+   "name": "styles produce distinct acoustic outcomes (dist > 0.1)",
+   "pass": false,
+   "detail": "0.0499"
+  },
+  {
+   "category": "C",
+   "name": "pitch held ~constant across styles (< 50 cents)",
+   "pass": true,
+   "detail": "0.0 cents"
+  },
+  {
+   "category": "D",
+   "name": "Test1 Z_glottal do(+20%): closure increases",
+   "pass": true,
+   "detail": "dcq=0.0828"
+  },
+  {
+   "category": "D",
+   "name": "Test1 Z_glottal do(+20%): turbulence does NOT increase",
+   "pass": true,
+   "detail": "dturb=0.0000"
+  },
+  {
+   "category": "D",
+   "name": "Test1 Z_glottal do(+20%): H1-H2 decreases (harmonics up)",
+   "pass": true,
+   "detail": "dH1H2=-0.0303"
+  },
+  {
+   "category": "D",
+   "name": "no pitch collapse (|d f0| < 50 cents)",
+   "pass": true,
+   "detail": "0.0 cents"
+  },
+  {
+   "category": "D",
+   "name": "Test2 Z_airflow do(+20%): turbulence \u2191",
+   "pass": true,
+   "detail": "dturb=0.0001"
+  },
+  {
+   "category": "D",
+   "name": "Test2 Z_airflow do(+20%): aspiration (H1-H2) \u2191",
+   "pass": true,
+   "detail": "dH1H2=0.0003"
+  },
+  {
+   "category": "D",
+   "name": "Test2 Z_airflow do(+20%): closure unaffected (structural)",
+   "pass": true,
+   "detail": "dcq=0.00000"
+  },
+  {
+   "category": "D",
+   "name": "Test3 Z_resonance do(+20%): tract posture \u2191",
+   "pass": true,
+   "detail": "dposture=0.1043"
+  },
+  {
+   "category": "D",
+   "name": "Test3 Z_resonance do(+20%): spectral tilt changes",
+   "pass": true,
+   "detail": "dtilt=0.9807"
+  },
+  {
+   "category": "D",
+   "name": "Test3 Z_resonance do(+20%): closure unaffected (structural)",
+   "pass": true,
+   "detail": "dcq=0.00000"
+  },
+  {
+   "category": "D",
+   "name": "group independence (directional own-effect dominates cross)",
+   "pass": true,
+   "detail": "g0->g1: own=0.0420 cross=0.0000; g0->g3: own=0.0420 cross=0.1368 [info]; g1->g0: own=0.0001 cross=0.0000; g1->g2: own=0.0001 cross=0.0000; g2->g1: own=0.1043 cross=0.0000; g2->g3: own=0.1043 cross=0.0000 [info]; g3->g0: own=0.4432 cross=0.0000 [info]; g3->g2: own=0.4432 cross=0.0000 [info]"
+  },
+  {
+   "category": "E",
+   "name": "interpolation smooth (no output jumps > 0.15/step)",
+   "pass": true,
+   "detail": "max|d2|=0.0016"
+  },
+  {
+   "category": "G",
+   "name": "adversarial decoupling: mean leakage delta-R2 < 0.05",
+   "pass": true,
+   "detail": "mean=-0.0118"
+  },
+  {
+   "category": "G",
+   "name": "adversarial decoupling: max leakage delta-R2 < 0.15",
+   "pass": true,
+   "detail": "max=0.0321 at g3->g2 (raw R2 0.525, perm-floor 0.493)"
+  },
+  {
+   "category": "F",
+   "name": "M3.2 regression: forbidden ->f0 < 5 cents (Head A refined)",
+   "pass": true,
+   "detail": "af=0.15 lr=0.10 om=0.21 at=0.07 cents"
+  }
+ ],
+ "head_a_cross_talk_f0_cents": [
+  0.0,
+  1314.0484363180851,
+  0.14805623926531009,
+  0.10455046816822434,
+  0.212883902832544,
+  0.06828630804325617
+ ],
+ "head_a_cross_talk_rel": [
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0013481378555297852,
+   0.0,
+   0.0014500617980957031,
+   0.03610825538635254,
+   0.06312817335128784,
+   0.02195155620574951
+  ],
+  [
+   0.0011759549379348755,
+   0.001706138253211975,
+   0.0,
+   0.0009099394083023071,
+   0.020579218864440918,
+   0.013557881116867065
+  ],
+  [
+   0.0031829774379730225,
+   0.017216801643371582,
+   0.00340956449508667,
+   0.0,
+   0.003326714038848877,
+   0.003667116165161133
+  ],
+  [
+   0.0023298716276244453,
+   0.028548543346539636,
+   0.0025920106437519364,
+   0.002714515643017472,
+   0.0,
+   0.03233188800527296
+  ],
+  [
+   0.0002244114875793457,
+   0.0001487433910369873,
+   0.0027692019939422607,
+   0.0002866387367248535,
+   0.0024881064891815186,
+   0.0
+  ]
+ ],
+ "cross_group_leakage_delta_r2": [
+  -0.00014573335647583008,
+  -0.0351414680480957,
+  0.0025829672813415527,
+  -0.0005829930305480957,
+  -0.00015217065811157227,
+  -0.02777034044265747,
+  -0.06526213884353638,
+  0.032056570053100586
+ ],
+ "cross_group_raw_r2": [
+  0.7527558207511902,
+  0.8662250638008118,
+  0.34127557277679443,
+  0.4916779398918152,
+  0.7546062469482422,
+  0.8837184906005859,
+  0.2622694969177246,
+  0.5248361825942993
+ ],
+ "cross_group_pairs": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   3,
+   2
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Corpora & large data — registered in PROJECT_ARTIFACT_INDEX.md, NOT in git.
+# Reproducible via data_pipeline/download_*.py / avid_zenodo.py / data02_singing.py
+data_pipeline/opensinger_extracted/
+data_pipeline/avid_Spk*.wav
+data_pipeline/avid_spk19.wav
+data_pipeline/cmu_arctic/
+data_pipeline/trackb_opencpop/
+data_pipeline/data02_out/real/
+data_pipeline/data02_out/dss/
+data_pipeline/data02_out_opensinger/
+*.npy
+pf3_*_cache.npy
+evaluation_cache/
+
+# Everything else (code, small checkpoints <=1 MB, logs, JSON results,
+# manifests, small npz) IS committed — they are the verification evidence
+# chain referenced by docs/ and PROJECT_ARTIFACT_INDEX.md.
+data_pipeline/style_labels/opensinger_labels.json
+data_pipeline/cpp_test_output.json

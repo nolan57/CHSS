@@ -1,0 +1,10 @@
+[PASS] M5.5-02 mapping latency < 5 ms (60 s window)  (0.062 ms)
+[PASS] M5.5-03 Ra map: CQ 0.6 → Ra ≈ 0.41 (open quotient inverse)  (Ra=0.410)
+[PASS] M5.5-03 A6 guard: A0 = airflow only (bio states excluded)  (A0 independent of closure/collision/turbulence/posture)
+[PASS] M5.5-03 f0 untouched by bio states
+[PASS] M5.5-04 tension ↑ ⇒ closure ↑ (Spearman ≥ 0.95)  (r=1.000)
+[PASS] M5.5-04 tension ↑ ⇒ Ra ↓ (open quotient inverse, ≥ 0.95)  (r=-1.000)
+[PASS] M5.5-04 tension ↑ ⇒ spectral tilt responds (secondary, |r| ≥ 0.75)  (r=-1.000)
+[PASS] M5.5-04 rendered audio: tension↑ → centroid↑ (brighter)  (128 → 373 Hz)
+============================================================
+RESULT: 8/8 passed
