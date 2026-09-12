@@ -157,7 +157,7 @@ class TractWaveguide(nn.Module):
             if has_nasal:
                 loss_n = self._loss
                 
-        out = []
+        out = torch.empty(B, S, dtype=areas.dtype, device=areas.device)
         for t in range(S):
             fj = f[:, :-1]                        # right-going at junctions 0..N-2
             bj = b[:, 1:]                         # left-going at junctions 0..N-2
@@ -205,9 +205,9 @@ class TractWaveguide(nn.Module):
             rad = (1.0 + r_lip) * f[:, -1]
             if has_nasal:
                 rad = rad + (1.0 + self.r_nostril) * fn[:, -1]
-            out.append(rad)
-            
-        return torch.stack(out, dim=1)
+            out[:, t] = rad
+
+        return out
 
     def impulse_response(self, areas, n_samples=None, damping=None, nasal_areas=None, velum_idx=22):
         """Tract impulse response: unit-flow impulse at the glottis at t=0."""

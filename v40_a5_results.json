@@ -1,0 +1,28 @@
+{
+  "gates": {
+    "f0_source_lattice": true,
+    "lti": true,
+    "no_blowup": true,
+    "engine_roundtrip": true
+  },
+  "info": {
+    "f0_checks": [
+      "f0=100: LF-core=100.0000 Hz err=+0.000 cent",
+      "f0=200: LF-core=200.0000 Hz err=+0.000 cent",
+      "f0=300: LF-core=299.9969 Hz err=-0.018 cent"
+    ],
+    "lti_additivity_db": 121.66316927867923,
+    "lti_homogeneity_db": 359.84013760381674,
+    "lti_shift_invariance_db": 353.81845363213165,
+    "e_head": 67.96681213378906,
+    "e_tail": 63.74406433105469,
+    "f0_16k": 200.0,
+    "f0_16k_err_cent": 0.0,
+    "roundtrip_lsd_db": 1.0534824174789408
+  },
+  "gates_all": {
+    "A5 G1 LF period to +-1 cent + LTI source->tract (A=121.7 H=359.8 TI=353.8 dB)": true,
+    "A5 G2 2 s voicing finite + no energy growth": true,
+    "A5 G3 16k engine signal: f0 +-1 cent, round-trip LSD < 2 dB": true
+  }
+}

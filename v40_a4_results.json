@@ -1,0 +1,21 @@
+{
+  "gates": {
+    "closed_velum": true,
+    "spectral_contrast": true,
+    "stability": true
+  },
+  "info": {
+    "lsd_velocity_equivalence_db": 9.479564830801048e-06,
+    "lsd_nasal_vs_oral_db": 5.988203541473889,
+    "f1_oral_hz": 299.0014815744661,
+    "f1_nasal_hz": 299.0014815744661,
+    "low_band_delta_db": 2.42845844769454,
+    "e_head": 1896812.375,
+    "e_tail": 0.0
+  },
+  "gates_all": {
+    "A4 G1 closed-velum reduces to 2-way oral (LSD vs no-nasal)": true,
+    "A4 G2 nasalized /a-tilde/ vs oral /a/ spectral contrast >= 2 dB": true,
+    "A4 G3 nasalized render finite + no energy growth": true
+  }
+}

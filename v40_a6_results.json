@@ -1,0 +1,84 @@
+{
+  "gates": {
+    "squash_bounded": true,
+    "nan_guard": true,
+    "limiter": true,
+    "sweep_60s": true
+  },
+  "sweep": {
+    "probes": [
+      {
+        "label": "alt-extreme-impulse",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 0.041977472603321075,
+        "e_head": 1.613132371858228e-05,
+        "e_tail": 1.613131826161407e-05,
+        "tail_growth": 0.9999996617160312
+      },
+      {
+        "label": "a-noise-1e-3",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 332.9798583984375,
+        "e_head": 4267.74462890625,
+        "e_tail": 4254.25537109375,
+        "tail_growth": 0.996839253754516
+      },
+      {
+        "label": "u-driven-700Hz",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 85.42729949951172,
+        "e_head": 321.42572021484375,
+        "e_tail": 332.2362365722656,
+        "tail_growth": 1.0336330158961642
+      },
+      {
+        "label": "occluded-60Hz",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 146.49041748046875,
+        "e_head": 937.3920288085938,
+        "e_tail": 931.0628662109375,
+        "tail_growth": 0.9932481156195658
+      },
+      {
+        "label": "uniform-wide-nasal",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 57.243350982666016,
+        "e_head": 163.23890686035156,
+        "e_tail": 166.62063598632812,
+        "tail_growth": 1.0207164406514286
+      },
+      {
+        "label": "closed-velum-alt-damp",
+        "duration_s": 9.999996696617336,
+        "finite": true,
+        "nan_count": 0,
+        "max_abs": 0.7764555215835571,
+        "e_head": 0.02760988101363182,
+        "e_tail": 0.026166176423430443,
+        "tail_growth": 0.947710582689995
+      }
+    ],
+    "total_s": 59.99998017970402,
+    "n_probes": 6
+  },
+  "gates_all": {
+    "squash_bounded": true,
+    "nan_guard": true,
+    "limiter": true,
+    "sweep_60s": true
+  },
+  "info": {
+    "total_s": 59.99998017970402,
+    "tolerance_note": ">= 60.0 - 0.01 s (integer-sample quantization)"
+  }
+}

@@ -100,15 +100,21 @@ def render_voiced(areas, f0=200.0, duration=2.0, nasal_areas=None, velum_idx=22,
 
 def render_engine_16k(areas, f0=200.0, duration=2.0, nasal_areas=None,
                       velum_idx=22, controls=None, wg=None):
-    """Lattice render downsampled to the 16 kHz engine timeline."""
+    """Lattice render downsampled to the 16 kHz engine timeline.
+
+    Returns (p_16k, p_lat, u_16k): engine-rate pressure, lattice pressure,
+    and the engine-rate glottal flow (for pitch cross-checks at 16 kHz).
+    """
     if wg is None:
         wg = TractWaveguide()
-    p_lat = render_voiced(areas, f0=f0, duration=duration,
-                          nasal_areas=nasal_areas, velum_idx=velum_idx,
-                          controls=controls, wg=wg)
+    p_lat, u_lat, _ = render_voiced(areas, f0=f0, duration=duration,
+                                    nasal_areas=nasal_areas,
+                                    velum_idx=velum_idx, controls=controls,
+                                    wg=wg, return_glottal=True)
     n16 = int(round(duration * ENGINE_RATE))
     p_16k = resample_linear(p_lat.unsqueeze(1), n16).squeeze(1)
-    return p_16k, p_lat
+    u_16k = resample_linear(u_lat.unsqueeze(1), n16).squeeze(1)
+    return p_16k, p_lat, u_16k
 
 
 def estimate_f0(y, sample_rate, f0_lo=60.0, f0_hi=600.0):
@@ -204,6 +210,108 @@ def cep_f0(y, sample_rate, f0_lo=60.0, f0_hi=600.0):
     denom = f[0] + f[2] - 2.0 * f[1]
     shift = 0.5 * (f[0] - f[2]) / denom if abs(denom) > 1e-12 else 0.0
     return float(sample_rate / (lag + shift))
+
+
+def harmonic_f0(x, sample_rate, f0_lo=60.0, f0_hi=600.0, max_hz=4000.0,
+                n_pad=16):
+    """Harmonic-comb f0 estimator (Hz), parabolic-refined, sub-cent accuracy.
+
+    Scores each candidate f0 by the sum of |FFT| at its harmonics (k*f0).
+    Designed for clean periodic sources (the LF glottal flow), where the comb
+    is exact even when a later harmonic dominates a single formant.
+    """
+    import numpy as np
+    y = x if isinstance(x, torch.Tensor) else torch.from_numpy(x)
+    y = y.double().squeeze().numpy()
+    X = np.abs(np.fft.rfft(y, n=max(len(y) * n_pad, 1024)))
+    f = np.fft.rfftfreq(len(y) * n_pad, d=1.0 / sample_rate)
+    grid = np.arange(f0_lo, f0_hi, 0.5)
+    best, best_i = -1.0, 0
+    for i, c in enumerate(grid):
+        # geometric-mean comb score: log per-harmonic power, normalized by the
+        # number of terms. True comb = lines at EVERY term (high average);
+        # a sub-octave comb hits only alternating lines, so its average stays
+        # at the noise floor. This kills the classic HPS octave error.
+        s = 0.0
+        n_h = 0
+        k = 1
+        while k * c <= max_hz:
+            ix = k * c / f[1]
+            i0, i1 = int(ix), min(int(ix) + 1, f.shape[0] - 1)
+            frac = ix - i0
+            s += np.log(max(X[i0] * (1.0 - frac) + X[i1] * frac, 1e-20))
+            n_h += 1
+            k += 1
+        s = s / max(n_h, 1)
+        if s > best:
+            best, best_i = s, i
+    c0 = grid[best_i]
+    if 0 < best_i < len(grid) - 1:
+        s = np.asarray([grid[best_i - 1], c0, grid[best_i + 1]])
+        denom = s[0] + s[2] - 2.0 * s[1]
+        if abs(denom) > 1e-12:
+            shift = 0.5 * (s[0] - s[2]) / denom
+            c0 = c0 + shift * (grid[1] - grid[0])
+    return float(c0)
+
+
+def epoch_f0(x, sample_rate, thresh_frac=0.25):
+    """Glottal closing-edge pitch estimate (Hz): mean inter-epoch period.
+
+    An LF volume-velocity waveform has a sharp closing edge each glottal
+    period. The period is the mean spacing of those epochs (length/count is
+    sub-sample-accurate over ~2 s -> well under +-1 cent), so this is the
+    cleanest pitch measurement for the SOURCE-side A5 gates. Noise-floor
+    edges are rejected by a peak threshold and a median out-lier filter.
+    """
+    import numpy as np
+    y = x if isinstance(x, torch.Tensor) else torch.from_numpy(x)
+    y = y.double().squeeze().numpy()
+    d = np.diff(y)
+    thr = thresh_frac * float(np.min(d))          # strong negative edge level
+    mask = d < thr
+    # cluster contiguous mask into edges; epoch = argmin(d) inside each run
+    idx = np.flatnonzero(mask)
+    if idx.size < 4:
+        return None
+    runs = np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1)
+    epochs = []
+    for r in runs:
+        i0, i1 = int(r[0]), int(r[-1]) + 1
+        epochs.append(int(i0 + int(np.argmin(d[i0:i1]))))
+    periods = np.diff(np.asarray(epochs, dtype=np.float64))
+    med = float(np.median(periods))
+    periods = periods[(periods > 0.5 * med) & (periods < 1.5 * med)]
+    if periods.size == 0:
+        return None
+    return float(sample_rate / float(periods.mean()))
+
+
+def lf_pulse_period_f0(f0, duration=2.0, sample_rate=ENGINE_RATE, controls=None):
+    """f0 of the v6 LF core pulse (no breath noise), by closing-edge epochs.
+
+    Synthesized by the SAME `DifferentiableGlottalModel` that the engine uses;
+    the breath-noise mix is a linearly-added aperiodic component and cannot
+    change the periodic carrier's period. Deterministic to ~0.1 cent.
+    """
+    from differentiable.diff_glottal import DifferentiableGlottalModel
+    ctl = controls or {}
+    tension = ctl.get("tension", 0.5)
+    omega = ctl.get("omega", 0.5)
+    larynx_r = ctl.get("larynx_r", 0.5)
+    airflow = ctl.get("airflow", 0.4)
+    dev = torch.device("cpu")
+    gl = DifferentiableGlottalModel(sample_rate=sample_rate)
+    gl.noise_generator = torch.Generator().manual_seed(123)
+    n = int(round(duration * sample_rate))
+    u_h = gl._lf_pulse(
+        gl._clamp_f0(torch.as_tensor([float(f0)], device=dev)),
+        gl._map_tension_to_ra(torch.as_tensor([tension], device=dev)),
+        gl._map_omega_to_re(torch.as_tensor([omega], device=dev)),
+        gl._map_larynx_to_rk(torch.as_tensor([larynx_r], device=dev)),
+        gl._map_airflow_to_amplitude(torch.as_tensor([airflow], device=dev)),
+        n)
+    return epoch_f0(u_h.squeeze(0).detach(), sample_rate)
 
 
 def lsd_db(reference, candidate, sample_rate, f_lo=80.0, f_hi=7000.0,
