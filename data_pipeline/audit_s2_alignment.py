@@ -222,7 +222,8 @@ def main(n_per_corpus=30):
         # aggregate gate: >=70% pass per corpus
         if rate < 70:
             agg_ok = False
-    with open(os.path.join(BASE, "s2_alignment_blacklist.txt"), "w") as f:
+    with open(os.path.join(BASE, "s2_alignment_blacklist.txt"), "w",
+              encoding="utf-8") as f:
         f.write("\n".join(blacklist))
     n_fail = len(blacklist)
     print(f"blacklist: {n_fail} pairs "

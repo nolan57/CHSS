@@ -75,7 +75,7 @@ def m5_zbio(m5, ctl_np, gender="man"):
     c = torch.from_numpy(ctl_np[None, ...].astype(np.float32))
     post = torch.full((1, K), 1.0 / K)  # uniform style posterior
     spk_id = 1 if gender == "man" else 2
-    spk = torch.tensor([[spk_id]], dtype=torch.long)
+    spk = torch.tensor([spk_id], dtype=torch.long)
     with torch.no_grad():
         mu = m5(c, style_probs=post, speaker=spk)["mu"][0]
     return mu.numpy().astype(np.float32)
@@ -94,7 +94,30 @@ def extract_controls_from_annotation(ann):
     return ctl
 
 
-def load_opensinger_pairs(limit=None):
+def load_s2_blacklist():
+    """Load blacklisted (corpus, uid) pairs from the S2 alignment audit.
+    Format per line: '<corpus>/<uid>.wav'. Returns a set of (corpus, uid).
+    """
+    path = os.path.join(BASE, "data_pipeline", "s2_alignment_blacklist.txt")
+    if not os.path.exists(path):
+        print("[M6B] s2_alignment_blacklist.txt not found — loading ALL pairs "
+              "(only valid if the S2 audit has not been run yet)")
+        return set()
+    bl = set()
+    with open(path, encoding="utf-8") as f:
+        for ln in f:
+            ln = ln.strip()
+            if not ln:
+                continue
+            p = ln.replace("\\", "/")
+            corpus = os.path.dirname(p) or "unknown"
+            uid = os.path.splitext(os.path.basename(p))[0]
+            bl.add((corpus, uid))
+    print(f"[M6B] S2 blacklist loaded: {len(bl)} pairs excluded from loading")
+    return bl
+
+
+def load_opensinger_pairs(limit=None, blacklist=None, m5=None):
     """Load OpenSinger pairs from data02_out_opensinger."""
     ann_dir = os.path.join(BASE, "data_pipeline", "data02_out_opensinger", "ann")
     if not os.path.exists(ann_dir):
@@ -102,6 +125,10 @@ def load_opensinger_pairs(limit=None):
         return []
     
     ann_files = sorted(glob.glob(os.path.join(ann_dir, "*.json")))
+    if blacklist:
+        ann_files = [af for af in ann_files
+                     if ("opensinger", os.path.splitext(os.path.basename(af))[0])
+                     not in blacklist]
     if limit:
         ann_files = ann_files[:limit]
     
@@ -143,7 +170,7 @@ def load_opensinger_pairs(limit=None):
             y_d, y16, ctl = y_d[:N], y16[:N], ctl[:T]
             
             gender = ann.get("gender", "man")
-            zbio = m5_zbio(None, ctl, gender=gender)
+            zbio = m5_zbio(m5, ctl, gender=gender)
             band_t = band_targets(y16 - y_d)
             
             items.append({
@@ -162,7 +189,7 @@ def load_opensinger_pairs(limit=None):
     return items
 
 
-def load_opencpop_pairs(limit=None):
+def load_opencpop_pairs(limit=None, blacklist=None, m5=None):
     """Load OpenCPOP pairs from data02_out (original Track B shard)."""
     ann_dir = os.path.join(BASE, "data_pipeline", "data02_out", "ann")
     if not os.path.exists(ann_dir):
@@ -170,6 +197,10 @@ def load_opencpop_pairs(limit=None):
         return []
     
     ann_files = sorted(glob.glob(os.path.join(ann_dir, "*.json")))
+    if blacklist:
+        ann_files = [af for af in ann_files
+                     if ("opencpop", os.path.splitext(os.path.basename(af))[0])
+                     not in blacklist]
     if limit:
         ann_files = ann_files[:limit]
     
@@ -209,7 +240,7 @@ def load_opencpop_pairs(limit=None):
             y_d, y16, ctl = y_d[:N], y16[:N], ctl[:T]
             
             # OpenCPOP doesn't have gender; use uniform
-            zbio = m5_zbio(None, ctl, gender="man")
+            zbio = m5_zbio(m5, ctl, gender="man")
             band_t = band_targets(y16 - y_d)
             
             items.append({
@@ -230,17 +261,19 @@ def load_opencpop_pairs(limit=None):
 
 def load_all_pairs(opencpop_limit=None, opensinger_limit=None,
                    opensinger_only=False, opencpop_only=False,
-                   m5=None):
+                   m5=None, blacklist=None):
     """Load from both sources, with optional limits."""
     items = []
     if opensinger_only or not opencpop_only:
         t0 = time.time()
-        os_items = load_opensinger_pairs(limit=opensinger_limit)
+        os_items = load_opensinger_pairs(limit=opensinger_limit,
+                                         blacklist=blacklist, m5=m5)
         print(f"[M6B] OpenSinger: {len(os_items)} pairs in {time.time()-t0:.1f}s")
         items.extend(os_items)
     if opencpop_only or not opensinger_only:
         t0 = time.time()
-        oc_items = load_opencpop_pairs(limit=opencpop_limit)
+        oc_items = load_opencpop_pairs(limit=opencpop_limit,
+                                       blacklist=blacklist, m5=m5)
         print(f"[M6B] OpenCPOP: {len(oc_items)} pairs in {time.time()-t0:.1f}s")
         items.extend(oc_items)
     return items
@@ -312,12 +345,14 @@ def main():
         oc_lim = args.opencpop_limit or (args.pairs // 2)
         os_lim = args.opensinger_limit or (args.pairs // 2)
     
+    blacklist = load_s2_blacklist()
     items = load_all_pairs(
         opencpop_limit=oc_lim,
         opensinger_limit=os_lim,
         opensinger_only=args.opensinger_only,
         opencpop_only=args.opencpop_only,
         m5=m5,
+        blacklist=blacklist,
     )
     print(f"[M6B] Total: {len(items)} pairs loaded in {time.time()-t0:.1f}s")
     if not items:
