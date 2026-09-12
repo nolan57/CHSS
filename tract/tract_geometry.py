@@ -20,6 +20,39 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 N_SEG = 44
+N_NASAL = 28          # nasal branch segments (A4)
+
+
+def nasal_branch_areas(n=N_NASAL):
+    """Canonical nasal tract area profile (m^2), nostrils at index n-1.
+
+    V4.0-A4. 28 segments at the same lattice spacing dx = TRACT_LEN/44 so the
+    nasal branch is ~0.11 m long (typical adult nasal cavity / nasopharynx
+    ~10-12 cm). Control points from nasopharynx (x=0, widest) to nostrils
+    (x=1, nearly closed), informed by standard nasal-area data (Mermelstein
+    1967; Story 2002), NOT copied from any external codebase.
+    """
+    control = [(0.00, 7.20),
+               (0.18, 5.00),
+               (0.38, 2.90),          # nasal pharynx constriction
+               (0.52, 1.80),
+               (0.72, 2.20),          # nasal cavity widening
+               (0.88, 1.20),
+               (1.00, 0.60)]          # nostrils
+    return _interp_areas(control, n=n)
+
+
+def velar_nasal_vowel(vowel, nasal_weight=1.0, n=N_SEG, n_nas=N_NASAL):
+    """Nasalized vowel: oral profile + open velum gain on the nasal branch.
+
+    V4.0-A4. `nasal_weight` scales the FIRST nasal-branch segment (the velar
+    port area). weight=1.0 -> fully open velum (/ã/); 0 -> velum closed.
+    Returns dict with 'oral' (n,) and 'nasal' (n_nas,) in m^2.
+    """
+    oral = vowel_tract_areas(vowel, n=n)
+    nasal = nasal_branch_areas(n=n_nas)
+    nasal[0] = float(nasal[0]) * float(nasal_weight)   # velar port area scales
+    return {"oral": oral, "nasal": nasal}
 
 
 def _interp_areas(control, n=N_SEG):

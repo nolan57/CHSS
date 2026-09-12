@@ -92,7 +92,7 @@ class TractWaveguide(nn.Module):
 
     def __init__(self, n_seg=N_SEG, tract_len=TRACT_LEN,
                  a_glottis=A_GLOTTIS, loss_alpha=LOSS_ALPHA, r_lip=R_LIP,
-                 eps=1e-9):
+                 eps=1e-9, velum_thresh=1e-9):
         super().__init__()
         self.n_seg = n_seg
         self.tract_len = tract_len
@@ -104,6 +104,11 @@ class TractWaveguide(nn.Module):
         self.sample_rate = n_seg * C / tract_len
         self._loss = math.exp(-loss_alpha * self.dx)
         self.r_nostril = -0.95  # similar reflection to lips
+        # below this velar-port area (m^2) the nasal branch is OFF (A4):
+        # physically a closed velum detaches the nasal cavity — no coupling,
+        # no nostril radiation. Makes the 3-way junction reduce exactly to
+        # the 2-way oral scattering (A4 G1).
+        self.velum_thresh = velum_thresh
 
     def _glottal_params(self, areas):
         """Per-batch glottal boundary coefficients (differentiable)."""
@@ -177,7 +182,11 @@ class TractWaveguide(nn.Module):
                 # override the standard 2-way scattering at velum_idx
                 f_right[:, velum_idx-1] = P - p_out_plus
                 b_left[:, velum_idx-1] = P - p_in_plus
-                f_nas_0 = P - p_nas_plus
+                # closed port (A_nas below threshold): detach the nasal branch,
+                # which stays silent instead of coupling its cavity resonance
+                # through the near-zero port (A4 G1 two-way reduction).
+                nasal_open = (A_nas > self.velum_thresh).float()
+                f_nas_0 = (P - p_nas_plus) * nasal_open
                 
                 fn_j = fn[:, :-1]
                 bn_j = bn[:, 1:]
