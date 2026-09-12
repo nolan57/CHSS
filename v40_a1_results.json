@@ -1,0 +1,39 @@
+{
+  "gates": {
+    "lsd_a_db": 2.181942519021141e-05,
+    "lsd_u_db": 4.330324016689837e-05,
+    "fd_cos": 0.9988088011741638
+  },
+  "info": {
+    "formants_a_hz": [
+      678.0,
+      1642.0,
+      2467.0
+    ],
+    "formants_u_hz": [
+      273.0,
+      1158.0,
+      2879.0
+    ],
+    "uniform_modes_hz": [
+      2457,
+      491,
+      3440
+    ],
+    "batch_shape": [
+      4,
+      4096
+    ]
+  },
+  "figs": [
+    "D:\\Docs\\SS\\docs\\reports\\v40_a1_envelope_a.png",
+    "D:\\Docs\\SS\\docs\\reports\\v40_a1_envelope_u.png"
+  ],
+  "gates_all": {
+    "A1 G1 envelope LSD /a/ < 2 dB (waveguide vs resolvent)": true,
+    "A1 G1 envelope LSD /u/ < 2 dB (waveguide vs resolvent)": true,
+    "A1 G2 backprop FD-cos(analytic, numeric) >= 0.95": true
+  },
+  "n_gate_pass": 3,
+  "n_gate_fail": 0
+}

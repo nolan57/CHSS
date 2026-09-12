@@ -1,0 +1,26 @@
+{
+  "gates": {
+    "c2_continuity": true,
+    "expressiveness": true
+  },
+  "info": {
+    "fit": {
+      "a": {
+        "mse": 1.2851367192645569e-10,
+        "rel_err": 0.024605469778180122
+      },
+      "u": {
+        "mse": 2.583661583288599e-11,
+        "rel_err": 0.014282790012657642
+      }
+    }
+  },
+  "figs": [
+    "D:\\Docs\\SS\\docs\\reports\\v40_a2_fit_a.png",
+    "D:\\Docs\\SS\\docs\\reports\\v40_a2_fit_u.png"
+  ],
+  "gates_all": {
+    "A2 G1 C2-continuity (no profile kinks)": true,
+    "A2 G2 70 DOF reproduce v6 F1-F3 sweep range (via vowel fit)": true
+  }
+}
