@@ -1,3 +1,6 @@
+# Root out CRLF for shell entry points (Windows checkout / transfer hygiene).
+# Always invoked as:  bash run_autodl_setup.sh
+*.sh text eol=lf
 data_pipeline/s2_failure_review.html filter=lfs diff=lfs merge=lfs -text
 data_pipeline/s2_alignment_report.json filter=lfs diff=lfs merge=lfs -text
 data_pipeline/measured_corpus.npz filter=lfs diff=lfs merge=lfs -text
