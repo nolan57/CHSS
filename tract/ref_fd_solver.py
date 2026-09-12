@@ -90,8 +90,8 @@ def reference_tract_transfer(areas_m2, f_hz):
     w = 2.0 * np.pi * f / SR_LATTICE              # normalized angular frequency
     e_jw = np.exp(1j * w)
     M = e_jw[:, None, None] * np.eye(n)[None, :, :] - A[None, :, :]
-    Bb = np.broadcast_to(B, (len(f), n))
-    x = np.linalg.solve(M, Bb)
+    Bb = np.broadcast_to(B[None, :, None], (len(f), n, 1))   # (F, n, 1) for batched solve
+    x = np.linalg.solve(M, Bb)[..., 0]
     return x @ c_out
 
 

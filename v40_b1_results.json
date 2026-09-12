@@ -1,0 +1,112 @@
+{
+  "gates": {
+    "G1_forbidden_leak_cents": 0.0,
+    "G2_tension_f2_corr": 0.994886350582172,
+    "G2_larynx_centroid_corr": -0.9999452723851947
+  },
+  "info": {
+    "e2e_render_peak": 2.05826735496521,
+    "base_formants": {
+      "F1": 678.0,
+      "F2": 1664.0
+    },
+    "sweeps": {
+      "f0": {
+        "range": [
+          140.0,
+          260.0
+        ],
+        "max_abs_f2_shift_cents": 0.0
+      },
+      "airflow": {
+        "range": [
+          0.1,
+          0.9
+        ],
+        "max_abs_f2_shift_cents": 0.0
+      },
+      "omega": {
+        "range": [
+          0.1,
+          0.9
+        ],
+        "max_abs_f2_shift_cents": 0.0
+      },
+      "attack": {
+        "range": [
+          0.1,
+          0.9
+        ],
+        "max_abs_f2_shift_cents": 0.0
+      }
+    },
+    "jacobian": {
+      "row_norms": {
+        "f0": 0.0,
+        "tension": 0.00023419203353114426,
+        "airflow": 0.0,
+        "larynx": 2.543109893798828,
+        "omega": 0.0,
+        "attack": 0.0
+      },
+      "leak": 0.0
+    },
+    "tension_f2": {
+      "tensions": [
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6,
+        0.7000000000000001,
+        0.8,
+        0.9
+      ],
+      "f2s": [
+        1668.0,
+        1672.0,
+        1674.0,
+        1678.0,
+        1680.0,
+        1684.0,
+        1686.0,
+        1688.0,
+        1690.0
+      ]
+    },
+    "larynx_centroid": {
+      "larynx": [
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6,
+        0.7000000000000001,
+        0.8,
+        0.9
+      ],
+      "centroid": [
+        1218.7256499577134,
+        1218.3552084863652,
+        1217.9812973846776,
+        1217.60387207428,
+        1217.2228462928435,
+        1216.838310463212,
+        1216.450264164089,
+        1216.0586636299656,
+        1215.6635006567215
+      ]
+    }
+  },
+  "gates_all": {
+    "G1 forbidden controls (airflow/omega/attack/f0) -> F2 shift < 5 cents": true,
+    "G1 geometry identical (cp == cp_base) for forbidden controls": true,
+    "G1 masked Z dims frozen (~0 head columns) -> zero geometry delta": true,
+    "G1 analytic Jacobian leak L = mean((1-A_bio).J)^2 <= 1e-30": true,
+    "G2 tension -> F2 monotone response (corr >= 0.7, Spearman >= 0.95)": true,
+    "G2 larynx -> spectral centroid monotone (corr >= 0.7, Spearman >= 0.95)": true,
+    "G2 end-to-end time-domain render finite (1 s voiced)": true
+  }
+}
