@@ -20,13 +20,16 @@ Data flow:
 Usage:
   python train_m6b.py --smoke                 # quick check
   python train_m6b.py --pairs 256 --steps 1200  # full training
-  python train_m6b.py --opensinger-only       # OpenSinger only
-  python train_m6b.py --opencpop-only         # OpenCPOP only
+  python train_m6b.py --gan                   # M6.0-B adversarial (B-stage) training
+  python train_m6b.py --gan --warm-start checkpoints/m6b_final.pth  # B-stage from regression ckpt
+  python train_m6b.py --gan --tensorboard-dir runs/m6b_gan --ckpt-every 5000 --sample-every 1000
 """
 import argparse
 import glob
 import json
 import os
+import pickle
+import shutil
 import sys
 import time
 from math import gcd
@@ -43,9 +46,12 @@ sys.path.insert(0, os.path.join(BASE, "data_pipeline"))
 from m6_resnet import (ResidualRenderer, stft_loss, band_targets,
                        band_separation_loss, BANDS, BRANCH_NAMES, SR)
 from data02_singing import score_f0_track, extract_controls_v0
-from bio_latent import BioLatentVAE
+from bio_latent import BioLatentVAE, Z_DIM
+from m6_discriminator import M6Discriminator, discriminator_loss
 
 SEG_FRAMES = 100  # 1 s segments @ 100 fps
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def load_m5():
@@ -282,13 +288,13 @@ def load_all_pairs(opencpop_limit=None, opensinger_limit=None,
 def batch_sample(items, B, rng):
     """Sample B random segments from the items pool."""
     ys_d, ys_r, zs, cs, bs = [], [], [], [], []
-    for _ in range(B):
+    while len(ys_d) < B:
         it = items[rng.randint(len(items))]
         T = it["T"]
-        if T <= SEG_FRAMES:
-            f0 = 0
-        else:
-            f0 = rng.randint(0, T - SEG_FRAMES + 1)
+        if T < SEG_FRAMES:
+            # Too short to form a full SEG_FRAMES window; skip.
+            continue
+        f0 = rng.randint(0, T - SEG_FRAMES + 1)
         s, e = f0 * 160, (f0 + SEG_FRAMES) * 160
         ys_d.append(it["y_dss"][s:e])
         ys_r.append(it["y_real"][s:e])
@@ -306,7 +312,8 @@ def main():
     ap.add_argument("--pairs", type=int, default=256,
                     help="Total pairs to load (split across sources)")
     ap.add_argument("--steps", type=int, default=1200)
-    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--batch", type=int, default=32,
+                    help="Batch size (AutoDL RTX 4090 24G: 32 fits fp32)")
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--channels", type=int, default=48)
     ap.add_argument("--bandsep-w", type=float, default=0.5)
@@ -321,12 +328,47 @@ def main():
     ap.add_argument("--opencpop-limit", type=int, default=None,
                     help="Limit OpenCPOP pairs")
     ap.add_argument("--out-prefix", type=str, default="m6b")
+    ap.add_argument("--gan", action="store_true",
+                    help="M6.0-B adversarial training (Generator + M6Discriminator)")
+    ap.add_argument("--warm-start", type=str, default=None,
+                    help="Path to a generator .pth to initialize from (e.g. the "
+                         "Stage-A/regression ckpt checkpoints/m6b_final.pth)")
+    ap.add_argument("--d-lr", type=float, default=1e-4,
+                    help="Discriminator Adam learning rate")
+    ap.add_argument("--adv-w", type=float, default=1.0,
+                    help="Weight of the generator adversarial loss")
+    ap.add_argument("--wgan-gp", action="store_true",
+                    help="Enable WGAN-GP gradient penalty (second-order autograd; "
+                         "CUDA recommended). Default uses spectral-norm-only path.")
+    ap.add_argument("--lambda-gp", type=float, default=10.0)
+    ap.add_argument("--d-steps", type=int, default=1,
+                    help="Discriminator outer updates per generator step")
+    ap.add_argument("--cache-pairs", type=str, default=None,
+                    help="Path to a dumped pairs cache. If it exists it is "
+                         "loaded in minutes, skipping the ~3 h wav/Zbio rebuild; "
+                         "otherwise the freshly loaded pairs are dumped there "
+                         "(one-time cost, ~17 GiB — data disk must have room). "
+                         "Keep args consistent between runs.")
+    ap.add_argument("--tensorboard-dir", type=str, default=None,
+                    help="TensorBoard log directory (e.g. runs/m6b_gan). "
+                         "Loss/accuracy scalars are written each report step.")
+    ap.add_argument("--ckpt-every", type=int, default=5000,
+                    help="Save an intermediate {prefix}_stepNNNNNN.pth every N steps")
+    ap.add_argument("--sample-every", type=int, default=1000,
+                    help="Write sample wavs (real/dsp/gan) to {prefix}_samples/ "
+                         "every N steps")
     args = ap.parse_args()
     if args.smoke:
         args.pairs, args.steps = 8, 20
     if args.opensinger_only and args.opencpop_only:
         print("[ERROR] Cannot specify both --opensinger-only and --opencpop-only")
         sys.exit(1)
+
+    torch.set_num_threads(min(16, os.cpu_count() or 16))
+    if torch.cuda.is_available():
+        torch.backends.cudnn.benchmark = True
+    print(f"[M6B] CPU threads: {torch.get_num_threads()} "
+          f"(AutoDL 16-core)", flush=True)
 
     torch.manual_seed(args.seed)
     rng = np.random.RandomState(args.seed)
@@ -346,15 +388,38 @@ def main():
         os_lim = args.opensinger_limit or (args.pairs // 2)
     
     blacklist = load_s2_blacklist()
-    items = load_all_pairs(
-        opencpop_limit=oc_lim,
-        opensinger_limit=os_lim,
-        opensinger_only=args.opensinger_only,
-        opencpop_only=args.opencpop_only,
-        m5=m5,
-        blacklist=blacklist,
-    )
-    print(f"[M6B] Total: {len(items)} pairs loaded in {time.time()-t0:.1f}s")
+    items = None
+    if args.cache_pairs and os.path.exists(args.cache_pairs):
+        t1 = time.time()
+        with open(args.cache_pairs, "rb") as f:
+            items = pickle.load(f)
+        print(f"[M6B] Loaded {len(items)} pairs from cache in "
+              f"{time.time()-t1:.1f}s", flush=True)
+    if items is None:
+        items = load_all_pairs(
+            opencpop_limit=oc_lim,
+            opensinger_limit=os_lim,
+            opensinger_only=args.opensinger_only,
+            opencpop_only=args.opencpop_only,
+            m5=m5,
+            blacklist=blacklist,
+        )
+        print(f"[M6B] Total: {len(items)} pairs loaded in {time.time()-t0:.1f}s")
+        if args.cache_pairs:
+            need = sum(a.nbytes if hasattr(a, "nbytes") else len(a) * 8
+                       for it in items for a in it.values()) + (2 << 30)
+            cdir = os.path.dirname(os.path.abspath(args.cache_pairs))
+            free = shutil.disk_usage(cdir)[2] if os.path.exists(cdir) else 0
+            if free > need:
+                t1 = time.time()
+                with open(args.cache_pairs, "wb") as f:
+                    pickle.dump(items, f)
+                sz = os.path.getsize(args.cache_pairs) / (1 << 30)
+                print(f"[M6B] Dumped pairs cache -> {args.cache_pairs} "
+                      f"({sz:.1f} GiB, {time.time()-t1:.1f}s)", flush=True)
+            else:
+                print(f"[WARN] skip cache dump: needs ~{need/(1<<30):.1f} GiB, "
+                      f"only {free/(1<<30):.1f} GiB free on data disk", flush=True)
     if not items:
         print("[ERROR] No pairs loaded. Check data paths.")
         sys.exit(1)
@@ -365,17 +430,71 @@ def main():
         src_counts[it["source"]] = src_counts.get(it["source"], 0) + 1
     print(f"[M6B] Source breakdown: {src_counts}")
 
-    model = ResidualRenderer(channels=args.channels)
+    model = ResidualRenderer(channels=args.channels).to(DEVICE)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+
+    if args.warm_start:
+        ws = torch.load(args.warm_start, map_location=DEVICE, weights_only=False)
+        ws_keys = set(ws["model"].keys())
+        m_keys = set(model.state_dict().keys())
+        missing = m_keys - ws_keys
+        extra = ws_keys - m_keys
+        if missing:
+            print(f"[M6B] WARM-START: {len(missing)} missing keys ignored: "
+                  f"{sorted(missing)[:5]}...")
+        if extra:
+            print(f"[M6B] WARM-START: {len(extra)} extra ckpt keys ignored: "
+                  f"{sorted(extra)[:5]}...")
+        model.load_state_dict(ws["model"], strict=False)
+        print(f"[M6B] Warm-started generator from {args.warm_start}")
+
+    D = None
+    opt_d = None
+    if args.gan:
+        D = M6Discriminator(z_dim=Z_DIM).to(DEVICE)
+        opt_d = torch.optim.Adam(D.parameters(), lr=args.d_lr)
+        print(f"[M6B] GAN enabled: D params={sum(p.numel() for p in D.parameters()):,} "
+              f"wgan_gp={args.wgan_gp} lambda_gp={args.lambda_gp} adv_w={args.adv_w}",
+              flush=True)
+
     log = []
-    
+
+    tb = None
+    if args.tensorboard_dir:
+        try:
+            from torch.utils.tensorboard import SummaryWriter
+            tb = SummaryWriter(logdir=args.tensorboard_dir)
+            print(f"[M6B] TensorBoard logdir: {args.tensorboard_dir}",
+                  flush=True)
+        except Exception as e:
+            print(f"[WARN] TensorBoard unavailable: {e}", flush=True)
+    sample_dir = os.path.join(BASE, f"{args.out_prefix}_samples")
+
+    print(f"[M6B] Device: {DEVICE}", flush=True)
     print(f"[M6B] Training: steps={args.steps} batch={args.batch} "
           f"channels={args.channels}", flush=True)
     
     for step in range(args.steps):
         y_d, y_r, z, c, b = batch_sample(items, args.batch, rng)
+        y_d, y_r = y_d.to(DEVICE), y_r.to(DEVICE)
+        z, c, b = z.to(DEVICE), c.to(DEVICE), b.to(DEVICE)
+        zc = z.mean(dim=1)
+
+        if D is not None:
+            with torch.no_grad():
+                fk_det = model(y_d, z, c)["y_final"]
+            for _ in range(args.d_steps):
+                opt_d.zero_grad()
+                d_loss, _ = discriminator_loss(
+                    D, y_r, fk_det, zc, use_hinge=True,
+                    gradient_penalty=args.wgan_gp, lambda_gp=args.lambda_gp)
+                d_loss.backward()
+                opt_d.step()
+            for p in D.parameters():
+                p.requires_grad_(False)
+
         out = model(y_d, z, c)
-        
+
         l_time = (out["y_final"] - y_r).abs().mean()
         l_stft = stft_loss(out["y_final"], y_r)
         l_branch = sum((br - b[:, i:i + 1]).abs().mean()
@@ -383,22 +502,42 @@ def main():
         l_band = band_separation_loss(out["branches"])
         loss = (l_time + 0.5 * l_stft + 0.5 * l_branch
                 + args.bandsep_w * l_band)
-        
+
+        g_adv = None
+        if D is not None:
+            g_adv = -D(out["y_final"], zc).mean()
+
         opt.zero_grad()
-        loss.backward()
+        total = loss if g_adv is None else loss + args.adv_w * g_adv
+        total.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
-        
+        if D is not None:
+            for p in D.parameters():
+                p.requires_grad_(True)
+
         if step % 50 == 0 or step == args.steps - 1:
             res_rms = float((y_r - y_d).pow(2).mean().sqrt())
             dy_rms = float(out["dy"].detach().pow(2).mean().sqrt())
+            gan_str = ""
+            acc = None
+            if D is not None:
+                with torch.no_grad():
+                    dlr = D(y_r, zc)
+                    dlf = D(out["y_final"].detach(), zc)
+                acc = float(((dlr > 0).float().mean()
+                             + (dlf < 0).float().mean()) / 2.0)
+                gan_str = (f" dloss={float(d_loss.detach()):.4f} "
+                           f"g_adv={float(g_adv.detach()):.4f} "
+                           f"d_acc={acc:.3f}")
             print(f"[M6B {step:5d}] time={float(l_time.detach()):.5f} "
                   f"stft={float(l_stft.detach()):.4f} "
                   f"branch={float(l_branch.detach()):.5f} "
                   f"band={float(l_band.detach()):.3f} "
                   f"alpha={float(out['alpha'].detach()):.3f} "
-                  f"|dy|/|res|={dy_rms / (res_rms + 1e-9):.3f}", flush=True)
-            log.append({
+                  f"|dy|/|res|={dy_rms / (res_rms + 1e-9):.3f}"
+                  f"{gan_str}", flush=True)
+            entry = {
                 "step": step,
                 "time": float(l_time.detach()),
                 "stft": float(l_stft.detach()),
@@ -407,11 +546,64 @@ def main():
                 "alpha": float(out["alpha"].detach()),
                 "dy_over_res": dy_rms / (res_rms + 1e-9),
                 "source_counts": dict(src_counts),
-            })
+            }
+            if D is not None:
+                entry.update({
+                    "d_loss": float(d_loss.detach()),
+                    "g_adv": float(g_adv.detach()),
+                    "d_acc": acc,
+                })
+            log.append(entry)
+
+            if tb is not None:
+                for k, v in entry.items():
+                    if isinstance(v, (int, float)):
+                        tb.add_scalar(f"train/{k}", v, step)
+                tb.flush()
+
+            if not torch.isfinite(loss) or (D is not None
+                                            and not torch.isfinite(d_loss)):
+                print(f"[M6B] ABORT: non-finite loss at step {step}")
+                break
+            if acc is not None and acc < 0.60 and step % 500 < 50:
+                print(f"[M6B] WARN: d_acc={acc:.3f} < 0.60 at step {step} — "
+                      f"anti-shortcut gate M6.0-08.5 requires d_acc > 0.60",
+                      flush=True)
+
+        if args.sample_every and step > 0 and (
+                step % args.sample_every == 0 and step != args.steps - 1):
+            os.makedirs(sample_dir, exist_ok=True)
+            for i in range(min(3, y_r.shape[0])):
+                for tag, arr in (("real", y_r[i, 0]),
+                                 ("dsp", y_d[i, 0]),
+                                 ("gan", out["y_final"][i, 0])):
+                    x = arr.detach().float().cpu().numpy()
+                    x = x / (np.abs(x).max() + 1e-9) * 0.9
+                    wavfile.write(
+                        os.path.join(sample_dir, f"step{step:06d}_s{i}_{tag}.wav"),
+                        SR, (x * 32767).astype(np.int16))
+            print(f"[M6B] samples -> {sample_dir}/step{step:06d}_s0..2_*.wav",
+                  flush=True)
+
+        if args.ckpt_every and step > 0 and (
+                step % args.ckpt_every == 0 and step != args.steps - 1):
+            ici = os.path.join(BASE, "checkpoints",
+                               f"{args.out_prefix}_step{step:06d}.pth")
+            torch.save({
+                "model": {k: v.cpu() for k, v in model.state_dict().items()},
+                "step": step,
+                "args": vars(args),
+                "bands": BANDS,
+                "branch_names": BRANCH_NAMES,
+                "m5_ckpt": "checkpoints/bio_latent_final.pth",
+                "sources": list(src_counts.keys()),
+                "n_pairs": len(items),
+            }, ici)
+            print(f"[M6B] saved intermediate {ici}", flush=True)
 
     ckpt = os.path.join(BASE, "checkpoints", f"{args.out_prefix}_final.pth")
     torch.save({
-        "model": model.state_dict(),
+        "model": {k: v.cpu() for k, v in model.state_dict().items()},
         "args": vars(args),
         "bands": BANDS,
         "branch_names": BRANCH_NAMES,
@@ -422,6 +614,8 @@ def main():
     with open(os.path.join(BASE, f"{args.out_prefix}_train_log.json"),
               "w", encoding="utf-8") as f:
         json.dump(log, f, indent=1)
+    if tb is not None:
+        tb.close()
     print(f"[M6B] saved {ckpt}")
     print(f"[M6B] Total time: {time.time()-t0:.1f}s")
 
