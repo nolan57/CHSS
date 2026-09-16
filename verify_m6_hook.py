@@ -22,7 +22,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
 from m6_resnet import (ResidualRenderer, BANDS, BRANCH_NAMES, SR,
-                       Z_DIM, CONTROL_DIM)
+                       Z_DIM, CONTROL_DIM, ALPHA_MAX)
 
 PASS, FAIL = [], []
 RESULTS = []
@@ -53,7 +53,7 @@ def main():
     model.load_state_dict(ck["model"])
     model.eval()
     print(f"[verify] loaded m6_final.pth (trained {ck['args']['steps']} steps, "
-          f"alpha={float(torch.nn.functional.softplus(model.alpha_raw).detach()):.3f})")
+          f"alpha={float(ALPHA_MAX * torch.sigmoid(model.alpha_raw).detach()):.3f})")
 
     torch.manual_seed(0)
     N = 16000
@@ -132,8 +132,8 @@ def main():
 
     payload = {"results": RESULTS, "band_fractions": means,
                "cond_rel_diff": rel,
-               "alpha": float(torch.nn.functional.softplus(
-                   model.alpha_raw).detach())}
+               "alpha": float(ALPHA_MAX * torch.sigmoid(
+                   model.alpha_raw).detach()), "alpha_max": ALPHA_MAX}
     with open(os.path.join(BASE, "m6_hook_verify.json"), "w",
               encoding="utf-8") as f:
         json.dump(payload, f, indent=1)

@@ -1,0 +1,80 @@
+{
+ "verifier": "verify_v40_c2_tract_calibration.py",
+ "component": "V4.0-C2",
+ "version": "1.0",
+ "date": "2026-09-14 19:03:05",
+ "tests": [
+  {
+   "id": "C2_T1_taxonomy",
+   "pass": true,
+   "detail": "canonical template pairwise LSD (min)=6.50 (need>=4, max pair 9.38); classes(train,hold)={'a': (183, 176), 'i': (2078, 1481), 'u': (1131, 812)}"
+  },
+  {
+   "id": "C2_T2_baseline_sanity",
+   "pass": true,
+   "detail": "area-fit rel err {'a': 0.09602512419223785, 'i': 0.0922749936580658, 'u': 0.15450531244277954} (B-spline smoothing expected <20%); uncalibrated train LSD {'a': 6.81860690771509, 'i': 7.714370918748414, 'u': 7.785558073685961}"
+  },
+  {
+   "id": "C2_T3_calibration",
+   "pass": true,
+   "detail": "train-ref LSD base->cal {'a': 6.81860690771509, 'i': 7.714370918748414, 'u': 7.785558073685961} -> {'a': 2.9104502004006116, 'i': 2.6867079888603493, 'u': 4.142975701404881}"
+  },
+  {
+   "id": "C2_T4_heldout_gain",
+   "pass": true,
+   "detail": "held-out mean LSD base->cal {'a': 11.539164130335882, 'i': 11.54395059428749, 'u': 11.446384754154828} -> {'a': 9.50903102497577, 'i': 8.587284875911013, 'u': 9.141706546440435}, improvement {'a': 2.030133105360113, 'i': 2.9566657183764757, 'u': 2.3046782077143924}; need >= 2 dB every vowel"
+  },
+  {
+   "id": "C2_T5_determinism",
+   "pass": true,
+   "detail": "two full calibration passes bit-identical=True, finite"
+  }
+ ],
+ "gates": {
+  "C2_T1_taxonomy": true,
+  "C2_T2_baseline_sanity": true,
+  "C2_T3_calibration": true,
+  "C2_T4_heldout_gain": true,
+  "C2_T5_determinism": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 5,
+  "of": 5,
+  "elapsed_s": 11070.5,
+  "window_counts": {
+   "a": [
+    183,
+    176
+   ],
+   "i": [
+    2078,
+    1481
+   ],
+   "u": [
+    1131,
+    812
+   ]
+  },
+  "window_total": 5861,
+  "baseline_heldout_lsd": {
+   "a": 11.539164130335882,
+   "i": 11.54395059428749,
+   "u": 11.446384754154828
+  },
+  "calibrated_heldout_lsd": {
+   "a": 9.50903102497577,
+   "i": 8.587284875911013,
+   "u": 9.141706546440435
+  },
+  "heldout_improvement_dB": {
+   "a": 2.030133105360113,
+   "i": 2.9566657183764757,
+   "u": 2.3046782077143924
+  }
+ },
+ "info": {
+  "scope_note": "AVID speech corpus not present locally; real targets are OpenSinger real sustained-vowel nuclei. Acoustic taxonomy assigns each window to the nearest canonical transfer-envelope template (band-normalised LSD, the same metric as the calibration loss); peak-picking on 0.12 s windows proved unreliable (spurious F1/F2). Impulse-transfer envelopes (lattice delta -> mouth pressure) are used in the differentiable training path to avoid the costly LF-source autograd at ~86 kHz; band-normalised LSD is gain-invariant. Run E2: max_utts=1000, pure LSD for all vowels at 450 steps. Run E showed /a/ (2.03) and /u/ (2.30) held-out gains pass once coverage was sufficient; /i/ (0.45) was blocked by the formant term dominating the loss at the large pool (step-0 46.5) and steering best_cp away from the LSD-optimal solution. Ceiling analysis: class-median envelope vs windows = 9.06/8.23/8.14 dB (max gain 2.35/3.26/3.28); pure LSD is expected to capture the /i/ headroom."
+ },
+ "artifact": "v40_c2_results.json"
+}

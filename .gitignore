@@ -22,3 +22,23 @@ evaluation_cache/
 # chain referenced by docs/ and PROJECT_ARTIFACT_INDEX.md.
 data_pipeline/style_labels/opensinger_labels.json
 data_pipeline/cpp_test_output.json
+
+# V4.0/V4.1 corpus renders (5.7 GB / 41 GB) — registered in
+# PROJECT_ARTIFACT_INDEX.md, NOT in git (re-renderable via data03_v40_waveguide_corpus.py
+# / data03_v41_band_targets.py). Gate manifests ARE committed (gitignore exceptions).
+data_pipeline/data03_v40_out/
+!data_pipeline/data03_v40_out/
+data_pipeline/data03_v40_out/*
+!data_pipeline/data03_v40_out/manifests/
+data_pipeline/data03_v40_out/manifests/batch_v40.json
+!data_pipeline/data03_v40_out/manifests/gate.json
+!data_pipeline/data03_v40_out/manifests/errors.json
+data_pipeline/data03_v41_band/
+!data_pipeline/data03_v41_band/
+data_pipeline/data03_v41_band/*
+!data_pipeline/data03_v41_band/gate.json
+!data_pipeline/data03_v41_band/v41_band_targets_report.json
+
+# v4.1 trainer run checkpoints (> 1 MB policy cap) — registered in the artifact
+# index; the gate evidence (train_m6_flow_smoke.json / m6flow_train_log.json) is committed.
+checkpoints/m6flow_*.pth

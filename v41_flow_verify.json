@@ -1,0 +1,85 @@
+{
+ "results": [
+  {
+   "name": "T1 A12 \u03b1 = \u03b1_max\u00b7sigmoid \u2208 [0, 0.3] for \u00b1\u221e/finite raw",
+   "pass": true,
+   "detail": "-1000000000.0:0.0000 -5.0:0.0020 -0.7:0.0995 0.0:0.1500 3.0:0.2858 5.0:0.2980 1000000000.0:0.3000"
+  },
+  {
+   "name": "T2 A17 equal seed -> bit-identical y_final",
+   "pass": true,
+   "detail": "max abs diff=0.00e+00"
+  },
+  {
+   "name": "T2 A17 different seed -> different sample",
+   "pass": true,
+   "detail": "max abs diff=6.38e-01"
+  },
+  {
+   "name": "T2 A17 seed draw leaves global torch RNG untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T2 A17 seed=None -> fresh entropy draw",
+   "pass": true,
+   "detail": "max abs diff=5.67e-01"
+  },
+  {
+   "name": "T3 8-step Euler + midpoint finite, aligned dims",
+   "pass": true,
+   "detail": "euler |\u0394y|=0.811 mid 0.811"
+  },
+  {
+   "name": "T3 two schemes approximate the same field (rel diff < 0.5)",
+   "pass": true,
+   "detail": "rel=0.000"
+  },
+  {
+   "name": "T3 residual bounded by A12 at synthesis (\u03b1\u00b7|\u0394y| \u2264 2\u00d7 y_dsp peak)",
+   "pass": true,
+   "detail": "\u03b1\u00b7max|\u0394y|=0.432 y_dsp peak=0.414"
+  },
+  {
+   "name": "T4 conditional-flow-matching loss finite + backward reaches all",
+   "pass": true,
+   "detail": "fm=1.0089 band=0.7713 phys=0.7666 dead: none"
+  },
+  {
+   "name": "T6 per-band conditioning runs + backward reaches gates",
+   "pass": true,
+   "detail": "|y_final|=0.113 fm=0.9924 dead: none"
+  },
+  {
+   "name": "T7 perceptual loss no-op without weights (=0.0, no crash)",
+   "pass": true,
+   "detail": "loss=0.0 available=False"
+  },
+  {
+   "name": "T7 mock embedder alignment: cosine\u22600 and identical=0",
+   "pass": true,
+   "detail": "diff-cos=2.0000 same-cos=-0.0000"
+  },
+  {
+   "name": "T7 perceptual loss finite + backward reaches renderer",
+   "pass": true,
+   "detail": "perc=2.0000 fm=1.0111 dead: none"
+  },
+  {
+   "name": "T5 samples 1s audio in-process (duration recorded, CPU==unoptimized)",
+   "pass": true,
+   "detail": "mean 871.8 ms/1s audio, RTF~0.872 (CPU)"
+  }
+ ],
+ "alpha_vals": {
+  "-1000000000.0": 0.0,
+  "-5.0": 0.002007855335250497,
+  "-0.7": 0.09954367578029633,
+  "0.0": 0.15000000596046448,
+  "3.0": 0.28577226400375366,
+  "5.0": 0.29799216985702515,
+  "1000000000.0": 0.30000001192092896
+ },
+ "rtf_cpu": 0.8718343000024712,
+ "mode": "v4.1 flow-matching M6 smoke"
+}

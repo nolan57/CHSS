@@ -1,0 +1,125 @@
+{
+ "title": "AVID 19-speaker EGG bio-state corpus (V4.2-B2 / V4-DATA-4)",
+ "date": "2026-09-15",
+ "version": "v1.0",
+ "speakers": 19,
+ "sequences": 152,
+ "frames": 1000,
+ "fps": 100,
+ "win_s": 10.0,
+ "start_offset_s": 30.0,
+ "held_out": [
+  "14",
+  "19",
+  "9"
+ ],
+ "output": "measured_corpus_v42.npz",
+ "sha256_16": "7ab970d878a01eed",
+ "sanity_gates": {
+  "19 speakers represented": true,
+  "CQ mean in [0.20, 0.85]": true,
+  "collision in (0, 1]": true,
+  "turbulence in (0, 1]": true,
+  "F0 medians within [60, 400] Hz": true,
+  "male median F0 < female median F0": true
+ },
+ "evidence": "REAL (physiological), ladder L3",
+ "source_code": "data02_avid_egg.py",
+ "raw_library": [
+  [
+   "1",
+   "1.npz",
+   127837
+  ],
+  [
+   "9",
+   "9.npz",
+   112989
+  ],
+  [
+   "10",
+   "10.npz",
+   84537
+  ],
+  [
+   "11",
+   "11.npz",
+   104588
+  ],
+  [
+   "12",
+   "12.npz",
+   124981
+  ],
+  [
+   "13",
+   "13.npz",
+   106362
+  ],
+  [
+   "14",
+   "14.npz",
+   79758
+  ],
+  [
+   "15",
+   "15.npz",
+   85965
+  ],
+  [
+   "16",
+   "16.npz",
+   86636
+  ],
+  [
+   "17",
+   "17.npz",
+   57962
+  ],
+  [
+   "19",
+   "19.npz",
+   84818
+  ],
+  [
+   "20",
+   "20.npz",
+   130755
+  ],
+  [
+   "23",
+   "23.npz",
+   53389
+  ],
+  [
+   "24",
+   "24.npz",
+   142962
+  ],
+  [
+   "25",
+   "25.npz",
+   113400
+  ],
+  [
+   "26",
+   "26.npz",
+   103355
+  ],
+  [
+   "29",
+   "29.npz",
+   84909
+  ],
+  [
+   "31",
+   "31.npz",
+   73693
+  ],
+  [
+   "33",
+   "33.npz",
+   141514
+  ]
+ ]
+}

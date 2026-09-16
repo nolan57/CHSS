@@ -1,0 +1,42 @@
+{
+ "date": "2026-09-15 21:57:47",
+ "battery": "V4.1-A2/V4-DATA-1 flow-target store + loader",
+ "results": [
+  {
+   "name": "T1 pipeline gate echo",
+   "pass": true,
+   "detail": "pairs=41610 inband medians={'opensinger': {'R_timing': 0.9732404696901681, 'R_periodicity': 0.9916235640200576, 'R_resonance': 0.9504840495446124, 'R_noise': 0.9274227455669356}, 'opencpop': {'R_timing': 0.9750892633646412, 'R_periodicity': 0.9827532050435308, 'R_resonance': 0.961831406575169, 'R_noise': 0.9362534560186285}}"
+  },
+  {
+   "name": "T2 store integrity",
+   "pass": true,
+   "detail": {
+    "opensinger": "checked=60 bad=0",
+    "opencpop": "checked=60 bad=0"
+   }
+  },
+  {
+   "name": "T3 target determinism (recompute vs store)",
+   "pass": true,
+   "detail": [
+    "opensinger/0_一如年少模样_0:max|Δ|=0.0e+00",
+    "opensinger/0_一如年少模样_1:max|Δ|=0.0e+00",
+    "opencpop/acesinger_10_2044001628:max|Δ|=0.0e+00",
+    "opencpop/acesinger_10_2044001629:max|Δ|=0.0e+00"
+   ]
+  },
+  {
+   "name": "T4 loader seeded determinism + contract",
+   "pass": true,
+   "detail": "ident=True shapes=(4,4,16000)"
+  },
+  {
+   "name": "T5 real-batch flow step (fm/band/phys + backward)",
+   "pass": true,
+   "detail": "fm=3.538 band=0.869 phys=0.755 α_grad=3.04e-03 vel_grad_nonzero=True"
+  }
+ ],
+ "passed": 5,
+ "total": 5,
+ "pass": true
+}

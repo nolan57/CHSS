@@ -1,0 +1,1028 @@
+nohup: ignoring input
+[M6B] CPU threads: 16 (AutoDL 16-core)
+[M6B] S2 blacklist loaded: 3982 pairs excluded from loading
+[M6B] OpenSinger: 38643 pairs in 2211.7s
+[M6B] OpenCPOP: 2967 pairs in 212.9s
+[M6B] Total: 41610 pairs loaded in 2424.6s
+[WARN] skip cache dump: needs ~69.2 GiB, only 34.4 GiB free on data disk
+[M6B] Source breakdown: {'opensinger': 38643, 'opencpop': 2967}
+[M6B] Warm-started generator from checkpoints/m6b_final.pth
+[M6B] GAN enabled: D params=227,664 wgan_gp=True lambda_gp=10.0 adv_w=1.0
+[WARN] TensorBoard unavailable: SummaryWriter.__init__() got an unexpected keyword argument 'logdir'
+[M6B] Device: cuda
+[M6B] Training: steps=60000 batch=32 channels=48
+[M6B     0] time=0.75997 stft=1.1702 branch=0.25644 band=0.077 alpha=0.971 |dy|/|res|=0.725 dloss=11.9603 g_adv=0.4097 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 0 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B    50] time=2.14559 stft=1.4721 branch=1.11036 band=0.206 alpha=0.974 |dy|/|res|=1.524 dloss=12.5598 g_adv=0.4377 d_acc=0.453
+[M6B   100] time=0.85604 stft=1.1460 branch=0.30816 band=0.112 alpha=0.973 |dy|/|res|=0.615 dloss=11.8723 g_adv=-0.5294 d_acc=0.500
+[M6B   150] time=0.92079 stft=1.2028 branch=0.32115 band=0.132 alpha=0.972 |dy|/|res|=0.522 dloss=11.9056 g_adv=-0.6882 d_acc=0.500
+[M6B   200] time=0.91081 stft=1.1724 branch=0.30788 band=0.112 alpha=0.971 |dy|/|res|=0.711 dloss=11.7478 g_adv=-0.4214 d_acc=0.500
+[M6B   250] time=1.72605 stft=1.3670 branch=0.53970 band=0.186 alpha=0.974 |dy|/|res|=1.856 dloss=12.6776 g_adv=-1.0557 d_acc=0.453
+[M6B   300] time=1.17496 stft=1.2631 branch=0.38208 band=0.129 alpha=0.977 |dy|/|res|=0.932 dloss=11.9946 g_adv=-0.3012 d_acc=0.297
+[M6B   350] time=0.98030 stft=1.1984 branch=0.33294 band=0.091 alpha=0.982 |dy|/|res|=1.096 dloss=11.6055 g_adv=-0.1381 d_acc=0.500
+[M6B   400] time=1.06655 stft=1.2545 branch=0.35338 band=0.116 alpha=0.988 |dy|/|res|=1.163 dloss=11.2712 g_adv=-0.1201 d_acc=0.531
+[M6B   450] time=3.58423 stft=1.8071 branch=1.10324 band=0.415 alpha=0.994 |dy|/|res|=3.668 dloss=12.5103 g_adv=-0.7225 d_acc=0.125
+[M6B   500] time=0.74985 stft=1.2596 branch=0.25905 band=0.097 alpha=0.991 |dy|/|res|=0.835 dloss=11.8135 g_adv=0.6536 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B   550] time=0.78652 stft=1.2059 branch=0.28484 band=0.087 alpha=0.991 |dy|/|res|=0.824 dloss=11.3571 g_adv=0.5530 d_acc=0.500
+[M6B   600] time=0.95508 stft=1.2319 branch=0.33742 band=0.105 alpha=0.995 |dy|/|res|=0.973 dloss=10.3117 g_adv=-0.0541 d_acc=0.609
+[M6B   650] time=2.17087 stft=1.5574 branch=0.77721 band=0.244 alpha=1.000 |dy|/|res|=2.201 dloss=11.8742 g_adv=-0.1538 d_acc=0.500
+[M6B   700] time=0.77169 stft=1.3312 branch=0.26580 band=0.119 alpha=0.994 |dy|/|res|=0.691 dloss=11.9823 g_adv=-0.5422 d_acc=0.500
+[M6B   750] time=0.75918 stft=1.3032 branch=0.26981 band=0.103 alpha=0.992 |dy|/|res|=0.684 dloss=11.9730 g_adv=-0.5210 d_acc=0.500
+[M6B   800] time=0.77116 stft=1.2581 branch=0.25684 band=0.087 alpha=0.990 |dy|/|res|=0.725 dloss=11.9671 g_adv=-0.5001 d_acc=0.500
+[M6B   850] time=0.75744 stft=1.2577 branch=0.25475 band=0.080 alpha=0.989 |dy|/|res|=0.754 dloss=11.9574 g_adv=-0.5045 d_acc=0.500
+[M6B   900] time=0.81135 stft=1.2291 branch=0.27613 band=0.091 alpha=0.989 |dy|/|res|=0.724 dloss=11.9520 g_adv=-0.4929 d_acc=0.500
+[M6B   950] time=0.74681 stft=1.2245 branch=0.25527 band=0.089 alpha=0.988 |dy|/|res|=0.743 dloss=11.9395 g_adv=-0.4916 d_acc=0.500
+[M6B  1000] time=0.75608 stft=1.2132 branch=0.25594 band=0.073 alpha=0.987 |dy|/|res|=0.723 dloss=11.9281 g_adv=-0.4913 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 1000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step001000_s0..2_*.wav
+[M6B  1050] time=0.75726 stft=1.1961 branch=0.25990 band=0.083 alpha=0.987 |dy|/|res|=0.777 dloss=11.9100 g_adv=-0.4566 d_acc=0.500
+[M6B  1100] time=0.80254 stft=1.2483 branch=0.28054 band=0.078 alpha=0.987 |dy|/|res|=0.689 dloss=11.8636 g_adv=-0.4514 d_acc=0.500
+[M6B  1150] time=0.79015 stft=1.2386 branch=0.27439 band=0.078 alpha=0.986 |dy|/|res|=0.753 dloss=11.7490 g_adv=-0.4411 d_acc=0.500
+[M6B  1200] time=0.75033 stft=1.1889 branch=0.27410 band=0.073 alpha=0.986 |dy|/|res|=0.738 dloss=11.5222 g_adv=-0.5489 d_acc=0.500
+[M6B  1250] time=1.11308 stft=1.2420 branch=0.41679 band=0.123 alpha=0.990 |dy|/|res|=1.141 dloss=11.5179 g_adv=-0.3476 d_acc=0.500
+[M6B  1300] time=1.03230 stft=1.1934 branch=0.32683 band=0.092 alpha=0.996 |dy|/|res|=1.125 dloss=11.2224 g_adv=-0.3897 d_acc=0.500
+[M6B  1350] time=0.93193 stft=1.1526 branch=0.29961 band=0.080 alpha=1.001 |dy|/|res|=1.022 dloss=10.5093 g_adv=-0.3138 d_acc=0.500
+[M6B  1400] time=1.06365 stft=1.2666 branch=0.35528 band=0.103 alpha=1.006 |dy|/|res|=1.097 dloss=10.0402 g_adv=-0.4594 d_acc=0.484
+[M6B  1450] time=161.87341 stft=6.3472 branch=48.45660 band=0.668 alpha=1.013 |dy|/|res|=236.316 dloss=159.2289 g_adv=-116.8692 d_acc=0.000
+[M6B  1500] time=0.88304 stft=1.3599 branch=0.37222 band=0.279 alpha=1.010 |dy|/|res|=0.462 dloss=11.9218 g_adv=-0.3536 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 1500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  1550] time=0.78504 stft=1.3363 branch=0.27789 band=0.138 alpha=1.006 |dy|/|res|=0.682 dloss=11.9158 g_adv=-0.3113 d_acc=0.500
+[M6B  1600] time=0.77777 stft=1.2306 branch=0.26809 band=0.117 alpha=1.005 |dy|/|res|=0.652 dloss=11.9151 g_adv=-0.2985 d_acc=0.500
+[M6B  1650] time=0.78246 stft=1.2245 branch=0.27109 band=0.106 alpha=1.003 |dy|/|res|=0.673 dloss=11.9104 g_adv=-0.3331 d_acc=0.500
+[M6B  1700] time=0.72066 stft=1.3008 branch=0.25187 band=0.091 alpha=1.002 |dy|/|res|=0.728 dloss=11.9048 g_adv=-0.3286 d_acc=0.500
+[M6B  1750] time=0.77146 stft=1.2171 branch=0.25820 band=0.089 alpha=1.001 |dy|/|res|=0.701 dloss=11.8953 g_adv=-0.3410 d_acc=0.500
+[M6B  1800] time=0.81441 stft=1.2344 branch=0.27302 band=0.084 alpha=1.001 |dy|/|res|=0.759 dloss=11.8930 g_adv=-0.2795 d_acc=0.500
+[M6B  1850] time=0.72472 stft=1.2247 branch=0.24086 band=0.085 alpha=1.000 |dy|/|res|=0.716 dloss=11.8892 g_adv=-0.3586 d_acc=0.500
+[M6B  1900] time=0.77358 stft=1.1739 branch=0.26831 band=0.086 alpha=0.999 |dy|/|res|=0.734 dloss=11.8814 g_adv=-0.3357 d_acc=0.500
+[M6B  1950] time=0.77215 stft=1.2041 branch=0.25969 band=0.082 alpha=0.998 |dy|/|res|=0.714 dloss=11.8733 g_adv=-0.3564 d_acc=0.500
+[M6B  2000] time=0.74731 stft=1.1663 branch=0.25508 band=0.083 alpha=0.998 |dy|/|res|=0.721 dloss=11.8653 g_adv=-0.3922 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 2000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step002000_s0..2_*.wav
+[M6B  2050] time=0.83305 stft=1.1988 branch=0.27877 band=0.084 alpha=0.997 |dy|/|res|=0.702 dloss=11.8497 g_adv=-0.3751 d_acc=0.500
+[M6B  2100] time=0.78508 stft=1.1803 branch=0.26186 band=0.081 alpha=0.997 |dy|/|res|=0.726 dloss=11.8443 g_adv=-0.3667 d_acc=0.500
+[M6B  2150] time=0.75420 stft=1.2212 branch=0.25178 band=0.080 alpha=0.996 |dy|/|res|=0.703 dloss=11.8248 g_adv=-0.3963 d_acc=0.500
+[M6B  2200] time=0.72221 stft=1.2326 branch=0.23837 band=0.081 alpha=0.995 |dy|/|res|=0.722 dloss=11.8057 g_adv=-0.4090 d_acc=0.500
+[M6B  2250] time=0.73588 stft=1.1669 branch=0.25034 band=0.086 alpha=0.995 |dy|/|res|=0.734 dloss=11.7928 g_adv=-0.4243 d_acc=0.500
+[M6B  2300] time=0.79557 stft=1.2146 branch=0.27118 band=0.084 alpha=0.994 |dy|/|res|=0.695 dloss=11.7717 g_adv=-0.4152 d_acc=0.500
+[M6B  2350] time=0.80693 stft=1.1918 branch=0.26575 band=0.083 alpha=0.993 |dy|/|res|=0.678 dloss=11.7478 g_adv=-0.4053 d_acc=0.500
+[M6B  2400] time=0.73591 stft=1.1791 branch=0.25705 band=0.077 alpha=0.993 |dy|/|res|=0.734 dloss=11.7295 g_adv=-0.4292 d_acc=0.500
+[M6B  2450] time=0.82378 stft=1.1685 branch=0.29209 band=0.078 alpha=0.992 |dy|/|res|=0.697 dloss=11.6965 g_adv=-0.3960 d_acc=0.500
+[M6B  2500] time=0.70809 stft=1.2160 branch=0.24746 band=0.081 alpha=0.991 |dy|/|res|=0.769 dloss=11.6916 g_adv=-0.4491 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 2500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  2550] time=0.74590 stft=1.1697 branch=0.25108 band=0.087 alpha=0.990 |dy|/|res|=0.733 dloss=11.6405 g_adv=-0.4231 d_acc=0.500
+[M6B  2600] time=0.85353 stft=1.2039 branch=0.28755 band=0.094 alpha=0.989 |dy|/|res|=0.696 dloss=11.5910 g_adv=-0.4397 d_acc=0.500
+[M6B  2650] time=0.77120 stft=1.2068 branch=0.26038 band=0.094 alpha=0.988 |dy|/|res|=0.683 dloss=11.5721 g_adv=-0.4612 d_acc=0.500
+[M6B  2700] time=0.81136 stft=1.2055 branch=0.26805 band=0.085 alpha=0.986 |dy|/|res|=0.701 dloss=11.5165 g_adv=-0.4823 d_acc=0.500
+[M6B  2750] time=0.81699 stft=1.1714 branch=0.27955 band=0.087 alpha=0.986 |dy|/|res|=0.743 dloss=11.4728 g_adv=-0.5214 d_acc=0.500
+[M6B  2800] time=0.78995 stft=1.2175 branch=0.26628 band=0.099 alpha=0.985 |dy|/|res|=0.733 dloss=11.4215 g_adv=-0.5758 d_acc=0.500
+[M6B  2850] time=0.81310 stft=1.2191 branch=0.27217 band=0.105 alpha=0.986 |dy|/|res|=0.806 dloss=11.4117 g_adv=-0.6579 d_acc=0.500
+[M6B  2900] time=9.25752 stft=2.5433 branch=2.86856 band=0.688 alpha=0.992 |dy|/|res|=13.594 dloss=34.1182 g_adv=-21.3619 d_acc=0.500
+[M6B  2950] time=0.77726 stft=1.3619 branch=0.27929 band=0.157 alpha=0.992 |dy|/|res|=0.619 dloss=11.8270 g_adv=-0.1525 d_acc=0.484
+[M6B  3000] time=0.76491 stft=1.3560 branch=0.25338 band=0.107 alpha=0.988 |dy|/|res|=0.749 dloss=11.7984 g_adv=-0.1519 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 3000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step003000_s0..2_*.wav
+[M6B  3050] time=0.77552 stft=1.2681 branch=0.26244 band=0.096 alpha=0.986 |dy|/|res|=0.764 dloss=11.7794 g_adv=-0.1911 d_acc=0.500
+[M6B  3100] time=0.76874 stft=1.2018 branch=0.25074 band=0.091 alpha=0.985 |dy|/|res|=0.752 dloss=11.7434 g_adv=-0.2087 d_acc=0.500
+[M6B  3150] time=0.78800 stft=1.1963 branch=0.27496 band=0.095 alpha=0.984 |dy|/|res|=0.704 dloss=11.7082 g_adv=-0.2449 d_acc=0.500
+[M6B  3200] time=0.83309 stft=1.2028 branch=0.27669 band=0.092 alpha=0.983 |dy|/|res|=0.700 dloss=11.6936 g_adv=-0.2654 d_acc=0.500
+[M6B  3250] time=0.80832 stft=1.2301 branch=0.26976 band=0.085 alpha=0.982 |dy|/|res|=0.723 dloss=11.6725 g_adv=-0.3153 d_acc=0.500
+[M6B  3300] time=0.86429 stft=1.1889 branch=0.29640 band=0.093 alpha=0.982 |dy|/|res|=0.707 dloss=11.6569 g_adv=-0.3569 d_acc=0.500
+[M6B  3350] time=0.78778 stft=1.2379 branch=0.26648 band=0.083 alpha=0.981 |dy|/|res|=0.771 dloss=11.6511 g_adv=-0.4287 d_acc=0.500
+[M6B  3400] time=0.87386 stft=1.1747 branch=0.29966 band=0.090 alpha=0.982 |dy|/|res|=0.730 dloss=11.5902 g_adv=-0.4742 d_acc=0.500
+[M6B  3450] time=0.96853 stft=1.1752 branch=0.32094 band=0.091 alpha=0.983 |dy|/|res|=0.907 dloss=11.6021 g_adv=-0.5187 d_acc=0.500
+[M6B  3500] time=1.07402 stft=1.1934 branch=0.34655 band=0.082 alpha=0.985 |dy|/|res|=0.937 dloss=11.6077 g_adv=-0.5445 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 3500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  3550] time=0.88838 stft=1.2175 branch=0.28263 band=0.078 alpha=0.989 |dy|/|res|=1.055 dloss=11.6232 g_adv=-0.5189 d_acc=0.500
+[M6B  3600] time=0.91675 stft=1.1986 branch=0.30748 band=0.094 alpha=0.995 |dy|/|res|=1.091 dloss=11.6654 g_adv=-0.5756 d_acc=0.500
+[M6B  3650] time=1.06796 stft=1.2062 branch=0.34099 band=0.087 alpha=1.003 |dy|/|res|=1.180 dloss=11.7089 g_adv=-0.5996 d_acc=0.500
+[M6B  3700] time=1.04511 stft=1.2556 branch=0.33357 band=0.105 alpha=1.011 |dy|/|res|=1.224 dloss=11.6717 g_adv=-0.4821 d_acc=0.500
+[M6B  3750] time=1.11842 stft=1.2246 branch=0.36175 band=0.090 alpha=1.016 |dy|/|res|=1.206 dloss=11.6571 g_adv=-0.5316 d_acc=0.500
+[M6B  3800] time=0.94917 stft=1.2102 branch=0.31297 band=0.088 alpha=1.021 |dy|/|res|=1.124 dloss=11.5567 g_adv=-0.3781 d_acc=0.500
+[M6B  3850] time=1.06382 stft=1.2440 branch=0.33417 band=0.073 alpha=1.026 |dy|/|res|=1.167 dloss=11.5158 g_adv=-0.4472 d_acc=0.469
+[M6B  3900] time=1.01864 stft=1.2403 branch=0.32150 band=0.083 alpha=1.032 |dy|/|res|=1.107 dloss=11.3827 g_adv=-0.4501 d_acc=0.500
+[M6B  3950] time=1.09224 stft=1.2001 branch=0.34458 band=0.070 alpha=1.035 |dy|/|res|=1.117 dloss=11.2173 g_adv=-0.5106 d_acc=0.500
+[M6B  4000] time=0.97514 stft=1.2209 branch=0.31465 band=0.080 alpha=1.039 |dy|/|res|=0.994 dloss=10.9239 g_adv=-0.4449 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 4000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step004000_s0..2_*.wav
+[M6B  4050] time=7.68713 stft=2.5878 branch=2.07167 band=0.406 alpha=1.045 |dy|/|res|=6.002 dloss=23.3632 g_adv=-12.0153 d_acc=0.500
+[M6B  4100] time=1.77245 stft=1.5724 branch=0.98008 band=0.208 alpha=1.045 |dy|/|res|=1.918 dloss=11.7127 g_adv=-0.0259 d_acc=0.578
+[M6B  4150] time=0.78904 stft=1.3459 branch=0.28468 band=0.144 alpha=1.039 |dy|/|res|=0.676 dloss=11.8724 g_adv=0.1808 d_acc=0.500
+[M6B  4200] time=0.71019 stft=1.3120 branch=0.25957 band=0.121 alpha=1.037 |dy|/|res|=0.675 dloss=11.8231 g_adv=0.1629 d_acc=0.500
+[M6B  4250] time=0.73948 stft=1.2600 branch=0.25514 band=0.106 alpha=1.037 |dy|/|res|=0.725 dloss=11.8286 g_adv=0.1165 d_acc=0.484
+[M6B  4300] time=0.78972 stft=1.2699 branch=0.26504 band=0.094 alpha=1.036 |dy|/|res|=0.738 dloss=11.8659 g_adv=0.1139 d_acc=0.469
+[M6B  4350] time=0.78207 stft=1.1979 branch=0.26267 band=0.107 alpha=1.036 |dy|/|res|=0.735 dloss=11.8393 g_adv=0.1280 d_acc=0.484
+[M6B  4400] time=0.79770 stft=1.2526 branch=0.26252 band=0.091 alpha=1.037 |dy|/|res|=0.754 dloss=11.8495 g_adv=0.0983 d_acc=0.484
+[M6B  4450] time=0.83523 stft=1.2361 branch=0.28121 band=0.090 alpha=1.037 |dy|/|res|=0.731 dloss=11.8210 g_adv=0.1000 d_acc=0.500
+[M6B  4500] time=0.84167 stft=1.2129 branch=0.27883 band=0.090 alpha=1.038 |dy|/|res|=0.749 dloss=11.8468 g_adv=0.0676 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 4500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  4550] time=0.82643 stft=1.2200 branch=0.27867 band=0.095 alpha=1.039 |dy|/|res|=0.692 dloss=11.7633 g_adv=0.0666 d_acc=0.484
+[M6B  4600] time=0.71162 stft=1.2321 branch=0.24187 band=0.092 alpha=1.038 |dy|/|res|=0.746 dloss=11.7825 g_adv=0.0394 d_acc=0.469
+[M6B  4650] time=0.78342 stft=1.2164 branch=0.26686 band=0.086 alpha=1.039 |dy|/|res|=0.743 dloss=11.7768 g_adv=0.0241 d_acc=0.422
+[M6B  4700] time=0.82971 stft=1.2152 branch=0.28923 band=0.083 alpha=1.038 |dy|/|res|=0.751 dloss=11.7953 g_adv=0.0202 d_acc=0.422
+[M6B  4750] time=0.76214 stft=1.2073 branch=0.25763 band=0.086 alpha=1.038 |dy|/|res|=0.746 dloss=11.7750 g_adv=0.0035 d_acc=0.359
+[M6B  4800] time=0.80987 stft=1.3144 branch=0.28877 band=0.086 alpha=1.038 |dy|/|res|=0.726 dloss=11.7728 g_adv=-0.0143 d_acc=0.469
+[M6B  4850] time=0.78830 stft=1.2620 branch=0.26030 band=0.082 alpha=1.038 |dy|/|res|=0.744 dloss=11.7637 g_adv=-0.0273 d_acc=0.391
+[M6B  4900] time=0.88104 stft=1.2079 branch=0.29664 band=0.092 alpha=1.037 |dy|/|res|=0.674 dloss=11.7494 g_adv=-0.0293 d_acc=0.484
+[M6B  4950] time=0.74420 stft=1.2319 branch=0.24860 band=0.084 alpha=1.036 |dy|/|res|=0.761 dloss=11.7806 g_adv=-0.0556 d_acc=0.484
+[M6B  5000] time=0.79872 stft=1.2297 branch=0.26511 band=0.090 alpha=1.036 |dy|/|res|=0.784 dloss=11.7824 g_adv=-0.0702 d_acc=0.438
+[M6B] WARN: d_acc=0.438 < 0.60 at step 5000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step005000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step005000.pth
+[M6B  5050] time=0.85515 stft=1.1936 branch=0.28678 band=0.087 alpha=1.036 |dy|/|res|=0.755 dloss=11.7474 g_adv=-0.0711 d_acc=0.438
+[M6B  5100] time=0.84607 stft=1.1932 branch=0.27973 band=0.087 alpha=1.036 |dy|/|res|=0.804 dloss=11.7615 g_adv=-0.1013 d_acc=0.500
+[M6B  5150] time=0.75826 stft=1.1890 branch=0.26239 band=0.088 alpha=1.036 |dy|/|res|=0.741 dloss=11.7147 g_adv=-0.1168 d_acc=0.500
+[M6B  5200] time=0.78544 stft=1.2138 branch=0.26214 band=0.081 alpha=1.036 |dy|/|res|=0.785 dloss=11.7258 g_adv=-0.1351 d_acc=0.500
+[M6B  5250] time=0.74875 stft=1.2275 branch=0.26689 band=0.092 alpha=1.036 |dy|/|res|=0.741 dloss=11.7003 g_adv=-0.1539 d_acc=0.500
+[M6B  5300] time=0.83930 stft=1.2172 branch=0.28797 band=0.085 alpha=1.036 |dy|/|res|=0.764 dloss=11.6724 g_adv=-0.1683 d_acc=0.484
+[M6B  5350] time=0.80238 stft=1.2202 branch=0.27399 band=0.092 alpha=1.036 |dy|/|res|=0.762 dloss=11.6513 g_adv=-0.2114 d_acc=0.500
+[M6B  5400] time=0.79548 stft=1.2464 branch=0.27147 band=0.087 alpha=1.037 |dy|/|res|=0.795 dloss=11.6593 g_adv=-0.2308 d_acc=0.484
+[M6B  5450] time=0.84430 stft=1.1926 branch=0.28994 band=0.075 alpha=1.038 |dy|/|res|=0.812 dloss=11.6507 g_adv=-0.2847 d_acc=0.500
+[M6B  5500] time=0.91670 stft=1.2046 branch=0.30281 band=0.089 alpha=1.041 |dy|/|res|=0.918 dloss=11.6910 g_adv=-0.4111 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 5500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  5550] time=0.88563 stft=1.2099 branch=0.29263 band=0.096 alpha=1.043 |dy|/|res|=0.984 dloss=11.6698 g_adv=-0.4696 d_acc=0.500
+[M6B  5600] time=1.01066 stft=1.2411 branch=0.35015 band=0.118 alpha=1.048 |dy|/|res|=0.928 dloss=11.6845 g_adv=-0.5618 d_acc=0.500
+[M6B  5650] time=0.98587 stft=1.2569 branch=0.32373 band=0.092 alpha=1.052 |dy|/|res|=0.898 dloss=11.6342 g_adv=-0.4221 d_acc=0.500
+[M6B  5700] time=1.10761 stft=1.2587 branch=0.33996 band=0.090 alpha=1.057 |dy|/|res|=1.083 dloss=11.8150 g_adv=-0.6323 d_acc=0.500
+[M6B  5750] time=1.05619 stft=1.2538 branch=0.31416 band=0.074 alpha=1.061 |dy|/|res|=1.062 dloss=11.8130 g_adv=-0.5191 d_acc=0.484
+[M6B  5800] time=1.01328 stft=1.1924 branch=0.33418 band=0.086 alpha=1.064 |dy|/|res|=1.019 dloss=11.6338 g_adv=-0.3465 d_acc=0.500
+[M6B  5850] time=1.03200 stft=1.2402 branch=0.32952 band=0.086 alpha=1.068 |dy|/|res|=1.012 dloss=11.7302 g_adv=-0.4358 d_acc=0.469
+[M6B  5900] time=1.08828 stft=1.2284 branch=0.33957 band=0.084 alpha=1.072 |dy|/|res|=1.025 dloss=11.7099 g_adv=-0.4765 d_acc=0.500
+[M6B  5950] time=1.08967 stft=1.2486 branch=0.33774 band=0.118 alpha=1.077 |dy|/|res|=0.982 dloss=11.6366 g_adv=-0.5020 d_acc=0.500
+[M6B  6000] time=0.99523 stft=1.2857 branch=0.33346 band=0.108 alpha=1.081 |dy|/|res|=0.951 dloss=11.5306 g_adv=-0.3877 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 6000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step006000_s0..2_*.wav
+[M6B  6050] time=1.25821 stft=1.3702 branch=0.39666 band=0.316 alpha=1.086 |dy|/|res|=1.151 dloss=12.0307 g_adv=-0.9961 d_acc=0.500
+[M6B  6100] time=0.81323 stft=1.4208 branch=0.28523 band=0.165 alpha=1.085 |dy|/|res|=0.668 dloss=11.6601 g_adv=0.4672 d_acc=0.500
+[M6B  6150] time=0.74025 stft=1.3110 branch=0.26098 band=0.114 alpha=1.078 |dy|/|res|=0.727 dloss=11.7029 g_adv=0.3614 d_acc=0.500
+[M6B  6200] time=0.78373 stft=1.2817 branch=0.26052 band=0.104 alpha=1.072 |dy|/|res|=0.684 dloss=11.7190 g_adv=0.3385 d_acc=0.500
+[M6B  6250] time=0.80994 stft=1.2902 branch=0.27403 band=0.105 alpha=1.068 |dy|/|res|=0.720 dloss=11.7290 g_adv=0.3097 d_acc=0.500
+[M6B  6300] time=0.77256 stft=1.2584 branch=0.26982 band=0.108 alpha=1.063 |dy|/|res|=0.684 dloss=11.7098 g_adv=0.2517 d_acc=0.500
+[M6B  6350] time=0.73019 stft=1.2580 branch=0.24664 band=0.098 alpha=1.059 |dy|/|res|=0.709 dloss=11.7124 g_adv=0.2520 d_acc=0.500
+[M6B  6400] time=0.78311 stft=1.2719 branch=0.26489 band=0.093 alpha=1.055 |dy|/|res|=0.716 dloss=11.7217 g_adv=0.2216 d_acc=0.500
+[M6B  6450] time=0.73998 stft=1.2300 branch=0.25018 band=0.089 alpha=1.052 |dy|/|res|=0.706 dloss=11.7276 g_adv=0.2047 d_acc=0.500
+[M6B  6500] time=0.73625 stft=1.2435 branch=0.26587 band=0.109 alpha=1.049 |dy|/|res|=0.657 dloss=11.7501 g_adv=0.1649 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 6500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  6550] time=0.77726 stft=1.2246 branch=0.25726 band=0.093 alpha=1.046 |dy|/|res|=0.750 dloss=11.7350 g_adv=0.1326 d_acc=0.500
+[M6B  6600] time=0.76814 stft=1.2430 branch=0.26050 band=0.091 alpha=1.044 |dy|/|res|=0.720 dloss=11.6685 g_adv=0.1177 d_acc=0.500
+[M6B  6650] time=0.76469 stft=1.2052 branch=0.25789 band=0.095 alpha=1.041 |dy|/|res|=0.690 dloss=11.7250 g_adv=0.1016 d_acc=0.500
+[M6B  6700] time=0.81610 stft=1.2214 branch=0.26088 band=0.087 alpha=1.040 |dy|/|res|=0.715 dloss=11.6948 g_adv=0.0759 d_acc=0.484
+[M6B  6750] time=0.82796 stft=1.1888 branch=0.27437 band=0.088 alpha=1.038 |dy|/|res|=0.705 dloss=11.7228 g_adv=0.0594 d_acc=0.531
+[M6B  6800] time=0.79042 stft=1.2278 branch=0.28574 band=0.094 alpha=1.035 |dy|/|res|=0.634 dloss=11.7010 g_adv=0.0303 d_acc=0.531
+[M6B  6850] time=0.75819 stft=1.2260 branch=0.25594 band=0.090 alpha=1.034 |dy|/|res|=0.718 dloss=11.6648 g_adv=-0.0114 d_acc=0.484
+[M6B  6900] time=0.80375 stft=1.1840 branch=0.27782 band=0.082 alpha=1.032 |dy|/|res|=0.698 dloss=11.6647 g_adv=-0.0135 d_acc=0.516
+[M6B  6950] time=0.73213 stft=1.2634 branch=0.25341 band=0.098 alpha=1.031 |dy|/|res|=0.672 dloss=11.6037 g_adv=-0.0675 d_acc=0.375
+[M6B  7000] time=0.72440 stft=1.2476 branch=0.24774 band=0.087 alpha=1.030 |dy|/|res|=0.714 dloss=11.6441 g_adv=-0.0722 d_acc=0.406
+[M6B] WARN: d_acc=0.406 < 0.60 at step 7000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step007000_s0..2_*.wav
+[M6B  7050] time=0.79639 stft=1.2132 branch=0.26756 band=0.090 alpha=1.028 |dy|/|res|=0.681 dloss=11.6193 g_adv=-0.0917 d_acc=0.391
+[M6B  7100] time=0.76495 stft=1.2546 branch=0.26056 band=0.099 alpha=1.027 |dy|/|res|=0.725 dloss=11.6589 g_adv=-0.1189 d_acc=0.438
+[M6B  7150] time=0.77478 stft=1.1985 branch=0.25860 band=0.085 alpha=1.026 |dy|/|res|=0.730 dloss=11.5046 g_adv=-0.1407 d_acc=0.422
+[M6B  7200] time=0.74195 stft=1.2525 branch=0.25540 band=0.084 alpha=1.025 |dy|/|res|=0.719 dloss=11.6099 g_adv=-0.2172 d_acc=0.453
+[M6B  7250] time=0.84615 stft=1.1757 branch=0.27960 band=0.095 alpha=1.023 |dy|/|res|=0.736 dloss=11.5837 g_adv=-0.2127 d_acc=0.484
+[M6B  7300] time=0.78140 stft=1.2170 branch=0.25681 band=0.088 alpha=1.022 |dy|/|res|=0.719 dloss=11.6013 g_adv=-0.2347 d_acc=0.484
+[M6B  7350] time=0.74524 stft=1.2381 branch=0.25864 band=0.086 alpha=1.021 |dy|/|res|=0.731 dloss=11.6324 g_adv=-0.2698 d_acc=0.500
+[M6B  7400] time=0.77420 stft=1.1971 branch=0.25553 band=0.090 alpha=1.020 |dy|/|res|=0.741 dloss=11.5684 g_adv=-0.2498 d_acc=0.500
+[M6B  7450] time=0.79588 stft=1.2153 branch=0.27578 band=0.094 alpha=1.019 |dy|/|res|=0.687 dloss=11.5542 g_adv=-0.2778 d_acc=0.484
+[M6B  7500] time=0.72370 stft=1.1921 branch=0.24381 band=0.085 alpha=1.018 |dy|/|res|=0.742 dloss=11.5601 g_adv=-0.2864 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 7500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  7550] time=0.74748 stft=1.2000 branch=0.25365 band=0.076 alpha=1.017 |dy|/|res|=0.745 dloss=11.5855 g_adv=-0.2890 d_acc=0.469
+[M6B  7600] time=0.73532 stft=1.2241 branch=0.24536 band=0.084 alpha=1.016 |dy|/|res|=0.725 dloss=11.5882 g_adv=-0.2907 d_acc=0.500
+[M6B  7650] time=0.71155 stft=1.2595 branch=0.23956 band=0.085 alpha=1.016 |dy|/|res|=0.751 dloss=11.5648 g_adv=-0.3068 d_acc=0.453
+[M6B  7700] time=0.76756 stft=1.1830 branch=0.25620 band=0.084 alpha=1.015 |dy|/|res|=0.700 dloss=11.6168 g_adv=-0.3011 d_acc=0.484
+[M6B  7750] time=0.79064 stft=1.1875 branch=0.26424 band=0.078 alpha=1.015 |dy|/|res|=0.702 dloss=11.6467 g_adv=-0.3144 d_acc=0.500
+[M6B  7800] time=0.78837 stft=1.1923 branch=0.26668 band=0.089 alpha=1.015 |dy|/|res|=0.703 dloss=11.5906 g_adv=-0.3181 d_acc=0.484
+[M6B  7850] time=0.76091 stft=1.2143 branch=0.24891 band=0.077 alpha=1.015 |dy|/|res|=0.787 dloss=11.6427 g_adv=-0.3331 d_acc=0.500
+[M6B  7900] time=0.85194 stft=1.1836 branch=0.28278 band=0.083 alpha=1.015 |dy|/|res|=0.831 dloss=11.5881 g_adv=-0.3461 d_acc=0.500
+[M6B  7950] time=0.83591 stft=1.1712 branch=0.27754 band=0.078 alpha=1.016 |dy|/|res|=0.802 dloss=11.5370 g_adv=-0.3645 d_acc=0.500
+[M6B  8000] time=0.67355 stft=1.2478 branch=0.22632 band=0.088 alpha=1.017 |dy|/|res|=0.837 dloss=11.6406 g_adv=-0.3723 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 8000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step008000_s0..2_*.wav
+[M6B  8050] time=0.86129 stft=1.2271 branch=0.29324 band=0.089 alpha=1.019 |dy|/|res|=0.854 dloss=11.5466 g_adv=-0.4623 d_acc=0.484
+[M6B  8100] time=0.97215 stft=1.2439 branch=0.35344 band=0.112 alpha=1.024 |dy|/|res|=1.212 dloss=11.9355 g_adv=-0.7550 d_acc=0.500
+[M6B  8150] time=0.91541 stft=1.2017 branch=0.29608 band=0.124 alpha=1.031 |dy|/|res|=1.081 dloss=11.7137 g_adv=-0.5502 d_acc=0.500
+[M6B  8200] time=0.80415 stft=1.2441 branch=0.26453 band=0.120 alpha=1.036 |dy|/|res|=1.023 dloss=11.5725 g_adv=-0.3402 d_acc=0.500
+[M6B  8250] time=0.89479 stft=1.2385 branch=0.28944 band=0.121 alpha=1.042 |dy|/|res|=1.047 dloss=11.4911 g_adv=-0.3125 d_acc=0.500
+[M6B  8300] time=37.13097 stft=1.4262 branch=8.94276 band=0.274 alpha=1.048 |dy|/|res|=23.703 dloss=45.5298 g_adv=-29.5070 d_acc=0.078
+[M6B  8350] time=1.06180 stft=1.3500 branch=0.41141 band=0.129 alpha=1.047 |dy|/|res|=1.043 dloss=11.9303 g_adv=-0.1885 d_acc=0.438
+[M6B  8400] time=0.78154 stft=1.2346 branch=0.28052 band=0.092 alpha=1.045 |dy|/|res|=0.833 dloss=11.6501 g_adv=-0.1714 d_acc=0.453
+[M6B  8450] time=0.81475 stft=1.1789 branch=0.27593 band=0.104 alpha=1.045 |dy|/|res|=0.715 dloss=11.5574 g_adv=-0.1385 d_acc=0.469
+[M6B  8500] time=0.80755 stft=1.2159 branch=0.26448 band=0.085 alpha=1.044 |dy|/|res|=0.797 dloss=11.6276 g_adv=-0.1892 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 8500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  8550] time=0.76914 stft=1.2036 branch=0.26192 band=0.091 alpha=1.043 |dy|/|res|=0.760 dloss=11.5734 g_adv=-0.1887 d_acc=0.500
+[M6B  8600] time=0.79967 stft=1.2143 branch=0.27609 band=0.087 alpha=1.044 |dy|/|res|=0.780 dloss=11.6101 g_adv=-0.2054 d_acc=0.500
+[M6B  8650] time=0.76058 stft=1.2358 branch=0.26277 band=0.089 alpha=1.044 |dy|/|res|=0.798 dloss=11.6795 g_adv=-0.2174 d_acc=0.500
+[M6B  8700] time=0.81971 stft=1.2412 branch=0.27988 band=0.086 alpha=1.045 |dy|/|res|=0.827 dloss=11.7196 g_adv=-0.2440 d_acc=0.453
+[M6B  8750] time=0.79895 stft=1.2275 branch=0.25899 band=0.085 alpha=1.046 |dy|/|res|=0.876 dloss=11.5003 g_adv=-0.2419 d_acc=0.484
+[M6B  8800] time=0.75701 stft=1.2508 branch=0.25325 band=0.092 alpha=1.046 |dy|/|res|=0.795 dloss=11.6330 g_adv=-0.2516 d_acc=0.469
+[M6B  8850] time=0.84045 stft=1.2030 branch=0.27662 band=0.082 alpha=1.049 |dy|/|res|=0.844 dloss=11.7102 g_adv=-0.2903 d_acc=0.500
+[M6B  8900] time=0.78664 stft=1.2516 branch=0.25779 band=0.106 alpha=1.051 |dy|/|res|=0.878 dloss=11.5463 g_adv=-0.3116 d_acc=0.500
+[M6B  8950] time=0.96636 stft=1.2539 branch=0.31595 band=0.114 alpha=1.055 |dy|/|res|=1.026 dloss=11.8016 g_adv=-0.4465 d_acc=0.484
+[M6B  9000] time=0.90853 stft=1.2321 branch=0.29638 band=0.110 alpha=1.059 |dy|/|res|=0.972 dloss=11.7966 g_adv=-0.4061 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 9000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step009000_s0..2_*.wav
+[M6B  9050] time=0.83985 stft=1.1972 branch=0.26390 band=0.108 alpha=1.063 |dy|/|res|=0.936 dloss=11.6943 g_adv=-0.3712 d_acc=0.500
+[M6B  9100] time=0.84364 stft=1.2406 branch=0.28092 band=0.118 alpha=1.067 |dy|/|res|=0.953 dloss=11.6248 g_adv=-0.3844 d_acc=0.500
+[M6B  9150] time=0.79259 stft=1.2298 branch=0.28720 band=0.110 alpha=1.071 |dy|/|res|=0.961 dloss=11.7202 g_adv=-0.3834 d_acc=0.500
+[M6B  9200] time=0.86041 stft=1.2217 branch=0.27573 band=0.110 alpha=1.075 |dy|/|res|=0.938 dloss=11.5751 g_adv=-0.3787 d_acc=0.500
+[M6B  9250] time=0.84267 stft=1.2163 branch=0.26238 band=0.111 alpha=1.079 |dy|/|res|=0.961 dloss=11.7122 g_adv=-0.3873 d_acc=0.500
+[M6B  9300] time=0.79957 stft=1.2168 branch=0.25817 band=0.107 alpha=1.082 |dy|/|res|=0.969 dloss=11.7387 g_adv=-0.3755 d_acc=0.500
+[M6B  9350] time=0.85950 stft=1.2190 branch=0.28300 band=0.115 alpha=1.086 |dy|/|res|=0.950 dloss=11.6319 g_adv=-0.3873 d_acc=0.500
+[M6B  9400] time=0.83980 stft=1.2739 branch=0.26509 band=0.114 alpha=1.089 |dy|/|res|=0.937 dloss=11.6924 g_adv=-0.3806 d_acc=0.500
+[M6B  9450] time=0.92586 stft=1.2375 branch=0.28537 band=0.113 alpha=1.093 |dy|/|res|=1.035 dloss=11.7343 g_adv=-0.4305 d_acc=0.500
+[M6B  9500] time=0.81044 stft=1.2008 branch=0.26212 band=0.102 alpha=1.097 |dy|/|res|=0.959 dloss=11.6167 g_adv=-0.3633 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 9500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B  9550] time=0.93919 stft=1.2013 branch=0.29243 band=0.109 alpha=1.100 |dy|/|res|=0.951 dloss=11.7059 g_adv=-0.3974 d_acc=0.500
+[M6B  9600] time=0.89630 stft=1.1816 branch=0.28826 band=0.104 alpha=1.104 |dy|/|res|=0.962 dloss=11.6475 g_adv=-0.4011 d_acc=0.500
+[M6B  9650] time=0.89203 stft=1.2221 branch=0.28291 band=0.103 alpha=1.109 |dy|/|res|=0.948 dloss=11.6190 g_adv=-0.4015 d_acc=0.500
+[M6B  9700] time=0.93234 stft=1.1913 branch=0.29108 band=0.112 alpha=1.112 |dy|/|res|=0.958 dloss=11.4494 g_adv=-0.4009 d_acc=0.500
+[M6B  9750] time=0.83945 stft=1.2098 branch=0.26638 band=0.104 alpha=1.116 |dy|/|res|=0.927 dloss=11.3877 g_adv=-0.1291 d_acc=0.516
+[M6B  9800] time=15.78069 stft=1.3947 branch=3.63645 band=0.209 alpha=1.120 |dy|/|res|=9.474 dloss=22.6766 g_adv=-9.6381 d_acc=0.234
+[M6B  9850] time=0.87076 stft=1.2797 branch=0.31427 band=0.099 alpha=1.120 |dy|/|res|=0.785 dloss=11.5717 g_adv=0.6164 d_acc=0.500
+[M6B  9900] time=0.76620 stft=1.2083 branch=0.26847 band=0.100 alpha=1.119 |dy|/|res|=0.761 dloss=11.6557 g_adv=0.5069 d_acc=0.500
+[M6B  9950] time=0.81320 stft=1.2227 branch=0.27557 band=0.097 alpha=1.121 |dy|/|res|=0.811 dloss=11.6474 g_adv=0.3806 d_acc=0.500
+[M6B 10000] time=0.83019 stft=1.1985 branch=0.28181 band=0.085 alpha=1.122 |dy|/|res|=0.815 dloss=11.7049 g_adv=0.2597 d_acc=0.516
+[M6B] WARN: d_acc=0.516 < 0.60 at step 10000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step010000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step010000.pth
+[M6B 10050] time=0.89472 stft=1.2911 branch=0.29702 band=0.101 alpha=1.126 |dy|/|res|=0.843 dloss=11.6226 g_adv=0.1695 d_acc=0.609
+[M6B 10100] time=0.84455 stft=1.2643 branch=0.26987 band=0.106 alpha=1.129 |dy|/|res|=0.870 dloss=11.6543 g_adv=0.1051 d_acc=0.625
+[M6B 10150] time=0.91326 stft=1.2640 branch=0.28354 band=0.106 alpha=1.132 |dy|/|res|=0.870 dloss=11.6351 g_adv=0.0458 d_acc=0.766
+[M6B 10200] time=0.82610 stft=1.2128 branch=0.26539 band=0.113 alpha=1.136 |dy|/|res|=0.903 dloss=11.6373 g_adv=-0.0041 d_acc=0.656
+[M6B 10250] time=0.90882 stft=1.2134 branch=0.29773 band=0.098 alpha=1.139 |dy|/|res|=0.904 dloss=11.5926 g_adv=-0.1021 d_acc=0.500
+[M6B 10300] time=0.94050 stft=1.2069 branch=0.29332 band=0.088 alpha=1.142 |dy|/|res|=0.873 dloss=11.5989 g_adv=-0.2012 d_acc=0.500
+[M6B 10350] time=0.93941 stft=1.2111 branch=0.29064 band=0.086 alpha=1.145 |dy|/|res|=0.913 dloss=11.5903 g_adv=-0.2443 d_acc=0.500
+[M6B 10400] time=0.97256 stft=1.2052 branch=0.30548 band=0.115 alpha=1.147 |dy|/|res|=0.832 dloss=11.6326 g_adv=-0.2254 d_acc=0.547
+[M6B 10450] time=0.96797 stft=1.2550 branch=0.29299 band=0.100 alpha=1.150 |dy|/|res|=0.879 dloss=11.6882 g_adv=-0.3610 d_acc=0.500
+[M6B 10500] time=0.96211 stft=1.2481 branch=0.32570 band=0.089 alpha=1.153 |dy|/|res|=0.941 dloss=11.5759 g_adv=-0.2436 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 10500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 10550] time=1.03039 stft=1.2229 branch=0.33198 band=0.081 alpha=1.156 |dy|/|res|=1.043 dloss=11.7653 g_adv=-0.4735 d_acc=0.500
+[M6B 10600] time=1.16045 stft=1.2800 branch=0.33361 band=0.097 alpha=1.160 |dy|/|res|=1.004 dloss=11.7903 g_adv=-0.5394 d_acc=0.469
+[M6B 10650] time=1.11719 stft=1.2392 branch=0.31964 band=0.081 alpha=1.163 |dy|/|res|=1.049 dloss=11.7385 g_adv=-0.4867 d_acc=0.484
+[M6B 10700] time=1.02893 stft=1.2301 branch=0.31374 band=0.103 alpha=1.166 |dy|/|res|=0.889 dloss=11.5509 g_adv=-0.4532 d_acc=0.516
+[M6B 10750] time=1.05941 stft=1.2570 branch=0.31331 band=0.081 alpha=1.170 |dy|/|res|=0.953 dloss=11.5346 g_adv=-0.2608 d_acc=0.453
+[M6B 10800] time=1.17890 stft=1.2461 branch=0.33587 band=0.078 alpha=1.173 |dy|/|res|=1.089 dloss=11.2911 g_adv=-0.5449 d_acc=0.484
+[M6B 10850] time=1.15304 stft=1.2606 branch=0.33642 band=0.108 alpha=1.178 |dy|/|res|=1.042 dloss=10.7990 g_adv=-0.5237 d_acc=0.469
+[M6B 10900] time=0.88301 stft=1.2117 branch=0.30940 band=0.123 alpha=1.183 |dy|/|res|=0.813 dloss=10.1953 g_adv=0.1628 d_acc=0.812
+[M6B 10950] time=2.57463 stft=1.6944 branch=0.94928 band=0.363 alpha=1.189 |dy|/|res|=1.241 dloss=11.9939 g_adv=-0.5790 d_acc=0.500
+[M6B 11000] time=0.79032 stft=1.2633 branch=0.26344 band=0.152 alpha=1.181 |dy|/|res|=0.660 dloss=11.8661 g_adv=-0.3765 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 11000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step011000_s0..2_*.wav
+[M6B 11050] time=0.75143 stft=1.2854 branch=0.25531 band=0.129 alpha=1.175 |dy|/|res|=0.646 dloss=11.8213 g_adv=-0.3671 d_acc=0.500
+[M6B 11100] time=0.76178 stft=1.2741 branch=0.27042 band=0.109 alpha=1.170 |dy|/|res|=0.619 dloss=11.7800 g_adv=-0.3692 d_acc=0.500
+[M6B 11150] time=0.72495 stft=1.2629 branch=0.25635 band=0.110 alpha=1.167 |dy|/|res|=0.648 dloss=11.7494 g_adv=-0.3679 d_acc=0.500
+[M6B 11200] time=0.76761 stft=1.1976 branch=0.27056 band=0.105 alpha=1.163 |dy|/|res|=0.676 dloss=11.7837 g_adv=-0.3423 d_acc=0.500
+[M6B 11250] time=0.81067 stft=1.2117 branch=0.26855 band=0.101 alpha=1.160 |dy|/|res|=0.663 dloss=11.8131 g_adv=-0.3329 d_acc=0.500
+[M6B 11300] time=0.67319 stft=1.2581 branch=0.23371 band=0.114 alpha=1.156 |dy|/|res|=0.699 dloss=11.6866 g_adv=-0.3168 d_acc=0.500
+[M6B 11350] time=0.76725 stft=1.2599 branch=0.27234 band=0.090 alpha=1.153 |dy|/|res|=0.608 dloss=11.7374 g_adv=-0.3154 d_acc=0.500
+[M6B 11400] time=0.78261 stft=1.1950 branch=0.26433 band=0.095 alpha=1.151 |dy|/|res|=0.673 dloss=11.7529 g_adv=-0.2994 d_acc=0.500
+[M6B 11450] time=0.75808 stft=1.2528 branch=0.25432 band=0.097 alpha=1.147 |dy|/|res|=0.662 dloss=11.6775 g_adv=-0.2834 d_acc=0.500
+[M6B 11500] time=0.73112 stft=1.1986 branch=0.25177 band=0.098 alpha=1.144 |dy|/|res|=0.664 dloss=11.6842 g_adv=-0.2581 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 11500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 11550] time=0.75242 stft=1.1924 branch=0.25582 band=0.095 alpha=1.141 |dy|/|res|=0.648 dloss=11.6825 g_adv=-0.2517 d_acc=0.500
+[M6B 11600] time=0.73928 stft=1.1877 branch=0.24878 band=0.101 alpha=1.137 |dy|/|res|=0.618 dloss=11.6937 g_adv=-0.2434 d_acc=0.500
+[M6B 11650] time=0.83014 stft=1.2424 branch=0.28103 band=0.090 alpha=1.134 |dy|/|res|=0.651 dloss=11.6774 g_adv=-0.2313 d_acc=0.500
+[M6B 11700] time=0.75593 stft=1.2186 branch=0.25898 band=0.105 alpha=1.131 |dy|/|res|=0.675 dloss=11.5965 g_adv=-0.2122 d_acc=0.500
+[M6B 11750] time=0.76655 stft=1.2094 branch=0.25594 band=0.092 alpha=1.128 |dy|/|res|=0.681 dloss=11.5902 g_adv=-0.2032 d_acc=0.484
+[M6B 11800] time=0.76139 stft=1.2381 branch=0.25334 band=0.096 alpha=1.125 |dy|/|res|=0.658 dloss=11.6041 g_adv=-0.1932 d_acc=0.484
+[M6B 11850] time=0.85046 stft=1.1989 branch=0.28980 band=0.105 alpha=1.121 |dy|/|res|=0.702 dloss=11.6612 g_adv=-0.1787 d_acc=0.500
+[M6B 11900] time=0.78287 stft=1.2164 branch=0.27001 band=0.091 alpha=1.117 |dy|/|res|=0.668 dloss=11.6237 g_adv=-0.1755 d_acc=0.484
+[M6B 11950] time=0.80594 stft=1.1979 branch=0.27050 band=0.095 alpha=1.115 |dy|/|res|=0.668 dloss=11.6132 g_adv=-0.1577 d_acc=0.500
+[M6B 12000] time=0.79459 stft=1.2024 branch=0.27061 band=0.091 alpha=1.113 |dy|/|res|=0.689 dloss=11.6028 g_adv=-0.1563 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 12000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step012000_s0..2_*.wav
+[M6B 12050] time=0.76426 stft=1.2992 branch=0.25776 band=0.094 alpha=1.110 |dy|/|res|=0.653 dloss=11.6001 g_adv=-0.1486 d_acc=0.500
+[M6B 12100] time=0.78799 stft=1.1926 branch=0.25220 band=0.090 alpha=1.108 |dy|/|res|=0.694 dloss=11.6839 g_adv=-0.1400 d_acc=0.500
+[M6B 12150] time=0.78929 stft=1.2774 branch=0.26486 band=0.101 alpha=1.105 |dy|/|res|=0.654 dloss=11.6010 g_adv=-0.1384 d_acc=0.500
+[M6B 12200] time=0.72066 stft=1.2292 branch=0.24265 band=0.090 alpha=1.103 |dy|/|res|=0.719 dloss=11.7076 g_adv=-0.1392 d_acc=0.500
+[M6B 12250] time=0.78626 stft=1.1936 branch=0.26440 band=0.103 alpha=1.100 |dy|/|res|=0.666 dloss=11.6082 g_adv=-0.1477 d_acc=0.500
+[M6B 12300] time=0.83129 stft=1.2018 branch=0.27954 band=0.099 alpha=1.098 |dy|/|res|=0.703 dloss=11.6327 g_adv=-0.2233 d_acc=0.500
+[M6B 12350] time=0.79226 stft=1.1586 branch=0.26255 band=0.095 alpha=1.097 |dy|/|res|=0.760 dloss=11.6379 g_adv=-0.2769 d_acc=0.500
+[M6B 12400] time=0.88601 stft=1.2120 branch=0.27912 band=0.097 alpha=1.097 |dy|/|res|=0.807 dloss=11.6458 g_adv=-0.4070 d_acc=0.500
+[M6B 12450] time=0.88620 stft=1.2235 branch=0.29397 band=0.085 alpha=1.100 |dy|/|res|=0.946 dloss=11.6999 g_adv=-0.4459 d_acc=0.500
+[M6B 12500] time=1.10241 stft=1.2469 branch=0.32641 band=0.095 alpha=1.104 |dy|/|res|=1.059 dloss=11.9111 g_adv=-0.6205 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 12500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 12550] time=1.15180 stft=1.2086 branch=0.34685 band=0.094 alpha=1.109 |dy|/|res|=1.032 dloss=11.7701 g_adv=-0.4754 d_acc=0.500
+[M6B 12600] time=1.15676 stft=1.2026 branch=0.34772 band=0.108 alpha=1.114 |dy|/|res|=1.088 dloss=11.8342 g_adv=-0.4921 d_acc=0.500
+[M6B 12650] time=1.05967 stft=1.1852 branch=0.31565 band=0.097 alpha=1.119 |dy|/|res|=1.004 dloss=11.7460 g_adv=-0.4406 d_acc=0.500
+[M6B 12700] time=1.00706 stft=1.1965 branch=0.32139 band=0.097 alpha=1.123 |dy|/|res|=0.959 dloss=11.6203 g_adv=-0.3978 d_acc=0.484
+[M6B 12750] time=1.11149 stft=1.1732 branch=0.33591 band=0.109 alpha=1.128 |dy|/|res|=1.008 dloss=11.5793 g_adv=-0.4503 d_acc=0.500
+[M6B 12800] time=1.07408 stft=1.2723 branch=0.31951 band=0.105 alpha=1.133 |dy|/|res|=1.005 dloss=11.4733 g_adv=-0.4833 d_acc=0.500
+[M6B 12850] time=1.13762 stft=1.2213 branch=0.34711 band=0.107 alpha=1.138 |dy|/|res|=1.040 dloss=11.0908 g_adv=-0.3819 d_acc=0.500
+[M6B 12900] time=1.05737 stft=1.2279 branch=0.32006 band=0.126 alpha=1.143 |dy|/|res|=0.982 dloss=10.6142 g_adv=-0.3522 d_acc=0.500
+[M6B 12950] time=1.24576 stft=1.2733 branch=0.36380 band=0.142 alpha=1.147 |dy|/|res|=1.181 dloss=10.4139 g_adv=-0.7393 d_acc=0.500
+[M6B 13000] time=502.91800 stft=3.9017 branch=116.61954 band=0.757 alpha=1.165 |dy|/|res|=1373.160 dloss=282.7811 g_adv=-187.4891 d_acc=0.000
+[M6B] WARN: d_acc=0.000 < 0.60 at step 13000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step013000_s0..2_*.wav
+[M6B 13050] time=1.13763 stft=1.5187 branch=0.52879 band=0.373 alpha=1.153 |dy|/|res|=0.583 dloss=11.8910 g_adv=-0.1796 d_acc=0.484
+[M6B 13100] time=1.26638 stft=1.4811 branch=0.47612 band=0.184 alpha=1.145 |dy|/|res|=1.222 dloss=11.8439 g_adv=0.0780 d_acc=0.531
+[M6B 13150] time=0.82502 stft=1.4089 branch=0.30370 band=0.188 alpha=1.135 |dy|/|res|=0.554 dloss=11.9558 g_adv=0.0466 d_acc=0.422
+[M6B 13200] time=0.82099 stft=1.3250 branch=0.30022 band=0.152 alpha=1.128 |dy|/|res|=0.700 dloss=11.9552 g_adv=-0.0132 d_acc=0.422
+[M6B 13250] time=0.75416 stft=1.3615 branch=0.25972 band=0.130 alpha=1.121 |dy|/|res|=0.675 dloss=11.9474 g_adv=-0.0462 d_acc=0.453
+[M6B 13300] time=0.69321 stft=1.2550 branch=0.24112 band=0.127 alpha=1.115 |dy|/|res|=0.679 dloss=11.9401 g_adv=0.0074 d_acc=0.453
+[M6B 13350] time=0.79640 stft=1.2474 branch=0.28232 band=0.122 alpha=1.111 |dy|/|res|=0.663 dloss=11.9439 g_adv=0.0818 d_acc=0.406
+[M6B 13400] time=0.77145 stft=1.2354 branch=0.25956 band=0.113 alpha=1.106 |dy|/|res|=0.688 dloss=11.9412 g_adv=0.0547 d_acc=0.438
+[M6B 13450] time=0.78184 stft=1.2832 branch=0.27319 band=0.119 alpha=1.103 |dy|/|res|=0.646 dloss=11.9395 g_adv=0.0842 d_acc=0.484
+[M6B 13500] time=0.72846 stft=1.2563 branch=0.24813 band=0.107 alpha=1.100 |dy|/|res|=0.653 dloss=11.9361 g_adv=-0.0040 d_acc=0.453
+[M6B] WARN: d_acc=0.453 < 0.60 at step 13500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 13550] time=0.69581 stft=1.3227 branch=0.23512 band=0.105 alpha=1.097 |dy|/|res|=0.665 dloss=11.9331 g_adv=-0.0101 d_acc=0.469
+[M6B 13600] time=0.77641 stft=1.2716 branch=0.27717 band=0.111 alpha=1.094 |dy|/|res|=0.757 dloss=11.9362 g_adv=0.0386 d_acc=0.453
+[M6B 13650] time=0.74293 stft=1.2280 branch=0.25723 band=0.111 alpha=1.091 |dy|/|res|=0.678 dloss=11.9331 g_adv=0.0356 d_acc=0.438
+[M6B 13700] time=0.81637 stft=1.2784 branch=0.27369 band=0.110 alpha=1.088 |dy|/|res|=0.669 dloss=11.9368 g_adv=0.0729 d_acc=0.453
+[M6B 13750] time=0.78396 stft=1.2114 branch=0.27222 band=0.109 alpha=1.086 |dy|/|res|=0.689 dloss=11.9356 g_adv=0.0880 d_acc=0.469
+[M6B 13800] time=0.71884 stft=1.2739 branch=0.25649 band=0.127 alpha=1.084 |dy|/|res|=0.645 dloss=11.9321 g_adv=-0.0247 d_acc=0.469
+[M6B 13850] time=0.66003 stft=1.2476 branch=0.22914 band=0.111 alpha=1.081 |dy|/|res|=0.692 dloss=11.9269 g_adv=-0.0368 d_acc=0.484
+[M6B 13900] time=0.80913 stft=1.2449 branch=0.27206 band=0.101 alpha=1.078 |dy|/|res|=0.701 dloss=11.9437 g_adv=0.0795 d_acc=0.500
+[M6B 13950] time=0.72094 stft=1.2424 branch=0.24735 band=0.115 alpha=1.076 |dy|/|res|=0.679 dloss=11.9380 g_adv=-0.0162 d_acc=0.453
+[M6B 14000] time=0.68548 stft=1.3188 branch=0.23977 band=0.107 alpha=1.074 |dy|/|res|=0.657 dloss=11.9293 g_adv=-0.0043 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 14000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step014000_s0..2_*.wav
+[M6B 14050] time=0.74235 stft=1.2565 branch=0.25710 band=0.100 alpha=1.073 |dy|/|res|=0.709 dloss=11.9370 g_adv=0.0141 d_acc=0.469
+[M6B 14100] time=0.80299 stft=1.2103 branch=0.27929 band=0.106 alpha=1.071 |dy|/|res|=0.724 dloss=11.9376 g_adv=0.0845 d_acc=0.484
+[M6B 14150] time=0.80526 stft=1.2309 branch=0.26636 band=0.092 alpha=1.069 |dy|/|res|=0.670 dloss=11.9414 g_adv=0.1106 d_acc=0.500
+[M6B 14200] time=0.80500 stft=1.2419 branch=0.28229 band=0.111 alpha=1.067 |dy|/|res|=0.652 dloss=11.9392 g_adv=0.0639 d_acc=0.500
+[M6B 14250] time=0.77361 stft=1.2236 branch=0.26973 band=0.110 alpha=1.065 |dy|/|res|=0.658 dloss=11.9383 g_adv=0.0536 d_acc=0.484
+[M6B 14300] time=0.72434 stft=1.2034 branch=0.24079 band=0.095 alpha=1.064 |dy|/|res|=0.715 dloss=11.9386 g_adv=0.0350 d_acc=0.453
+[M6B 14350] time=0.77578 stft=1.2176 branch=0.26985 band=0.112 alpha=1.062 |dy|/|res|=0.665 dloss=11.9434 g_adv=0.0744 d_acc=0.484
+[M6B 14400] time=0.75188 stft=1.2482 branch=0.25548 band=0.104 alpha=1.060 |dy|/|res|=0.689 dloss=11.9421 g_adv=0.0922 d_acc=0.484
+[M6B 14450] time=0.75283 stft=1.2406 branch=0.26052 band=0.094 alpha=1.058 |dy|/|res|=0.707 dloss=11.9349 g_adv=0.0558 d_acc=0.453
+[M6B 14500] time=0.75831 stft=1.2639 branch=0.25565 band=0.101 alpha=1.057 |dy|/|res|=0.684 dloss=11.9440 g_adv=0.0655 d_acc=0.453
+[M6B] WARN: d_acc=0.453 < 0.60 at step 14500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 14550] time=0.85358 stft=1.2568 branch=0.29343 band=0.102 alpha=1.056 |dy|/|res|=0.748 dloss=11.9478 g_adv=0.1005 d_acc=0.469
+[M6B 14600] time=0.79983 stft=1.2531 branch=0.28109 band=0.109 alpha=1.055 |dy|/|res|=0.676 dloss=11.9432 g_adv=0.1481 d_acc=0.484
+[M6B 14650] time=0.79034 stft=1.2185 branch=0.27050 band=0.103 alpha=1.052 |dy|/|res|=0.673 dloss=11.9426 g_adv=0.0713 d_acc=0.469
+[M6B 14700] time=0.77029 stft=1.2484 branch=0.26896 band=0.093 alpha=1.051 |dy|/|res|=0.686 dloss=11.9475 g_adv=0.1089 d_acc=0.484
+[M6B 14750] time=0.79567 stft=1.1862 branch=0.27937 band=0.115 alpha=1.049 |dy|/|res|=0.660 dloss=11.9399 g_adv=0.0994 d_acc=0.500
+[M6B 14800] time=0.77896 stft=1.2350 branch=0.25924 band=0.096 alpha=1.048 |dy|/|res|=0.744 dloss=11.9434 g_adv=0.1064 d_acc=0.500
+[M6B 14850] time=0.76151 stft=1.1956 branch=0.26602 band=0.102 alpha=1.046 |dy|/|res|=0.664 dloss=11.9515 g_adv=0.0634 d_acc=0.500
+[M6B 14900] time=0.75820 stft=1.2504 branch=0.25893 band=0.089 alpha=1.045 |dy|/|res|=0.765 dloss=11.9412 g_adv=0.1298 d_acc=0.484
+[M6B 14950] time=0.72880 stft=1.2794 branch=0.27053 band=0.104 alpha=1.044 |dy|/|res|=0.649 dloss=11.9535 g_adv=0.0457 d_acc=0.500
+[M6B 15000] time=0.86934 stft=1.1836 branch=0.29777 band=0.113 alpha=1.043 |dy|/|res|=0.702 dloss=11.9475 g_adv=0.1346 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 15000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step015000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step015000.pth
+[M6B 15050] time=0.83385 stft=1.2306 branch=0.28309 band=0.095 alpha=1.041 |dy|/|res|=0.639 dloss=11.9574 g_adv=0.1650 d_acc=0.484
+[M6B 15100] time=0.76962 stft=1.2732 branch=0.26734 band=0.114 alpha=1.039 |dy|/|res|=0.689 dloss=11.9475 g_adv=0.0815 d_acc=0.453
+[M6B 15150] time=0.76873 stft=1.2257 branch=0.26083 band=0.101 alpha=1.038 |dy|/|res|=0.706 dloss=11.9474 g_adv=0.1331 d_acc=0.484
+[M6B 15200] time=0.75293 stft=1.1891 branch=0.26104 band=0.104 alpha=1.037 |dy|/|res|=0.716 dloss=11.9412 g_adv=0.1320 d_acc=0.500
+[M6B 15250] time=0.83015 stft=1.2440 branch=0.28941 band=0.093 alpha=1.035 |dy|/|res|=0.687 dloss=11.9432 g_adv=0.1130 d_acc=0.500
+[M6B 15300] time=0.71505 stft=1.2327 branch=0.24826 band=0.102 alpha=1.034 |dy|/|res|=0.685 dloss=11.9442 g_adv=0.0219 d_acc=0.484
+[M6B 15350] time=0.74202 stft=1.2426 branch=0.25369 band=0.092 alpha=1.033 |dy|/|res|=0.724 dloss=11.9464 g_adv=0.0723 d_acc=0.500
+[M6B 15400] time=0.72613 stft=1.2113 branch=0.25441 band=0.102 alpha=1.032 |dy|/|res|=0.685 dloss=11.9572 g_adv=0.0743 d_acc=0.500
+[M6B 15450] time=0.75997 stft=1.2524 branch=0.25878 band=0.106 alpha=1.031 |dy|/|res|=0.693 dloss=11.9566 g_adv=0.1139 d_acc=0.484
+[M6B 15500] time=0.78550 stft=1.2054 branch=0.27234 band=0.124 alpha=1.030 |dy|/|res|=0.678 dloss=11.9469 g_adv=0.1104 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 15500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 15550] time=0.79698 stft=1.2314 branch=0.27513 band=0.107 alpha=1.029 |dy|/|res|=0.682 dloss=11.9437 g_adv=0.1092 d_acc=0.500
+[M6B 15600] time=0.77925 stft=1.2289 branch=0.26663 band=0.091 alpha=1.028 |dy|/|res|=0.709 dloss=11.9389 g_adv=0.1512 d_acc=0.484
+[M6B 15650] time=0.80202 stft=1.2120 branch=0.26285 band=0.091 alpha=1.027 |dy|/|res|=0.736 dloss=11.9456 g_adv=0.1555 d_acc=0.500
+[M6B 15700] time=0.92533 stft=1.1948 branch=0.31533 band=0.103 alpha=1.026 |dy|/|res|=0.693 dloss=11.9501 g_adv=0.1367 d_acc=0.500
+[M6B 15750] time=0.79961 stft=1.1992 branch=0.26544 band=0.087 alpha=1.025 |dy|/|res|=0.724 dloss=11.9422 g_adv=0.1366 d_acc=0.484
+[M6B 15800] time=0.71586 stft=1.1906 branch=0.23960 band=0.099 alpha=1.023 |dy|/|res|=0.745 dloss=11.9496 g_adv=0.0631 d_acc=0.500
+[M6B 15850] time=0.72362 stft=1.2534 branch=0.24922 band=0.094 alpha=1.021 |dy|/|res|=0.713 dloss=11.9588 g_adv=0.0880 d_acc=0.500
+[M6B 15900] time=0.76847 stft=1.2052 branch=0.25558 band=0.100 alpha=1.021 |dy|/|res|=0.732 dloss=11.9402 g_adv=0.1647 d_acc=0.500
+[M6B 15950] time=0.83550 stft=1.2059 branch=0.27732 band=0.095 alpha=1.020 |dy|/|res|=0.701 dloss=11.9543 g_adv=0.1550 d_acc=0.500
+[M6B 16000] time=0.79002 stft=1.2170 branch=0.26839 band=0.100 alpha=1.019 |dy|/|res|=0.701 dloss=11.9392 g_adv=0.1059 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 16000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step016000_s0..2_*.wav
+[M6B 16050] time=0.74675 stft=1.2285 branch=0.25484 band=0.087 alpha=1.018 |dy|/|res|=0.738 dloss=11.9531 g_adv=0.0951 d_acc=0.469
+[M6B 16100] time=0.75107 stft=1.2283 branch=0.24854 band=0.094 alpha=1.018 |dy|/|res|=0.745 dloss=11.9396 g_adv=0.1270 d_acc=0.484
+[M6B 16150] time=0.80758 stft=1.2807 branch=0.27020 band=0.107 alpha=1.017 |dy|/|res|=0.741 dloss=11.9306 g_adv=0.1587 d_acc=0.484
+[M6B 16200] time=0.79855 stft=1.2084 branch=0.27021 band=0.092 alpha=1.016 |dy|/|res|=0.717 dloss=11.9433 g_adv=0.1818 d_acc=0.500
+[M6B 16250] time=0.76924 stft=1.2249 branch=0.26196 band=0.092 alpha=1.015 |dy|/|res|=0.721 dloss=11.9410 g_adv=0.1239 d_acc=0.500
+[M6B 16300] time=0.78642 stft=1.2018 branch=0.26538 band=0.100 alpha=1.014 |dy|/|res|=0.713 dloss=11.9287 g_adv=0.1077 d_acc=0.484
+[M6B 16350] time=0.77677 stft=1.1846 branch=0.27540 band=0.104 alpha=1.012 |dy|/|res|=0.716 dloss=11.9376 g_adv=0.1288 d_acc=0.500
+[M6B 16400] time=0.83623 stft=1.2278 branch=0.28306 band=0.119 alpha=1.011 |dy|/|res|=0.739 dloss=11.9331 g_adv=0.1486 d_acc=0.500
+[M6B 16450] time=0.75608 stft=1.2319 branch=0.26041 band=0.102 alpha=1.011 |dy|/|res|=0.721 dloss=11.9232 g_adv=0.1291 d_acc=0.500
+[M6B 16500] time=0.75344 stft=1.1907 branch=0.25839 band=0.096 alpha=1.010 |dy|/|res|=0.707 dloss=11.9208 g_adv=0.1759 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 16500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 16550] time=0.81326 stft=1.2153 branch=0.27846 band=0.089 alpha=1.009 |dy|/|res|=0.714 dloss=11.9190 g_adv=0.1492 d_acc=0.531
+[M6B 16600] time=0.73282 stft=1.2901 branch=0.25094 band=0.098 alpha=1.009 |dy|/|res|=0.732 dloss=11.9020 g_adv=0.1341 d_acc=0.500
+[M6B 16650] time=0.74940 stft=1.2302 branch=0.25352 band=0.090 alpha=1.008 |dy|/|res|=0.708 dloss=11.9083 g_adv=0.1392 d_acc=0.500
+[M6B 16700] time=0.75248 stft=1.1974 branch=0.25306 band=0.088 alpha=1.007 |dy|/|res|=0.751 dloss=11.9033 g_adv=0.1038 d_acc=0.500
+[M6B 16750] time=0.68461 stft=1.2733 branch=0.23563 band=0.086 alpha=1.006 |dy|/|res|=0.764 dloss=11.9036 g_adv=0.0924 d_acc=0.500
+[M6B 16800] time=0.73485 stft=1.2009 branch=0.25199 band=0.097 alpha=1.006 |dy|/|res|=0.716 dloss=11.8931 g_adv=0.1295 d_acc=0.547
+[M6B 16850] time=0.82507 stft=1.2027 branch=0.27524 band=0.100 alpha=1.004 |dy|/|res|=0.704 dloss=11.8753 g_adv=0.1249 d_acc=0.594
+[M6B 16900] time=0.76828 stft=1.2592 branch=0.26297 band=0.104 alpha=1.003 |dy|/|res|=0.659 dloss=11.8837 g_adv=0.1465 d_acc=0.516
+[M6B 16950] time=0.73711 stft=1.2028 branch=0.24607 band=0.102 alpha=1.002 |dy|/|res|=0.711 dloss=11.8524 g_adv=0.1016 d_acc=0.516
+[M6B 17000] time=0.82228 stft=1.2116 branch=0.28584 band=0.091 alpha=1.000 |dy|/|res|=0.699 dloss=11.8201 g_adv=0.1246 d_acc=0.531
+[M6B] WARN: d_acc=0.531 < 0.60 at step 17000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step017000_s0..2_*.wav
+[M6B 17050] time=0.77285 stft=1.2299 branch=0.26354 band=0.106 alpha=0.999 |dy|/|res|=0.709 dloss=11.8200 g_adv=0.1194 d_acc=0.531
+[M6B 17100] time=0.72701 stft=1.2340 branch=0.24248 band=0.097 alpha=0.998 |dy|/|res|=0.696 dloss=11.8038 g_adv=0.1215 d_acc=0.562
+[M6B 17150] time=0.88238 stft=1.2534 branch=0.28420 band=0.100 alpha=0.997 |dy|/|res|=0.702 dloss=11.7992 g_adv=0.1096 d_acc=0.547
+[M6B 17200] time=0.85512 stft=1.1847 branch=0.28284 band=0.097 alpha=0.996 |dy|/|res|=0.683 dloss=11.7598 g_adv=0.0799 d_acc=0.641
+[M6B 17250] time=0.80948 stft=1.2459 branch=0.27694 band=0.114 alpha=0.996 |dy|/|res|=0.720 dloss=11.7871 g_adv=0.0297 d_acc=0.531
+[M6B 17300] time=0.81909 stft=1.1731 branch=0.27760 band=0.100 alpha=0.995 |dy|/|res|=0.710 dloss=11.7198 g_adv=0.0373 d_acc=0.578
+[M6B 17350] time=0.83811 stft=1.2128 branch=0.28518 band=0.111 alpha=0.994 |dy|/|res|=0.655 dloss=11.7245 g_adv=-0.0222 d_acc=0.656
+[M6B 17400] time=0.74220 stft=1.1914 branch=0.25542 band=0.102 alpha=0.994 |dy|/|res|=0.696 dloss=11.7422 g_adv=-0.0919 d_acc=0.594
+[M6B 17450] time=0.82944 stft=1.2482 branch=0.27718 band=0.105 alpha=0.994 |dy|/|res|=0.744 dloss=11.7385 g_adv=-0.1074 d_acc=0.562
+[M6B 17500] time=0.78465 stft=1.2619 branch=0.26712 band=0.107 alpha=0.994 |dy|/|res|=0.788 dloss=11.7216 g_adv=-0.1872 d_acc=0.562
+[M6B] WARN: d_acc=0.562 < 0.60 at step 17500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 17550] time=0.82389 stft=1.1475 branch=0.27382 band=0.099 alpha=0.995 |dy|/|res|=0.815 dloss=11.7149 g_adv=-0.1927 d_acc=0.547
+[M6B 17600] time=0.95841 stft=1.1776 branch=0.30686 band=0.103 alpha=0.997 |dy|/|res|=0.816 dloss=11.6752 g_adv=-0.1791 d_acc=0.547
+[M6B 17650] time=0.95439 stft=1.1896 branch=0.31684 band=0.094 alpha=1.000 |dy|/|res|=0.928 dloss=11.7099 g_adv=-0.3047 d_acc=0.516
+[M6B 17700] time=0.91148 stft=1.2523 branch=0.30545 band=0.117 alpha=1.003 |dy|/|res|=0.952 dloss=11.7590 g_adv=-0.3344 d_acc=0.500
+[M6B 17750] time=0.96822 stft=1.2295 branch=0.30861 band=0.101 alpha=1.008 |dy|/|res|=1.020 dloss=11.7291 g_adv=-0.3177 d_acc=0.484
+[M6B 17800] time=1.12545 stft=1.1908 branch=0.35506 band=0.094 alpha=1.014 |dy|/|res|=1.078 dloss=11.7520 g_adv=-0.4773 d_acc=0.500
+[M6B 17850] time=1.01990 stft=1.2118 branch=0.33890 band=0.099 alpha=1.020 |dy|/|res|=1.093 dloss=11.8347 g_adv=-0.3991 d_acc=0.484
+[M6B 17900] time=1.08743 stft=1.1891 branch=0.34112 band=0.083 alpha=1.027 |dy|/|res|=1.184 dloss=11.8386 g_adv=-0.3784 d_acc=0.453
+[M6B 17950] time=1.10616 stft=1.2102 branch=0.34544 band=0.085 alpha=1.033 |dy|/|res|=1.216 dloss=11.8529 g_adv=-0.4441 d_acc=0.484
+[M6B 18000] time=1.04330 stft=1.2250 branch=0.32793 band=0.085 alpha=1.041 |dy|/|res|=1.164 dloss=11.8062 g_adv=-0.3597 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 18000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step018000_s0..2_*.wav
+[M6B 18050] time=1.16749 stft=1.1917 branch=0.35678 band=0.080 alpha=1.046 |dy|/|res|=1.205 dloss=11.8051 g_adv=-0.4556 d_acc=0.469
+[M6B 18100] time=1.04511 stft=1.1991 branch=0.31895 band=0.084 alpha=1.051 |dy|/|res|=1.107 dloss=11.7708 g_adv=-0.4088 d_acc=0.500
+[M6B 18150] time=0.93708 stft=1.2572 branch=0.30376 band=0.090 alpha=1.057 |dy|/|res|=1.102 dloss=11.7144 g_adv=-0.3238 d_acc=0.469
+[M6B 18200] time=1.25967 stft=1.2306 branch=0.39417 band=0.098 alpha=1.062 |dy|/|res|=1.208 dloss=11.8557 g_adv=-0.5163 d_acc=0.500
+[M6B 18250] time=1.12395 stft=1.2548 branch=0.34205 band=0.099 alpha=1.068 |dy|/|res|=1.085 dloss=11.6546 g_adv=-0.3188 d_acc=0.469
+[M6B 18300] time=1.35372 stft=1.2626 branch=0.40457 band=0.114 alpha=1.074 |dy|/|res|=1.244 dloss=11.8863 g_adv=-0.6096 d_acc=0.484
+[M6B 18350] time=1.28466 stft=1.1922 branch=0.39043 band=0.100 alpha=1.080 |dy|/|res|=1.176 dloss=11.7680 g_adv=-0.4117 d_acc=0.469
+[M6B 18400] time=1.20216 stft=1.2221 branch=0.37437 band=0.085 alpha=1.084 |dy|/|res|=1.142 dloss=11.7104 g_adv=-0.4252 d_acc=0.453
+[M6B 18450] time=1.15997 stft=1.1759 branch=0.34807 band=0.083 alpha=1.088 |dy|/|res|=1.137 dloss=11.6054 g_adv=-0.3283 d_acc=0.469
+[M6B 18500] time=1.42851 stft=1.2384 branch=0.40951 band=0.094 alpha=1.094 |dy|/|res|=1.254 dloss=11.7156 g_adv=-0.5228 d_acc=0.469
+[M6B] WARN: d_acc=0.469 < 0.60 at step 18500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 18550] time=1.01548 stft=1.2197 branch=0.30917 band=0.095 alpha=1.097 |dy|/|res|=1.085 dloss=11.5157 g_adv=-0.3264 d_acc=0.484
+[M6B 18600] time=1.10079 stft=1.2068 branch=0.33428 band=0.084 alpha=1.103 |dy|/|res|=1.080 dloss=11.4032 g_adv=-0.2976 d_acc=0.484
+[M6B 18650] time=133.99893 stft=4.1752 branch=34.90438 band=0.783 alpha=1.112 |dy|/|res|=350.312 dloss=442.3983 g_adv=-385.6218 d_acc=0.016
+[M6B 18700] time=2.45455 stft=1.9971 branch=0.93383 band=0.611 alpha=1.115 |dy|/|res|=1.544 dloss=11.4408 g_adv=0.5118 d_acc=0.688
+[M6B 18750] time=0.81390 stft=1.4211 branch=0.29501 band=0.158 alpha=1.109 |dy|/|res|=0.687 dloss=12.0672 g_adv=-0.3529 d_acc=0.406
+[M6B 18800] time=0.79729 stft=1.3764 branch=0.28319 band=0.134 alpha=1.103 |dy|/|res|=0.738 dloss=12.0603 g_adv=-0.2140 d_acc=0.359
+[M6B 18850] time=0.72698 stft=1.3323 branch=0.25085 band=0.119 alpha=1.097 |dy|/|res|=0.717 dloss=12.0426 g_adv=-0.2017 d_acc=0.328
+[M6B 18900] time=0.74911 stft=1.3174 branch=0.26434 band=0.119 alpha=1.091 |dy|/|res|=0.640 dloss=12.0943 g_adv=-0.1784 d_acc=0.312
+[M6B 18950] time=0.75182 stft=1.3253 branch=0.26937 band=0.132 alpha=1.085 |dy|/|res|=0.628 dloss=12.0951 g_adv=-0.1674 d_acc=0.234
+[M6B 19000] time=0.74526 stft=1.3426 branch=0.25129 band=0.113 alpha=1.080 |dy|/|res|=0.721 dloss=12.0660 g_adv=-0.1698 d_acc=0.344
+[M6B] WARN: d_acc=0.344 < 0.60 at step 19000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step019000_s0..2_*.wav
+[M6B 19050] time=0.85736 stft=1.3280 branch=0.29883 band=0.121 alpha=1.075 |dy|/|res|=0.624 dloss=12.1026 g_adv=-0.1214 d_acc=0.250
+[M6B 19100] time=0.81369 stft=1.3485 branch=0.26740 band=0.112 alpha=1.070 |dy|/|res|=0.629 dloss=12.1052 g_adv=-0.0760 d_acc=0.219
+[M6B 19150] time=0.73370 stft=1.3218 branch=0.26111 band=0.112 alpha=1.065 |dy|/|res|=0.680 dloss=12.0601 g_adv=-0.1302 d_acc=0.297
+[M6B 19200] time=0.82087 stft=1.3514 branch=0.27470 band=0.111 alpha=1.061 |dy|/|res|=0.642 dloss=12.0892 g_adv=-0.0574 d_acc=0.312
+[M6B 19250] time=0.78697 stft=1.3341 branch=0.27304 band=0.110 alpha=1.057 |dy|/|res|=0.739 dloss=12.0195 g_adv=-0.0340 d_acc=0.406
+[M6B 19300] time=0.83428 stft=1.2745 branch=0.27555 band=0.110 alpha=1.053 |dy|/|res|=0.658 dloss=12.0717 g_adv=-0.0116 d_acc=0.344
+[M6B 19350] time=0.83741 stft=1.2556 branch=0.27647 band=0.102 alpha=1.049 |dy|/|res|=0.632 dloss=12.0829 g_adv=-0.0263 d_acc=0.312
+[M6B 19400] time=0.72209 stft=1.3015 branch=0.24822 band=0.103 alpha=1.046 |dy|/|res|=0.702 dloss=12.0280 g_adv=-0.0925 d_acc=0.344
+[M6B 19450] time=0.88084 stft=1.2568 branch=0.29695 band=0.107 alpha=1.044 |dy|/|res|=0.635 dloss=12.0705 g_adv=-0.0174 d_acc=0.266
+[M6B 19500] time=0.74736 stft=1.3318 branch=0.25083 band=0.100 alpha=1.040 |dy|/|res|=0.738 dloss=12.0188 g_adv=-0.0257 d_acc=0.312
+[M6B] WARN: d_acc=0.312 < 0.60 at step 19500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 19550] time=0.78998 stft=1.3185 branch=0.25839 band=0.098 alpha=1.037 |dy|/|res|=0.679 dloss=12.0501 g_adv=-0.0641 d_acc=0.328
+[M6B 19600] time=0.79188 stft=1.2812 branch=0.26687 band=0.097 alpha=1.035 |dy|/|res|=0.643 dloss=12.0450 g_adv=-0.0125 d_acc=0.391
+[M6B 19650] time=0.76350 stft=1.2789 branch=0.25590 band=0.102 alpha=1.032 |dy|/|res|=0.685 dloss=12.0309 g_adv=-0.0220 d_acc=0.422
+[M6B 19700] time=0.79080 stft=1.2596 branch=0.25914 band=0.099 alpha=1.029 |dy|/|res|=0.707 dloss=12.0212 g_adv=-0.0314 d_acc=0.391
+[M6B 19750] time=0.74057 stft=1.3083 branch=0.25306 band=0.098 alpha=1.026 |dy|/|res|=0.669 dloss=12.0218 g_adv=-0.0968 d_acc=0.359
+[M6B 19800] time=0.77946 stft=1.2722 branch=0.26362 band=0.095 alpha=1.023 |dy|/|res|=0.684 dloss=12.0208 g_adv=-0.0519 d_acc=0.391
+[M6B 19850] time=0.82090 stft=1.2862 branch=0.26545 band=0.094 alpha=1.021 |dy|/|res|=0.694 dloss=12.0221 g_adv=-0.0199 d_acc=0.344
+[M6B 19900] time=0.75257 stft=1.2976 branch=0.24491 band=0.093 alpha=1.019 |dy|/|res|=0.687 dloss=12.0104 g_adv=-0.1164 d_acc=0.328
+[M6B 19950] time=0.71603 stft=1.2729 branch=0.24275 band=0.095 alpha=1.018 |dy|/|res|=0.716 dloss=11.9995 g_adv=-0.1199 d_acc=0.328
+[M6B 20000] time=0.77135 stft=1.2851 branch=0.26689 band=0.097 alpha=1.016 |dy|/|res|=0.693 dloss=11.9978 g_adv=-0.1186 d_acc=0.359
+[M6B] WARN: d_acc=0.359 < 0.60 at step 20000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step020000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step020000.pth
+[M6B 20050] time=0.75815 stft=1.3012 branch=0.26414 band=0.097 alpha=1.014 |dy|/|res|=0.706 dloss=11.9954 g_adv=-0.0969 d_acc=0.359
+[M6B 20100] time=0.74807 stft=1.2684 branch=0.24333 band=0.089 alpha=1.012 |dy|/|res|=0.674 dloss=11.9974 g_adv=-0.1625 d_acc=0.406
+[M6B 20150] time=0.78675 stft=1.2679 branch=0.26645 band=0.087 alpha=1.011 |dy|/|res|=0.688 dloss=11.9957 g_adv=-0.0827 d_acc=0.406
+[M6B 20200] time=0.74463 stft=1.2893 branch=0.25042 band=0.099 alpha=1.010 |dy|/|res|=0.703 dloss=11.9785 g_adv=-0.0751 d_acc=0.406
+[M6B 20250] time=0.77245 stft=1.2766 branch=0.26130 band=0.097 alpha=1.009 |dy|/|res|=0.682 dloss=11.9859 g_adv=-0.0919 d_acc=0.438
+[M6B 20300] time=0.77941 stft=1.2907 branch=0.25341 band=0.085 alpha=1.008 |dy|/|res|=0.697 dloss=11.9844 g_adv=-0.0390 d_acc=0.375
+[M6B 20350] time=0.81978 stft=1.2910 branch=0.26476 band=0.082 alpha=1.007 |dy|/|res|=0.707 dloss=11.9857 g_adv=-0.0019 d_acc=0.375
+[M6B 20400] time=0.81312 stft=1.1871 branch=0.26249 band=0.088 alpha=1.005 |dy|/|res|=0.689 dloss=11.9819 g_adv=0.0255 d_acc=0.422
+[M6B 20450] time=0.73644 stft=1.2882 branch=0.25394 band=0.094 alpha=1.005 |dy|/|res|=0.669 dloss=11.9797 g_adv=-0.0583 d_acc=0.422
+[M6B 20500] time=0.76522 stft=1.2038 branch=0.25949 band=0.086 alpha=1.004 |dy|/|res|=0.713 dloss=11.9695 g_adv=-0.0230 d_acc=0.422
+[M6B] WARN: d_acc=0.422 < 0.60 at step 20500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 20550] time=0.76309 stft=1.2402 branch=0.25943 band=0.095 alpha=1.003 |dy|/|res|=0.720 dloss=11.9638 g_adv=0.0119 d_acc=0.422
+[M6B 20600] time=0.77601 stft=1.2463 branch=0.26722 band=0.097 alpha=1.002 |dy|/|res|=0.675 dloss=11.9707 g_adv=-0.0738 d_acc=0.422
+[M6B 20650] time=0.80169 stft=1.2356 branch=0.27164 band=0.093 alpha=1.001 |dy|/|res|=0.679 dloss=11.9706 g_adv=0.0078 d_acc=0.484
+[M6B 20700] time=0.80926 stft=1.2296 branch=0.27695 band=0.088 alpha=1.000 |dy|/|res|=0.664 dloss=11.9749 g_adv=-0.0177 d_acc=0.422
+[M6B 20750] time=0.70870 stft=1.2406 branch=0.23763 band=0.086 alpha=0.999 |dy|/|res|=0.706 dloss=11.9701 g_adv=-0.0669 d_acc=0.438
+[M6B 20800] time=0.75498 stft=1.2084 branch=0.25019 band=0.087 alpha=0.999 |dy|/|res|=0.731 dloss=11.9657 g_adv=-0.0702 d_acc=0.438
+[M6B 20850] time=0.80107 stft=1.2468 branch=0.26945 band=0.085 alpha=0.998 |dy|/|res|=0.725 dloss=11.9564 g_adv=-0.0163 d_acc=0.453
+[M6B 20900] time=0.71224 stft=1.2931 branch=0.23766 band=0.084 alpha=0.998 |dy|/|res|=0.711 dloss=11.9563 g_adv=-0.0786 d_acc=0.438
+[M6B 20950] time=0.73944 stft=1.2684 branch=0.25170 band=0.096 alpha=0.997 |dy|/|res|=0.697 dloss=11.9630 g_adv=-0.0507 d_acc=0.484
+[M6B 21000] time=0.77476 stft=1.3061 branch=0.26636 band=0.104 alpha=0.996 |dy|/|res|=0.723 dloss=11.9545 g_adv=-0.0490 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 21000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step021000_s0..2_*.wav
+[M6B 21050] time=0.81216 stft=1.2558 branch=0.26976 band=0.089 alpha=0.996 |dy|/|res|=0.719 dloss=11.9530 g_adv=-0.0431 d_acc=0.453
+[M6B 21100] time=0.79439 stft=1.2750 branch=0.26513 band=0.099 alpha=0.995 |dy|/|res|=0.711 dloss=11.9681 g_adv=-0.0426 d_acc=0.469
+[M6B 21150] time=0.83381 stft=1.2668 branch=0.28643 band=0.095 alpha=0.995 |dy|/|res|=0.680 dloss=11.9717 g_adv=0.0003 d_acc=0.453
+[M6B 21200] time=0.75014 stft=1.2467 branch=0.25623 band=0.082 alpha=0.994 |dy|/|res|=0.702 dloss=11.9696 g_adv=-0.0000 d_acc=0.469
+[M6B 21250] time=0.75476 stft=1.2481 branch=0.25399 band=0.086 alpha=0.993 |dy|/|res|=0.704 dloss=11.9625 g_adv=0.0440 d_acc=0.500
+[M6B 21300] time=0.80956 stft=1.2319 branch=0.27182 band=0.081 alpha=0.993 |dy|/|res|=0.689 dloss=11.9678 g_adv=0.0583 d_acc=0.469
+[M6B 21350] time=0.73733 stft=1.2323 branch=0.24876 band=0.091 alpha=0.992 |dy|/|res|=0.722 dloss=11.9658 g_adv=0.0846 d_acc=0.500
+[M6B 21400] time=0.72797 stft=1.2525 branch=0.25318 band=0.089 alpha=0.992 |dy|/|res|=0.797 dloss=11.9571 g_adv=0.0266 d_acc=0.500
+[M6B 21450] time=0.77418 stft=1.2148 branch=0.26468 band=0.100 alpha=0.992 |dy|/|res|=0.711 dloss=11.9594 g_adv=0.0997 d_acc=0.484
+[M6B 21500] time=0.80615 stft=1.2335 branch=0.27202 band=0.088 alpha=0.991 |dy|/|res|=0.703 dloss=11.9646 g_adv=0.0997 d_acc=0.422
+[M6B] WARN: d_acc=0.422 < 0.60 at step 21500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 21550] time=0.69182 stft=1.2112 branch=0.23731 band=0.092 alpha=0.990 |dy|/|res|=0.746 dloss=11.9494 g_adv=0.0403 d_acc=0.469
+[M6B 21600] time=0.77549 stft=1.2341 branch=0.25028 band=0.091 alpha=0.990 |dy|/|res|=0.757 dloss=11.9569 g_adv=0.0219 d_acc=0.422
+[M6B 21650] time=0.73098 stft=1.3037 branch=0.25786 band=0.099 alpha=0.990 |dy|/|res|=0.773 dloss=11.9526 g_adv=0.0506 d_acc=0.453
+[M6B 21700] time=0.79507 stft=1.2367 branch=0.27294 band=0.087 alpha=0.990 |dy|/|res|=0.685 dloss=11.9631 g_adv=0.0556 d_acc=0.438
+[M6B 21750] time=0.76213 stft=1.2673 branch=0.25238 band=0.081 alpha=0.990 |dy|/|res|=0.732 dloss=11.9634 g_adv=0.0324 d_acc=0.484
+[M6B 21800] time=0.72703 stft=1.2635 branch=0.24451 band=0.096 alpha=0.990 |dy|/|res|=0.744 dloss=11.9443 g_adv=0.0702 d_acc=0.484
+[M6B 21850] time=0.70304 stft=1.2363 branch=0.24389 band=0.089 alpha=0.989 |dy|/|res|=0.775 dloss=11.9535 g_adv=0.0011 d_acc=0.469
+[M6B 21900] time=0.73368 stft=1.2777 branch=0.24435 band=0.084 alpha=0.989 |dy|/|res|=0.739 dloss=11.9593 g_adv=0.0156 d_acc=0.453
+[M6B 21950] time=0.72039 stft=1.2513 branch=0.24884 band=0.094 alpha=0.988 |dy|/|res|=0.701 dloss=11.9548 g_adv=0.0293 d_acc=0.500
+[M6B 22000] time=0.76019 stft=1.2446 branch=0.26039 band=0.097 alpha=0.988 |dy|/|res|=0.756 dloss=11.9486 g_adv=0.0596 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 22000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step022000_s0..2_*.wav
+[M6B 22050] time=0.71397 stft=1.2518 branch=0.23782 band=0.088 alpha=0.987 |dy|/|res|=0.738 dloss=11.9532 g_adv=0.0046 d_acc=0.484
+[M6B 22100] time=0.79432 stft=1.2807 branch=0.25965 band=0.103 alpha=0.987 |dy|/|res|=0.724 dloss=11.9592 g_adv=0.0813 d_acc=0.484
+[M6B 22150] time=0.79921 stft=1.2331 branch=0.27317 band=0.088 alpha=0.987 |dy|/|res|=0.730 dloss=11.9521 g_adv=0.0898 d_acc=0.469
+[M6B 22200] time=0.77972 stft=1.2602 branch=0.25817 band=0.090 alpha=0.986 |dy|/|res|=0.700 dloss=11.9522 g_adv=0.0667 d_acc=0.484
+[M6B 22250] time=0.75026 stft=1.2594 branch=0.26088 band=0.094 alpha=0.986 |dy|/|res|=0.686 dloss=11.9597 g_adv=0.0468 d_acc=0.500
+[M6B 22300] time=0.77780 stft=1.2591 branch=0.25871 band=0.086 alpha=0.985 |dy|/|res|=0.737 dloss=11.9423 g_adv=0.0257 d_acc=0.484
+[M6B 22350] time=0.78680 stft=1.2198 branch=0.26108 band=0.088 alpha=0.985 |dy|/|res|=0.723 dloss=11.9548 g_adv=0.0462 d_acc=0.469
+[M6B 22400] time=0.69182 stft=1.2619 branch=0.23953 band=0.088 alpha=0.986 |dy|/|res|=0.723 dloss=11.9541 g_adv=-0.0802 d_acc=0.469
+[M6B 22450] time=0.74458 stft=1.2346 branch=0.25255 band=0.090 alpha=0.986 |dy|/|res|=0.722 dloss=11.9479 g_adv=-0.0914 d_acc=0.469
+[M6B 22500] time=0.77941 stft=1.2801 branch=0.27064 band=0.101 alpha=0.985 |dy|/|res|=0.726 dloss=11.9493 g_adv=-0.0826 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 22500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 22550] time=0.80571 stft=1.1941 branch=0.27444 band=0.088 alpha=0.985 |dy|/|res|=0.721 dloss=11.9450 g_adv=-0.0568 d_acc=0.500
+[M6B 22600] time=0.79940 stft=1.2266 branch=0.26619 band=0.094 alpha=0.985 |dy|/|res|=0.703 dloss=11.9571 g_adv=-0.0677 d_acc=0.469
+[M6B 22650] time=0.75668 stft=1.2762 branch=0.25782 band=0.093 alpha=0.985 |dy|/|res|=0.670 dloss=11.9713 g_adv=-0.0838 d_acc=0.484
+[M6B 22700] time=0.80266 stft=1.2131 branch=0.26823 band=0.083 alpha=0.984 |dy|/|res|=0.681 dloss=11.9707 g_adv=0.1134 d_acc=0.500
+[M6B 22750] time=0.80813 stft=1.2772 branch=0.27790 band=0.083 alpha=0.984 |dy|/|res|=0.780 dloss=11.9516 g_adv=0.0964 d_acc=0.500
+[M6B 22800] time=0.81002 stft=1.2010 branch=0.26597 band=0.082 alpha=0.984 |dy|/|res|=0.713 dloss=11.9374 g_adv=0.1274 d_acc=0.500
+[M6B 22850] time=0.77740 stft=1.2268 branch=0.26266 band=0.082 alpha=0.985 |dy|/|res|=0.703 dloss=11.9477 g_adv=0.0148 d_acc=0.500
+[M6B 22900] time=0.80346 stft=1.2414 branch=0.26131 band=0.093 alpha=0.985 |dy|/|res|=0.685 dloss=11.9573 g_adv=0.0726 d_acc=0.500
+[M6B 22950] time=0.79025 stft=1.2011 branch=0.26721 band=0.088 alpha=0.984 |dy|/|res|=0.706 dloss=11.9582 g_adv=0.1133 d_acc=0.500
+[M6B 23000] time=0.78192 stft=1.2102 branch=0.26253 band=0.090 alpha=0.984 |dy|/|res|=0.711 dloss=11.9456 g_adv=0.1403 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 23000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step023000_s0..2_*.wav
+[M6B 23050] time=0.76647 stft=1.2232 branch=0.25754 band=0.090 alpha=0.984 |dy|/|res|=0.730 dloss=11.9425 g_adv=0.0888 d_acc=0.453
+[M6B 23100] time=0.76904 stft=1.2042 branch=0.25891 band=0.086 alpha=0.984 |dy|/|res|=0.720 dloss=11.9466 g_adv=0.0953 d_acc=0.469
+[M6B 23150] time=0.76900 stft=1.2307 branch=0.26702 band=0.090 alpha=0.983 |dy|/|res|=0.735 dloss=11.9351 g_adv=0.0451 d_acc=0.484
+[M6B 23200] time=0.75971 stft=1.2484 branch=0.25790 band=0.086 alpha=0.983 |dy|/|res|=0.747 dloss=11.9499 g_adv=0.0910 d_acc=0.500
+[M6B 23250] time=0.79682 stft=1.2729 branch=0.27841 band=0.093 alpha=0.983 |dy|/|res|=0.777 dloss=11.9484 g_adv=0.0723 d_acc=0.484
+[M6B 23300] time=0.70459 stft=1.2467 branch=0.24994 band=0.100 alpha=0.982 |dy|/|res|=0.675 dloss=11.9651 g_adv=0.0752 d_acc=0.484
+[M6B 23350] time=0.74793 stft=1.2119 branch=0.25526 band=0.087 alpha=0.982 |dy|/|res|=0.726 dloss=11.9444 g_adv=0.0635 d_acc=0.484
+[M6B 23400] time=0.79709 stft=1.2385 branch=0.26959 band=0.095 alpha=0.982 |dy|/|res|=0.686 dloss=11.9554 g_adv=0.1100 d_acc=0.500
+[M6B 23450] time=0.67725 stft=1.2500 branch=0.22887 band=0.100 alpha=0.981 |dy|/|res|=0.738 dloss=11.9362 g_adv=0.0319 d_acc=0.484
+[M6B 23500] time=0.74729 stft=1.2272 branch=0.24071 band=0.084 alpha=0.981 |dy|/|res|=0.730 dloss=11.9441 g_adv=0.1015 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 23500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 23550] time=0.74386 stft=1.2390 branch=0.25152 band=0.093 alpha=0.981 |dy|/|res|=0.736 dloss=11.9258 g_adv=0.0741 d_acc=0.484
+[M6B 23600] time=0.76947 stft=1.2589 branch=0.26509 band=0.104 alpha=0.981 |dy|/|res|=0.713 dloss=11.9345 g_adv=0.0912 d_acc=0.484
+[M6B 23650] time=0.73663 stft=1.2506 branch=0.25249 band=0.087 alpha=0.981 |dy|/|res|=0.740 dloss=11.9494 g_adv=0.1021 d_acc=0.484
+[M6B 23700] time=0.78221 stft=1.2710 branch=0.26700 band=0.088 alpha=0.981 |dy|/|res|=0.775 dloss=11.9386 g_adv=0.0992 d_acc=0.484
+[M6B 23750] time=0.71016 stft=1.2363 branch=0.24607 band=0.083 alpha=0.981 |dy|/|res|=0.715 dloss=11.9535 g_adv=0.0682 d_acc=0.484
+[M6B 23800] time=0.83266 stft=1.1938 branch=0.27971 band=0.087 alpha=0.981 |dy|/|res|=0.736 dloss=11.9511 g_adv=0.0725 d_acc=0.500
+[M6B 23850] time=0.81479 stft=1.2221 branch=0.28372 band=0.100 alpha=0.981 |dy|/|res|=0.730 dloss=11.9285 g_adv=0.1227 d_acc=0.500
+[M6B 23900] time=0.79761 stft=1.2573 branch=0.26280 band=0.088 alpha=0.980 |dy|/|res|=0.762 dloss=11.9192 g_adv=0.0879 d_acc=0.484
+[M6B 23950] time=0.78578 stft=1.2374 branch=0.26599 band=0.086 alpha=0.981 |dy|/|res|=0.722 dloss=11.9406 g_adv=0.0839 d_acc=0.500
+[M6B 24000] time=0.77856 stft=1.2585 branch=0.25902 band=0.095 alpha=0.981 |dy|/|res|=0.723 dloss=11.9485 g_adv=0.0858 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 24000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step024000_s0..2_*.wav
+[M6B 24050] time=0.74130 stft=1.2852 branch=0.24793 band=0.082 alpha=0.981 |dy|/|res|=0.724 dloss=11.9471 g_adv=0.0778 d_acc=0.500
+[M6B 24100] time=0.78529 stft=1.2418 branch=0.26565 band=0.099 alpha=0.981 |dy|/|res|=0.706 dloss=11.9510 g_adv=0.0795 d_acc=0.500
+[M6B 24150] time=0.77047 stft=1.2176 branch=0.25623 band=0.090 alpha=0.981 |dy|/|res|=0.748 dloss=11.9327 g_adv=0.0572 d_acc=0.500
+[M6B 24200] time=0.79854 stft=1.2299 branch=0.27056 band=0.083 alpha=0.980 |dy|/|res|=0.714 dloss=11.9320 g_adv=0.0753 d_acc=0.500
+[M6B 24250] time=0.79770 stft=1.1790 branch=0.26760 band=0.096 alpha=0.980 |dy|/|res|=0.725 dloss=11.9220 g_adv=0.0895 d_acc=0.500
+[M6B 24300] time=0.82610 stft=1.2245 branch=0.28099 band=0.107 alpha=0.980 |dy|/|res|=0.670 dloss=11.9452 g_adv=0.0438 d_acc=0.484
+[M6B 24350] time=0.82528 stft=1.2536 branch=0.32783 band=0.092 alpha=0.979 |dy|/|res|=0.843 dloss=11.9336 g_adv=0.0733 d_acc=0.500
+[M6B 24400] time=0.79878 stft=1.1876 branch=0.26031 band=0.087 alpha=0.979 |dy|/|res|=0.727 dloss=11.9240 g_adv=0.0605 d_acc=0.500
+[M6B 24450] time=0.75796 stft=1.2070 branch=0.26338 band=0.093 alpha=0.979 |dy|/|res|=0.736 dloss=11.9223 g_adv=0.0791 d_acc=0.469
+[M6B 24500] time=0.75065 stft=1.2464 branch=0.25083 band=0.102 alpha=0.979 |dy|/|res|=0.754 dloss=11.9217 g_adv=0.1062 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 24500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 24550] time=0.79692 stft=1.2026 branch=0.26287 band=0.097 alpha=0.979 |dy|/|res|=0.708 dloss=11.9314 g_adv=0.0889 d_acc=0.484
+[M6B 24600] time=0.73762 stft=1.2525 branch=0.24421 band=0.085 alpha=0.979 |dy|/|res|=0.744 dloss=11.9075 g_adv=0.1026 d_acc=0.484
+[M6B 24650] time=0.81089 stft=1.2528 branch=0.28776 band=0.094 alpha=0.978 |dy|/|res|=0.736 dloss=11.9211 g_adv=0.1024 d_acc=0.500
+[M6B 24700] time=0.81450 stft=1.2280 branch=0.27457 band=0.096 alpha=0.978 |dy|/|res|=0.703 dloss=11.9149 g_adv=0.1155 d_acc=0.500
+[M6B 24750] time=0.77960 stft=1.2132 branch=0.26594 band=0.090 alpha=0.978 |dy|/|res|=0.768 dloss=11.9309 g_adv=0.0546 d_acc=0.500
+[M6B 24800] time=0.76141 stft=1.2370 branch=0.26633 band=0.085 alpha=0.978 |dy|/|res|=0.748 dloss=11.9105 g_adv=0.0624 d_acc=0.484
+[M6B 24850] time=0.76993 stft=1.2218 branch=0.26242 band=0.095 alpha=0.978 |dy|/|res|=0.700 dloss=11.9041 g_adv=0.0684 d_acc=0.516
+[M6B 24900] time=0.80434 stft=1.3003 branch=0.27341 band=0.093 alpha=0.978 |dy|/|res|=0.717 dloss=11.9210 g_adv=0.0844 d_acc=0.500
+[M6B 24950] time=0.79848 stft=1.2120 branch=0.27049 band=0.087 alpha=0.978 |dy|/|res|=0.739 dloss=11.9078 g_adv=0.0919 d_acc=0.500
+[M6B 25000] time=0.81652 stft=1.2311 branch=0.27403 band=0.093 alpha=0.978 |dy|/|res|=0.705 dloss=11.8802 g_adv=0.0896 d_acc=0.469
+[M6B] WARN: d_acc=0.469 < 0.60 at step 25000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step025000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step025000.pth
+[M6B 25050] time=0.81529 stft=1.2202 branch=0.28227 band=0.098 alpha=0.978 |dy|/|res|=0.739 dloss=11.9113 g_adv=0.1124 d_acc=0.500
+[M6B 25100] time=0.76431 stft=1.2460 branch=0.25878 band=0.083 alpha=0.979 |dy|/|res|=0.771 dloss=11.9006 g_adv=0.0910 d_acc=0.469
+[M6B 25150] time=0.78097 stft=1.1963 branch=0.25765 band=0.082 alpha=0.979 |dy|/|res|=0.731 dloss=11.8928 g_adv=0.1382 d_acc=0.500
+[M6B 25200] time=0.73392 stft=1.2105 branch=0.24539 band=0.086 alpha=0.979 |dy|/|res|=0.725 dloss=11.8604 g_adv=0.0604 d_acc=0.500
+[M6B 25250] time=0.76154 stft=1.2304 branch=0.26046 band=0.087 alpha=0.979 |dy|/|res|=0.731 dloss=11.8749 g_adv=0.0803 d_acc=0.484
+[M6B 25300] time=0.77686 stft=1.2140 branch=0.25857 band=0.085 alpha=0.979 |dy|/|res|=0.708 dloss=11.8990 g_adv=0.0600 d_acc=0.500
+[M6B 25350] time=0.70781 stft=1.1832 branch=0.23828 band=0.086 alpha=0.979 |dy|/|res|=0.735 dloss=11.9078 g_adv=0.0909 d_acc=0.469
+[M6B 25400] time=0.73467 stft=1.2269 branch=0.24891 band=0.082 alpha=0.979 |dy|/|res|=0.770 dloss=11.8725 g_adv=0.0506 d_acc=0.500
+[M6B 25450] time=0.77018 stft=1.2014 branch=0.25194 band=0.079 alpha=0.978 |dy|/|res|=0.762 dloss=11.9063 g_adv=0.1075 d_acc=0.500
+[M6B 25500] time=0.81691 stft=1.2093 branch=0.27462 band=0.094 alpha=0.979 |dy|/|res|=0.721 dloss=11.8944 g_adv=0.0836 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 25500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 25550] time=0.81841 stft=1.2179 branch=0.27601 band=0.090 alpha=0.979 |dy|/|res|=0.708 dloss=11.8837 g_adv=0.0996 d_acc=0.500
+[M6B 25600] time=0.75604 stft=1.2116 branch=0.26108 band=0.087 alpha=0.979 |dy|/|res|=0.741 dloss=11.8758 g_adv=0.0522 d_acc=0.516
+[M6B 25650] time=0.82867 stft=1.2242 branch=0.28365 band=0.092 alpha=0.980 |dy|/|res|=0.754 dloss=11.8488 g_adv=0.1040 d_acc=0.484
+[M6B 25700] time=0.74741 stft=1.2238 branch=0.25901 band=0.100 alpha=0.979 |dy|/|res|=0.750 dloss=11.8749 g_adv=0.0901 d_acc=0.516
+[M6B 25750] time=0.79523 stft=1.2429 branch=0.27012 band=0.099 alpha=0.979 |dy|/|res|=0.703 dloss=11.8534 g_adv=0.1395 d_acc=0.500
+[M6B 25800] time=0.81660 stft=1.2013 branch=0.28158 band=0.094 alpha=0.980 |dy|/|res|=0.678 dloss=11.8438 g_adv=0.0995 d_acc=0.531
+[M6B 25850] time=0.81141 stft=1.2146 branch=0.27935 band=0.087 alpha=0.979 |dy|/|res|=0.679 dloss=11.8579 g_adv=0.1081 d_acc=0.484
+[M6B 25900] time=0.75538 stft=1.1999 branch=0.25870 band=0.094 alpha=0.978 |dy|/|res|=0.760 dloss=11.8275 g_adv=0.0682 d_acc=0.516
+[M6B 25950] time=0.77294 stft=1.2427 branch=0.26119 band=0.097 alpha=0.978 |dy|/|res|=0.769 dloss=11.8676 g_adv=0.0838 d_acc=0.500
+[M6B 26000] time=0.74048 stft=1.2289 branch=0.24919 band=0.088 alpha=0.978 |dy|/|res|=0.751 dloss=11.8492 g_adv=0.0442 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 26000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step026000_s0..2_*.wav
+[M6B 26050] time=0.80351 stft=1.2049 branch=0.27061 band=0.088 alpha=0.978 |dy|/|res|=0.699 dloss=11.7983 g_adv=0.0813 d_acc=0.500
+[M6B 26100] time=0.70840 stft=1.2223 branch=0.24537 band=0.131 alpha=0.978 |dy|/|res|=0.760 dloss=11.8213 g_adv=0.0345 d_acc=0.500
+[M6B 26150] time=0.69296 stft=1.2749 branch=0.23937 band=0.091 alpha=0.977 |dy|/|res|=0.755 dloss=11.8064 g_adv=0.0099 d_acc=0.531
+[M6B 26200] time=0.76856 stft=1.1995 branch=0.26441 band=0.088 alpha=0.978 |dy|/|res|=0.758 dloss=11.8140 g_adv=0.0867 d_acc=0.500
+[M6B 26250] time=0.80306 stft=1.2583 branch=0.26846 band=0.090 alpha=0.978 |dy|/|res|=0.793 dloss=11.8191 g_adv=0.1021 d_acc=0.547
+[M6B 26300] time=0.78678 stft=1.2101 branch=0.26123 band=0.090 alpha=0.977 |dy|/|res|=0.729 dloss=11.8063 g_adv=0.1202 d_acc=0.547
+[M6B 26350] time=0.82746 stft=1.2238 branch=0.27543 band=0.091 alpha=0.976 |dy|/|res|=0.707 dloss=11.8055 g_adv=0.0744 d_acc=0.547
+[M6B 26400] time=0.71853 stft=1.2132 branch=0.24259 band=0.093 alpha=0.976 |dy|/|res|=0.754 dloss=11.7581 g_adv=0.0343 d_acc=0.500
+[M6B 26450] time=0.70938 stft=1.2230 branch=0.24431 band=0.115 alpha=0.976 |dy|/|res|=0.780 dloss=11.7564 g_adv=0.0501 d_acc=0.594
+[M6B 26500] time=0.74076 stft=1.2793 branch=0.24956 band=0.096 alpha=0.975 |dy|/|res|=0.737 dloss=11.8265 g_adv=0.0317 d_acc=0.516
+[M6B] WARN: d_acc=0.516 < 0.60 at step 26500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 26550] time=0.80844 stft=1.2058 branch=0.26538 band=0.094 alpha=0.974 |dy|/|res|=0.697 dloss=11.7564 g_adv=0.0270 d_acc=0.562
+[M6B 26600] time=0.80101 stft=1.1948 branch=0.25922 band=0.086 alpha=0.974 |dy|/|res|=0.717 dloss=11.7423 g_adv=0.0686 d_acc=0.547
+[M6B 26650] time=0.79505 stft=1.1883 branch=0.26143 band=0.090 alpha=0.974 |dy|/|res|=0.722 dloss=11.7290 g_adv=0.0308 d_acc=0.609
+[M6B 26700] time=0.75780 stft=1.1835 branch=0.25844 band=0.089 alpha=0.973 |dy|/|res|=0.748 dloss=11.7001 g_adv=0.0488 d_acc=0.531
+[M6B 26750] time=0.79240 stft=1.1956 branch=0.26051 band=0.084 alpha=0.974 |dy|/|res|=0.706 dloss=11.8014 g_adv=0.0635 d_acc=0.578
+[M6B 26800] time=0.77502 stft=1.2027 branch=0.26671 band=0.090 alpha=0.973 |dy|/|res|=0.739 dloss=11.7088 g_adv=0.0513 d_acc=0.625
+[M6B 26850] time=0.78540 stft=1.2051 branch=0.26758 band=0.111 alpha=0.972 |dy|/|res|=0.744 dloss=11.7035 g_adv=-0.0046 d_acc=0.656
+[M6B 26900] time=0.72212 stft=1.2297 branch=0.24127 band=0.108 alpha=0.971 |dy|/|res|=0.725 dloss=11.7182 g_adv=0.0105 d_acc=0.641
+[M6B 26950] time=0.77857 stft=1.2177 branch=0.26265 band=0.103 alpha=0.970 |dy|/|res|=0.745 dloss=11.6861 g_adv=-0.0206 d_acc=0.594
+[M6B 27000] time=0.84031 stft=1.2105 branch=0.27887 band=0.095 alpha=0.970 |dy|/|res|=0.710 dloss=11.7295 g_adv=-0.0367 d_acc=0.688
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step027000_s0..2_*.wav
+[M6B 27050] time=0.78508 stft=1.2512 branch=0.26845 band=0.089 alpha=0.970 |dy|/|res|=0.784 dloss=11.6787 g_adv=-0.0333 d_acc=0.641
+[M6B 27100] time=0.80328 stft=1.1865 branch=0.29105 band=0.107 alpha=0.969 |dy|/|res|=0.731 dloss=11.6939 g_adv=-0.1369 d_acc=0.516
+[M6B 27150] time=0.82955 stft=1.2183 branch=0.28245 band=0.111 alpha=0.970 |dy|/|res|=0.791 dloss=11.6599 g_adv=-0.1047 d_acc=0.562
+[M6B 27200] time=0.94389 stft=1.2060 branch=0.31430 band=0.088 alpha=0.970 |dy|/|res|=0.870 dloss=11.6468 g_adv=-0.1705 d_acc=0.500
+[M6B 27250] time=0.87090 stft=1.2137 branch=0.29863 band=0.093 alpha=0.972 |dy|/|res|=0.977 dloss=11.7154 g_adv=-0.2534 d_acc=0.500
+[M6B 27300] time=0.90479 stft=1.2720 branch=0.30681 band=0.084 alpha=0.975 |dy|/|res|=0.942 dloss=11.6789 g_adv=-0.3102 d_acc=0.500
+[M6B 27350] time=1.02363 stft=1.2239 branch=0.33016 band=0.105 alpha=0.980 |dy|/|res|=1.162 dloss=11.7893 g_adv=-0.4584 d_acc=0.500
+[M6B 27400] time=0.93112 stft=1.2461 branch=0.31060 band=0.098 alpha=0.988 |dy|/|res|=1.082 dloss=11.7634 g_adv=-0.4770 d_acc=0.500
+[M6B 27450] time=0.91435 stft=1.2010 branch=0.30804 band=0.107 alpha=0.995 |dy|/|res|=0.984 dloss=11.6806 g_adv=-0.1660 d_acc=0.500
+[M6B 27500] time=1.03782 stft=1.2434 branch=0.33598 band=0.093 alpha=1.002 |dy|/|res|=1.165 dloss=11.8204 g_adv=-0.2774 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 27500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 27550] time=0.92208 stft=1.2505 branch=0.29264 band=0.103 alpha=1.009 |dy|/|res|=1.077 dloss=11.7779 g_adv=-0.2320 d_acc=0.500
+[M6B 27600] time=1.09917 stft=1.2095 branch=0.35252 band=0.116 alpha=1.017 |dy|/|res|=1.064 dloss=11.7835 g_adv=-0.3414 d_acc=0.469
+[M6B 27650] time=1.16067 stft=1.2018 branch=0.35882 band=0.114 alpha=1.022 |dy|/|res|=1.242 dloss=11.8945 g_adv=-0.4431 d_acc=0.500
+[M6B 27700] time=0.97497 stft=1.2097 branch=0.31283 band=0.105 alpha=1.028 |dy|/|res|=1.052 dloss=11.7453 g_adv=-0.2714 d_acc=0.484
+[M6B 27750] time=1.01967 stft=1.2302 branch=0.32180 band=0.100 alpha=1.036 |dy|/|res|=1.068 dloss=11.7291 g_adv=-0.0692 d_acc=0.328
+[M6B 27800] time=1.27375 stft=1.2184 branch=0.38784 band=0.094 alpha=1.041 |dy|/|res|=1.201 dloss=11.7613 g_adv=-0.2173 d_acc=0.422
+[M6B 27850] time=1.15960 stft=1.2289 branch=0.35644 band=0.100 alpha=1.046 |dy|/|res|=1.212 dloss=11.8599 g_adv=-0.3466 d_acc=0.375
+[M6B 27900] time=1.05692 stft=1.2187 branch=0.32280 band=0.088 alpha=1.051 |dy|/|res|=1.169 dloss=11.6797 g_adv=-0.2207 d_acc=0.453
+[M6B 27950] time=1.14174 stft=1.1858 branch=0.35249 band=0.094 alpha=1.057 |dy|/|res|=1.095 dloss=11.6365 g_adv=-0.2789 d_acc=0.438
+[M6B 28000] time=1.08912 stft=1.2197 branch=0.33812 band=0.105 alpha=1.062 |dy|/|res|=1.163 dloss=11.6573 g_adv=-0.3642 d_acc=0.406
+[M6B] WARN: d_acc=0.406 < 0.60 at step 28000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step028000_s0..2_*.wav
+[M6B 28050] time=1.03352 stft=1.2684 branch=0.32907 band=0.114 alpha=1.068 |dy|/|res|=1.088 dloss=11.4720 g_adv=-0.3160 d_acc=0.453
+[M6B 28100] time=1.03983 stft=1.2243 branch=0.32079 band=0.132 alpha=1.073 |dy|/|res|=1.020 dloss=11.3947 g_adv=-0.4032 d_acc=0.438
+[M6B 28150] time=1639.29443 stft=3.4271 branch=380.36353 band=0.805 alpha=1.101 |dy|/|res|=4700.129 dloss=2007.7422 g_adv=-1788.3370 d_acc=0.453
+[M6B 28200] time=1.27756 stft=1.6254 branch=0.64813 band=0.368 alpha=1.100 |dy|/|res|=0.487 dloss=11.8850 g_adv=0.4246 d_acc=0.500
+[M6B 28250] time=0.80704 stft=1.5304 branch=0.29450 band=0.219 alpha=1.096 |dy|/|res|=0.539 dloss=11.8813 g_adv=-0.6733 d_acc=0.500
+[M6B 28300] time=0.75623 stft=1.4150 branch=0.29085 band=0.153 alpha=1.090 |dy|/|res|=0.576 dloss=11.8800 g_adv=-0.4777 d_acc=0.500
+[M6B 28350] time=0.78179 stft=1.4254 branch=0.27863 band=0.147 alpha=1.086 |dy|/|res|=0.720 dloss=11.8017 g_adv=-0.4629 d_acc=0.500
+[M6B 28400] time=0.74819 stft=1.3679 branch=0.26960 band=0.127 alpha=1.080 |dy|/|res|=0.768 dloss=11.8370 g_adv=-0.4984 d_acc=0.500
+[M6B 28450] time=0.73669 stft=1.3069 branch=0.24786 band=0.144 alpha=1.075 |dy|/|res|=0.708 dloss=11.8175 g_adv=-0.5069 d_acc=0.500
+[M6B 28500] time=0.74247 stft=1.3522 branch=0.24946 band=0.136 alpha=1.071 |dy|/|res|=0.692 dloss=11.7855 g_adv=-0.4901 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 28500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 28550] time=0.74101 stft=1.3525 branch=0.24820 band=0.122 alpha=1.067 |dy|/|res|=0.692 dloss=11.8266 g_adv=-0.4890 d_acc=0.500
+[M6B 28600] time=0.79699 stft=1.3090 branch=0.26513 band=0.131 alpha=1.063 |dy|/|res|=0.697 dloss=11.8210 g_adv=-0.4775 d_acc=0.500
+[M6B 28650] time=0.80111 stft=1.3068 branch=0.27216 band=0.139 alpha=1.060 |dy|/|res|=0.695 dloss=11.8137 g_adv=-0.4900 d_acc=0.500
+[M6B 28700] time=0.70491 stft=1.3380 branch=0.24219 band=0.120 alpha=1.056 |dy|/|res|=0.696 dloss=11.7907 g_adv=-0.4494 d_acc=0.500
+[M6B 28750] time=0.74817 stft=1.3222 branch=0.25199 band=0.124 alpha=1.053 |dy|/|res|=0.677 dloss=11.8124 g_adv=-0.3651 d_acc=0.500
+[M6B 28800] time=0.80309 stft=1.2877 branch=0.28359 band=0.118 alpha=1.050 |dy|/|res|=0.747 dloss=11.8017 g_adv=-0.3489 d_acc=0.500
+[M6B 28850] time=0.76373 stft=1.3093 branch=0.26863 band=0.125 alpha=1.047 |dy|/|res|=0.667 dloss=11.8284 g_adv=-0.3510 d_acc=0.500
+[M6B 28900] time=0.78056 stft=1.3216 branch=0.26056 band=0.112 alpha=1.045 |dy|/|res|=0.686 dloss=11.8174 g_adv=-0.3600 d_acc=0.500
+[M6B 28950] time=0.80365 stft=1.3319 branch=0.27510 band=0.113 alpha=1.042 |dy|/|res|=0.689 dloss=11.8205 g_adv=-0.3484 d_acc=0.500
+[M6B 29000] time=0.73919 stft=1.3546 branch=0.25745 band=0.119 alpha=1.040 |dy|/|res|=0.674 dloss=11.7922 g_adv=-0.3490 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 29000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step029000_s0..2_*.wav
+[M6B 29050] time=0.70853 stft=1.3123 branch=0.25418 band=0.117 alpha=1.038 |dy|/|res|=0.697 dloss=11.7968 g_adv=-0.3263 d_acc=0.500
+[M6B 29100] time=0.79261 stft=1.3076 branch=0.27952 band=0.122 alpha=1.036 |dy|/|res|=0.687 dloss=11.7870 g_adv=-0.3302 d_acc=0.500
+[M6B 29150] time=0.75799 stft=1.3117 branch=0.25709 band=0.113 alpha=1.034 |dy|/|res|=0.696 dloss=11.8030 g_adv=-0.3756 d_acc=0.500
+[M6B 29200] time=0.75624 stft=1.3194 branch=0.25956 band=0.114 alpha=1.033 |dy|/|res|=0.715 dloss=11.8099 g_adv=-0.3207 d_acc=0.500
+[M6B 29250] time=0.84805 stft=1.2944 branch=0.27364 band=0.108 alpha=1.030 |dy|/|res|=0.707 dloss=11.8196 g_adv=-0.3361 d_acc=0.500
+[M6B 29300] time=0.70855 stft=1.3308 branch=0.24535 band=0.103 alpha=1.029 |dy|/|res|=0.707 dloss=11.8021 g_adv=-0.3690 d_acc=0.500
+[M6B 29350] time=0.72990 stft=1.2907 branch=0.25716 band=0.117 alpha=1.026 |dy|/|res|=0.661 dloss=11.8205 g_adv=-0.3292 d_acc=0.500
+[M6B 29400] time=0.81325 stft=1.3293 branch=0.27356 band=0.112 alpha=1.025 |dy|/|res|=0.725 dloss=11.8299 g_adv=-0.3901 d_acc=0.500
+[M6B 29450] time=0.72983 stft=1.3393 branch=0.24933 band=0.104 alpha=1.023 |dy|/|res|=0.683 dloss=11.8343 g_adv=-0.3650 d_acc=0.500
+[M6B 29500] time=0.83958 stft=1.2966 branch=0.27289 band=0.106 alpha=1.021 |dy|/|res|=0.685 dloss=11.8487 g_adv=-0.3538 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 29500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 29550] time=0.75497 stft=1.2740 branch=0.25597 band=0.111 alpha=1.020 |dy|/|res|=0.713 dloss=11.7931 g_adv=-0.3509 d_acc=0.500
+[M6B 29600] time=0.78885 stft=1.2906 branch=0.25605 band=0.097 alpha=1.019 |dy|/|res|=0.746 dloss=11.8055 g_adv=-0.3390 d_acc=0.500
+[M6B 29650] time=0.72122 stft=1.3333 branch=0.25234 band=0.097 alpha=1.018 |dy|/|res|=0.716 dloss=11.7859 g_adv=-0.3749 d_acc=0.500
+[M6B 29700] time=0.80050 stft=1.2992 branch=0.27616 band=0.103 alpha=1.016 |dy|/|res|=0.705 dloss=11.7997 g_adv=-0.5195 d_acc=0.500
+[M6B 29750] time=0.80927 stft=1.2762 branch=0.27071 band=0.100 alpha=1.015 |dy|/|res|=0.730 dloss=11.8080 g_adv=-0.3412 d_acc=0.500
+[M6B 29800] time=0.78243 stft=1.3031 branch=0.27170 band=0.103 alpha=1.014 |dy|/|res|=0.700 dloss=11.8127 g_adv=-0.3114 d_acc=0.500
+[M6B 29850] time=0.80133 stft=1.2966 branch=0.27352 band=0.105 alpha=1.013 |dy|/|res|=0.720 dloss=11.8141 g_adv=-0.3161 d_acc=0.500
+[M6B 29900] time=0.76579 stft=1.2881 branch=0.25650 band=0.099 alpha=1.012 |dy|/|res|=0.721 dloss=11.8457 g_adv=-0.3281 d_acc=0.500
+[M6B 29950] time=0.82119 stft=1.2520 branch=0.27743 band=0.104 alpha=1.011 |dy|/|res|=0.723 dloss=11.7967 g_adv=-0.3334 d_acc=0.500
+[M6B 30000] time=0.79213 stft=1.2917 branch=0.26625 band=0.102 alpha=1.010 |dy|/|res|=0.716 dloss=11.7927 g_adv=-0.3348 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 30000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step030000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step030000.pth
+[M6B 30050] time=0.79797 stft=1.2833 branch=0.27334 band=0.108 alpha=1.009 |dy|/|res|=0.709 dloss=11.8125 g_adv=-0.2998 d_acc=0.500
+[M6B 30100] time=0.71630 stft=1.2935 branch=0.24817 band=0.104 alpha=1.008 |dy|/|res|=0.736 dloss=11.8242 g_adv=-0.3463 d_acc=0.500
+[M6B 30150] time=0.75659 stft=1.2759 branch=0.24997 band=0.112 alpha=1.007 |dy|/|res|=0.725 dloss=11.8006 g_adv=-0.3242 d_acc=0.500
+[M6B 30200] time=0.82434 stft=1.2762 branch=0.27976 band=0.102 alpha=1.007 |dy|/|res|=0.744 dloss=11.8259 g_adv=-0.3210 d_acc=0.500
+[M6B 30250] time=0.75461 stft=1.2839 branch=0.25452 band=0.099 alpha=1.006 |dy|/|res|=0.694 dloss=11.7944 g_adv=-0.3584 d_acc=0.500
+[M6B 30300] time=0.77400 stft=1.2940 branch=0.25617 band=0.095 alpha=1.006 |dy|/|res|=0.715 dloss=11.7960 g_adv=-0.4254 d_acc=0.500
+[M6B 30350] time=0.80462 stft=1.2674 branch=0.26105 band=0.098 alpha=1.006 |dy|/|res|=0.714 dloss=11.8351 g_adv=-0.5327 d_acc=0.500
+[M6B 30400] time=0.83173 stft=1.3045 branch=0.27898 band=0.112 alpha=1.006 |dy|/|res|=0.660 dloss=11.8377 g_adv=-0.5232 d_acc=0.500
+[M6B 30450] time=0.77141 stft=1.2778 branch=0.24937 band=0.091 alpha=1.005 |dy|/|res|=0.712 dloss=11.8353 g_adv=-0.5564 d_acc=0.500
+[M6B 30500] time=0.75222 stft=1.2910 branch=0.24808 band=0.106 alpha=1.005 |dy|/|res|=0.713 dloss=11.7985 g_adv=-0.5547 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 30500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 30550] time=0.79815 stft=1.3000 branch=0.27399 band=0.108 alpha=1.005 |dy|/|res|=0.727 dloss=11.8076 g_adv=-0.5374 d_acc=0.500
+[M6B 30600] time=0.80988 stft=1.2829 branch=0.27023 band=0.095 alpha=1.004 |dy|/|res|=0.681 dloss=11.8272 g_adv=-0.5524 d_acc=0.500
+[M6B 30650] time=0.76661 stft=1.2871 branch=0.25801 band=0.103 alpha=1.003 |dy|/|res|=0.710 dloss=11.8356 g_adv=-0.5539 d_acc=0.500
+[M6B 30700] time=0.74560 stft=1.2833 branch=0.24794 band=0.094 alpha=1.002 |dy|/|res|=0.751 dloss=11.8064 g_adv=-0.5385 d_acc=0.500
+[M6B 30750] time=0.79052 stft=1.2762 branch=0.26276 band=0.098 alpha=1.002 |dy|/|res|=0.689 dloss=11.8230 g_adv=-0.5353 d_acc=0.500
+[M6B 30800] time=0.73922 stft=1.2652 branch=0.25936 band=0.107 alpha=1.000 |dy|/|res|=0.759 dloss=11.7988 g_adv=-0.5571 d_acc=0.500
+[M6B 30850] time=0.82143 stft=1.2470 branch=0.27289 band=0.097 alpha=0.999 |dy|/|res|=0.678 dloss=11.8249 g_adv=-0.5284 d_acc=0.500
+[M6B 30900] time=0.73078 stft=1.2908 branch=0.24154 band=0.092 alpha=0.999 |dy|/|res|=0.780 dloss=11.8202 g_adv=-0.5655 d_acc=0.500
+[M6B 30950] time=0.78764 stft=1.2702 branch=0.26278 band=0.104 alpha=0.999 |dy|/|res|=0.744 dloss=11.8225 g_adv=-0.2683 d_acc=0.484
+[M6B 31000] time=0.82625 stft=1.2642 branch=0.27554 band=0.093 alpha=0.998 |dy|/|res|=0.717 dloss=11.8168 g_adv=-0.2457 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 31000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step031000_s0..2_*.wav
+[M6B 31050] time=0.82609 stft=1.2708 branch=0.27716 band=0.097 alpha=0.998 |dy|/|res|=0.695 dloss=11.7974 g_adv=-0.2865 d_acc=0.500
+[M6B 31100] time=0.77186 stft=1.3017 branch=0.25857 band=0.099 alpha=0.998 |dy|/|res|=0.718 dloss=11.8017 g_adv=-0.5167 d_acc=0.500
+[M6B 31150] time=0.80443 stft=1.2969 branch=0.26889 band=0.094 alpha=0.998 |dy|/|res|=0.737 dloss=11.7941 g_adv=-0.5675 d_acc=0.500
+[M6B 31200] time=0.74053 stft=1.2648 branch=0.24829 band=0.092 alpha=0.998 |dy|/|res|=0.734 dloss=11.7718 g_adv=-0.4604 d_acc=0.500
+[M6B 31250] time=0.75383 stft=1.2663 branch=0.25264 band=0.100 alpha=0.997 |dy|/|res|=0.708 dloss=11.7872 g_adv=-0.5013 d_acc=0.500
+[M6B 31300] time=0.71460 stft=1.2901 branch=0.24718 band=0.093 alpha=0.997 |dy|/|res|=0.786 dloss=11.7873 g_adv=-0.2561 d_acc=0.484
+[M6B 31350] time=0.76822 stft=1.3050 branch=0.26588 band=0.101 alpha=0.997 |dy|/|res|=0.779 dloss=11.8644 g_adv=-0.2219 d_acc=0.500
+[M6B 31400] time=0.73798 stft=1.2346 branch=0.25120 band=0.092 alpha=0.997 |dy|/|res|=0.752 dloss=11.8069 g_adv=-0.2372 d_acc=0.500
+[M6B 31450] time=0.76331 stft=1.3041 branch=0.25788 band=0.090 alpha=0.997 |dy|/|res|=0.739 dloss=11.7954 g_adv=-0.2169 d_acc=0.469
+[M6B 31500] time=0.76889 stft=1.2834 branch=0.26119 band=0.103 alpha=0.997 |dy|/|res|=0.695 dloss=11.7587 g_adv=-0.2370 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 31500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 31550] time=0.79435 stft=1.2712 branch=0.27062 band=0.097 alpha=0.997 |dy|/|res|=0.719 dloss=11.7755 g_adv=-0.2543 d_acc=0.500
+[M6B 31600] time=0.78432 stft=1.3123 branch=0.25957 band=0.096 alpha=0.997 |dy|/|res|=0.712 dloss=11.7840 g_adv=-0.2535 d_acc=0.516
+[M6B 31650] time=0.69214 stft=1.2726 branch=0.23475 band=0.096 alpha=0.997 |dy|/|res|=0.752 dloss=11.7853 g_adv=-0.5365 d_acc=0.500
+[M6B 31700] time=0.80447 stft=1.2759 branch=0.28168 band=0.094 alpha=0.996 |dy|/|res|=0.661 dloss=11.8093 g_adv=-0.5316 d_acc=0.500
+[M6B 31750] time=0.79699 stft=1.2213 branch=0.27334 band=0.107 alpha=0.996 |dy|/|res|=0.692 dloss=11.7993 g_adv=-0.5595 d_acc=0.500
+[M6B 31800] time=0.78572 stft=1.2817 branch=0.26412 band=0.099 alpha=0.996 |dy|/|res|=0.793 dloss=11.8252 g_adv=-0.5351 d_acc=0.500
+[M6B 31850] time=0.70937 stft=1.3169 branch=0.24695 band=0.102 alpha=0.995 |dy|/|res|=0.711 dloss=11.7650 g_adv=-0.5695 d_acc=0.500
+[M6B 31900] time=0.79756 stft=1.3084 branch=0.26753 band=0.091 alpha=0.995 |dy|/|res|=0.716 dloss=11.7811 g_adv=-0.4964 d_acc=0.500
+[M6B 31950] time=0.76401 stft=1.3393 branch=0.26177 band=0.100 alpha=0.995 |dy|/|res|=0.712 dloss=11.8009 g_adv=-0.5476 d_acc=0.500
+[M6B 32000] time=0.79137 stft=1.2488 branch=0.26906 band=0.101 alpha=0.994 |dy|/|res|=0.697 dloss=11.7910 g_adv=-0.5542 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 32000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step032000_s0..2_*.wav
+[M6B 32050] time=0.85659 stft=1.2216 branch=0.27644 band=0.086 alpha=0.994 |dy|/|res|=0.727 dloss=11.8222 g_adv=-0.5458 d_acc=0.500
+[M6B 32100] time=0.87140 stft=1.2565 branch=0.29779 band=0.100 alpha=0.994 |dy|/|res|=0.663 dloss=11.8467 g_adv=-0.5584 d_acc=0.500
+[M6B 32150] time=0.71406 stft=1.2959 branch=0.24232 band=0.100 alpha=0.993 |dy|/|res|=0.758 dloss=11.7735 g_adv=-0.5524 d_acc=0.500
+[M6B 32200] time=0.80913 stft=1.2318 branch=0.26901 band=0.091 alpha=0.994 |dy|/|res|=0.715 dloss=11.7919 g_adv=-0.5117 d_acc=0.500
+[M6B 32250] time=0.78879 stft=1.2793 branch=0.26094 band=0.093 alpha=0.994 |dy|/|res|=0.714 dloss=11.8014 g_adv=-0.5538 d_acc=0.500
+[M6B 32300] time=0.72987 stft=1.2619 branch=0.25289 band=0.097 alpha=0.993 |dy|/|res|=0.763 dloss=11.7909 g_adv=-0.5173 d_acc=0.500
+[M6B 32350] time=0.78500 stft=1.2580 branch=0.26668 band=0.093 alpha=0.993 |dy|/|res|=0.718 dloss=11.7739 g_adv=-0.5765 d_acc=0.500
+[M6B 32400] time=0.71753 stft=1.2197 branch=0.24298 band=0.082 alpha=0.993 |dy|/|res|=0.744 dloss=11.8068 g_adv=-0.5394 d_acc=0.500
+[M6B 32450] time=0.72297 stft=1.2170 branch=0.24092 band=0.090 alpha=0.994 |dy|/|res|=0.756 dloss=11.8011 g_adv=-0.5410 d_acc=0.500
+[M6B 32500] time=0.75979 stft=1.2592 branch=0.25310 band=0.098 alpha=0.994 |dy|/|res|=0.718 dloss=11.7477 g_adv=-0.4817 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 32500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 32550] time=0.69233 stft=1.2576 branch=0.24052 band=0.096 alpha=0.994 |dy|/|res|=0.751 dloss=11.7829 g_adv=-0.5367 d_acc=0.500
+[M6B 32600] time=0.76062 stft=1.2610 branch=0.25791 band=0.087 alpha=0.994 |dy|/|res|=0.718 dloss=11.7596 g_adv=-0.5373 d_acc=0.500
+[M6B 32650] time=0.80877 stft=1.2834 branch=0.27878 band=0.092 alpha=0.994 |dy|/|res|=0.677 dloss=11.7483 g_adv=-0.5254 d_acc=0.500
+[M6B 32700] time=0.73842 stft=1.2702 branch=0.25297 band=0.094 alpha=0.994 |dy|/|res|=0.667 dloss=11.8155 g_adv=-0.5378 d_acc=0.500
+[M6B 32750] time=0.69572 stft=1.2927 branch=0.23403 band=0.089 alpha=0.994 |dy|/|res|=0.759 dloss=11.7860 g_adv=-0.4898 d_acc=0.500
+[M6B 32800] time=0.76164 stft=1.2825 branch=0.26521 band=0.089 alpha=0.993 |dy|/|res|=0.692 dloss=11.7575 g_adv=-0.5412 d_acc=0.500
+[M6B 32850] time=0.74541 stft=1.2544 branch=0.25736 band=0.104 alpha=0.992 |dy|/|res|=0.735 dloss=11.7939 g_adv=-0.5555 d_acc=0.500
+[M6B 32900] time=0.75959 stft=1.2564 branch=0.25163 band=0.096 alpha=0.993 |dy|/|res|=0.797 dloss=11.7937 g_adv=-0.5493 d_acc=0.500
+[M6B 32950] time=0.78844 stft=1.2441 branch=0.26435 band=0.090 alpha=0.992 |dy|/|res|=0.688 dloss=11.7897 g_adv=-0.5632 d_acc=0.500
+[M6B 33000] time=0.78559 stft=1.2823 branch=0.26603 band=0.110 alpha=0.992 |dy|/|res|=0.736 dloss=11.8003 g_adv=-0.5313 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 33000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step033000_s0..2_*.wav
+[M6B 33050] time=0.76482 stft=1.2355 branch=0.24882 band=0.086 alpha=0.992 |dy|/|res|=0.782 dloss=11.7792 g_adv=-0.4792 d_acc=0.500
+[M6B 33100] time=0.73885 stft=1.2209 branch=0.25568 band=0.107 alpha=0.992 |dy|/|res|=0.729 dloss=11.7889 g_adv=-0.5087 d_acc=0.500
+[M6B 33150] time=0.77679 stft=1.3029 branch=0.26519 band=0.106 alpha=0.992 |dy|/|res|=0.722 dloss=11.7882 g_adv=-0.5071 d_acc=0.500
+[M6B 33200] time=0.79513 stft=1.2710 branch=0.28395 band=0.109 alpha=0.993 |dy|/|res|=0.739 dloss=11.7969 g_adv=-0.5011 d_acc=0.500
+[M6B 33250] time=0.77349 stft=1.2711 branch=0.25675 band=0.088 alpha=0.992 |dy|/|res|=0.705 dloss=11.7432 g_adv=-0.6709 d_acc=0.500
+[M6B 33300] time=0.74684 stft=1.2600 branch=0.25669 band=0.100 alpha=0.991 |dy|/|res|=0.696 dloss=11.7536 g_adv=-0.0452 d_acc=0.469
+[M6B 33350] time=0.77292 stft=1.2206 branch=0.26038 band=0.085 alpha=0.992 |dy|/|res|=0.768 dloss=11.7818 g_adv=-0.0412 d_acc=0.469
+[M6B 33400] time=0.71639 stft=1.2266 branch=0.24091 band=0.084 alpha=0.991 |dy|/|res|=0.769 dloss=11.7272 g_adv=-0.0467 d_acc=0.484
+[M6B 33450] time=0.75394 stft=1.2654 branch=0.25432 band=0.107 alpha=0.991 |dy|/|res|=0.737 dloss=11.7758 g_adv=-0.0416 d_acc=0.547
+[M6B 33500] time=0.78296 stft=1.2264 branch=0.26858 band=0.092 alpha=0.991 |dy|/|res|=0.725 dloss=11.7364 g_adv=-0.0496 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 33500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 33550] time=0.80047 stft=1.2436 branch=0.27049 band=0.093 alpha=0.991 |dy|/|res|=0.684 dloss=11.7163 g_adv=-0.0157 d_acc=0.516
+[M6B 33600] time=0.80052 stft=1.2238 branch=0.27033 band=0.088 alpha=0.991 |dy|/|res|=0.759 dloss=11.7865 g_adv=-0.0469 d_acc=0.484
+[M6B 33650] time=0.77565 stft=1.2439 branch=0.26989 band=0.098 alpha=0.991 |dy|/|res|=0.693 dloss=11.7235 g_adv=-0.0139 d_acc=0.453
+[M6B 33700] time=0.75787 stft=1.2057 branch=0.24396 band=0.089 alpha=0.991 |dy|/|res|=0.743 dloss=11.7516 g_adv=-0.0110 d_acc=0.453
+[M6B 33750] time=0.75944 stft=1.2797 branch=0.26589 band=0.098 alpha=0.990 |dy|/|res|=0.740 dloss=11.7181 g_adv=-0.0542 d_acc=0.469
+[M6B 33800] time=0.76998 stft=1.2228 branch=0.26260 band=0.098 alpha=0.990 |dy|/|res|=0.736 dloss=11.7126 g_adv=-0.0281 d_acc=0.500
+[M6B 33850] time=0.81123 stft=1.2531 branch=0.27002 band=0.094 alpha=0.989 |dy|/|res|=0.711 dloss=11.7280 g_adv=-0.0150 d_acc=0.500
+[M6B 33900] time=0.71313 stft=1.2907 branch=0.24137 band=0.100 alpha=0.990 |dy|/|res|=0.720 dloss=11.6893 g_adv=-0.0055 d_acc=0.500
+[M6B 33950] time=0.78319 stft=1.2078 branch=0.25897 band=0.084 alpha=0.990 |dy|/|res|=0.730 dloss=11.7137 g_adv=-0.0085 d_acc=0.484
+[M6B 34000] time=0.86861 stft=1.2739 branch=0.28455 band=0.088 alpha=0.990 |dy|/|res|=0.702 dloss=11.7390 g_adv=0.0093 d_acc=0.562
+[M6B] WARN: d_acc=0.562 < 0.60 at step 34000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step034000_s0..2_*.wav
+[M6B 34050] time=0.77011 stft=1.2501 branch=0.26411 band=0.110 alpha=0.991 |dy|/|res|=0.723 dloss=11.6938 g_adv=-0.0278 d_acc=0.500
+[M6B 34100] time=0.79801 stft=1.2533 branch=0.27971 band=0.097 alpha=0.991 |dy|/|res|=0.681 dloss=11.6548 g_adv=0.0099 d_acc=0.484
+[M6B 34150] time=0.77091 stft=1.2294 branch=0.25773 band=0.089 alpha=0.991 |dy|/|res|=0.748 dloss=11.7140 g_adv=-0.0345 d_acc=0.516
+[M6B 34200] time=0.77537 stft=1.2435 branch=0.25927 band=0.097 alpha=0.991 |dy|/|res|=0.714 dloss=11.7109 g_adv=0.0059 d_acc=0.500
+[M6B 34250] time=0.78444 stft=1.2799 branch=0.26539 band=0.125 alpha=0.990 |dy|/|res|=0.714 dloss=11.7378 g_adv=-0.0199 d_acc=0.547
+[M6B 34300] time=0.76011 stft=1.2552 branch=0.25312 band=0.094 alpha=0.990 |dy|/|res|=0.727 dloss=11.7604 g_adv=-0.0124 d_acc=0.500
+[M6B 34350] time=0.79119 stft=1.2031 branch=0.27727 band=0.088 alpha=0.989 |dy|/|res|=0.800 dloss=11.7739 g_adv=-0.0117 d_acc=0.484
+[M6B 34400] time=0.74962 stft=1.2156 branch=0.25978 band=0.093 alpha=0.989 |dy|/|res|=0.711 dloss=11.6563 g_adv=-0.0409 d_acc=0.484
+[M6B 34450] time=0.81322 stft=1.2583 branch=0.27690 band=0.098 alpha=0.989 |dy|/|res|=0.709 dloss=11.6283 g_adv=-0.0546 d_acc=0.469
+[M6B 34500] time=0.73016 stft=1.2575 branch=0.25172 band=0.114 alpha=0.988 |dy|/|res|=0.777 dloss=11.7388 g_adv=-0.0063 d_acc=0.516
+[M6B] WARN: d_acc=0.516 < 0.60 at step 34500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 34550] time=0.75963 stft=1.2271 branch=0.25869 band=0.094 alpha=0.989 |dy|/|res|=0.732 dloss=11.6507 g_adv=-0.0098 d_acc=0.484
+[M6B 34600] time=0.79031 stft=1.2724 branch=0.26239 band=0.097 alpha=0.989 |dy|/|res|=0.714 dloss=11.7261 g_adv=-0.0045 d_acc=0.547
+[M6B 34650] time=0.79451 stft=1.2474 branch=0.27044 band=0.108 alpha=0.989 |dy|/|res|=0.765 dloss=11.6218 g_adv=-0.5786 d_acc=0.500
+[M6B 34700] time=0.77367 stft=1.2533 branch=0.26352 band=0.109 alpha=0.989 |dy|/|res|=0.812 dloss=11.6892 g_adv=-0.5673 d_acc=0.500
+[M6B 34750] time=0.81887 stft=1.2402 branch=0.28046 band=0.112 alpha=0.989 |dy|/|res|=0.709 dloss=11.7057 g_adv=-0.5767 d_acc=0.500
+[M6B 34800] time=0.76760 stft=1.2433 branch=0.26654 band=0.102 alpha=0.989 |dy|/|res|=0.690 dloss=11.6951 g_adv=-0.5613 d_acc=0.500
+[M6B 34850] time=0.76973 stft=1.2889 branch=0.26285 band=0.115 alpha=0.989 |dy|/|res|=0.726 dloss=11.5261 g_adv=-0.5338 d_acc=0.500
+[M6B 34900] time=0.78774 stft=1.2270 branch=0.26783 band=0.094 alpha=0.988 |dy|/|res|=0.740 dloss=11.6784 g_adv=-0.5225 d_acc=0.500
+[M6B 34950] time=0.70657 stft=1.2546 branch=0.23998 band=0.098 alpha=0.989 |dy|/|res|=0.795 dloss=11.5797 g_adv=-0.5685 d_acc=0.500
+[M6B 35000] time=0.74091 stft=1.2216 branch=0.25036 band=0.102 alpha=0.988 |dy|/|res|=0.730 dloss=11.6265 g_adv=-0.5265 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 35000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step035000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step035000.pth
+[M6B 35050] time=0.72895 stft=1.2519 branch=0.24717 band=0.109 alpha=0.988 |dy|/|res|=0.718 dloss=11.6247 g_adv=-0.5159 d_acc=0.500
+[M6B 35100] time=0.75691 stft=1.3393 branch=0.24595 band=0.104 alpha=0.987 |dy|/|res|=0.746 dloss=11.6227 g_adv=-0.5263 d_acc=0.500
+[M6B 35150] time=0.75796 stft=1.2619 branch=0.26128 band=0.096 alpha=0.986 |dy|/|res|=0.785 dloss=11.6699 g_adv=-0.5113 d_acc=0.500
+[M6B 35200] time=0.78912 stft=1.2649 branch=0.27277 band=0.101 alpha=0.987 |dy|/|res|=0.713 dloss=11.6920 g_adv=-0.5144 d_acc=0.500
+[M6B 35250] time=0.75024 stft=1.2185 branch=0.24956 band=0.095 alpha=0.986 |dy|/|res|=0.711 dloss=11.5651 g_adv=-0.4803 d_acc=0.500
+[M6B 35300] time=0.79552 stft=1.2343 branch=0.25971 band=0.093 alpha=0.986 |dy|/|res|=0.726 dloss=11.5753 g_adv=-0.5138 d_acc=0.500
+[M6B 35350] time=0.79449 stft=1.2185 branch=0.26135 band=0.090 alpha=0.987 |dy|/|res|=0.770 dloss=11.4712 g_adv=-0.4762 d_acc=0.500
+[M6B 35400] time=0.82142 stft=1.2287 branch=0.27582 band=0.103 alpha=0.987 |dy|/|res|=0.737 dloss=11.5560 g_adv=-0.4417 d_acc=0.500
+[M6B 35450] time=0.77269 stft=1.2546 branch=0.26858 band=0.090 alpha=0.988 |dy|/|res|=0.812 dloss=11.6626 g_adv=-0.2392 d_acc=0.484
+[M6B 35500] time=0.86641 stft=1.2039 branch=0.28894 band=0.095 alpha=0.988 |dy|/|res|=0.700 dloss=11.6131 g_adv=-0.1120 d_acc=0.453
+[M6B] WARN: d_acc=0.453 < 0.60 at step 35500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 35550] time=0.78628 stft=1.2247 branch=0.26668 band=0.102 alpha=0.987 |dy|/|res|=0.738 dloss=11.5474 g_adv=-0.1006 d_acc=0.547
+[M6B 35600] time=0.72527 stft=1.2197 branch=0.24773 band=0.090 alpha=0.988 |dy|/|res|=0.737 dloss=11.5030 g_adv=-0.0970 d_acc=0.484
+[M6B 35650] time=0.81902 stft=1.2243 branch=0.28743 band=0.097 alpha=0.987 |dy|/|res|=0.722 dloss=11.5263 g_adv=-0.1299 d_acc=0.516
+[M6B 35700] time=0.77681 stft=1.2412 branch=0.26310 band=0.105 alpha=0.987 |dy|/|res|=0.762 dloss=11.5361 g_adv=-0.0755 d_acc=0.453
+[M6B 35750] time=0.74142 stft=1.2235 branch=0.25471 band=0.096 alpha=0.987 |dy|/|res|=0.773 dloss=11.4904 g_adv=-0.0994 d_acc=0.500
+[M6B 35800] time=0.74356 stft=1.2829 branch=0.25476 band=0.118 alpha=0.987 |dy|/|res|=0.807 dloss=11.6007 g_adv=-0.3968 d_acc=0.484
+[M6B 35850] time=0.74460 stft=1.2828 branch=0.26007 band=0.097 alpha=0.987 |dy|/|res|=0.771 dloss=11.4495 g_adv=-0.3829 d_acc=0.500
+[M6B 35900] time=0.74764 stft=1.2335 branch=0.25280 band=0.090 alpha=0.987 |dy|/|res|=0.739 dloss=11.5099 g_adv=-0.3713 d_acc=0.500
+[M6B 35950] time=0.85989 stft=1.2154 branch=0.28343 band=0.099 alpha=0.987 |dy|/|res|=0.729 dloss=11.4857 g_adv=-0.3762 d_acc=0.500
+[M6B 36000] time=0.75063 stft=1.1854 branch=0.25054 band=0.102 alpha=0.987 |dy|/|res|=0.787 dloss=11.5285 g_adv=-0.3463 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 36000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step036000_s0..2_*.wav
+[M6B 36050] time=0.78560 stft=1.2452 branch=0.26596 band=0.094 alpha=0.988 |dy|/|res|=0.818 dloss=11.6511 g_adv=-0.3326 d_acc=0.500
+[M6B 36100] time=0.81272 stft=1.2383 branch=0.27472 band=0.099 alpha=0.988 |dy|/|res|=0.776 dloss=11.5038 g_adv=-0.3607 d_acc=0.500
+[M6B 36150] time=0.77449 stft=1.1908 branch=0.26033 band=0.090 alpha=0.989 |dy|/|res|=0.813 dloss=11.5632 g_adv=-0.3054 d_acc=0.500
+[M6B 36200] time=0.81598 stft=1.2054 branch=0.27830 band=0.100 alpha=0.990 |dy|/|res|=0.807 dloss=11.6339 g_adv=-0.4195 d_acc=0.500
+[M6B 36250] time=0.84573 stft=1.2017 branch=0.28998 band=0.088 alpha=0.991 |dy|/|res|=0.792 dloss=11.5129 g_adv=-0.3458 d_acc=0.500
+[M6B 36300] time=0.79431 stft=1.2260 branch=0.27238 band=0.102 alpha=0.992 |dy|/|res|=0.823 dloss=11.5278 g_adv=-0.3878 d_acc=0.500
+[M6B 36350] time=0.81648 stft=1.1708 branch=0.27981 band=0.090 alpha=0.994 |dy|/|res|=0.820 dloss=11.5943 g_adv=-0.4097 d_acc=0.500
+[M6B 36400] time=0.86280 stft=1.2099 branch=0.28394 band=0.099 alpha=0.996 |dy|/|res|=0.853 dloss=11.6055 g_adv=-0.4163 d_acc=0.500
+[M6B 36450] time=0.85699 stft=1.2499 branch=0.28037 band=0.101 alpha=0.999 |dy|/|res|=0.866 dloss=11.6131 g_adv=-0.2857 d_acc=0.500
+[M6B 36500] time=0.94129 stft=1.2644 branch=0.30838 band=0.122 alpha=1.005 |dy|/|res|=1.045 dloss=11.7162 g_adv=-0.4003 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 36500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 36550] time=0.88382 stft=1.2297 branch=0.29498 band=0.100 alpha=1.010 |dy|/|res|=0.977 dloss=11.6646 g_adv=-0.3858 d_acc=0.500
+[M6B 36600] time=0.98995 stft=1.2450 branch=0.31207 band=0.096 alpha=1.015 |dy|/|res|=1.067 dloss=11.7555 g_adv=-0.3196 d_acc=0.484
+[M6B 36650] time=1.11093 stft=1.2428 branch=0.35435 band=0.111 alpha=1.022 |dy|/|res|=1.212 dloss=11.8816 g_adv=-0.5062 d_acc=0.484
+[M6B 36700] time=1.01999 stft=1.2689 branch=0.33535 band=0.108 alpha=1.028 |dy|/|res|=1.165 dloss=11.8490 g_adv=-0.4104 d_acc=0.500
+[M6B 36750] time=1.05450 stft=1.2205 branch=0.33752 band=0.107 alpha=1.032 |dy|/|res|=1.064 dloss=11.7425 g_adv=-0.4385 d_acc=0.500
+[M6B 36800] time=0.95470 stft=1.2234 branch=0.30741 band=0.110 alpha=1.036 |dy|/|res|=1.024 dloss=11.8192 g_adv=-0.3221 d_acc=0.500
+[M6B 36850] time=1.04189 stft=1.2572 branch=0.32737 band=0.104 alpha=1.041 |dy|/|res|=1.069 dloss=11.7574 g_adv=-0.2334 d_acc=0.469
+[M6B 36900] time=1.02514 stft=1.2103 branch=0.34020 band=0.093 alpha=1.045 |dy|/|res|=1.030 dloss=11.7963 g_adv=-0.2238 d_acc=0.469
+[M6B 36950] time=1.05880 stft=1.2231 branch=0.32570 band=0.101 alpha=1.051 |dy|/|res|=1.039 dloss=11.8216 g_adv=-0.2705 d_acc=0.500
+[M6B 37000] time=1.19841 stft=1.1986 branch=0.38051 band=0.109 alpha=1.057 |dy|/|res|=1.117 dloss=11.7998 g_adv=-0.3586 d_acc=0.500
+[M6B] WARN: d_acc=0.500 < 0.60 at step 37000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step037000_s0..2_*.wav
+[M6B 37050] time=0.96358 stft=1.2104 branch=0.29593 band=0.104 alpha=1.062 |dy|/|res|=0.993 dloss=11.7492 g_adv=-0.1031 d_acc=0.469
+[M6B 37100] time=1.07637 stft=1.2676 branch=0.35273 band=0.103 alpha=1.066 |dy|/|res|=1.155 dloss=11.8194 g_adv=-0.1089 d_acc=0.297
+[M6B 37150] time=0.94440 stft=1.2360 branch=0.30319 band=0.102 alpha=1.070 |dy|/|res|=1.012 dloss=11.7207 g_adv=-0.0126 d_acc=0.500
+[M6B 37200] time=0.89253 stft=1.2426 branch=0.28990 band=0.108 alpha=1.076 |dy|/|res|=0.944 dloss=11.6910 g_adv=0.0073 d_acc=0.531
+[M6B 37250] time=1.02821 stft=1.2358 branch=0.30942 band=0.100 alpha=1.080 |dy|/|res|=1.025 dloss=11.7903 g_adv=-0.1786 d_acc=0.438
+[M6B 37300] time=1.02576 stft=1.2579 branch=0.31416 band=0.141 alpha=1.088 |dy|/|res|=1.072 dloss=11.7686 g_adv=-0.1176 d_acc=0.375
+[M6B 37350] time=1.01520 stft=1.2308 branch=0.32541 band=0.105 alpha=1.093 |dy|/|res|=1.047 dloss=11.6463 g_adv=-0.1276 d_acc=0.484
+[M6B 37400] time=1.26610 stft=1.2486 branch=0.37511 band=0.105 alpha=1.098 |dy|/|res|=1.137 dloss=11.8225 g_adv=-0.3109 d_acc=0.422
+[M6B 37450] time=1.14001 stft=1.2777 branch=0.33535 band=0.105 alpha=1.103 |dy|/|res|=1.132 dloss=11.8230 g_adv=-0.3362 d_acc=0.422
+[M6B 37500] time=1.17672 stft=1.2266 branch=0.35283 band=0.117 alpha=1.108 |dy|/|res|=1.082 dloss=11.7853 g_adv=-0.3746 d_acc=0.484
+[M6B] WARN: d_acc=0.484 < 0.60 at step 37500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 37550] time=1.33151 stft=1.2248 branch=0.38948 band=0.104 alpha=1.113 |dy|/|res|=1.119 dloss=11.8192 g_adv=-0.4821 d_acc=0.453
+[M6B 37600] time=1.21142 stft=1.2608 branch=0.35037 band=0.117 alpha=1.119 |dy|/|res|=1.107 dloss=11.7022 g_adv=-0.2317 d_acc=0.344
+[M6B 37650] time=1.07414 stft=1.3284 branch=0.32219 band=0.119 alpha=1.124 |dy|/|res|=1.048 dloss=11.5705 g_adv=-0.1288 d_acc=0.438
+[M6B 37700] time=1.01363 stft=1.3118 branch=0.30955 band=0.148 alpha=1.129 |dy|/|res|=0.919 dloss=11.4394 g_adv=-0.0708 d_acc=0.469
+[M6B 37750] time=1.15708 stft=1.2715 branch=0.33374 band=0.121 alpha=1.134 |dy|/|res|=1.049 dloss=11.4982 g_adv=-0.3009 d_acc=0.453
+[M6B 37800] time=1.12767 stft=1.2948 branch=0.33134 band=0.116 alpha=1.139 |dy|/|res|=1.203 dloss=11.4701 g_adv=-0.4009 d_acc=0.469
+[M6B 37850] time=1.34622 stft=1.3032 branch=0.38622 band=0.122 alpha=1.144 |dy|/|res|=1.209 dloss=11.3465 g_adv=-0.3799 d_acc=0.391
+[M6B 37900] time=1.12427 stft=1.2401 branch=0.33505 band=0.115 alpha=1.147 |dy|/|res|=1.005 dloss=10.9944 g_adv=-0.3295 d_acc=0.484
+[M6B 37950] time=1.17982 stft=1.2850 branch=0.34034 band=0.136 alpha=1.152 |dy|/|res|=1.077 dloss=10.8832 g_adv=-0.4538 d_acc=0.484
+[M6B 38000] time=1.51729 stft=1.3531 branch=0.41224 band=0.212 alpha=1.159 |dy|/|res|=1.448 dloss=11.1397 g_adv=-0.8642 d_acc=0.375
+[M6B] WARN: d_acc=0.375 < 0.60 at step 38000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step038000_s0..2_*.wav
+[M6B 38050] time=1.07807 stft=1.7294 branch=0.35886 band=0.341 alpha=1.169 |dy|/|res|=0.997 dloss=12.7823 g_adv=-2.8814 d_acc=0.344
+[M6B 38100] time=2637707.50000 stft=9.9448 branch=548676.81250 band=0.886 alpha=1.204 |dy|/|res|=5402505.868 dloss=3043024.2500 g_adv=-2774065.5000 d_acc=0.000
+[M6B 38150] time=2.66260 stft=2.0485 branch=0.86585 band=0.728 alpha=1.187 |dy|/|res|=5.759 dloss=13.4457 g_adv=-2.9446 d_acc=0.500
+[M6B 38200] time=0.87785 stft=1.4992 branch=0.34708 band=0.253 alpha=1.182 |dy|/|res|=0.630 dloss=11.9228 g_adv=-0.1099 d_acc=0.109
+[M6B 38250] time=0.79760 stft=1.4769 branch=0.28249 band=0.201 alpha=1.177 |dy|/|res|=0.612 dloss=11.9113 g_adv=-0.3489 d_acc=0.125
+[M6B 38300] time=0.80586 stft=1.3681 branch=0.28537 band=0.196 alpha=1.172 |dy|/|res|=0.609 dloss=11.8924 g_adv=-0.3764 d_acc=0.141
+[M6B 38350] time=0.76341 stft=1.4364 branch=0.25678 band=0.142 alpha=1.167 |dy|/|res|=0.604 dloss=11.9111 g_adv=-0.3720 d_acc=0.188
+[M6B 38400] time=0.75610 stft=1.3907 branch=0.25861 band=0.150 alpha=1.162 |dy|/|res|=0.605 dloss=11.8913 g_adv=-0.3873 d_acc=0.141
+[M6B 38450] time=0.80041 stft=1.3340 branch=0.27160 band=0.165 alpha=1.158 |dy|/|res|=0.593 dloss=11.9125 g_adv=-0.3276 d_acc=0.125
+[M6B 38500] time=0.76074 stft=1.3672 branch=0.26280 band=0.144 alpha=1.154 |dy|/|res|=0.597 dloss=11.9049 g_adv=-0.3782 d_acc=0.141
+[M6B] WARN: d_acc=0.141 < 0.60 at step 38500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 38550] time=0.73980 stft=1.3573 branch=0.25331 band=0.148 alpha=1.150 |dy|/|res|=0.621 dloss=11.8854 g_adv=-0.3653 d_acc=0.156
+[M6B 38600] time=0.71961 stft=1.3619 branch=0.24355 band=0.135 alpha=1.147 |dy|/|res|=0.613 dloss=11.8751 g_adv=-0.4211 d_acc=0.250
+[M6B 38650] time=0.78069 stft=1.3892 branch=0.27345 band=0.145 alpha=1.142 |dy|/|res|=0.598 dloss=11.9300 g_adv=-0.4285 d_acc=0.141
+[M6B 38700] time=0.77071 stft=1.3295 branch=0.26213 band=0.146 alpha=1.138 |dy|/|res|=0.616 dloss=11.9078 g_adv=-0.3776 d_acc=0.203
+[M6B 38750] time=0.82790 stft=1.3123 branch=0.28275 band=0.142 alpha=1.134 |dy|/|res|=0.592 dloss=11.9352 g_adv=-0.3649 d_acc=0.141
+[M6B 38800] time=0.74165 stft=1.3895 branch=0.25811 band=0.133 alpha=1.131 |dy|/|res|=0.623 dloss=11.8815 g_adv=-0.3946 d_acc=0.141
+[M6B 38850] time=0.69070 stft=1.4028 branch=0.23556 band=0.147 alpha=1.127 |dy|/|res|=0.653 dloss=11.8514 g_adv=-0.3965 d_acc=0.250
+[M6B 38900] time=0.77895 stft=1.3031 branch=0.26710 band=0.131 alpha=1.124 |dy|/|res|=0.615 dloss=11.9127 g_adv=-0.3745 d_acc=0.109
+[M6B 38950] time=0.76300 stft=1.3246 branch=0.26571 band=0.125 alpha=1.121 |dy|/|res|=0.630 dloss=11.9007 g_adv=-0.3687 d_acc=0.156
+[M6B 39000] time=0.76203 stft=1.3537 branch=0.26191 band=0.125 alpha=1.118 |dy|/|res|=0.621 dloss=11.9025 g_adv=-0.3982 d_acc=0.156
+[M6B] WARN: d_acc=0.156 < 0.60 at step 39000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step039000_s0..2_*.wav
+[M6B 39050] time=0.80624 stft=1.3210 branch=0.27546 band=0.130 alpha=1.115 |dy|/|res|=0.616 dloss=11.9280 g_adv=-0.3673 d_acc=0.109
+[M6B 39100] time=0.79195 stft=1.3044 branch=0.26724 band=0.126 alpha=1.112 |dy|/|res|=0.610 dloss=11.9251 g_adv=-0.3622 d_acc=0.094
+[M6B 39150] time=0.74762 stft=1.4299 branch=0.25807 band=0.146 alpha=1.109 |dy|/|res|=0.645 dloss=11.8934 g_adv=-0.3572 d_acc=0.188
+[M6B 39200] time=0.74208 stft=1.3597 branch=0.26067 band=0.134 alpha=1.106 |dy|/|res|=0.612 dloss=11.8832 g_adv=-0.3754 d_acc=0.172
+[M6B 39250] time=0.80738 stft=1.2934 branch=0.27212 band=0.123 alpha=1.104 |dy|/|res|=0.617 dloss=11.9315 g_adv=-0.4196 d_acc=0.219
+[M6B 39300] time=0.73952 stft=1.3623 branch=0.25950 band=0.121 alpha=1.101 |dy|/|res|=0.608 dloss=11.8825 g_adv=-0.4156 d_acc=0.156
+[M6B 39350] time=0.82440 stft=1.3225 branch=0.28154 band=0.125 alpha=1.098 |dy|/|res|=0.626 dloss=11.9499 g_adv=-0.3852 d_acc=0.141
+[M6B 39400] time=0.82251 stft=1.3420 branch=0.27411 band=0.123 alpha=1.095 |dy|/|res|=0.601 dloss=11.9519 g_adv=-0.4133 d_acc=0.141
+[M6B 39450] time=0.75981 stft=1.3534 branch=0.25641 band=0.114 alpha=1.093 |dy|/|res|=0.642 dloss=11.9037 g_adv=-0.3947 d_acc=0.141
+[M6B 39500] time=0.75438 stft=1.3168 branch=0.25911 band=0.121 alpha=1.090 |dy|/|res|=0.632 dloss=11.9015 g_adv=-0.3586 d_acc=0.156
+[M6B] WARN: d_acc=0.156 < 0.60 at step 39500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 39550] time=0.73669 stft=1.3726 branch=0.25377 band=0.127 alpha=1.088 |dy|/|res|=0.651 dloss=11.8905 g_adv=-0.3721 d_acc=0.203
+[M6B 39600] time=0.75534 stft=1.3250 branch=0.26068 band=0.128 alpha=1.086 |dy|/|res|=0.641 dloss=11.8983 g_adv=-0.3921 d_acc=0.234
+[M6B 39650] time=0.73567 stft=1.3433 branch=0.24962 band=0.117 alpha=1.084 |dy|/|res|=0.646 dloss=11.8951 g_adv=-0.3864 d_acc=0.125
+[M6B 39700] time=0.78811 stft=1.3218 branch=0.25802 band=0.117 alpha=1.081 |dy|/|res|=0.634 dloss=11.9183 g_adv=-0.3941 d_acc=0.141
+[M6B 39750] time=0.79329 stft=1.2810 branch=0.26592 band=0.117 alpha=1.079 |dy|/|res|=0.645 dloss=11.9284 g_adv=-0.4113 d_acc=0.172
+[M6B 39800] time=0.72913 stft=1.3475 branch=0.24578 band=0.124 alpha=1.077 |dy|/|res|=0.669 dloss=11.8925 g_adv=-0.4119 d_acc=0.188
+[M6B 39850] time=0.83553 stft=1.3189 branch=0.27712 band=0.125 alpha=1.075 |dy|/|res|=0.623 dloss=11.9643 g_adv=-0.3939 d_acc=0.094
+[M6B 39900] time=0.78218 stft=1.2813 branch=0.26442 band=0.121 alpha=1.072 |dy|/|res|=0.647 dloss=11.9176 g_adv=-0.3931 d_acc=0.172
+[M6B 39950] time=0.79810 stft=1.3442 branch=0.26343 band=0.118 alpha=1.070 |dy|/|res|=0.654 dloss=11.9319 g_adv=-0.4374 d_acc=0.188
+[M6B 40000] time=0.75150 stft=1.3427 branch=0.25492 band=0.114 alpha=1.068 |dy|/|res|=0.655 dloss=11.9054 g_adv=-0.4454 d_acc=0.234
+[M6B] WARN: d_acc=0.234 < 0.60 at step 40000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step040000_s0..2_*.wav
+[M6B] saved intermediate /root/autodl-tmp/SS/checkpoints/m6b_gan_step040000.pth
+[M6B 40050] time=0.80564 stft=1.3188 branch=0.26833 band=0.118 alpha=1.066 |dy|/|res|=0.632 dloss=11.9350 g_adv=-0.3837 d_acc=0.141
+[M6B 40100] time=0.74836 stft=1.2930 branch=0.25957 band=0.119 alpha=1.064 |dy|/|res|=0.628 dloss=11.8904 g_adv=-0.4384 d_acc=0.234
+[M6B 40150] time=0.75466 stft=1.3074 branch=0.26273 band=0.118 alpha=1.062 |dy|/|res|=0.665 dloss=11.9065 g_adv=-0.4393 d_acc=0.203
+[M6B 40200] time=0.75119 stft=1.3353 branch=0.26050 band=0.115 alpha=1.060 |dy|/|res|=0.657 dloss=11.8956 g_adv=-0.3947 d_acc=0.172
+[M6B 40250] time=0.76348 stft=1.3547 branch=0.25672 band=0.110 alpha=1.058 |dy|/|res|=0.657 dloss=11.9142 g_adv=-0.4345 d_acc=0.156
+[M6B 40300] time=0.73856 stft=1.4320 branch=0.25219 band=0.116 alpha=1.056 |dy|/|res|=0.654 dloss=11.8785 g_adv=-0.3831 d_acc=0.172
+[M6B 40350] time=0.73240 stft=1.3167 branch=0.24527 band=0.111 alpha=1.055 |dy|/|res|=0.671 dloss=11.8924 g_adv=-0.3861 d_acc=0.172
+[M6B 40400] time=0.84737 stft=1.2826 branch=0.28457 band=0.134 alpha=1.053 |dy|/|res|=0.631 dloss=11.9532 g_adv=-0.3576 d_acc=0.109
+[M6B 40450] time=0.73756 stft=1.2967 branch=0.24751 band=0.113 alpha=1.052 |dy|/|res|=0.666 dloss=11.8937 g_adv=-0.3731 d_acc=0.172
+[M6B 40500] time=0.80106 stft=1.2886 branch=0.27708 band=0.113 alpha=1.050 |dy|/|res|=0.666 dloss=11.9370 g_adv=-0.3942 d_acc=0.172
+[M6B] WARN: d_acc=0.172 < 0.60 at step 40500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 40550] time=0.74588 stft=1.3156 branch=0.26485 band=0.120 alpha=1.048 |dy|/|res|=0.655 dloss=11.8983 g_adv=-0.3792 d_acc=0.141
+[M6B 40600] time=0.77182 stft=1.3305 branch=0.26124 band=0.128 alpha=1.047 |dy|/|res|=0.664 dloss=11.9185 g_adv=-0.3677 d_acc=0.156
+[M6B 40650] time=0.75866 stft=1.3063 branch=0.25586 band=0.114 alpha=1.045 |dy|/|res|=0.687 dloss=11.9116 g_adv=-0.4099 d_acc=0.156
+[M6B 40700] time=0.74877 stft=1.3205 branch=0.25202 band=0.107 alpha=1.044 |dy|/|res|=0.657 dloss=11.9043 g_adv=-0.3501 d_acc=0.078
+[M6B 40750] time=0.80199 stft=1.3075 branch=0.26649 band=0.112 alpha=1.042 |dy|/|res|=0.676 dloss=11.9402 g_adv=-0.3391 d_acc=0.078
+[M6B 40800] time=0.73144 stft=1.3535 branch=0.25594 band=0.112 alpha=1.041 |dy|/|res|=0.664 dloss=11.8785 g_adv=-0.4076 d_acc=0.203
+[M6B 40850] time=0.75960 stft=1.3407 branch=0.25600 band=0.107 alpha=1.039 |dy|/|res|=0.680 dloss=11.9087 g_adv=-0.3978 d_acc=0.172
+[M6B 40900] time=0.77220 stft=1.3206 branch=0.26268 band=0.116 alpha=1.038 |dy|/|res|=0.671 dloss=11.9107 g_adv=-0.3478 d_acc=0.078
+[M6B 40950] time=0.69846 stft=1.3052 branch=0.23510 band=0.112 alpha=1.037 |dy|/|res|=0.707 dloss=11.8624 g_adv=-0.4286 d_acc=0.219
+[M6B 41000] time=0.73347 stft=1.3173 branch=0.24856 band=0.112 alpha=1.035 |dy|/|res|=0.679 dloss=11.8897 g_adv=-0.4118 d_acc=0.172
+[M6B] WARN: d_acc=0.172 < 0.60 at step 41000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step041000_s0..2_*.wav
+[M6B 41050] time=0.70274 stft=1.3154 branch=0.23882 band=0.109 alpha=1.034 |dy|/|res|=0.711 dloss=11.8769 g_adv=-0.4155 d_acc=0.266
+[M6B 41100] time=0.78497 stft=1.3487 branch=0.26096 band=0.108 alpha=1.033 |dy|/|res|=0.656 dloss=11.9211 g_adv=-0.3736 d_acc=0.109
+[M6B 41150] time=0.75072 stft=1.3358 branch=0.24737 band=0.109 alpha=1.032 |dy|/|res|=0.661 dloss=11.9061 g_adv=-0.4028 d_acc=0.156
+[M6B 41200] time=0.78481 stft=1.3040 branch=0.26196 band=0.108 alpha=1.031 |dy|/|res|=0.669 dloss=11.9354 g_adv=-0.3586 d_acc=0.125
+[M6B 41250] time=0.77342 stft=1.3175 branch=0.25758 band=0.103 alpha=1.030 |dy|/|res|=0.622 dloss=11.9136 g_adv=-0.3325 d_acc=0.156
+[M6B 41300] time=0.73369 stft=1.3202 branch=0.24254 band=0.110 alpha=1.029 |dy|/|res|=0.687 dloss=11.8890 g_adv=-0.3987 d_acc=0.156
+[M6B 41350] time=0.73367 stft=1.3176 branch=0.24420 band=0.103 alpha=1.027 |dy|/|res|=0.706 dloss=11.8961 g_adv=-0.4022 d_acc=0.156
+[M6B 41400] time=0.72802 stft=1.3016 branch=0.24821 band=0.110 alpha=1.027 |dy|/|res|=0.696 dloss=11.8865 g_adv=-0.3858 d_acc=0.203
+[M6B 41450] time=0.79051 stft=1.2928 branch=0.25974 band=0.108 alpha=1.026 |dy|/|res|=0.662 dloss=11.9291 g_adv=-0.3219 d_acc=0.094
+[M6B 41500] time=0.78476 stft=1.3079 branch=0.25992 band=0.099 alpha=1.025 |dy|/|res|=0.673 dloss=11.9449 g_adv=-0.4235 d_acc=0.156
+[M6B] WARN: d_acc=0.156 < 0.60 at step 41500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 41550] time=0.79716 stft=1.3543 branch=0.26176 band=0.105 alpha=1.024 |dy|/|res|=0.650 dloss=11.9441 g_adv=-0.4183 d_acc=0.188
+[M6B 41600] time=0.82362 stft=1.2701 branch=0.28163 band=0.109 alpha=1.024 |dy|/|res|=0.665 dloss=11.9578 g_adv=-0.3732 d_acc=0.156
+[M6B 41650] time=0.73791 stft=1.3082 branch=0.25284 band=0.112 alpha=1.023 |dy|/|res|=0.696 dloss=11.8905 g_adv=-0.4185 d_acc=0.188
+[M6B 41700] time=0.75599 stft=1.3018 branch=0.24734 band=0.102 alpha=1.022 |dy|/|res|=0.686 dloss=11.9198 g_adv=-0.3531 d_acc=0.141
+[M6B 41750] time=0.73024 stft=1.2983 branch=0.24649 band=0.103 alpha=1.022 |dy|/|res|=0.670 dloss=11.8796 g_adv=-0.3840 d_acc=0.188
+[M6B 41800] time=0.79556 stft=1.2695 branch=0.27324 band=0.110 alpha=1.021 |dy|/|res|=0.664 dloss=11.9351 g_adv=-0.3892 d_acc=0.156
+[M6B 41850] time=0.70144 stft=1.3184 branch=0.23710 band=0.106 alpha=1.021 |dy|/|res|=0.713 dloss=11.8748 g_adv=-0.4084 d_acc=0.203
+[M6B 41900] time=0.80472 stft=1.2566 branch=0.27145 band=0.117 alpha=1.020 |dy|/|res|=0.672 dloss=11.9362 g_adv=-0.3825 d_acc=0.125
+[M6B 41950] time=0.73913 stft=1.2791 branch=0.25281 band=0.116 alpha=1.020 |dy|/|res|=0.686 dloss=11.8922 g_adv=-0.4063 d_acc=0.172
+[M6B 42000] time=0.72212 stft=1.2755 branch=0.24181 band=0.111 alpha=1.019 |dy|/|res|=0.674 dloss=11.8722 g_adv=-0.4175 d_acc=0.203
+[M6B] WARN: d_acc=0.203 < 0.60 at step 42000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step042000_s0..2_*.wav
+[M6B 42050] time=0.74749 stft=1.2959 branch=0.25401 band=0.113 alpha=1.019 |dy|/|res|=0.696 dloss=11.8986 g_adv=-0.4166 d_acc=0.156
+[M6B 42100] time=0.77894 stft=1.2994 branch=0.26169 band=0.104 alpha=1.019 |dy|/|res|=0.680 dloss=11.9294 g_adv=-0.4061 d_acc=0.203
+[M6B 42150] time=0.77257 stft=1.2698 branch=0.25896 band=0.124 alpha=1.018 |dy|/|res|=0.691 dloss=11.9159 g_adv=-0.3973 d_acc=0.109
+[M6B 42200] time=0.72657 stft=1.2768 branch=0.25148 band=0.108 alpha=1.018 |dy|/|res|=0.688 dloss=11.8946 g_adv=-0.3837 d_acc=0.203
+[M6B 42250] time=0.73181 stft=1.3605 branch=0.24474 band=0.107 alpha=1.017 |dy|/|res|=0.713 dloss=11.9021 g_adv=-0.3940 d_acc=0.094
+[M6B 42300] time=0.74222 stft=1.3206 branch=0.24986 band=0.102 alpha=1.017 |dy|/|res|=0.689 dloss=11.9053 g_adv=-0.4079 d_acc=0.172
+[M6B 42350] time=0.81297 stft=1.2994 branch=0.27691 band=0.099 alpha=1.016 |dy|/|res|=0.666 dloss=11.9405 g_adv=-0.3690 d_acc=0.047
+[M6B 42400] time=0.78869 stft=1.2729 branch=0.26638 band=0.113 alpha=1.016 |dy|/|res|=0.661 dloss=11.9239 g_adv=-0.3820 d_acc=0.109
+[M6B 42450] time=0.78394 stft=1.3504 branch=0.26225 band=0.106 alpha=1.015 |dy|/|res|=0.661 dloss=11.9170 g_adv=-0.4015 d_acc=0.219
+[M6B 42500] time=0.80072 stft=1.2898 branch=0.26971 band=0.112 alpha=1.015 |dy|/|res|=0.655 dloss=11.9375 g_adv=-0.3966 d_acc=0.125
+[M6B] WARN: d_acc=0.125 < 0.60 at step 42500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 42550] time=0.73122 stft=1.2862 branch=0.24927 band=0.109 alpha=1.014 |dy|/|res|=0.691 dloss=11.8799 g_adv=-0.4062 d_acc=0.203
+[M6B 42600] time=0.73446 stft=1.3386 branch=0.25355 band=0.121 alpha=1.014 |dy|/|res|=0.693 dloss=11.8990 g_adv=-0.3567 d_acc=0.156
+[M6B 42650] time=0.72869 stft=1.2931 branch=0.24740 band=0.111 alpha=1.013 |dy|/|res|=0.670 dloss=11.8932 g_adv=-0.4030 d_acc=0.219
+[M6B 42700] time=0.83424 stft=1.3007 branch=0.27705 band=0.104 alpha=1.013 |dy|/|res|=0.658 dloss=11.9547 g_adv=-0.4082 d_acc=0.156
+[M6B 42750] time=0.76966 stft=1.3107 branch=0.24863 band=0.108 alpha=1.012 |dy|/|res|=0.692 dloss=11.9229 g_adv=-0.4462 d_acc=0.156
+[M6B 42800] time=0.72513 stft=1.3476 branch=0.24816 band=0.108 alpha=1.012 |dy|/|res|=0.704 dloss=11.8848 g_adv=-0.3836 d_acc=0.156
+[M6B 42850] time=0.80330 stft=1.3099 branch=0.26467 band=0.105 alpha=1.012 |dy|/|res|=0.669 dloss=11.9527 g_adv=-0.4038 d_acc=0.094
+[M6B 42900] time=0.76202 stft=1.2681 branch=0.25614 band=0.118 alpha=1.011 |dy|/|res|=0.678 dloss=11.9131 g_adv=-0.3547 d_acc=0.062
+[M6B 42950] time=0.69909 stft=1.2543 branch=0.23954 band=0.115 alpha=1.011 |dy|/|res|=0.739 dloss=11.8733 g_adv=-0.3970 d_acc=0.203
+[M6B 43000] time=0.78006 stft=1.3147 branch=0.25923 band=0.105 alpha=1.010 |dy|/|res|=0.696 dloss=11.9184 g_adv=-0.3740 d_acc=0.125
+[M6B] WARN: d_acc=0.125 < 0.60 at step 43000 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B] samples -> /root/autodl-tmp/SS/m6b_gan_samples/step043000_s0..2_*.wav
+[M6B 43050] time=0.78558 stft=1.3234 branch=0.25787 band=0.109 alpha=1.010 |dy|/|res|=0.696 dloss=11.9364 g_adv=-0.3767 d_acc=0.125
+[M6B 43100] time=0.77760 stft=1.2726 branch=0.26098 band=0.114 alpha=1.009 |dy|/|res|=0.688 dloss=11.9250 g_adv=-0.4315 d_acc=0.203
+[M6B 43150] time=0.82283 stft=1.3006 branch=0.27242 band=0.108 alpha=1.009 |dy|/|res|=0.658 dloss=11.9477 g_adv=-0.3829 d_acc=0.141
+[M6B 43200] time=0.76669 stft=1.2675 branch=0.24904 band=0.102 alpha=1.008 |dy|/|res|=0.705 dloss=11.9163 g_adv=-0.3703 d_acc=0.156
+[M6B 43250] time=0.79039 stft=1.2953 branch=0.26012 band=0.102 alpha=1.008 |dy|/|res|=0.688 dloss=11.9336 g_adv=-0.4189 d_acc=0.125
+[M6B 43300] time=0.72607 stft=1.2852 branch=0.24828 band=0.115 alpha=1.008 |dy|/|res|=0.713 dloss=11.8805 g_adv=-0.3774 d_acc=0.172
+[M6B 43350] time=0.70888 stft=1.3010 branch=0.23973 band=0.096 alpha=1.007 |dy|/|res|=0.725 dloss=11.8814 g_adv=-0.4044 d_acc=0.203
+[M6B 43400] time=0.78485 stft=1.2981 branch=0.26525 band=0.111 alpha=1.007 |dy|/|res|=0.704 dloss=11.9272 g_adv=-0.3715 d_acc=0.109
+[M6B 43450] time=0.76231 stft=1.2665 branch=0.24659 band=0.099 alpha=1.006 |dy|/|res|=0.700 dloss=11.9227 g_adv=-0.3976 d_acc=0.125
+[M6B 43500] time=0.78828 stft=1.2537 branch=0.26689 band=0.106 alpha=1.006 |dy|/|res|=0.661 dloss=11.8784 g_adv=-0.3606 d_acc=0.094
+[M6B] WARN: d_acc=0.094 < 0.60 at step 43500 — anti-shortcut gate M6.0-08.5 requires d_acc > 0.60
+[M6B 43550] time=0.76504 stft=1.2806 branch=0.26423 band=0.106 alpha=1.005 |dy|/|res|=0.685 dloss=11.9025 g_adv=-0.3860 d_acc=0.141
+[M6B 43600] time=0.76232 stft=1.3162 branch=0.25800 band=0.113 alpha=1.005 |dy|/|res|=0.705 dloss=11.9141 g_adv=-0.3524 d_acc=0.141
+[M6B 43650] time=0.69370 stft=1.2990 branch=0.23818 band=0.109 alpha=1.005 |dy|/|res|=0.729 dloss=11.8675 g_adv=-0.3906 d_acc=0.219
+[M6B 43700] time=0.78902 stft=1.2670 branch=0.26427 band=0.117 alpha=1.004 |dy|/|res|=0.660 dloss=11.9158 g_adv=-0.3702 d_acc=0.125
+[M6B 43750] time=0.77601 stft=1.2684 branch=0.25927 band=0.108 alpha=1.004 |dy|/|res|=0.682 dloss=11.9134 g_adv=-0.4126 d_acc=0.172
+[M6B 43800] time=0.77705 stft=1.2938 branch=0.26574 band=0.113 alpha=1.003 |dy|/|res|=0.682 dloss=11.9186 g_adv=-0.3668 d_acc=0.141

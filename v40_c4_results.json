@@ -1,0 +1,55 @@
+{
+ "verifier": "verify_v40_c4_fdtd_webster.py",
+ "component": "V4.0-C4",
+ "version": "1.1",
+ "date": "2026-09-13 11:38:54",
+ "tests": [
+  {
+   "id": "C4_T1_uniform_modes",
+   "pass": true,
+   "detail": "FDTD (F1=483.9, F2=1410.8) vs analytic 490/1470 Hz; err 1.2%/4.0%"
+  },
+  {
+   "id": "C4_T2_a_envelope_lsd",
+   "pass": true,
+   "detail": "a: LSD=4.49 dB; FDTD(667,1573) chain(676,1636) Hz"
+  },
+  {
+   "id": "C4_T2_u_envelope_lsd",
+   "pass": true,
+   "detail": "u: LSD=4.71 dB; FDTD(229,1031) chain(229,1146) Hz"
+  },
+  {
+   "id": "C4_T3_discretization",
+   "pass": true,
+   "detail": "/a/ peaks N22/44/88 = [(661.3, 1436.1, 1953.1), (667.4, 1573.5, 2864.3), (669.3, 1555.5, 3100.2)]; 44-vs-88 drift 1.14%"
+  },
+  {
+   "id": "C4_T4_determinism_finite",
+   "pass": true,
+   "detail": "bit-identical=True, finite=True"
+  }
+ ],
+ "gates": {
+  "C4_T1_uniform_modes": true,
+  "C4_T2_a_envelope_lsd": true,
+  "C4_T2_u_envelope_lsd": true,
+  "C4_T3_discretization": true,
+  "C4_T4_determinism_finite": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 5,
+  "of": 5,
+  "elapsed_s": 10.7,
+  "a16_class": "A16-A solver-independence (not physiological truth)",
+  "tolerances": "T1 +-5% vs analytic qw-modes; T2 envelope LSD <= 5 dB (two independent loss kernels; the strict +-3 dB envelope bound belongs to V4.0-C5 pipeline validation); T3 44-vs-88 < 5%; T4 determinism+finite"
+ },
+ "artifact": "v40_c4_results.json",
+ "info": {
+  "a_fdt_vs_chain_peaks": "(667.4327615206585, 1573.4920776582362) vs (675.9332068412841, 1635.8761635178737)",
+  "a_fdt_vs_waveguide": "(667,1573) vs tract record (678, 1642)",
+  "u_fdt_vs_chain_peaks": "(229.2207116540279, 1030.8337688154104) vs (229.1567813529579, 1145.7556013931614)",
+  "u_fdt_vs_waveguide": "(229,1031) vs tract record (273, 1158)"
+ }
+}

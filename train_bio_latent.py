@@ -36,6 +36,10 @@ Usage:
   python train_bio_latent.py                  # doc schedule, 800 steps
   python train_bio_latent.py --targets measured --steps 2400 \
       --boundaries 200,600,1200               # M5.5.11 corrective retrain
+  python train_bio_latent.py --targets measured \
+      --corpus data_pipeline/measured_corpus_v42.npz \
+      --style-clusters data_pipeline/style_clusters_v42.npz \
+      --smoke                                 # V4.2-B2 19-spk AVID EGG targets
 """
 import os
 import sys
@@ -177,6 +181,14 @@ def main():
                     help="measured = AVID EGG-derived corpus (re-verification ①)")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--out-prefix", type=str, default="bio_latent")
+    ap.add_argument("--corpus", type=str,
+                    default=os.path.join(BASE, "data_pipeline",
+                                         "measured_corpus.npz"),
+                    help="measured-target corpus (V4.2-B2: measured_corpus_v42.npz)")
+    ap.add_argument("--style-clusters", type=str,
+                    default=os.path.join(BASE, "data_pipeline",
+                                         "style_clusters.npz"),
+                    help="GMM soft-posterior style labels for the --corpus")
     args = ap.parse_args()
 
     if args.smoke:
@@ -190,15 +202,14 @@ def main():
 
     POST = bio_val = p_val = s_val = None
     if args.targets == "measured":
-        mc = np.load(os.path.join(BASE, "data_pipeline",
-                                  "measured_corpus.npz"))
+        mc = np.load(args.corpus)
         M_CTL, M_BIO, M_ACO = mc["controls"], mc["bio"], mc["aco"]
         M_SPLIT = mc["split"]
         M_SPK = mc["speaker"].astype(np.int64)
         TRAIN_SEQ = np.where(M_SPLIT == "train")[0]
         TEST_SEQ = np.where(M_SPLIT == "test")[0]
         # M5.5.11 pseudo-style soft labels (GMM posteriors, NOT speaker ids)
-        scp = os.path.join(BASE, "data_pipeline", "style_clusters.npz")
+        scp = args.style_clusters
         if not os.path.exists(scp):
             raise SystemExit(f"[M5] missing {scp} — run "
                              "data_pipeline/extract_style_clusters.py first")
@@ -213,7 +224,8 @@ def main():
               f"<= chance p95 {float(sc['nmi_chance_p95']):.3f}", flush=True)
         model = BioLatentVAE(hidden_dim=args.hidden, n_styles=K,
                              n_speakers=int(M_SPK.max()) + 1)
-        # held-out validation batch (speakers 4 & 9) — real basis (M5.5-08 #3)
+        # held-out validation batch (first TEST_SEQ rows; M5.5.11: speakers 4
+        # & 9, V4.2-B2 corpus: held-out {9,14,19}) — real basis (M5.5-08 #3)
         vi = TEST_SEQ[:32]
         step_v = max(1, (M_CTL.shape[1] - args.T) // max(len(vi), 1))
         vt0 = np.arange(len(vi)) * step_v

@@ -1,0 +1,111 @@
+{
+ "verifier": "verify_v40_c5_a16ab_gate.py",
+ "component": "V4.0-C5",
+ "version": "1.0",
+ "date": "2026-09-15 07:03:28",
+ "tests": [
+  {
+   "id": "C5_T1_export_interface",
+   "pass": true,
+   "detail": "a: zeta_err=0.27% shapes=(64,44) finite=True; i: zeta_err=0.37% shapes=(64,44) finite=True; u: zeta_err=0.29% shapes=(64,44) finite=True; render deterministic=True"
+  },
+  {
+   "id": "C5_T2_post_render_lsd",
+   "pass": true,
+   "detail": "a: 0.575 dB i: 2.154 dB u: 2.396 dB",
+   "lsd_per_vowel": {
+    "a": 0.575,
+    "i": 2.154,
+    "u": 2.396
+   }
+  },
+  {
+   "id": "C5_T3_discretization",
+   "pass": true,
+   "detail": "a[N22=0.424,N44=0.575,N88=0.667]; i[N22=2.633,N44=2.154,N88=2.735]; u[N22=2.62,N44=2.396,N88=2.97]",
+   "lsd_matrix": {
+    "a": {
+     "22": 0.424,
+     "44": 0.575,
+     "88": 0.667
+    },
+    "i": {
+     "22": 2.633,
+     "44": 2.154,
+     "88": 2.735
+    },
+    "u": {
+     "22": 2.62,
+     "44": 2.396,
+     "88": 2.97
+    }
+   }
+  },
+  {
+   "id": "C5_T4_proxy_flag",
+   "pass": true,
+   "detail": "evidence_class=PROXY a16_a=True a16_b=True solver=verify_v40_c4_fdtd_webster.solve_vowel"
+  }
+ ],
+ "gates": {
+  "C5_T1_export_interface": true,
+  "C5_T2_post_render_lsd": true,
+  "C5_T3_discretization": true,
+  "C5_T4_proxy_flag": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 4,
+  "of": 4,
+  "elapsed_s": 50.5
+ },
+ "info": {
+  "pipeline": "canonical C2 areas -> target envelope -> C3 Webster-PINN inversion (A_hat, zeta_hat) -> C4 independent FDTD -> vectorized band-normalised post-render LSD",
+  "band": "200-3300 Hz, zero-mean per envelope (C3 LSD convention)",
+  "discretization_settings": [
+   22,
+   44,
+   88
+  ],
+  "reference_discretization_n": 44,
+  "grid_match": "recovered (n_seg=64) and calibrated (44) geometry re-gridded to the common N before FDTD render",
+  "tolerance": "post-render LSD <= 3.0 dB every vowel x setting",
+  "zeta_ref": 183.1906638784763,
+  "inversion": {
+   "n_seg": 64,
+   "per_vowel": {
+    "a": {
+     "steps": 300,
+     "w_smooth": 5e-05,
+     "seed": 0
+    },
+    "i": {
+     "steps": 300,
+     "w_smooth": 5e-05,
+     "seed": 0
+    },
+    "u": {
+     "steps": 300,
+     "w_smooth": 0.0,
+     "seed": 8
+    }
+   },
+   "w_zeta": 0.005
+  },
+  "last_zeta_recovered": {
+   "a": 183.68,
+   "i": 183.87,
+   "u": 183.73
+  },
+  "a16_validation": "A16-A solver independence; PROXY evidence (A16-B)",
+  "evidence": {
+   "proxy_flag": true,
+   "evidence_class": "PROXY",
+   "a16_a": true,
+   "a16_b": true,
+   "solver_marker": "verify_v40_c4_fdtd_webster.solve_vowel",
+   "proxy_note": "geometry consumed as proxy (A16-B), never ground truth; evidence class PROXY, ladder L1; solver-independence check only (implementation correctness, not physiological fidelity); feeds V4.2-A3/A4 / V4-DATA-3 only as a flagged proxy"
+  }
+ },
+ "artifact": "v40_c5_results.json"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "V4.1-A2",
+ "pass": true,
+ "pairs_ge_98pct_rendered": true,
+ "inband_ge_0.90": {
+  "opensinger/R_timing": {
+   "median": 0.9732404696901681,
+   "ge_0.90": true
+  },
+  "opensinger/R_periodicity": {
+   "median": 0.9916235640200576,
+   "ge_0.90": true
+  },
+  "opensinger/R_resonance": {
+   "median": 0.9504840495446124,
+   "ge_0.90": true
+  },
+  "opensinger/R_noise": {
+   "median": 0.9274227455669356,
+   "ge_0.90": true
+  },
+  "opencpop/R_timing": {
+   "median": 0.9750892633646412,
+   "ge_0.90": true
+  },
+  "opencpop/R_periodicity": {
+   "median": 0.9827532050435308,
+   "ge_0.90": true
+  },
+  "opencpop/R_resonance": {
+   "median": 0.961831406575169,
+   "ge_0.90": true
+  },
+  "opencpop/R_noise": {
+   "median": 0.9362534560186285,
+   "ge_0.90": true
+  }
+ }
+}

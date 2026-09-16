@@ -1,0 +1,32 @@
+{
+ "date": "2026-09-15 22:27:17",
+ "device": "cpu",
+ "pairs": 8,
+ "steps": 3,
+ "results": {
+  "finite_all": true,
+  "fm_decreasing": true,
+  "no_skips": true,
+  "alpha_in_0_0.3": true,
+  "ckpt_roundtrip": true,
+  "a17_bit_identical": true,
+  "device_pure": true
+ },
+ "final": {
+  "step": 29,
+  "fm": 2.67083740234375,
+  "band": 0.21378052234649658,
+  "phys": 0.7544885277748108,
+  "perc": 0.0,
+  "alpha": 0.10020015388727188,
+  "lr": 0.0003,
+  "w_phys": 1.0,
+  "w_perc": 0.5,
+  "skipped": 0,
+  "sources": {
+   "opensinger": 4,
+   "opencpop": 4
+  }
+ },
+ "passed": true
+}

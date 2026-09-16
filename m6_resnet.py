@@ -11,8 +11,10 @@ Architecture per DSS_Architecture_v3.0.md §8 (M6.0-01/02/03):
                         |
               Δy = Σ branch_i ;  y_final = y_dsp + α·Δy
 
-A12 (Residual Positivity): α = softplus(α_raw) ≥ 0, small init — the
-renderer may only ADD the humanity gap, never re-learn physics.
+A12 (Residual Positivity + Bounded Strength, v4.1): α = α_max·sigmoid(α_raw),
+α_max = 0.3 → α ∈ [0, 0.3] BY CONSTRUCTION (architectural hard bound, not
+monitored). This supersedes the earlier softplus α ≥ 0 (Plan §A12, V4.1-02):
+the renderer may only ADD a bounded "humanity gap", never re-learn physics.
 
 Band separation strategy (M6.0-02): each branch is trained against a
 BAND-LIMITED RESIDUAL TARGET computed OFFLINE with scipy (r_i = bandpass
@@ -39,6 +41,10 @@ BRANCH_NAMES = ["R_timing", "R_periodicity", "R_resonance", "R_noise"]
 Z_DIM = 32
 CONTROL_DIM = 6
 COND_DIM = Z_DIM + CONTROL_DIM            # 38
+
+# A12 (v4.1): bounded-strength residual — hard cap, architectural per
+# DSS_Architecture_v4.0_Plan.md §A12 / V4.1-02. α = α_max·sigmoid(α_raw).
+ALPHA_MAX = 0.3
 
 
 class CausalConv1d(nn.Module):
@@ -100,8 +106,9 @@ class ResidualRenderer(nn.Module):
         self.heads = nn.ModuleList(
             [CausalConv1d(channels, 1, kernel_size=k)
              for k in head_kernels])
-        # A12: alpha >= 0, small init — residual positivity
-        self.alpha_raw = nn.Parameter(torch.tensor(-2.3))   # softplus ≈ 0.1
+        # A12 (v4.1): α = α_max·sigmoid(α_raw) ∈ [0, 0.3] by construction —
+        # hard bound, not monitored. Init α_raw so α ≈ 0.1 (sigmoid ≈ 1/3).
+        self.alpha_raw = nn.Parameter(torch.tensor(-0.6931472))  # α ≈ 0.1
 
     def forward(self, y_dsp, zbio, controls):
         """y_dsp [B,1,N]; zbio [B,N,32]; controls [B,N,6] — both already
@@ -113,7 +120,7 @@ class ResidualRenderer(nn.Module):
             h = blk(h, cond)
         branches = [head(h.transpose(1, 2)) for head in self.heads]
         dy = torch.stack(branches, dim=1).sum(dim=1)        # [B,1,N]
-        alpha = F.softplus(self.alpha_raw)
+        alpha = ALPHA_MAX * torch.sigmoid(self.alpha_raw)   # ∈ [0, 0.3]
         y_final = y_dsp + alpha * dy
         return {"dy": dy, "y_final": y_final, "branches": branches,
                 "alpha": alpha}

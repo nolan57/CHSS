@@ -1,0 +1,70 @@
+nohup: ignoring input
+[M6B] CPU threads: 16 (AutoDL 16-core)
+[M6B] S2 blacklist loaded: 3982 pairs excluded from loading
+[M6B] OpenSinger RMS audit: real p1=2.36e-02 p50=8.47e-02 p99=1.58e-01 | dss p1=1.02e-01 p50=1.57e-01 | floor-filtered=1
+[M6B] OpenSinger: 38642 pairs in 2359.1s
+[M6B] OpenCPOP RMS audit: real p1=1.31e-02 p50=6.96e-02 p99=1.25e-01 | dss p1=1.16e-01 p50=1.71e-01 | floor-filtered=0
+[M6B] OpenCPOP: 2967 pairs in 230.1s
+[M6B] Total: 41609 pairs loaded in 2589.3s
+[WARN] skip cache dump: needs ~69.2 GiB, only 34.4 GiB free on data disk
+[M6B] Source breakdown: {'opensinger': 38642, 'opencpop': 2967}
+[M6B] Warm-started generator from checkpoints/m6b_final.pth
+/root/autodl-tmp/SS/train_m6b.py:512: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  f"(softplus = {float(torch.nn.functional.softplus(model.alpha_raw)):.3f})")
+[M6B] A12 alpha reset: alpha_raw -> -2.3 (softplus = 0.096)
+[M6B] GAN enabled: D params=227,664 wgan_gp=False lambda_gp=10.0 adv_w=1.0
+[M6B] Freeze-generator: G frozen (D-only diagnostic)
+[M6B] Device: cuda
+[M6B] Training: steps=2000 batch=32 channels=48
+[M6B     0] time=1.09455 stft=2.0954 branch=0.25749 band=0.075 alpha=0.096 |dy|/|res|=0.706 dloss=1.9864 g_adv=frozen d_acc=0.500 d_acc_ema=0.500
+[M6B] WARN: d_acc_ema=0.500 < 0.60 at step 0 — gate M6.0-08.5 requires d_acc > 0.60
+[M6B    50] time=1.11225 stft=2.1189 branch=0.27834 band=0.080 alpha=0.096 |dy|/|res|=0.693 dloss=0.2432 g_adv=frozen d_acc=1.000 d_acc_ema=0.510
+[M6B   100] time=1.10295 stft=2.0445 branch=0.25223 band=0.078 alpha=0.096 |dy|/|res|=0.708 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.520
+[M6B   150] time=1.06917 stft=2.1006 branch=0.25669 band=0.071 alpha=0.096 |dy|/|res|=0.703 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.529
+[M6B   200] time=1.09489 stft=2.0547 branch=0.25498 band=0.081 alpha=0.096 |dy|/|res|=0.696 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.539
+[M6B   250] time=1.09271 stft=2.1130 branch=0.27476 band=0.088 alpha=0.096 |dy|/|res|=0.701 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.548
+[M6B   300] time=1.08961 stft=2.2124 branch=0.26200 band=0.074 alpha=0.096 |dy|/|res|=0.713 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.557
+[M6B   350] time=1.09972 stft=2.0304 branch=0.26631 band=0.079 alpha=0.096 |dy|/|res|=0.693 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.566
+[M6B   400] time=1.06691 stft=1.9455 branch=0.24404 band=0.076 alpha=0.096 |dy|/|res|=0.728 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.575
+[M6B   450] time=1.06568 stft=2.0019 branch=0.24567 band=0.076 alpha=0.096 |dy|/|res|=0.720 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.583
+[M6B   500] time=1.06825 stft=2.1388 branch=0.25651 band=0.078 alpha=0.096 |dy|/|res|=0.722 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.591
+[M6B] WARN: d_acc_ema=0.591 < 0.60 at step 500 — gate M6.0-08.5 requires d_acc > 0.60
+[M6B   550] time=1.10062 stft=2.1099 branch=0.27147 band=0.077 alpha=0.096 |dy|/|res|=0.696 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.600
+[M6B   600] time=1.11317 stft=2.0619 branch=0.27085 band=0.078 alpha=0.096 |dy|/|res|=0.687 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.608
+[M6B   650] time=1.07841 stft=2.0853 branch=0.25123 band=0.074 alpha=0.096 |dy|/|res|=0.711 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.615
+[M6B] GUARD step=660 d_loss=4.610e-04 > 10x ema=7.073e-06 — skip step (uids=['14_淋雨一直走_24', '29_他夏了夏天_6', '9_岁月神偷_42', '6_爱的回归线_29'] srcs=['opensinger', 'opensinger', 'opensinger', 'opensinger'])
+[M6B   700] time=1.10036 stft=1.9802 branch=0.27017 band=0.077 alpha=0.096 |dy|/|res|=0.696 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.623
+[M6B   750] time=1.08071 stft=1.9922 branch=0.26144 band=0.079 alpha=0.096 |dy|/|res|=0.703 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.631
+[M6B] GUARD step=798 d_loss=5.687e-04 > 10x ema=4.442e-07 — skip step (uids=['15_修炼爱情_9', '26_唯一_15', '6_恋人未满_0', '16_水星记_31'] srcs=['opensinger', 'opensinger', 'opensinger', 'opensinger'])
+[M6B   800] time=1.10711 stft=1.9877 branch=0.26406 band=0.075 alpha=0.096 |dy|/|res|=0.706 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.638
+[M6B   850] time=1.09187 stft=2.0636 branch=0.26784 band=0.080 alpha=0.096 |dy|/|res|=0.708 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.645
+[M6B   900] time=1.12004 stft=1.9938 branch=0.27265 band=0.070 alpha=0.096 |dy|/|res|=0.691 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.652
+[M6B   950] time=1.09538 stft=2.0948 branch=0.24961 band=0.078 alpha=0.096 |dy|/|res|=0.711 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.659
+[M6B] GUARD step=958 d_loss=9.175e-04 > 10x ema=1.789e-08 — skip step (uids=['47_左边_2', '27_十万毫升泪水_15', '47_我喜欢上你时的内心活动_6', '13_淋雨一直走_77'] srcs=['opensinger', 'opensinger', 'opensinger', 'opensinger'])
+[M6B  1000] time=1.09678 stft=2.0205 branch=0.27204 band=0.076 alpha=0.096 |dy|/|res|=0.709 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.666
+[M6B] samples -> /root/autodl-tmp/SS/m6b_diag_fz_samples/step001000_s0..2_*.wav
+[M6B  1050] time=1.16191 stft=2.0250 branch=0.26772 band=0.079 alpha=0.096 |dy|/|res|=0.670 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.673
+[M6B  1100] time=1.11654 stft=2.0455 branch=0.26321 band=0.075 alpha=0.096 |dy|/|res|=0.699 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.679
+[M6B  1150] time=1.10078 stft=2.1736 branch=0.27306 band=0.076 alpha=0.096 |dy|/|res|=0.693 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.686
+[M6B  1200] time=1.10548 stft=2.0241 branch=0.26385 band=0.077 alpha=0.096 |dy|/|res|=0.684 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.692
+[M6B  1250] time=1.04030 stft=2.1611 branch=0.25320 band=0.080 alpha=0.096 |dy|/|res|=0.722 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.698
+[M6B  1300] time=1.12220 stft=2.1072 branch=0.28743 band=0.073 alpha=0.096 |dy|/|res|=0.677 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.704
+[M6B  1350] time=1.13399 stft=2.0709 branch=0.28106 band=0.083 alpha=0.096 |dy|/|res|=0.685 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.710
+[M6B  1400] time=1.11534 stft=2.0415 branch=0.28148 band=0.080 alpha=0.096 |dy|/|res|=0.696 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.716
+[M6B  1450] time=1.10077 stft=2.1415 branch=0.28156 band=0.077 alpha=0.096 |dy|/|res|=0.706 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.722
+[M6B  1500] time=1.05711 stft=2.0837 branch=0.25024 band=0.077 alpha=0.096 |dy|/|res|=0.731 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.727
+[M6B  1550] time=1.07212 stft=2.0416 branch=0.25557 band=0.076 alpha=0.096 |dy|/|res|=0.706 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.733
+[M6B  1600] time=1.10238 stft=2.1140 branch=0.28387 band=0.077 alpha=0.096 |dy|/|res|=0.691 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.738
+[M6B  1650] time=1.07556 stft=1.9945 branch=0.25750 band=0.079 alpha=0.096 |dy|/|res|=0.724 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.743
+[M6B  1700] time=1.06017 stft=2.0588 branch=0.25649 band=0.082 alpha=0.096 |dy|/|res|=0.732 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.748
+[M6B] GUARD step=1732 d_loss=3.848e-04 > 10x ema=2.953e-15 — skip step (uids=['13_淋雨一直走_15', '41_说谎_15', '47_小小_21', '0_信仰_22'] srcs=['opensinger', 'opensinger', 'opensinger', 'opensinger'])
+[M6B  1750] time=1.16585 stft=2.0771 branch=0.28447 band=0.076 alpha=0.096 |dy|/|res|=0.672 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.753
+[M6B  1800] time=1.14129 stft=2.0779 branch=0.29435 band=0.078 alpha=0.096 |dy|/|res|=0.678 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.758
+[M6B  1850] time=1.03506 stft=1.9799 branch=0.25619 band=0.075 alpha=0.096 |dy|/|res|=0.732 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.763
+[M6B  1900] time=1.10733 stft=2.1028 branch=0.26613 band=0.075 alpha=0.096 |dy|/|res|=0.703 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.768
+[M6B  1950] time=1.07650 stft=2.0852 branch=0.26408 band=0.080 alpha=0.096 |dy|/|res|=0.717 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.773
+[M6B  1999] time=1.08095 stft=2.0631 branch=0.24657 band=0.081 alpha=0.096 |dy|/|res|=0.714 dloss=0.0000 g_adv=frozen d_acc=1.000 d_acc_ema=0.777
+[M6B] Guard-skips: 4 / 2000 steps
+[M6B] saved /root/autodl-tmp/SS/checkpoints/m6b_diag_fz_final.pth
+[M6B] Total time: 2788.8s

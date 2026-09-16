@@ -1,0 +1,67 @@
+{
+ "verifier": "verify_v40_c3_pinn_inversion.py",
+ "component": "V4.0-C3",
+ "version": "1.0",
+ "date": "2026-09-14 23:43:05",
+ "tests": [
+  {
+   "id": "C3_T1_gaussian_init",
+   "pass": true,
+   "detail": "A range [1.12e-03, 1.29e-03] (need (5.0e-06, 2.5e-03)); zeta range [0.588, 0.709] (need >= 0); all finite=True",
+   "elapsed_s": 0.0
+  },
+  {
+   "id": "C3_T2_convergence",
+   "pass": true,
+   "detail": "a: lsd=0.112 zeta=183.7 err=0.3%; i: lsd=0.366 zeta=183.9 err=0.4%; u: lsd=0.929 zeta=183.4 err=0.1%",
+   "elapsed_s": 25.1
+  },
+  {
+   "id": "C3_T3_pde_bc",
+   "pass": true,
+   "detail": "a: 0.210 dB; i: 1.110 dB; u: 3.236 dB",
+   "elapsed_s": 25.4
+  },
+  {
+   "id": "C3_T4_pitch_stability",
+   "pass": true,
+   "detail": "a: max_pair_lsd=0.231 F1_drift=0.0; i: max_pair_lsd=1.432 F1_drift=0.0; u: max_pair_lsd=2.175 F1_drift=0.0",
+   "elapsed_s": 184.5
+  },
+  {
+   "id": "C3_T5_determinism",
+   "pass": true,
+   "detail": "bit-identical areas=True, zeta=True, loss_log=True, finite=True",
+   "elapsed_s": 4.9
+  },
+  {
+   "id": "C3_T6_grid_invariance",
+   "pass": true,
+   "detail": "a: lsd=0.177 F1_drift=0.0%; i: lsd=0.28 F1_drift=0.0%; u: lsd=1.17 F1_drift=0.0%",
+   "elapsed_s": 22.5
+  }
+ ],
+ "gates": {
+  "C3_T1_gaussian_init": true,
+  "C3_T2_convergence": true,
+  "C3_T3_pde_bc": true,
+  "C3_T4_pitch_stability": true,
+  "C3_T5_determinism": true,
+  "C3_T6_grid_invariance": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 6,
+  "of": 6,
+  "elapsed_s": 262.5
+ },
+ "info": {
+  "zeta_ref": 183.1906638784763,
+  "area_lo": 5e-06,
+  "area_hi": 0.0025,
+  "n_seg": 64,
+  "inversion_steps": 300,
+  "w_zeta": 0.005
+ },
+ "artifact": "v40_c3_results.json"
+}
