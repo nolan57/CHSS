@@ -76,9 +76,21 @@ def part_done(ssh, path, expect):
         return -1
 
 
+def local_slice_sha256(path, a, b):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        f.seek(a)
+        left = b - a
+        for chunk in iter(lambda: f.read(min(1 << 22, left)), b""):
+            h.update(chunk)
+            left -= len(chunk)
+    return h.hexdigest()
+
+
 def main():
     upload_only = "--upload-only" in sys.argv
     finalize_only = "--finalize" in sys.argv
+    repair = "--repair" in sys.argv
     lsize = os.path.getsize(LOCAL)
     n_parts = N_STREAMS
     chunk = (lsize + n_parts - 1) // n_parts
@@ -90,41 +102,45 @@ def main():
     run(ssh, f"rm -f {FINAL} {REMOTE_DIR}/s2test_part* "
              f"{REMOTE_DIR}/v41b1_bundle_data.tar.gz.partial")
 
-    if not finalize_only:
-        # per-part worker: connect, resume-append its own part file
-        def worker(k):
-            a, b = bounds[k]
-            slice_len = b - a
-            if slice_len <= 0:
-                return
-            part = f"{parts_dir}/part_{k:03d}"
-            try:
-                wssh = connect()
-                rsize = part_done(wssh, part, slice_len)
-                if rsize >= slice_len:
-                    with LOCK:
-                        SENT[k] = slice_len
-                    wssh.close()
-                    return
-                cmd = (f"cat >> '{part}'" if rsize > 0 else f"cat > '{part}'")
-                stdin, _, _ = wssh.exec_command(cmd, timeout=None)
-                with open(LOCAL, "rb") as f:
-                    f.seek(a + max(rsize, 0))
-                    left = slice_len - max(rsize, 0)
-                    while left > 0 and not STOP:
-                        buf = f.read(min(1 << 22, left))
-                        if not buf:
-                            break
-                        stdin.write(buf)
-                        left -= len(buf)
-                        with LOCK:
-                            SENT[k] = slice_len - left
-                stdin.channel.shutdown_write()
-                stdin.channel.recv_exit_status()
+    # per-part worker: connect, resume-append its own part file
+    # (repair_target=True: discard the corrupt part and re-send from scratch)
+    def worker(k, repair_target=False):
+        a, b = bounds[k]
+        slice_len = b - a
+        if slice_len <= 0:
+            return
+        part = f"{parts_dir}/part_{k:03d}"
+        try:
+            wssh = connect()
+            rsize = part_done(wssh, part, slice_len)
+            if rsize >= slice_len:
+                with LOCK:
+                    SENT[k] = slice_len
                 wssh.close()
-            except Exception as e:
-                print(f"[part {k}] ERROR {e!r}", flush=True)
+                return
+            if repair_target:
+                run(wssh, f"rm -f '{part}'")
+                rsize = 0
+            cmd = f"cat > '{part}'" if rsize == 0 else f"cat >> '{part}'"
+            stdin, _, _ = wssh.exec_command(cmd, timeout=None)
+            with open(LOCAL, "rb") as f:
+                f.seek(a + rsize)
+                left = slice_len - rsize
+                while left > 0 and not STOP:
+                    buf = f.read(min(1 << 22, left))
+                    if not buf:
+                        break
+                    stdin.write(buf)
+                    left -= len(buf)
+                    with LOCK:
+                        SENT[k] = slice_len - left
+            stdin.channel.shutdown_write()
+            stdin.channel.recv_exit_status()
+            wssh.close()
+        except Exception as e:
+            print(f"[part {k}] ERROR {e!r}", flush=True)
 
+    if not finalize_only and not repair:
         t0 = time.time()
         ths = [threading.Thread(target=worker, args=(k,))
                for k in range(n_parts)]
@@ -147,12 +163,44 @@ def main():
         print(f"\n[upload] {tot:.2f} GB in {wall/60:.0f} min "
               f"({tot*1000/max(wall,1):.1f} MB/s aggregate)")
 
-    if upload_only and "--finalize" not in sys.argv:
-        # leave finalization to an explicit --finalize run (or do both here)
-        pass
+    if repair:
+        # ---- verify every part (size + slice sha256); re-upload mismatches;
+        # loop up to 3 rounds. Concat only after ALL parts verify. ----
+        for round_no in range(1, 4):
+            bad = []
+            print(f"[repair round {round_no}] verifying {n_parts} parts "
+                  f"(size + slice sha256) ...", flush=True)
+            for k, (a, b) in enumerate(bounds):
+                part = f"{parts_dir}/part_{k:03d}"
+                rsize = part_done(ssh, part, b - a)
+                if rsize != b - a:
+                    bad.append(k)
+                    print(f"  part_{k:03d}: SIZE {rsize} != {b-a}", flush=True)
+                    continue
+                _, out, _ = run(ssh, f"sha256sum '{part}'", timeout=1800)
+                rsha = out.split()[0] if out.strip() else ""
+                lsha = local_slice_sha256(LOCAL, a, b)
+                if rsha != lsha:
+                    bad.append(k)
+                    print(f"  part_{k:03d}: SHA mismatch", flush=True)
+            if not bad:
+                break
+            print(f"[repair round {round_no}] re-uploading parts: {bad}",
+                  flush=True)
+            ths = [threading.Thread(target=worker, args=(k, True))
+                   for k in bad]
+            for t in ths:
+                t.start()
+            for t in ths:
+                t.join()
+        if bad:
+            sys.exit(f"parts still failing after {round_no} repair rounds: {bad}")
+        print("[repair] all parts verified — safe to concat")
+        finalize_only = True
 
-    # ---- finalize: remote concat + sha256 verify ----
-    print("[concat] building final tarball from parts ...", flush=True)
+    if not upload_only:
+        # ---- finalize: remote concat + sha256 verify ----
+        print("[concat] building final tarball from parts ...", flush=True)
     part_files = " ".join(f"'{parts_dir}/part_{k:03d}'" for k in range(n_parts))
     code, _, err = run(ssh, f"cat {part_files} > '{FINAL}' && "
                             f"stat -c %s '{FINAL}'", timeout=3600)
