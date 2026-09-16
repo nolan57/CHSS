@@ -43,7 +43,10 @@ FILES = [
      "v41b1_bundles.sha256"),
 ]
 REMOTE_DIR = os.environ.get("AUTODL_REMOTE", "/root/autodl-tmp")
-PREFLIGHT = r"""cd /root/autodl-tmp/DSS_project && python - <<'PYEOF'
+# non-interactive ssh shells do not source the conda profile — full path needed
+REMOTE_PY = os.environ.get("AUTODL_PY", "python")
+PREFLIGHT = ("cd /root/autodl-tmp/DSS_project && " + os.environ.get("AUTODL_PY", "python")
+             + """ - <<'PYEOF'
 import glob, hashlib, os
 npz = glob.glob("data_pipeline/data03_v41_band/**/*.npz", recursive=True)
 print(f"npz count: {len(npz)}")
@@ -63,7 +66,7 @@ h = hashlib.sha256(open("checkpoints/bio_latent_final.pth", "rb").read()).hexdig
 print(f"Zbio ckpt sha256_16: {h}")
 assert h == "7fbbc64d3ae38b54", "FROZEN ZBIO MISMATCH"
 print("REMOTE PRE-FLIGHT OK")
-PYEOF"""
+PYEOF""")
 
 
 def sha256_local(path):
