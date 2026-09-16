@@ -34,7 +34,11 @@ N_STREAMS = int(os.environ.get("AUTODL_STREAMS", "12"))
 
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "..", "v41b1_bundle_data.tar.gz")
-PARTS_DIR = f"{REMOTE_DIR}/v41b1_parts"
+# scheme fingerprint in the dir name: if boundaries ever change between runs,
+# stale parts from the old scheme cannot silently corrupt the concat
+PARTS_DIR = os.environ.get(
+    "AUTODL_PARTS_DIR",
+    f"{REMOTE_DIR}/v41b1_parts_{{scheme}}")  # {scheme} filled after lsize known
 FINAL = f"{REMOTE_DIR}/v41b1_bundle_data.tar.gz"
 LOCAL_SHA256 = "3dbdf5309e0dd79b8bc8ac6b18cf46cdd385257b47a4fc5876756b0db866cd26"
 
@@ -78,10 +82,11 @@ def main():
     lsize = os.path.getsize(LOCAL)
     n_parts = N_STREAMS
     chunk = (lsize + n_parts - 1) // n_parts
+    parts_dir = PARTS_DIR.format(scheme=f"n{n_parts}_c{chunk}_l{lsize}")
     bounds = [(k * chunk, min((k + 1) * chunk, lsize)) for k in range(n_parts)]
 
     ssh = connect()
-    run(ssh, f"mkdir -p {PARTS_DIR}")
+    run(ssh, f"mkdir -p {parts_dir}")
     run(ssh, f"rm -f {FINAL} {REMOTE_DIR}/s2test_part* "
              f"{REMOTE_DIR}/v41b1_bundle_data.tar.gz.partial")
 
@@ -92,7 +97,7 @@ def main():
             slice_len = b - a
             if slice_len <= 0:
                 return
-            part = f"{PARTS_DIR}/part_{k:03d}"
+            part = f"{parts_dir}/part_{k:03d}"
             try:
                 wssh = connect()
                 rsize = part_done(wssh, part, slice_len)
@@ -148,7 +153,7 @@ def main():
 
     # ---- finalize: remote concat + sha256 verify ----
     print("[concat] building final tarball from parts ...", flush=True)
-    part_files = " ".join(f"'{PARTS_DIR}/part_{k:03d}'" for k in range(n_parts))
+    part_files = " ".join(f"'{parts_dir}/part_{k:03d}'" for k in range(n_parts))
     code, _, err = run(ssh, f"cat {part_files} > '{FINAL}' && "
                             f"stat -c %s '{FINAL}'", timeout=3600)
     if code:
@@ -159,7 +164,7 @@ def main():
     if remote_sha != LOCAL_SHA256:
         sys.exit(f"SHA256 MISMATCH!\nremote {remote_sha}\nlocal  {LOCAL_SHA256}")
     print(f"[verify] sha256 OK: {remote_sha[:16]}…")
-    run(ssh, f"rm -rf {PARTS_DIR}")
+    run(ssh, f"rm -rf {parts_dir}")
 
     if finalize_only:
         return
