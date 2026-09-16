@@ -46,16 +46,54 @@ class DSSKAN(nn.Module):
         torch.nn.init.xavier_uniform_(self.head.weight, gain=0.5)
         self.head.bias.data.zero_()
 
-    def normalized(self, x):
+    def latent(self, x):
         x = self.l1(x)
         x = self.l2(x)
         x = self.l3(x)
-        return self.head(x)                                     # (..., out)
+        return x                                            # (..., hidden)
+
+    def normalized(self, x):
+        return self.head(self.latent(x))                     # (..., out)
 
     def area(self, x):
         y = self.normalized(x) * self.y_scale + self.y_shift   # log10(m^2)
         a = 10.0 ** y
         return torch.clamp(a, min=1e-6, max=2e-3)               # m^2, positive
+
+
+class DSSKANResp(DSSKAN):
+    """V4.2-A2 end-to-end operator: spectrum -> area19 + respiration (u, p).
+
+    Reuses the three nested B-spline KAN layers of ``DSSKAN``; a respiration
+    head reads the last KAN latent and emits expiratory flow ``u`` (m/s) and
+    subglottal pressure ``p`` (kPa) per frame. Used with the aligned-sequence
+    corpus of ``targets_a2`` where the wave-equation residual and the
+    fractional-order temporal regularization act across time.
+    """
+    def __init__(self, hidden=96, hresp=16, resp_reads_input=True, **kw):
+        super().__init__(hidden=hidden, **kw)
+        rdim = hidden + (self.in_dim if resp_reads_input else 0)
+        self._resp_reads_input = resp_reads_input
+        self.hresp = nn.Sequential(nn.Linear(rdim, hresp), nn.SiLU(),
+                                   nn.Linear(hresp, 2))
+        self._resp_scale = 0.55                     # unit ~ 0.55 kPa / m/s
+        with torch.no_grad():
+            self.hresp[-1].bias.data[0] = 0.55      # u base 0.30 m/s
+            self.hresp[-1].bias.data[1] = 0.65      # p base ~0.36 kPa
+
+    def respiration(self, x):
+        with torch.no_grad():
+            z = self.latent(x).detach()
+        if self._resp_reads_input:
+            z = torch.cat([z, x.detach()], dim=-1)
+        out = self.hresp(z) * self._resp_scale      # (..., 2) u, p
+        u, p = out[..., 0], out[..., 1]
+        return u, p
+
+    def forward(self, x):
+        a19 = self.area(x)
+        u, p = self.respiration(x)
+        return a19, u, p
 
 
 class GatedRespiration(nn.Module):
@@ -97,10 +135,10 @@ class GeometryAdapter(nn.Module):
     def __init__(self, n_csa=N_CSA, n_seg=N_SEG, degree=3):
         super().__init__()
         self.n_csa, self.n_seg = n_csa, n_seg
-        self.register_buffer("B", torch.tensor(
+        self.register_buffer("B", torch.as_tensor(
             bspline_matrix(n_control=n_csa, n_eval=n_seg, degree=degree),
             dtype=torch.float32))
-        self.register_buffer("ls_grid", torch.tensor(
+        self.register_buffer("ls_grid", torch.as_tensor(
             np.linspace(0.0, 1.0, n_seg), dtype=torch.float32))
 
     def up(self, area_19):
