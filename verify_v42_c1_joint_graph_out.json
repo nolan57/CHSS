@@ -1,0 +1,285 @@
+{
+ "suite": "V4.2-C1",
+ "ok": true,
+ "elapsed_s": 24.8,
+ "passed": 28,
+ "total": 28,
+ "results": [
+  {
+   "name": "C1-0.1 graph builds",
+   "ok": true,
+   "detail": "build=5.2s"
+  },
+  {
+   "name": "C1-0.2 all graph outputs finite",
+   "ok": true,
+   "detail": "fwd=0.49s"
+  },
+  {
+   "name": "C1-0.3 A12 alpha in [0, ALPHA_MAX]",
+   "ok": true,
+   "detail": "alpha=0.1000 max=0.3"
+  },
+  {
+   "name": "C1-0.4 residual identity y_final == y_dsp + alpha*dy",
+   "ok": true,
+   "detail": "max_absdiff=0.00e+00"
+  },
+  {
+   "name": "C1-0.5 output shapes as contracted",
+   "ok": true,
+   "detail": "y_dsp=(1, 1, 512) z=(1, 64, 32) areas=(1, 44)"
+  },
+  {
+   "name": "C1-1.1 every trainable param receives a gradient",
+   "ok": true,
+   "detail": "groups=11 params=339"
+  },
+  {
+   "name": "C1-1.2 every trainable gradient is finite",
+   "ok": true,
+   "detail": "loss=0.689935"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m5.encoders",
+   "ok": true,
+   "detail": "sum=0.279567 max=0.017842 nz=88/88"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m5.head_a",
+   "ok": true,
+   "detail": "sum=0.000155 max=5.9e-05 nz=24/24"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m5.head_b",
+   "ok": true,
+   "detail": "sum=0.261438 max=0.030139 nz=16/16"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m5.head_c",
+   "ok": true,
+   "detail": "sum=0.246422 max=0.044939 nz=20/20"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m5.cond",
+   "ok": true,
+   "detail": "sum=0.036002 max=0.011672 nz=6/6"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.in_conv",
+   "ok": true,
+   "detail": "sum=0.03125 max=0.031219 nz=2/2"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.blocks",
+   "ok": true,
+   "detail": "sum=10.947964 max=3.041891 nz=24/24"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.heads",
+   "ok": true,
+   "detail": "sum=1.845907 max=1.738092 nz=8/8"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.band_gates",
+   "ok": true,
+   "detail": "sum=0.010778 max=0.006205 nz=8/8"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.vel_net",
+   "ok": true,
+   "detail": "sum=15.02043 max=4.485767 nz=138/142"
+  },
+  {
+   "name": "C1-1.3 grad finite+nonzero: m6.alpha",
+   "ok": true,
+   "detail": "sum=1.8e-05 max=1.8e-05 nz=1/1"
+  },
+  {
+   "name": "C1-2.1 frozen L3 params: requires_grad False",
+   "ok": true,
+   "detail": "all frozen"
+  },
+  {
+   "name": "C1-2.2 frozen L3 params: grad is None",
+   "ok": true,
+   "detail": "no grads"
+  },
+  {
+   "name": "C1-2.3 L1 control buffer: no grad",
+   "ok": true,
+   "detail": "requires_grad=False grad=None"
+  },
+  {
+   "name": "C1-3.1 dL/dy_dsp finite + nonzero",
+   "ok": true,
+   "detail": "norm=0.02011"
+  },
+  {
+   "name": "C1-3.2 M5 Head A grad finite+nonzero via residual add",
+   "ok": true,
+   "detail": "sum=0.000155 nz=24/24"
+  },
+  {
+   "name": "C1-3.3 alpha receives gradient through the residual add",
+   "ok": true,
+   "detail": "alpha_grad=1.8e-05"
+  },
+  {
+   "name": "C1-4.1 detaching y_dsp severs ALL M5 Head A gradients",
+   "ok": true,
+   "detail": "head_a_with_grad=0"
+  },
+  {
+   "name": "C1-4.2 M5 encoder still reachable via Zbio path (control)",
+   "ok": true,
+   "detail": "encoder_with_grad=80/80"
+  },
+  {
+   "name": "C1-5.1 forward is deterministic (same state + seed)",
+   "ok": true,
+   "detail": "bit-identical y_dsp/y_final"
+  },
+  {
+   "name": "C1-5.2 no NaN/Inf in any gradient",
+   "ok": true,
+   "detail": "loss=0.689935"
+  }
+ ],
+ "metrics": {
+  "c1": {
+   "build_s": 5.2,
+   "fwd_s": 0.49,
+   "loss": 0.689935,
+   "alpha": 0.1,
+   "y_dsp_grad_norm": 0.02011,
+   "dL_dy_dsp_fraction": 1.107688,
+   "trainable_grads": {
+    "m5.encoders": {
+     "n_params": 88,
+     "n_grad": 88,
+     "grad_norm_sum": 0.279567,
+     "grad_norm_max": 0.017842,
+     "n_nonzero": 88,
+     "finite": true
+    },
+    "m5.head_a": {
+     "n_params": 24,
+     "n_grad": 24,
+     "grad_norm_sum": 0.000155,
+     "grad_norm_max": 5.9e-05,
+     "n_nonzero": 24,
+     "finite": true
+    },
+    "m5.head_b": {
+     "n_params": 16,
+     "n_grad": 16,
+     "grad_norm_sum": 0.261438,
+     "grad_norm_max": 0.030139,
+     "n_nonzero": 16,
+     "finite": true
+    },
+    "m5.head_c": {
+     "n_params": 20,
+     "n_grad": 20,
+     "grad_norm_sum": 0.246422,
+     "grad_norm_max": 0.044939,
+     "n_nonzero": 20,
+     "finite": true
+    },
+    "m5.cond": {
+     "n_params": 6,
+     "n_grad": 6,
+     "grad_norm_sum": 0.036002,
+     "grad_norm_max": 0.011672,
+     "n_nonzero": 6,
+     "finite": true
+    },
+    "m6.in_conv": {
+     "n_params": 2,
+     "n_grad": 2,
+     "grad_norm_sum": 0.03125,
+     "grad_norm_max": 0.031219,
+     "n_nonzero": 2,
+     "finite": true
+    },
+    "m6.blocks": {
+     "n_params": 24,
+     "n_grad": 24,
+     "grad_norm_sum": 10.947964,
+     "grad_norm_max": 3.041891,
+     "n_nonzero": 24,
+     "finite": true
+    },
+    "m6.heads": {
+     "n_params": 8,
+     "n_grad": 8,
+     "grad_norm_sum": 1.845907,
+     "grad_norm_max": 1.738092,
+     "n_nonzero": 8,
+     "finite": true
+    },
+    "m6.band_gates": {
+     "n_params": 8,
+     "n_grad": 8,
+     "grad_norm_sum": 0.010778,
+     "grad_norm_max": 0.006205,
+     "n_nonzero": 8,
+     "finite": true
+    },
+    "m6.vel_net": {
+     "n_params": 142,
+     "n_grad": 142,
+     "grad_norm_sum": 15.02043,
+     "grad_norm_max": 4.485767,
+     "n_nonzero": 138,
+     "finite": true
+    },
+    "m6.alpha": {
+     "n_params": 1,
+     "n_grad": 1,
+     "grad_norm_sum": 1.8e-05,
+     "grad_norm_max": 1.8e-05,
+     "n_nonzero": 1,
+     "finite": true
+    }
+   },
+   "frozen_grads": {
+    "l3.tract": {
+     "n_params": 0,
+     "n_grad": 0,
+     "grad_norm_sum": 0,
+     "grad_norm_max": 0.0,
+     "n_nonzero": 0,
+     "finite": true
+    },
+    "l3.glottal": {
+     "n_params": 3,
+     "n_grad": 0,
+     "grad_norm_sum": 0,
+     "grad_norm_max": 0.0,
+     "n_nonzero": 0,
+     "finite": true
+    },
+    "l3.waveguide": {
+     "n_params": 0,
+     "n_grad": 0,
+     "grad_norm_sum": 0,
+     "grad_norm_max": 0.0,
+     "n_nonzero": 0,
+     "finite": true
+    }
+   },
+   "n_trainable_params": 339,
+   "n_frozen_params": 3
+  }
+ },
+ "info": {
+  "wbs": "V4.2-C1",
+  "graph": "L1(frozen)->L2 M5->L3 DirectControlMap+LF+waveguide(frozen)->L4 flow-M6",
+  "residual_rule": "y_final = y_dsp + alpha * v_theta  (A12)",
+  "reproduce": "python -X utf8 verify_v42_c1_joint_graph.py --out verify_v42_c1_joint_graph_out.json",
+  "torch": "2.12.1+cpu"
+ },
+ "evidence": "Structural integration gate (ladder L1); validates gradient reachability/finiteness on an UNTRAINED graph, NOT synthesis quality"
+}
