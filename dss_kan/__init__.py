@@ -9,10 +9,17 @@ from .model import (DSSKAN, DSSKANResp, GatedRespiration, GeometryAdapter,
                     N_CSA, N_SEG, IN_OCT)
 from .targets_a2 import (frac_deriv_gl, make_proxy_corpus,
                          seq_oracle_ceiling, PARAM_NAMES)
+from .zbio_projection import (ZbioProjector, fit_zbio_projector,
+                              build_projection_inputs, intervene_resonance,
+                              decode_with_z, zbio_ref_codes, zbio_jacobian,
+                              forbidden_mask, Z_SLICE, ALLOWED_GROUP, CHAN_N)
 
 __all__ = [
     "SplineBasis", "SplineKANLayer", "bspline_basis", "extended_grid",
     "DSSKAN", "DSSKANResp", "GatedRespiration", "GeometryAdapter", "N_CSA",
     "N_SEG", "IN_OCT",
     "frac_deriv_gl", "make_proxy_corpus", "seq_oracle_ceiling", "PARAM_NAMES",
+    "ZbioProjector", "fit_zbio_projector", "build_projection_inputs",
+    "intervene_resonance", "decode_with_z", "zbio_ref_codes", "zbio_jacobian",
+    "forbidden_mask", "Z_SLICE", "ALLOWED_GROUP", "CHAN_N",
 ]
