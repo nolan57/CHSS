@@ -1,0 +1,170 @@
+{
+ "id": "V4.2-B1",
+ "date": "2026-09-17",
+ "artifact": "geo_proxy_labels_v1.npz",
+ "sha256_16": "c7b670cb6025afec",
+ "source": "A2 proxy corpus (make_proxy_corpus seed 7, 400 train / 24 val); label = REFERENCE 19-node CSA; held-out val split",
+ "n_candidates": 800,
+ "n_validated": 755,
+ "validated_fraction": 0.9437,
+ "validity_rule": "A16-B screen AND FDTD envelope finite AND first formant in [120,1600] Hz AND FDTD-vs-chain LSD <= 5.0 dB",
+ "units": {
+  "area": "cm^2",
+  "u": "m/s",
+  "p": "kPa"
+ },
+ "a16b_window_m2": [
+  5e-06,
+  0.002
+ ],
+ "c5_band_hz": [
+  200.0,
+  3300.0
+ ],
+ "c5_lsd_limit_db": 3.0,
+ "a2_lsd_ref_db": 2.58,
+ "inversion_metadata": {
+  "geo_mae_cm2_mean": 1.2267,
+  "geo_mae_cm2_median": 1.0325,
+  "chain_lsd_c5_db_mean": 2.0132,
+  "a16b_inv_fraction": 1.0
+ },
+ "fdtd_render": {
+  "finite_fraction": 1.0,
+  "f1_min_hz": 215.0,
+  "f1_max_hz": 559.8
+ },
+ "per_utterance": [
+  {
+   "utt_id": 400,
+   "utt_name": "a2proxy_seed7_s0400",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 401,
+   "utt_name": "a2proxy_seed7_s0401",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 402,
+   "utt_name": "a2proxy_seed7_s0402",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 403,
+   "utt_name": "a2proxy_seed7_s0403",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 404,
+   "utt_name": "a2proxy_seed7_s0404",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 405,
+   "utt_name": "a2proxy_seed7_s0405",
+   "n_frames": 40,
+   "n_valid": 38
+  },
+  {
+   "utt_id": 406,
+   "utt_name": "a2proxy_seed7_s0406",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 407,
+   "utt_name": "a2proxy_seed7_s0407",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 408,
+   "utt_name": "a2proxy_seed7_s0408",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 409,
+   "utt_name": "a2proxy_seed7_s0409",
+   "n_frames": 40,
+   "n_valid": 27
+  },
+  {
+   "utt_id": 410,
+   "utt_name": "a2proxy_seed7_s0410",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 411,
+   "utt_name": "a2proxy_seed7_s0411",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 412,
+   "utt_name": "a2proxy_seed7_s0412",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 413,
+   "utt_name": "a2proxy_seed7_s0413",
+   "n_frames": 40,
+   "n_valid": 34
+  },
+  {
+   "utt_id": 414,
+   "utt_name": "a2proxy_seed7_s0414",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 415,
+   "utt_name": "a2proxy_seed7_s0415",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 416,
+   "utt_name": "a2proxy_seed7_s0416",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 417,
+   "utt_name": "a2proxy_seed7_s0417",
+   "n_frames": 40,
+   "n_valid": 21
+  },
+  {
+   "utt_id": 418,
+   "utt_name": "a2proxy_seed7_s0418",
+   "n_frames": 40,
+   "n_valid": 40
+  },
+  {
+   "utt_id": 419,
+   "utt_name": "a2proxy_seed7_s0419",
+   "n_frames": 40,
+   "n_valid": 35
+  }
+ ],
+ "seeds": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "ssteps": 2000,
+ "evidence": "PROXY geometry annotation (ladder L1, G1 supporting); consume with valid/A16-B flags; NEVER ground truth",
+ "reproduce": "python data_pipeline/data03_b1_geometry_labels.py --ccache tmp_a4_corpus.npz --enscache tmp_a4_ens.pt --nutts 20 --seed 7"
+}

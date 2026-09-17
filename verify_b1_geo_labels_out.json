@@ -1,0 +1,134 @@
+{
+ "suite": "V4.2-B1",
+ "ok": true,
+ "elapsed_s": 9.9,
+ "passed": 20,
+ "total": 20,
+ "results": [
+  {
+   "name": "B1-0.1 artifact + manifest exist",
+   "ok": true,
+   "detail": "data_pipeline/data03_b1_geo_labels/geo_proxy_labels_v1.npz / data_pipeline/data03_b1_geo_labels/manifest_v1.json"
+  },
+  {
+   "name": "B1-0.2 artifact schema complete",
+   "ok": true,
+   "detail": "missing=none"
+  },
+  {
+   "name": "B1-0.3 checksum matches manifest",
+   "ok": true,
+   "detail": "recomputed=c7b670cb6025afec manifest=c7b670cb6025afec"
+  },
+  {
+   "name": "B1-0.4 >= 500 FDTD-validated annotations",
+   "ok": true,
+   "detail": "n_validated=755 (of 800) >= 500"
+  },
+  {
+   "name": "B1-0.5 manifest counts agree",
+   "ok": true,
+   "detail": "n_candidates=800 n_validated=755"
+  },
+  {
+   "name": "B1-1.1 validated rows satisfy the stored rule",
+   "ok": true,
+   "detail": "violations=0"
+  },
+  {
+   "name": "B1-1.2 validated rows finite + in A16-B window",
+   "ok": true,
+   "detail": "finite=True in_window=True"
+  },
+  {
+   "name": "B1-1.3 validated FDTD LSD <= 5.0 dB",
+   "ok": true,
+   "detail": "max=4.98 dB median=3.18 dB"
+  },
+  {
+   "name": "B1-1.4 validated first formant in [120,1600] Hz",
+   "ok": true,
+   "detail": "range=[228,560] Hz"
+  },
+  {
+   "name": "B1-2.1 metadata 'utt_id' complete",
+   "ok": true,
+   "detail": "n_missing=0"
+  },
+  {
+   "name": "B1-2.1 metadata 'utt_name' complete",
+   "ok": true,
+   "detail": "n_missing=0"
+  },
+  {
+   "name": "B1-2.1 metadata 'frame_idx' complete",
+   "ok": true,
+   "detail": "n_missing=0"
+  },
+  {
+   "name": "B1-2.1 metadata 'split' complete",
+   "ok": true,
+   "detail": "n_missing=0"
+  },
+  {
+   "name": "B1-2.2 per-utterance manifest covers all annotations",
+   "ok": true,
+   "detail": "n_utterances=20 manifest=20"
+  },
+  {
+   "name": "B1-2.3 utterance coverage >= 10",
+   "ok": true,
+   "detail": "n_utterances=20"
+  },
+  {
+   "name": "B1-2.4 units declared cm^2 + 21-ch contract finite",
+   "ok": true,
+   "detail": "units=cm^2 ch=21 finite=True"
+  },
+  {
+   "name": "B1-2.5 evidence class declared PROXY/L1",
+   "ok": true,
+   "detail": "PROXY geometry annotation (ladder L1, G1 supporting); consume wi..."
+  },
+  {
+   "name": "B1-2.6 inversion metadata present + finite",
+   "ok": true,
+   "detail": "a16b_inv_frac=1.000"
+  },
+  {
+   "name": "B1-3.1 re-render reproduces FDTD finite+lsd+f1",
+   "ok": true,
+   "detail": "n_sample=8 mismatches=0"
+  },
+  {
+   "name": "B1-4.1 label geometry bit-matches corpus",
+   "ok": true,
+   "detail": "n_utterances=20"
+  }
+ ],
+ "metrics": {
+  "b1": {
+   "n_candidates": 800,
+   "n_validated": 755,
+   "validated_fraction": 0.9437,
+   "fdtd_lsd_c5_median_db": 3.1798,
+   "fdtd_lsd_c5_max_db": 4.9756,
+   "a16b_ref_fraction": 1.0,
+   "a16b_inv_fraction": 1.0,
+   "inv_geo_mae_cm2_mean": 1.2267,
+   "inv_chain_lsd_c5_db_mean": 2.0132,
+   "n_utterances": 20,
+   "rerender_sample": 8,
+   "rerender_mismatches": 0
+  }
+ },
+ "info": {
+  "c5_band_hz": [
+   200.0,
+   3300.0
+  ],
+  "artifact_sha256_16": "c7b670cb6025afec",
+  "reproduce": "python -X utf8 verify_b1_geo_labels.py --artifact data_pipeline/data03_b1_geo_labels/geo_proxy_labels_v1.npz --manifest data_pipeline/data03_b1_geo_labels/manifest_v1.json --ccache tmp_a4_corpus.npz --out verify_b1_geo_labels_out.json"
+ },
+ "evidence": "PROXY geometry annotation (ladder L1, G1 supporting); consume with valid/A16-B flags; NEVER ground truth"
+}
