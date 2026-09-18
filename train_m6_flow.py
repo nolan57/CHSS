@@ -35,8 +35,9 @@ BASE = Path(__file__).parent.absolute()
 sys.path.insert(0, str(BASE))
 sys.path.insert(0, str(BASE / "data_pipeline"))
 
-from m6_flowmatch import M6FlowRenderer, PerceptualEmbedder
-from m6_resnet import BANDS, BRANCH_NAMES, SR
+from m6_flowmatch import (M6FlowRenderer, PerceptualEmbedder,
+                          band_separation_loss, physics_consistency_loss)
+from m6_resnet import BANDS, BRANCH_NAMES, SR, stft_loss
 from data_pipeline import flow_dataset_v41 as fds
 
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -110,6 +111,9 @@ def main():
     ap.add_argument("--perceptual", type=str, default=None,
                     help="PerceptualEmbedder weights dir (CLAP/HuBERT); "
                          "absent => perceptual no-op")
+    ap.add_argument("--deterministic", action="store_true",
+                    help="V4.1-CTRL control arm: direct residual regression "
+                         "through branch heads (no CFM velocity field)")
     ap.add_argument("--mode", choices=["opensinger", "opencpop", "both"],
                     default="both")
     ap.add_argument("--m5", default=str(BASE / "checkpoints"
@@ -189,8 +193,7 @@ def main():
     # ---- model / embedder / optimizer / schedule state ----
     model = M6FlowRenderer(channels=args.channels, flow_channels=args.flow_channels,
                            flow_levels=flow_levels, per_band=args.per_band).to(DEV)
-    emb = PerceptualEmbedder(path=args.perceptual).to(DEV) if args.perceptual \
-        else PerceptualEmbedder()
+    emb = (PerceptualEmbedder(path=args.perceptual) if args.perceptual else PerceptualEmbedder()).to(DEV)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     scaler = torch.amp.GradScaler("cuda", enabled=args.amp and DEV.type == "cuda") \
         if hasattr(torch, "amp") and hasattr(torch.amp, "GradScaler") \
@@ -230,10 +233,23 @@ def main():
         w = a13_weights(step, args.steps, args)
         opt.zero_grad(set_to_none=True)
         with torch.autocast("cuda", enabled=args.amp and DEV.type == "cuda"):
-            l = model.train_loss(
-                x["y_dsp"], x["zbio"], x["ctl"], x["residual"],
-                band_w=w["band"], phys_w=w["phys"], perceptual_w=w["perc"],
-                embedder=emb, y_real=x["y_real"])
+            if args.deterministic:
+                # V4.1-CTRL control arm: direct residual regression through
+                # branch heads (train_m6.py semantics) — no CFM velocity field
+                out = model.forward_direct(x["y_dsp"], x["zbio"], x["ctl"])
+                l_time = torch.nn.functional.l1_loss(out["y_final"],
+                                                     x["y_real"])
+                pc = physics_consistency_loss(out["alpha"].detach(),
+                                              out["dy"], x["residual"])
+                l = {"fm": l_time + stft_loss(out["y_final"], x["y_real"]),
+                     "band": band_separation_loss(out["branches"]) * w["band"],
+                     "phys": (pc["leakage"] + pc["magnitude"]) * w["phys"],
+                     "perc": torch.tensor(0.0, device=x["y_dsp"].device)}
+            else:
+                l = model.train_loss(
+                    x["y_dsp"], x["zbio"], x["ctl"], x["residual"],
+                    band_w=w["band"], phys_w=w["phys"], perceptual_w=w["perc"],
+                    embedder=emb, y_real=x["y_real"])
             total = l["fm"] + l["band"] + l["phys"] + l["perc"]
 
         finite = all(isinstance(v, torch.Tensor) and torch.isfinite(v).all()
@@ -352,7 +368,7 @@ def main():
                                       weights_only=False)["model"])
         d1 = {k: v for k, v in model.state_dict().items()}
         d2 = {k: v for k, v in m2.state_dict().items()}
-        ok["ckpt_roundtrip"] = all(torch.equal(d1[k], d2[k]) for k in d1)
+        ok["ckpt_roundtrip"] = all(torch.equal(d1[k].cpu(), d2[k].cpu()) for k in d1)
         # S6 A17: seeded sampler bit-identical
         model.eval()
         with torch.no_grad():
@@ -361,7 +377,7 @@ def main():
         ok["a17_bit_identical"] = torch.equal(a1["y_final"], a2["y_final"])
         model.train()
         # S7 device purity (all params on DEV)
-        ok["device_pure"] = all(p.device == DEV for p in model.parameters())
+        ok["device_pure"] = all(p.device.type == DEV.type for p in model.parameters())
         # S8 guard-skips / skip=0 verified, alpha gradient reached alpha_raw
         ok = {k: bool(v) for k, v in ok.items()}
         passed = all(ok.values())

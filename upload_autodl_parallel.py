@@ -42,7 +42,7 @@ PARTS_DIR = os.environ.get(
 FINAL = f"{REMOTE_DIR}/v41b1_bundle_data.tar.gz"
 LOCAL_SHA256 = "3dbdf5309e0dd79b8bc8ac6b18cf46cdd385257b47a4fc5876756b0db866cd26"
 
-SENT = [0]
+SENT = {}
 LOCK = threading.Lock()
 STOP = False
 
@@ -149,7 +149,7 @@ def main():
         while any(t.is_alive() for t in ths):
             time.sleep(20)
             with LOCK:
-                tot = sum(SENT) / 1e9
+                tot = sum(SENT.values()) / 1e9
             rate = 0.0
             print(f"\r  parts {tot:6.2f}/{lsize/1e9:.2f} GB "
                   f"({100*tot/(lsize/1e9):.1f}%)", end="", flush=True)
@@ -159,7 +159,7 @@ def main():
             t.join()
         wall = time.time() - t0
         with LOCK:
-            tot = sum(SENT) / 1e9
+            tot = sum(SENT.values()) / 1e9
         print(f"\n[upload] {tot:.2f} GB in {wall/60:.0f} min "
               f"({tot*1000/max(wall,1):.1f} MB/s aggregate)")
 
@@ -177,8 +177,17 @@ def main():
                     bad.append(k)
                     print(f"  part_{k:03d}: SIZE {rsize} != {b-a}", flush=True)
                     continue
-                _, out, _ = run(ssh, f"sha256sum '{part}'", timeout=1800)
-                rsha = out.split()[0] if out.strip() else ""
+                rsha = ""
+                for att in range(3):
+                    try:
+                        _, out, _ = run(ssh, f"sha256sum '{part}'",
+                                        timeout=3600)
+                        rsha = out.split()[0] if out.strip() else ""
+                        break
+                    except Exception as e:
+                        print(f"  part_{k:03d}: sha read retry {att+1} ({e!r})",
+                              flush=True)
+                        time.sleep(10)
                 lsha = local_slice_sha256(LOCAL, a, b)
                 if rsha != lsha:
                     bad.append(k)

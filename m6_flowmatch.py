@@ -352,6 +352,16 @@ class M6FlowRenderer(nn.Module):
     def _alpha(self):
         return self.max_alpha * torch.sigmoid(self.alpha_raw)
 
+    def forward_direct(self, y_dsp, zbio, controls):
+        """Deterministic single-step regression (V4.1-CTRL control arm):
+        branch heads predict the band-limited residual directly;
+        y_final = y_dsp + α·Σbranches (A12 bound)."""
+        h, branches, cond = self.encoder_features(y_dsp, zbio, controls)
+        dy = sum(branches)
+        alpha = self._alpha()
+        return {"y_final": y_dsp + alpha * dy, "dy": dy,
+                "branches": branches, "alpha": alpha}
+
     def velocity_at(self, x, t, y_dsp, h, branches, cond, grad_enabled=True):
         """Evaluate v_θ for batched samples; x [B,1,N], t [B] in [0,1].
         The gradient path is controlled by grad_enabled (False in sampling),
