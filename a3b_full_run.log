@@ -1,0 +1,55 @@
+==============================================================================
+DSS V4.2-A3b-EXP differentiable acoustic fine-tuning (controlled experiment, ISOLATED from mainline)
+==============================================================================
+A3b-0  engineering (corpus / baseline / differentiable acoustic loss)
+  [PASS] A3b-0.1 waveguide envelope deterministic + finite  bit-identical=True, finite=True, band bins 294
+  [PASS] A3b-0.2 autograd closes the loop (KAN grads finite, non-zero)  |grad|=9.303e+01, finite=True
+[A3b] baseline eval: MAE 1.235 cm^2, LSD 2.580 dB, F 112/390/526 Hz
+[A3b] arm ac member 0: loss 0.528 -> 0.477 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac member 1: loss 6.334 -> 4.217 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac member 2: loss 1.693 -> 1.072 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac member 3: loss 1.368 -> 1.420 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac member 4: loss 1.124 -> 1.538 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac member 5: loss 1.640 -> 1.210 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac: MAE 1.250, LSD 3.272 (d +0.692), F 125/496/535
+[A3b] arm ac_geo member 0: loss 0.864 -> 0.951 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo member 1: loss 5.069 -> 4.700 (300 steps, gnorm [7.44e+00,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo member 2: loss 1.661 -> 0.470 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo member 3: loss 1.754 -> 1.880 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo member 4: loss 1.167 -> 2.101 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo member 5: loss 2.123 -> 0.498 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo: MAE 1.187, LSD 2.833 (d +0.253), F 120/440/456
+[A3b] arm ac_geo_causal member 0: loss 0.755 -> 1.368 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal member 1: loss 6.949 -> 4.959 (300 steps, gnorm [9.75e+00,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal member 2: loss 2.388 -> 2.432 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal member 3: loss 2.516 -> 1.426 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal member 4: loss 1.782 -> 2.595 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal member 5: loss 1.396 -> 1.135 (300 steps, gnorm [1.00e+01,1.00e+01], resp-w untouched=True)
+[A3b] arm ac_geo_causal: MAE 1.220, LSD 2.868 (d +0.289), F 115/428/514
+  [PASS] A3b-0.3 ablation arm selected (lowest LSD, resp-head untouched)  best=ac_geo of ['ac', 'ac_geo', 'ac_geo_causal']
+
+A3b gates (arm = ac_geo; baseline LSD 2.580, MAE 1.235)
+  [PASS] A3b-G1 MAE-CSA no worsening (1.187 <= 1.238 cm^2; baseline 1.235)  validity 100.0%
+  [PASS] A3b-G1b geometry validity >= 99%  100.0%
+  [FAIL] A3b-G2 independent-solver LSD 2.833 <= 2.430 dB (delta +0.253 <= -0.15)  baseline 2.58; win-rate 33.2%
+  [FAIL] A3b-G2b paired bootstrap 95% CI of mean dLSD < 0  CI [+0.211, +0.296] dB
+  [FAIL] A3b-G2c A2-3.1 oracle calibration preserved (<= oracle 2.265 + 0.5)  same convention as A2-3.1
+  [FAIL] A3b-G3 |dF1| 120 Hz <= baseline 112 + 5 Hz  
+  [FAIL] A3b-G3 |dF2| 440 Hz <= baseline 390 + 5 Hz  
+  [PASS] A3b-G3 |dF3| 456 Hz <= baseline 526 + 5 Hz  
+  [PASS] A3b-G4a RMSE-P 0.379 <= 0.52 kPa  baseline 0.378
+  [PASS] A3b-G4b RMSE-P <= 1-NN oracle 0.473  
+  [PASS] A3b-G4c RMSE-u 0.225 <= oracle 0.308 m/s  
+  [PASS] A3b-G4d geometry temporal roughness 8.8008 <= 1.10x baseline 8.8269  
+  [PASS] A3b-G4e FT losses finite + resp-head weights untouched  ac: last-loss 1.656; ac_geo: last-loss 1.767; ac_geo_causal: last-loss 2.319
+  [PASS] A3b-G5 forbidden leakage no increase (resp-head weights bitwise unchanged — structural detach; inversion chain has no f0/expression pathway; A3 projection leakage re-validated POST-PASS via verify_kan_a3 re-run)  structural; follow-on declared
+  [PASS] A3b-G6 evidence class unchanged: PROXY, ladder L1, G1 only — G2(physiological) NOT claimable  label enforced on all outputs of this suite
+
+A3b ablation matrix (held-out val, independent fd solver):
+  arm               MAE cm2   LSD dB    dLSD     F1/F2/F3 Hz  RMSE-P  frac_a
+  baseline            1.235    2.580  +0.000    112/390/526   0.378  8.8269
+  ac                  1.250    3.272  +0.692    125/496/535   0.388  8.8333
+  ac_geo              1.187    2.833  +0.253    120/440/456   0.379  8.8008
+  ac_geo_causal       1.220    2.868  +0.289    115/428/514   0.405  8.7988
+
+[A3B-GATE] 13/18 PASS — FAIL — discard; C2 proceeds on A2/A3 baseline (10557.6s) -> verify_kan_a3b_out.json

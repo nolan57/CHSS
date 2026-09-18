@@ -1,0 +1,118 @@
+{
+ "suite": "GADJ Phase 2a supervised residual (KAN inverse-bias calibrability test)",
+ "date": "2026-09-18 06:51:57",
+ "info": {
+  "n_train": 597,
+  "n_val": 158,
+  "r_max_log": 0.02,
+  "note": "fitted on train only; paired vs r0 on identical val frames; independent fd resolvent adjudicates",
+  "time_budget_note": "P2a executed within its 1-2h budget; P2b capped at 4h — exceeding budget = stop"
+ },
+ "metrics": {
+  "p2a-0": {
+   "dLSD_mean": -0.3640579237518246,
+   "dLSD_median": -0.6913101862544299,
+   "dLSD_p25_p75": [
+    -0.731268244368058,
+    0.17865593963606677
+   ],
+   "ci95": [
+    -0.45265455449878894,
+    -0.27444529534823425
+   ],
+   "improved_utt_ratio": 0.75,
+   "worst_utt_dLSD": 0.09150734368170828,
+   "gates": [
+    true,
+    true,
+    false
+   ],
+   "mae44": 1.132506757654346,
+   "vol": 0.19195133429749878,
+   "refl": 0.009473102475503653,
+   "osc": 0.2757568216687945,
+   "min_m2": 0.00013054456690800482,
+   "f1": 6.093069308482592,
+   "f2": 437.7158675100041,
+   "f3": 517.3789618013361,
+   "drift_stats": {
+    "mean": 0.14653606107340378,
+    "p95": 0.15899205393680804,
+    "max": 0.16165116817276812
+   }
+  },
+  "p2a-1": {
+   "dLSD_mean": -0.06674004931195616,
+   "dLSD_median": -0.12437372572828664,
+   "dLSD_p25_p75": [
+    -0.16260938520202295,
+    0.01909377394718975
+   ],
+   "ci95": [
+    -0.08468163029621284,
+    -0.0486476042321103
+   ],
+   "improved_utt_ratio": 0.75,
+   "worst_utt_dLSD": 0.0422103037191085,
+   "gates": [
+    true,
+    false,
+    true
+   ],
+   "mae44": 1.3226128581627943,
+   "vol": 0.21094198960294624,
+   "refl": 0.016187155360466617,
+   "osc": 0.24383893822507727,
+   "min_m2": 0.00011942942386399386,
+   "f1": 23.878271376452652,
+   "f2": 362.09306903827604,
+   "f3": 570.6775028913279,
+   "drift_stats": {
+    "mean": 0.01916786803648181,
+    "p95": 0.020113292858248432,
+    "max": 0.020196381463426744
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "Gate A [p2a-0] statistical: mean dLSD -0.364 dB, 95% CI [-0.453,-0.274], improved-utt 75% > 50%, worst-utt +0.09 < +1.0 dB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Gate B [p2a-0] engineering: mean dLSD <= -0.10 dB (-0.364)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Gate C [p2a-0] physical: F no worse (+5Hz), vol/refl/osc <= 1.10x, positivity",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "Gate A [p2a-1] statistical: mean dLSD -0.067 dB, 95% CI [-0.085,-0.049], improved-utt 75% > 50%, worst-utt +0.04 < +1.0 dB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Gate B [p2a-1] engineering: mean dLSD <= -0.10 dB (-0.067)",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "Gate C [p2a-1] physical: F no worse (+5Hz), vol/refl/osc <= 1.10x, positivity",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "verdicts": {
+  "p2a-0": "FAIL",
+  "p2a-1": "WEAK-STRUCTURED (2b eligible: consistent geometry gain, acoustic mismatch evidence)"
+ },
+ "best_arm": "p2a-1",
+ "final": "WEAK-STRUCTURED — P2b eligible ONLY under the hardened dual-trust-region protocol with independent-FD veto; hard time budget <= 4h; failure there closes the topic",
+ "ok": false,
+ "elapsed_s": 22.3,
+ "evidence_class": "PROXY L1 / G1 only; empirical oracle ceiling wording enforced (1-NN = corpus-specific oracle, not a theoretical data bound)"
+}

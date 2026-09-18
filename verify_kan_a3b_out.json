@@ -1,0 +1,267 @@
+{
+ "suite": "DSS V4.2-A3b-EXP differentiable acoustic fine-tuning (controlled experiment)",
+ "date": "2026-09-18 03:42:28",
+ "verdict": "FAIL — discard; C2 proceeds on A2/A3 baseline",
+ "config": {
+  "steps": 300,
+  "lr": 0.0002,
+  "n_members": 6,
+  "win_t": 8,
+  "n_win": 2,
+  "n_samp": 4096,
+  "n_fft": 8192,
+  "band": [
+   200.0,
+   3300.0
+  ],
+  "w_geo": 0.25,
+  "w_frac": 0.05,
+  "frac_alpha": 0.5,
+  "quick": false,
+  "baseline_cfg": {
+   "seeds": 6,
+   "ssteps": 2000,
+   "A2_KW": {
+    "spectral_w": 0.55,
+    "hib_w": 10.0,
+    "cm2_w": 0.08,
+    "frac_w": 0.05,
+    "pres_w": 4.0,
+    "flow_w": 2.0,
+    "cons_w": 0.5,
+    "dec_its": 4000
+   }
+  }
+ },
+ "metrics": {
+  "ablation": {
+   "baseline": {
+    "mae_cm2": 1.2348876198074703,
+    "valid": 1.0,
+    "lsd_mean": 2.5798231410263073,
+    "f1": 111.66244505658163,
+    "f2": 390.3626118791986,
+    "f3": 525.7853840902712,
+    "rmse_p": 0.3780000435674818,
+    "rmse_u": 0.2253015140188915,
+    "fracmag_a": 8.826941621323641,
+    "dLSD_vs_baseline": 0.0
+   },
+   "ac": {
+    "mae_cm2": 1.2499914484368406,
+    "valid": 1.0,
+    "lsd_mean": 3.272047902752191,
+    "f1": 125.21307077335351,
+    "f2": 496.4771932466636,
+    "f3": 535.238187087509,
+    "rmse_p": 0.3878668990268048,
+    "rmse_u": 0.22836026349905436,
+    "fracmag_a": 8.833337484611942,
+    "dLSD_vs_baseline": 0.6922247617258837
+   },
+   "ac_geo": {
+    "mae_cm2": 1.1874705404923873,
+    "valid": 1.0,
+    "lsd_mean": 2.833307185744631,
+    "f1": 120.05885107969655,
+    "f2": 439.74623620559055,
+    "f3": 455.8091822042487,
+    "rmse_p": 0.3791900793005352,
+    "rmse_u": 0.2247755144307263,
+    "fracmag_a": 8.800783986141415,
+    "dLSD_vs_baseline": 0.25348404471832353
+   },
+   "ac_geo_causal": {
+    "mae_cm2": 1.2201481750189345,
+    "valid": 1.0,
+    "lsd_mean": 2.868331410968752,
+    "f1": 115.00785442990095,
+    "f2": 427.99200882639525,
+    "f3": 513.6628528973459,
+    "rmse_p": 0.40493938135940094,
+    "rmse_u": 0.24100819895810013,
+    "fracmag_a": 8.798770761252102,
+    "dLSD_vs_baseline": 0.2885082699424446
+   }
+  },
+  "best_arm": "ac_geo",
+  "bootstrap": {
+   "ci_lo": 0.21068148713903315,
+   "ci_hi": 0.29594732808787444,
+   "win_rate": 0.33229166666666665
+  }
+ },
+ "info": {
+  "ref_env_train_s": 62.0,
+  "ref_fd_val_s": 25.0,
+  "fit_sec": 10434.5,
+  "steps": 300,
+  "lr": 0.0002,
+  "n_members": 6,
+  "fit": {
+   "ac": {
+    "last_losses": [
+     0.4774717092514038,
+     4.217418670654297,
+     1.0717756748199463,
+     1.4202266931533813,
+     1.5382939577102661,
+     1.2097588777542114
+    ],
+    "resp_untouched": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "ac_geo": {
+    "last_losses": [
+     0.9511661529541016,
+     4.699985504150391,
+     0.4704745411872864,
+     1.8798844814300537,
+     2.1008718013763428,
+     0.4984048902988434
+    ],
+    "resp_untouched": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "ac_geo_causal": {
+    "last_losses": [
+     1.36784029006958,
+     4.959006309509277,
+     2.431915521621704,
+     1.4257192611694336,
+     2.5953946113586426,
+     1.1347732543945312
+    ],
+    "resp_untouched": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "grad_audit": [
+   "ac: last-loss 1.656",
+   "ac_geo: last-loss 1.767",
+   "ac_geo_causal: last-loss 2.319"
+  ],
+  "best_arm": "ac_geo",
+  "gate_groups": {
+   "G1": true,
+   "G2": false,
+   "G3": false,
+   "G4": true,
+   "G5": true,
+   "G6": true
+  }
+ },
+ "results": [
+  {
+   "name": "A3b-0.1 waveguide envelope deterministic + finite",
+   "ok": true,
+   "detail": "bit-identical=True, finite=True, band bins 294"
+  },
+  {
+   "name": "A3b-0.2 autograd closes the loop (KAN grads finite, non-zero)",
+   "ok": true,
+   "detail": "|grad|=9.303e+01, finite=True"
+  },
+  {
+   "name": "A3b-0.3 ablation arm selected (lowest LSD, resp-head untouched)",
+   "ok": true,
+   "detail": "best=ac_geo of ['ac', 'ac_geo', 'ac_geo_causal']"
+  },
+  {
+   "name": "A3b-G1 MAE-CSA no worsening (1.187 <= 1.238 cm^2; baseline 1.235)",
+   "ok": true,
+   "detail": "validity 100.0%"
+  },
+  {
+   "name": "A3b-G1b geometry validity >= 99%",
+   "ok": true,
+   "detail": "100.0%"
+  },
+  {
+   "name": "A3b-G2 independent-solver LSD 2.833 <= 2.430 dB (delta +0.253 <= -0.15)",
+   "ok": false,
+   "detail": "baseline 2.58; win-rate 33.2%"
+  },
+  {
+   "name": "A3b-G2b paired bootstrap 95% CI of mean dLSD < 0",
+   "ok": false,
+   "detail": "CI [+0.211, +0.296] dB"
+  },
+  {
+   "name": "A3b-G2c A2-3.1 oracle calibration preserved (<= oracle 2.265 + 0.5)",
+   "ok": false,
+   "detail": "same convention as A2-3.1"
+  },
+  {
+   "name": "A3b-G3 |dF1| 120 Hz <= baseline 112 + 5 Hz",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G3 |dF2| 440 Hz <= baseline 390 + 5 Hz",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G3 |dF3| 456 Hz <= baseline 526 + 5 Hz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G4a RMSE-P 0.379 <= 0.52 kPa",
+   "ok": true,
+   "detail": "baseline 0.378"
+  },
+  {
+   "name": "A3b-G4b RMSE-P <= 1-NN oracle 0.473",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G4c RMSE-u 0.225 <= oracle 0.308 m/s",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G4d geometry temporal roughness 8.8008 <= 1.10x baseline 8.8269",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3b-G4e FT losses finite + resp-head weights untouched",
+   "ok": true,
+   "detail": "ac: last-loss 1.656; ac_geo: last-loss 1.767; ac_geo_causal: last-loss 2.319"
+  },
+  {
+   "name": "A3b-G5 forbidden leakage no increase (resp-head weights bitwise unchanged — structural detach; inversion chain has no f0/expression pathway; A3 projection leakage re-validated POST-PASS via verify_kan_a3 re-run)",
+   "ok": true,
+   "detail": "structural; follow-on declared"
+  },
+  {
+   "name": "A3b-G6 evidence class unchanged: PROXY, ladder L1, G1 only — G2(physiological) NOT claimable",
+   "ok": true,
+   "detail": "label enforced on all outputs of this suite"
+  }
+ ],
+ "ok": false,
+ "elapsed_s": 10557.6,
+ "ladder": "PROXY training evidence, L1; G1 only — G2 (physiologically anchored) NOT claimable; controlled experiment ISOLATED from the production mainline; PASS => C2 qualification only, FAIL => discard"
+}

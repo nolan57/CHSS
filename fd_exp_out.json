@@ -1,0 +1,246 @@
+{
+ "suite": "FD-EXP fractional-delay experimental arm (isolated)",
+ "date": "2026-09-18 00:54:58",
+ "verdict": "EVIDENCE COLLECTED — feeds the FD Adoption Decision Gate (after V4.1-B1 acceptance, before V4.0-D1); no adoption here",
+ "config": {
+  "eps_grid": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.5,
+   0.625,
+   0.75,
+   0.875
+  ],
+  "n_render": 16384,
+  "n_fft": 65536,
+  "lattice_sr": 86491.42857142858,
+  "uniform_area_m2": 0.0003,
+  "mainline_touched": false
+ },
+ "metrics": {
+  "integer": {
+   "f1": [
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173,
+    491.42852121623173
+   ],
+   "err1": [
+    5.02123397154719e-05,
+    1.3920987152200155,
+    2.7763823946013986,
+    4.152867292690473,
+    5.521619129554324,
+    6.882702888900724,
+    8.236182828362587,
+    9.582122489610128
+   ],
+   "err_all": [
+    0.00045256360772327753,
+    6.961197201406321,
+    13.88261559831335,
+    20.765040088758724,
+    27.608799273078148,
+    34.414218069809976,
+    41.181617767119405,
+    47.911316073357284
+   ],
+   "rtf": 9.449097574352388,
+   "finite": true
+  },
+  "lagrange1": {
+   "f1": [
+    491.42852121623173,
+    490.0642381000632,
+    488.7072686044433,
+    487.3586663875696,
+    486.0166894069906,
+    484.68280430425824,
+    483.35522842689124,
+    482.03496194190984
+   ],
+   "err1": [
+    5.02123397154719e-05,
+    0.027815599051507434,
+    0.0551297828129691,
+    0.08301246402834295,
+    0.1097873203132167,
+    0.13698597692723524,
+    0.16289003902210197,
+    0.18856321528824083
+   ],
+   "err_all": [
+    0.00045256360772327753,
+    0.1729508899670691,
+    0.3434186958511418,
+    0.5080689247256487,
+    0.6722571676409643,
+    0.8340841721164907,
+    0.9903666889058513,
+    1.1440433760526503
+   ],
+   "rtf": 12.044345567500404,
+   "finite": true
+  },
+  "lagrange3": {
+   "f1": [
+    491.42852121623173,
+    490.06790865678346,
+    488.71447370869913,
+    487.36709022536945,
+    486.0296251076008,
+    484.6980972351906,
+    483.3736975341371,
+    482.0565358580124
+   ],
+   "err1": [
+    5.02123397154719e-05,
+    0.03148615577174496,
+    0.062334887068800526,
+    0.09143630182819606,
+    0.12272302092338805,
+    0.15227890785956788,
+    0.18135914626793692,
+    0.21013713139080892
+   ],
+   "err_all": [
+    0.00045256360772327753,
+    0.0879584436956975,
+    0.17386763248896386,
+    0.2602638874891454,
+    0.3483650211924214,
+    0.4363705038044827,
+    0.5247745639589994,
+    0.6136033695697733
+   ],
+   "rtf": 13.569208022129668,
+   "finite": true
+  },
+  "thiran1": {
+   "f1": [
+    491.42852121623173,
+    490.04730094473683,
+    488.7974066266491,
+    487.4484423610349,
+    486.1316107176078,
+    484.6991719358734,
+    483.403850825437,
+    482.07378208221473
+   ],
+   "err1": [
+    5.02123397154719e-05,
+    0.010878443725118814,
+    0.14526780501876146,
+    0.1727884374936366,
+    0.22470863093042226,
+    0.1533536085423748,
+    0.21151243756787608,
+    0.22738335559313327
+   ],
+   "err_all": [
+    0.00045256360772327753,
+    1473.752345294099,
+    1498.9029315646171,
+    1507.8888841743992,
+    1498.3938124072695,
+    0.6861641935524858,
+    1455.5179364202015,
+    1448.657934628678
+   ],
+   "rtf": 13.7200064006832,
+   "finite": true
+  },
+  "rtf_note": "RTF (impulse render, batch=1, CPU) — evidence for the D-phase; no gate at experiment stage"
+ },
+ "info": {
+  "thiran_rejected": true,
+  "integer_step_hz": 10.920634920634882,
+  "segment_length_mm": 3.977272727272727,
+  "vowel_a_F_base": [
+   676.9676009259066,
+   1641.657261962516,
+   2465.601668017917
+  ],
+  "vowel_a_F1_shift_lagrange1": -7.479832793916444,
+  "vowel_a_F1_shift_lagrange3": -7.475284431243949,
+  "vowel_a_F1_shift_thiran1": -571.0736767317679,
+  "eps_grid": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.5,
+   0.625,
+   0.75,
+   0.875
+  ],
+  "n_render": 16384,
+  "n_fft": 65536
+ },
+ "results": [
+  {
+   "name": "FD-0.1 filter DC group delay exact (|tau-f| <= 1e-6 all modes)",
+   "ok": true,
+   "detail": "worst dev 1.73e-07"
+  },
+  {
+   "name": "FD-0.2 eps=0 bit-identity with frozen TractWaveguide (V4.0-01 preservation at the neutral point)",
+   "ok": true,
+   "detail": "{'lagrange1': True, 'lagrange3': True, 'thiran1': True}"
+  },
+  {
+   "name": "FD-1.1 lagrange1: mean |dF1| vs qw-analytic 0.10 Hz < integer 4.82 Hz (resolution improves measurably)",
+   "ok": true,
+   "detail": "max |dFk| 1.14 Hz (integer 47.91)"
+  },
+  {
+   "name": "FD-1.2 lagrange3: mean |dF1| vs qw-analytic 0.11 Hz < integer 4.82 Hz (resolution improves measurably)",
+   "ok": true,
+   "detail": "max |dFk| 0.61 Hz (integer 47.91)"
+  },
+  {
+   "name": "FD-1.3 thiran1: REJECTED by evidence (max |dFk| 1507.89 Hz — 1st-order all-pass pole crowds the unit circle at small f; HF delay deviation corrupts F2/F3 peak-picking; Lagrange arms suffice)",
+   "ok": true,
+   "detail": "mean |dF1| 0.14 Hz (F1 itself fine); non-gating rejection record"
+  },
+  {
+   "name": "FD-2.1 lagrange1: no stepping artifacts (max |dF1 - dF1_qw| = 0.03 Hz <= 2.0 Hz) and F1 monotone in eps (|rho| = 1.0000 >= 0.999)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FD-2.2 lagrange3: no stepping artifacts (max |dF1 - dF1_qw| = 0.03 Hz <= 2.0 Hz) and F1 monotone in eps (|rho| = 1.0000 >= 0.999)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FD-2.3 thiran1: no stepping artifacts (max |dF1 - dF1_qw| = 0.13 Hz <= 2.0 Hz) and F1 monotone in eps (|rho| = 0.9999 >= 0.999)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FD-2.4 integer baseline reference: one full length step = 10.9 Hz (dx = 3.98 mm; the quantisation the FD arms remove)",
+   "ok": true,
+   "detail": "evidence, non-gating"
+  },
+  {
+   "name": "FD-3.1 /a/ 8192-sample render finite, no energy growth (eps=0.5, all modes)",
+   "ok": true,
+   "detail": "tail/head energy ratios [0.0, 0.0, 0.01]"
+  },
+  {
+   "name": "FD-3.2 /a/ realism spot-check: F1 shifts DOWN continuously under eps=0.5 lengthening (report; expected ~ -11 Hz x 0.5)",
+   "ok": true,
+   "detail": "shifts [-7.48, -7.48, -571.07] Hz"
+  }
+ ],
+ "ok": true,
+ "elapsed_s": 89.1,
+ "adoption": "NONE — decision deferred to the FD Adoption Decision Gate (B1 acceptance -> V4.0-D1); adoption additionally requires corpus impact assessment + C1 re-validation + Flow-M6 distribution checks"
+}

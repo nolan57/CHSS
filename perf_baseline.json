@@ -1,0 +1,116 @@
+{
+ "suite": "T1-3a runtime baseline instrumentation",
+ "date": "2026-09-18 00:58:37",
+ "info": {
+  "note": "T1-3a instrumentation only — no optimization, no mainline change; RTF = wall / audio-seconds",
+  "env": {
+   "torch": "2.12.1+cpu",
+   "threads": 8,
+   "device": "cpu"
+  }
+ },
+ "results": {
+  "W1_waveguide_B1": {
+   "render_s": 0.9096825000015087,
+   "audio_s": 0.09471458773784354,
+   "rtf_median": 9.604460323676644,
+   "latency_ms": 909.6825000015087,
+   "min_max_s": [
+    0.8445009000133723,
+    0.984599600022193
+   ]
+  },
+  "W1_waveguide_B8": {
+   "render_s": 0.9017892999690957,
+   "audio_s": 0.09471458773784354,
+   "rtf_median": 9.521123635834428,
+   "latency_ms": 901.7892999690957,
+   "min_max_s": [
+    0.8671925000380725,
+    0.9540999999735504
+   ]
+  },
+  "W1_waveguide_B32": {
+   "render_s": 0.9500051999930292,
+   "audio_s": 0.09471458773784354,
+   "rtf_median": 10.030188830283546,
+   "latency_ms": 950.0051999930292,
+   "min_max_s": [
+    0.9024310000240803,
+    1.0556526000145823
+   ]
+  },
+  "W2_kan_ensemble_960f": {
+   "forward_s": 0.2934934999793768,
+   "frames": 960,
+   "ms_per_frame": 0.30572239581185084,
+   "min_max_s": [
+    0.28646329999901354,
+    0.33209520002128556
+   ]
+  },
+  "W3_flowm6_sample8_64f": {
+   "sample_s": 0.047271099989302456,
+   "audio_s": 0.64,
+   "rtf_median": 0.07386109373328509,
+   "min_max_s": [
+    0.041812899988144636,
+    0.049510199984069914
+   ],
+   "weights": "UNTRAINED random init — compute-path measurement only, quality NOT claimed"
+  },
+  "W4_joint_graph_forward": {
+   "forward_s": 0.628824999963399,
+   "n_frames": 64,
+   "min_max_s": [
+    0.5228634999948554,
+    0.6814811999793164
+   ],
+   "note": "structural forward of the product chain composition (L1 frozen -> M5 -> frozen L3 waveguide -> flow-M6)"
+  },
+  "W4_profile_top": [
+   "         14411 function calls (13822 primitive calls) in 0.562 seconds",
+   "   Ordered by: cumulative time",
+   "   List reduced from 159 to 12 due to restriction <12>",
+   "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+   "        1    0.000    0.000    0.562    0.562 D:\\Docs\\SS\\DSS_project\\perf_instrument_baseline.py:135(<lambda>)",
+   "        1    0.000    0.000    0.562    0.562 D:\\Docs\\SS\\DSS_project\\joint_graph_v42.py:169(forward)",
+   "   285/18    0.001    0.000    0.561    0.031 D:\\Applications\\miniconda3\\Lib\\site-packages\\torch\\nn\\modules\\module.py:1774(_wrapped_call_impl)",
+   "   285/18    0.002    0.000    0.561    0.031 D:\\Applications\\miniconda3\\Lib\\site-packages\\torch\\nn\\modules\\module.py:1782(_call_impl)",
+   "        1    0.000    0.000    0.509    0.509 D:\\Docs\\SS\\DSS_project\\joint_graph_v42.py:131(render_dsp)",
+   "        1    0.430    0.430    0.492    0.492 D:\\Docs\\SS\\DSS_project\\tract\\waveguide.py:121(forward)",
+   "     5560    0.038    0.000    0.038    0.000 {built-in method torch.cat}",
+   "        1    0.000    0.000    0.027    0.027 D:\\Docs\\SS\\DSS_project\\joint_graph_v42.py:153(flow_field)",
+   "        1    0.000    0.000    0.026    0.026 D:\\Docs\\SS\\DSS_project\\joint_graph_v42.py:125(encode)",
+   "        1    0.000    0.000    0.026    0.026 D:\\Docs\\SS\\DSS_project\\bio_latent\\bio_vae.py:471(forward)",
+   "     5563    0.024    0.000    0.024    0.000 {method 'unsqueeze' of 'torch._C.TensorBase' objects}",
+   "        1    0.000    0.000    0.022    0.022 D:\\Docs\\SS\\DSS_project\\bio_latent\\bio_vae.py:437(encode)"
+  ],
+  "W1_profile_top_B8": [
+   "         32792 function calls in 1.076 seconds",
+   "   Ordered by: cumulative time",
+   "   List reduced from 15 to 12 due to restriction <12>",
+   "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+   "        1    0.000    0.000    1.076    1.076 D:\\Docs\\SS\\DSS_project\\perf_instrument_baseline.py:142(<lambda>)",
+   "        1    0.941    0.941    1.076    1.076 D:\\Docs\\SS\\DSS_project\\tract\\waveguide.py:121(forward)",
+   "    16384    0.082    0.000    0.082    0.000 {built-in method torch.cat}",
+   "    16384    0.052    0.000    0.052    0.000 {method 'unsqueeze' of 'torch._C.TensorBase' objects}",
+   "        1    0.000    0.000    0.000    0.000 D:\\Docs\\SS\\DSS_project\\tract\\waveguide.py:113(_glottal_params)",
+   "        4    0.000    0.000    0.000    0.000 D:\\Applications\\miniconda3\\Lib\\site-packages\\torch\\_tensor.py:40(wrapped)",
+   "        2    0.000    0.000    0.000    0.000 D:\\Applications\\miniconda3\\Lib\\site-packages\\torch\\_tensor.py:1118(__rdiv__)",
+   "        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}",
+   "        2    0.000    0.000    0.000    0.000 D:\\Applications\\miniconda3\\Lib\\site-packages\\torch\\_tensor.py:1114(__rsub__)",
+   "        2    0.000    0.000    0.000    0.000 {built-in method torch.rsub}",
+   "        2    0.000    0.000    0.000    0.000 {built-in method torch.zeros}",
+   "        2    0.000    0.000    0.000    0.000 {method 'reciprocal' of 'torch._C.TensorBase' objects}"
+  ],
+  "memory": {
+   "tracemalloc_peak_mb": 0.0,
+   "tracemalloc_after_mb": 0.0,
+   "rss_start_mb": 205.9,
+   "rss_end_mb": 801.9
+  }
+ },
+ "elapsed_s": 33.2,
+ "disposition": "feeds V4.0-D3 / V4.1-C5; optimization itself DEFERRED until after V4.1-B1 + FD adoption decision + D1/D2 (rework-risk rationale)"
+}

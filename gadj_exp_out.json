@@ -1,0 +1,198 @@
+{
+ "suite": "GADJ-EXP Phase 0 deterministic reconstruction ceiling + Phase 1 gradient audit (GeometryAdapter Ultimate Optimization Plan, Final Hardened Edition)",
+ "date": "2026-09-18 06:30:58",
+ "plan": "Final Hardened Edition; Protect 19-node prior -> optimize 19->44 reconstruction -> only then minimal acoustic correction; Global Baseline Preservation (independent fd solver) = absolute veto",
+ "info": {
+  "n_valid_frames": 755,
+  "n_train_frames": 597,
+  "n_val_frames": 158,
+  "best_candidate": null
+ },
+ "metrics": {
+  "candidates": {
+   "cubic-bspline": {
+    "mae44": 0.05911487546696899,
+    "lsd": 0.13140809574666995,
+    "lsd_B": 2.254023925777933,
+    "mae44_B": 1.3427458416897764,
+    "f1": 0.2951905289670772,
+    "f2": 0.8169729596987592,
+    "f3": 19.3192341946074,
+    "vol": 5.0407462378068435e-08,
+    "refl": 0.007047154603923134,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.3012229428818026,
+    "cycle": 2.5334839471949496e-07,
+    "det": true,
+    "fitted": false
+   },
+   "linear": {
+    "mae44": 0.33699066900960045,
+    "lsd": 0.542686027904665,
+    "lsd_B": 2.3134580840392847,
+    "mae44_B": 1.3717693217244467,
+    "f1": 3.568415919504904,
+    "f2": 350.68647003304363,
+    "f3": 395.1554927267845,
+    "vol": 0.014805690275846687,
+    "refl": 0.030346191590214185,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.3294623034358959,
+    "cycle": 1.1969155052259062,
+    "det": true,
+    "fitted": false,
+    "all_gates": false
+   },
+   "natural-cubic": {
+    "mae44": 0.3897601930538173,
+    "lsd": 0.7809981136542222,
+    "lsd_B": 2.3248222417802897,
+    "mae44_B": 1.363274069175004,
+    "f1": 4.399770405955574,
+    "f2": 323.2832243194182,
+    "f3": 740.7850550663233,
+    "vol": 0.02799680874063508,
+    "refl": 0.029696669478532764,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.46036353507014627,
+    "cycle": 1.300279481076608,
+    "det": true,
+    "fitted": false,
+    "all_gates": false
+   },
+   "pchip": {
+    "mae44": 0.33698307823119694,
+    "lsd": 0.5424028050699121,
+    "lsd_B": 2.313440103129969,
+    "mae44_B": 1.3717795181998038,
+    "f1": 3.568415919504904,
+    "f2": 350.68647003304363,
+    "f3": 395.1554927267845,
+    "vol": 0.014799962767230829,
+    "refl": 0.03034802243751409,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.3295959386303168,
+    "cycle": 1.1969677157782834,
+    "det": true,
+    "fitted": false,
+    "all_gates": false
+   },
+   "log-natural-cubic": {
+    "mae44": 0.4441337190885675,
+    "lsd": 0.6642918759938086,
+    "lsd_B": 2.324898270240388,
+    "mae44_B": 1.3978177441329072,
+    "f1": 4.309968916880248,
+    "f2": 309.6829126016314,
+    "f3": 417.6783670330514,
+    "vol": 0.017526041353547402,
+    "refl": 0.04110467443250355,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.5143264683615809,
+    "cycle": 1.754187887867353,
+    "det": true,
+    "fitted": false,
+    "all_gates": false
+   },
+   "log-pchip": {
+    "mae44": 0.3544559528830411,
+    "lsd": 0.6493838806443586,
+    "lsd_B": 2.3954204472830565,
+    "mae44_B": 1.410130866969345,
+    "f1": 16.92681835291335,
+    "f2": 552.8216786724272,
+    "f3": 570.3839135983185,
+    "vol": 0.011520854293731186,
+    "refl": 0.040450430655568984,
+    "min_m2": 8.774580359458924e-05,
+    "floor_hit": 0.0,
+    "osc": 0.4125486104027775,
+    "cycle": 1.4434471417851087,
+    "det": true,
+    "fitted": false,
+    "all_gates": false
+   },
+   "lstsq-linear": {
+    "mae44": 0.0020564470710222136,
+    "lsd": 0.0018470730885423794,
+    "lsd_B": 2.281780168673331,
+    "mae44_B": 1.3442147078101874,
+    "f1": 0.0,
+    "f2": 0.0,
+    "f3": 0.0,
+    "vol": 5.1010773060455583e-08,
+    "refl": 0.00030598165526433,
+    "min_m2": 8.00105094909668e-05,
+    "floor_hit": 0.0,
+    "osc": 0.2474187479959043,
+    "cycle": 5.371453857051281e-07,
+    "det": true,
+    "fitted": true,
+    "all_gates": false
+   },
+   "log-lstsq": {
+    "mae44": 0.14004477997437995,
+    "lsd": 0.4013016353520985,
+    "lsd_B": 5.0372214730740135,
+    "mae44_B": 2.3164562142365135,
+    "f1": 3.493276434496802,
+    "f2": 316.4432566596301,
+    "f3": 534.8947178201366,
+    "vol": 0.01591818799898582,
+    "refl": 0.004820472813300161,
+    "min_m2": 8.052523136138916e-05,
+    "floor_hit": 0.0,
+    "osc": 0.26201404320360167,
+    "cycle": 0.13866593566208976,
+    "det": true,
+    "fitted": true,
+    "all_gates": false
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "G-A* linear: MAE44 0.337<0.059 · LSD 0.543<0.131 (veto) · F-formants WORSE · vol x · refl x · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* natural-cubic: MAE44 0.390<0.059 · LSD 0.781<0.131 (veto) · F-formants WORSE · vol x · refl x · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* pchip: MAE44 0.337<0.059 · LSD 0.542<0.131 (veto) · F-formants WORSE · vol x · refl x · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* log-natural-cubic: MAE44 0.444<0.059 · LSD 0.664<0.131 (veto) · F-formants WORSE · vol x · refl x · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* log-pchip: MAE44 0.354<0.059 · LSD 0.649<0.131 (veto) · F-formants WORSE · vol x · refl x · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* lstsq-linear: MAE44 0.002<0.059 · LSD 0.002<0.131 (veto) · F-formants ok · vol x · refl ok · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "G-A* log-lstsq: MAE44 0.140<0.059 · LSD 0.401<0.131 (veto) · F-formants WORSE · vol x · refl ok · positivity ok · osc/cycle/det x",
+   "ok": false,
+   "detail": ""
+  }
+ ],
+ "ok": false,
+ "elapsed_s": 71.3,
+ "disposition": "Phase 0 evidence + Phase 1 audit; NO mainline swap here — adoption of the winner into GeometryAdapter requires re-running the affected evidence chain (A3/A4/B1/C1) per the adoption contract"
+}

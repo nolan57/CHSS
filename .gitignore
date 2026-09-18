@@ -42,3 +42,15 @@ data_pipeline/data03_v41_band/*
 # v4.1 trainer run checkpoints (> 1 MB policy cap) — registered in the artifact
 # index; the gate evidence (train_m6_flow_smoke.json / m6flow_train_log.json) is committed.
 checkpoints/m6flow_*.pth
+
+# Transient experiment artifacts (regeneratable caches/checkpoints/scratch)
+tmp_*.pt
+tmp_*.npz
+pa.txt
+pb.txt
+tmp_bs.txt
+repair_*.log
+tmp_a3b_quick.json
+tmp_a4_invert_out.json
+tmp_a4_smoke_out.json
+tmp_b1_smoke.json
