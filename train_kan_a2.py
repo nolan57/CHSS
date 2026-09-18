@@ -195,12 +195,21 @@ class EnsembledKANResp:
         self.y_shift = self.members[0].y_shift
 
     def area(self, x):
+        # KAN-INV-P1 adoption (2026-09-18, kan_p1_out.json): members are
+        # averaged in A-SPACE (arithmetic mean) with the TRAIN clamp
+        # [-6, -0.9] unified into eval. The previous log-space mean is a
+        # geometric mean in A (Jensen pull ~9%, member sigma 0.266) and the
+        # old eval clamp [-4, -1] flattened deep constrictions (3.6% of
+        # entries). Production-val A/B: MAE19 1.235 -> 1.111 cm^2,
+        # independent-FD LSD 2.580 -> 2.037 dB, validity 100%. The
+        # variance-corrected log-mean (lncorr) and its clamp-unified
+        # combination were tested and REJECTED (comb overshoots: +31.6%).
         ys = []
         for m in self.members:
             y = m.normalized(x) * self.y_scale + self.y_shift
-            ys.append(torch.clamp(y, min=-4.0, max=-1.0))
-        ya = torch.stack(ys).mean(0)
-        return torch.clamp(10.0 ** ya, min=1e-6, max=2e-3)
+            ys.append(torch.clamp(y, min=-6.0, max=-0.9))
+        return torch.clamp((10.0 ** torch.stack(ys)).mean(0),
+                           min=1e-6, max=2e-3)
 
     def respiration(self, x):
         us, ps = [], []

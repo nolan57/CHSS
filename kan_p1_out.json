@@ -1,0 +1,153 @@
+{
+ "suite": "KAN-INV-IMP P1 calibration (F2 averaging-domain + F1 clamp audit)",
+ "date": "2026-09-18 21:51:43",
+ "best_arm": "lncorr",
+ "info": {
+  "F1_m2": {
+   "train": {
+    "below_-4": 0.05929934210526316,
+    "above_-1": 0.0
+   },
+   "val": {
+    "below_-4": 0.036019736842105264,
+    "above_-1": 0.0
+   }
+  },
+  "seed_protocol_note": "post-hoc combination change: no training seeds exist; uncertainty carried by 1000 paired frame-bootstrap + 6-member diversity (documented deviation from the plan's 10-seed clause, which applies to retraining experiments)"
+ },
+ "metrics": {
+  "arms": {
+   "base": {
+    "mae19": 1.2348876174818764,
+    "mae44": 1.1882506806288817,
+    "lsd_mean": 2.5798230969805314,
+    "valid": 1.0,
+    "bias_pct": -15.306669201418094
+   },
+   "arith": {
+    "mae19": 1.1050525378141725,
+    "mae44": 1.0789569431657187,
+    "lsd_mean": 2.3295874707873367,
+    "valid": 1.0,
+    "bias_pct": -11.182270175506211
+   },
+   "lncorr": {
+    "mae19": 1.066193477197206,
+    "mae44": 1.0457799023714975,
+    "lsd_mean": 2.2940628339467266,
+    "valid": 1.0,
+    "bias_pct": -9.351259045753974
+   },
+   "arith_u": {
+    "mae19": 1.1109716283486353,
+    "mae44": 1.0813060523317377,
+    "lsd_mean": 2.0372298558458564,
+    "valid": 1.0,
+    "bias_pct": -12.118575943470146
+   },
+   "comb": {
+    "mae19": 2.795316456006337,
+    "mae44": 2.300435677180948,
+    "lsd_mean": 4.0735669699790655,
+    "valid": 0.8677083333333333,
+    "bias_pct": 31.601776982681685
+   }
+  },
+  "verdicts": {
+   "arith": {
+    "g1_dmae19_holm": true,
+    "g2_dmae44": true,
+    "g3_lsd_no_worse": true,
+    "g4_valid": true,
+    "p_raw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_holm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all": true
+   },
+   "lncorr": {
+    "g1_dmae19_holm": true,
+    "g2_dmae44": true,
+    "g3_lsd_no_worse": true,
+    "g4_valid": true,
+    "p_raw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_holm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all": true
+   },
+   "arith_u": {
+    "g1_dmae19_holm": true,
+    "g2_dmae44": true,
+    "g3_lsd_no_worse": true,
+    "g4_valid": true,
+    "p_raw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_holm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all": true
+   },
+   "comb": {
+    "g1_dmae19_holm": false,
+    "g2_dmae44": false,
+    "g3_lsd_no_worse": false,
+    "g4_valid": false,
+    "p_raw": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "p_holm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "all": false
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "P1 [arith]: dMAE19 -10.5% (<= -5%, Holm p=0.0000) · dMAE44 -9.2% (<= -3%) · dLSD -0.250 dB (<= +0.05) · valid 100.0%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1 [lncorr]: dMAE19 -13.7% (<= -5%, Holm p=0.0000) · dMAE44 -12.0% (<= -3%) · dLSD -0.286 dB (<= +0.05) · valid 100.0%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1 [arith_u]: dMAE19 -10.0% (<= -5%, Holm p=0.0000) · dMAE44 -9.0% (<= -3%) · dLSD -0.543 dB (<= +0.05) · valid 100.0%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1 [comb]: dMAE19 +126.4% (<= -5%, Holm p=1.0000) · dMAE44 +93.6% (<= -3%) · dLSD +1.494 dB (<= +0.05) · valid 86.8%",
+   "ok": false,
+   "detail": ""
+  }
+ ],
+ "ok": true,
+ "elapsed_s": 81.0,
+ "disposition": "PASS -> candidate calibration (production adoption = swap EnsembledKANResp.area averaging domain + re-run affected evidence chain A3/A4/B1-label regen decision)",
+ "evidence_class": "PROXY L1 / G1 only"
+}

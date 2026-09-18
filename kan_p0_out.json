@@ -1,0 +1,173 @@
+{
+ "suite": "KAN-INV-IMP Phase 0 error decomposition + pipeline audit",
+ "date": "2026-09-18 21:39:04",
+ "metrics": {
+  "P0_1": {
+   "n_frames": 755,
+   "n_utt": 20,
+   "bias_cm2": [
+    0.23199241520868832,
+    -0.782044751624826,
+    -0.4001234185591842,
+    -0.7336257396217765,
+    -0.4807915048293178,
+    -0.49080006509404056,
+    -0.08509074122329675,
+    -0.05441474806678804,
+    -0.12993342905545782,
+    -0.1105851153719627,
+    -0.38522853804594304,
+    -0.8615349752908467,
+    -0.7488682322608358,
+    -1.000632516527955,
+    -1.655507889340716,
+    -1.6437903702587418,
+    -1.8513596410285826,
+    -2.7520560745860667,
+    -0.6954486682018819
+   ],
+   "bias_pct_of_mean": [
+    0.15678349046449502,
+    -0.09643525265028531,
+    -0.07500458442780407,
+    -0.11648228078628602,
+    -0.08892822940736814,
+    -0.09488496289217659,
+    -0.018839839051428043,
+    -0.012697581185516458,
+    -0.031287721800441974,
+    -0.02589100345411293,
+    -0.08782887199351312,
+    -0.18880499314050309,
+    -0.1530125526194745,
+    -0.18201584329655363,
+    -0.28676201296614245,
+    -0.2525321892340576,
+    -0.31027100224986265,
+    -0.34890347646170844,
+    -0.19961673551782377
+   ],
+   "mae_per_node": [
+    0.3070401837159906,
+    1.6131642694430746,
+    0.9426799482661168,
+    1.2384656299658168,
+    1.0342310724000985,
+    0.9957911202140446,
+    0.850668307353185,
+    0.8772269070463902,
+    0.8789854643182403,
+    1.0129942193576331,
+    0.9865843168372969,
+    1.0932753270286881,
+    1.0926508764864957,
+    1.2697009312360366,
+    1.7590216784134296,
+    1.8373246311424953,
+    1.9354088825845859,
+    2.838078566614274,
+    0.8938554912228645
+   ],
+   "rmse_per_node": [
+    0.37007752585856357,
+    1.9253055750154584,
+    1.1337458738126196,
+    1.5360075311971704,
+    1.3447431396235405,
+    1.336786723004919,
+    1.1193054039055175,
+    1.17902912859687,
+    1.1578150948490722,
+    1.3338755247258947,
+    1.3473325082900305,
+    1.4680303389544653,
+    1.4323736027770253,
+    1.592873570803669,
+    2.0883323348809832,
+    2.1875365109189895,
+    2.2465820013332185,
+    3.250442920990395,
+    1.1539137716116397
+   ],
+   "worst_nodes_mae": [
+    17,
+    16,
+    15,
+    14,
+    1
+   ],
+   "err_cov_corr_mean_offdiag": 0.7170292011418794,
+   "pca_top1_variance_share": 0.7980388066953077,
+   "pca_top3_share": 0.9065167623198185,
+   "cond_corr_energy": 0.02172248578949227,
+   "cond_corr_centroid": -0.09675632082664642,
+   "cond_corr_bands": [
+    -0.38943572244389363,
+    0.08903262350544879,
+    0.3039119286347112,
+    -0.04328469662094331
+   ],
+   "utt_mae_min_median_max": [
+    0.5065668017300342,
+    1.0903701968004973,
+    2.326564891110298
+   ]
+  },
+  "P0_2": {
+   "mae_train_cm2": 0.9423675353081916,
+   "mae_val_cm2": 1.2345867275603561,
+   "ratio": 1.3100904703350134,
+   "scenario": "undertrained/protocol"
+  },
+  "R7": {
+   "global_bias_variance_share": 0.41275824639213354,
+   "residual_pca1_share_of_residual": 0.7980388066953076,
+   "irreversible_firstcut_share": 0.11860004531698493,
+   "early_exit_triggered": false
+  },
+  "P0_3": {
+   "audit": [
+    {
+     "1_target_scale": "A2 target = normalized log10(area) MSE + cm2-L1 (train_kan_a2.fit_kan_a2): log-domain primary -> no linear-CSA gradient imbalance; item CLOSED by design (P1.1 log-CSA already the incumbent)",
+     "2_normalization": "z-stats computed from TRAIN slice only (_zstats(corpus['train'])): no leakage; per-node y_scale/y_shift fixed buffers — verified in code",
+     "3_output_activation": "linear head on normalized log10 area, 10**y clamped to [1e-6, 2e-3] m^2 — dynamic range bounded; note EnsembledKANResp.area clamps y to [-4,-1] (log10 m^2) at eval — S2: EVAL clamp vs TRAIN clamp [-6,-0.9] mismatch is a REAL audit finding (see finding note)",
+     "4_inverse_transform": "denorm = yn*y_scale+y_shift -> 10**y; reconstruction fidelity verified bitwise in A2-0.3 determinism gates",
+     "5_GA_in_training": "GeometryAdapter NOT differentiable during A2 training (spectral surrogate only; waveguide entered only in A3b, which is CLOSED) — no target pollution; P1.3 premise FALSE -> no-op",
+     "6_loss_weights": "uniform per-node weights (no anatomy-aware weighting anywhere in fit_kan_a2) — candidate P1.2",
+     "7_volume_constraint": "no volume term in A2 loss (no implicit compression from volume weighting); the ~15% under-estimate is therefore NOT loss-weight induced — points to optimization/ensemble geometry-mean effect (see finding note)",
+     "8_target_distribution": "labels corpus is the A2-proxy val split by construction; train/val target distributions match by generation (same ParametricTractModel family, seed-split)"
+    }
+   ],
+   "findings": [
+    "F1 (from item 3): EnsembledKANResp.area clamps log-area to [-4,-1] while member training used [-6,-0.9]; nodes whose true log10 area < -4 (small constrictions, m^2 < 1e-4 = 1 cm^2) are EVAL-CLAMPED UP — candidate contributor to systematic bias, severity S1 (check overlap with per-node bias ranking)",
+    "F2 (from item 7 + GADJ P2a): the ~15% global under-estimate survives in a log-domain-trained, uniformly-weighted loss — consistent with the geometric-mean-of-members ensemble pull (geomean < arithmetic mean under member variance), i.e. an ENSEMBLE artifact candidate, severity S1 (test: arithmetic-mean ensemble vs geometric-mean)"
+   ]
+  }
+ },
+ "info": {},
+ "results": [
+  {
+   "name": "P0.1 seven analyses exported (node bias/MAE/RMSE + covariance/PCA + stratification + conditioning + spectral attribution)",
+   "ok": true,
+   "detail": "top-1 PC share 79.8%; corr(energy) 0.022; corr(centroid) -0.097"
+  },
+  {
+   "name": "P0.2 train/val gap classified",
+   "ok": true,
+   "detail": "train 0.942 vs val 1.235 cm^2 (ratio 1.31) -> undertrained/protocol"
+  },
+  {
+   "name": "R7 reversible/irreversible first-cut estimate (bias-share + residual-PCA1 = correctable proxy; remainder = first-cut irreversible)",
+   "ok": true,
+   "detail": "bias 41.3% + structured residual 46.9% correctable; irreversible ~11.9% (P1-P4 may proceed)"
+  },
+  {
+   "name": "P0.3 eight-item audit completed (2 S1 findings: eval-clamp mismatch F1; ensemble geomean bias candidate F2)",
+   "ok": true,
+   "detail": "structured JSON + finding list exported"
+  }
+ ],
+ "ok": true,
+ "elapsed_s": 5.3,
+ "disposition": "P0 diagnostic only — no model change; P1 design inputs: F1/F2 + scenario classification + R7 cut"
+}
