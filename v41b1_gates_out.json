@@ -1,0 +1,268 @@
+{
+ "date": "2026-09-18 18:31:03",
+ "device": "cuda",
+ "model": "/root/autodl-tmp/DSS_project/checkpoints/v41b1_final.pth",
+ "alpha": 0.0939481258392334,
+ "alpha_raw": -0.7853851914405823,
+ "step": 59999,
+ "windows": 16,
+ "seeds": 5,
+ "gates": {
+  "V4.1-02": true,
+  "V4.1-06": true,
+  "V4.1-05": true,
+  "V4.1-09": false,
+  "V4.1-08": false,
+  "V4.1-03": false
+ },
+ "gate_checks": {
+  "V4.1-02": 4,
+  "V4.1-06": 4,
+  "V4.1-05": 1,
+  "V4.1-09": 7,
+  "V4.1-08": 2,
+  "V4.1-03": 10
+ },
+ "metrics": {
+  "a12_ratio_med": 0.11883668601512909,
+  "a12_ratio_p95": 0.13451246917247772,
+  "ade_resid_ratio_med": 0.08687208592891693,
+  "oob_med": 0.002070128917694092,
+  "branch_inband": {
+   "all": {
+    "R_timing": 0.9990066289901733,
+    "R_periodicity": 0.9915518760681152,
+    "R_resonance": 0.9919202327728271,
+    "R_noise": 0.9983823895454407
+   }
+  },
+  "branch_inband_med": {
+   "R_timing": 0.9990066289901733,
+   "R_periodicity": 0.9915518760681152,
+   "R_resonance": 0.9919202327728271,
+   "R_noise": 0.9983823895454407
+  },
+  "rtf": {
+   "8": 0.044224198907613754,
+   "16": 0.08628811687231064,
+   "32": 0.1719079129397869
+  },
+  "gpu_mem_peak_mb": 711.05536,
+  "a17_var": {
+   "f0_cents": [
+    47.172551010071274,
+    2.027431423777341,
+    27.295986928932944,
+    2.205795106747387,
+    9.364032104113184,
+    0.9395912819150418
+   ],
+   "f0_med_cents": 5.784913605430285,
+   "f0_max_cents": 47.172551010071274,
+   "onset_ms": [
+    0.13771197650427636,
+    0.26240768957169675,
+    0.8253360368043925,
+    0.09358691046923337,
+    0.06387343857762721,
+    0.033729304834476254
+   ],
+   "centroid_hz": [
+    1.0402103683001418,
+    5.206497437984038,
+    4.238484710540563,
+    1.8104394908159533,
+    1.1116619648912256,
+    0.9562667038706504
+   ]
+  },
+  "ablation": {
+   "lsd_full_med": 13.593502396749656,
+   "lsd_nozbio_med": 13.52715709652178,
+   "lsd_dsp_med": 13.644933703846576,
+   "corr_full_med": 0.016566293344113657,
+   "corr_nozbio_med": 0.01635941627064136,
+   "l2_full_med": 1.3478423953056335,
+   "l2_nozbio_med": 1.3585273027420044,
+   "frac_worse_wo_zbio": 0.625
+  },
+  "b1_final_log": {
+   "fm": 0.5012238621711731,
+   "band": 0.0028982560615986586,
+   "phys": 0.7549027800559998,
+   "alpha": 0.093948133289814
+  }
+ },
+ "results": [
+  {
+   "gate": "V4.1-02",
+   "name": "G1 \u03b1 = \u03b1_max\u00b7sigmoid(a) \u2208 [0, 0.3] over windows",
+   "pass": true,
+   "detail": "\u03b1=0.0939 range=[0.0939,0.0939]"
+  },
+  {
+   "gate": "V4.1-02",
+   "name": "G1 rms(\u03b1\u00b7\u0394y)/rms(y_dsp) < 0.3 (A12 bounded residual)",
+   "pass": true,
+   "detail": "med=0.119 p95=0.135 max=0.136"
+  },
+  {
+   "gate": "V4.1-02",
+   "name": "G1 rms(\u03b1\u00b7\u0394y) \u2264 rms(\u0394 target) median (bounded-\u0394 semantics)",
+   "pass": true,
+   "detail": "med=0.087 p95=0.091"
+  },
+  {
+   "gate": "V4.1-02",
+   "name": "G1 \u03b1\u00b7\u0394y out-of-band (>7.8 kHz) < 10%",
+   "pass": true,
+   "detail": "med=0.0021 p95=0.0024"
+  },
+  {
+   "gate": "V4.1-06",
+   "name": "G1 branch R_timing in-band fraction \u2265 0.8 (V4.1-06)",
+   "pass": true,
+   "detail": "med=0.999 p95=0.999"
+  },
+  {
+   "gate": "V4.1-06",
+   "name": "G1 branch R_periodicity in-band fraction \u2265 0.8 (V4.1-06)",
+   "pass": true,
+   "detail": "med=0.992 p95=0.992"
+  },
+  {
+   "gate": "V4.1-06",
+   "name": "G1 branch R_resonance in-band fraction \u2265 0.8 (V4.1-06)",
+   "pass": true,
+   "detail": "med=0.992 p95=0.992"
+  },
+  {
+   "gate": "V4.1-06",
+   "name": "G1 branch R_noise in-band fraction \u2265 0.8 (V4.1-06)",
+   "pass": true,
+   "detail": "med=0.998 p95=0.998"
+  },
+  {
+   "gate": "V4.1-05",
+   "name": "G2 8-step Euler RTF on GPU < 0.05 (V4.1-05/C5)",
+   "pass": true,
+   "detail": "RTF(8)=0.0442 RTF(16)=0.0863 RTF(32)=0.1719"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 equal seed \u2192 bit-identical y_final",
+   "pass": true,
+   "detail": "max|\u0394|=0.00e+00"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 different seed \u2192 different sample",
+   "pass": true,
+   "detail": "seeded draws differ"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 seed=None \u2192 fresh entropy draw",
+   "pass": true,
+   "detail": "None draws differ"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 seeded draw leaves global torch RNG untouched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 Var(f0) < 5 cents across seeds (causal-observable stability)",
+   "pass": false,
+   "detail": "med Var(f0)=5.785 c (max 47.2)"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 Var(onset) < 1 ms across seeds",
+   "pass": true,
+   "detail": "max Var(onset)=0.825 ms"
+  },
+  {
+   "gate": "V4.1-09",
+   "name": "G3 A17 Var(centroid) < 50 Hz across seeds",
+   "pass": true,
+   "detail": "max Var(centroid)=5.21 Hz"
+  },
+  {
+   "gate": "V4.1-08",
+   "name": "G4 Zbio ablation: removing Zbio degrades output (V4.1-08)",
+   "pass": false,
+   "detail": "LSD med full=13.594 dB no-Zbio=13.527 dB (62% windows degrade), corr 0.017->0.016, DSP-raw=13.645 dB"
+  },
+  {
+   "gate": "V4.1-08",
+   "name": "G4 M6 adds value over DSP alone on this sample",
+   "pass": true,
+   "detail": "LSD med M6=13.594 vs DSP=13.645 dB"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 DSP-stage pitch identity (L3 tract -> substrate f0, Spearman\u22650.95)",
+   "pass": false,
+   "detail": "Spearman=0.536 dsp_f0=[55.8, 58.7, 65.1, 56.3, 64.1, 58.8, 64.8]"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 monotonicity+identity tension_f2 (Spearman\u22650.95, corr\u22650.99)",
+   "pass": true,
+   "detail": "Spearman=1.000 corr=0.994"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 monotonicity+identity larynx_centroid (Spearman\u22650.95, corr\u22650.99)",
+   "pass": true,
+   "detail": "Spearman=-1.000 corr=-0.992"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 monotonicity+identity f0_pitch (Spearman\u22650.95, corr\u22650.99)",
+   "pass": false,
+   "detail": "Spearman=-0.286 corr=-0.425"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 monotonicity+identity attack_centroid (Spearman\u22650.95, corr\u22650.99)",
+   "pass": false,
+   "detail": "Spearman=1.000 corr=0.938"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 forbidden leak airflow: F2 shift < 5 cents",
+   "pass": true,
+   "detail": "max |\u0394F2|=0.000 cents"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 forbidden leak omega: F2 shift < 5 cents",
+   "pass": true,
+   "detail": "max |\u0394F2|=0.000 cents"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 forbidden leak attack: F2 shift < 5 cents",
+   "pass": true,
+   "detail": "max |\u0394F2|=0.000 cents"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 forbidden leak f0_bound: F2 shift < 5 cents",
+   "pass": true,
+   "detail": "max |\u0394F2|=0.000 cents"
+  },
+  {
+   "gate": "V4.1-03",
+   "name": "G5 sweep-trace",
+   "pass": true,
+   "detail": "{\"dsp_f0_pitch\": [55.80528856651108, 58.65015463354603, 65.13202035690153, 56.289024834792464, 64.09222782218467, 58.79140732964966, 64.83850631423468], \"tension_f2\": [1165.4585470255834, 1173.3371234033261, 1180.9460728276342, 1188.5001313939742, 1195.0582965340982, 1200.6055473043152, 1204.1143891266909], \"larynx_centroid\": [1334.8340564742773, 1332.8047940010958, 1330.896341410108, 1328.4923322328189, 1325.6433639850868, 1322.3151012150254, 1318.7149152540658], \"f0_pitch\": [77.78506094503811, 58.28502395898915, 65.02577726715786, 81.43626656455722, 63.8125492617411, 58.59720135922744, 60.87230612115776], \"attack_centroid\": [1164.5612842219923, 1239.1187249352631, 1292.9021868218874, 1328.4923322328189, 1350.1110775139498, 1362.1839795055907, 1368.3789631634718], \"spearman\": {\"tension_f2\": 1.0, \"larynx_centroid\": -1.0, \"f0_pitch\": -0.28571428571428575, \"attack_centroid\": 1.0}, \"corr\": {\"tension_f2\": 0.9938301729377277, \"larynx_centroid\": -0.9924130209098856, \"f0_pitch\": -0.42478286751512223, \"attack_centroid\": 0.9381049312202563}}"
+  }
+ ],
+ "elapsed_s": 678.3,
+ "ctrl_alpha": 0.0996451199054718
+}
