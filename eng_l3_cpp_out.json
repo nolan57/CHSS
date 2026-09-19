@@ -1,0 +1,66 @@
+{
+ "suite": "ENG-L3-01 C++ KL-lattice port gates",
+ "date": "2026-09-19 11:56:20",
+ "metrics": {
+  "perf": {
+   "B1": {
+    "cpp_s": 0.01957839999886346,
+    "py_s": 4.643602000000101,
+    "speedup": 237.1798512784326,
+    "cpp_rtf": 0.025838680802071478,
+    "py_rtf": 6.128414469866205
+   },
+   "B8": {
+    "cpp_s": 0.04072530000121333,
+    "py_s": 4.868515499998466,
+    "speedup": 119.54523354900807,
+    "cpp_rtf": 0.053747396485976304,
+    "py_rtf": 6.425245065567173
+   },
+   "B32": {
+    "cpp_s": 0.1245721000013873,
+    "py_s": 5.203056900001684,
+    "speedup": 41.76743347783123,
+    "cpp_rtf": 0.16440458510227735,
+    "py_rtf": 6.866757571709813
+   }
+  }
+ },
+ "results": {
+  "gates": [
+   {
+    "name": "G1 parity sample-exact vs NumPy IEEE-mirror golden vectors (D1-amended: torch eager scalar-div differs from IEEE by <=1 ulp)",
+    "ok": true,
+    "detail": "byte-identical=True, max|d|=0.000e+00; torch-vs-mirror ulp-noise floor 2.183e-11 (informational, envelope-gated instead)"
+   },
+   {
+    "name": "G2 fast-build envelope LSD vs Python <= 1e-6 dB",
+    "ok": true,
+    "detail": "worst-of-8 LSD = 2.005e-14 dB"
+   },
+   {
+    "name": "G3 C++ envelope vs independent resolvent < 2 dB (A1-class)",
+    "ok": true,
+    "detail": "/a/ 1.424 dB, /u/ 1.160 dB"
+   },
+   {
+    "name": "G4 determinism: 5 process runs SHA-256-equal (A17 in-engine)",
+    "ok": true,
+    "detail": "1 distinct hash(es)"
+   },
+   {
+    "name": "G5 performance recorded (evidence for ENG-SYS-03, not gated)",
+    "ok": true,
+    "detail": "speedup B1/B8/B32 = 237x/120x/42x; C++ RTF B32 0.1644"
+   }
+  ]
+ },
+ "ok": true,
+ "elapsed_s": 75.5,
+ "build": {
+  "parity": "/O2 /fp:precise",
+  "fast": "/O2 /fp:fast /arch:AVX2",
+  "compiler": "MSVC 19.51"
+ },
+ "scope": "oral 44-seg lattice, integer delays, uniform loss; nasal/damping/LF-source = separate ENG tasks; FD seam documented in waveguide_core.h"
+}
