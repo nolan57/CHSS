@@ -1,0 +1,60 @@
+{
+ "suite": "ENG-L3-02/03/04/05 C++ port gates",
+ "ok": true,
+ "date": "2026-09-19 12:33:05",
+ "results": {
+  "gates": [
+   {
+    "name": "G1 basis 19->44 bit-exact vs mirror",
+    "ok": true,
+    "detail": "max|d|=0.0e+00; torch-vs-mirror max|d|=6.7e-07"
+   },
+   {
+    "name": "G1 basis 70->44 bit-exact vs mirror",
+    "ok": true,
+    "detail": "max|d|=0.0e+00; torch-vs-mirror max|d|=2.7e-06"
+   },
+   {
+    "name": "G2 damping lattice bit-exact vs mirror",
+    "ok": true,
+    "detail": "max|d|=0.0e+00"
+   },
+   {
+    "name": "G3a nasal-open bit-exact vs mirror",
+    "ok": true,
+    "detail": "max|d|=0.0e+00"
+   },
+   {
+    "name": "G3b closed-velum envelope-LSD vs oral-only <= 1e-3 dB (A4-G1 convention; sample-level max|d| is a known 3-way-vs-2-way algebra property, reported)",
+    "ok": true,
+    "detail": "envelope LSD 2.95e-05 dB; sample max|d|=1.98e+00"
+   },
+   {
+    "name": "G4 end-to-end u_g->16k (resample+damping+nasal) bit-exact vs mirror chain",
+    "ok": true,
+    "detail": "max|d|=0.0e+00; finite=True"
+   },
+   {
+    "name": "G5 MT/SIMD recorded (B=32, 1 s audio, fast build)",
+    "ok": true,
+    "detail": "wall 1t 0.105s -> 8t 0.0448s (speedup 2.34x; RTF/voice 0.00140)"
+   },
+   {
+    "name": "G6 determinism 5-run SHA-256 equal",
+    "ok": true,
+    "detail": "1 hash(es)"
+   }
+  ]
+ },
+ "metrics": {
+  "bench_mt_B32": {
+   "t1": 0.105,
+   "t2": 0.0696,
+   "t4": 0.0533,
+   "t8": 0.0448
+  },
+  "speedup_8t": 2.34
+ },
+ "elapsed_s": 7.3,
+ "notes": "LF oscillator NOT ported (torch-RNG noise); u_g passed in — module split mirrors the real engine. Parity references are NumPy IEEE mirrors (D1 amendment)."
+}
