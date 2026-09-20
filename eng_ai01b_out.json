@@ -1,0 +1,22 @@
+{
+ "suite": "ENG-AI-01b INT8 dynamic quantization branch",
+ "ok": true,
+ "date": "2026-09-19 15:25:56",
+ "results": [
+  {
+   "int8_accepted": false,
+   "a17_deterministic_5x": true,
+   "band_energy_outside_frac": 0.02141079448862304,
+   "band_gate_lt_10pct": true,
+   "rel_err_dy_vs_torch_fp32": 0.002073366431795507,
+   "cpu_rtf_int8": 5.9840374999985215,
+   "cpu_rtf_fp32_reference": 0.585,
+   "verdict": "quantization REJECTED (fp32 graph stands)"
+  }
+ ],
+ "metrics": {
+  "int8_rtf": 5.9840374999985215,
+  "out_band_frac": 0.02141079448862304
+ },
+ "notes": "RTF threshold 0.05 from the task text (GPU-oriented M6 bar); the System hard limit RTF<=1.0 is met by the fp32 C++ runtime already (0.585)"
+}

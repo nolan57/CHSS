@@ -1,0 +1,66 @@
+{
+ "suite": "Score-interpreter E2E demo (real OpenCPOP score)",
+ "ok": true,
+ "date": "2026-09-20 00:03:56",
+ "s4_gates": {
+  "functional": true,
+  "a17": true,
+  "zero_alloc": true,
+  "rtf_le_1": true
+ },
+ "s4_rtf": 0.6281,
+ "per_note": [
+  {
+   "note_idx": 2,
+   "midi": 62.0,
+   "f0_ref": 293.66,
+   "f0_rendered": 293.95,
+   "cents": 1.7
+  },
+  {
+   "note_idx": 5,
+   "midi": 62.0,
+   "f0_ref": 293.66,
+   "f0_rendered": 293.46,
+   "cents": -1.2
+  },
+  {
+   "note_idx": 6,
+   "midi": 58.0,
+   "f0_ref": 233.08,
+   "f0_rendered": 233.2,
+   "cents": 0.9
+  },
+  {
+   "note_idx": 8,
+   "midi": 58.0,
+   "f0_ref": 233.08,
+   "f0_rendered": 233.26,
+   "cents": 1.3
+  },
+  {
+   "note_idx": 11,
+   "midi": 58.0,
+   "f0_ref": 233.08,
+   "f0_rendered": 233.85,
+   "cents": 5.7
+  },
+  {
+   "note_idx": 12,
+   "midi": 58.0,
+   "f0_ref": 233.08,
+   "f0_rendered": 232.97,
+   "cents": -0.9
+  },
+  {
+   "note_idx": 13,
+   "midi": 63.0,
+   "f0_ref": 311.13,
+   "f0_rendered": 311.38,
+   "cents": 1.4
+  }
+ ],
+ "median_abs_cents": 1.3,
+ "gate_median_abs_cents_le_50": true,
+ "notes": "autocorr estimator on the Rosenberg+residual render; the estimator carries its own documented bias (see ENG-TEST-01 T3) \u2014 median across notes is the gate"
+}

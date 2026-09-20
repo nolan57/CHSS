@@ -1,0 +1,85 @@
+{
+ "suite": "ENG-L3-07 standalone C++ FDTD-Webster solver (A16-A)",
+ "ok": true,
+ "date": "2026-09-19 14:48:23",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "gates": {
+    "C4_T1_uniform_modes": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "FDTD (F1=483.9, F2=1410.8) vs analytic 490/1470 Hz; err 1.2%/4.0%",
+     "numeric_match": true
+    },
+    "C4_T2_a_envelope_lsd": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "a: LSD=4.49 dB; FDTD(667,1573) Hz",
+     "numeric_match": true
+    },
+    "C4_T2_u_envelope_lsd": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "u: LSD=4.71 dB; FDTD(229,1031) Hz",
+     "numeric_match": true
+    },
+    "C4_T3_discretization": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "/a/ 44-vs-88 drift 1.14%",
+     "numeric_match": true
+    },
+    "C4_T4_determinism_finite": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "bit-identical=true finite=true",
+     "numeric_match": true
+    }
+   },
+   "elapsed_s": 0.2
+  },
+  {
+   "build": "fast",
+   "ok": true,
+   "gates": {
+    "C4_T1_uniform_modes": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "FDTD (F1=483.9, F2=1410.8) vs analytic 490/1470 Hz; err 1.2%/4.0%",
+     "numeric_match": true
+    },
+    "C4_T2_a_envelope_lsd": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "a: LSD=4.49 dB; FDTD(667,1573) Hz",
+     "numeric_match": true
+    },
+    "C4_T2_u_envelope_lsd": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "u: LSD=4.71 dB; FDTD(229,1031) Hz",
+     "numeric_match": true
+    },
+    "C4_T3_discretization": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "/a/ 44-vs-88 drift 1.14%",
+     "numeric_match": true
+    },
+    "C4_T4_determinism_finite": {
+     "cpp_pass": true,
+     "py_pass": true,
+     "cpp_detail": "bit-identical=true finite=true",
+     "numeric_match": true
+    }
+   },
+   "elapsed_s": 0.1
+  }
+ ],
+ "metrics": {
+  "gates_pass": 4
+ },
+ "notes": "translation unit includes NOTHING from the waveguide headers (independence discipline); T1 peaks reproduce the Python evidence exactly (483.9/1410.8 Hz)"
+}

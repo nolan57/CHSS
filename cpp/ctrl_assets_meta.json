@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-19 14:11:19",
+  "dtype": "float64 little-endian",
+  "sections": {
+    "ctrl_assets.bin": {
+      "sha256": "f1955891328fffc27a6782bc0f277eb23a9576d0ccbd7a10c708d8e027ab984b",
+      "bytes": 8800,
+      "layout": "i32[70,8,6,44] + cp_base[70] + W_cause[8*6] + W_head[70*8] + W_direct[70*6] (f64, row-major)"
+    },
+    "a6_probes.bin": {
+      "sha256": "57be971622931380cc73d57a217aa613fd28f81e8745d879886b1df8718059da",
+      "bytes": 41520244,
+      "n_probes": 6,
+      "labels": [
+        "alt-extreme-impulse",
+        "a-noise-1e-3",
+        "u-driven-700Hz",
+        "occluded-60Hz",
+        "uniform-wide-nasal",
+        "closed-velum-alt-damp"
+      ],
+      "note": "sources replicated deterministically (lf_flow seeds its own generator with 123; noise seeds 7/99; impulse train RNG-free). areas/damping exported RAW (out-of-range on purpose) \u2014 the C++ engine applies the tanh squash itself."
+    },
+    "b3_src.bin": {
+      "sha256": "76d0cbca46f6d056738793ab822f24f843e5682fbb4af4b67dd45697d1f77056",
+      "n": 69193
+    },
+    "b2_src_1s.bin": {
+      "sha256": "d727d74092547207a627bb052f6d017b727d511d5f2f3e9447eaef5a137c7f3c",
+      "n": 86491
+    }
+  },
+  "constants": {
+    "sr_lattice": 86491.42857142858,
+    "area_lo": 1e-06,
+    "area_hi": 0.0025,
+    "damp_lo": 0.0,
+    "damp_hi": 2.0,
+    "tension_scale": 0.5,
+    "len_scale": 0.005,
+    "omega_damp_scale": 0.9
+  }
+}

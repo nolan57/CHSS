@@ -1,0 +1,61 @@
+{
+  "date": "2026-09-19 16:26:36",
+  "sr": 16000,
+  "bands": [
+    [
+      0.0,
+      80.0
+    ],
+    [
+      80.0,
+      800.0
+    ],
+    [
+      800.0,
+      2400.0
+    ],
+    [
+      2400.0,
+      7800.0
+    ]
+  ],
+  "edge_per_band": [
+    15,
+    27,
+    27,
+    27
+  ],
+  "n_sections_per_band": [
+    2,
+    4,
+    4,
+    4
+  ],
+  "scipy_replication": "max|d|=0 verified on calibration signals (zi conditioning + odd pad + DF2T op order)",
+  "python_in_band_fraction": {
+    "harm200-613+noise": [
+      0.9682910626073525,
+      0.9999588897426684,
+      0.9419971180696614,
+      0.9888278282117332
+    ],
+    "broadband-noise-1e-2": [
+      0.9844734832567446,
+      0.973446508500315,
+      0.9758898107468278,
+      0.9889198600677904
+    ],
+    "chirp100-3000": [
+      0.6438276842943595,
+      0.7843430596240766,
+      0.9450393860641735,
+      0.976774533210238
+    ]
+  },
+  "python_recon_lsd_db": {
+    "harm200-613+noise": 0.408886588069177,
+    "broadband-noise-1e-2": 0.40897286307880215,
+    "chirp100-3000": 2.4256684561349826
+  },
+  "layout": "i32 n_bands; per band i32 n_sec + i32 edge + f64 sos[n_sec*6] + f64 zi[n_sec*2]; i32 n_probes; i32 N; then ONE contiguous block f64 x[n_probes*N] followed by ONE block f64 py_ref[n_probes*4*N]"
+}

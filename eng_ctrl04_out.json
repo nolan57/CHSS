@@ -1,0 +1,29 @@
+{
+ "suite": "ENG-CTRL-04 frame control streaming API (10 ms frames)",
+ "ok": true,
+ "date": "2026-09-19 14:50:52",
+ "build": "parity",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "gates": {
+    "P1_bit_identical": true,
+    "P2_bit_identical": true,
+    "I3_no_overshoot": true,
+    "A4_zero_alloc": true
+   },
+   "elapsed_s": 0.1
+  }
+ ],
+ "metrics": {
+  "P1_constant_script_bit_identical": true,
+  "P1_first_diff_index": -1,
+  "P1_block_us_max": 143,
+  "P2_framed_script_bit_identical": true,
+  "I3_interp_overshoot_max": 0,
+  "I3_setpoint_endpoint_dev": 0,
+  "A4_process_block_alloc_delta": 0
+ },
+ "notes": "P1 constant script: streaming == plain offline chain BIT-IDENTICAL; P2 framed script: streaming == offline frame-rendered BIT-IDENTICAL; I3 interp hull+endpoint (1 LSB tolerance); A4 zero heap allocation across a full streaming render (operator-new counter); lock-free SPSC frame queue (D4)"
+}

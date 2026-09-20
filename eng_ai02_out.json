@@ -1,0 +1,48 @@
+{
+ "suite": "ENG-AI-02 C++ ONNX flow inference + RTF experiment",
+ "ok": true,
+ "date": "2026-09-19 16:38:20",
+ "results": [
+  {
+   "gates": {
+    "rel_le_1e-3": true,
+    "a17_5x_sha": true,
+    "rtf_le_system_hard_limit": true
+   },
+   "rel_err_dy": 4.583e-08,
+   "rel_err_y_final": 5.617e-08,
+   "sha256_16": "eb2e5f8b350af454",
+   "rtf_cpu_cxx": 0.5634,
+   "intra_op_threads": -1,
+   "bench": [
+    {
+     "intra_op_threads": 1,
+     "wall_best_s": 1.4159,
+     "rtf": 1.4159
+    },
+    {
+     "intra_op_threads": 2,
+     "wall_best_s": 0.8663,
+     "rtf": 0.8663
+    },
+    {
+     "intra_op_threads": 4,
+     "wall_best_s": 0.5856,
+     "rtf": 0.5856
+    },
+    {
+     "intra_op_threads": -1,
+     "wall_best_s": 0.5523,
+     "rtf": 0.5523
+    }
+   ],
+   "bench_best_threads": -1,
+   "bench_best_rtf": 0.5523
+  }
+ ],
+ "metrics": {
+  "rtf_cpu_cxx": 0.5634,
+  "rel_err_dy": 4.583e-08
+ },
+ "notes": "RTF optimization experiment (ENG-AI-01 follow-up): intra-op thread sweep {1,2,4,default} on the 8-step Euler path \u2014 ORT DEFAULT (all cores) is optimal (0.553-0.573); single-thread 2.6x WORSE (1.459): the U-Net convs are kernel-throughput-bound, not thread-bound. The GPU-oriented 0.05 bar is NOT reachable by thread tuning; remaining levers are model-side (velocity-net distillation = ENG-SYS-02 scope) or GPU execution. System hard limit RTF<=1.0 met with ~1.8x margin. INT8 already REJECTED on evidence (10x worse). A17: 5x same-input SHA-256 identical on the pinned config."
+}

@@ -1,0 +1,2904 @@
+{
+ "meta": {
+  "sample_rate": 16000,
+  "source_sample_rate": 16000,
+  "frame_size": 1024,
+  "timestamp_alignment": "sample_exact",
+  "schema_version": "v1.0",
+  "evidence_domain_note": "B2 direct-map evidence domain is f0 140-260 Hz / 0.1-0.9; values outside are rendered as extrapolation pending V4.0-C2 calibration"
+ },
+ "frames": [
+  {
+   "t": 0.0,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.44904932379722595,
+    "larynx_height": 0.7653783559799194,
+    "resonance_omega": 0.4581734240055084,
+    "attack": 0.6292221546173096
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.01,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.44904932379722595,
+    "larynx_height": 0.7653783559799194,
+    "resonance_omega": 0.4581734240055084,
+    "attack": 0.6292221546173096
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.02,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.44904932379722595,
+    "larynx_height": 0.7653783559799194,
+    "resonance_omega": 0.4581734240055084,
+    "attack": 0.6292221546173096
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.03,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.34024919715222984,
+    "larynx_height": 0.5690565111200643,
+    "resonance_omega": 0.4580494789129137,
+    "attack": 0.6290857002242274
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.04,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.05,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.06,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.07,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.08,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.09,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33888640999794006,
+    "larynx_height": 0.5665974617004395,
+    "resonance_omega": 0.45804792642593384,
+    "attack": 0.6290839910507202
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.1,
+   "params": {
+    "f0": 268.98092594719344,
+    "tension": 268.98092594719344,
+    "airflow": 0.3404279453837156,
+    "larynx_height": 0.5512690281511827,
+    "resonance_omega": 0.5002687948042991,
+    "attack": 0.629021929607571
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.11,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.34085366067270134,
+    "larynx_height": 0.550629625897885,
+    "resonance_omega": 0.5020933783092378,
+    "attack": 0.629016073948584
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.12,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.34193174924858255,
+    "larynx_height": 0.5506456964101104,
+    "resonance_omega": 0.5021001940050691,
+    "attack": 0.6290144495098524
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.13,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.3437389492881926,
+    "larynx_height": 0.5506582734770862,
+    "resonance_omega": 0.5021050400440121,
+    "attack": 0.6290147112824338
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.14,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.34626698366196845,
+    "larynx_height": 0.5506682082770687,
+    "resonance_omega": 0.502108496988199,
+    "attack": 0.629016527691435
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.15,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.34950416167450354,
+    "larynx_height": 0.550676324952208,
+    "resonance_omega": 0.5021107620852732,
+    "attack": 0.6290197692046896
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.16,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.3534348915335196,
+    "larynx_height": 0.5506831692840527,
+    "resonance_omega": 0.5021121789534844,
+    "attack": 0.6290244294318449
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.17,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.35803982008433777,
+    "larynx_height": 0.5506890493729212,
+    "resonance_omega": 0.5021129345175989,
+    "attack": 0.6290301758148767
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.18,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.3632956216731888,
+    "larynx_height": 0.5506943147358501,
+    "resonance_omega": 0.5021130398378422,
+    "attack": 0.6290370965944434
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.19,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.36917481957906173,
+    "larynx_height": 0.5506991537723024,
+    "resonance_omega": 0.5021127695880734,
+    "attack": 0.6290449798965069
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.2,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.37564593902044535,
+    "larynx_height": 0.5507037430841673,
+    "resonance_omega": 0.5021121446598293,
+    "attack": 0.6290536996298594
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.21,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.38267338284488633,
+    "larynx_height": 0.5507082048301278,
+    "resonance_omega": 0.5021111106099039,
+    "attack": 0.6290634647191456
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.22,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.3902174752806445,
+    "larynx_height": 0.5507126025473534,
+    "resonance_omega": 0.5021098795581177,
+    "attack": 0.6290740770541637
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.23,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.398328558022082,
+    "larynx_height": 0.5511503886325085,
+    "resonance_omega": 0.5023111135293878,
+    "attack": 0.629003294671935
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.24,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4067801870414369,
+    "larynx_height": 0.551199493594256,
+    "resonance_omega": 0.5023309216001827,
+    "attack": 0.6290084507589089
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.25,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4155976683385992,
+    "larynx_height": 0.5512033283251376,
+    "resonance_omega": 0.502329496987495,
+    "attack": 0.6290229940510886
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.26,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4247379577791497,
+    "larynx_height": 0.5512072930797514,
+    "resonance_omega": 0.5023280191605151,
+    "attack": 0.6290382349026451
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.27,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4341458971283551,
+    "larynx_height": 0.551211323092014,
+    "resonance_omega": 0.5023264822204558,
+    "attack": 0.6290539732371139
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.28,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.443764540012139,
+    "larynx_height": 0.5512154122173559,
+    "resonance_omega": 0.5023248334445908,
+    "attack": 0.6290700790307628
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.29,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.45353591608823085,
+    "larynx_height": 0.5512196129327209,
+    "resonance_omega": 0.5023231189195112,
+    "attack": 0.6290866444567748
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.3,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4634017177284956,
+    "larynx_height": 0.551223827411922,
+    "resonance_omega": 0.5023213975125135,
+    "attack": 0.6291034738627759
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.31,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4733034514860542,
+    "larynx_height": 0.5512280938765014,
+    "resonance_omega": 0.5023196241201375,
+    "attack": 0.6291205397210937
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.32,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4831836897997803,
+    "larynx_height": 0.5512323677145645,
+    "resonance_omega": 0.5023178433542779,
+    "attack": 0.6291378420317283
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.33,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.4929857727160187,
+    "larynx_height": 0.5512365385650021,
+    "resonance_omega": 0.5023160110946056,
+    "attack": 0.6291549688441775
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.34,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5026550505640422,
+    "larynx_height": 0.5512407449333712,
+    "resonance_omega": 0.5023142222179139,
+    "attack": 0.62917226918855
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.35,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5121386639619072,
+    "larynx_height": 0.5512448064058307,
+    "resonance_omega": 0.5023124414520542,
+    "attack": 0.6291892959627671
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.36,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.521386142696359,
+    "larynx_height": 0.5512487920519815,
+    "resonance_omega": 0.5023106606861947,
+    "attack": 0.6292061710843667
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.37,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5303493059257455,
+    "larynx_height": 0.551252718585053,
+    "resonance_omega": 0.502308879920335,
+    "attack": 0.6292227259370814
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.38,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.53898305910752,
+    "larynx_height": 0.5512564352103488,
+    "resonance_omega": 0.5023071494193743,
+    "attack": 0.6292387250517255
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.39,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5472446315382962,
+    "larynx_height": 0.551260065440676,
+    "resonance_omega": 0.5023054780314926,
+    "attack": 0.6292543331120419
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.4,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5550942676573573,
+    "larynx_height": 0.5512634872379242,
+    "resonance_omega": 0.5023038657566903,
+    "attack": 0.6292692878538835
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.41,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5624950307728688,
+    "larynx_height": 0.5512667221104061,
+    "resonance_omega": 0.502302312594967,
+    "attack": 0.6292836322938757
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.42,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5694126901223688,
+    "larynx_height": 0.5512697303618826,
+    "resonance_omega": 0.5023009171098585,
+    "attack": 0.6292970899124698
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.43,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5758160057489319,
+    "larynx_height": 0.5512725511970273,
+    "resonance_omega": 0.5022995518560327,
+    "attack": 0.6293096997937664
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.44,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5816762981123195,
+    "larynx_height": 0.5512751459027323,
+    "resonance_omega": 0.5022982841826112,
+    "attack": 0.6293212869311459
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.45,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5869680293977358,
+    "larynx_height": 0.5512774556117012,
+    "resonance_omega": 0.5022971347353481,
+    "attack": 0.6293319071219383
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.46,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.591668026921054,
+    "larynx_height": 0.5512795180539106,
+    "resonance_omega": 0.5022961035142435,
+    "attack": 0.6293414849061906
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.47,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5957559597341039,
+    "larynx_height": 0.5512812959909494,
+    "resonance_omega": 0.5022951905192972,
+    "attack": 0.6293497103378948
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.48,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5992144865859096,
+    "larynx_height": 0.5512828739767343,
+    "resonance_omega": 0.5022943957505093,
+    "attack": 0.6293568038981239
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.49,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6020287327485205,
+    "larynx_height": 0.5512840843781287,
+    "resonance_omega": 0.5022937667691679,
+    "attack": 0.6293626431777748
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.5,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6041868780871119,
+    "larynx_height": 0.551285022934485,
+    "resonance_omega": 0.5022932678115588,
+    "attack": 0.6293670873386724
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.51,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6056795735345465,
+    "larynx_height": 0.5512856779688018,
+    "resonance_omega": 0.5022929341498307,
+    "attack": 0.6293702069251146
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.52,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6065007395654544,
+    "larynx_height": 0.5512860374377228,
+    "resonance_omega": 0.5022927778273402,
+    "attack": 0.629371838728055
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.53,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6066468358039856,
+    "larynx_height": 0.5512861013412476,
+    "resonance_omega": 0.5022927522659302,
+    "attack": 0.6293721199035645
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.54,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6061172104341868,
+    "larynx_height": 0.5512858696793764,
+    "resonance_omega": 0.5022928449306786,
+    "attack": 0.6293711005913314
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.55,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6049142599588125,
+    "larynx_height": 0.5512853424521093,
+    "resonance_omega": 0.5022931019081769,
+    "attack": 0.6293685964449903
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.56,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.603042833268814,
+    "larynx_height": 0.5512845196594461,
+    "resonance_omega": 0.5022935362249128,
+    "attack": 0.6293647387218245
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.57,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.6005110229897164,
+    "larynx_height": 0.5512834468964128,
+    "resonance_omega": 0.5022941022858605,
+    "attack": 0.6293594893208647
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.58,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5973294867037576,
+    "larynx_height": 0.5512820016333336,
+    "resonance_omega": 0.5022948319222096,
+    "attack": 0.6293529119044902
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.59,
+   "params": {
+    "f0": 261.6255653005986,
+    "tension": 261.6255653005986,
+    "airflow": 0.5935118898875721,
+    "larynx_height": 0.551280322992541,
+    "resonance_omega": 0.5022956937943359,
+    "attack": 0.6293452144142144
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.6,
+   "params": {
+    "f0": 312.802976400381,
+    "tension": 312.802976400381,
+    "airflow": 0.5889268675769042,
+    "larynx_height": 0.6233797372199031,
+    "resonance_omega": 0.46217827730667416,
+    "attack": 0.6294250916592539
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.61,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5838445347310559,
+    "larynx_height": 0.6471233870986277,
+    "resonance_omega": 0.4490412828231854,
+    "attack": 0.6294425324058844
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.62,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5782283279883355,
+    "larynx_height": 0.647182003970203,
+    "resonance_omega": 0.44909731699067557,
+    "attack": 0.6294294159338
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.63,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5720523116811744,
+    "larynx_height": 0.6472398250017483,
+    "resonance_omega": 0.4491396726689561,
+    "attack": 0.6294159430673982
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.64,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5653451420421833,
+    "larynx_height": 0.6472916039225565,
+    "resonance_omega": 0.44917203347886814,
+    "attack": 0.6294022337486798
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.65,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5581376619916996,
+    "larynx_height": 0.6473350676684809,
+    "resonance_omega": 0.44919686151007165,
+    "attack": 0.6293884624926986
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.66,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5504634603307302,
+    "larynx_height": 0.6473700429765684,
+    "resonance_omega": 0.4492161458362951,
+    "attack": 0.6293746912367175
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.67,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5423587704598927,
+    "larynx_height": 0.6473973575597755,
+    "resonance_omega": 0.44923135456914226,
+    "attack": 0.6293608337063404
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.68,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5338627325276275,
+    "larynx_height": 0.6474180121621408,
+    "resonance_omega": 0.449243418212105,
+    "attack": 0.6293469437326354
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.69,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.525017065899127,
+    "larynx_height": 0.6474332634014981,
+    "resonance_omega": 0.4492532380877659,
+    "attack": 0.6293330537589303
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.7,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5158661054208902,
+    "larynx_height": 0.6474441684267173,
+    "resonance_omega": 0.4492613532742962,
+    "attack": 0.6293192485849245
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.71,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.5064571776075103,
+    "larynx_height": 0.6474516691145411,
+    "resonance_omega": 0.4492681253320891,
+    "attack": 0.6293053930208098
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.72,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4968400663354003,
+    "larynx_height": 0.6474564558920077,
+    "resonance_omega": 0.4492739493732071,
+    "attack": 0.6292915868636728
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.73,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4871251229519956,
+    "larynx_height": 0.6480004799734208,
+    "resonance_omega": 0.4494120575227339,
+    "attack": 0.6292359031314266
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.74,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4772762933134856,
+    "larynx_height": 0.6482315560746154,
+    "resonance_omega": 0.44947237116969774,
+    "attack": 0.6292030052443863
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.75,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.46735707097903845,
+    "larynx_height": 0.6482276977485862,
+    "resonance_omega": 0.4494746588834258,
+    "attack": 0.6291878553417363
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.76,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.45744944460232656,
+    "larynx_height": 0.648223839422557,
+    "resonance_omega": 0.44947691249131394,
+    "attack": 0.6291728600410973
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.77,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.44761159013451596,
+    "larynx_height": 0.648220021775898,
+    "resonance_omega": 0.44947909776926837,
+    "attack": 0.6291580643253568
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.78,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.437902096884729,
+    "larynx_height": 0.6482162632423181,
+    "resonance_omega": 0.44948118350055627,
+    "attack": 0.6291435859291078
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.79,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4283793541389542,
+    "larynx_height": 0.6482125638218174,
+    "resonance_omega": 0.44948325147519713,
+    "attack": 0.6291295425869431
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.8,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.41910091210161027,
+    "larynx_height": 0.6482089634564177,
+    "resonance_omega": 0.4494852491513232,
+    "attack": 0.6291158922653685
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.81,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.41012281874576023,
+    "larynx_height": 0.6482054416209374,
+    "resonance_omega": 0.4494871682975298,
+    "attack": 0.6291027554072249
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.82,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.40149911655662196,
+    "larynx_height": 0.6482020972499047,
+    "resonance_omega": 0.449488969154973,
+    "attack": 0.6290902096798733
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.83,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.39328133588976916,
+    "larynx_height": 0.6481988717171688,
+    "resonance_omega": 0.4494906614343916,
+    "attack": 0.6290782550833137
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.84,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.38551792092224246,
+    "larynx_height": 0.6481958221741838,
+    "resonance_omega": 0.4494922650441913,
+    "attack": 0.6290670474531084
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.85,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.37825385881733503,
+    "larynx_height": 0.6481929703704079,
+    "resonance_omega": 0.4494937412712645,
+    "attack": 0.6290565125535807
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.86,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.371530570903103,
+    "larynx_height": 0.6481902959058695,
+    "resonance_omega": 0.4494951081829647,
+    "attack": 0.6290467995887952
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.87,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.36538536749368034,
+    "larynx_height": 0.6481878752236532,
+    "resonance_omega": 0.4494963482035038,
+    "attack": 0.6290379559901923
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.88,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.359851504071514,
+    "larynx_height": 0.6481857121310735,
+    "resonance_omega": 0.4494974594292247,
+    "attack": 0.6290299399746982
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.89,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.35495821617924544,
+    "larynx_height": 0.6481837477608339,
+    "resonance_omega": 0.4494984146988105,
+    "attack": 0.6290229024622196
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.9,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.35073057962727155,
+    "larynx_height": 0.6481820356982195,
+    "resonance_omega": 0.4494992675975465,
+    "attack": 0.629016779048391
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.91,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3471897208374372,
+    "larynx_height": 0.6481806192010012,
+    "resonance_omega": 0.4494999869063811,
+    "attack": 0.6290116321713156
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.92,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.34435288184794494,
+    "larynx_height": 0.648179498269179,
+    "resonance_omega": 0.4495005473722922,
+    "attack": 0.6290075493296658
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.93,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.34223365265692585,
+    "larynx_height": 0.6481786361559072,
+    "resonance_omega": 0.4495009416820826,
+    "attack": 0.6290045305234416
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.94,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3408418797750116,
+    "larynx_height": 0.6481780469960149,
+    "resonance_omega": 0.4495012134042295,
+    "attack": 0.6290025027505175
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.95,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.34018394644553673,
+    "larynx_height": 0.6481778259120785,
+    "resonance_omega": 0.4495013420738377,
+    "attack": 0.6290014932974205
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.96,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.97,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.98,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 0.99,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.0,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.01,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.02,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.03,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.04,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.05,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.06,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.07,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.08,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.09,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3400382697582245,
+    "larynx_height": 0.6481778025627136,
+    "resonance_omega": 0.4495013654232025,
+    "attack": 0.629001259803772
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.1,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.34007699375003075,
+    "larynx_height": 0.68575150617169,
+    "resonance_omega": 0.45436471122846916,
+    "attack": 0.6289999570622478
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.11,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.34603031290455816,
+    "larynx_height": 0.7208881228478199,
+    "resonance_omega": 0.4584037608083079,
+    "attack": 0.6290070209523208
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.12,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.3569232411563773,
+    "larynx_height": 0.7281268834789505,
+    "resonance_omega": 0.4584070640710099,
+    "attack": 0.6290219152315966
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.13,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.367845634815712,
+    "larynx_height": 0.7353532758564519,
+    "resonance_omega": 0.45841029912898823,
+    "attack": 0.629036563959955
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.14,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.37878741965881535,
+    "larynx_height": 0.7425688879365431,
+    "resonance_omega": 0.45841351839426303,
+    "attack": 0.6290510475222799
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.15,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.38973901365820396,
+    "larynx_height": 0.7497752235852669,
+    "resonance_omega": 0.4584167081029983,
+    "attack": 0.6290654057261081
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.16,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.40069129177775176,
+    "larynx_height": 0.7569736189381452,
+    "resonance_omega": 0.4584198993490353,
+    "attack": 0.6290795274776196
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.17,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4116357506564329,
+    "larynx_height": 0.7641656353929428,
+    "resonance_omega": 0.45842304303146547,
+    "attack": 0.6290934744729315
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.18,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.42256440548621144,
+    "larynx_height": 0.77135273995756,
+    "resonance_omega": 0.4584261143911509,
+    "attack": 0.629107303242085
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.19,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.43346988226405975,
+    "larynx_height": 0.7785364383622791,
+    "resonance_omega": 0.45842917137254324,
+    "attack": 0.6291210744980661
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.2,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.444345460479328,
+    "larynx_height": 0.7857181380057181,
+    "resonance_omega": 0.4584322132985805,
+    "attack": 0.6291346650897859
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.21,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.44974315592187725,
+    "larynx_height": 0.7928982098807641,
+    "resonance_omega": 0.4584363754677845,
+    "attack": 0.62914091261001
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.22,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.44974716270534776,
+    "larynx_height": 0.800078315256468,
+    "resonance_omega": 0.4584416287873567,
+    "attack": 0.6291400815859421
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.23,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.44975115443578184,
+    "larynx_height": 0.8072610465847527,
+    "resonance_omega": 0.4584468964272544,
+    "attack": 0.6291392505618744
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.24,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4497551174675974,
+    "larynx_height": 0.8144477590377124,
+    "resonance_omega": 0.4584521799178232,
+    "attack": 0.6291383612826484
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.25,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4497590207115904,
+    "larynx_height": 0.8216397754739604,
+    "resonance_omega": 0.458457418736211,
+    "attack": 0.6291374693044491
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.26,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4497629087170506,
+    "larynx_height": 0.8288384514365837,
+    "resonance_omega": 0.45846264231606587,
+    "attack": 0.6291365810083543
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.27,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.44976678252739544,
+    "larynx_height": 0.8360451671767957,
+    "resonance_omega": 0.45846786589592076,
+    "attack": 0.6291356312665626
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.28,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4497706127089767,
+    "larynx_height": 0.8432612255103188,
+    "resonance_omega": 0.4584730754035517,
+    "attack": 0.6291346815247707
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.29,
+   "params": {
+    "f0": 329.6275569128699,
+    "tension": 329.6275569128699,
+    "airflow": 0.4497743977268113,
+    "larynx_height": 0.8504877728144501,
+    "resonance_omega": 0.4584782832533082,
+    "attack": 0.6291336759856487
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.3,
+   "params": {
+    "f0": 358.56240970114794,
+    "tension": 358.56240970114794,
+    "airflow": 0.39841627022881027,
+    "larynx_height": 0.7442319205945644,
+    "resonance_omega": 0.43758002939849683,
+    "attack": 0.6292013525916456
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.31,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.33923900246592353,
+    "larynx_height": 0.6170342795618645,
+    "resonance_omega": 0.4134587338023971,
+    "attack": 0.6292682052317142
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.32,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3398741975740858,
+    "larynx_height": 0.617115457990258,
+    "resonance_omega": 0.413513889567709,
+    "attack": 0.6292449221818408
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.33,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3411039340512758,
+    "larynx_height": 0.6171848110481893,
+    "resonance_omega": 0.4135544909551099,
+    "attack": 0.6292272274534795
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.34,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3429276179842547,
+    "larynx_height": 0.617244307344492,
+    "resonance_omega": 0.4135844067665405,
+    "attack": 0.629214361299571
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.35,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3453410209259393,
+    "larynx_height": 0.6172943204875532,
+    "resonance_omega": 0.4136063780041137,
+    "attack": 0.6292055524259025
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.36,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.34833669874637146,
+    "larynx_height": 0.6173355570194147,
+    "resonance_omega": 0.4136224484769211,
+    "attack": 0.629200146781288
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.37,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.35190419953713237,
+    "larynx_height": 0.6173690436165185,
+    "resonance_omega": 0.41363409440739834,
+    "attack": 0.629197503827958
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.38,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3560299282082137,
+    "larynx_height": 0.6173959683233,
+    "resonance_omega": 0.4136424182264163,
+    "attack": 0.629197174024556
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.39,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.36069746311653417,
+    "larynx_height": 0.6174175578833906,
+    "resonance_omega": 0.4136482226280983,
+    "attack": 0.6291988361097909
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.4,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3658874764879658,
+    "larynx_height": 0.6174348719081257,
+    "resonance_omega": 0.4136520796857956,
+    "attack": 0.6292020021909166
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.41,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.37157761342727863,
+    "larynx_height": 0.6174488951610255,
+    "resonance_omega": 0.41365444240037325,
+    "attack": 0.6292064687597847
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.42,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.37774263903768773,
+    "larynx_height": 0.617460387134092,
+    "resonance_omega": 0.41365571416862873,
+    "attack": 0.6292121370024396
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.43,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.38439559082080454,
+    "larynx_height": 0.6177081301000289,
+    "resonance_omega": 0.41371597576760916,
+    "attack": 0.6291869275163493
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.44,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3914814287866033,
+    "larynx_height": 0.6180568056737997,
+    "resonance_omega": 0.41380125943634805,
+    "attack": 0.6291494998618025
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.45,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.3988893946548254,
+    "larynx_height": 0.6180599756596256,
+    "resonance_omega": 0.41379943700798716,
+    "attack": 0.6291598784620267
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.46,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.40664415259839115,
+    "larynx_height": 0.6180632521992462,
+    "resonance_omega": 0.41379756130272893,
+    "attack": 0.6291708715377703
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.47,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4147075112878066,
+    "larynx_height": 0.6180666826035294,
+    "resonance_omega": 0.41379560866513937,
+    "attack": 0.6291822436198478
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.48,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4230395876497813,
+    "larynx_height": 0.6180702312339709,
+    "resonance_omega": 0.4137935504568863,
+    "attack": 0.6291940379845793
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.49,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4315986933434028,
+    "larynx_height": 0.6180738751075615,
+    "resonance_omega": 0.4137913838584238,
+    "attack": 0.6292063118761675
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.5,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4403420466375213,
+    "larynx_height": 0.6180776008314579,
+    "resonance_omega": 0.41378919452273466,
+    "attack": 0.6292188404172735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.51,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4492260860156747,
+    "larynx_height": 0.6180813997986251,
+    "resonance_omega": 0.4137869348282444,
+    "attack": 0.6292317069143505
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.52,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.45820663157190544,
+    "larynx_height": 0.6180851987657923,
+    "resonance_omega": 0.4137846087097964,
+    "attack": 0.6292447361289077
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.53,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.46723958039983066,
+    "larynx_height": 0.6180889977329596,
+    "resonance_omega": 0.4137822420348697,
+    "attack": 0.6292580017957818
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.54,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.476281078276556,
+    "larynx_height": 0.6180928184542221,
+    "resonance_omega": 0.4137798488780069,
+    "attack": 0.629271416898591
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.55,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4852878299889504,
+    "larynx_height": 0.6180966552719387,
+    "resonance_omega": 0.41377747452352737,
+    "attack": 0.6292848750180255
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.56,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.4942175288413886,
+    "larynx_height": 0.6181004542391059,
+    "resonance_omega": 0.4137750576439882,
+    "attack": 0.6292983663134989
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.57,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5030289885900944,
+    "larynx_height": 0.618104232189526,
+    "resonance_omega": 0.4137726171136524,
+    "attack": 0.6293118234498022
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.58,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5116824580613419,
+    "larynx_height": 0.6181079302559026,
+    "resonance_omega": 0.41377026205312173,
+    "attack": 0.6293252326445496
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.59,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5201398450549379,
+    "larynx_height": 0.6181115100961209,
+    "resonance_omega": 0.413767897961233,
+    "attack": 0.6293384103119108
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.6,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5283647111294512,
+    "larynx_height": 0.6181149919895794,
+    "resonance_omega": 0.41376556342588383,
+    "attack": 0.6293514663028799
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.61,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5363224158164249,
+    "larynx_height": 0.6181184147699588,
+    "resonance_omega": 0.4137632784806902,
+    "attack": 0.6293641676153736
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.62,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5439802546413235,
+    "larynx_height": 0.6181217388615927,
+    "resonance_omega": 0.4137610624172822,
+    "attack": 0.6293765142493922
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.63,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5513075553312623,
+    "larynx_height": 0.6181249051560394,
+    "resonance_omega": 0.41375888568143904,
+    "attack": 0.6293885452890363
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.64,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5582754814438363,
+    "larynx_height": 0.6181279146317924,
+    "resonance_omega": 0.4137567873549426,
+    "attack": 0.6294001855062231
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.65,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5648571896681033,
+    "larynx_height": 0.6181307257561983,
+    "resonance_omega": 0.41375481677984693,
+    "attack": 0.629411154467429
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.66,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5710277546057764,
+    "larynx_height": 0.6181333998497438,
+    "resonance_omega": 0.41375296578039633,
+    "attack": 0.629421532297843
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.67,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5767641579753313,
+    "larynx_height": 0.6181358966040517,
+    "resonance_omega": 0.4137512202913229,
+    "attack": 0.629431318997465
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.68,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5820454259813967,
+    "larynx_height": 0.6181381977059855,
+    "resonance_omega": 0.41374963591518565,
+    "attack": 0.6294404413137493
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.69,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5868523527024592,
+    "larynx_height": 0.6181402804229562,
+    "resonance_omega": 0.413748137753158,
+    "attack": 0.6294487721816321
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.7,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.591167748326839,
+    "larynx_height": 0.6181421679791185,
+    "resonance_omega": 0.413746778463043,
+    "attack": 0.6294563224062811
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.71,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5949762872496551,
+    "larynx_height": 0.618143819082964,
+    "resonance_omega": 0.4137455637627684,
+    "attack": 0.6294629971248152
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.72,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5982644478699526,
+    "larynx_height": 0.6181452337344927,
+    "resonance_omega": 0.41374454729326837,
+    "attack": 0.6294688585063674
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.73,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6010206749186408,
+    "larynx_height": 0.618146429017927,
+    "resonance_omega": 0.4137436910787835,
+    "attack": 0.6294737241893837
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.74,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6032353064795556,
+    "larynx_height": 0.6181474132852444,
+    "resonance_omega": 0.4137429783481165,
+    "attack": 0.6294776949355326
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.75,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6049006925495108,
+    "larynx_height": 0.6181481185798227,
+    "resonance_omega": 0.41374245592056985,
+    "attack": 0.6294806348315697
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.76,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6060109102131467,
+    "larynx_height": 0.6181485874220841,
+    "resonance_omega": 0.41374208944915825,
+    "attack": 0.6294826289183396
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.77,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6065621985207919,
+    "larynx_height": 0.6181488359131201,
+    "resonance_omega": 0.41374190031698427,
+    "attack": 0.6294836449936597
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.78,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6065525426564491,
+    "larynx_height": 0.6181488753543015,
+    "resonance_omega": 0.4137418964517021,
+    "attack": 0.6294836287441712
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.79,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6059820853503569,
+    "larynx_height": 0.6181486192300868,
+    "resonance_omega": 0.41374209948219715,
+    "attack": 0.6294826354663641
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.8,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6048527336450789,
+    "larynx_height": 0.618148113631705,
+    "resonance_omega": 0.413742486362855,
+    "attack": 0.6294805781531313
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.81,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6031684444858287,
+    "larynx_height": 0.618147414217364,
+    "resonance_omega": 0.41374301414661147,
+    "attack": 0.6294775172763136
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.82,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.6009350507062557,
+    "larynx_height": 0.6181463753723555,
+    "resonance_omega": 0.41374372651787905,
+    "attack": 0.6294735990720325
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.83,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5981603341604182,
+    "larynx_height": 0.6181451890483993,
+    "resonance_omega": 0.41374458636809425,
+    "attack": 0.6294687058056949
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.84,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5948540875116489,
+    "larynx_height": 0.6181437518915146,
+    "resonance_omega": 0.4137456539094026,
+    "attack": 0.6294628060263789
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.85,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5910277830657537,
+    "larynx_height": 0.618142061573721,
+    "resonance_omega": 0.41374683967686937,
+    "attack": 0.6294560503942961
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.86,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5866949926793116,
+    "larynx_height": 0.6181402113626302,
+    "resonance_omega": 0.413748171448587,
+    "attack": 0.6294484322872235
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.87,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5818711777406009,
+    "larynx_height": 0.6181380928726704,
+    "resonance_omega": 0.4137496919211994,
+    "attack": 0.6294401411897782
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.88,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5765736537629654,
+    "larynx_height": 0.6181357970434729,
+    "resonance_omega": 0.41375128214279333,
+    "attack": 0.6294309846679497
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.89,
+   "params": {
+    "f0": 391.99543598174927,
+    "tension": 391.99543598174927,
+    "airflow": 0.5708215031643874,
+    "larynx_height": 0.6181333238750378,
+    "resonance_omega": 0.4137530529567688,
+    "attack": 0.6294211844085377
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.9,
+   "params": {
+    "f0": 402.3896397989749,
+    "tension": 402.3896397989749,
+    "airflow": 0.564618091940147,
+    "larynx_height": 0.6181281825257564,
+    "resonance_omega": 0.4137195437801104,
+    "attack": 0.6294160028621769
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.91,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5579545407093778,
+    "larynx_height": 0.6181163418240133,
+    "resonance_omega": 0.41359355837503203,
+    "attack": 0.6294245075031282
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.92,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5509599256467275,
+    "larynx_height": 0.6181133366378654,
+    "resonance_omega": 0.41359578433235655,
+    "attack": 0.6294135109864255
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.93,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5436059873985017,
+    "larynx_height": 0.6181101662810466,
+    "resonance_omega": 0.41359802854253114,
+    "attack": 0.6294021597912476
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.94,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.535921600011873,
+    "larynx_height": 0.6181068776980695,
+    "resonance_omega": 0.41360036142232454,
+    "attack": 0.6293904300720267
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.95,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.527937748145011,
+    "larynx_height": 0.6181034708889339,
+    "resonance_omega": 0.4136027888102373,
+    "attack": 0.629378297510179
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.96,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5196872466196487,
+    "larynx_height": 0.6180999572848583,
+    "resonance_omega": 0.41360530013065344,
+    "attack": 0.6293660009972996
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.97,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5112047082559985,
+    "larynx_height": 0.618096373382268,
+    "resonance_omega": 0.41360777470886145,
+    "attack": 0.629353394547687
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.98,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.5025269399563513,
+    "larynx_height": 0.618092682193172,
+    "resonance_omega": 0.4136103138699751,
+    "attack": 0.6293406917512218
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 1.99,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4936919883768873,
+    "larynx_height": 0.6180889318909968,
+    "resonance_omega": 0.41361292031296754,
+    "attack": 0.6293279675670165
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.0,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4847399156390207,
+    "larynx_height": 0.6180851224757424,
+    "resonance_omega": 0.413615502423464,
+    "attack": 0.6293151460528271
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.01,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4757120175082646,
+    "larynx_height": 0.6180812743520177,
+    "resonance_omega": 0.41361806412935165,
+    "attack": 0.6293023449432467
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.02,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4666509048225332,
+    "larynx_height": 0.6180774753848505,
+    "resonance_omega": 0.41362055241342816,
+    "attack": 0.6292896421467814
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.03,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4575996903081927,
+    "larynx_height": 0.6180736667069444,
+    "resonance_omega": 0.4136231302157697,
+    "attack": 0.629276997614749
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.04,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.4486027183532158,
+    "larynx_height": 0.6180698273108273,
+    "resonance_omega": 0.4136255389821582,
+    "attack": 0.6292646699013676
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.05,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.43970404119099443,
+    "larynx_height": 0.6180660969216953,
+    "resonance_omega": 0.41362796347632647,
+    "attack": 0.6292524788524912
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.06,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.43094803884336746,
+    "larynx_height": 0.6180624166722521,
+    "resonance_omega": 0.41363031988402504,
+    "attack": 0.6292405422027126
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.07,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.42237842344063536,
+    "larynx_height": 0.6180587538780242,
+    "resonance_omega": 0.4136325798845844,
+    "attack": 0.6292289776866244
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.08,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.41403793561721075,
+    "larynx_height": 0.6180552177917796,
+    "resonance_omega": 0.41363483127347134,
+    "attack": 0.6292178521478704
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.09,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.40596824119937447,
+    "larynx_height": 0.6180518343366463,
+    "resonance_omega": 0.413636887390252,
+    "attack": 0.6292069960056015
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.1,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.39820940859687104,
+    "larynx_height": 0.6180484828425503,
+    "resonance_omega": 0.41363896266881534,
+    "attack": 0.6291966127679662
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.11,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3907995916086254,
+    "larynx_height": 0.6180453600562946,
+    "resonance_omega": 0.41364082860072965,
+    "attack": 0.6291867179239176
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.12,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.38377474129343736,
+    "larynx_height": 0.618042399611889,
+    "resonance_omega": 0.4136426537280638,
+    "attack": 0.6291773992132734
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.13,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3771683650379245,
+    "larynx_height": 0.6180395272922063,
+    "resonance_omega": 0.413644364255695,
+    "attack": 0.6291685679130848
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.14,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.37101141797154175,
+    "larynx_height": 0.6180369295165352,
+    "resonance_omega": 0.41364596859588704,
+    "attack": 0.6291603417579444
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.15,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.36533207746319274,
+    "larynx_height": 0.6180344634897132,
+    "resonance_omega": 0.413647350006453,
+    "attack": 0.6291528249597546
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.16,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.36015577543470956,
+    "larynx_height": 0.618032233915208,
+    "resonance_omega": 0.41364861970642314,
+    "attack": 0.6291460044873899
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.17,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.35550506085233907,
+    "larynx_height": 0.6180302345232399,
+    "resonance_omega": 0.4136498208886444,
+    "attack": 0.6291397876853768
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.18,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3513997537699468,
+    "larynx_height": 0.6180284245185033,
+    "resonance_omega": 0.41365086826417063,
+    "attack": 0.6291342922883081
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.19,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.34785690747382875,
+    "larynx_height": 0.6180268985227343,
+    "resonance_omega": 0.41365172030034814,
+    "attack": 0.6291296129179198
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.2,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3448907442893498,
+    "larynx_height": 0.6180255609310658,
+    "resonance_omega": 0.4136524726020439,
+    "attack": 0.6291256429044818
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.21,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3425130484624103,
+    "larynx_height": 0.6180245189047932,
+    "resonance_omega": 0.4136530312245842,
+    "attack": 0.6291224033945888
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.22,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.34073310022241715,
+    "larynx_height": 0.6180237724439166,
+    "resonance_omega": 0.4136535130910147,
+    "attack": 0.6291200895304996
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.23,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33955758738395336,
+    "larynx_height": 0.61802331195827,
+    "resonance_omega": 0.41365375052646264,
+    "attack": 0.629118494613527
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.24,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389851889596007,
+    "larynx_height": 0.6180230333611612,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291177181810625
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.25,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.26,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.27,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.28,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.29,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.3,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.31,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.32,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.33,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.34,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.35,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.36,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.37,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.38,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.39,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.3389139473438263,
+    "larynx_height": 0.6180229783058167,
+    "resonance_omega": 0.4136539697647095,
+    "attack": 0.6291176080703735
+   },
+   "control_confidence": 1.0
+  },
+  {
+   "t": 2.4,
+   "params": {
+    "f0": 440.0,
+    "tension": 440.0,
+    "airflow": 0.33891366239346427,
+    "larynx_height": 0.6174908384389743,
+    "resonance_omega": 0.414113348605132,
+    "attack": 0.6291172602088927
+   },
+   "control_confidence": 1.0
+  }
+ ]
+}

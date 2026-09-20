@@ -1,0 +1,58 @@
+{
+ "suite": "ENG-SYS-01 engine-level L2+L3 SynthesizerVoice (integration experiment)",
+ "ok": true,
+ "date": "2026-09-19 22:04:21",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "gates": {
+    "functional": true,
+    "rtf_le_1": true,
+    "zero_alloc": true,
+    "a17": true,
+    "f0_sanity": true,
+    "a17_cross_process": true
+   },
+   "in_process_a17": true,
+   "cross_process_hash16": "7a4d986ba5d58b1e",
+   "rtf_total": 0.6716,
+   "rtf_l3_only": 0.0042,
+   "rtf_l2_only": 0.667,
+   "alloc_delta": 0,
+   "f0_est_hz": 199.959,
+   "max_abs": 3.1403,
+   "tail_growth_worst": 1.0063,
+   "peak_working_set_mb": 271.6,
+   "elapsed_s": 38.1
+  },
+  {
+   "build": "fast",
+   "ok": true,
+   "gates": {
+    "functional": true,
+    "rtf_le_1": true,
+    "zero_alloc": true,
+    "a17": true,
+    "f0_sanity": true,
+    "a17_cross_process": true
+   },
+   "in_process_a17": true,
+   "cross_process_hash16": "5d2c49227401b0df",
+   "rtf_total": 0.6526,
+   "rtf_l3_only": 0.0035,
+   "rtf_l2_only": 0.6488,
+   "alloc_delta": 0,
+   "f0_est_hz": 199.959,
+   "max_abs": 3.1403,
+   "tail_growth_worst": 1.0063,
+   "peak_working_set_mb": 270.5,
+   "elapsed_s": 38.5
+  }
+ ],
+ "metrics": {
+  "parity_rtf": 0.6716,
+  "fast_rtf": 0.6526
+ },
+ "notes": "Unified memory structure (voice_engine.h): L2 (KAN-lineage bio-inversion -> Zbio; flow-M6 encoder + 8-step Euler) + L3 (direct 6D map -> B-spline tract -> KL lattice w/ damping) in ONE prepare()-allocated structure; processBlock = map->source->lattice->16k -> bio->enc->8x vel->A12 mix (y_final = y_dsp + alpha*dy, alpha 0.1002 from the export lineage). Rosenberg deterministic stand-in source (torch LF oscillator unported, f0 from control, OQ from airflow); x0 from engine-side splitmix64+Box-Muller (A17 within-engine contract). Block = 1 s fixed (fixed ONNX shapes; IoBinding with preallocated in/out tensors). L3/L2 RTF split matches the plan expectation (L3 ~0.006 vs earlier 0.0035 gate = source-gen + per-call resample added)."
+}

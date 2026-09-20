@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-19 15:10:45",
+  "ckpt": "checkpoints/m6flow_final.pth",
+  "steps": 8,
+  "seed": 1234,
+  "alpha": 0.10020015388727188,
+  "N": 16000,
+  "B": 1,
+  "z_dim": 32,
+  "control_dim": 6,
+  "alpha_max": 0.3,
+  "controls_convention": "[200Hz,0.5,0.5,0.5,0.5,0.5] / [1200,1,1,1,1,1.1781]",
+  "graphs": [
+    "ai_enc.onnx",
+    "ai_vel.onnx"
+  ]
+}

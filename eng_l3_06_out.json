@@ -1,0 +1,147 @@
+{
+ "suite": "ENG-L3-06 C++ stability guards + A6 60s sweep",
+ "ok": true,
+ "date": "2026-09-19 14:46:45",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "gates": {
+    "squash_bounded": true,
+    "nan_guard": true,
+    "limiter": true,
+    "sweep_60s": true
+   },
+   "total_s": 59.99998,
+   "probes": [
+    {
+     "label": "alt-extreme-impulse",
+     "cpp_growth": 1.0,
+     "py_growth": 0.9999996617160312,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 0.04197944,
+     "ok": true
+    },
+    {
+     "label": "a-noise-1e-3",
+     "cpp_growth": 0.996839,
+     "py_growth": 0.996839253754516,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 332.9808,
+     "ok": true
+    },
+    {
+     "label": "u-driven-700Hz",
+     "cpp_growth": 1.033633,
+     "py_growth": 1.0336330158961642,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 85.42771,
+     "ok": true
+    },
+    {
+     "label": "occluded-60Hz",
+     "cpp_growth": 0.993248,
+     "py_growth": 0.9932481156195658,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 146.4909,
+     "ok": true
+    },
+    {
+     "label": "uniform-wide-nasal",
+     "cpp_growth": 1.020716,
+     "py_growth": 1.0207164406514286,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 57.24371,
+     "ok": true
+    },
+    {
+     "label": "closed-velum-alt-damp",
+     "cpp_growth": 0.947711,
+     "py_growth": 0.947710582689995,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 0.776466,
+     "ok": true
+    }
+   ],
+   "elapsed_s": 1.6
+  },
+  {
+   "build": "fast",
+   "ok": true,
+   "gates": {
+    "squash_bounded": true,
+    "nan_guard": true,
+    "limiter": true,
+    "sweep_60s": true
+   },
+   "total_s": 59.99998,
+   "probes": [
+    {
+     "label": "alt-extreme-impulse",
+     "cpp_growth": 1.0,
+     "py_growth": 0.9999996617160312,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 0.04197944,
+     "ok": true
+    },
+    {
+     "label": "a-noise-1e-3",
+     "cpp_growth": 0.996839,
+     "py_growth": 0.996839253754516,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 332.9808,
+     "ok": true
+    },
+    {
+     "label": "u-driven-700Hz",
+     "cpp_growth": 1.033633,
+     "py_growth": 1.0336330158961642,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 85.42771,
+     "ok": true
+    },
+    {
+     "label": "occluded-60Hz",
+     "cpp_growth": 0.993248,
+     "py_growth": 0.9932481156195658,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 146.4909,
+     "ok": true
+    },
+    {
+     "label": "uniform-wide-nasal",
+     "cpp_growth": 1.020716,
+     "py_growth": 1.0207164406514286,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 57.24371,
+     "ok": true
+    },
+    {
+     "label": "closed-velum-alt-damp",
+     "cpp_growth": 0.947711,
+     "py_growth": 0.947710582689995,
+     "finite": true,
+     "nan_count": 0,
+     "max_abs": 0.776466,
+     "ok": true
+    }
+   ],
+   "elapsed_s": 1.1
+  }
+ ],
+ "metrics": {
+  "total_s": 59.99998
+ },
+ "notes": "probe battery = exact A6 construction (exported deterministic sources); C++ renders in double (Python float32) \u2014 stability properties are the gate (D1); guards are branch-only/zero-alloc (D4)"
+}

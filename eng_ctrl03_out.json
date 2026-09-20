@@ -1,0 +1,146 @@
+{
+ "suite": "ENG-CTRL-03 C++ monotonicity protocol gates",
+ "ok": true,
+ "date": "2026-09-19 14:50:52",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "axes": {
+    "axis0": {
+     "rho_cpp": 0.9733285267845753,
+     "rho_py": 1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis1": {
+     "rho_cpp": 0.9977418111939136,
+     "rho_py": 1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis2": {
+     "rho_cpp": 0,
+     "rho_py": 0.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis3": {
+     "rho_cpp": -1,
+     "rho_py": -1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis4": {
+     "rho_cpp": -1,
+     "rho_py": -1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis5": {
+     "rho_cpp": 0,
+     "rho_py": 0.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    }
+   },
+   "gates": {
+    "B3_axis0": true,
+    "B3_axis1": true,
+    "B3_axis2": true,
+    "B3_axis3": true,
+    "B3_axis4": true,
+    "B3_axis5": true
+   },
+   "elapsed_s": 79.7
+  },
+  {
+   "build": "fast",
+   "ok": true,
+   "axes": {
+    "axis0": {
+     "rho_cpp": 0.9733285267845753,
+     "rho_py": 1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis1": {
+     "rho_cpp": 0.9977418111939136,
+     "rho_py": 1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis2": {
+     "rho_cpp": 0,
+     "rho_py": 0.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis3": {
+     "rho_cpp": -1,
+     "rho_py": -1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis4": {
+     "rho_cpp": -1,
+     "rho_py": -1.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    },
+    "axis5": {
+     "rho_cpp": 0,
+     "rho_py": 0.0,
+     "flips_cpp": 0,
+     "flips_py": 0.0,
+     "pass_match": true,
+     "ok": true
+    }
+   },
+   "gates": {
+    "B3_axis0": true,
+    "B3_axis1": true,
+    "B3_axis2": true,
+    "B3_axis3": true,
+    "B3_axis4": true,
+    "B3_axis5": true
+   },
+   "elapsed_s": 67.9
+  }
+ ],
+ "metrics": {
+  "B3_axis0_rho": 0.9733285267845753,
+  "B3_axis1_rho": 0.9977418111939136,
+  "B3_axis2_rho": 0,
+  "B3_axis3_rho": -1,
+  "B3_axis4_rho": -1,
+  "B3_axis5_rho": 0
+ },
+ "tolerances": {
+  "rho": 0.05,
+  "flips": 0.05
+ },
+ "notes": "20-step pre-decoupled sweeps x 6 dims; omega via 0.8 s rendered centroid (D2); forbidden axes bit-identical in-engine; cross-talk matrix in raw JSON"
+}

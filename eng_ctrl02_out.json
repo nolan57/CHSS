@@ -1,0 +1,97 @@
+{
+ "suite": "ENG-CTRL-02 C++ direct 6D single-owner map gates",
+ "ok": true,
+ "date": "2026-09-19 14:48:05",
+ "results": [
+  {
+   "build": "parity",
+   "ok": true,
+   "gates": {
+    "G1_forbidden_zero": true,
+    "G1_geometry_identical": true,
+    "G2a_f0_F1": true,
+    "G2b_tension_F2": true,
+    "G2c_larynx_centroid": true,
+    "G2d_omega_rendered": true,
+    "G3_e2e_finite": true
+   },
+   "cross_engine": {
+    "G2a_f0_F1_pearson": {
+     "cpp": 0.9819805060619656,
+     "py": 0.9819805060619657,
+     "abs_diff": 1.1102230246251565e-16,
+     "within_tol": true
+    },
+    "G2b_tension_F2_pearson": {
+     "cpp": 0.990065191623935,
+     "py": 0.9900651916239347,
+     "abs_diff": 3.3306690738754696e-16,
+     "within_tol": true
+    },
+    "G2c_larynx_centroid_pearson": {
+     "cpp": -0.9999609047072446,
+     "py": -0.9999610441938247,
+     "abs_diff": 1.3948658006412984e-07,
+     "within_tol": true
+    },
+    "G2d_omega_rendered_centroid_pearson": {
+     "cpp": -0.9999315837775735,
+     "py": -0.9999321847372569,
+     "abs_diff": 6.009596833500552e-07,
+     "within_tol": true
+    }
+   },
+   "elapsed_s": 14.0
+  },
+  {
+   "build": "fast",
+   "ok": true,
+   "gates": {
+    "G1_forbidden_zero": true,
+    "G1_geometry_identical": true,
+    "G2a_f0_F1": true,
+    "G2b_tension_F2": true,
+    "G2c_larynx_centroid": true,
+    "G2d_omega_rendered": true,
+    "G3_e2e_finite": true
+   },
+   "cross_engine": {
+    "G2a_f0_F1_pearson": {
+     "cpp": 0.9819805060619656,
+     "py": 0.9819805060619657,
+     "abs_diff": 1.1102230246251565e-16,
+     "within_tol": true
+    },
+    "G2b_tension_F2_pearson": {
+     "cpp": 0.9900651916239348,
+     "py": 0.9900651916239347,
+     "abs_diff": 1.1102230246251565e-16,
+     "within_tol": true
+    },
+    "G2c_larynx_centroid_pearson": {
+     "cpp": -0.9999609047072423,
+     "py": -0.9999610441938247,
+     "abs_diff": 1.394865823955982e-07,
+     "within_tol": true
+    },
+    "G2d_omega_rendered_centroid_pearson": {
+     "cpp": -0.9999315837775725,
+     "py": -0.9999321847372569,
+     "abs_diff": 6.00959684349256e-07,
+     "within_tol": true
+    }
+   },
+   "elapsed_s": 11.6
+  }
+ ],
+ "metrics": {
+  "G2a_f0_F1_pearson": 0.9819805060619656,
+  "G2b_tension_F2_pearson": 0.9900651916239348,
+  "G2c_larynx_centroid_pearson": -0.9999609047072423,
+  "G2d_omega_rendered_centroid_pearson": -0.9999315837775725
+ },
+ "tolerances": {
+  "per_axis_corr": 0.05
+ },
+ "notes": "D2 observables (f0->fd F1, tension->fd F2, larynx->fd centroid, omega->RENDERED centroid 0.8 s window); forbidden columns exact-zero in-engine"
+}

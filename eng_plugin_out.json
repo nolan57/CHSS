@@ -1,0 +1,24 @@
+{
+ "suite": "ENG-SYS-04 plugin wrapper (VST3) host gates",
+ "ok": true,
+ "date": "2026-09-19 22:04:28",
+ "results": [
+  {
+   "gates": {
+    "H1_param_mapping": true,
+    "H2_finite_render": true,
+    "H3_zero_alloc": true,
+    "H4_state_roundtrip": true
+   },
+   "param_mapping_f0_at_half": 200.0,
+   "peak": 3.1196,
+   "alloc_delta": 0,
+   "repeatable": true
+  }
+ ],
+ "metrics": {
+  "host_gates_passed": 4,
+  "host_gates_total": 4
+ },
+ "notes": "JUCE 8.0.8 (source via gh-proxy) + CMake/Ninja + MSVC; AudioProcessor wraps the proven SynthesizerVoice: APVTS 6 params -> 6D domain; engine timeline = fixed 1 s windows @16 kHz rendered on demand into a host-rate output FIFO (parameters sampled once per window \u2014 experiment-level ZOH latency documented); state = APVTS ValueTree. Host gates: H1 parameter mapping (f0 0.5 -> 200.000 Hz), H2 finite render under automation (2 s, peak 3.12), H3 steady-state zero heap allocation, H4 state round trip byte-exact. VST3 artefact: cpp/plugin/build/DssVoice_artefacts/Release/VST3/DSS Voice.vst3. DAW-side manual validation and AU format deferred (no DAW in this environment); window renders on the audio thread under underrun = experiment-level behaviour, worker+lock-free handoff listed as production follow-up."
+}

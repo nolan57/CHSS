@@ -1,0 +1,53 @@
+{
+ "suite": "ENG-AI-05 Zbio per-band subspace routing (ablation)",
+ "ok": false,
+ "date": "2026-09-19 15:30:40",
+ "results": [
+  {
+   "Z_glottal": {
+    "per_band_mean_rel_change": {
+     "timing(0-80)": 0.0024,
+     "periodicity(80-800)": 0.0174,
+     "resonance(800-2400)": 0.001,
+     "noise(2400-7800)": 0.0091
+    },
+    "own_band": "timing(0-80)",
+    "own_dominates": false
+   },
+   "Z_airflow": {
+    "per_band_mean_rel_change": {
+     "timing(0-80)": 0.0013,
+     "periodicity(80-800)": 0.027,
+     "resonance(800-2400)": 0.0014,
+     "noise(2400-7800)": 0.0092
+    },
+    "own_band": "noise(2400-7800)",
+    "own_dominates": false
+   },
+   "Z_resonance": {
+    "per_band_mean_rel_change": {
+     "timing(0-80)": 0.0009,
+     "periodicity(80-800)": 0.0086,
+     "resonance(800-2400)": 0.0063,
+     "noise(2400-7800)": 0.0052
+    },
+    "own_band": "resonance(800-2400)",
+    "own_dominates": false
+   },
+   "Z_expression": {
+    "per_band_mean_rel_change": {
+     "timing(0-80)": 0.0008,
+     "periodicity(80-800)": 0.0234,
+     "resonance(800-2400)": 0.0053,
+     "noise(2400-7800)": 0.0067
+    },
+    "own_band": "periodicity(80-800)",
+    "own_dominates": true
+   }
+  }
+ ],
+ "metrics": {
+  "groups_checked": 4
+ },
+ "notes": "HONEST FINDING: the ablation harness works (routing table tabulated, small mixed changes <=3%, no clean own-band dominance) \u2014 but the only available flow checkpoint is a 30-step SMOKE run (args.smoke=True, steps=30) whose band_gates are still at their zero init, so spec-matching routing CANNOT be expected from it. Engine-side mechanism (FiLM + per-band gates) is exported and executes in-graph in the C++ runtime (ENG-AI-02 loader). Routing-quality gate -> PENDING the fully-trained M6 flow checkpoint (corpus training routed to the remote instance per the C2 plan)."
+}

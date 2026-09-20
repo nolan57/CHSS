@@ -1,0 +1,83 @@
+{
+ "suite": "ENG-CTRL-05 audio demos \u2014 one per accepted input format",
+ "date": "2026-09-20 07:03:21",
+ "demos": [
+  {
+   "input_format": "OpenCPOP annotation JSON (real transcribed score)",
+   "source": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data02_out\\ann\\acesinger_10_2044001628.json",
+   "ir_notes": 15,
+   "ir_syllables": 15,
+   "stream_json": "D:\\Docs\\SS\\DSS_project\\audio_demos\\acesinger_10_2044001628.stream.json",
+   "frames_bin": "D:\\Docs\\SS\\DSS_project\\audio_demos\\acesinger_10_2044001628.frames.bin",
+   "wav": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo1_opencpop.wav",
+   "duration_s": 5.0,
+   "s4_gates": {
+    "functional": true,
+    "a17": true,
+    "zero_alloc": true,
+    "rtf_le_1": true
+   },
+   "rtf": 0.6404,
+   "f0_probe": {
+    "t": "0.40-0.70 s (note midi 62 = 293.66 Hz)",
+    "hz": 293.66
+   }
+  },
+  {
+   "input_format": "MIDI file + Chinese lyrics (mido + pypinyin)",
+   "source": {
+    "midi": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo2.mid",
+    "lyrics": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo2_lyrics.txt"
+   },
+   "ir_notes": 8,
+   "ir_syllables": 8,
+   "syllables_pinyin": [
+    "yue",
+    "guang",
+    "zhao",
+    "zai",
+    "hai",
+    "mian",
+    "shang",
+    ""
+   ],
+   "stream_json": "D:\\Docs\\SS\\DSS_project\\audio_demos\\score.stream.json",
+   "frames_bin": "D:\\Docs\\SS\\DSS_project\\audio_demos\\score.frames.bin",
+   "wav": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo2_midi_lyrics.wav",
+   "duration_s": 4.0,
+   "s4_gates": {
+    "functional": true,
+    "a17": true,
+    "zero_alloc": true,
+    "rtf_le_1": true
+   },
+   "rtf": 0.6824,
+   "f0_probe": {
+    "t": "0.05-0.35 s (note midi 60 = 261.63 Hz)",
+    "hz": 261.65
+   }
+  },
+  {
+   "input_format": "programmatic Score IR (melisma + breath + glide)",
+   "source": "synthetic (score_render_demos.py demo 3)",
+   "ir_notes": 5,
+   "ir_syllables": 4,
+   "stream_json": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo3.stream.json",
+   "frames_bin": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo3.frames.bin",
+   "wav": "D:\\Docs\\SS\\DSS_project\\audio_demos\\demo3_ir_programmatic.wav",
+   "duration_s": 3.0,
+   "s4_gates": {
+    "functional": true,
+    "a17": true,
+    "zero_alloc": true,
+    "rtf_le_1": true
+   },
+   "rtf": 0.6606,
+   "f0_probe": {
+    "C4_0.20-0.55s": 261.77,
+    "C5_slurred_1.95-2.25s": 523.56
+   }
+  }
+ ],
+ "notes": "renders are the ENGINE output with the 30-step smoke flow checkpoint (robotic timbre expected \u2014 quality gates unlock with full M6 training); WAV = 16 kHz mono 16-bit PCM, peak-normalized 0.9"
+}

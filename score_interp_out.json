@@ -1,0 +1,27 @@
+{
+ "suite": "Score-interpreter verification (S1-S3)",
+ "ok": true,
+ "date": "2026-09-20 00:03:46",
+ "gates": {
+  "S1_contract": true,
+  "S2_score_fidelity": true,
+  "S3_causal_integrity": true
+ },
+ "identity_corr": [
+  0.9999062475963649,
+  0.9998164191231238,
+  0.9999852741495807,
+  1.0,
+  0.9965660864168613
+ ],
+ "p2_04_detail": [
+  "axis0 drift_max=0.0046",
+  "axis1 f0_jit=0.012c drift_max=0.0014",
+  "axis2 f0_jit=0.005c drift_max=0.0006",
+  "axis3 f0_jit=0.005c drift_max=0.0015",
+  "axis4 f0_jit=0.002c drift_max=0.0018",
+  "axis5 f0_jit=0.013c drift_max=0.0019"
+ ],
+ "worst_note_cents": 0.0,
+ "notes": "draft 6D = rule-based expression v1 (deterministic); refined = frozen M3.2 CGA (adapter_causal_s3_final); exports = M3.3 schema v1.0 JSON + DSS1 flat frames for the C++ streamrender path; P2-04 closed = canonical 21-point decouple protocol on the CGA checkpoint"
+}

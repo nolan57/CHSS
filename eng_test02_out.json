@@ -1,0 +1,28 @@
+{
+ "suite": "ENG-TEST-02 determinism (A17 within-engine, C++ renders)",
+ "ok": true,
+ "date": "2026-09-19 14:50:53",
+ "results": [
+  {
+   "build": "parity",
+   "n_runs": 5,
+   "n_processes": 5,
+   "sha256_identical": true,
+   "sha256": "00f9e29dffe27f37a0ff7b2a41747f7b5ab328dec8b4a37ac95c1034b8bc88ba",
+   "elapsed_s": 0.2
+  },
+  {
+   "build": "fast",
+   "n_runs": 5,
+   "n_processes": 5,
+   "sha256_identical": true,
+   "sha256": "ebccd947aa977bd278573aabc349bbde766de876dfd5698de4afc6c6986e32f9",
+   "elapsed_s": 0.2
+  }
+ ],
+ "metrics": {
+  "runs_per_build": 5,
+  "cross_process": true
+ },
+ "notes": "fixed script (B1 head, tension=0.7, 1 s voiced, damping, oral) rendered by 5 independent process invocations per build; failure = blocking defect"
+}

@@ -1,0 +1,17 @@
+{
+ "suite": "ENG-AI-04 bio-inversion (BioLatentVAE v2 enc) ONNX gates",
+ "ok": true,
+ "date": "2026-09-19 15:28:50",
+ "results": [
+  {
+   "worst_rel_err_100_seeds": 4.933581294608302e-07,
+   "tol": 0.001,
+   "feature_preproc_bit_exact": true,
+   "graph": "cpp/ai_bio_enc.onnx"
+  }
+ ],
+ "metrics": {
+  "worst_rel": 4.933581294608302e-07
+ },
+ "notes": "mean path only (deterministic); sampling head excluded by design (A17-style seed contract stays engine-side); C++ execution path = the ENG-AI-02 dynamic ORT loader (proven on ai_enc/ai_vel); KAN-operator lineage: V4.2-A1 gates (bitwise forward, gradients) certified in verify_kan_a1*.py"
+}

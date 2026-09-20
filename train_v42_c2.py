@@ -58,17 +58,26 @@ def load_graph(m6_ckpt, m5_state):
     jg = JointGraphV42()
     from bio_latent.bio_vae import BioLatentVAE
     m5 = BioLatentVAE()
+    loaded = False
     if m5_state and Path(m5_state).exists():
-        m5.load_state_dict(torch.load(m5_state, map_location="cpu",
-                                      weights_only=False))
-    else:
+        raw = torch.load(m5_state, map_location="cpu", weights_only=False)
+        sd = raw["model"] if isinstance(raw, dict) and "model" in raw else raw
+        try:
+            m5.load_state_dict(sd)
+            loaded = True
+        except RuntimeError as exc:
+            print(f"[c2] M5 state mismatch from {m5_state}: {str(exc)[:90]}",
+                  flush=True)
+    if not loaded:
         try:
             from train_m6 import load_m5
             m5 = load_m5()
+            loaded = True
+            print("[c2] M5 loaded via train_m6.load_m5", flush=True)
         except Exception as exc:                            # noqa: BLE001
-            print(f"[c2] WARN default M5 load failed ({exc}); fresh init",
+            print(f"[c2] WARN M5 load failed ({exc}); fresh init",
                   flush=True)
-    jg.m5 = m5.to(DEV)
+    jg.m5 = m5   # stays CPU for the data pass; graph .to(DEV) happens after item build
     if m6_ckpt and Path(m6_ckpt).exists():
         ck = torch.load(m6_ckpt, map_location="cpu", weights_only=False)
         jg.m6.load_state_dict(ck.get("model", ck))
@@ -99,7 +108,8 @@ def render_dsp_n(jg, refined, n16):
     c_rep = refined.mean(dim=1)
     areas, damping = jg.tract(c_rep)
     f0 = c_rep[:, 0]
-    jg.glottal.noise_generator = torch.Generator().manual_seed(123)
+    jg.glottal.noise_generator = torch.Generator(
+        device=DEV.type if DEV.type != "cpu" else None).manual_seed(123)
     u_g = jg.glottal(f0, c_rep[:, 1], c_rep[:, 2], omega=c_rep[:, 4],
                      larynx_r=c_rep[:, 3], attack=c_rep[:, 5], n_samples=n16)
     u_lat = lf_to_lattice(u_g, jg.wg.sample_rate,
@@ -169,7 +179,10 @@ def main():
     print(f"[c2s1] device={DEV} steps={args.steps} batch={args.batch}",
           flush=True)
 
-    jg = load_graph(args.m6_ckpt, args.m5_state).to(DEV)
+    # NOTE: load and keep the graph on CPU until the item build is done —
+    # build_flow_items computes zbio with the M5 and all data-pipeline
+    # tensors are CPU-side (B1 convention: data pass on CPU M5)
+    jg = load_graph(args.m6_ckpt, args.m5_state)
     keep, n_train = set_stage1(jg)
     print(f"[c2s1] trainable groups {keep}: {n_train:,} params", flush=True)
 
@@ -184,7 +197,15 @@ def main():
         import pickle
         with open(args.cache_pairs, "rb") as f:
             items = pickle.load(f)["items"]
-        print(f"[c2s1] {len(items)} cached items", flush=True)
+        # staleness guard: a cache built for a smaller --pairs (e.g. the
+        # 8-item smoke) must not silently serve a full run
+        need = max(1, args.pairs // (2 if args.mode == "both" else 1))
+        if len(items) < need:
+            print(f"[c2s1] cached items {len(items)} < needed {need} "
+                  f"(--pairs {args.pairs}) — rebuilding", flush=True)
+            items = []
+        else:
+            print(f"[c2s1] {len(items)} cached items", flush=True)
     if not items:
         lim = max(1, args.pairs // (2 if args.mode == "both" else 1))
         for mode in ("opensinger", "opencpop"):
@@ -198,6 +219,15 @@ def main():
     bio = BioBatcher(BIO_NPZ, DEV) if BIO_NPZ.exists() else None
     if bio is None:
         print("[c2s1] WARN EGG corpus missing — L_bio disabled", flush=True)
+
+    jg = jg.to(DEV)          # move AFTER the CPU-side data pass
+    # plain (non-parameter, non-buffer) tensor attrs don't move with .to():
+    # sweep them so frozen-L3 tensors (e.g. DirectControlMap.cp_base) land
+    # on device too
+    for mod in jg.modules():
+        for n, v in list(mod.__dict__.items()):
+            if isinstance(v, torch.Tensor) and v.is_floating_point():
+                mod.__dict__[n] = v.to(DEV)
 
     opt = torch.optim.Adam(
         [p for g, ps in jg.trainable_groups().items() if g in keep
@@ -251,10 +281,10 @@ def main():
         ema = 0.98 * (ema or float(total.detach())) \
             + 0.02 * float(total.detach())
         if step % 10 == 0:
-            log.append({"step": step, "fm": float(l["fm"]),
-                        "band": float(l["band"]), "phys": float(l["phys"]),
-                        "bio": float(l_bio), "acou": float(l_acou),
-                        "alpha": float(jg.m6._alpha())})
+            log.append({"step": step, "fm": float(l["fm"].detach()),
+                        "band": float(l["band"].detach()), "phys": float(l["phys"].detach()),
+                        "bio": float(l_bio.detach()), "acou": float(l_acou.detach()),
+                        "alpha": float(jg.m6._alpha().detach())})
         if step % 500 == 0:
             print(f"[c2s1] {step} fm {float(l['fm']):.3f} bio "
                   f"{float(l_bio):.4f} alpha {float(jg.m6._alpha()):.3f} "

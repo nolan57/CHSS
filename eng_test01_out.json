@@ -1,0 +1,34 @@
+{
+ "suite": "ENG-TEST-01 cross-validation (C++ vs pinned Python ref)",
+ "ok": true,
+ "date": "2026-09-19 14:54:01",
+ "gates": {
+  "T1_golden_vectors_bit_exact": true,
+  "T2_cross_render_envelope_lsd": true,
+  "T3_f0_residual_autocorr": 1.0
+ },
+ "results": [
+  {
+   "id": "T1",
+   "ok": true,
+   "sha": "59f485766fea4e99",
+   "note": "parity build vs committed gv_parity.bin"
+  },
+  {
+   "id": "T2",
+   "ok": true,
+   "lsd_db": 0.001248861265418724,
+   "note": "C++ double chain vs Python float32 chain, [80,4000] Hz, tolerance 0.5 dB"
+  },
+  {
+   "id": "T3",
+   "ok": 1.0,
+   "f0_cpp": 203.032024658515,
+   "f0_py": 203.0321080448157,
+   "cents_cross_engine": 0.000711026615385234,
+   "cents_vs_drive_estimator_bias": 26.04876553538218,
+   "note": "autocorr+parabolic; gate = cross-engine |d|<=2 ct; absolute bias vs drive documented, identical in both engines"
+  }
+ ],
+ "notes": "golden vectors sample-exact (parity); cross-engine behavioral gates (D1); Catch2 pinned runner deferred to CI (github unreachable in this environment)"
+}

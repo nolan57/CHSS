@@ -116,9 +116,13 @@ class TractWaveguideFull {
   void set_nasal(int on) { nasal_on_ = on; }
 
   // areas B x 44, nasal B x 28 (m^2), source B x S (m^3/s at lattice rate)
+  // s_count: process only the first s_count samples (<= n_samples); state
+  // persists — added for the ENG-CTRL-04 streaming engine, behavior-identical
+  // to the full call when defaulted.
   void process(const double* areas, const double* nasal, const double* src,
-               double* out) {
+               double* out, int s_count = -1) {
     const int N = kWgNSeg, J = N - 1, NN = kNasalSeg, JN = NN - 1;
+    const int S = s_count < 0 ? S_ : s_count;
     for (int i = 0; i < B_; ++i) {
       const double* a = areas + i * N;
       for (int j = 0; j < J; ++j) {
@@ -139,7 +143,7 @@ class TractWaveguideFull {
         }
       }
     }
-    for (int t = 0; t < S_; ++t) {
+    for (int t = 0; t < S; ++t) {
       for (int i = 0; i < B_; ++i) {
         double* f = &f_[i * N]; double* b = &b_[i * N];
         const double* r = &r_[i * J]; const double* tf = &tf_[i * J];
@@ -181,14 +185,14 @@ class TractWaveguideFull {
           for (int j = 0; j < JN; ++j) bn[j] = bn_left[j] * lossn_[i * NN + j];
           bn[NN - 1] = bn_last * lossn_[i * NN + NN - 1];
         }
-        f_new[0] = rg_[i] * b[0] + gk_[i] * src[i * S_ + t];
+        f_new[0] = rg_[i] * b[0] + gk_[i] * src[i * S + t];
         b_new[N - 1] = kWgRLip * f[N - 1];
         for (int j = 0; j < N; ++j) { f[j] = f_new[j] * loss[j];
                                       b[j] = b_new[j] * loss[j]; }
         double rad = (1.0 + kWgRLip) * f[N - 1];
         if (nasal && nasal_on_)
           rad += (1.0 + kNostril) * fn_[i * NN + NN - 1];
-        out[i * S_ + t] = rad;
+        out[i * S + t] = rad;
       }
     }
   }

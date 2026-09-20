@@ -1,0 +1,59 @@
+{
+ "suite": "ENG-TEST-03 evidence machine-diff (Phase-1 exit gate)",
+ "ok": true,
+ "date": "2026-09-19 14:54:59",
+ "checks": [
+  {
+   "gate": "ENG-L3-06:sweep_60s_total_s>=59.99",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-L3-06:probe_growth<4_all",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-L3-07:fdtd_gates_all_pass",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-L3-07:numeric_match_vs_python",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-01:suite_ok",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-01:leak_both_lt_5c",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-01:corr_within_tol",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-02:suite_ok",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-03:suite_ok",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "gate": "ENG-CTRL-03:all_axis_verdicts_match",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "failed_gates": [],
+ "notes": "any gate regression fails with the offending gate named (same flow as the Python binary gates); thresholds identical to the Python evidence gates + documented cross-engine tolerances"
+}

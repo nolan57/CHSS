@@ -1,0 +1,22 @@
+{
+ "suite": "ENG-AI-01 Flow-M6 ONNX export gates",
+ "ok": true,
+ "date": "2026-09-19 15:11:30",
+ "results": [
+  {
+   "rel_err_dy": 4.583018361910371e-08,
+   "rel_err_y_final": 5.6168654479955285e-08,
+   "tol": 0.001,
+   "steps": 8,
+   "alpha": 0.10020015388727188,
+   "cpu_rtf_python_ort": 0.5952782000022125,
+   "quantization_required": true
+  }
+ ],
+ "metrics": {
+  "rel_err_dy": 4.583018361910371e-08,
+  "rtf": 0.5952782000022125,
+  "alpha": 0.10020015388727188
+ },
+ "notes": "x0 draw stays outside the graph (A17 within-engine contract; ONNX has no seeded RNG); graphs = encoder context + velocity field (fp32, opset 17); TracerWarning on _pool_cond shape check is shape-static (fixed N)"
+}
