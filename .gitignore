@@ -54,3 +54,31 @@ tmp_a3b_quick.json
 tmp_a4_invert_out.json
 tmp_a4_smoke_out.json
 tmp_b1_smoke.json
+
+# C++ build outputs, vendored SDKs and large bench/probe buffers — regeneratable,
+# NOT evidence (the source, gate JSONs and small assets ARE committed).
+cpp/*.obj
+cpp/*.exe
+cpp/*.ilk
+cpp/*.pdb
+cpp/*.dll
+cpp/ort_inc/
+cpp/ort_win64.zip
+cpp/third_party/
+cpp/plugin/build/
+cpp/a6_probes.bin
+cpp/ai_gate_in.bin
+cpp/bm.bin
+cpp/bm_input.bin
+cpp/bm_out.bin
+cpp/_dbg_*
+cpp/dbg_*
+
+# Oversize checkpoints (> 1 MB policy cap) — registered in the artifact index.
+# The training evidence (v41b1_full.log / v41_ctrl_full.log / *_train_log.json) is committed.
+checkpoints/v41b1_final.pth
+checkpoints/v41_ctrl_final.pth
+v42c2s1_ckpt.pt
+
+# Transient scratch (regeneratable)
+tmp_*.pkl

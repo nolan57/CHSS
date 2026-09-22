@@ -1,0 +1,720 @@
+{
+  "version": "1.0",
+  "component": "V4.2-B-b-04",
+  "run_info": {
+    "script": "verify_b_b04.py",
+    "f0_hz": 200.0,
+    "frames": 26,
+    "frame_ms": 10,
+    "fps": 100,
+    "l3_family": "TractWaveguide closed-glottis (B-b-02)",
+    "independent_fdtd": "tract.webster_pinn.webster_lip_transfer (V4.0-C4)",
+    "archetypes": [
+      "a",
+      "i",
+      "u"
+    ],
+    "canonical_pairs": [
+      [
+        "a",
+        "i"
+      ],
+      [
+        "i",
+        "u"
+      ],
+      [
+        "u",
+        "a"
+      ],
+      [
+        "u",
+        "v"
+      ],
+      [
+        "e",
+        "o"
+      ],
+      [
+        "ong",
+        "ing"
+      ],
+      [
+        "ai",
+        "ei"
+      ],
+      [
+        "u",
+        "ang"
+      ]
+    ],
+    "q3_tolerances": {
+      "lsd_max_db": 3.0,
+      "df1_max_hz": 100.0
+    },
+    "elapsed_s": 796.6
+  },
+  "d6": {
+    "status": "FROZEN 2026-09-20 (pre-GPU hold satisfied)",
+    "contract": "inputs phoneme_id/onset/offset/F0+6D/context/singer; output A_19 (19-node CSA) via the validated 19->44 B-spline GeometryAdapter; positivity/[5e-6,2e-3] m^2/smooth/L3-stable/FDTD-consistent; NO new geometry representation (Decision Record rev 2.10 section 10)"
+  },
+  "d7": {
+    "status": "LOCKED 2026-09-20",
+    "decision": "G_t = f(phoneme_t, 6D_t, context, singer) as a PER-FRAME A_19 schedule with PER-NOTE/PER-PHONEME canonical anchors at phoneme centres and continuous linear bridging across boundaries (validated in B-b-02; V1 instantiates the phoneme+context slice, 6D/singer terms are Stage-2 learned-core surface)"
+  },
+  "d5": {
+    "status": "UNRESOLVED at V1 (not yet well-posed)",
+    "finding": "CORRECTION - OpenCPOP is 18 singers x 180 = 3,240, NOT single-singer (Decision Record D4/E1 premise updated). An 18-singer structure now exists for a direct singer-independence test at Stage-2.",
+    "n_singers": 18,
+    "verdict": "D5 hypothesis NOT tested at V1: the phoneme->geometry map is not yet learned, so transfer can't be measured; R-B3 stays RED. Stage-2 will exploit the 18-singer corpus structure for the direct test."
+  },
+  "gates": {
+    "S1_archetype_chain_fidelity": true,
+    "S2_anchor_synthesis": true,
+    "Q2_formant_direction_through_19_44": true,
+    "Q3_independent_FDTD_19_44": true,
+    "Q4_stability_19_44": true,
+    "C1_corpus_mapping_and_singers": true,
+    "C2_corpus_schedule_valid_and_render_sane": true,
+    "C3_d5_audit": true
+  },
+  "details": {
+    "archetype_chain_fidelity": {
+      "a": {
+        "a19_min": 7.48976683898326e-05,
+        "a19_max": 0.0007157282380472669,
+        "roundtrip_maxrel": 0.013922509620194338,
+        "roundtrip_meanrel": 0.0029173050184918823,
+        "adapter_valid": true
+      },
+      "i": {
+        "a19_min": 1.0256108219612055e-05,
+        "a19_max": 0.0005055568460547213,
+        "roundtrip_maxrel": 0.17329780723733085,
+        "roundtrip_meanrel": 0.016649055683674575,
+        "adapter_valid": true
+      },
+      "u": {
+        "a19_min": 3.0367154237222802e-05,
+        "a19_max": 0.0008080529038147091,
+        "roundtrip_maxrel": 0.07020414466171415,
+        "roundtrip_meanrel": 0.015134870152897252,
+        "adapter_valid": true
+      }
+    },
+    "anchors": {
+      "REST": {
+        "min": 6.610115993832576e-05,
+        "max": 0.000505471823204891,
+        "valid": true
+      },
+      "a": {
+        "min": 7.48976683898326e-05,
+        "max": 0.0007157282380472669,
+        "valid": true
+      },
+      "e": {
+        "min": 5.8180421984796595e-05,
+        "max": 0.0004432603205039346,
+        "valid": true
+      },
+      "er": {
+        "min": 5.8180421984796595e-05,
+        "max": 0.0004432603205039346,
+        "valid": true
+      },
+      "i": {
+        "min": 1.0256108219612055e-05,
+        "max": 0.0005055568460547213,
+        "valid": true
+      },
+      "o": {
+        "min": 8.047230119941968e-05,
+        "max": 0.0005329094081688664,
+        "valid": true
+      },
+      "u": {
+        "min": 3.0367154237222802e-05,
+        "max": 0.0008080529038147091,
+        "valid": true
+      },
+      "v": {
+        "min": 6.016607738154565e-05,
+        "max": 0.0006142721187392269,
+        "valid": true
+      }
+    },
+    "transitions": [
+      {
+        "pair": "a->i",
+        "nuclei": [
+          "a",
+          "i"
+        ],
+        "expect_f1": "down",
+        "target_f1_hz": [
+          676.0,
+          231.0
+        ],
+        "f1_trace_hz": [
+          676.2,
+          669.3,
+          658.7,
+          650.0,
+          640.3,
+          630.0,
+          619.1,
+          609.4,
+          595.7,
+          587.5,
+          571.7,
+          561.1,
+          548.9,
+          531.9,
+          518.4,
+          505.5,
+          488.7,
+          469.8,
+          450.4,
+          430.3,
+          409.3,
+          385.8,
+          353.5,
+          325.9,
+          286.5,
+          230.6
+        ],
+        "f1_delta_hz": 445.6,
+        "q2": true,
+        "q3_lsd_max_db": 2.042,
+        "q3_mean_abs_df1_hz": 1.2,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 2.42e-05,
+          "area_max_m2": 0.0006934,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "i->u",
+        "nuclei": [
+          "i",
+          "u"
+        ],
+        "expect_f1": null,
+        "target_f1_hz": [
+          231.0,
+          272.0
+        ],
+        "f1_trace_hz": [
+          230.6,
+          250.9,
+          268.9,
+          277.4,
+          288.5,
+          291.7,
+          297.3,
+          303.4,
+          306.7,
+          308.2,
+          308.9,
+          309.1,
+          309.1,
+          308.8,
+          308.1,
+          307.0,
+          305.3,
+          302.7,
+          299.3,
+          295.7,
+          292.6,
+          290.0,
+          287.0,
+          282.6,
+          277.0,
+          272.0
+        ],
+        "f1_delta_hz": 41.4,
+        "q2": true,
+        "q3_lsd_max_db": 2.042,
+        "q3_mean_abs_df1_hz": 12.7,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 2.42e-05,
+          "area_max_m2": 0.0007234,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "u->a",
+        "nuclei": [
+          "u",
+          "a"
+        ],
+        "expect_f1": "up",
+        "target_f1_hz": [
+          272.0,
+          676.0
+        ],
+        "f1_trace_hz": [
+          272.0,
+          312.3,
+          343.4,
+          367.2,
+          387.9,
+          406.8,
+          423.5,
+          437.5,
+          451.9,
+          469.1,
+          484.0,
+          494.7,
+          510.1,
+          525.4,
+          535.1,
+          549.9,
+          564.1,
+          573.5,
+          589.2,
+          601.9,
+          612.2,
+          628.3,
+          639.1,
+          651.0,
+          666.6,
+          676.2
+        ],
+        "f1_delta_hz": 404.2,
+        "q2": true,
+        "q3_lsd_max_db": 1.776,
+        "q3_mean_abs_df1_hz": 4.8,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 3.04e-05,
+          "area_max_m2": 0.0007234,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "u->v",
+        "nuclei": [
+          "u",
+          "v"
+        ],
+        "expect_f1": null,
+        "target_f1_hz": [
+          272.0,
+          251.0
+        ],
+        "f1_trace_hz": [
+          272.0,
+          274.4,
+          277.0,
+          279.8,
+          282.6,
+          285.0,
+          287.0,
+          288.6,
+          290.0,
+          291.3,
+          292.6,
+          294.1,
+          295.7,
+          297.5,
+          299.3,
+          301.0,
+          302.7,
+          304.1,
+          305.3,
+          306.2,
+          307.0,
+          307.6,
+          308.1,
+          308.5,
+          308.8,
+          309.0
+        ],
+        "f1_delta_hz": 37.0,
+        "q2": true,
+        "q3_lsd_max_db": 1.776,
+        "q3_mean_abs_df1_hz": 20.9,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 3.04e-05,
+          "area_max_m2": 0.0007234,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "e->o",
+        "nuclei": [
+          "e",
+          "o"
+        ],
+        "expect_f1": null,
+        "target_f1_hz": [
+          489.0,
+          523.0
+        ],
+        "f1_trace_hz": [
+          568.6,
+          568.5,
+          568.4,
+          568.2,
+          568.1,
+          567.9,
+          567.7,
+          567.4,
+          567.1,
+          566.8,
+          566.4,
+          565.9,
+          565.4,
+          564.8,
+          564.2,
+          563.5,
+          562.7,
+          561.8,
+          560.9,
+          559.9,
+          558.9,
+          557.9,
+          556.9,
+          555.9,
+          555.0,
+          554.2
+        ],
+        "f1_delta_hz": 14.4,
+        "q2": true,
+        "q3_lsd_max_db": 0.953,
+        "q3_mean_abs_df1_hz": 1.5,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 5.82e-05,
+          "area_max_m2": 0.0005187,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "ong->ing",
+        "nuclei": [
+          "o",
+          "i"
+        ],
+        "expect_f1": "down",
+        "target_f1_hz": [
+          523.0,
+          231.0
+        ],
+        "f1_trace_hz": [
+          554.2,
+          550.4,
+          547.5,
+          539.8,
+          532.0,
+          528.8,
+          521.3,
+          512.0,
+          508.1,
+          497.6,
+          490.1,
+          482.7,
+          471.1,
+          464.2,
+          451.0,
+          442.3,
+          429.7,
+          414.3,
+          403.7,
+          388.4,
+          369.9,
+          350.3,
+          329.7,
+          305.9,
+          271.0,
+          230.6
+        ],
+        "f1_delta_hz": 323.6,
+        "q2": true,
+        "q3_lsd_max_db": 2.042,
+        "q3_mean_abs_df1_hz": 1.4,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 2.42e-05,
+          "area_max_m2": 0.0005187,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "ai->ei",
+        "nuclei": [
+          "a",
+          "e"
+        ],
+        "expect_f1": "down",
+        "target_f1_hz": [
+          676.0,
+          489.0
+        ],
+        "f1_trace_hz": [
+          676.2,
+          672.2,
+          670.0,
+          667.8,
+          663.5,
+          657.2,
+          652.5,
+          650.2,
+          648.1,
+          643.8,
+          637.0,
+          632.2,
+          629.8,
+          627.1,
+          621.3,
+          614.4,
+          610.8,
+          608.5,
+          603.7,
+          596.0,
+          591.3,
+          588.9,
+          584.3,
+          576.1,
+          571.1,
+          568.6
+        ],
+        "f1_delta_hz": 107.6,
+        "q2": true,
+        "q3_lsd_max_db": 0.953,
+        "q3_mean_abs_df1_hz": 1.4,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 5.82e-05,
+          "area_max_m2": 0.0006934,
+          "area_positive": true
+        }
+      },
+      {
+        "pair": "u->ang",
+        "nuclei": [
+          "u",
+          "a"
+        ],
+        "expect_f1": "up",
+        "target_f1_hz": [
+          272.0,
+          676.0
+        ],
+        "f1_trace_hz": [
+          272.0,
+          312.3,
+          343.4,
+          367.2,
+          387.9,
+          406.8,
+          423.5,
+          437.5,
+          451.9,
+          469.1,
+          484.0,
+          494.7,
+          510.1,
+          525.4,
+          535.1,
+          549.9,
+          564.1,
+          573.5,
+          589.2,
+          601.9,
+          612.2,
+          628.3,
+          639.1,
+          651.0,
+          666.6,
+          676.2
+        ],
+        "f1_delta_hz": 404.2,
+        "q2": true,
+        "q3_lsd_max_db": 1.776,
+        "q3_mean_abs_df1_hz": 4.8,
+        "q3": true,
+        "q4": true,
+        "q4_detail": {
+          "render_finite": true,
+          "step_ok": true,
+          "cap_ok": true,
+          "area_min_m2": 3.04e-05,
+          "area_max_m2": 0.0007234,
+          "area_positive": true
+        }
+      }
+    ],
+    "corpus": {
+      "files": [],
+      "singer_coverage": {},
+      "final_counts": {},
+      "mapping_coverage": {
+        "distinct_tokens_in_sample_of_80": 57,
+        "unmapped_tokens": [],
+        "fallbacks_registered": {
+          "iong": "ong",
+          "ue": "e"
+        }
+      },
+      "n_singers": 18,
+      "singer_counts": {
+        "10": 4218,
+        "11": 4218,
+        "12": 4218,
+        "13": 4218,
+        "14": 4218,
+        "15": 4218,
+        "16": 4218,
+        "17": 4218,
+        "18": 4218,
+        "19": 4218,
+        "1": 4218,
+        "20": 4218,
+        "21": 4218,
+        "22": 4218,
+        "23": 4218,
+        "24": 4218,
+        "25": 4218,
+        "2": 4218
+      },
+      "singer_finals_count": {
+        "10": 34,
+        "11": 34,
+        "12": 34,
+        "13": 34,
+        "14": 34,
+        "15": 34,
+        "16": 34,
+        "17": 34,
+        "18": 34,
+        "19": 34,
+        "1": 34,
+        "20": 34,
+        "21": 34,
+        "22": 34,
+        "23": 34,
+        "24": 34,
+        "25": 34,
+        "2": 34
+      },
+      "utterances": [
+        {
+          "file": "acesinger_10_2044001668.json",
+          "singer": 10,
+          "T": 412,
+          "schedule_sha16": 35394,
+          "deterministic_rebuild": true,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 2.4167959054466337e-05,
+          "area_max_m2": 0.0007233667420223355,
+          "finite": true,
+          "frame_stage_max_da19": 0.0002896282370103182,
+          "render_frames": 180,
+          "render_finite": true,
+          "render_max_abs": 172.15505981445312
+        },
+        {
+          "file": "acesinger_22_2100003747.json",
+          "singer": 22,
+          "T": 378,
+          "schedule_sha16": 34469,
+          "deterministic_rebuild": null,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 2.4167959054466337e-05,
+          "area_max_m2": 0.0006933890981599689,
+          "finite": true,
+          "frame_stage_max_da19": 0.00041602278607364514,
+          "render_frames": 180,
+          "render_finite": true,
+          "render_max_abs": 99.91676330566406
+        },
+        {
+          "file": "acesinger_20_2044001642.json",
+          "singer": 20,
+          "T": 434,
+          "schedule_sha16": 5192,
+          "deterministic_rebuild": null,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 2.4167959054466337e-05,
+          "area_max_m2": 0.0006933890981599689,
+          "finite": true,
+          "frame_stage_max_da19": 0.00041602278607364514
+        },
+        {
+          "file": "acesinger_21_2086003189.json",
+          "singer": 21,
+          "T": 512,
+          "schedule_sha16": 52759,
+          "deterministic_rebuild": null,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 5.818042336613871e-05,
+          "area_max_m2": 0.0006933890981599689,
+          "finite": true,
+          "frame_stage_max_da19": 0.00041602278607364514
+        },
+        {
+          "file": "acesinger_21_2044001664.json",
+          "singer": 21,
+          "T": 540,
+          "schedule_sha16": 55527,
+          "deterministic_rebuild": null,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 2.4167959054466337e-05,
+          "area_max_m2": 0.0006933890981599689,
+          "finite": true,
+          "frame_stage_max_da19": 0.00021921125516097788
+        },
+        {
+          "file": "acesinger_25_2044001631.json",
+          "singer": 25,
+          "T": 426,
+          "schedule_sha16": 2741,
+          "deterministic_rebuild": null,
+          "per_frame_adapter_valid": true,
+          "area_min_m2": 2.4167959054466337e-05,
+          "area_max_m2": 0.0006933890981599689,
+          "finite": true,
+          "frame_stage_max_da19": 0.0002896282370103182
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "pass": true,
+    "outcome": "B-b-04 Stage-1 V1 phoneme->geometry core VALIDATED through the mandatory 19->44 chain (D6 frozen, D7 locked) -> unblocks the corpus-scale Stage-2 core design."
+  }
+}

@@ -1,0 +1,986 @@
+{
+  "version": "1.0",
+  "component": "V4.2-B-b-02",
+  "run_info": {
+    "script": "verify_b_b02.py",
+    "f0_hz": 200.0,
+    "frames": 26,
+    "frame_ms": 10,
+    "vowels": [
+      "a",
+      "i",
+      "u"
+    ],
+    "transitions": [
+      [
+        "a",
+        "i"
+      ],
+      [
+        "i",
+        "u"
+      ],
+      [
+        "a",
+        "u"
+      ],
+      [
+        "i",
+        "a"
+      ],
+      [
+        "u",
+        "i"
+      ],
+      [
+        "u",
+        "a"
+      ]
+    ],
+    "a12_alpha_cap": 0.3,
+    "q3_lsd_max_db": 3.0,
+    "q4_energy_band": [
+      0.5,
+      1.5
+    ],
+    "independent_fdtd": "tract.webster_pinn.webster_lip_transfer (V4.0-C4)",
+    "l3_formants": "band-centroid of the L3 waveguide impulse-envelope (tract.waveguide.impulse_response) in canonical F1/F2 bands",
+    "geometry_source": "verify_v40_c2_tract_calibration.canonical_areas (a/u from vowel_tract_areas, i crafted)",
+    "elapsed_s": 296.0
+  },
+  "ba": {
+    "notes": "B-a = cheap falsification / lower-bound experiment, NOT a model-quality vote (third-party review 2026-09-20).",
+    "details": {
+      "a->i": {
+        "transition": [
+          "a",
+          "i"
+        ],
+        "rms_base": 8.2483,
+        "rms_dy": 29.86342,
+        "rms_dy_over_rms_base": 0.2762,
+        "budget_alpha": 0.0829,
+        "reachable_frac_of_needed": 0.0829,
+        "q1": {
+          "ok": false,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 0.2762,
+          "fits_correction_in_envelope": false,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": false,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            618.0,
+            1652.9
+          ],
+          "corr_peak_hz": [
+            200.1,
+            1652.5
+          ],
+          "targ_peak_hz": [
+            200.6,
+            2270.5
+          ],
+          "f1_delta_hz": 417.4,
+          "f2_delta_hz_info": 617.6,
+          "expect": [
+            "down",
+            "up"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.0829,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      },
+      "i->u": {
+        "transition": [
+          "i",
+          "u"
+        ],
+        "rms_base": 31.87033,
+        "rms_dy": 44.04195,
+        "rms_dy_over_rms_base": 0.7236,
+        "budget_alpha": 0.2171,
+        "reachable_frac_of_needed": 0.2171,
+        "q1": {
+          "ok": false,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 0.7236,
+          "fits_correction_in_envelope": false,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            200.6,
+            2270.5
+          ],
+          "corr_peak_hz": [
+            200.4,
+            2270.6
+          ],
+          "targ_peak_hz": [
+            200.3,
+            1147.9
+          ],
+          "f1_delta_hz": 0.3,
+          "f2_delta_hz_info": 1122.6,
+          "expect": [
+            null,
+            "down"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.2171,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      },
+      "a->u": {
+        "transition": [
+          "a",
+          "u"
+        ],
+        "rms_base": 8.2483,
+        "rms_dy": 65.98024,
+        "rms_dy_over_rms_base": 0.125,
+        "budget_alpha": 0.0375,
+        "reachable_frac_of_needed": 0.0375,
+        "q1": {
+          "ok": false,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 0.125,
+          "fits_correction_in_envelope": false,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": false,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            618.0,
+            1652.9
+          ],
+          "corr_peak_hz": [
+            200.0,
+            1653.4
+          ],
+          "targ_peak_hz": [
+            200.3,
+            1147.9
+          ],
+          "f1_delta_hz": 417.7,
+          "f2_delta_hz_info": 505.0,
+          "expect": [
+            "down",
+            "down"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.0375,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      },
+      "i->a": {
+        "transition": [
+          "i",
+          "a"
+        ],
+        "rms_base": 31.87033,
+        "rms_dy": 29.86342,
+        "rms_dy_over_rms_base": 1.0672,
+        "budget_alpha": 0.3,
+        "reachable_frac_of_needed": 0.3,
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 1.0672,
+          "fits_correction_in_envelope": true,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": false,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            200.6,
+            2270.5
+          ],
+          "corr_peak_hz": [
+            200.6,
+            2271.1
+          ],
+          "targ_peak_hz": [
+            618.0,
+            1652.9
+          ],
+          "f1_delta_hz": 417.4,
+          "f2_delta_hz_info": 617.6,
+          "expect": [
+            "up",
+            "down"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.3,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      },
+      "u->i": {
+        "transition": [
+          "u",
+          "i"
+        ],
+        "rms_base": 68.54237,
+        "rms_dy": 44.04195,
+        "rms_dy_over_rms_base": 1.5563,
+        "budget_alpha": 0.3,
+        "reachable_frac_of_needed": 0.3,
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 1.5563,
+          "fits_correction_in_envelope": true,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            200.3,
+            1147.9
+          ],
+          "corr_peak_hz": [
+            200.3,
+            1147.3
+          ],
+          "targ_peak_hz": [
+            200.6,
+            2270.5
+          ],
+          "f1_delta_hz": 0.3,
+          "f2_delta_hz_info": 1122.6,
+          "expect": [
+            null,
+            "up"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.3,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      },
+      "u->a": {
+        "transition": [
+          "u",
+          "a"
+        ],
+        "rms_base": 68.54237,
+        "rms_dy": 65.98024,
+        "rms_dy_over_rms_base": 1.0388,
+        "budget_alpha": 0.3,
+        "reachable_frac_of_needed": 0.3,
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 with alpha<=0.3",
+          "observed_ratio_yb_dy": 1.0388,
+          "fits_correction_in_envelope": true,
+          "cap_alpha": 0.3
+        },
+        "q2": {
+          "ok": false,
+          "gate": "F1 band-centroid direction over [base, corr, target] of the L4 product envelope",
+          "base_peak_hz": [
+            200.3,
+            1147.9
+          ],
+          "corr_peak_hz": [
+            200.3,
+            1146.0
+          ],
+          "targ_peak_hz": [
+            618.0,
+            1652.9
+          ],
+          "f1_delta_hz": 417.7,
+          "f2_delta_hz_info": 505.0,
+          "expect": [
+            "up",
+            "up"
+          ],
+          "f2_decisive": false
+        },
+        "q3": {
+          "ok": false,
+          "reachable_frac_of_needed": 0.3,
+          "note": "only the reachable fraction of the residual can be injected within the A12 cap; >=0.9 required to essentially reach the target phoneme"
+        },
+        "q4": {
+          "ok": true
+        }
+      }
+    },
+    "all_pass": false
+  },
+  "bb": {
+    "notes": "B-b = phoneme -> tract geometry -> L3. ADOPTED as architectural direction; upgrades to VALIDATED implementation only after this Q1-Q4 gate (checklist section 3.5 / Decision Record rev 2.8 section 5).",
+    "details": {
+      "a->i": {
+        "transition": [
+          "a",
+          "i"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            676.2,
+            669.3,
+            658.7,
+            650.0,
+            640.3,
+            630.0,
+            619.1,
+            609.4,
+            595.7,
+            587.5,
+            571.7,
+            561.1,
+            548.9,
+            531.9,
+            518.4,
+            505.5,
+            488.7,
+            469.8,
+            450.3,
+            430.3,
+            409.3,
+            385.8,
+            353.5,
+            325.8,
+            286.4,
+            230.6
+          ],
+          "f1_delta_hz": 445.6,
+          "f1_expect": "down",
+          "f2_trace_hz_info": [
+            2070.5,
+            2130.1,
+            2221.9,
+            2314.4,
+            2363.4,
+            2434.0,
+            2465.8,
+            2495.6,
+            2516.3,
+            2528.5,
+            2541.6,
+            2548.8,
+            2555.8,
+            2564.1,
+            2569.4,
+            2573.8,
+            2579.9,
+            2585.5,
+            2589.1,
+            2591.8,
+            2595.0,
+            2598.9,
+            2603.5,
+            2608.3,
+            2617.9,
+            2653.0
+          ],
+          "f2_delta_hz_info": 582.5,
+          "f2_expect": "up",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 2.039,
+          "l3_vs_webster_lsd_mean_db": 1.065,
+          "mean_abs_df1_hz": 1.2,
+          "mean_abs_df2_hz_info": 74.5,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            8.248,
+            31.87
+          ],
+          "glide_rms_tail": 25.312,
+          "glide_rms_max": 25.402,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 2.5e-05,
+          "area_max_m2": 0.0006931,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      },
+      "i->u": {
+        "transition": [
+          "i",
+          "u"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            230.6,
+            250.9,
+            268.8,
+            277.3,
+            288.5,
+            291.7,
+            297.3,
+            303.4,
+            306.7,
+            308.1,
+            308.8,
+            309.1,
+            309.1,
+            308.8,
+            308.1,
+            307.0,
+            305.2,
+            302.6,
+            299.2,
+            295.7,
+            292.6,
+            289.9,
+            286.9,
+            282.5,
+            276.9,
+            271.9
+          ],
+          "f1_delta_hz": 41.3,
+          "f1_expect": null,
+          "f2_trace_hz_info": [
+            2653.0,
+            2628.8,
+            2614.5,
+            2610.3,
+            2609.9,
+            2611.1,
+            2614.8,
+            2623.9,
+            2630.0,
+            2638.2,
+            2649.4,
+            2658.6,
+            2670.4,
+            2685.2,
+            2694.4,
+            2710.1,
+            2726.9,
+            2739.5,
+            2752.5,
+            2769.9,
+            2788.4,
+            2805.5,
+            2821.7,
+            2836.4,
+            2850.2,
+            2865.8
+          ],
+          "f2_delta_hz_info": 212.8,
+          "f2_expect": "down",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 2.039,
+          "l3_vs_webster_lsd_mean_db": 1.464,
+          "mean_abs_df1_hz": 12.9,
+          "mean_abs_df2_hz_info": 39.2,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            31.87,
+            68.542
+          ],
+          "glide_rms_tail": 61.263,
+          "glide_rms_max": 74.388,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 2.5e-05,
+          "area_max_m2": 0.0007425,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      },
+      "a->u": {
+        "transition": [
+          "a",
+          "u"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            676.2,
+            666.6,
+            651.0,
+            639.1,
+            628.3,
+            612.2,
+            601.9,
+            589.2,
+            573.5,
+            564.1,
+            549.9,
+            535.1,
+            525.4,
+            510.1,
+            494.7,
+            484.0,
+            469.1,
+            451.9,
+            437.5,
+            423.5,
+            406.8,
+            387.8,
+            367.2,
+            343.3,
+            312.3,
+            271.9
+          ],
+          "f1_delta_hz": 404.3,
+          "f1_expect": "down",
+          "f2_trace_hz_info": [
+            2070.5,
+            2197.8,
+            2346.1,
+            2444.3,
+            2498.8,
+            2538.5,
+            2561.2,
+            2577.3,
+            2591.8,
+            2608.7,
+            2623.4,
+            2634.6,
+            2650.2,
+            2666.5,
+            2678.8,
+            2692.4,
+            2709.9,
+            2727.8,
+            2743.8,
+            2758.3,
+            2775.0,
+            2793.4,
+            2812.9,
+            2833.2,
+            2853.9,
+            2865.8
+          ],
+          "f2_delta_hz_info": 795.3,
+          "f2_expect": "down",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 1.78,
+          "l3_vs_webster_lsd_mean_db": 0.934,
+          "mean_abs_df1_hz": 4.9,
+          "mean_abs_df2_hz_info": 40.7,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            8.248,
+            68.542
+          ],
+          "glide_rms_tail": 61.263,
+          "glide_rms_max": 61.263,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 3e-05,
+          "area_max_m2": 0.0007425,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      },
+      "i->a": {
+        "transition": [
+          "i",
+          "a"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            230.6,
+            286.4,
+            325.8,
+            353.5,
+            385.8,
+            409.3,
+            430.3,
+            450.3,
+            469.8,
+            488.7,
+            505.5,
+            518.4,
+            531.9,
+            548.9,
+            561.1,
+            571.7,
+            587.5,
+            595.7,
+            609.4,
+            619.1,
+            630.0,
+            640.3,
+            650.0,
+            658.7,
+            669.3,
+            676.2
+          ],
+          "f1_delta_hz": 445.6,
+          "f1_expect": "up",
+          "f2_trace_hz_info": [
+            2653.0,
+            2617.9,
+            2608.3,
+            2603.5,
+            2598.9,
+            2595.0,
+            2591.8,
+            2589.1,
+            2585.5,
+            2579.9,
+            2573.8,
+            2569.4,
+            2564.1,
+            2555.8,
+            2548.8,
+            2541.6,
+            2528.5,
+            2516.3,
+            2495.6,
+            2465.8,
+            2434.0,
+            2363.4,
+            2314.4,
+            2221.9,
+            2130.1,
+            2070.5
+          ],
+          "f2_delta_hz_info": 582.5,
+          "f2_expect": "down",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 2.039,
+          "l3_vs_webster_lsd_mean_db": 1.065,
+          "mean_abs_df1_hz": 1.2,
+          "mean_abs_df2_hz_info": 74.5,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            31.87,
+            8.248
+          ],
+          "glide_rms_tail": 7.456,
+          "glide_rms_max": 27.232,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 2.5e-05,
+          "area_max_m2": 0.0006931,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      },
+      "u->i": {
+        "transition": [
+          "u",
+          "i"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            271.9,
+            276.9,
+            282.5,
+            286.9,
+            289.9,
+            292.6,
+            295.7,
+            299.2,
+            302.6,
+            305.2,
+            307.0,
+            308.1,
+            308.8,
+            309.1,
+            309.1,
+            308.8,
+            308.1,
+            306.7,
+            303.4,
+            297.3,
+            291.7,
+            288.5,
+            277.3,
+            268.8,
+            250.9,
+            230.6
+          ],
+          "f1_delta_hz": 41.3,
+          "f1_expect": null,
+          "f2_trace_hz_info": [
+            2865.8,
+            2850.2,
+            2836.4,
+            2821.7,
+            2805.5,
+            2788.4,
+            2769.9,
+            2752.5,
+            2739.5,
+            2726.9,
+            2710.1,
+            2694.4,
+            2685.2,
+            2670.4,
+            2658.6,
+            2649.4,
+            2638.2,
+            2630.0,
+            2623.9,
+            2614.8,
+            2611.1,
+            2609.9,
+            2610.3,
+            2614.5,
+            2628.8,
+            2653.0
+          ],
+          "f2_delta_hz_info": 212.8,
+          "f2_expect": "up",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 2.039,
+          "l3_vs_webster_lsd_mean_db": 1.464,
+          "mean_abs_df1_hz": 12.9,
+          "mean_abs_df2_hz_info": 39.2,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            68.542,
+            31.87
+          ],
+          "glide_rms_tail": 25.312,
+          "glide_rms_max": 63.304,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 2.5e-05,
+          "area_max_m2": 0.0007425,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      },
+      "u->a": {
+        "transition": [
+          "u",
+          "a"
+        ],
+        "q1": {
+          "ok": true,
+          "rule": "||alpha*dy||/||y_dsp|| < 0.3 structural (geometry is the target)",
+          "note": "geometry path emits the target region directly; residual is post-geometry A12 micro-texture"
+        },
+        "q2": {
+          "ok": true,
+          "gate": "F1 band-centroid direction + monotonicity (robust on the closed-glottis L3 family)",
+          "f1_trace_hz": [
+            271.9,
+            312.3,
+            343.3,
+            367.2,
+            387.8,
+            406.8,
+            423.5,
+            437.5,
+            451.9,
+            469.1,
+            484.0,
+            494.7,
+            510.1,
+            525.4,
+            535.1,
+            549.9,
+            564.1,
+            573.5,
+            589.2,
+            601.9,
+            612.2,
+            628.3,
+            639.1,
+            651.0,
+            666.6,
+            676.2
+          ],
+          "f1_delta_hz": 404.3,
+          "f1_expect": "up",
+          "f2_trace_hz_info": [
+            2865.8,
+            2853.9,
+            2833.2,
+            2812.9,
+            2793.4,
+            2775.0,
+            2758.3,
+            2743.8,
+            2727.8,
+            2709.9,
+            2692.4,
+            2678.8,
+            2666.5,
+            2650.2,
+            2634.6,
+            2623.4,
+            2608.7,
+            2591.8,
+            2577.3,
+            2561.2,
+            2538.5,
+            2498.8,
+            2444.3,
+            2346.1,
+            2197.8,
+            2070.5
+          ],
+          "f2_delta_hz_info": 795.3,
+          "f2_expect": "up",
+          "f2_decisive": false,
+          "f2_caveat": "closed-glottis L3 family does not resolve the canonical F2 (dominated by adjacent higher resonances, solver-dependent for /a/); F2 direction reported but not gating -> R-B2"
+        },
+        "q3": {
+          "ok": true,
+          "l3_vs_webster_lsd_max_db": 1.78,
+          "l3_vs_webster_lsd_mean_db": 0.934,
+          "mean_abs_df1_hz": 4.9,
+          "mean_abs_df2_hz_info": 40.7,
+          "tolerances": {
+            "lsd_max_db": 3.0,
+            "df1_max_hz": 100.0
+          }
+        },
+        "q4": {
+          "ok": true,
+          "endpoint_static_rms": [
+            68.542,
+            8.248
+          ],
+          "glide_rms_tail": 7.456,
+          "glide_rms_max": 62.434,
+          "step_jump_bounded": true,
+          "within_4_5x_max_endpoint": true,
+          "endpoint_match_bounded": true,
+          "area_min_m2": 3e-05,
+          "area_max_m2": 0.0007425,
+          "area_positive": true,
+          "note": "Q4 energy gate is endpoint-anchored: the closed-glottis L3 family has strongly vowel-dependent gain (/a/=8, /i/=32, /u/=68 rms at f0=200), so head-vs-tail ratios are physical, not instability"
+        }
+      }
+    },
+    "all_pass": true
+  },
+  "verdict": {
+    "ba_arm": "FALSIFIED (capacity)",
+    "bb_arm": "PASS",
+    "outcome": "B-b-02 Q1-Q4 PASS on canonical /a//i//u/ -> proceed to phase B2 (B-b-03 score IR -> phoneme timeline causality chain)."
+  }
+}

@@ -116,6 +116,16 @@ class ScoreIR:
     phrases: list = field(default_factory=list)   # [(start, end)]
     tempo_bpm: float = 90.0
     name: str = "score"
+    # phoneme-level timeline (B-b-03): list of (token, start, end) seconds,
+    # ground-truth when the source annotation provides per-phoneme timing
+    # (OpenCPOP ann), otherwise synthesized from syllables.
+    phn: list = field(default_factory=list)
+
+    def duration(self) -> float:
+        t = 0.0
+        for n in self.notes:
+            t = max(t, n.end)
+        return t
 
     def duration(self) -> float:
         t = 0.0
@@ -167,6 +177,10 @@ def from_opencpop_ann(path: str) -> ScoreIR:
                                   cons_start, float(d["phn_end_time"][-1])))
     ir = ScoreIR(notes=notes, syllables=syllables, tempo_bpm=d.get("tempo", 90),
                  name=d.get("segment_id", "opencpop").replace("#", "_"))
+    # phoneme-level ground truth from the annotation timing (exact)
+    ir.phn = [(str(phn), float(ps), float(pe))
+              for phn, ps, pe in zip(d["phn"], d["phn_start_time"],
+                                     d["phn_end_time"])]
     # phrase segmentation at AP pauses (>= 120 ms)
     ir.phrases = _phrases_from_pauses(ir, min_gap=0.12)
     return ir
@@ -211,6 +225,7 @@ def from_mid(mid_path: str, lyrics_path: str | None = None) -> ScoreIR:
         syllables.append(Syllable(py, ini, fin, n.start, n.end))
     ir = ScoreIR(notes=notes, syllables=syllables,
                  tempo_bpm=60.0e6 / tempo)
+    ir.phn = _phn_from_syllables(ir)
     ir.phrases = _phrases_from_pauses(ir, min_gap=0.25)
     return ir
 
@@ -235,6 +250,64 @@ def _phrases_from_pauses(ir: ScoreIR, min_gap: float) -> list:
             start = b.start
     phrases.append((start, ir.duration()))
     return phrases
+
+
+# ── phoneme timeline (B-b-03: score IR -> frame-aligned phoneme track) ──────
+def _phn_from_syllables(ir: ScoreIR) -> list:
+    """Deterministic phoneme segmentation when the source has no per-phoneme
+    timing: pause tokens keep their own span; an initial consonant run keeps
+    the first 25% of the syllable (cluster -> first member, matching the
+    onset-MAX semantics), the final the rest; no-initial -> the final spans
+    the whole syllable."""
+    segs = []
+    for s in ir.syllables:
+        if s.text in ("SP", "AP"):
+            segs.append((s.text, s.start, s.end))
+            continue
+        if not s.initial:
+            segs.append((s.final, s.start, s.end))
+            continue
+        mid = s.start + 0.25 * (s.end - s.start)
+        segs.append((s.initial, s.start, mid))
+        segs.append((s.final, mid, s.end))
+    return sorted(segs, key=lambda t: (t[1], t[2]))
+
+
+def _phn_segments(ir: ScoreIR) -> list:
+    if ir.phn:
+        return sorted(ir.phn, key=lambda t: (t[1], t[2]))
+    return _phn_from_syllables(ir)
+
+
+def build_phn_timeline(ir: ScoreIR, T: int, fps: int = FPS) -> tuple:
+    """Frame-aligned phoneme IDs at `fps` frames/s. Frame k covers
+    t = k/fps; the active token = the segment containing t; gaps /
+    beyond-the-last-segment = "SP" (silence). Deterministic: token table in
+    first-appearance order. Returns (ids int32 (T,), tokens, segs)."""
+    segs = []
+    for phn, s, e in _phn_segments(ir):            # (start, end, token)
+        segs.append((float(s), float(e), str(phn)))
+    segs.sort(key=lambda t: (t[0], t[1]))
+    ids = np.full(T, -1, dtype=np.int32)
+    table, tokens = {}, []
+    for k in range(T):
+        t = k / fps
+        tok = None
+        for s, e, phn in segs:
+            if t < s - 1e-9:
+                break                       # sorted; later can't contain t
+            if t < e - 1e-9:
+                tok = phn
+                break
+        if tok is None:
+            tok = "SP"
+        idx = table.get(tok)
+        if idx is None:
+            idx = len(tokens)
+            table[tok] = idx
+            tokens.append(tok)
+        ids[k] = idx
+    return ids, tokens, segs
 
 
 # ── f0 trajectory @100 fps ──────────────────────────────────────────────────
@@ -448,9 +521,35 @@ def export_frames_bin(ctl: np.ndarray, path: str, fps: int = FPS,
     return path
 
 
-def export_m33_json(ctl: np.ndarray, path: str) -> str:
+def export_phn_bin(ids: np.ndarray, tokens: list, path: str, fps: int = FPS,
+                   window: int = 100) -> str:
+    """PHN1 companion stream to the DSS1 6D frames (B-b-03):
+    magic "PHN1" + <2i [T, fps] + T*<i4 LE phoneme codes + <i n_tokens +
+    (nbytes<i + utf-8 token)*n_tokens. T padded UP to a multiple of `window`
+    (last code repeated) so the file grid matches the padded `.frames.bin`."""
+    ids = np.asarray(ids, dtype=np.int32)
+    T = int(ids.shape[0])
+    pad = (-T) % window
+    if pad:
+        ids = np.concatenate([ids, np.full(pad, int(ids[-1]), dtype=np.int32)])
+    with open(path, "wb") as f:
+        f.write(b"PHN1")
+        f.write(struct.pack("<2i", int(ids.shape[0]), int(fps)))
+        f.write(np.ascontiguousarray(ids, dtype="<i4").tobytes())
+        f.write(struct.pack("<i", len(tokens)))
+        for t in tokens:
+            b = t.encode("utf-8")
+            f.write(struct.pack("<i", len(b)))
+            f.write(b)
+    return path
+
+
+def export_m33_json(ctl: np.ndarray, path: str,
+                    phn: tuple | None = None) -> str:
     """M3.3 schema v1.0 stream: 16 kHz per-sample trajectories, 10 ms frames
-    (every_n=160) so t = k*0.01 matches the C++ frame grid exactly."""
+    (every_n=160) so t = k*0.01 matches the C++ frame grid exactly.
+    phn = (ids int32 (T,), tokens list) — embedded additively as a top-level
+    "phn" key (frame-aligned codes, 100 fps) for the B-b-03 ticker."""
     from dss_control_stream import export_stream, frame_confidence
     T = ctl.shape[0]
     n16 = T * FRAME_16K
@@ -467,6 +566,10 @@ def export_m33_json(ctl: np.ndarray, path: str) -> str:
     doc["meta"]["evidence_domain_note"] = (
         "B2 direct-map evidence domain is f0 140-260 Hz / 0.1-0.9; values "
         "outside are rendered as extrapolation pending V4.0-C2 calibration")
+    if phn is not None:
+        ids, tokens = phn
+        doc["phn"] = {"fps": int(FPS), "tokens": list(tokens),
+                      "codes": [int(v) for v in np.asarray(ids).ravel()]}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1)
     return path
@@ -474,15 +577,21 @@ def export_m33_json(ctl: np.ndarray, path: str) -> str:
 
 def interpret(ir: ScoreIR, cga_ckpt: str | None = None,
               out_dir: str | None = None):
-    """Full pipeline: draft -> CGA -> exports. Returns the artifacts dict."""
+    """Full pipeline: draft -> CGA -> exports (6D DSS1 + M3.3 JSON + the
+    B-b-03 phoneme track as a PHN1 companion + embedded "phn" JSON key)."""
     T = int(math.ceil(ir.duration() * FPS)) + 1
     draft = build_expression(ir, T)
     refined = apply_cga(draft, cga_ckpt)
-    art = {"draft": draft, "refined": refined, "T": T}
+    ids, tokens, _ = build_phn_timeline(ir, T)
+    art = {"draft": draft, "refined": refined, "T": T,
+           "phn": {"ids": [int(v) for v in ids], "tokens": tokens}}
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         art["bin"] = export_frames_bin(
             refined, os.path.join(out_dir, ir.name + ".frames.bin"))
         art["json"] = export_m33_json(
-            refined, os.path.join(out_dir, ir.name + ".stream.json"))
+            refined, os.path.join(out_dir, ir.name + ".stream.json"),
+            phn=(ids, tokens))
+        art["phn_bin"] = export_phn_bin(
+            ids, tokens, os.path.join(out_dir, ir.name + ".phn.bin"))
     return art

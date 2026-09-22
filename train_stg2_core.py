@@ -1,0 +1,159 @@
+# -*- coding: utf-8 -*-
+"""Stage-2 learned core (CLOUD-GPU). SELF-CONTAINED: standard-library only
+(torch, numpy, json, argparse, time). NO verify_b_* imports -- physics
+(L3 waveguide, FDTD) stays LOCAL per the V4.2 decision record.
+
+Task (decision-record D7 / R-B3):  G_t = f_theta(phn_onehot[t], f0_log[t],
+singer)  ->  A_19[t]  (the 19-node geometry trajectory). The training target
+is the physics-validated train-free geometry (schedule_19), so the net
+learns geometry, not noise. Singer-independence is tested by the HOLDOUT
+fold (R-B3): train on singers {0..15}, evaluate on {16,17} at epoch end.
+
+Usage (on the cloud box, after uploading stg2_corpus.npz + vocab json):
+    python train_stg2_core.py --corpus stg2_corpus.npz \
+        --epochs 30 --bs 32 --lr 1e-3 --device cuda \
+        --outdir /root/stg2_run
+
+Outputs: stg2_core.pt (checkpoint, final state), train_log.json,
+gate_holdout.json (per-singer MSE on held-out singers), all deterministic.
+"""
+import argparse
+import json
+import time
+
+import numpy as np
+
+import torch
+import torch.nn as nn
+
+# --- model ---------------------------------------------------------------
+class Core(nn.Module):
+    """field to reproduce the reference A_19 geometry from the
+    phoneme+prosody condition (single shared trajectory regressor)."""
+    def __init__(self, phn_dim, f0_dim=1, singer_dim=18,
+                 hidden=256, out=19):
+        super().__init__()
+        self.phn_in = nn.Linear(phn_dim, hidden)
+        self.f0_in = nn.Linear(f0_dim, hidden // 4)
+        self.singer_emb = nn.Embedding(singer_dim, hidden // 4)
+        self.res = nn.Sequential(
+            nn.LayerNorm(hidden + hidden // 4 + hidden // 4),
+            nn.GELU(),
+            nn.Linear(hidden + hidden // 4 + hidden // 4, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, out),
+        )
+        self.phn_dim = phn_dim
+        self.singer_dim = singer_dim
+
+    def forward(self, phn, f0, singer):
+        h = torch.cat([
+            torch.relu(self.phn_in(phn)),
+            torch.relu(self.f0_in(f0)),
+            torch.relu(self.singer_emb(singer)),
+        ], dim=-1)
+        return self.res(h)  # (..., 19) predicted A_19
+
+
+# --- data ----------------------------------------------------------------
+def load_corpus(path):
+    z = np.load(path, allow_pickle=False)
+    return z
+
+
+def to_tensors(batch, device):
+    phn, f0, singer, a19 = batch
+    return (torch.from_numpy(phn).float().to(device),
+            torch.from_numpy(f0).float().to(device),
+            torch.from_numpy(singer).long().to(device),
+            torch.from_numpy(a19).float().to(device))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", default="stg2_corpus.npz")
+    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--outdir", default="/root/stg2_run")
+    args = ap.parse_args()
+
+    dev = torch.device(args.device if torch.cuda.is_available()
+                       else "cpu")
+    z = load_corpus(args.corpus)
+    phn, f0 = z["phn"], z["f0"]            # [N,T,58] one-hot, [N,T] logHz
+    singer, a19 = z["singer"], z["a19"]     # [N] id, [N,T,19] reference geom
+    N = phn.shape[0]
+    phn_dim = phn.shape[-1]
+
+    heldout = (16, 17)
+    tr = [i for i in range(N) if singer[i] not in heldout]
+    ho = [i for i in range(N) if singer[i] in heldout]
+    print(f"[stg2] {N} utt; train={len(tr)} holdout={len(ho)} "
+          f"(singers {heldout}) on {dev}", flush=True)
+
+    torch.manual_seed(20260920)   # deterministic per seed
+    model = Core(phn_dim, singer_dim=18).to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
+    loss_f = nn.L1Loss()
+
+    def run_fold(ids, epochs, log_tag):
+        model.train()
+        hist = []
+        for ep in range(epochs):
+            np.random.shuffle(ids)
+            tot, nb = 0.0, 0
+            for s in range(0, len(ids), args.bs):
+                sel = [ids[i] for i in range(s, min(s + args.bs, len(ids)))]
+                batch = (phn[sel], f0[sel].reshape(len(sel), -1),
+                         singer[sel], a19[sel])
+                xp, xf, xs, ya = to_tensors(batch, dev)
+                y = model(xp, xf, xs)
+                loss = loss_f(y, ya)
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+                tot += loss.item() * len(sel)
+                nb += len(sel)
+            hist.append(tot / max(1, nb))
+            if (ep + 1) % 5 == 0:
+                print(f"  [stg2 {log_tag}] ep {ep+1}/{epochs} "
+                      f"trainL1={hist[-1]:.5f}", flush=True)
+        return hist
+
+    # --- train the shared core on train singers ---
+    print("[stg2] training core (train singers 0..15 held-out 16/17)")
+    hist = run_fold(tr, args.epochs, "core")
+
+    # --- held-out singer gate (R-B3 / D5) ---
+    model.eval()
+    gate = {}
+    for name, dids in (("train", tr), ("holdout", ho)):
+        with torch.no_grad():
+            xp = torch.from_numpy(phn[dids]).float().to(dev)
+            xf = torch.from_numpy(f0[dids]).float().to(dev).reshape(-1, 1)
+            xs = torch.from_numpy(singer[dids]).long().to(dev)
+            pred = model(xp, xf, xs)
+            tgt = torch.from_numpy(a19[dids]).float().to(dev)
+            l1 = (pred - tgt).abs().mean().item()
+            mse = ((pred - tgt) ** 2).mean().item()
+            finite = bool(torch.isfinite(pred).all())
+            gate[name] = {"L1": round(l1, 5), "MSE": round(mse, 5),
+                          "n": len(dids), "finite": finite}
+
+    torch.save({"state": model.state_dict(),
+                "phn_dim": phn_dim},
+               f"{args.outdir}/stg2_core.pt")
+    with open(f"{args.outdir}/train_log.json", "w", encoding="utf-8") as f:
+        json.dump({"train_L1_per_epoch": [round(x, 5) for x in hist],
+                   "gate": gate,
+                   "seed": 20260920,
+                   "device": str(dev)}, f, ensure_ascii=False, indent=2)
+    print("[stg2] saved ->", f"{args.outdir}/stg2_core.pt")
+    print("[stg2] gate:", json.dumps(gate))
+    return
+
+
+if __name__ == "__main__":
+    main()

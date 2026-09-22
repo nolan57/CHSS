@@ -1,0 +1,105 @@
+{
+ "ok": true,
+ "cases": {
+  "opencpop": {
+   "ok": true,
+   "gates": {
+    "A1_DSS1_6D_contract_unchanged": true,
+    "A2_PHN1_export_deterministic": true,
+    "A3_frame_aligned_phoneme_ids": true,
+    "A3b_ids_in_slot_range_backed": true,
+    "G1_phn_contract_parse": true,
+    "G1b_codes_in_range": true,
+    "G2_runs_tile_windows": true,
+    "G3_stream_vs_offline_bit_identical": true,
+    "G4_6d_backward_compat": true,
+    "G5_a17_determinism": true,
+    "G6_zero_alloc": true,
+    "G3z_finite_bounded": true,
+    "A5_Cpp_decode_matches_python_export": true,
+    "A6_timeline_runs_tile_100": true,
+    "A7_render_with_without_reference_bit_equal": true
+   },
+   "detail": {
+    "T_real": 411,
+    "T_padded": 500,
+    "phn_tokens": [
+     "y",
+     "v",
+     "l",
+     "in",
+     "sh",
+     "i",
+     "e",
+     "SP",
+     "t",
+     "ian",
+     "k",
+     "ong",
+     "AP",
+     "h",
+     "ui",
+     "d",
+     "g",
+     "eng",
+     "j",
+     "iang",
+     "iu"
+    ],
+    "n_syllables": 15,
+    "n_phn_segs": 26,
+    "elapsed_s": 0.8
+   }
+  },
+  "synth": {
+   "ok": true,
+   "gates": {
+    "A1_DSS1_6D_contract_unchanged": true,
+    "A2_PHN1_export_deterministic": true,
+    "A3_frame_aligned_phoneme_ids": true,
+    "A3b_ids_in_slot_range_backed": true,
+    "G1_phn_contract_parse": true,
+    "G1b_codes_in_range": true,
+    "G2_runs_tile_windows": true,
+    "G3_stream_vs_offline_bit_identical": true,
+    "G4_6d_backward_compat": true,
+    "G5_a17_determinism": true,
+    "G6_zero_alloc": true,
+    "G3z_finite_bounded": true,
+    "A5_Cpp_decode_matches_python_export": true,
+    "A6_timeline_runs_tile_100": true,
+    "A7_render_with_without_reference_bit_equal": true
+   },
+   "detail": {
+    "T_real": 241,
+    "T_padded": 300,
+    "phn_tokens": [
+     "SP",
+     "y",
+     "i",
+     "zh",
+     "en",
+     "AP",
+     "g",
+     "uang"
+    ],
+    "n_syllables": 4,
+    "n_phn_segs": 7,
+    "elapsed_s": 0.1
+   }
+  }
+ },
+ "gates": {
+  "opencpop": true,
+  "synth": true
+ },
+ "notes": [
+  "B-b-03 causality chain is TRAINED-FREE: 6D stream = rule-based build_expression (no CGA/torch); phoneme track = annotation/syllable timeline; C++ gate eng_b3_p.exe links no ONNX Runtime (L3 waveguide + DirectMap + FrameStreamVoice only).",
+  "PHN1 companion stream: magic + <2i [T,100] + T*<i4 codes + token table; T padded to 100-frame windows exactly like DSS1.",
+  "G3 re-certs the CTRL-04 P2 parity on the REAL 100-fps DSS1 stream (FrameStreamVoice vs offline frame-ZOH bit-identical).",
+  "G4/G5: the phoneme channel is consumed on the same frame grid but never perturbs the 6D render (backward-compatible), and two full with-phn runs are SHA-256 identical.",
+  "Phoneme pad repeats the last token (DSS1 pad repeats the last 6D row), so k-alignment is 1:1 across the whole padded stream.",
+  "OpenCPOP case uses the annotation's ground-truth per-phoneme timing; synth case exercises the syllable-derived fallback timeline."
+ ],
+ "elapsed_s": 0.9
+}

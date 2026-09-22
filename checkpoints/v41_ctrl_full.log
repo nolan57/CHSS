@@ -1,0 +1,275 @@
+[v41] device=cuda threads=16 steps=6000 batch=16 seg=100x160
+[v41] loading frozen M5 /root/autodl-tmp/DSS_project/checkpoints/bio_latent_final.pth
+[flow-ds] opensinger built 2000/38643 (104s)
+[flow-ds] opensinger built 4000/38643 (218s)
+[flow-ds] opensinger built 6000/38643 (324s)
+[flow-ds] opensinger built 8000/38643 (431s)
+[flow-ds] opensinger built 10000/38643 (542s)
+[flow-ds] opensinger built 12000/38643 (650s)
+[flow-ds] opensinger built 14000/38643 (765s)
+[flow-ds] opensinger built 16000/38643 (875s)
+[flow-ds] opensinger built 18000/38643 (991s)
+[flow-ds] opensinger built 20000/38643 (1105s)
+[flow-ds] opensinger built 22000/38643 (1218s)
+[flow-ds] opensinger built 24000/38643 (1332s)
+[flow-ds] opensinger built 26000/38643 (1446s)
+[flow-ds] opensinger built 28000/38643 (1554s)
+[flow-ds] opensinger built 30000/38643 (1665s)
+[flow-ds] opensinger built 32000/38643 (1783s)
+[flow-ds] opensinger built 34000/38643 (1899s)
+[flow-ds] opensinger built 36000/38643 (2014s)
+[flow-ds] opensinger built 38000/38643 (2138s)
+[flow-ds] RMS audit opensinger: real [4.49931812 7.69156874] dss p99 3.763
+[flow-ds] opencpop built 2000/2967 (127s)
+[flow-ds] RMS audit opencpop: real [4.67249441 7.4650861 ] dss p99 3.665
+[v41] built 41610 items in 2368.3s
+[v41] sources: {'opensinger': 38643, 'opencpop': 2967}
+[v41] trainable params: 1,619,950
+[v41      0] fm=3.3515 band=0.8869 phys=1.5009 perc=0.0000 α=0.100 α_grad=1.74e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=2.00,0.00 skip=0
+[v41     25] fm=2.9935 band=0.1811 phys=1.4974 perc=0.0000 α=0.100 α_grad=-4.18e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=2.00,0.00 skip=0
+[v41     50] fm=3.0847 band=0.1186 phys=1.4946 perc=0.0000 α=0.100 α_grad=4.20e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.99,0.00 skip=0
+[v41     75] fm=3.1854 band=0.1123 phys=1.4913 perc=0.0000 α=0.100 α_grad=-3.27e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.99,0.00 skip=0
+[v41    100] fm=3.0017 band=0.0868 phys=1.4885 perc=0.0000 α=0.100 α_grad=2.31e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.98,0.00 skip=0
+[v41    125] fm=2.9583 band=0.1028 phys=1.4852 perc=0.0000 α=0.100 α_grad=-5.49e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.98,0.00 skip=0
+[v41    150] fm=2.8290 band=0.1672 phys=1.4831 perc=0.0000 α=0.101 α_grad=-5.44e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.97,0.00 skip=0
+[v41    175] fm=2.3491 band=0.2662 phys=1.4801 perc=0.0000 α=0.101 α_grad=-6.43e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.97,0.01 skip=0
+[v41    200] fm=2.2331 band=0.2429 phys=1.4771 perc=0.0000 α=0.101 α_grad=1.07e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.97,0.01 skip=0
+[v41    225] fm=2.2587 band=0.2300 phys=1.4742 perc=0.0000 α=0.101 α_grad=1.11e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.96,0.01 skip=0
+[v41    250] fm=2.2594 band=0.2193 phys=1.4709 perc=0.0000 α=0.102 α_grad=-4.63e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.96,0.01 skip=0
+[v41    275] fm=2.2641 band=0.2109 phys=1.4681 perc=0.0000 α=0.102 α_grad=1.17e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.95,0.02 skip=0
+[v41    300] fm=2.2328 band=0.2112 phys=1.4647 perc=0.0000 α=0.102 α_grad=3.12e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.95,0.02 skip=0
+[v41    325] fm=2.2599 band=0.2019 phys=1.4615 perc=0.0000 α=0.102 α_grad=-1.65e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.95,0.02 skip=0
+[v41    350] fm=2.1697 band=0.1955 phys=1.4587 perc=0.0000 α=0.102 α_grad=-1.37e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.94,0.03 skip=0
+[v41    375] fm=2.1610 band=0.1948 phys=1.4553 perc=0.0000 α=0.102 α_grad=6.34e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.94,0.03 skip=0
+[v41    400] fm=2.0802 band=0.2009 phys=1.4524 perc=0.0000 α=0.102 α_grad=-6.52e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.93,0.03 skip=0
+[v41    425] fm=2.1889 band=0.2014 phys=1.4488 perc=0.0000 α=0.102 α_grad=9.65e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.93,0.04 skip=0
+[v41    450] fm=2.1602 band=0.1976 phys=1.4457 perc=0.0000 α=0.102 α_grad=-1.50e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.92,0.04 skip=0
+[v41    475] fm=2.2278 band=0.1988 phys=1.4432 perc=0.0000 α=0.102 α_grad=-6.32e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.92,0.05 skip=0
+[v41    500] fm=2.3456 band=0.1925 phys=1.4393 perc=0.0000 α=0.102 α_grad=-1.28e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.92,0.05 skip=0
+[v41    525] fm=2.1043 band=0.1822 phys=1.4363 perc=0.0000 α=0.102 α_grad=-1.63e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.91,0.06 skip=0
+[v41    550] fm=2.1661 band=0.1807 phys=1.4336 perc=0.0000 α=0.102 α_grad=1.27e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.91,0.06 skip=0
+[v41    575] fm=2.2614 band=0.1792 phys=1.4300 perc=0.0000 α=0.102 α_grad=-1.98e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.90,0.07 skip=0
+[v41    600] fm=2.2812 band=0.1762 phys=1.4271 perc=0.0000 α=0.102 α_grad=1.33e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.90,0.07 skip=0
+[v41    625] fm=2.2268 band=0.1818 phys=1.4244 perc=0.0000 α=0.102 α_grad=1.74e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.90,0.08 skip=0
+[v41    650] fm=2.0514 band=0.1818 phys=1.4210 perc=0.0000 α=0.102 α_grad=1.11e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.89,0.09 skip=0
+[v41    675] fm=2.1769 band=0.1828 phys=1.4179 perc=0.0000 α=0.102 α_grad=1.38e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.89,0.09 skip=0
+[v41    700] fm=2.0809 band=0.1750 phys=1.4148 perc=0.0000 α=0.102 α_grad=2.09e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.88,0.10 skip=0
+[v41    725] fm=2.1878 band=0.1729 phys=1.4113 perc=0.0000 α=0.102 α_grad=-2.72e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.88,0.10 skip=0
+[v41    750] fm=2.1932 band=0.1722 phys=1.4083 perc=0.0000 α=0.102 α_grad=-3.77e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.87,0.11 skip=0
+[v41    775] fm=2.1089 band=0.1711 phys=1.4050 perc=0.0000 α=0.102 α_grad=-7.63e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.87,0.12 skip=0
+[v41    800] fm=2.2546 band=0.1733 phys=1.4022 perc=0.0000 α=0.102 α_grad=-8.04e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.87,0.13 skip=0
+[v41    825] fm=2.1725 band=0.1710 phys=1.3991 perc=0.0000 α=0.102 α_grad=1.35e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.86,0.13 skip=0
+[v41    850] fm=2.2138 band=0.1789 phys=1.3961 perc=0.0000 α=0.102 α_grad=-2.66e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.86,0.14 skip=0
+[v41    875] fm=2.1748 band=0.1725 phys=1.3929 perc=0.0000 α=0.102 α_grad=1.68e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.85,0.15 skip=0
+[v41    900] fm=2.2408 band=0.1745 phys=1.3895 perc=0.0000 α=0.102 α_grad=-1.83e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.85,0.15 skip=0
+[v41    925] fm=2.1594 band=0.1690 phys=1.3865 perc=0.0000 α=0.102 α_grad=2.54e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.85,0.16 skip=0
+[v41    950] fm=2.2441 band=0.1719 phys=1.3832 perc=0.0000 α=0.102 α_grad=1.56e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.84,0.17 skip=0
+[v41    975] fm=2.1097 band=0.1747 phys=1.3804 perc=0.0000 α=0.102 α_grad=-4.92e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.84,0.18 skip=0
+[v41   1000] fm=2.1812 band=0.1623 phys=1.3775 perc=0.0000 α=0.102 α_grad=2.92e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.83,0.19 skip=0
+[v41] samples -> /root/autodl-tmp/DSS_project/v41_ctrl_samples/step001000_s0..2_*.wav
+[v41   1025] fm=2.2518 band=0.1676 phys=1.3739 perc=0.0000 α=0.102 α_grad=2.85e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.83,0.19 skip=0
+[v41   1050] fm=2.0825 band=0.1644 phys=1.3707 perc=0.0000 α=0.102 α_grad=7.45e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.82,0.20 skip=0
+[v41   1075] fm=2.3309 band=0.1689 phys=1.3675 perc=0.0000 α=0.102 α_grad=-9.55e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.82,0.21 skip=0
+[v41   1100] fm=2.1598 band=0.1675 phys=1.3645 perc=0.0000 α=0.102 α_grad=-3.14e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.82,0.22 skip=0
+[v41   1125] fm=2.1232 band=0.1655 phys=1.3616 perc=0.0000 α=0.102 α_grad=1.33e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.81,0.23 skip=0
+[v41   1150] fm=2.1689 band=0.1653 phys=1.3584 perc=0.0000 α=0.102 α_grad=5.36e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.81,0.23 skip=0
+[v41   1175] fm=2.0069 band=0.1586 phys=1.3554 perc=0.0000 α=0.102 α_grad=3.49e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.80,0.24 skip=0
+[v41   1200] fm=2.1655 band=0.1622 phys=1.3520 perc=0.0000 α=0.102 α_grad=-1.13e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.80,0.25 skip=0
+[v41   1225] fm=2.0785 band=0.1619 phys=1.3490 perc=0.0000 α=0.102 α_grad=-2.04e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.80,0.26 skip=0
+[v41   1250] fm=2.1682 band=0.1616 phys=1.3458 perc=0.0000 α=0.102 α_grad=-2.71e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.79,0.27 skip=0
+[v41   1275] fm=2.2244 band=0.1613 phys=1.3424 perc=0.0000 α=0.102 α_grad=1.75e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.79,0.27 skip=0
+[v41   1300] fm=2.1884 band=0.1595 phys=1.3394 perc=0.0000 α=0.102 α_grad=2.25e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.78,0.28 skip=0
+[v41   1325] fm=2.0805 band=0.1597 phys=1.3363 perc=0.0000 α=0.102 α_grad=2.02e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.78,0.29 skip=0
+[v41   1350] fm=2.1499 band=0.1580 phys=1.3331 perc=0.0000 α=0.102 α_grad=-2.43e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.77,0.30 skip=0
+[v41   1375] fm=2.0648 band=0.1602 phys=1.3302 perc=0.0000 α=0.102 α_grad=1.37e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.77,0.31 skip=0
+[v41   1400] fm=2.1852 band=0.1559 phys=1.3272 perc=0.0000 α=0.102 α_grad=-1.65e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.77,0.31 skip=0
+[v41   1425] fm=2.2305 band=0.1631 phys=1.3237 perc=0.0000 α=0.102 α_grad=9.40e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.76,0.32 skip=0
+[v41   1450] fm=2.2278 band=0.1555 phys=1.3212 perc=0.0000 α=0.102 α_grad=8.23e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.76,0.33 skip=0
+[v41   1475] fm=2.1173 band=0.1512 phys=1.3175 perc=0.0000 α=0.102 α_grad=-3.05e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.75,0.34 skip=0
+[v41   1500] fm=2.2218 band=0.1573 phys=1.3143 perc=0.0000 α=0.102 α_grad=3.62e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.75,0.35 skip=0
+[v41   1525] fm=2.0413 band=0.1494 phys=1.3113 perc=0.0000 α=0.102 α_grad=1.69e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.75,0.35 skip=0
+[v41   1550] fm=2.2183 band=0.1535 phys=1.3079 perc=0.0000 α=0.102 α_grad=-2.51e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.74,0.36 skip=0
+[v41   1575] fm=2.1271 band=0.1600 phys=1.3049 perc=0.0000 α=0.102 α_grad=2.63e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.74,0.37 skip=0
+[v41   1600] fm=2.1997 band=0.1548 phys=1.3017 perc=0.0000 α=0.102 α_grad=6.92e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.73,0.38 skip=0
+[v41   1625] fm=2.1477 band=0.1507 phys=1.2987 perc=0.0000 α=0.102 α_grad=1.02e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.73,0.38 skip=0
+[v41   1650] fm=2.2156 band=0.1582 phys=1.2958 perc=0.0000 α=0.102 α_grad=-1.76e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.72,0.39 skip=0
+[v41   1675] fm=2.1164 band=0.1480 phys=1.2927 perc=0.0000 α=0.102 α_grad=-3.71e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.72,0.40 skip=0
+[v41   1700] fm=2.0570 band=0.1455 phys=1.2895 perc=0.0000 α=0.102 α_grad=1.37e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.72,0.40 skip=0
+[v41   1725] fm=2.3352 band=0.1547 phys=1.2861 perc=0.0000 α=0.102 α_grad=2.35e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.71,0.41 skip=0
+[v41   1750] fm=2.2144 band=0.1476 phys=1.2831 perc=0.0000 α=0.102 α_grad=-3.17e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.71,0.41 skip=0
+[v41   1775] fm=2.1909 band=0.1473 phys=1.2804 perc=0.0000 α=0.102 α_grad=3.58e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.70,0.42 skip=0
+[v41   1800] fm=2.1794 band=0.1457 phys=1.2770 perc=0.0000 α=0.102 α_grad=-1.08e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.70,0.43 skip=0
+[v41   1825] fm=2.1773 band=0.1553 phys=1.2738 perc=0.0000 α=0.102 α_grad=6.58e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.70,0.43 skip=0
+[v41   1850] fm=2.1098 band=0.1430 phys=1.2706 perc=0.0000 α=0.102 α_grad=-9.67e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.69,0.44 skip=0
+[v41   1875] fm=2.1067 band=0.1428 phys=1.2679 perc=0.0000 α=0.102 α_grad=-3.52e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.69,0.44 skip=0
+[v41   1900] fm=2.0713 band=0.1452 phys=1.2645 perc=0.0000 α=0.102 α_grad=-9.98e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.68,0.45 skip=0
+[v41   1925] fm=2.2074 band=0.1521 phys=1.2614 perc=0.0000 α=0.102 α_grad=-9.23e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.68,0.45 skip=0
+[v41   1950] fm=2.1260 band=0.1454 phys=1.2582 perc=0.0000 α=0.102 α_grad=1.32e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.67,0.46 skip=0
+[v41   1975] fm=2.1682 band=0.1480 phys=1.2548 perc=0.0000 α=0.102 α_grad=3.46e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.67,0.46 skip=0
+[v41   2000] fm=2.1600 band=0.1476 phys=1.2519 perc=0.0000 α=0.102 α_grad=2.76e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.67,0.47 skip=0
+[v41] samples -> /root/autodl-tmp/DSS_project/v41_ctrl_samples/step002000_s0..2_*.wav
+[v41   2025] fm=2.1937 band=0.1425 phys=1.2488 perc=0.0000 α=0.102 α_grad=-9.10e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.66,0.47 skip=0
+[v41   2050] fm=2.1489 band=0.1430 phys=1.2456 perc=0.0000 α=0.102 α_grad=-1.74e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.66,0.47 skip=0
+[v41   2075] fm=2.1574 band=0.1425 phys=1.2429 perc=0.0000 α=0.102 α_grad=3.77e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.65,0.48 skip=0
+[v41   2100] fm=2.2627 band=0.1449 phys=1.2393 perc=0.0000 α=0.102 α_grad=-1.95e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.65,0.48 skip=0
+[v41   2125] fm=2.2211 band=0.1455 phys=1.2361 perc=0.0000 α=0.102 α_grad=1.30e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.65,0.48 skip=0
+[v41   2150] fm=2.1507 band=0.1362 phys=1.2330 perc=0.0000 α=0.102 α_grad=1.58e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.64,0.49 skip=0
+[v41   2175] fm=2.2160 band=0.1445 phys=1.2298 perc=0.0000 α=0.102 α_grad=-2.30e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.64,0.49 skip=0
+[v41   2200] fm=2.2142 band=0.1476 phys=1.2266 perc=0.0000 α=0.102 α_grad=1.95e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.63,0.49 skip=0
+[v41   2225] fm=2.1061 band=0.1411 phys=1.2238 perc=0.0000 α=0.101 α_grad=1.99e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.63,0.49 skip=0
+[v41   2250] fm=2.1500 band=0.1419 phys=1.2206 perc=0.0000 α=0.101 α_grad=-2.29e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.62,0.50 skip=0
+[v41   2275] fm=2.2123 band=0.1416 phys=1.2174 perc=0.0000 α=0.101 α_grad=-1.96e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.62,0.50 skip=0
+[v41   2300] fm=2.1704 band=0.1477 phys=1.2141 perc=0.0000 α=0.101 α_grad=-1.71e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.62,0.50 skip=0
+[v41   2325] fm=2.2828 band=0.1469 phys=1.2111 perc=0.0000 α=0.101 α_grad=3.80e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.61,0.50 skip=0
+[v41   2350] fm=2.2052 band=0.1402 phys=1.2082 perc=0.0000 α=0.101 α_grad=1.06e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.61,0.50 skip=0
+[v41   2375] fm=2.0910 band=0.1503 phys=1.2049 perc=0.0000 α=0.101 α_grad=8.66e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.60,0.50 skip=0
+[v41   2400] fm=2.0550 band=0.1399 phys=1.2016 perc=0.0000 α=0.101 α_grad=-1.76e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.60,0.50 skip=0
+[v41   2425] fm=2.0223 band=0.1421 phys=1.1986 perc=0.0000 α=0.101 α_grad=-2.44e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.60,0.50 skip=0
+[v41   2450] fm=2.2116 band=0.1414 phys=1.1957 perc=0.0000 α=0.101 α_grad=1.50e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.59,0.50 skip=0
+[v41   2475] fm=2.2078 band=0.1407 phys=1.1924 perc=0.0000 α=0.101 α_grad=-1.16e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.59,0.50 skip=0
+[v41   2500] fm=2.1259 band=0.1415 phys=1.1893 perc=0.0000 α=0.101 α_grad=1.97e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.58,0.50 skip=0
+[v41   2525] fm=2.1452 band=0.1362 phys=1.1861 perc=0.0000 α=0.101 α_grad=2.10e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.58,0.50 skip=0
+[v41   2550] fm=2.1317 band=0.1389 phys=1.1828 perc=0.0000 α=0.101 α_grad=4.12e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.57,0.50 skip=0
+[v41   2575] fm=2.2181 band=0.1390 phys=1.1797 perc=0.0000 α=0.101 α_grad=1.57e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.57,0.50 skip=0
+[v41   2600] fm=2.1362 band=0.1307 phys=1.1769 perc=0.0000 α=0.101 α_grad=-1.31e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.57,0.50 skip=0
+[v41   2625] fm=2.2009 band=0.1368 phys=1.1735 perc=0.0000 α=0.101 α_grad=1.23e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.56,0.50 skip=0
+[v41   2650] fm=2.1652 band=0.1372 phys=1.1704 perc=0.0000 α=0.101 α_grad=3.30e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.56,0.50 skip=0
+[v41   2675] fm=2.0819 band=0.1306 phys=1.1675 perc=0.0000 α=0.101 α_grad=4.00e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.55,0.50 skip=0
+[v41   2700] fm=2.1606 band=0.1356 phys=1.1641 perc=0.0000 α=0.101 α_grad=-7.38e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.55,0.50 skip=0
+[v41   2725] fm=2.2194 band=0.1378 phys=1.1609 perc=0.0000 α=0.101 α_grad=4.87e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.55,0.50 skip=0
+[v41   2750] fm=2.0846 band=0.1347 phys=1.1580 perc=0.0000 α=0.101 α_grad=-1.26e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.54,0.50 skip=0
+[v41   2775] fm=2.0924 band=0.1378 phys=1.1548 perc=0.0000 α=0.101 α_grad=1.24e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.54,0.50 skip=0
+[v41   2800] fm=2.1425 band=0.1409 phys=1.1516 perc=0.0000 α=0.101 α_grad=-7.93e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.53,0.50 skip=0
+[v41   2825] fm=2.0462 band=0.1324 phys=1.1486 perc=0.0000 α=0.101 α_grad=2.53e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.53,0.50 skip=0
+[v41   2850] fm=2.2583 band=0.1363 phys=1.1455 perc=0.0000 α=0.101 α_grad=2.43e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.52,0.50 skip=0
+[v41   2875] fm=2.1310 band=0.1319 phys=1.1426 perc=0.0000 α=0.101 α_grad=2.93e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.52,0.50 skip=0
+[v41   2900] fm=2.1255 band=0.1351 phys=1.1391 perc=0.0000 α=0.101 α_grad=-9.20e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.52,0.50 skip=0
+[v41   2925] fm=2.2968 band=0.1369 phys=1.1360 perc=0.0000 α=0.101 α_grad=-1.89e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.51,0.50 skip=0
+[v41   2950] fm=2.0747 band=0.1475 phys=1.1329 perc=0.0000 α=0.101 α_grad=-3.01e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.51,0.50 skip=0
+[v41   2975] fm=2.0658 band=0.1316 phys=1.1298 perc=0.0000 α=0.101 α_grad=-1.83e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.50,0.50 skip=0
+[v41   3000] fm=2.1810 band=0.1350 phys=1.1265 perc=0.0000 α=0.101 α_grad=-1.31e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.50,0.50 skip=0
+[v41] samples -> /root/autodl-tmp/DSS_project/v41_ctrl_samples/step003000_s0..2_*.wav
+[v41] ckpt /root/autodl-tmp/DSS_project/checkpoints/v41_ctrl_step003000.pth
+[v41   3025] fm=2.0934 band=0.1284 phys=1.1235 perc=0.0000 α=0.101 α_grad=3.15e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.50,0.50 skip=0
+[v41   3050] fm=2.1446 band=0.1346 phys=1.1204 perc=0.0000 α=0.101 α_grad=-3.19e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.49,0.50 skip=0
+[v41   3075] fm=2.0503 band=0.1368 phys=1.1173 perc=0.0000 α=0.101 α_grad=6.91e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.49,0.50 skip=0
+[v41   3100] fm=2.1531 band=0.1356 phys=1.1141 perc=0.0000 α=0.101 α_grad=-1.77e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.48,0.50 skip=0
+[v41   3125] fm=2.1357 band=0.1326 phys=1.1112 perc=0.0000 α=0.101 α_grad=-6.30e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.48,0.50 skip=0
+[v41   3150] fm=2.2329 band=0.1347 phys=1.1078 perc=0.0000 α=0.101 α_grad=-6.12e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.47,0.50 skip=0
+[v41   3175] fm=2.1899 band=0.1332 phys=1.1046 perc=0.0000 α=0.101 α_grad=5.27e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.47,0.50 skip=0
+[v41   3200] fm=2.1509 band=0.1393 phys=1.1013 perc=0.0000 α=0.101 α_grad=-1.41e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.47,0.50 skip=0
+[v41   3225] fm=2.1775 band=0.1362 phys=1.0984 perc=0.0000 α=0.101 α_grad=1.24e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.46,0.50 skip=0
+[v41   3250] fm=2.1747 band=0.1343 phys=1.0952 perc=0.0000 α=0.101 α_grad=-6.45e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.46,0.50 skip=0
+[v41   3275] fm=2.0949 band=0.1284 phys=1.0922 perc=0.0000 α=0.101 α_grad=-4.73e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.45,0.50 skip=0
+[v41   3300] fm=2.0982 band=0.1287 phys=1.0889 perc=0.0000 α=0.101 α_grad=2.63e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.45,0.50 skip=0
+[v41   3325] fm=2.1475 band=0.1305 phys=1.0860 perc=0.0000 α=0.101 α_grad=-1.40e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.45,0.50 skip=0
+[v41   3350] fm=2.1841 band=0.1334 phys=1.0828 perc=0.0000 α=0.101 α_grad=1.59e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.44,0.50 skip=0
+[v41   3375] fm=2.1105 band=0.1394 phys=1.0798 perc=0.0000 α=0.101 α_grad=5.72e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.44,0.50 skip=0
+[v41   3400] fm=2.1176 band=0.1312 phys=1.0765 perc=0.0000 α=0.101 α_grad=1.04e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.43,0.50 skip=0
+[v41   3425] fm=2.0795 band=0.1289 phys=1.0734 perc=0.0000 α=0.101 α_grad=8.47e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.43,0.50 skip=0
+[v41   3450] fm=2.1674 band=0.1298 phys=1.0702 perc=0.0000 α=0.101 α_grad=2.48e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.42,0.50 skip=0
+[v41   3475] fm=2.1688 band=0.1362 phys=1.0671 perc=0.0000 α=0.101 α_grad=-4.63e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.42,0.50 skip=0
+[v41   3500] fm=2.1088 band=0.1315 phys=1.0640 perc=0.0000 α=0.101 α_grad=1.14e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.42,0.50 skip=0
+[v41   3525] fm=2.2543 band=0.1316 phys=1.0608 perc=0.0000 α=0.101 α_grad=1.66e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.41,0.50 skip=0
+[v41   3550] fm=2.1180 band=0.1283 phys=1.0580 perc=0.0000 α=0.101 α_grad=2.79e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.41,0.50 skip=0
+[v41   3575] fm=2.1055 band=0.1296 phys=1.0547 perc=0.0000 α=0.101 α_grad=-3.46e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.40,0.50 skip=0
+[v41   3600] fm=2.1684 band=0.1301 phys=1.0515 perc=0.0000 α=0.101 α_grad=-1.14e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.40,0.50 skip=0
+[v41   3625] fm=2.2025 band=0.1298 phys=1.0483 perc=0.0000 α=0.101 α_grad=-2.53e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.40,0.50 skip=0
+[v41   3650] fm=2.1439 band=0.1321 phys=1.0453 perc=0.0000 α=0.101 α_grad=8.21e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.39,0.50 skip=0
+[v41   3675] fm=2.1654 band=0.1330 phys=1.0422 perc=0.0000 α=0.101 α_grad=-2.10e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.39,0.50 skip=0
+[v41   3700] fm=2.1374 band=0.1327 phys=1.0390 perc=0.0000 α=0.101 α_grad=-1.10e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.38,0.50 skip=0
+[v41   3725] fm=2.1869 band=0.1290 phys=1.0358 perc=0.0000 α=0.101 α_grad=-1.29e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.38,0.50 skip=0
+[v41   3750] fm=2.2254 band=0.1330 phys=1.0326 perc=0.0000 α=0.101 α_grad=3.82e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.37,0.50 skip=0
+[v41   3775] fm=2.1631 band=0.1302 phys=1.0296 perc=0.0000 α=0.101 α_grad=1.66e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.37,0.50 skip=0
+[v41   3800] fm=2.1036 band=0.1275 phys=1.0265 perc=0.0000 α=0.101 α_grad=-1.29e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.37,0.50 skip=0
+[v41   3825] fm=2.1710 band=0.1258 phys=1.0232 perc=0.0000 α=0.101 α_grad=1.46e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.36,0.50 skip=0
+[v41   3850] fm=2.1639 band=0.1291 phys=1.0201 perc=0.0000 α=0.101 α_grad=4.93e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.36,0.50 skip=0
+[v41   3875] fm=2.2753 band=0.1306 phys=1.0168 perc=0.0000 α=0.101 α_grad=-3.21e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.35,0.50 skip=0
+[v41   3900] fm=2.2130 band=0.1386 phys=1.0139 perc=0.0000 α=0.101 α_grad=-9.44e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.35,0.50 skip=0
+[v41   3925] fm=2.1908 band=0.1294 phys=1.0109 perc=0.0000 α=0.101 α_grad=-2.22e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.35,0.50 skip=0
+[v41   3950] fm=2.1384 band=0.1260 phys=1.0075 perc=0.0000 α=0.101 α_grad=7.56e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.34,0.50 skip=0
+[v41   3975] fm=2.1309 band=0.1286 phys=1.0045 perc=0.0000 α=0.101 α_grad=-1.97e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.34,0.50 skip=0
+[v41   4000] fm=2.1462 band=0.1283 phys=1.0015 perc=0.0000 α=0.101 α_grad=1.13e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.33,0.50 skip=0
+[v41] samples -> /root/autodl-tmp/DSS_project/v41_ctrl_samples/step004000_s0..2_*.wav
+[v41   4025] fm=2.2449 band=0.1299 phys=0.9983 perc=0.0000 α=0.101 α_grad=-9.33e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.33,0.50 skip=0
+[v41   4050] fm=2.2352 band=0.1288 phys=0.9949 perc=0.0000 α=0.101 α_grad=1.06e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.32,0.50 skip=0
+[v41   4075] fm=2.2927 band=0.1337 phys=0.9919 perc=0.0000 α=0.101 α_grad=-1.23e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.32,0.50 skip=0
+[v41   4100] fm=2.1656 band=0.1298 phys=0.9888 perc=0.0000 α=0.101 α_grad=2.70e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.32,0.50 skip=0
+[v41   4125] fm=2.1783 band=0.1293 phys=0.9859 perc=0.0000 α=0.101 α_grad=-5.02e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.31,0.50 skip=0
+[v41   4150] fm=2.2304 band=0.1292 phys=0.9825 perc=0.0000 α=0.101 α_grad=5.97e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.31,0.50 skip=0
+[v41   4175] fm=2.0837 band=0.1262 phys=0.9796 perc=0.0000 α=0.101 α_grad=4.74e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.30,0.50 skip=0
+[v41   4200] fm=2.1280 band=0.1374 phys=0.9765 perc=0.0000 α=0.101 α_grad=-8.51e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.30,0.50 skip=0
+[v41   4225] fm=2.1571 band=0.1300 phys=0.9733 perc=0.0000 α=0.101 α_grad=1.13e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.30,0.50 skip=0
+[v41   4250] fm=2.2635 band=0.1344 phys=0.9700 perc=0.0000 α=0.101 α_grad=-2.34e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.29,0.50 skip=0
+[v41   4275] fm=2.1762 band=0.1354 phys=0.9668 perc=0.0000 α=0.101 α_grad=-8.61e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.29,0.50 skip=0
+[v41   4300] fm=2.0878 band=0.1283 phys=0.9639 perc=0.0000 α=0.101 α_grad=-5.11e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.28,0.50 skip=0
+[v41   4325] fm=2.1127 band=0.1263 phys=0.9609 perc=0.0000 α=0.101 α_grad=4.73e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.28,0.50 skip=0
+[v41   4350] fm=2.1426 band=0.1293 phys=0.9577 perc=0.0000 α=0.100 α_grad=-1.13e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.27,0.50 skip=0
+[v41   4375] fm=2.2269 band=0.1324 phys=0.9543 perc=0.0000 α=0.100 α_grad=-1.71e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.27,0.50 skip=0
+[v41   4400] fm=2.0210 band=0.1312 phys=0.9514 perc=0.0000 α=0.100 α_grad=6.11e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.27,0.50 skip=0
+[v41   4425] fm=2.2126 band=0.1232 phys=0.9482 perc=0.0000 α=0.100 α_grad=-1.42e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.26,0.50 skip=0
+[v41   4450] fm=2.1393 band=0.1320 phys=0.9450 perc=0.0000 α=0.100 α_grad=-2.07e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.26,0.50 skip=0
+[v41   4475] fm=2.1705 band=0.1291 phys=0.9419 perc=0.0000 α=0.100 α_grad=-5.61e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.25,0.50 skip=0
+[v41   4500] fm=2.0803 band=0.1260 phys=0.9388 perc=0.0000 α=0.100 α_grad=1.54e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.25,0.50 skip=0
+[v41   4525] fm=2.2435 band=0.1358 phys=0.9355 perc=0.0000 α=0.100 α_grad=-1.33e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.25,0.50 skip=0
+[v41   4550] fm=1.9901 band=0.1246 phys=0.9327 perc=0.0000 α=0.100 α_grad=-9.94e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.24,0.50 skip=0
+[v41   4575] fm=2.1192 band=0.1292 phys=0.9294 perc=0.0000 α=0.100 α_grad=-4.59e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.24,0.50 skip=0
+[v41   4600] fm=2.2017 band=0.1310 phys=0.9261 perc=0.0000 α=0.100 α_grad=-5.75e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.23,0.50 skip=0
+[v41   4625] fm=2.1609 band=0.1296 phys=0.9231 perc=0.0000 α=0.100 α_grad=2.50e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.23,0.50 skip=0
+[v41   4650] fm=2.1260 band=0.1208 phys=0.9200 perc=0.0000 α=0.100 α_grad=5.88e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.22,0.50 skip=0
+[v41   4675] fm=2.1559 band=0.1336 phys=0.9169 perc=0.0000 α=0.100 α_grad=8.06e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.22,0.50 skip=0
+[v41   4700] fm=2.1161 band=0.1299 phys=0.9137 perc=0.0000 α=0.100 α_grad=-1.60e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.22,0.50 skip=0
+[v41   4725] fm=2.0062 band=0.1232 phys=0.9109 perc=0.0000 α=0.100 α_grad=-1.02e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.21,0.50 skip=0
+[v41   4750] fm=2.1181 band=0.1364 phys=0.9076 perc=0.0000 α=0.100 α_grad=1.38e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.21,0.50 skip=0
+[v41   4775] fm=2.0931 band=0.1294 phys=0.9044 perc=0.0000 α=0.100 α_grad=-1.06e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.20,0.50 skip=0
+[v41   4800] fm=2.1126 band=0.1250 phys=0.9012 perc=0.0000 α=0.100 α_grad=7.15e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.20,0.50 skip=0
+[v41   4825] fm=2.0955 band=0.1236 phys=0.8980 perc=0.0000 α=0.100 α_grad=-1.99e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.20,0.50 skip=0
+[v41   4850] fm=2.1830 band=0.1255 phys=0.8949 perc=0.0000 α=0.100 α_grad=3.45e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.19,0.50 skip=0
+[v41   4875] fm=2.1778 band=0.1275 phys=0.8918 perc=0.0000 α=0.100 α_grad=-2.17e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.19,0.50 skip=0
+[v41   4900] fm=2.1539 band=0.1304 phys=0.8886 perc=0.0000 α=0.100 α_grad=1.34e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.18,0.50 skip=0
+[v41   4925] fm=2.1296 band=0.1258 phys=0.8856 perc=0.0000 α=0.100 α_grad=5.82e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.18,0.50 skip=0
+[v41   4950] fm=2.1765 band=0.1247 phys=0.8826 perc=0.0000 α=0.100 α_grad=2.03e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.17,0.50 skip=0
+[v41   4975] fm=2.1729 band=0.1300 phys=0.8793 perc=0.0000 α=0.100 α_grad=2.51e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.17,0.50 skip=0
+[v41   5000] fm=2.1384 band=0.1285 phys=0.8762 perc=0.0000 α=0.100 α_grad=-2.61e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.17,0.50 skip=0
+[v41] samples -> /root/autodl-tmp/DSS_project/v41_ctrl_samples/step005000_s0..2_*.wav
+[v41   5025] fm=2.1335 band=0.1254 phys=0.8730 perc=0.0000 α=0.100 α_grad=-2.11e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.16,0.50 skip=0
+[v41   5050] fm=2.2079 band=0.1283 phys=0.8698 perc=0.0000 α=0.100 α_grad=9.67e-04 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.16,0.50 skip=0
+[v41   5075] fm=2.0900 band=0.1332 phys=0.8667 perc=0.0000 α=0.100 α_grad=4.16e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.15,0.50 skip=0
+[v41   5100] fm=2.0804 band=0.1289 phys=0.8637 perc=0.0000 α=0.100 α_grad=-1.06e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.15,0.50 skip=0
+[v41   5125] fm=2.0959 band=0.1243 phys=0.8607 perc=0.0000 α=0.100 α_grad=7.19e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.15,0.50 skip=0
+[v41   5150] fm=2.0506 band=0.1271 phys=0.8574 perc=0.0000 α=0.100 α_grad=-3.12e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.14,0.50 skip=0
+[v41   5175] fm=2.1046 band=0.1380 phys=0.8542 perc=0.0000 α=0.100 α_grad=-1.31e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.14,0.50 skip=0
+[v41   5200] fm=2.1738 band=0.1337 phys=0.8510 perc=0.0000 α=0.100 α_grad=-8.57e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.13,0.50 skip=0
+[v41   5225] fm=2.0731 band=0.1292 phys=0.8480 perc=0.0000 α=0.100 α_grad=-5.18e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.13,0.50 skip=0
+[v41   5250] fm=2.0827 band=0.1283 phys=0.8449 perc=0.0000 α=0.100 α_grad=-5.31e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.12,0.50 skip=0
+[v41   5275] fm=2.1273 band=0.1266 phys=0.8418 perc=0.0000 α=0.100 α_grad=-8.90e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.12,0.50 skip=0
+[v41   5300] fm=2.1668 band=0.1324 phys=0.8385 perc=0.0000 α=0.100 α_grad=-2.65e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.12,0.50 skip=0
+[v41   5325] fm=2.1646 band=0.1295 phys=0.8354 perc=0.0000 α=0.100 α_grad=2.01e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.11,0.50 skip=0
+[v41   5350] fm=2.2164 band=0.1409 phys=0.8322 perc=0.0000 α=0.100 α_grad=-1.54e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.11,0.50 skip=0
+[v41   5375] fm=2.1476 band=0.1312 phys=0.8292 perc=0.0000 α=0.100 α_grad=9.64e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.10,0.50 skip=0
+[v41   5400] fm=2.1161 band=0.1384 phys=0.8260 perc=0.0000 α=0.100 α_grad=2.46e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.10,0.50 skip=0
+[v41   5425] fm=2.2158 band=0.1376 phys=0.8229 perc=0.0000 α=0.100 α_grad=3.32e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.10,0.50 skip=0
+[v41   5450] fm=2.1681 band=0.1265 phys=0.8199 perc=0.0000 α=0.100 α_grad=1.22e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.09,0.50 skip=0
+[v41   5475] fm=2.1179 band=0.1277 phys=0.8167 perc=0.0000 α=0.100 α_grad=-8.51e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.09,0.50 skip=0
+[v41   5500] fm=2.0803 band=0.1288 phys=0.8136 perc=0.0000 α=0.100 α_grad=-1.45e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.08,0.50 skip=0
+[v41   5525] fm=2.0960 band=0.1272 phys=0.8105 perc=0.0000 α=0.100 α_grad=1.34e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.08,0.50 skip=0
+[v41   5550] fm=2.1683 band=0.1257 phys=0.8073 perc=0.0000 α=0.100 α_grad=-2.24e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.07,0.50 skip=0
+[v41   5575] fm=2.2369 band=0.1332 phys=0.8042 perc=0.0000 α=0.100 α_grad=2.84e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.07,0.50 skip=0
+[v41   5600] fm=2.0161 band=0.1312 phys=0.8012 perc=0.0000 α=0.100 α_grad=2.71e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.07,0.50 skip=0
+[v41   5625] fm=2.0684 band=0.1426 phys=0.7980 perc=0.0000 α=0.100 α_grad=1.56e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.06,0.50 skip=0
+[v41   5650] fm=2.0705 band=0.1307 phys=0.7948 perc=0.0000 α=0.100 α_grad=-1.10e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.06,0.50 skip=0
+[v41   5675] fm=2.1473 band=0.1267 phys=0.7918 perc=0.0000 α=0.100 α_grad=8.27e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.05,0.50 skip=0
+[v41   5700] fm=2.0683 band=0.1248 phys=0.7886 perc=0.0000 α=0.100 α_grad=1.24e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.05,0.50 skip=0
+[v41   5725] fm=2.1832 band=0.1250 phys=0.7855 perc=0.0000 α=0.100 α_grad=1.43e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.05,0.50 skip=0
+[v41   5750] fm=2.2810 band=0.1303 phys=0.7823 perc=0.0000 α=0.100 α_grad=1.59e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.04,0.50 skip=0
+[v41   5775] fm=2.1335 band=0.1245 phys=0.7792 perc=0.0000 α=0.100 α_grad=-2.91e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.04,0.50 skip=0
+[v41   5800] fm=2.2350 band=0.1383 phys=0.7762 perc=0.0000 α=0.100 α_grad=5.49e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.03,0.50 skip=0
+[v41   5825] fm=2.2693 band=0.1316 phys=0.7729 perc=0.0000 α=0.100 α_grad=-1.60e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.03,0.50 skip=0
+[v41   5850] fm=2.1506 band=0.1262 phys=0.7699 perc=0.0000 α=0.100 α_grad=-5.44e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.02,0.50 skip=0
+[v41   5875] fm=2.1910 band=0.1339 phys=0.7666 perc=0.0000 α=0.100 α_grad=-1.97e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.02,0.50 skip=0
+[v41   5900] fm=2.2617 band=0.1291 phys=0.7634 perc=0.0000 α=0.100 α_grad=-1.04e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.02,0.50 skip=0
+[v41   5925] fm=2.2949 band=0.1216 phys=0.7604 perc=0.0000 α=0.100 α_grad=-6.46e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.01,0.50 skip=0
+[v41   5950] fm=2.0747 band=0.1276 phys=0.7574 perc=0.0000 α=0.100 α_grad=3.72e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.01,0.50 skip=0
+[v41   5975] fm=2.1978 band=0.1280 phys=0.7541 perc=0.0000 α=0.100 α_grad=-3.12e-02 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.00,0.50 skip=0
+[v41   5999] fm=2.0645 band=0.1224 phys=0.7512 perc=0.0000 α=0.100 α_grad=4.59e-03 vg=0.00e+00 lr=3.0e-04 w(ph,pb)=1.00,0.50 skip=0
+[v41] total time 2694s; skip=0/6000

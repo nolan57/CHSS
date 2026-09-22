@@ -1,0 +1,26 @@
+{
+  "component": "V4.2-B-b-04 Stage-2 GPU TRAINING CONTRACT (final, user-confirmed GPU)",
+  "date": "2026-09-21",
+  "validated_reuse": {
+    "from_opencpop_ann": "score_interpreter.py:138",
+    "build_phn_timeline": "score_interpreter.py:282",
+    "schedule_19": "verify_b_b04.py",
+    "up44": "verify_b_b04.py",
+    "render_transition_16k": "verify_b_b02.py",
+    "FPS": "verify_b_b04.py (100)",
+    "PHN_DIM": "stg2 contract (58)"
+  },
+  "training": {
+    "data": "3239 ann -> (zbio,controls,phn_onehot) -> (y_dsp,y16k) pairs, deterministic (validated)",
+    "seam_edit": "m6_flowmatch.py:334 cond=cat([zbio,controls]) -> cat([zbio,controls,phn_onehot])",
+    "cond_dim": "Z_DIM+CONTROL_DIM+PHN_DIM(58)",
+    "objective": "learn f_theta(phn_t,6D_t,context,singer) on the OpenCPOP train-free core chain; residual=Stage-1 render",
+    "gates": "Q1 capacity/Q2 direction/Q3 physics/Q4 stability on held-out singers",
+    "gpu": "B-b-04 pre-scope: no new gates, training core only"
+  },
+  "next_action": [
+    "B-b-06 target-singer DATA FIRST (dry vocal+lyrics+alignment+6D) -> then B-b-05 per-singer adapter; B-b-05 NOT claimable before B-b-06",
+    "iong/ue fallback registered (iong->ong, ue->e) per decision-record next-action item 5"
+  ],
+  "elapsed_s": 0.0
+}
