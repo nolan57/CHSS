@@ -30,8 +30,14 @@ GLOTTAL_FLOW_GAIN = 5e-4
 
 
 def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
-            sample_rate=ENGINE_RATE, device="cpu"):
-    """v6 LF volume-velocity at 16 kHz (scalar controls, (B,) each)."""
+            sample_rate=ENGINE_RATE, device="cpu",
+            noise_bias=0.0, harmonic_bias=0.0):
+    """v6 LF volume-velocity at 16 kHz (scalar controls, (B,) each).
+
+    `noise_bias`/`harmonic_bias` adjust the harmonic-vs-breath-noise mix
+    weights before synthesis (e.g. 0.0 keeps the v6 default; -6 pulls the
+    breath-noise floor to ~0% for a clean modal vowel).
+    """
     from differentiable.diff_glottal import DifferentiableGlottalModel
     dev = torch.device(device)
     controls = {
@@ -48,6 +54,12 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
             controls[k] = controls[k].expand(B)
     gl = DifferentiableGlottalModel(sample_rate=sample_rate)
     gl.noise_generator = torch.Generator().manual_seed(123)
+    if noise_bias:
+        gl.noise_bias = torch.nn.Parameter(torch.tensor(
+            float(noise_bias), device=dev, dtype=torch.float32))
+    if harmonic_bias:
+        gl.harmonic_bias = torch.nn.Parameter(torch.tensor(
+            float(harmonic_bias), device=dev, dtype=torch.float32))
     u_g = gl(**controls, n_samples=n_16k)          # (B, 16k) normalized
     return u_g, gl
 

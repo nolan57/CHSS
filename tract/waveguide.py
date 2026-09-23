@@ -85,6 +85,15 @@ class TractWaveguide(nn.Module):
         damping: (B, N_SEG) optional spatial damping.
         nasal_areas: (B, N_NASAL) optional nasal tract area profile.
         velum_idx: index in oral tract where velum couples (default 22).
+        event_source: (B, S) optional LOCALIZED aperiodic flow source (m^3/s)
+            at lattice rate, injected at the scattering junction `event_node`
+            (P3-H1 articulation-event topo: constriction-localized noise).
+            Sign convention: a positive flow adds +rho*c*U/(A_k + A_{k+1}) to
+            BOTH outgoing pressure waves at that junction, i.e. the source
+            launches waves up- and down-stream from the constriction site.
+            Default None keeps the pre-P3-H1 behaviour bit-identical.
+        event_node: int, junction index k in [1, N_SEG-2], i.e. the junction
+            BETWEEN segment k and k+1 where the event source enters.
     returns:
         (B, S) radiated pressure p_out = (1 + r_lip) * f_plus at the lips 
                (+ nasal radiated output if nasal tract is active).
@@ -118,13 +127,25 @@ class TractWaveguide(nn.Module):
         k = RHO * C / (areas[:, 0:1] + self.a_glottis)
         return rg, k
 
-    def forward(self, areas, source, damping=None, nasal_areas=None, velum_idx=22):
+    def forward(self, areas, source, damping=None, nasal_areas=None, velum_idx=22,
+                event_source=None, event_node=None):
         areas = areas.unsqueeze(0) if areas.dim() == 1 else areas
         B, N = areas.shape
         S = source.shape[1]
         eps = self.eps
         
         has_nasal = nasal_areas is not None
+        if event_source is not None:
+            if event_node is None:
+                raise ValueError("event_source given but event_node is None")
+            if not (0 <= event_node <= N - 2):
+                raise ValueError(f"event_node {event_node} out of range for N={N}")
+            if event_node == velum_idx - 1:
+                raise ValueError("event_node must differ from the velum 3-way junction")
+            if event_source.shape != source.shape:
+                raise ValueError(
+                    f"event_source shape {tuple(event_source.shape)} != source "
+                    f"shape {tuple(source.shape)}")
         if has_nasal:
             nasal_areas = nasal_areas.unsqueeze(0) if nasal_areas.dim() == 1 else nasal_areas
             N_nas = nasal_areas.shape[1]
@@ -163,6 +184,17 @@ class TractWaveguide(nn.Module):
             bj = b[:, 1:]                         # left-going at junctions 0..N-2
             f_right = t_f * fj - r_j * bj         # into segments 1..N-1
             b_left = r_j * fj + t_b * bj          # into segments 0..N-2
+
+            if event_source is not None:
+                # P3-H1: constriction-localized flow source. A positive flow
+                # source injects +rho*c*U/(A_k + A_{k+1}) into BOTH outgoing
+                # pressure waves at the junction between segment event_node
+                # and event_node+1, launching the event up- and down-stream.
+                A_k = areas[:, event_node]
+                A_k1 = areas[:, event_node + 1]
+                delta = (RHO * C * event_source[:, t]) / (A_k + A_k1 + eps)
+                f_right[:, event_node] += delta
+                b_left[:, event_node] += delta
             
             if has_nasal:
                 # 3-way junction at velum_idx

@@ -1,0 +1,79 @@
+{
+ "verifier": "verify_bb_c1_event_source.py",
+ "component": "BB-C1",
+ "version": "1.0",
+ "date": "2026-09-22 22:45:47",
+ "tests": [
+  {
+   "id": "E1_s_fricative_lsd_5db",
+   "pass": true,
+   "detail": "alveolar fricative /s/: LSD=4.42 dB over [150,7000] (speech band 3.92 dB); front-cavity res KL [3185] vs FDTD [2274, 3805, 5331] Hz in [2000,6000]"
+  },
+  {
+   "id": "E2_t_closure_lsd_5db",
+   "pass": true,
+   "detail": "alveolar stop /t/ (closed): LSD=4.56 dB over [150,7000] (speech band 4.52 dB); front-cavity res KL [3131, 4791, 5924] vs FDTD [2439, 3720, 5288] Hz in [2000,6000]"
+  },
+  {
+   "id": "E3_uniform_lsd_3db",
+   "pass": true,
+   "detail": "uniform tube midpoint: LSD=2.19 dB over [150,7000] (speech band 2.21 dB); KL pk 480 Hz, FDTD pk 481 Hz"
+  },
+  {
+   "id": "E4_determinism_finite",
+   "pass": true,
+   "detail": "bit-identical KL=True FDTD=True, finite=True"
+  }
+ ],
+ "gates": {
+  "E1_s_fricative_lsd_5db": true,
+  "E2_t_closure_lsd_5db": true,
+  "E3_uniform_lsd_3db": true,
+  "E4_determinism_finite": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 4,
+  "of": 4,
+  "elapsed_s": 46.5,
+  "tolerances": "E1/E2 event-junction->lip envelope LSD <= 5 dB over [150,7000] Hz for the /s/ and /t/ constrictions (the project's documented independent-kernel bound, V4.0-C4 T2) + front-cavity sibilance resonance in [2000,6000] Hz in both solvers; E3 uniform tube LSD <= 3 dB + dominant peaks within 5%; E4 determinism+finite; sub-500 Hz static-pressure scope difference reported as info, not gated",
+  "constriction_site": "alveolar segment 37/44, front cavity 6 seg (planned articulation, not fit to render)"
+ },
+ "artifact": "bb_c1_event_source.json",
+ "info": {
+  "s_fricative_kl_peaks": [
+   3185.4
+  ],
+  "s_fricative_fdtd_peaks": [
+   324.4,
+   2274.1,
+   3804.8
+  ],
+  "s_fricative_lsd": 4.42292717964474,
+  "s_fricative_lsd_speech_500": 3.9193035035332255,
+  "t_closure_kl_peaks": [
+   3131.0,
+   4791.2,
+   5924.0
+  ],
+  "t_closure_fdtd_peaks": [
+   201.2,
+   2438.6,
+   3719.5
+  ],
+  "t_closure_lsd": 4.557252782773882,
+  "t_closure_lsd_speech_500": 4.524565725461766,
+  "uniform_kl_peaks": [
+   479.9,
+   2517.5,
+   4208.8
+  ],
+  "uniform_fdtd_peaks": [
+   480.9,
+   2487.0,
+   4147.4
+  ],
+  "uniform_lsd": 2.1852669360976296,
+  "uniform_lsd_speech_500": 2.2127257874931634
+ }
+}

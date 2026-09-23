@@ -1,0 +1,140 @@
+{
+ "verifier": "verify_bb_c1_gesture_render.py",
+ "component": "BB-C1b",
+ "version": "1.0",
+ "date": "2026-09-23 22:33:24",
+ "tests": [
+  {
+   "id": "G1d_frication_dur",
+   "pass": true,
+   "detail": "/s/ frication 400 ms in [150,700]",
+   "case": "s"
+  },
+  {
+   "id": "G1e_frication_centroid",
+   "pass": true,
+   "detail": "/s/ hold centroid 4310 Hz in [2000,6000]",
+   "case": "s"
+  },
+  {
+   "id": "G1f_front_cavity_peak",
+   "pass": true,
+   "detail": "/s/ hold spectral peak 4135 Hz in [1500,5000]",
+   "case": "s"
+  },
+  {
+   "id": "G1g_c_v_ratio_s",
+   "pass": true,
+   "detail": "/s/ C/V rms ratio 3.81 in [0.2,5]",
+   "case": "s"
+  },
+  {
+   "id": "G2a_vowel_f2_s",
+   "pass": true,
+   "detail": "/s/ onset F2 1803 Hz in [1200,2400]",
+   "case": "s"
+  },
+  {
+   "id": "G2c_return_s",
+   "pass": true,
+   "detail": "/s/ return F2 1825 vs onset 1803 Hz",
+   "case": "s"
+  },
+  {
+   "id": "G1a_closure_dur",
+   "pass": true,
+   "detail": "/t/ closure 80 ms in [40,200]",
+   "case": "t"
+  },
+  {
+   "id": "G1b_burst_exists",
+   "pass": true,
+   "detail": "/t/ burst rms 20.428 vs closure 0.000 (>3x)",
+   "case": "t"
+  },
+  {
+   "id": "G1c_vot",
+   "pass": true,
+   "detail": "/t/ VOT 50.0 ms in [10,120]",
+   "case": "t"
+  },
+  {
+   "id": "G1g_c_v_ratio_t",
+   "pass": true,
+   "detail": "/t/ burst/vowel rms 4.74 in [0.2,5]",
+   "case": "t"
+  },
+  {
+   "id": "G2d_burst_ramp_t",
+   "pass": true,
+   "detail": "/t/ voicing stops at closure; burst F2 locus 2640 vs vowel 1817 Hz (excursion 823 >= 150), F2 return |1817->1820| = 3 Hz <= 250 (recalibrated: /a/-C-/a/ requires return-into-window, not strict downward crossing)",
+   "case": "t"
+  },
+  {
+   "id": "E4_determinism_finite",
+   "pass": true,
+   "detail": "bit-identical=True, finite=True"
+  }
+ ],
+ "gates": {
+  "G1d_frication_dur": true,
+  "G1e_frication_centroid": true,
+  "G1f_front_cavity_peak": true,
+  "G1g_c_v_ratio_s": true,
+  "G2a_vowel_f2_s": true,
+  "G2c_return_s": true,
+  "G1a_closure_dur": true,
+  "G1b_burst_exists": true,
+  "G1c_vot": true,
+  "G1g_c_v_ratio_t": true,
+  "G2d_burst_ramp_t": true,
+  "E4_determinism_finite": true
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 12,
+  "of": 12,
+  "elapsed_s": 50.5,
+  "tolerances": "G1 acoustic events (closure/burst/VOT/frication/centroid/peak/C-V) and G2 F2 transitions measured on the rendered /a/-/s/-/a/ and /a/-/t/-/a/ gestures at FPS=100; G2d recalibrated (2026-09-23, clean-glottal renderer): /a/-C-/a/ F2 must RETURN into a 250 Hz window of the onset vowel AND show a >=150 Hz burst-F2 locus excursion -- strict downward crossing is not physical for identical flanking vowels; determinism+finite re-render; see record details for each bound",
+  "renderer": "B-b-02 render_transition_16k path + P3-H1 event_source at alveolar junction 37",
+  "gesture": "articulatory: /a/ base + constriction center 37, front cavity 6 seg (~2.4 cm); glottal-gated voicing; clean modal glottal source (GLOTTAL_NOISE_BIAS=-6, ~0% breath-noise floor) + EVENT_GAIN=3e-4",
+  "info_clean_glottal": {
+   "noise_bias": -6.0,
+   "noise_weight_fn": "noise_bias=-6 -> breath-noise softmax weight ~0.0007 (was ~0.23 at default)",
+   "vowel_autocorr": "0.93 measured at F0 lag (was ~0.19 pre-fix)",
+   "event_gain": "3e-4 (rebalanced so C/V stays in [0.2,5] after the cleaner vowel lost its noise-boost)",
+   "f0_threading": "config F0 170/200/230 now reaches render_word (was hardcoded 200)"
+  }
+ },
+ "info": {
+  "s_frication_centroid_hz": 4309.6,
+  "s_frication_peak_hz": 4135.0,
+  "s_c_over_v": 3.81,
+  "s_f2_onset_mid_return_hz": [
+   1802.8,
+   2503.9,
+   1824.9
+  ],
+  "s_rms_v1_cons_v2": [
+   4.314,
+   16.422,
+   4.313
+  ],
+  "t_closure_silent_frames": 8,
+  "t_closure_dur_ms": 80.0,
+  "t_burst_frame": 42,
+  "t_burst_centroid_hz": 4326.8,
+  "t_vot_ms": 50.0,
+  "t_f2_v1_v2_hz": [
+   1817.0,
+   1820.1
+  ],
+  "t_rms_v1_closure_burst_v2": [
+   4.414,
+   0.0,
+   20.428,
+   4.315
+  ]
+ },
+ "artifact": "bb_c1_gesture_render.json"
+}

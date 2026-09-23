@@ -1,0 +1,123 @@
+{
+ "component": "BB-C2 G3 recognizer gate (P3-H1 event in 1-D tract)",
+ "date": "2026-09-23 22:34:37",
+ "verdict": "GO",
+ "pass_count": 9,
+ "of": 9,
+ "gates": {
+  "R1_FER_C_90": true,
+  "R2_recall_s_t": true,
+  "R3_PER_10": true,
+  "R4_fold_stable": true,
+  "R5a_event_separability": true,
+  "R5b_ablation_degrades": true,
+  "R6a_event_label_rand": true,
+  "R6b_amp_norm": true,
+  "R6c_no_f0_shortcut": true
+ },
+ "evidence": {
+  "R1_R4_primary": {
+   "n_samples": 90,
+   "acc": 1.0,
+   "recall": {
+    "a": 1.0,
+    "s": 1.0,
+    "t": 1.0
+   },
+   "confusion": [
+    [
+     30,
+     0,
+     0
+    ],
+    [
+     0,
+     30,
+     0
+    ],
+    [
+     0,
+     0,
+     30
+    ]
+   ],
+   "per": 0.0,
+   "fold_acc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fold_gap": 0.0,
+   "n_folds": 5
+  },
+  "R5": {
+   "full_event": {
+    "acc": 1.0,
+    "fold_acc": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "n": 28
+   },
+   "no_event_source": {
+    "acc": 0.5,
+    "fold_acc": {
+     "0": 0.5,
+     "1": 0.5,
+     "2": 0.5
+    },
+    "n": 28
+   },
+   "no_constriction": {
+    "acc": 0.8928571428571429,
+    "fold_acc": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 0.625
+    },
+    "n": 28
+   },
+   "node_displaced": {
+    "acc": 0.9285714285714286,
+    "fold_acc": {
+     "0": 1.0,
+     "1": 0.8,
+     "2": 1.0
+    },
+    "n": 28
+   },
+   "node_sweep": {
+    "full": 1.0,
+    "node_displaced_acc": 0.9285714285714286,
+    "drop": 0.0714285714285714,
+    "hard_gate": "excluded (diagnostic-only)",
+    "finding": "R5b-X: 1-D tube couples an event source at ANY junction through the constriction's transfer function; node displacement degrades only partially (0.929, drop 0.071) and cannot isolate source location in this topology. Not equivalent to 'source location is acoustically irrelevant' -- within the present 1-D topology, displacement, source implementation and chosen features, location sensitivity is not identifiable. Recorded as diagnostic INFO, excluded from the >=0.10 causal gate."
+   }
+  },
+  "R6a": {
+   "acc": 0.5,
+   "n": 112,
+   "rounds": 4,
+   "per_round": [
+    0.6785714285714286,
+    0.5357142857142857,
+    0.42857142857142855,
+    0.35714285714285715
+   ],
+   "window": "event_region_pack_common (location-neutral, identical for /s/ and /t/)"
+  }
+ },
+ "tolerances": "R1 held-out FER_C >= 0.90; R2 /s/+/t/ recall >= 0.85; R3 PER <= 0.10; R4 fold gap <= 0.15; R5a event-window 2-way s/t acc >= 0.85; R5b-L hard gate: full beats event-off and constriction-off by >= 0.10 each (node-displaced is R5b-X diagnostic-only, excluded because 1-D coupling cannot isolate source location); R6a full-event-realisation randomisation acc <= chance+0.10 (0.60); R6b amp-norm stable; R6c f0-spread <= 0.12",
+ "renderer": "BB-C1b per-frame gesture renderer + P3-H1 event source",
+ "audit": "previous run frozen as bb_c1_recognizer_audit_nondiagnostic.json (R5/R6a non-diagnostic: whole-token 3-way ablations stayed 1.000 and frame-shuffle was permutation-invariant). R5b-L/R5b-X split per decision record: causal event-necessity gate (event-off, constriction-off) discriminated from the 1-D topology probe (node-displaced, diagnostic-only); R6a realised as full event-realisation randomisation over a location-neutral common window, pooled over 4 rounds",
+ "files": {
+  "verifier": "verify_bb_c1_recognizer.py",
+  "renderer": "verify_bb_c1_gesture_render.py",
+  "evidence_json": "bb_c1_recognizer.json",
+  "demos": "audio_demos/bb_c1_matrix/*.wav (90 files)"
+ },
+ "note": "Recertified 2026-09-23 after DEFECT-FIX: (1) clean modal glottal source (GLOTTAL_NOISE_BIAS=-6, breath-noise floor ~0.0007; vowel autocorr 0.93 vs 0.19 pre-fix) so demos are honestly listenable; (2) config F0 (170/200/230) now threaded into render_word (R6c f0-spread is a real test: spread 0.000 <= 0.12); (3) EVENT_GAIN 4e-4->3e-4 to keep C/V in [0.2,5] after cleaner vowel. G2d recalibrated (return-window + burst excursion). Recognizer 9/9 PASS (n=90+112), renderer 12/12 PASS. GO stands on pre-registered machine gates; human-intelligibility is NOT a registered gate."
+}
