@@ -1,0 +1,29 @@
+{
+ "gate": "CAN-PHASE0",
+ "all_pass": true,
+ "checks": {
+  "L1_lexicon_pin": {
+   "pass": true,
+   "detail": "9b053a594c80eae7"
+  },
+  "L2_grid_all_pass": {
+   "pass": true,
+   "detail": "['ALL_PASS', 'entering_7_8_9_derivable', 'nasal_m_n_ng', 'stop_ptk', 'syllabic_m_ng', 'tones_1_6']"
+  },
+  "D1_script_coverage": {
+   "pass": true,
+   "detail": "n=57 {'T': 18, 'C': 9, 'N': 6, 'L': 10, 'S': 7, 'P': 7}"
+  },
+  "D2_performances": {
+   "pass": true,
+   "detail": "['5 slow octave glides on fixed vowel (system-ID)', '1 hummed scale, mouth close"
+  }
+ },
+ "track_L": "DONE (lexicon vendored + pinned + grid audited)",
+ "track_D": "SPEC_READY (57-item script + performances; Lexis landed 50+7, pinjam + performance takes remain user-recorded)",
+ "blockers": [
+  "user recordings (7 pinjam variants + glides/hum/efforts)",
+  "MVP-07 real-corpus held-out: PARTIALLY eased by Lexis set"
+ ],
+ "next": "Phase 1 E0 can_jyutping.py (needs lexicon only - unblocked)"
+}

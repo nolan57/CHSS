@@ -1,0 +1,33 @@
+{
+ "gate": "G-CAN-01",
+ "all_pass": true,
+ "checks": {
+  "G1_all_parse": {
+   "pass": true,
+   "detail": "n=2167 errors=0"
+  },
+  "G2_checkedness": {
+   "pass": true,
+   "detail": "bad=0 pinjam=25"
+  },
+  "G3_nasal_syllabic": {
+   "pass": true,
+   "detail": "bad=0"
+  },
+  "G4_duration": {
+   "pass": true,
+   "detail": "bad=0"
+  },
+  "G5_script_consistency": {
+   "pass": true,
+   "detail": "bad=[]"
+  },
+  "G6_determinism": {
+   "pass": true,
+   "detail": "7065a1f4428df0bb"
+  }
+ },
+ "n_syllables": 2167,
+ "gesture_sha16": "7065a1f4428df0bb",
+ "tone_targets_version": "tone-targets-v0-hypothesis"
+}

@@ -1,0 +1,44 @@
+{
+ "gate": "G-CAN-02/03-structural",
+ "all_pass": true,
+ "checks": {
+  "S1_sanity": {
+   "pass": true,
+   "detail": "bad=[]"
+  },
+  "tract_static": {
+   "pass": true,
+   "detail": "local-peak ok=True"
+  },
+  "G-CAN-02_machinery": {
+   "pass": true,
+   "detail": "rms_paired_delta=2.31dB (machinery only, no perceptual claim)"
+  },
+  "G-CAN-03_preservation": {
+   "pass": true,
+   "detail": "min_corr=0.990 max_flat=0.004 min_carsep=1.22dB interaction=0.707(recorded)"
+  },
+  "Q-T1a_precursor": {
+   "pass": true,
+   "detail": "groups=5 min_pairwise=1.54dB spearman=0.700(info)"
+  },
+  "determinism": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "rms_paired_delta_db": 2.30623802509955,
+ "interaction": 0.707282315634471,
+ "spearman_info": 0.6999999999999965,
+ "min_pairwise_db": 1.5371552319007797,
+ "min_contour_corr": 0.9903075977410922,
+ "max_level_flat": 0.003939858036582478,
+ "per_tone_delta_db": {
+  "1": 2.6352268884696564,
+  "2": 1.0964685880012865,
+  "3": 0.3773764999521596,
+  "4": -3.5080356727643824,
+  "6": -2.4491381585743106
+ },
+ "note": "machinery gates only; perceptual claims deferred to recordings"
+}

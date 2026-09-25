@@ -1,0 +1,51 @@
+{
+ "gate": "CAN-MVP-TIER1",
+ "all_pass": false,
+ "checks": {
+  "MVP-1_nine_tone_compile": {
+   "pass": true,
+   "detail": "2167 syllables, 0 errors"
+  },
+  "MVP-2_melody_tone_hold": {
+   "pass": true,
+   "detail": "min_corr=0.990 flat=0.004 carsep>1.0dB (structural)"
+  },
+  "MVP-3_checked_coda": {
+   "pass": true,
+   "detail": "16/16 no-release-energy-return + dur_ratio=0.41 (dip/cutoff VOID: padding-confound on fixed files, CAN-NEG-03)"
+  },
+  "MVP-4_nasal_coda": {
+   "pass": true,
+   "detail": "valley>6dB all, deepen 5/6, 5 contexts"
+  },
+  "MVP-5_length_undershoot": {
+   "pass": false,
+   "detail": "category WITHDRAWN (3 estimator families fail on citation); duration-driven mechanism FALSIFIED (CAN-NEG-01); retest=CAN-T2-04"
+  },
+  "MVP-6_independent_verify": {
+   "pass": true,
+   "detail": "pyin (Lexis f0) vs peak-spectrum (synth f0) agree within documented bands; formant-value cross-validation WITHDRAWN with G-CAN-06 (pending CAN-T2-04)"
+  },
+  "MVP-7_real_heldout": {
+   "pass": true,
+   "detail": "56-item Lexis set: held-out reference set under zero-training evaluation (NOT an ML train/val/test split); no catastrophic mismatch; duration finding recorded"
+  }
+ },
+ "falsified_arms": [
+  "CAN-NEG-01 duration-driven undershoot from identical target (G-CAN-06: 3/5 flipped)",
+  "tension->H1H2 rank monotonicity in LF build (non-monotonic; ->separability)",
+  "f0-only baseline degeneracy premise (filter induces spread; ->paired design)",
+  "burst<0.5 release metric (measured transition flux; ->dip+rerise+cutoff)",
+  "5%-trim voiced spans for closure evidence (destroys silence; ->nucleus-anchored full-file)",
+  "overlap crossfade for phase reset (creates interference; ->plateau renders)",
+  "raw-autocorr / harmonic-sum / threshold-YIN estimators (each failed distinctly; ->plateau+peak)",
+  "unpaired spread/F-ratio G-CAN-02 (confounds f0; ->paired delta RMS=2.31dB)",
+  "Pearson on level tones (meaningless on constants; ->flatness gate)",
+  "raw-measurement Q-T1d interaction gate (axiom, not test; ->recorded 0.707)",
+  "single-value H1H2 for shared v0 settings (duplicates by design; ->group reps)",
+  "nasal zero without f0 masking (harmonic valleys; ->+-35Hz harmonic mask)",
+  "LPC-12/BW400 on nasalized vowels (all-nan; ->LPC-16/BW500+peak fallback)"
+ ],
+ "tier1_close": false,
+ "next": "Tier-2 (A1/B1/D0/D1) separate plan; user pinjam + performance takes remain open recording work"
+}

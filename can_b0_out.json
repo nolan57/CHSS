@@ -1,0 +1,261 @@
+{
+ "gate": "G-CAN-04/05/06",
+ "all_pass": false,
+ "checks": {
+  "M1_pressure": {
+   "pass": true,
+   "detail": "seq=True mono=True sat_order={'p': 1000000000, 't': 6, 'k': 5} vent=True det=True"
+  },
+  "M2_velum": {
+   "pass": true,
+   "detail": "mono_open=True fz_mono_down=True"
+  },
+  "M3_events": {
+   "pass": true,
+   "detail": "bad=[]"
+  },
+  "G-CAN-04_checked": {
+   "pass": true,
+   "detail": "bad=[] degen=[] dur_ratio=0.41"
+  },
+  "G-CAN-05_nasal": {
+   "pass": true,
+   "detail": "bad=[] deepen=5/6 contexts=['m1', 'n1', 'n4', 'ng1', 'ng2']"
+  },
+  "G-CAN-06_length": {
+   "pass": false,
+   "detail": "WITHDRAWN: centrality unmeasurable (3 estimator families fail); dur_flipped=['CAN-036', 'CAN-040', 'CAN-042'] CAN-NEG-01 stands; retest=CAN-T2-04"
+  },
+  "determinism": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "checked": [
+  {
+   "id": "CAN-019",
+   "dip": 0.0,
+   "cutoff": 0.04,
+   "rerise": 0.067,
+   "burst": 0.991,
+   "dur": 0.158
+  },
+  {
+   "id": "CAN-020",
+   "dip": 0.0,
+   "cutoff": 0.38,
+   "rerise": 0.062,
+   "burst": 1.111,
+   "dur": 0.488
+  },
+  {
+   "id": "CAN-021",
+   "dip": 0.0,
+   "cutoff": 0.08,
+   "rerise": 0.046,
+   "burst": 1.012,
+   "dur": 0.095
+  },
+  {
+   "id": "CAN-022",
+   "dip": 0.0,
+   "cutoff": 0.04,
+   "rerise": 0.092,
+   "burst": 1.017,
+   "dur": 0.167
+  },
+  {
+   "id": "CAN-023",
+   "dip": 0.0,
+   "cutoff": 0.51,
+   "rerise": 0.043,
+   "burst": 1.081,
+   "dur": 0.572
+  },
+  {
+   "id": "CAN-024",
+   "dip": 0.0,
+   "cutoff": 0.09,
+   "rerise": 0.116,
+   "burst": 0.992,
+   "dur": 0.099
+  },
+  {
+   "id": "CAN-025",
+   "dip": 0.0,
+   "cutoff": 0.06,
+   "rerise": 0.062,
+   "burst": 1.01,
+   "dur": 0.081
+  },
+  {
+   "id": "CAN-026",
+   "dip": 0.0,
+   "cutoff": 0.39,
+   "rerise": 0.065,
+   "burst": 0.947,
+   "dur": 0.414
+  },
+  {
+   "id": "CAN-027",
+   "dip": 0.0,
+   "cutoff": 0.12,
+   "rerise": 0.082,
+   "burst": 1.033,
+   "dur": 0.265
+  },
+  {
+   "id": "CAN-051",
+   "dip": 0.0,
+   "cutoff": 0.04,
+   "rerise": 0.076,
+   "burst": 0.961,
+   "dur": 1.012
+  },
+  {
+   "id": "CAN-052",
+   "dip": 0.0,
+   "cutoff": 0.06,
+   "rerise": 0.053,
+   "burst": 0.961,
+   "dur": 0.183
+  },
+  {
+   "id": "CAN-053",
+   "dip": 0.0,
+   "cutoff": 0.29,
+   "rerise": 0.094,
+   "burst": 0.948,
+   "dur": 0.542
+  },
+  {
+   "id": "CAN-054",
+   "dip": 0.0,
+   "cutoff": 0.46,
+   "rerise": 0.089,
+   "burst": 0.95,
+   "dur": 0.476
+  },
+  {
+   "id": "CAN-055",
+   "dip": 0.0,
+   "cutoff": 0.38,
+   "rerise": 0.062,
+   "burst": 1.111,
+   "dur": 0.488
+  },
+  {
+   "id": "CAN-056",
+   "dip": 0.0,
+   "cutoff": 0.07,
+   "rerise": 0.072,
+   "burst": 0.963,
+   "dur": 0.111
+  },
+  {
+   "id": "CAN-057",
+   "dip": 0.0,
+   "cutoff": 0.47,
+   "rerise": 0.047,
+   "burst": 1.078,
+   "dur": 0.496
+  }
+ ],
+ "nasal": [
+  {
+   "id": "CAN-028",
+   "depth": 65.3,
+   "valley": 2000,
+   "deepen": 10.5,
+   "f1": 8000,
+   "f2": 8000
+  },
+  {
+   "id": "CAN-029",
+   "depth": 54.2,
+   "valley": 484,
+   "deepen": 10.5,
+   "f1": 8000,
+   "f2": 8000
+  },
+  {
+   "id": "CAN-030",
+   "depth": 46.8,
+   "valley": 2719,
+   "deepen": 17.0,
+   "f1": 720,
+   "f2": 3878
+  },
+  {
+   "id": "CAN-031",
+   "depth": 28.6,
+   "valley": 2328,
+   "deepen": 2.5,
+   "f1": 7851,
+   "f2": 8000
+  },
+  {
+   "id": "CAN-032",
+   "depth": 26.9,
+   "valley": 1375,
+   "deepen": 1.3,
+   "f1": 8000,
+   "f2": 8000
+  },
+  {
+   "id": "CAN-033",
+   "depth": 21.8,
+   "valley": 2969,
+   "deepen": -3.1,
+   "f1": 607,
+   "f2": 3953
+  }
+ ],
+ "length_pairs": [
+  {
+   "pair": [
+    "CAN-034",
+    "CAN-035"
+   ],
+   "dur_ratio": 2.52,
+   "long_d": 1291.3,
+   "short_d": 3860.2
+  },
+  {
+   "pair": [
+    "CAN-036",
+    "CAN-037"
+   ],
+   "dur_ratio": 0.69,
+   "long_d": 1546.9,
+   "short_d": 2280.2
+  },
+  {
+   "pair": [
+    "CAN-038",
+    "CAN-039"
+   ],
+   "dur_ratio": 1.56,
+   "long_d": 1801.1,
+   "short_d": 1709.7
+  },
+  {
+   "pair": [
+    "CAN-040",
+    "CAN-041"
+   ],
+   "dur_ratio": 0.93,
+   "long_d": 2248.7,
+   "short_d": 2848.9
+  },
+  {
+   "pair": [
+    "CAN-042",
+    "CAN-043"
+   ],
+   "dur_ratio": 0.89,
+   "long_d": 3291.8,
+   "short_d": 2447.1
+  }
+ ]
+}

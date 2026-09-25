@@ -1,0 +1,113 @@
+{
+ "lexicon": "jyut6ping3.chars.dict.yaml",
+ "sha256": "9b053a594c80eae76545bcdd83239884a49b1ba48b89ca0ab9e8daac79f33013",
+ "bytes": 345329,
+ "char_entries": 34362,
+ "distinct_syllables": 2167,
+ "tones_present": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stop_codas": {
+  "n": 418,
+  "by_entering_tone": {
+   "1": 129,
+   "3": 130,
+   "6": 134
+  }
+ },
+ "nasal_codas": {
+  "m": 159,
+  "n": 327,
+  "ng": 386
+ },
+ "syllabic_nasals": [
+  "m2",
+  "m4",
+  "m6",
+  "ng2",
+  "ng4",
+  "ng5",
+  "ng6"
+ ],
+ "long_short_pairs_both_present": {
+  "aa": true,
+  "oeng": true,
+  "eoi": true
+ },
+ "edge_finals_samples": {
+  "eot": [
+   "ceot1",
+   "deot1",
+   "leot2",
+   "leot6",
+   "neot6",
+   "seot1"
+  ],
+  "ut": [
+   "but1",
+   "but3",
+   "but6",
+   "cyut1",
+   "cyut3",
+   "cyut6"
+  ],
+  "oe": [
+   "coek3",
+   "coeng1",
+   "coeng2",
+   "coeng3",
+   "coeng4",
+   "coet2"
+  ],
+  "eo": [
+   "ceoi1",
+   "ceoi2",
+   "ceoi3",
+   "ceoi4",
+   "ceon1",
+   "ceon2"
+  ],
+  "yu": [
+   "cyu1",
+   "cyu2",
+   "cyu3",
+   "cyu4",
+   "cyu5",
+   "cyun1"
+  ],
+  "oet": [
+   "coet2",
+   "oet1",
+   "zoet2",
+   "zoet6"
+  ]
+ },
+ "pinjam_variant_readings_n": 25,
+ "pinjam_variant_samples": [
+  "aak2",
+  "aap2",
+  "coet2",
+  "dek2",
+  "dip2",
+  "gaap2",
+  "gap2",
+  "gip2",
+  "gok2",
+  "gut2",
+  "gut4",
+  "haap2"
+ ],
+ "g_can_01_grid": {
+  "tones_1_6": true,
+  "entering_7_8_9_derivable": true,
+  "stop_ptk": true,
+  "nasal_m_n_ng": true,
+  "syllabic_m_ng": true,
+  "ALL_PASS": true
+ }
+}

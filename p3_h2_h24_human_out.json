@@ -1,0 +1,154 @@
+{
+ "component": "P3-H2 H2.4 human forced-choice pilot",
+ "date": "2026-09-24 13:56:33",
+ "listener": "session-user (single listener pilot)",
+ "n_trials": 12,
+ "chance": 0.3333333333333333,
+ "accuracy": 0.8333,
+ "n_correct": 10,
+ "recall": {
+  "A /a-s-a/": 0.75,
+  "B /a-t-a/": 1.0,
+  "C /a-a-a/": 0.75
+ },
+ "confusion_true_row": {
+  "A /a-s-a/": {
+   "A /a-s-a/": 3,
+   "B /a-t-a/": 1,
+   "C /a-a-a/": 0
+  },
+  "B /a-t-a/": {
+   "A /a-s-a/": 0,
+   "B /a-t-a/": 4,
+   "C /a-a-a/": 0
+  },
+  "C /a-a-a/": {
+   "A /a-s-a/": 0,
+   "B /a-t-a/": 1,
+   "C /a-a-a/": 3
+  }
+ },
+ "trials": [
+  {
+   "order": 0,
+   "trial_id": "fc_2_1",
+   "true": "C /a-a-a/",
+   "resp": "C /a-a-a/",
+   "ok": true
+  },
+  {
+   "order": 1,
+   "trial_id": "fc_0_2",
+   "true": "A /a-s-a/",
+   "resp": "A /a-s-a/",
+   "ok": true
+  },
+  {
+   "order": 2,
+   "trial_id": "fc_1_3",
+   "true": "B /a-t-a/",
+   "resp": "B /a-t-a/",
+   "ok": true
+  },
+  {
+   "order": 3,
+   "trial_id": "fc_1_0",
+   "true": "B /a-t-a/",
+   "resp": "B /a-t-a/",
+   "ok": true
+  },
+  {
+   "order": 4,
+   "trial_id": "fc_1_1",
+   "true": "B /a-t-a/",
+   "resp": "B /a-t-a/",
+   "ok": true
+  },
+  {
+   "order": 5,
+   "trial_id": "fc_2_3",
+   "true": "C /a-a-a/",
+   "resp": "B /a-t-a/",
+   "ok": false
+  },
+  {
+   "order": 6,
+   "trial_id": "fc_0_0",
+   "true": "A /a-s-a/",
+   "resp": "A /a-s-a/",
+   "ok": true
+  },
+  {
+   "order": 7,
+   "trial_id": "fc_0_3",
+   "true": "A /a-s-a/",
+   "resp": "A /a-s-a/",
+   "ok": true
+  },
+  {
+   "order": 8,
+   "trial_id": "fc_1_2",
+   "true": "B /a-t-a/",
+   "resp": "B /a-t-a/",
+   "ok": true
+  },
+  {
+   "order": 9,
+   "trial_id": "fc_2_2",
+   "true": "C /a-a-a/",
+   "resp": "C /a-a-a/",
+   "ok": true
+  },
+  {
+   "order": 10,
+   "trial_id": "fc_2_0",
+   "true": "C /a-a-a/",
+   "resp": "C /a-a-a/",
+   "ok": true
+  },
+  {
+   "order": 11,
+   "trial_id": "fc_0_1",
+   "true": "A /a-s-a/",
+   "resp": "B /a-t-a/",
+   "ok": false
+  }
+ ],
+ "registered_pilot_gates": [
+  "H2.4_stimuli_ready",
+  "H2.4_acc_ge_075",
+  "H2.4_above_chance",
+  "H2.4_recall_s_ge_050",
+  "H2.4_recall_t_ge_075",
+  "H2.4_recall_a_ge_075"
+ ],
+ "gates": {
+  "H2.4_stimuli_ready": true,
+  "H2.4_n_trials": 12,
+  "H2.4_acc_ge_075": true,
+  "H2.4_acc_ge_080": true,
+  "H2.4_above_chance": true,
+  "H2.4_recall_s_ge_050": true,
+  "H2.4_recall_s_ge_075": true,
+  "H2.4_recall_t_ge_075": true,
+  "H2.4_recall_a_ge_075": true
+ },
+ "all_registered_pass": true,
+ "scope": "Human consonant-event identification (3-way s/t/a), NOT Mandarin intelligibility. Pilot n=1 listener; threshold formalisation still open per P3-H2 doc.",
+ "misses": [
+  {
+   "order": 5,
+   "trial_id": "fc_2_3",
+   "true": "C /a-a-a/",
+   "resp": "B /a-t-a/",
+   "ok": false
+  },
+  {
+   "order": 11,
+   "trial_id": "fc_0_1",
+   "true": "A /a-s-a/",
+   "resp": "B /a-t-a/",
+   "ok": false
+  }
+ ]
+}

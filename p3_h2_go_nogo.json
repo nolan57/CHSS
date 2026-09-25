@@ -1,0 +1,37 @@
+{
+ "component": "P3-H2 deep GO/NO-GO",
+ "date": "2026-09-24 07:24:46",
+ "verdict": "GO",
+ "machine": {
+  "H2.1": true,
+  "H2.2": true,
+  "H2.3": true
+ },
+ "human": {
+  "H2.4": "PASS_PILOT",
+  "evidence": "p3_h2_h24_human_out.json",
+  "accuracy": 0.8333,
+  "n_correct": 10,
+  "n_trials": 12
+ },
+ "hard_pass": 10,
+ "hard_of": 10,
+ "gates": {
+  "H2.1_data_sufficient": true,
+  "H2.1_s_not_outside": true,
+  "H2.1_t_not_outside": true,
+  "H2.1_hard": true,
+  "H2.2_full_parent_recognisable": true,
+  "H2.2_event_causal_load_bearing": true,
+  "H2.2_identity_not_single_channel_collapse": true,
+  "H2.2_hybrid_finite": true,
+  "H2.3_s_cues_stable_to_400": true,
+  "H2.3_t_cues_stable_to_400": true,
+  "H2.3_no_event_masking_by_harmonics": true,
+  "H2.4_stimuli_ready": true
+ },
+ "go_meaning": "P3-H2 FULL machine + human-pilot GREEN: H2.1/H2.2/H2.3 machine gates 10/10 PASS; H2.4 single-listener forced-choice 10/12 = 83.3% (chance 33%), recalls s 0.75 / t 1.00 / a 0.75, all registered pilot criteria pass. Consonant-event layer may proceed toward corpus-scale implementation. Still not full Mandarin intelligibility / full inventory / commercial naturalness; formal H2.4 threshold may be expanded with more listeners.",
+ "scope_guard": "P3-H2 GO would mean: event source + gesture is ready to ENTER real OpenCPOP corpus integration without structural defects under tested singing conditions. It does NOT mean full Mandarin intelligibility, full consonant inventory, or commercial naturalness. H2.4 is human consonant-event identification, not a Mandarin intelligibility gate.",
+ "evidence": "p3_h2_out.json",
+ "next": "Promote path-③ consonant-event layer to corpus-scale implementation planning. Optional: more H2.4 listeners to formalise threshold; path ⑦ intelligibility gate remains separate."
+}

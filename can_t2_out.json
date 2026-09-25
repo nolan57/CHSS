@@ -1,0 +1,134 @@
+{
+ "gate": "CAN-T2-02",
+ "all_pass": false,
+ "checks": {
+  "T2-02_closure_order": {
+   "pass": false,
+   "detail": "WITHDRAWN: padding-confound on fixed files (median k/t/p = 0.000/0.080/0.175 s VOID); retest needs controlled recordings"
+  }
+ },
+ "per_file": [
+  {
+   "id": "CAN-019",
+   "jyutping": "kap1",
+   "place": "p",
+   "closure_dur": 0.21,
+   "capped": false
+  },
+  {
+   "id": "CAN-020",
+   "jyutping": "gaap3",
+   "place": "p",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-021",
+   "jyutping": "sap6",
+   "place": "p",
+   "closure_dur": 0.17,
+   "capped": false
+  },
+  {
+   "id": "CAN-022",
+   "jyutping": "cat1",
+   "place": "t",
+   "closure_dur": 0.21,
+   "capped": false
+  },
+  {
+   "id": "CAN-023",
+   "jyutping": "baat3",
+   "place": "t",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-024",
+   "jyutping": "bat6",
+   "place": "t",
+   "closure_dur": 0.08,
+   "capped": false
+  },
+  {
+   "id": "CAN-025",
+   "jyutping": "bak1",
+   "place": "k",
+   "closure_dur": 0.19,
+   "capped": false
+  },
+  {
+   "id": "CAN-026",
+   "jyutping": "baak3",
+   "place": "k",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-027",
+   "jyutping": "luk6",
+   "place": "k",
+   "closure_dur": 0.13,
+   "capped": false
+  },
+  {
+   "id": "CAN-051",
+   "jyutping": "aap2",
+   "place": "p",
+   "closure_dur": 0.21,
+   "capped": false
+  },
+  {
+   "id": "CAN-052",
+   "jyutping": "hap2",
+   "place": "p",
+   "closure_dur": 0.19,
+   "capped": false
+  },
+  {
+   "id": "CAN-053",
+   "jyutping": "hok2",
+   "place": "k",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-054",
+   "jyutping": "dip2",
+   "place": "p",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-055",
+   "jyutping": "gaap2",
+   "place": "p",
+   "closure_dur": 0.0,
+   "capped": false
+  },
+  {
+   "id": "CAN-056",
+   "jyutping": "gap2",
+   "place": "p",
+   "closure_dur": 0.18,
+   "capped": false
+  },
+  {
+   "id": "CAN-057",
+   "jyutping": "gok2",
+   "place": "k",
+   "closure_dur": 0.0,
+   "capped": false
+  }
+ ],
+ "median_closure_by_place_s": {
+  "p": 0.175,
+  "t": 0.08,
+  "k": 0.0
+ },
+ "blocked": {
+  "T2-01_melody_sweep": "BLOCKED: needs melody-varied recordings (user hum/sing scales on fixed syllables)",
+  "T2-03_cross_speaker": "BLOCKED: needs 2nd speaker (user recordings); single-speaker cross-vowel covered by G-CAN-05",
+  "T2-04_continuous": "BLOCKED: needs continuous Cantonese speech (user recordings); owns G-CAN-06 centrality retest"
+ }
+}
