@@ -1,0 +1,31 @@
+Cantonese performance-take script (21 files, 16 kHz mono WAV, dry quiet room)
+Drop into: data_pipeline/can_audio/user/   gate: python -X utf8 verify_can_audio.py
+Naming rule: PERF_[a-z]+[0-9]*.wav  -- lowercase letters only, digits only at the END.
+             No underscores, no hyphens, no capitals, no tone digit in the middle
+             (PERF_si3_soft.wav / PERF_glide_1.wav / PERF_Hum.wav all FAIL D7).
+
+=== A. System-ID glides (5 files) ===
+Fixed vowel /a/ (aa), slow and continuous, pitch sweeps low->high->low across one octave.
+  [ ] PERF_glide1.wav
+  [ ] PERF_glide2.wav
+  [ ] PERF_glide3.wav
+  [ ] PERF_glide4.wav
+  [ ] PERF_glide5.wav
+
+=== B. Hummed scale (1 file) ===
+Mouth closed, hum a comfortable 5-note scale (nasal+source lock).
+  [ ] PERF_hum.wav
+
+=== C. Effort ladder: 5 anchors x 3 levels = 15 files ===
+Same syllable at clearly graded soft / mid / loud (comfortable max, no strain).
+Anchor map: si = si1 (诗) | ji = ji2 (以) | wai = wai6 (胃) | sam = sam1 (心) | daai = daai6 (大)
+  [ ] PERF_sisoft.wav     [ ] PERF_simid.wav     [ ] PERF_siloud.wav
+  [ ] PERF_jisoft.wav     [ ] PERF_jimid.wav     [ ] PERF_jiloud.wav
+  [ ] PERF_waisoft.wav    [ ] PERF_waimid.wav    [ ] PERF_wailoud.wav
+  [ ] PERF_samsoft.wav    [ ] PERF_sammid.wav    [ ] PERF_samloud.wav
+  [ ] PERF_daaisoft.wav   [ ] PERF_daaimid.wav   [ ] PERF_daaloud.wav
+
+Notes:
+- Every file must be voiced content (QC fails takes with <25% voiced ratio).
+- Extra takes allowed: append a trailing digit, e.g. PERF_glide11.wav, PERF_sisoft2.wav.
+- Perf takes are speaker-specific: record them yourself, same voice as CAN-051..057.
