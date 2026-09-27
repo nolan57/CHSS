@@ -82,8 +82,15 @@ def main():
     dev = torch.device(args.device if torch.cuda.is_available()
                        else "cpu")
     z = load_corpus(args.corpus)
-    phn, f0 = z["phn"], z["f0"]            # [N,T,58] one-hot, [N,T] logHz
-    singer, a19 = z["singer"], z["a19"]     # [N] id, [N,T,19] reference geom
+    phn, f0 = z["phn"], z["f0"]            # [N,Tmax,58] one-hot, [N,Tmax] logHz
+    singer, a19 = z["singer"], z["a19"]     # [N] id, [N,Tmax,19] geometry target
+    # REAL-target re-spec (improvement-guidance path 5): per-frame confidence
+    # qg in [0,1] weights the loss (guidance §3: target = (A19, confidence));
+    # T masks the per-utterance padding of the variable-length corpus.
+    qg = z["qg"] if "qg" in z.files else None
+    T = z["T"] if "T" in z.files else None
+    if T is None:
+        T = np.full(phn.shape[0], phn.shape[1], dtype=np.int64)
     N = phn.shape[0]
     phn_dim = phn.shape[-1]
 
@@ -98,6 +105,20 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     loss_f = nn.L1Loss()
 
+    def pack(ids_list):
+        """Frame-pack utterances (variable T, padding masked off)."""
+        f_phn = np.concatenate([phn[i][:T[i]] for i in ids_list])
+        f_f0 = np.concatenate([f0[i][:T[i]] for i in ids_list])
+        f_y = np.concatenate([a19[i][:T[i]] for i in ids_list])
+        f_s = np.repeat(np.asarray(singer)[ids_list], T[ids_list])
+        f_w = (np.concatenate([qg[i][:T[i]] for i in ids_list]).astype(np.float32)
+               if qg is not None else
+               np.ones(f_y.shape[0], dtype=np.float32))
+        return f_phn, f_f0, f_s, f_y, f_w
+
+    def weighted_l1(pred, ya, w):
+        return ((pred - ya).abs().mean(-1) * w).sum() / w.sum().clamp_min(1e-8)
+
     def run_fold(ids, epochs, log_tag):
         model.train()
         hist = []
@@ -106,11 +127,14 @@ def main():
             tot, nb = 0.0, 0
             for s in range(0, len(ids), args.bs):
                 sel = [ids[i] for i in range(s, min(s + args.bs, len(ids)))]
-                batch = (phn[sel], f0[sel].reshape(len(sel), -1),
-                         singer[sel], a19[sel])
-                xp, xf, xs, ya = to_tensors(batch, dev)
+                fp_, ff_, fs_, fy_, fw_ = pack(sel)
+                xp = torch.from_numpy(fp_).float().to(dev)
+                xf = torch.from_numpy(ff_).float().to(dev).reshape(-1, 1)
+                xs = torch.from_numpy(fs_).long().to(dev)
+                ya = torch.from_numpy(fy_).float().to(dev)
+                w = torch.from_numpy(fw_).float().to(dev)
                 y = model(xp, xf, xs)
-                loss = loss_f(y, ya)
+                loss = weighted_l1(y, ya, w)
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
@@ -130,16 +154,22 @@ def main():
     model.eval()
     gate = {}
     for name, dids in (("train", tr), ("holdout", ho)):
+        fp_, ff_, fs_, fy_, fw_ = pack(dids)
         with torch.no_grad():
-            xp = torch.from_numpy(phn[dids]).float().to(dev)
-            xf = torch.from_numpy(f0[dids]).float().to(dev).reshape(-1, 1)
-            xs = torch.from_numpy(singer[dids]).long().to(dev)
+            xp = torch.from_numpy(fp_).float().to(dev)
+            xf = torch.from_numpy(ff_).float().to(dev).reshape(-1, 1)
+            xs = torch.from_numpy(fs_).long().to(dev)
             pred = model(xp, xf, xs)
-            tgt = torch.from_numpy(a19[dids]).float().to(dev)
+            tgt = torch.from_numpy(fy_).float().to(dev)
+            w = torch.from_numpy(fw_).float().to(dev)
             l1 = (pred - tgt).abs().mean().item()
             mse = ((pred - tgt) ** 2).mean().item()
+            l1w = weighted_l1(pred, tgt, w).item()
             finite = bool(torch.isfinite(pred).all())
             gate[name] = {"L1": round(l1, 5), "MSE": round(mse, 5),
+                          "L1_qg_weighted": round(l1w, 5),
+                          "frames": int(fy_.shape[0]),
+                          "qg_mass": round(float(fw_.sum()), 1),
                           "n": len(dids), "finite": finite}
 
     torch.save({"state": model.state_dict(),

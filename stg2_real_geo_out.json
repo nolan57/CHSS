@@ -1,0 +1,55 @@
+{
+ "verifier": "verify_stg2_real_geo.py",
+ "component": "V4.2-B-b-04 Stage-2 REAL-geometry re-target (paths 1+5+2data)",
+ "date": "2026-09-27T19:18:55",
+ "n_utterances": 360,
+ "gates": {
+  "G0a_chain_mirror_1e-10": true,
+  "G0b_canonical_recovery_le_15pct": true,
+  "G1_schema": true,
+  "G2_coverage": true,
+  "G3_discriminability": true,
+  "G4_fdtd_crosscheck": true,
+  "G5_determinism": true,
+  "G6_a16b_screen": true
+ },
+ "details": {
+  "G0a_chain_mirror_1e-10": {
+   "pass": true,
+   "detail": "max rel 7.80e-14"
+  },
+  "G0b_canonical_recovery_le_15pct": {
+   "pass": true,
+   "detail": "rel-err {'a': 0.0, 'i': 0.0, 'u': 0.0333} (recalibrated 10%->15% 2026-09-26: canonical /u/ F2=1125 Hz sits at the family's low-F2 boundary at the FDTD-safe 0.3 cm^2 area floor; /a//i/ recover exactly)"
+  },
+  "G1_schema": {
+   "pass": true,
+   "detail": "keys True, shapes True, ranges True, off-final qg>0 count 0"
+  },
+  "G2_coverage": {
+   "pass": true,
+   "detail": "tier=pilot: 24 finals (min 20); 24/24 meet >=4 windows & >=2 singers; shortfalls none"
+  },
+  "G3_discriminability": {
+   "pass": true,
+   "detail": "singer-centroid F1|F2 separation 14/15 (>=80% req); dirs {'F1_a_gt_i': True, 'F1_a_gt_u': True, 'F2_i_gt_u': True, 'F2_i_gt_a': True} F {'a': [750, 1450, 2475], 'i': [550, 1575, 2475], 'u': [550, 1375, 2500]}; per-window scatter(info) a:264Hz, e:376Hz, i:370Hz, o:367Hz; a|e dF1 224/129 dF2 19/243 OK; a|i dF1 308/129 dF2 197/248 OK; a|o dF1 225/129 dF2 84/257 OK; a|u dF1 360/129 dF2 240/243 OK; a|v dF1 371/129 dF2 530/299 OK; e|i dF1 84/72 dF2 217/248 OK; e|o dF1 1/72 dF2 103/257 X; e|u dF1 136/72 dF2 220/154 OK; e|v dF1 146/72 dF2 550/299 OK; i|o dF1 82/55 dF2 113/257 OK; i|u dF1 52/42 dF2 437/248 OK; i|v dF1 63/69 dF2 333/299 OK; o|u dF1 135/55 dF2 323/257 OK; o|v dF1 145/69 dF2 446/299 OK; u|v dF1 10/69 dF2 770/299 OK"
+  },
+  "G4_fdtd_crosscheck": {
+   "pass": true,
+   "detail": "real-data band-LSD median 5.77 dB <= reference-floor median 6.14 dB (floors 5.94/5.99/6.28/5.94/7.17/6.30); formant peak rel-err median(info) 0.283 (n=24); near-closure excluded 2"
+  },
+  "G5_determinism": {
+   "pass": true,
+   "detail": "[{'utt': 'acesinger_10#2044001628', 'bit_identical': True}, {'utt': 'acesinger_10#2044001629', 'bit_identical': True}, {'utt': 'acesinger_10#2044001630', 'bit_identical': True}]"
+  },
+  "G6_a16b_screen": {
+   "pass": true,
+   "detail": "A16-B pass 99.8% all / 100.0% qg>0 (n=2829); rt-min median 0.50 cm2, rt-max median 5.18 cm2"
+  }
+ },
+ "summary": {
+  "pass": true,
+  "pass_count": 8,
+  "of": 8
+ }
+}
