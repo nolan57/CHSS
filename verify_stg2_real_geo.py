@@ -32,7 +32,6 @@ import data_pipeline.data03_stg2_real_geo as G
 
 OUT = "stg2_real_geo_out.json"
 LIB_DIR = os.path.join("data_pipeline", "data03_stg2_real_geo")
-
 GATES = {}
 
 
@@ -281,6 +280,7 @@ def g6_roundtrip(lib):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lib-dir", type=str, default=LIB_DIR)
+    ap.add_argument("--out", type=str, default=OUT)
     ap.add_argument("--skip-determinism", action="store_true")
     ap.add_argument("--tier", choices=["pilot", "full"], default="pilot")
     args = ap.parse_args()
@@ -317,10 +317,10 @@ def main():
                     "pass_count": sum(v["pass"] for v in GATES.values()),
                     "of": len(GATES)},
     }
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
     print(f"[stg2-real-gate] {out['summary']['pass_count']}/{out['summary']['of']}"
-          f" PASS -> {OUT}", flush=True)
+          f" PASS -> {args.out}", flush=True)
     return 0 if out["summary"]["pass"] else 1
 
 
