@@ -1,13 +1,13 @@
 {
  "verifier": "verify_stg2_real_geo.py",
  "component": "V4.2-B-b-04 Stage-2 REAL-geometry re-target (paths 1+5+2data)",
- "date": "2026-09-27T19:18:55",
- "n_utterances": 360,
+ "date": "2026-09-29T04:11:52",
+ "n_utterances": 3240,
  "gates": {
   "G0a_chain_mirror_1e-10": true,
   "G0b_canonical_recovery_le_15pct": true,
   "G1_schema": true,
-  "G2_coverage": true,
+  "G2_coverage": false,
   "G3_discriminability": true,
   "G4_fdtd_crosscheck": true,
   "G5_determinism": true,
@@ -27,16 +27,16 @@
    "detail": "keys True, shapes True, ranges True, off-final qg>0 count 0"
   },
   "G2_coverage": {
-   "pass": true,
-   "detail": "tier=pilot: 24 finals (min 20); 24/24 meet >=4 windows & >=2 singers; shortfalls none"
+   "pass": false,
+   "detail": "tier=full: 33 finals (min 32); 32/33 meet >=4 windows & >=2 singers; shortfalls {'vn': {'n': 1, 'singers': 1}}"
   },
   "G3_discriminability": {
    "pass": true,
-   "detail": "singer-centroid F1|F2 separation 14/15 (>=80% req); dirs {'F1_a_gt_i': True, 'F1_a_gt_u': True, 'F2_i_gt_u': True, 'F2_i_gt_a': True} F {'a': [750, 1450, 2475], 'i': [550, 1575, 2475], 'u': [550, 1375, 2500]}; per-window scatter(info) a:264Hz, e:376Hz, i:370Hz, o:367Hz; a|e dF1 224/129 dF2 19/243 OK; a|i dF1 308/129 dF2 197/248 OK; a|o dF1 225/129 dF2 84/257 OK; a|u dF1 360/129 dF2 240/243 OK; a|v dF1 371/129 dF2 530/299 OK; e|i dF1 84/72 dF2 217/248 OK; e|o dF1 1/72 dF2 103/257 X; e|u dF1 136/72 dF2 220/154 OK; e|v dF1 146/72 dF2 550/299 OK; i|o dF1 82/55 dF2 113/257 OK; i|u dF1 52/42 dF2 437/248 OK; i|v dF1 63/69 dF2 333/299 OK; o|u dF1 135/55 dF2 323/257 OK; o|v dF1 145/69 dF2 446/299 OK; u|v dF1 10/69 dF2 770/299 OK"
+   "detail": "singer-centroid F1|F2 separation 16/21 (>=80% req); dirs {'F1_a_gt_i': True, 'F1_a_gt_u': True, 'F2_i_gt_u': True, 'F2_i_gt_a': True} F {'a': [675, 1475, 2425], 'i': [550, 1575, 2475], 'u': [550, 1400, 2500]}; per-window scatter(info) a:372Hz, e:370Hz, er:360Hz, i:370Hz; a|e dF1 113/66 dF2 3/134 OK; a|er dF1 23/66 dF2 105/191 X; a|i dF1 173/66 dF2 165/235 OK; a|o dF1 65/66 dF2 132/138 X; a|u dF1 197/66 dF2 223/116 OK; a|v dF1 173/66 dF2 123/139 OK; e|er dF1 90/60 dF2 102/191 OK; e|i dF1 61/49 dF2 168/235 OK; e|o dF1 48/49 dF2 130/138 X; e|u dF1 84/49 dF2 220/134 OK; e|v dF1 61/49 dF2 126/139 OK; er|i dF1 150/60 dF2 270/235 OK; er|o dF1 42/60 dF2 28/191 X; er|u dF1 174/60 dF2 118/191 OK; er|v dF1 150/60 dF2 228/191 OK; i|o dF1 108/46 dF2 298/235 OK; i|u dF1 23/32 dF2 388/235 OK; i|v dF1 0/32 dF2 43/235 X; o|u dF1 132/46 dF2 90/138 OK; o|v dF1 108/46 dF2 255/139 OK; u|v dF1 23/32 dF2 346/139 OK"
   },
   "G4_fdtd_crosscheck": {
    "pass": true,
-   "detail": "real-data band-LSD median 5.77 dB <= reference-floor median 6.14 dB (floors 5.94/5.99/6.28/5.94/7.17/6.30); formant peak rel-err median(info) 0.283 (n=24); near-closure excluded 2"
+   "detail": "real-data band-LSD median 5.90 dB <= reference-floor median 6.14 dB (floors 5.94/5.99/6.28/5.94/7.17/6.30); formant peak rel-err median(info) 0.291 (n=26); near-closure excluded 4"
   },
   "G5_determinism": {
    "pass": true,
@@ -44,12 +44,12 @@
   },
   "G6_a16b_screen": {
    "pass": true,
-   "detail": "A16-B pass 99.8% all / 100.0% qg>0 (n=2829); rt-min median 0.50 cm2, rt-max median 5.18 cm2"
+   "detail": "A16-B pass 99.8% all / 100.0% qg>0 (n=23883); rt-min median 0.50 cm2, rt-max median 5.22 cm2"
   }
  },
  "summary": {
-  "pass": true,
-  "pass_count": 8,
+  "pass": false,
+  "pass_count": 7,
   "of": 8
  }
 }

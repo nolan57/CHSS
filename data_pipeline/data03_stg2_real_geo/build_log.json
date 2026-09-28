@@ -1,9 +1,9 @@
 {
   "component": "V4.2-B-b-04 Stage-2 REAL-geometry corpus (path 1+5)",
   "method": "LPC(18) median formants -> 10-D articulator search on the validated Webster chain -> coarse_projection a19; q_g confidence + D6 nasal_weight extension (guidance path 2)",
-  "n_utterances": 360,
-  "T_max": 685,
-  "n_window_records": 2829,
+  "n_utterances": 3240,
+  "T_max": 784,
+  "n_window_records": 23883,
   "finals_covered": [
     "a",
     "ai",
@@ -12,11 +12,17 @@
     "ao",
     "e",
     "ei",
+    "en",
     "eng",
+    "er",
     "i",
+    "ia",
     "ian",
     "iang",
+    "iao",
+    "ie",
     "in",
+    "ing",
     "iu",
     "o",
     "ong",
@@ -25,14 +31,17 @@
     "ua",
     "uai",
     "uan",
+    "uang",
     "ui",
+    "un",
     "uo",
     "v",
-    "ve"
+    "ve",
+    "vn"
   ],
-  "n_finals_covered": 24,
-  "qg_mean": 0.35394966231295805,
+  "n_finals_covered": 33,
+  "qg_mean": 0.35789583230436217,
   "errors": [],
   "PHN_DIM": 58,
-  "elapsed_s": 11166.2
+  "elapsed_s": 86076.2
 }
