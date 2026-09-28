@@ -1,0 +1,61 @@
+Cantonese T2 targeted-recording script (T2-01 / T2-03 / T2-04)
+Pre-registered design — record from this sheet, do not improvise items.
+Drop into: data_pipeline/can_audio/user/   gate: python -X utf8 verify_can_audio.py
+Naming rule: T2<1|3|4>_<tag>_<jyut>.wav -- lowercase, underscores allowed,
+             tone digit only at the END of the jyutping part.
+             2nd take: append _take2 (e.g. T21_low_si1_take2.wav).
+             (The gate learns these T2 classes when the takes land.)
+Setup: SAME room + device + voice as the PERF session (this is model-facing
+       material; PERF is the system-ID reference for this voice). Mono WAV,
+       no AGC / noise suppression / EQ. Natural pace — record what you
+       produce; do NOT chase a particular sound (no numeric chasing).
+Contributor matrix (pre-registered): T2-01 user only · T2-03 user + Lexis
+       N-pool (2nd speaker, already on disk — no extra human needed) ·
+       T2-04 user only. Within-gate: same voice throughout a gate.
+Total: ~12-15 min.
+
+=== A. T2-01 tone x melody identity (user only, ~6 min) ===
+A1. Spoken citation — read naturally, one file per tone (defines each
+    tone's natural contour; take2 if unsure):
+  [ ] T21_sp_si1.wav 詩  [ ] T21_sp_si2.wav 史  [ ] T21_sp_si3.wav 試
+  [ ] T21_sp_si4.wav 時  [ ] T21_sp_si5.wav 市  [ ] T21_sp_si6.wav 是
+A2. Sung melody items — sing "la la <SYLLABLE>": two neutral lead-in notes
+    on "la", then the tone syllable as the 3rd note. Three registers
+    (low / mid / high, ~4-5 semitones apart, all comfortable). Keep the
+    TONE contour even when the note is high or low — do not flatten the
+    tone into the melody; sing it the way you would say it, on the note.
+    One file per tone x register (18 files):
+  [ ] T21_low_si1.wav  [ ] T21_mid_si1.wav  [ ] T21_high_si1.wav
+  [ ] T21_low_si2.wav  [ ] T21_mid_si2.wav  [ ] T21_high_si2.wav
+  [ ] T21_low_si3.wav  [ ] T21_mid_si3.wav  [ ] T21_high_si3.wav
+  [ ] T21_low_si4.wav  [ ] T21_mid_si4.wav  [ ] T21_high_si4.wav
+  [ ] T21_low_si5.wav  [ ] T21_mid_si5.wav  [ ] T21_high_si5.wav
+  [ ] T21_low_si6.wav  [ ] T21_mid_si6.wav  [ ] T21_high_si6.wav
+
+=== B. T2-03 velum -> oral zero, cross-vowel/speaker (user, ~4 min) ===
+Speak each item ONCE naturally, then once slowly-clearly (_take2):
+  [ ] T23_saam1.wav 三    [ ] T23_sam1.wav 心    [ ] T23_sim1.wav 閃
+  [ ] T23_sin1.wav 先    [ ] T23_song1.wav 桑   [ ] T23_syun1.wav 孫
+  [ ] T23_hoeng1.wav 香  [ ] T23_kong3.wav 抗
+(Vowel contexts: aa / a / i / o / yu / oeng / ong. Second speaker = the
+ Lexis N-pool 心/音/新/文/聲/梗 — same gate, separate speaker ID.)
+
+=== C. T2-04 citation vs continuous length (user only, ~5 min) ===
+Pairs: 三 saam1/心 sam1 · 番 faan1/婚 fan1 · 街 gaai1/雞 gai1 · 買 maai5/米 mai5
+C1. Citation — isolated word, natural onset and offset. Do NOT pause long
+    before/after (no added silence; CAN-NEG-03 lesson: fixed padding voids
+    the metrology). One file per syllable, 2 takes each:
+  [ ] T24_cit_saam1.wav  [ ] T24_cit_sam1.wav
+  [ ] T24_cit_faan1.wav  [ ] T24_cit_fan1.wav
+  [ ] T24_cit_gaai1.wav  [ ] T24_cit_gai1.wav
+  [ ] T24_cit_maai5.wav  [ ] T24_cit_mai5.wav
+C2. Continuous — read each sentence at natural pace, twice (_take2):
+  [ ] T24_sen1.wav  三個人心唔齊。        (saam1 + sam1)
+  [ ] T24_sen2.wav  結咗婚就返鄉下。      (fan1 + faan1)
+  [ ] T24_sen3.wav  去街市買雞。          (gaai1 + gai1)
+  [ ] T24_sen4.wav  落街買米。            (maai5 + mai5)
+
+Notes:
+- All files must be voiced content (QC fails takes with <25% voiced ratio).
+- Extra takes allowed: _take3, _take4 (analysis uses all takes per item).
+- Same voice as CAN-051..057 and PERF_* throughout.
