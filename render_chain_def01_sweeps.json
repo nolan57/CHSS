@@ -1,0 +1,11 @@
+{
+ "component": "RENDER-CHAIN-DEF-01 sweep falsifications (2026-09-30)",
+ "harness": "waveguide IR audit (instant, deterministic)",
+ "falsified": [
+  "wall-loss alpha: 0.5/0.25/0.165/0.08 -> gap -4.3/-8.2/-10.1/-12.3 dB (lower alpha makes it WORSE; F1 pinned at 279 Hz)",
+  "lip termination r_lip: -0.95/-0.6/-0.3 -> -4.3/-11.6/-8.6 dB",
+  "glottal A_glottis (Rg 0.876/0.31/0.04): -4.3/-6.4/-9.5 dB"
+ ],
+ "remaining_hypothesis": "FORMULATION DISCREPANCY between the two models at the F1 mode: the webster chain's H = 1/(M11 - Z_term*M21) encodes an IDEAL-FLOW-SOURCE glottis (F1 gain = Q amplification, +25 dB); the KL waveguide injects flow through a FINITE-impedance boundary (Rg + K source term) whose interaction with the F1-time input impedance may cap the F1 gain. Deciding requires a side-by-side derivation of both formulations (focused theory session) — or an external arbiter: run the V4.0-C4 FDTD with a FINITE glottal impedance; if FDTD-with-Zg also loses F1 dominance, the chain's ideal-flow assumption is the artifact.",
+ "pragmatic_note": "while this stands, rendered vowel identity is capped; B-b-05 adapter work is independent and can proceed"
+}
