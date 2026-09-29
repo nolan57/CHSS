@@ -1,0 +1,24 @@
+Cantonese D-REG register-supplement recording sheet (very-low + very-high)
+Purpose: 5-point realization curves per tone -> register dimension for the
+f0-target map (T2-01 finding: si1 droops high, si6 falls in song, si2/si4
+survive compressed). ~5 minutes. Same room/device/voice as PERF.
+Drop into: data_pipeline/can_audio/user/  gate: python -X utf8 verify_can_audio.py
+Naming: T2REG_<lo|hi>_si<1..6>.wav  (one take each; _take2 if unsure)
+
+=== Very low register (~4-5 semitones BELOW your low mel register) ===
+Comfortable low pitch, do NOT push into vocal fry. la-la-<SYLLABLE>:
+the two lead notes on "la", the tone syllable as the 3rd note.
+Keep the TONE contour even when the note is low.
+  [ ] T2REG_lo_si1.wav 詩  [ ] T2REG_lo_si2.wav 史  [ ] T2REG_lo_si3.wav 試
+  [ ] T2REG_lo_si4.wav 時  [ ] T2REG_lo_si5.wav 市  [ ] T2REG_lo_si6.wav 是
+
+=== Very high register (~4-5 semitones ABOVE your high mel register) ===
+Comfortable high pitch (head voice ok), no strain. Same la-la-<SYLLABLE>.
+Keep the TONE contour even when the note is high.
+  [ ] T2REG_hi_si1.wav 詩  [ ] T2REG_hi_si2.wav 史  [ ] T2REG_hi_si3.wav 試
+  [ ] T2REG_hi_si4.wav 時  [ ] T2REG_hi_si5.wav 市  [ ] T2REG_hi_si6.wav 是
+
+Notes:
+- Every file must be voiced content (QC fails <25% voiced ratio).
+- The tone contour matters more than the exact pitch — sing the tone the
+  way you would say it, placed on the note.
