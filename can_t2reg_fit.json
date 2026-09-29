@@ -1,0 +1,248 @@
+{
+ "component": "D-REG 5-point tone-realization curves (B-lite supplement, ruling 2026-09-30)",
+ "registers": [
+  "lo",
+  "low",
+  "mid",
+  "high",
+  "hi"
+ ],
+ "skipped": [],
+ "tones": {
+  "si1": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 75.0,
+     "slope_st": 0.0,
+     "range_st": 0.07
+    },
+    {
+     "reg": "low",
+     "center_f0": 154.4,
+     "slope_st": 0.4,
+     "range_st": 1.22
+    },
+    {
+     "reg": "mid",
+     "center_f0": 150.9,
+     "slope_st": 0.9,
+     "range_st": 1.37
+    },
+    {
+     "reg": "high",
+     "center_f0": 148.3,
+     "slope_st": -1.8,
+     "range_st": 1.88
+    },
+    {
+     "reg": "hi",
+     "center_f0": 224.7,
+     "slope_st": 1.2,
+     "range_st": 1.77
+    }
+   ],
+   "fit": {
+    "slope_per_hz": 0.00845,
+    "slope_at_150hz": 0.13,
+    "r2": 0.144
+   }
+  },
+  "si2": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 78.1,
+     "slope_st": -0.6,
+     "range_st": 1.24
+    },
+    {
+     "reg": "low",
+     "center_f0": 136.4,
+     "slope_st": 6.25,
+     "range_st": 7.49
+    },
+    {
+     "reg": "mid",
+     "center_f0": 150.0,
+     "slope_st": 3.1,
+     "range_st": 8.0
+    },
+    {
+     "reg": "high",
+     "center_f0": 158.0,
+     "slope_st": 1.45,
+     "range_st": 6.75
+    },
+    {
+     "reg": "hi",
+     "center_f0": 194.0,
+     "slope_st": 4.8,
+     "range_st": 7.97
+    }
+   ],
+   "fit": {
+    "slope_per_hz": 0.03947,
+    "slope_at_150hz": 3.26,
+    "r2": 0.381
+   }
+  },
+  "si3": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 75.0,
+     "slope_st": 2.25,
+     "range_st": 2.4
+    },
+    {
+     "reg": "low",
+     "center_f0": 142.4,
+     "slope_st": 0.5,
+     "range_st": 1.39
+    },
+    {
+     "reg": "mid",
+     "center_f0": 145.7,
+     "slope_st": -0.2,
+     "range_st": 0.7
+    },
+    {
+     "reg": "high",
+     "center_f0": 161.2,
+     "slope_st": 0.15,
+     "range_st": 2.13
+    },
+    {
+     "reg": "hi",
+     "center_f0": 185.7,
+     "slope_st": 1.5,
+     "range_st": 2.01
+    }
+   ],
+   "fit": {
+    "slope_per_hz": -0.01222,
+    "slope_at_150hz": 0.74,
+    "r2": 0.247
+   }
+  },
+  "si4": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 111.7,
+     "slope_st": 0.85,
+     "range_st": 2.61
+    },
+    {
+     "reg": "low",
+     "center_f0": 136.8,
+     "slope_st": -1.55,
+     "range_st": 4.05
+    },
+    {
+     "reg": "mid",
+     "center_f0": 150.0,
+     "slope_st": -7.3,
+     "range_st": 8.66
+    },
+    {
+     "reg": "high",
+     "center_f0": 158.9,
+     "slope_st": -7.8,
+     "range_st": 8.32
+    },
+    {
+     "reg": "hi",
+     "center_f0": 140.8,
+     "slope_st": 0.0,
+     "range_st": 0.43
+    }
+   ],
+   "fit": {
+    "slope_per_hz": -0.19333,
+    "slope_at_150hz": -5.16,
+    "r2": 0.704
+   }
+  },
+  "si5": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 115.0,
+     "slope_st": 3.35,
+     "range_st": 3.67
+    },
+    {
+     "reg": "low",
+     "center_f0": 133.6,
+     "slope_st": 1.15,
+     "range_st": 4.1
+    },
+    {
+     "reg": "mid",
+     "center_f0": 143.2,
+     "slope_st": -7.75,
+     "range_st": 8.13
+    },
+    {
+     "reg": "high",
+     "center_f0": 170.3,
+     "slope_st": -1.75,
+     "range_st": 4.65
+    },
+    {
+     "reg": "hi",
+     "center_f0": 160.3,
+     "slope_st": 2.05,
+     "range_st": 3.46
+    }
+   ],
+   "fit": {
+    "slope_per_hz": -0.05986,
+    "slope_at_150hz": -0.92,
+    "r2": 0.087
+   }
+  },
+  "si6": {
+   "points": [
+    {
+     "reg": "lo",
+     "center_f0": 114.3,
+     "slope_st": 0.2,
+     "range_st": 2.0
+    },
+    {
+     "reg": "low",
+     "center_f0": 131.3,
+     "slope_st": -2.65,
+     "range_st": 5.8
+    },
+    {
+     "reg": "mid",
+     "center_f0": 142.4,
+     "slope_st": -5.95,
+     "range_st": 6.16
+    },
+    {
+     "reg": "high",
+     "center_f0": 150.9,
+     "slope_st": -5.3,
+     "range_st": 6.4
+    },
+    {
+     "reg": "hi",
+     "center_f0": 168.9,
+     "slope_st": 1.8,
+     "range_st": 2.25
+    }
+   ],
+   "fit": {
+    "slope_per_hz": 0.00977,
+    "slope_at_150hz": -2.3,
+    "r2": 0.004
+   }
+  }
+ },
+ "design_note": "tone-map register dimension: slope(f0_center) = a + b*f0 per tone; b != 0 = the contour must rotate with register (register-aware targets)"
+}
