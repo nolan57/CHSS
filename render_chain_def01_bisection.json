@@ -1,0 +1,9 @@
+{
+ "component": "DEF-01 lattice audit bisection (2026-09-30)",
+ "tests": {
+  "uniform tube 5cm2": "ALL THREE AGREE — wg 492/1475, chain 480/1430, FDTD 484/1411 (theory 490); relative magnitudes even. Terminations, source injection, loss, delay line ALL validated.",
+  "single-junction severity sweep (22+22 segs, A2 = 5/2/1/0.5/0.3 cm2)": "R=0.00/0.43/0.67: three-way F1 agreement (492/475/484, 353/340/347, 263/255/258). R=0.82/0.89: wg and chain AGREE with each other (192/185; no sub-1200 peak at 0.3) — the FDTD goes unreliable (first peak jumps to 1829-1834; conditional stability at extreme ratios — NEW CAVEAT: FDTD untrusted at R>~0.8).",
+  "/u/ full-profile clamp sweep": "wg tracks FDTD at floor >= 0.75 cm2 (316/303, 360/353) but diverges at floor 0.3 (279 vs 229, magnitude collapse) — while the chain still predicts 250 dominant on the same profile."
+ },
+ "refined_state": "The defect is NOT single-junction: wg matches chain even at extreme single steps. It appears only on the FULL /u/ profile (multi-junction: wide->narrow->...->wide with 6 sub-1cm2 segments). Registered decomposition: progressively smooth the /u/ junctions and find where wg-vs-chain convergence happens. Also registered: the FDTD's own extreme-step unreliability complicates its referee role."
+}
