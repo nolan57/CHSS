@@ -1,0 +1,15 @@
+{
+ "component": "Third-party-review VERIFICATION (2026-09-30) — non-uniqueness + distributional-selection experiments",
+ "V1_non_uniqueness": {
+  "method": "leave-one-out nearest-centroid classification on the committed OpenCPOP geo_library (7 canonical finals, qg>0.3)",
+  "result": "A19 geometry space 24% vs formant space 24% (chance 14%); same-final A19 scatter 1.29 cm2 vs cross-final centroid 2.17 cm2 (ratio 0.59)",
+  "reading": "window-level inversion is FAR from deterministic (24% << 100%) — the reviewer's 'audio->unique A19 is a weak target' holds; but geometry is not meaningless (ratio < 1). Honest state: weakly-determined, not indeterminate. (Singer-aggregated formant separation remains strong: G3 14/15.)"
+ },
+ "V2_distributional_selection": {
+  "method": "same 108 holdout frames as verify_stg2_physics; candidates = same-final library members from OTHER singers (<=20); selection by chain-envelope LSD to the target envelope; head-to-head vs the trained arm-2 point prediction",
+  "result": "point prediction 12.57 dB · library median (no selection) 10.45 dB · best-of-K physics-selected 6.13 dB — selection beats the trained point model by 51%; even the UNSELECTED library median beats it",
+  "reading": "the conditional-mean pathology is quantified (a trained point regressor is acoustically WORSE than a random same-final reference member) and the Level-2 architecture (proposal distribution + physics validation) is EMPIRICALLY VALIDATED on our own corpus — 6.13 dB is below even the terminated prior's static 6.76 dB FDTD number (different metric, indicative only)",
+  "production_note": "best-of-K here selects against the target envelope derived from reference audio — in the hybrid architecture the selection target is the reference audio's measured envelope directly, so this is a faithful prototype of the reference-grounded loop"
+ },
+ "assessment": "ARCHITECTURE SHIFT ADOPTED (direction): Physics-Constrained, Reference-Grounded, Neural Completion. Grounds: V1 (weak determination) + V2 (distribution+selection 2x better) + DEF-01 (L3 cannot carry full perceptual load) + prior non-uniqueness findings (G3, P-c). KL repair bounded by R1 hard-stop gate. KAN repositioned: proposal/constraint head, not unique-inversion oracle. 4-way architecture arbitration (A pure-physics / B neural->physics / C reference->neural / D hybrid) registered as the deciding experiment."
+}
