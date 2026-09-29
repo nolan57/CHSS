@@ -1,0 +1,51 @@
+{
+ "component": "RENDER-CHAIN-DEF-01 diagnostic — low-F1 fidelity (2026-09-30)",
+ "finding": "The L3 render chain (LF source + Kelly-Lochbaum waveguide) renders the /u/ canonical geometry (chain F1 = 250 Hz, the DOMINANT designed resonance) with the 250 Hz region 11-18 dB BELOW the 1150 Hz peak — perceptually collapsing /u/ toward a neutral /a/-like vowel. /a/ renders near-correctly (+5%); /i/ F1~430 Hz renders but is weak against harmonics.",
+ "measurements": {
+  "chain prediction (webster)": {
+   "u": [
+    250,
+    1115,
+    1958
+   ],
+   "i": [
+    448,
+    1290,
+    2380
+   ],
+   "a": [
+    650,
+    1572,
+    2398
+   ]
+  },
+  "waveguide spectral peaks": {
+   "u@f0200": [
+    200,
+    584,
+    1150,
+    2180
+   ],
+   "u@f0100": [
+    198,
+    294,
+    694,
+    1148
+   ],
+   "i": [
+    432,
+    1428,
+    2378
+   ],
+   "a": [
+    688,
+    1638,
+    2480
+   ]
+  },
+  "level evidence /u/": "250 Hz at 54 dB vs 1150 Hz at 72 dB (f0=100 render shows the F1 hump exists but weak)",
+  "LPC caveat": "frame-level LPC on 200 Hz tonal renders partially unreliable (LPC /i/ F1 1522 vs spectral 432) — use spectral-envelope peaks for tonal renders"
+ },
+ "consequence": "This defect (not geometry quality) is the primary cause of the human-listening collapse (arm-2 0/6, prior 2/6, everything toward /a/): constricted geometries' low F1 dies in the render chain.",
+ "next": "separate source-vs-waveguide (impulse/noise excitation through the waveguide entry, or sweep render_engine source params); candidates = LF source low-frequency energy, waveguide throat losses, glottal coupling terms"
+}
