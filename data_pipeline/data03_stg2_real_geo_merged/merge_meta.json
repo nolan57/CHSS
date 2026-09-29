@@ -1,0 +1,18 @@
+{
+  "component": "Stage-2 REAL-geometry MERGED training corpus",
+  "sources": {
+    "opencpop_full": 3240,
+    "opensinger_pilot": 304
+  },
+  "n_utterances": 3544,
+  "T_max": 2892,
+  "singer_ids": "opencpop 0..17, opensinger 18..321",
+  "singer_dim": 94,
+  "f0_src": {
+    "0": "score notes (opencpop)",
+    "1": "audio track (os)"
+  },
+  "qg_mass": 153167.53125,
+  "vn_note": "OpenCPOP vn 1 window/1 singer + OpenSinger vn 20/7 -> merged coverage OK; re-run verify_stg2_real_geo.py --lib-dir <merged> --tier full at training launch",
+  "trainer": "train_stg2_core.py --corpus stg2_corpus_merged.npz (Core singer_dim=94)"
+}
