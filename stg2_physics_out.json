@@ -1,0 +1,256 @@
+{
+ "component": "Stage-2 LOCAL L3+FDTD physics re-verification (B-b-04 Q3)",
+ "sampled_frames": 108,
+ "gates": {
+  "P-a_a16b_screen_pred": true,
+  "P-b_l3_render_stable": true,
+  "P-c_pred_beats_prior_fdtd": false
+ },
+ "details": {
+  "P-a_a16b_screen_pred": {
+   "pass": true,
+   "detail": "A16-B pass 108/108 (100.0%)"
+  },
+  "P-b_l3_render_stable": {
+   "pass": true,
+   "detail": "L3 finite+bounded 108/108"
+  },
+  "P-c_pred_beats_prior_fdtd": {
+   "pass": false,
+   "detail": "median FDTD band-LSD pred-vs-ref 11.14 dB <= prior-vs-ref 6.54 dB (the terminated 3-archetype target); F1 rel-err median 0.462; fdtd-diverged frames excluded 87"
+  }
+ },
+ "per_frame": [
+  {
+   "singer": 16,
+   "utt": 2760,
+   "frame": 58,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.29,
+   "lsd_prior": 11.24,
+   "f1_ref": 500,
+   "f1_pred": 475
+  },
+  {
+   "singer": 16,
+   "utt": 2760,
+   "frame": 93,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.29,
+   "lsd_prior": 11.24,
+   "f1_ref": 500,
+   "f1_pred": 475
+  },
+  {
+   "singer": 17,
+   "utt": 2940,
+   "frame": 80,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.42,
+   "lsd_prior": 6.42,
+   "f1_ref": 325,
+   "f1_pred": 475
+  },
+  {
+   "singer": 17,
+   "utt": 3000,
+   "frame": 9,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.12,
+   "lsd_prior": 5.53,
+   "f1_ref": 325,
+   "f1_pred": 475
+  },
+  {
+   "singer": 18,
+   "utt": 3242,
+   "frame": 341,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 16.27,
+   "lsd_prior": 3.83,
+   "f1_ref": 225,
+   "f1_pred": 575
+  },
+  {
+   "singer": 36,
+   "utt": 3312,
+   "frame": 16,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 8.75,
+   "lsd_prior": 4.95,
+   "f1_ref": 425,
+   "f1_pred": 575
+  },
+  {
+   "singer": 36,
+   "utt": 3313,
+   "frame": 13,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 9.62,
+   "lsd_prior": 6.54,
+   "f1_ref": 250,
+   "f1_pred": 575
+  },
+  {
+   "singer": 45,
+   "utt": 3348,
+   "frame": 213,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 9.72,
+   "lsd_prior": 15.34,
+   "f1_ref": 225,
+   "f1_pred": 550
+  },
+  {
+   "singer": 45,
+   "utt": 3348,
+   "frame": 237,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 9.74,
+   "lsd_prior": 15.34,
+   "f1_ref": 225,
+   "f1_pred": 550
+  },
+  {
+   "singer": 45,
+   "utt": 3349,
+   "frame": 14,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.14,
+   "lsd_prior": 7.74,
+   "f1_ref": 275,
+   "f1_pred": 575
+  },
+  {
+   "singer": 54,
+   "utt": 3386,
+   "frame": 344,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 10.85,
+   "lsd_prior": 2.33,
+   "f1_ref": 475,
+   "f1_pred": 525
+  },
+  {
+   "singer": 54,
+   "utt": 3386,
+   "frame": 501,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 13.17,
+   "lsd_prior": 15.77,
+   "f1_ref": 350,
+   "f1_pred": 525
+  },
+  {
+   "singer": 63,
+   "utt": 3422,
+   "frame": 466,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 12.68,
+   "lsd_prior": 15.5,
+   "f1_ref": 325,
+   "f1_pred": 525
+  },
+  {
+   "singer": 72,
+   "utt": 3456,
+   "frame": 431,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 8.98,
+   "lsd_prior": 5.07,
+   "f1_ref": 650,
+   "f1_pred": 750
+  },
+  {
+   "singer": 72,
+   "utt": 3457,
+   "frame": 14,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 5.15,
+   "lsd_prior": 9.88,
+   "f1_ref": 975,
+   "f1_pred": 800
+  },
+  {
+   "singer": 72,
+   "utt": 3457,
+   "frame": 825,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 10.17,
+   "lsd_prior": 6.73,
+   "f1_ref": 525,
+   "f1_pred": 525
+  },
+  {
+   "singer": 72,
+   "utt": 3457,
+   "frame": 918,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 10.17,
+   "lsd_prior": 6.73,
+   "f1_ref": 525,
+   "f1_pred": 525
+  },
+  {
+   "singer": 81,
+   "utt": 3492,
+   "frame": 402,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 12.17,
+   "lsd_prior": 3.45,
+   "f1_ref": 300,
+   "f1_pred": 475
+  },
+  {
+   "singer": 81,
+   "utt": 3492,
+   "frame": 425,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 12.2,
+   "lsd_prior": 3.45,
+   "f1_ref": 300,
+   "f1_pred": 475
+  },
+  {
+   "singer": 81,
+   "utt": 3494,
+   "frame": 394,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.15,
+   "lsd_prior": 4.92,
+   "f1_ref": 350,
+   "f1_pred": 475
+  },
+  {
+   "singer": 81,
+   "utt": 3494,
+   "frame": 418,
+   "a16b": true,
+   "l3": true,
+   "lsd_pred": 11.17,
+   "lsd_prior": 4.92,
+   "f1_ref": 350,
+   "f1_pred": 475
+  }
+ ]
+}
