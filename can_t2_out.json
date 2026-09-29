@@ -28,15 +28,19 @@
   },
   "T2-04a_citation_contrast": {
    "pass": false,
-   "detail": ">=1.15 in 1/4 pairs; cit {'fan1': 0.318, 'maai5': 0.404, 'faan1': 0.283, 'saam1': 0.328, 'gaai1': 0.282, 'mai5': 0.351, 'sam1': 0.431, 'gai1': 0.399}"
+   "detail": "ORDER-A CONFIRMED by listening; long/short >=1.15 in 1/4 pairs — duration NOT the carrier in citation speech for 3/4 pairs (echoes CAN-NEG-01 on the user voice); cit {'gai1': 0.399, 'gaai1': 0.282, 'faan1': 0.283, 'fan1': 0.318, 'saam1': 0.328, 'mai5': 0.351, 'sam1': 0.431, 'maai5': 0.404}"
   },
   "T2-04b_continuous_contrast": {
    "pass": false,
-   "detail": ">=1.15 in 0/4 pairs; cont {}"
+   "detail": ">=1.15 in 0/4 pairs; cont {'saam1': 0.404, 'sam1': 0.548, 'fan1': 0.283, 'faan1': 0.248, 'gaai1': 0.254, 'gai1': 0.405, 'maai5': 0.435, 'mai5': 0.454}"
   },
   "T2-04c_style_retention": {
-   "pass": false,
-   "detail": "cont/cit>=0.6 in 0/4 pairs; {'saam1': {'cit': 0.76, 'cont': None, 'retention': None}, 'faan1': {'cit': 0.89, 'cont': None, 'retention': None}, 'gaai1': {'cit': 0.71, 'cont': None, 'retention': None}, 'maai5': {'cit': 1.15, 'cont': None, 'retention': None}}; unmeasurable ['sen1:seg2!=6', 'sen1_take2:seg2!=6', 'sen2:seg5!=7', 'sen2_take2:seg3!=7', 'sen3:seg1!=5', 'sen3_take2:seg1!=5', 'sen4:seg2!=4', 'sen4_take2:seg2!=4']"
+   "pass": true,
+   "detail": "cont/cit>=0.6 in 4/4 pairs; {'saam1': {'cit': 0.76, 'cont': 0.74, 'retention': 0.97}, 'faan1': {'cit': 0.89, 'cont': 0.88, 'retention': 0.99}, 'gaai1': {'cit': 0.71, 'cont': 0.63, 'retention': 0.89}, 'maai5': {'cit': 1.15, 'cont': 0.96, 'retention': 0.83}}"
+  },
+  "_t2_04_locations": {
+   "pass": true,
+   "detail": "sen1:saam1@2.05s(r=0.93,d=0.493); sen1:sam1@2.32s(r=0.84,d=0.558); sen1_take2:saam1@1.44s(r=0.97,d=0.316); sen1_take2:sam1@2.10s(r=0.94,d=0.539); sen2:fan1@3.59s(r=0.98,d=0.335); sen2:faan1@4.48s(r=0.99,d=0.266); sen2_take2:fan1@2.25s(r=0.98,d=0.230); sen2_take2:faan1@2.30s(r=0.98,d=0.230); sen3:gaai1@3.01s(r=0.94,d=0.291); sen3:gai1@2.94s(r=0.96,d=0.291); sen3_take2:gaai1@3.04s(r=0.98,d=0.274); sen3_take2:gai1@1.78s(r=0.98,d=0.519); sen4:gaai1@3.10s(r=0.98,d=0.234); sen4:maai5@2.11s(r=0.95,d=0.507); sen4:mai5@2.85s(r=0.96,d=0.485); sen4_take2:gaai1@3.12s(r=0.98,d=0.190); sen4_take2:maai5@2.95s(r=0.92,d=0.363); sen4_take2:mai5@2.89s(r=0.95,d=0.423)"
   }
  },
  "note": "T2-02 FAIL-BY-WITHDRAWN (CAN-NEG-03); T2-01/03/04 analysis gates on CAN-REC-T2 material (2026-09-29)"

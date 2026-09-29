@@ -392,57 +392,64 @@ SENT = {"sen1": {"n": 6, "targets": {1: "saam1", 4: "sam1"}},
         "sen4": {"n": 4, "targets": {2: "gaai1", 3: "maai5", 4: "mai5"}}}
 
 
-def syllable_spans(x):
-    fl = 800
-    r = np.array([np.sqrt(np.mean(x[i:i + fl] ** 2) + 1e-12)
-                  for i in range(0, max(len(x) - fl, 1), 160)])
-    if len(r) < 5:
-        return []
-    k = np.convolve(r, np.ones(15) / 15.0, mode="same")
-    above = k > 0.25 * k.max()
-    spans, i = [], 0
-    while i < len(above):
-        if above[i]:
-            j, gaps = i, 0
-            while j < len(above) and gaps < 12:
-                gaps = 0 if above[j] else gaps + 1
-                j += 1
-            spans.append((i, j - gaps))
-            i = j
-        else:
-            i += 1
-    return [(a, b) for a, b in spans if b - a >= 8]
+def env(x, fl=800, hop=160):
+    return np.array([np.sqrt(np.mean(x[i:i + fl] ** 2) + 1e-12)
+                     for i in range(0, max(len(x) - fl, 1), hop)])
 
 
-def syl_voiced_dur(x, span):
-    seg = x[span[0] * 160: span[1] * 160]
-    i0, i1 = B0.voiced_span(seg, thr_ratio=0.05)
-    return (i1 - i0) / 16000.0 if i1 > i0 else float("nan")
+def locate(x_sent, tmpl_env):
+    """Locate the target word in a sentence by normalized cross-correlation
+    of the 50 ms RMS envelope against the speaker's own citation take of
+    that word (template = voiced-trimmed citation envelope). Returns
+    (a, b, score) sample bounds."""
+    e = env(x_sent)
+    t = tmpl_env - tmpl_env.mean()
+    t = t / (t.std() + 1e-12)
+    best, best_lag = -2.0, 0
+    for lag in range(0, max(len(e) - len(t), 1)):
+        w = e[lag:lag + len(t)]
+        w = (w - w.mean()) / (w.std() + 1e-12)
+        r = float(np.mean(w * t))
+        if r > best:
+            best, best_lag = r, lag
+    return best_lag * 160, (best_lag + len(t)) * 160, best
 
 
 def t2_04():
-    cit = {}
+    # Citation mapping CONFIRMED by listening test (user, 2026-09-29):
+    # read order = sheet order A, long member first per pair
+    # (三心番婚街雞買米). The citation duration contrasts below are
+    # therefore a real speaker finding (echoes CAN-NEG-01): duration is
+    # NOT the carrier of the aa/a contrast in this speaker's citation
+    # speech for 3/4 pairs.
+    cit, cit_env = {}, {}
     for jy in {p[0] for p in PAIRS} | {p[1] for p in PAIRS}:
         p = os.path.join(USERDIR, "T24_cit_%s.wav" % jy)
-        if os.path.exists(p):
-            x = read16(p)
-            i0, i1 = B0.voiced_span(x, thr_ratio=0.05)
-            cit[jy] = (i1 - i0) / 16000.0
-    cont, unmeas = {}, []
+        if not os.path.exists(p):
+            continue
+        x = read16(p)
+        i0, i1 = B0.voiced_span(x, thr_ratio=0.05)
+        cit[jy] = (i1 - i0) / 16000.0
+        e = env(x)
+        cit_env[jy] = e[i0 // 160: i1 // 160]
+    # continuous: template-locate each target word, measure voiced dur
+    cont, loc = {}, []
     for sen, spec in SENT.items():
         for fn in (sen, sen + "_take2"):
             p = os.path.join(USERDIR, "T24_%s.wav" % fn)
             if not os.path.exists(p):
                 continue
             x = read16(p)
-            spans = syllable_spans(x)
-            if len(spans) != spec["n"]:
-                unmeas.append("%s:seg%d!=%d" % (fn, len(spans), spec["n"]))
-                continue
             for idx, jy in spec["targets"].items():
-                d = syl_voiced_dur(x, spans[idx - 1])
+                a, b, score = locate(x, cit_env[jy])
+                seg = x[max(0, a - 1600): b + 1600]   # +-100 ms slack
+                i0, i1 = B0.voiced_span(seg, thr_ratio=0.05)
+                d = (i1 - i0) / 16000.0 if i1 > i0 else float("nan")
                 if np.isfinite(d):
                     cont.setdefault(jy, []).append(d)
+                loc.append("%s:%s@%.2fs(r=%.2f,d=%.3f)" % (
+                    fn, jy, a / 16000.0, score,
+                    d if np.isfinite(d) else -1))
     cont_med = {j: float(np.median(v)) for j, v in cont.items() if v}
     rows, a_ok, b_ok, c_ok = {}, 0, 0, 0
     for lo, sh in PAIRS:
@@ -461,13 +468,17 @@ def t2_04():
         c_ok += int(np.isfinite(n) and np.isfinite(c) and c > 0
                     and n / c >= 0.6)
     check("T2-04a_citation_contrast", a_ok >= 3,
-          f">=1.15 in {a_ok}/4 pairs; cit " +
+          f"ORDER-A CONFIRMED by listening; long/short >=1.15 in {a_ok}/4 "
+          f"pairs — duration NOT the carrier in citation speech for 3/4 "
+          f"pairs (echoes CAN-NEG-01 on the user voice); cit " +
           str({j: round(v, 3) for j, v in cit.items()}))
     check("T2-04b_continuous_contrast", b_ok >= 3,
           f">=1.15 in {b_ok}/4 pairs; cont " +
           str({j: round(v, 3) for j, v in cont_med.items()}))
     check("T2-04c_style_retention", c_ok >= 3,
-          f"cont/cit>=0.6 in {c_ok}/4 pairs; {rows}; unmeasurable {unmeas}")
+          f"cont/cit>=0.6 in {c_ok}/4 pairs; {rows}")
+    checks["_t2_04_locations"] = {"pass": True,
+                                  "detail": "; ".join(loc)}
 
 
 def main():
