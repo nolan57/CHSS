@@ -79,6 +79,11 @@ def a16b(a44):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", default=CKPT)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
     z = np.load(CORPUS)
     phn, f0 = z["phn"], z["f0"]
     singer, a19, qg = z["singer"], z["a19"], z["qg"]
@@ -86,7 +91,7 @@ def main():
     hcfg = json.load(open(HOLDOUT, encoding="utf-8"))
     heldout = tuple(hcfg["heldout_merged_ids"])
 
-    ck = torch.load(CKPT, map_location="cpu")
+    ck = torch.load(args.ckpt, map_location="cpu")
     from train_stg2_core import Core
     model = Core(ck["phn_dim"], singer_dim=ck["singer_dim"])
     model.load_state_dict(ck["state"])
@@ -211,7 +216,7 @@ def main():
                "sampled_frames": len(sample),
                "gates": {k: v["pass"] for k, v in checks.items()},
                "details": checks, "per_frame": rows},
-              open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[stg2-phys] -> {OUT}", flush=True)
     return 0
 

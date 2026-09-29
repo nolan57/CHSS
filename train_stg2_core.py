@@ -19,6 +19,7 @@ gate_holdout.json (per-singer MSE on held-out singers), all deterministic.
 """
 import argparse
 import json
+import os
 import time
 
 import numpy as np
@@ -57,6 +58,32 @@ class Core(nn.Module):
         return self.res(h)  # (..., 19) predicted A_19
 
 
+# --- arm-1 differentiable chain envelope loss ----------------------------
+def chain_env_db(a19, Bm, freqs_t):
+    """Differentiable Webster-chain envelope (dB, band-normed) for a batch
+    of 19-node controls. Mirrors webster_lip_transfer (lossy ABCD chain,
+    R_lip radiation) in torch complex64 — arm-1 formant loss."""
+    a44 = a19 @ Bm.T                                  # [B,44] m2
+    w = 2 * np.pi * freqs_t
+    kc = (w / 343.0) - 1j * (2 * np.pi * 9.0 / (2 * 343.0))
+    cosk, sink = torch.cos(kc * (0.175 / 44)), torch.sin(kc * (0.175 / 44))
+    z0 = 1.21 * 343.0 / a44.to(torch.complex64)       # [B,44]
+    one = torch.ones(a44.shape[0], freqs_t.numel(),
+                     dtype=torch.complex64, device=a44.device)
+    m11, m12, m21, m22 = one.clone(), torch.zeros_like(one),         torch.zeros_like(one), one.clone()
+    for i in range(44):
+        z0i = z0[:, i:i + 1]
+        n11 = cosk * m11 - 1j * z0i * sink * m21
+        n12 = cosk * m12 - 1j * z0i * sink * m22
+        n21 = (-1j * sink / z0i) * m11 + cosk * m21
+        n22 = (-1j * sink / z0i) * m12 + cosk * m22
+        m11, m12, m21, m22 = n11, n12, n21, n22
+    zt = (1.21 * 0.1 * 343.0) / a44[:, -1:].to(torch.complex64)
+    H = 1.0 / (m11 - zt * m21)
+    db = 20.0 * torch.log10(H.abs() + 1e-12)
+    return db - db.mean(dim=1, keepdim=True)
+
+
 # --- data ----------------------------------------------------------------
 def load_corpus(path):
     z = np.load(path, allow_pickle=False)
@@ -79,6 +106,11 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--outdir", default="/root/stg2_run")
+    ap.add_argument("--formant-loss", action="store_true",
+                    help="arm-1: add the differentiable Webster-chain "
+                         "envelope loss (bspline_44x19.npy must sit beside "
+                         "the corpus)")
+    ap.add_argument("--w-formant", type=float, default=1.0)
     ap.add_argument("--holdout-file", default="",
                     help="pre-registered stg2_d5_holdout.json (stratified "
                          "D5 holdout; default legacy = OpenCPOP {16,17})")
@@ -115,6 +147,13 @@ def main():
     model = Core(phn_dim, singer_dim=singer_dim).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     loss_f = nn.L1Loss()
+    Bm = None
+    if args.formant_loss:
+        bpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "data_pipeline", "bspline_44x19.npy")
+        Bm = torch.from_numpy(np.load(bpath)).float().to(dev)
+        freqs_t = torch.from_numpy(np.geomspace(200.0, 3300.0, 32)).float().to(dev)
+        print(f"[stg2] arm-1 formant loss ON (w={args.w_formant})", flush=True)
 
     def pack(ids_list):
         """Frame-pack utterances (variable T, padding masked off)."""
@@ -146,6 +185,11 @@ def main():
                 w = torch.from_numpy(fw_).float().to(dev)
                 y = model(xp, xf, xs)
                 loss = weighted_l1(y, ya, w)
+                if Bm is not None:
+                    env_p = chain_env_db(y, Bm, freqs_t)
+                    env_t = chain_env_db(ya, Bm, freqs_t).detach()
+                    l_f = torch.sqrt(torch.mean((env_p - env_t) ** 2))
+                    loss = loss + args.w_formant * l_f / 10.0
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
