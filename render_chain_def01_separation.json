@@ -1,0 +1,15 @@
+{
+ "component": "RENDER-CHAIN-DEF-01 separation complete (2026-09-30)",
+ "method": "identical /u/ canonical geometry, three excitations into wg(areas, u_lat): LF source vs 200 Hz impulse train vs white noise; plus LF source standalone spectrum",
+ "results": {
+  "waveguide response (white-noise excitation)": "250 Hz 122.9 dB vs 1150 Hz 131.0 dB = -8.1 dB — the WAVEGUIDE transmission itself under-represents the designed F1 (chain predicts it dominant)",
+  "LF source standalone": "250 Hz -7.2 dB vs 1150 Hz — the LF flow waveform adds another ~7 dB of low-frequency deficit",
+  "combined": "-15 dB ~= observed render deficit (-11..-18 dB) — budget closes",
+  "impulse train": "output -240 dB (silence) — wg API does not accept raw impulse excitation (unusable path)"
+ },
+ "attribution": "DEF-01 is TWO-STAGE: (1) LF source low-frequency rolloff (~-7 dB @250 vs 1150), (2) KL waveguide low-frequency transmission deficit (~-8 dB). Both contradict the webster chain + independent FDTD (A16 gates), which agree F1=250 should DOMINATE — so the render chain deviates from two validated physical models, i.e. an implementation-level defect, not a model choice.",
+ "fix_targets": [
+  "waveguide: audit per-section losses / glottal-end termination / low-frequency boundary terms against the webster chain",
+  "LF source: audit lf_flow low-frequency content (flow vs flow-derivative convention, DC/normalization)"
+ ]
+}
