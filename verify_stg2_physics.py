@@ -83,6 +83,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default=CKPT)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--arm2", action="store_true",
+                    help="ckpt is a CoreArtic head: predict a44 via "
+                         "artic_area, convert to the a19 contract with "
+                         "coarse_projection before the L3/FDTD gates")
     args = ap.parse_args()
     z = np.load(CORPUS)
     phn, f0 = z["phn"], z["f0"]
@@ -92,8 +96,12 @@ def main():
     heldout = tuple(hcfg["heldout_merged_ids"])
 
     ck = torch.load(args.ckpt, map_location="cpu")
-    from train_stg2_core import Core
-    model = Core(ck["phn_dim"], singer_dim=ck["singer_dim"])
+    from train_stg2_core import Core, CoreArtic
+    arm2 = args.arm2 or ck.get("arm") == "artic"
+    if arm2:
+        model = CoreArtic(ck["phn_dim"], singer_dim=ck["singer_dim"])
+    else:
+        model = Core(ck["phn_dim"], singer_dim=ck["singer_dim"])
     model.load_state_dict(ck["state"])
     model.eval()
 
@@ -124,16 +132,23 @@ def main():
         torch.tensor(trained_ids)).mean(0).detach()
 
     # batch-predict all sampled frames (per-utterance forward)
+    from dss_kan.targets import coarse_projection
     preds = {}
     for ui in sorted(set(u for u, _ in sample)):
         t = int(T[ui])
         with torch.no_grad():
             xp = torch.from_numpy(phn[ui, :t]).float()          # (t, 58)
             xf = torch.from_numpy(f0[ui, :t]).float().reshape(-1, 1)
-            pred = model(xp, xf,
-                         torch.zeros(t, dtype=torch.long),
-                         singer_emb_override=mean_emb)
-        preds[ui] = pred.numpy()              # (t, 19)
+            out = model(xp, xf,
+                        torch.zeros(t, dtype=torch.long),
+                        singer_emb_override=mean_emb)
+            if arm2:
+                a44_p = out[1].numpy()                    # (t, 44) m2
+                preds[ui] = np.clip(
+                    np.stack([coarse_projection(r) for r in a44_p]),
+                    5e-6, 2e-3)                           # (t, 19) contract
+            else:
+                preds[ui] = out.numpy()                   # (t, 19)
 
     fin_finals = {"a", "o", "e", "i", "u", "v", "ai", "ei", "ui", "ao",
                   "ou", "iu", "ie", "ve", "er", "ia", "ua", "uo", "uai",

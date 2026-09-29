@@ -58,12 +58,64 @@ class Core(nn.Module):
         return self.res(h)  # (..., 19) predicted A_19
 
 
+# --- arm-2 articulator-parameter head -------------------------------------
+ARM_RANGES = [
+    [0.30, 2.50], [2.50, 11.0], [0.40, 4.00],       # go, ph, k
+    [0.03, 0.95], [0.025, 0.30], [0.00, 6.50],      # tp, tw, td
+    [0.03, 0.95], [0.025, 0.30], [0.00, 4.00],      # bp, bw, bd
+    [0.02, 1.00],                                    # la
+]
+
+
+def artic_area_torch(p, xs):
+    """10-D articulator params -> 44-seg area (m2), torch batch version of
+    the inversion family (horn base + dual Gaussian constrictions). Areas
+    hard-bounded [0.3, 12] cm2 = physiological BY CONSTRUCTION."""
+    go, ph, k, tp, tw, td, bp, bw, bd, la = (p[:, i:i + 1]
+                                             for i in range(10))
+    base = go + (ph - go) * xs ** k
+    a = (base
+         - td * torch.exp(-((xs[None] - tp) ** 2) / (2 * tw ** 2))
+         - bd * torch.exp(-((xs[None] - bp) ** 2) / (2 * bw ** 2)))
+    a = a + torch.clamp(xs[None] - 0.62, min=0.0) * 2.0 * la
+    a = torch.cat([go, a[:, 1:-1],
+                   torch.clamp(0.4 + 6.0 * la, min=0.3).reshape(-1, 1)],
+                  dim=1)
+    return torch.clamp(a, 0.3, 12.0) * 1e-4
+
+
+class CoreArtic(nn.Module):
+    """arm-2: same condition trunk, output = 10-D articulator params
+    (sigmoid-scaled into RANGES) -> artic_area -> a44. D6 consumption:
+    a44 -> coarse_projection -> a19 (contract representation)."""
+    def __init__(self, phn_dim, f0_dim=1, singer_dim=94,
+                 hidden=256):
+        super().__init__()
+        self.trunk = Core(phn_dim, f0_dim, singer_dim, hidden, out=10)
+        self.register_buffer("R_LO", torch.tensor(
+            [r[0] for r in ARM_RANGES], dtype=torch.float32))
+        self.register_buffer("R_HI", torch.tensor(
+            [r[1] for r in ARM_RANGES], dtype=torch.float32))
+        self.register_buffer("XS", torch.linspace(0.0, 1.0, 44))
+        self.singer_dim = singer_dim
+
+    @property
+    def singer_emb(self):
+        return self.trunk.singer_emb
+
+    def forward(self, phn, f0, singer, singer_emb_override=None):
+        raw = self.trunk(phn, f0, singer, singer_emb_override)
+        p = self.R_LO + torch.sigmoid(raw) * (self.R_HI - self.R_LO)
+        return p, artic_area_torch(p, self.XS)
+
+
 # --- arm-1 differentiable chain envelope loss ----------------------------
-def chain_env_db(a19, Bm, freqs_t):
-    """Differentiable Webster-chain envelope (dB, band-normed) for a batch
-    of 19-node controls. Mirrors webster_lip_transfer (lossy ABCD chain,
-    R_lip radiation) in torch complex64 — arm-1 formant loss."""
-    a44 = a19 @ Bm.T                                  # [B,44] m2
+def chain_env_db(a19, Bm, freqs_t, is44=False):
+    """Differentiable Webster-chain envelope (dB, band-normed). a19:
+    [B,19] controls (expanded via Bm) or is44=True: [B,44] areas already.
+    Mirrors webster_lip_transfer (lossy ABCD chain, R_lip radiation) in
+    torch complex64 — arm-1 formant loss."""
+    a44 = a19 if is44 else a19 @ Bm.T                 # [B,44] m2
     w = 2 * np.pi * freqs_t
     kc = (w / 343.0) - 1j * (2 * np.pi * 9.0 / (2 * 343.0))
     cosk, sink = torch.cos(kc * (0.175 / 44)), torch.sin(kc * (0.175 / 44))
@@ -106,6 +158,9 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--outdir", default="/root/stg2_run")
+    ap.add_argument("--arm2", action="store_true",
+                    help="arm-2: articulator-parameter head (CoreArtic, "
+                         "10-D -> artic_area, physiology by construction)")
     ap.add_argument("--arm1b", action="store_true",
                     help="arm-1b rebalanced: qg-L1 anchor + A16-B barrier "
                          "+ formant term (w=0.1) — fixes arm-1's "
@@ -148,11 +203,14 @@ def main():
     torch.manual_seed(20260920)   # deterministic per seed
     # singer_dim from the corpus (merged 94-singer corpus: ids 0..93)
     singer_dim = int(np.max(singer)) + 1
-    model = Core(phn_dim, singer_dim=singer_dim).to(dev)
+    if args.arm2:
+        model = CoreArtic(phn_dim, singer_dim=singer_dim).to(dev)
+    else:
+        model = Core(phn_dim, singer_dim=singer_dim).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     loss_f = nn.L1Loss()
     Bm = None
-    if args.formant_loss or args.arm1b:
+    if args.formant_loss or args.arm1b or args.arm2:
         bpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "data_pipeline", "bspline_44x19.npy")
         Bm = torch.from_numpy(np.load(bpath)).float().to(dev)
@@ -187,9 +245,20 @@ def main():
                 xs = torch.from_numpy(fs_).long().to(dev)
                 ya = torch.from_numpy(fy_).float().to(dev)
                 w = torch.from_numpy(fw_).float().to(dev)
-                y = model(xp, xf, xs)
-                loss = weighted_l1(y, ya, w)
-                if Bm is not None:
+                if args.arm2:
+                    _p, y44 = model(xp, xf, xs)
+                    ya44 = ya @ Bm.T                    # up44 targets
+                    loss = weighted_l1(y44, ya44, w)
+                    if args.formant_loss:
+                        env_p = chain_env_db(y44, Bm, freqs_t, is44=True)
+                        env_t = chain_env_db(ya44, Bm, freqs_t,
+                                             is44=True).detach()
+                        l_f = torch.sqrt(torch.mean((env_p - env_t) ** 2))
+                        loss = loss + 0.3 * l_f / 10.0
+                else:
+                    y = model(xp, xf, xs)
+                    loss = weighted_l1(y, ya, w)
+                if not args.arm2 and Bm is not None:
                     env_p = chain_env_db(y, Bm, freqs_t)
                     env_t = chain_env_db(ya, Bm, freqs_t).detach()
                     l_f = torch.sqrt(torch.mean((env_p - env_t) ** 2))
@@ -234,8 +303,13 @@ def main():
             xf = torch.from_numpy(ff_).float().to(dev).reshape(-1, 1)
             xs = torch.from_numpy(fs_).long().to(dev)
             override = mean_emb if name == "holdout" else None
-            pred = model(xp, xf, xs, singer_emb_override=override)
-            tgt = torch.from_numpy(fy_).float().to(dev)
+            if args.arm2:
+                _p, pred = model(xp, xf, xs,
+                                 singer_emb_override=override)
+                tgt = torch.from_numpy(fy_).float().to(dev) @ Bm.T.to(dev)
+            else:
+                pred = model(xp, xf, xs, singer_emb_override=override)
+                tgt = torch.from_numpy(fy_).float().to(dev)
             w = torch.from_numpy(fw_).float().to(dev)
             l1 = (pred - tgt).abs().mean().item()
             mse = ((pred - tgt) ** 2).mean().item()
@@ -248,6 +322,7 @@ def main():
                           "n": len(dids), "finite": finite}
 
     torch.save({"state": model.state_dict(),
+                "arm": "artic" if args.arm2 else "a19",
                 "singer_dim": singer_dim,
                 "heldout_ids": list(heldout),
                 "phn_dim": phn_dim},
