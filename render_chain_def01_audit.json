@@ -1,0 +1,24 @@
+{
+ "component": "RENDER-CHAIN-DEF-01 waveguide low-frequency audit (2026-09-30)",
+ "method": "TractWaveguide.impulse_response() (unit-flow impulse at glottis, 2 lattice-seconds) -> FFT = the waveguide's exact frequency response; compared against the webster chain and the independent FDTD on the same /u/ canonical geometry",
+ "three_way": {
+  "webster_chain": {
+   "F1": 250,
+   "F1_rel_1150": "+25.4 dB (dominant)"
+  },
+  "fdtd_independent": {
+   "F1": 229
+  },
+  "waveguide_ir": {
+   "F1": 279,
+   "F1_rel_1150": "-4.3 dB"
+  }
+ },
+ "verdict": "IMPLEMENTATION DEFECT LOCALIZED TO THE WAVEGUIDE: F1 shifted 229-250 -> 279 Hz and suppressed ~30 dB in relative magnitude. Both validated physical models agree the low F1 should dominate; the KL lattice does not reproduce it. Combined with the LF source's -7.2 dB low-frequency deficit (separation experiment), the full -11..-18 dB render deficit is budgeted.",
+ "audit_candidates": [
+  "wall-loss alpha=0.5/m gives Q(f) = pi*f/(c*alpha) = 4.6 at 250 Hz vs the chain's gamma-based Q = 2*pi*f/gamma = 27.8 — the waveguide damps F1 ~6x harder (gamma_eff = c*alpha = 171.5 vs gamma = 56.5); alpha is the prime suspect for the suppression",
+  "F1 shift 229-250 -> 279 Hz suggests an effective length/c mismatch or termination-phase error interacting with damping",
+  "glottal Rg = 0.876 (vs chain ideal-flow) lowers Q further"
+ ],
+ "next": "code-level fix trial: alpha recalibration to the chain gamma (gamma_eff = 56.5 -> alpha = gamma/c = 0.165/m) -> re-run IR audit -> re-render /u/ -> spectral peaks vs 250 -> human re-listen vs the 0/6 baseline"
+}
