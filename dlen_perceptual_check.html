@@ -38,7 +38,7 @@ function render(){
  const t=trials[i];const p=PAIRS[t.pi];
  document.getElementById("prog").textContent=`第 ${i+1} / ${trials.length} 题`;
  document.getElementById("app").innerHTML=
-  `<div class="trial"><audio controls autoplay src="audio/${t.file}"></audio>
+  `<div class="trial"><audio controls src="${t.file}"></audio>
    <p>听到的是:</p>
    <button onclick="pick('${p[0]}')">${p[1]}</button>
    <button onclick="pick('${p[2]}')">${p[3]}</button></div>`;
