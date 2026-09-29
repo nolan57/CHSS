@@ -46,11 +46,13 @@ class Core(nn.Module):
         self.phn_dim = phn_dim
         self.singer_dim = singer_dim
 
-    def forward(self, phn, f0, singer):
+    def forward(self, phn, f0, singer, singer_emb_override=None):
+        se = (self.singer_emb(singer) if singer_emb_override is None
+              else singer_emb_override.expand(phn.shape[0], -1))
         h = torch.cat([
             torch.relu(self.phn_in(phn)),
             torch.relu(self.f0_in(f0)),
-            torch.relu(self.singer_emb(singer)),
+            torch.relu(se),
         ], dim=-1)
         return self.res(h)  # (..., 19) predicted A_19
 
@@ -77,6 +79,9 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--outdir", default="/root/stg2_run")
+    ap.add_argument("--holdout-file", default="",
+                    help="pre-registered stg2_d5_holdout.json (stratified "
+                         "D5 holdout; default legacy = OpenCPOP {16,17})")
     args = ap.parse_args()
 
     dev = torch.device(args.device if torch.cuda.is_available()
@@ -94,14 +99,20 @@ def main():
     N = phn.shape[0]
     phn_dim = phn.shape[-1]
 
-    heldout = (16, 17)
+    if args.holdout_file:
+        hcfg = json.load(open(args.holdout_file, encoding="utf-8"))
+        heldout = tuple(hcfg["heldout_merged_ids"])
+    else:
+        heldout = (16, 17)
     tr = [i for i in range(N) if singer[i] not in heldout]
     ho = [i for i in range(N) if singer[i] in heldout]
     print(f"[stg2] {N} utt; train={len(tr)} holdout={len(ho)} "
           f"(singers {heldout}) on {dev}", flush=True)
 
     torch.manual_seed(20260920)   # deterministic per seed
-    model = Core(phn_dim, singer_dim=18).to(dev)
+    # singer_dim from the corpus (merged 94-singer corpus: ids 0..93)
+    singer_dim = int(np.max(singer)) + 1
+    model = Core(phn_dim, singer_dim=singer_dim).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     loss_f = nn.L1Loss()
 
@@ -152,6 +163,12 @@ def main():
 
     # --- held-out singer gate (R-B3 / D5) ---
     model.eval()
+    # D5 protocol (pre-registered stg2_d5_holdout.json): held-out singers
+    # are evaluated with the MEAN of the TRAINED singer embeddings — a
+    # singer-agnostic shared-core test (their own embeddings are untrained).
+    trained_ids = sorted(set(np.asarray(singer)[tr].tolist()))
+    mean_emb = model.singer_emb(
+        torch.tensor(trained_ids, device=dev)).mean(0).detach()
     gate = {}
     for name, dids in (("train", tr), ("holdout", ho)):
         fp_, ff_, fs_, fy_, fw_ = pack(dids)
@@ -159,7 +176,8 @@ def main():
             xp = torch.from_numpy(fp_).float().to(dev)
             xf = torch.from_numpy(ff_).float().to(dev).reshape(-1, 1)
             xs = torch.from_numpy(fs_).long().to(dev)
-            pred = model(xp, xf, xs)
+            override = mean_emb if name == "holdout" else None
+            pred = model(xp, xf, xs, singer_emb_override=override)
             tgt = torch.from_numpy(fy_).float().to(dev)
             w = torch.from_numpy(fw_).float().to(dev)
             l1 = (pred - tgt).abs().mean().item()
@@ -173,6 +191,8 @@ def main():
                           "n": len(dids), "finite": finite}
 
     torch.save({"state": model.state_dict(),
+                "singer_dim": singer_dim,
+                "heldout_ids": list(heldout),
                 "phn_dim": phn_dim},
                f"{args.outdir}/stg2_core.pt")
     with open(f"{args.outdir}/train_log.json", "w", encoding="utf-8") as f:

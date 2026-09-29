@@ -1,0 +1,44 @@
+{
+  "component": "Stage-2 D5/R-B3 stratified holdout — PRE-REGISTERED before any GPU spend",
+  "date": "2026-09-30",
+  "rule": "OpenCPOP {16,17} (inherited default) + OpenSinger every-9th-of-sorted-names x8 (deterministic; mixes Man/Woman by position in the sorted 76-name list)",
+  "opencpop_heldout_ids": [
+    16,
+    17
+  ],
+  "opensinger_heldout_names": [
+    "Man_0",
+    "Man_17",
+    "Man_25",
+    "Man_9",
+    "Woman_16",
+    "Woman_24",
+    "Woman_32",
+    "Woman_40"
+  ],
+  "opensinger_heldout_merged_ids": [
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81
+  ],
+  "heldout_merged_ids": [
+    16,
+    17,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81
+  ],
+  "eval_protocol": "holdout singers evaluated with the MEAN of trained singer embeddings (singer-agnostic shared-core test; per-singer adaptation is B-b-05 scope, never generation-time reference audio)",
+  "metric": "qg-weighted L1 on T-masked frames + determinism + finite + positivity",
+  "n_speakers_holdout": 10
+}
