@@ -1,0 +1,28 @@
+{
+  "component": "Stage-2 holdout-singer geometry gate (D5/R-B3)",
+  "holdout_file": "stg2_d5_holdout.json",
+  "holdout_singers": [
+    16,
+    17,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81
+  ],
+  "n_holdout_speakers": 10,
+  "n_holdout_utterances": 392,
+  "n_holdout_frames": 188859,
+  "qg_mass": 16037.9,
+  "eval_protocol": "mean-trained-singer-embedding (singer-agnostic shared core)",
+  "deterministic_passes": true,
+  "finite": true,
+  "min_A19_pos": false,
+  "L1_vs_ref_geometry": 0.007335,
+  "L1_qg_weighted": 0.003844,
+  "MSE_vs_ref_geometry": 0.00019284,
+  "note": "L3 waveform + FDTD physical re-verify stays LOCAL (decision-record B-b-04 Q3)"
+}
