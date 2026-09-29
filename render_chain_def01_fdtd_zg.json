@@ -1,0 +1,38 @@
+{
+ "component": "DEF-01 arbiter: FDTD with finite glottal Zg (ruling experiment for the formulation-level hypothesis)",
+ "prediction_if_chain_artifact": "finite Zg progressively kills the 250 Hz F1 dominance in the FDTD too (matching the waveguide's -4..-12 dB)",
+ "prediction_if_waveguide_bug": "FDTD F1 dominance survives even at the waveguide's Zg",
+ "rows": [
+  {
+   "zg": "rigid (inf)",
+   "gap_250_vs_1150_dB": 4.5,
+   "f1_measured_hz": 230
+  },
+  {
+   "zg": "Zg=1e9",
+   "gap_250_vs_1150_dB": 4.5,
+   "f1_measured_hz": 230
+  },
+  {
+   "zg": "Zg=8.3e7 (wg A=5e-6)",
+   "gap_250_vs_1150_dB": 4.4,
+   "f1_measured_hz": 230
+  },
+  {
+   "zg": "Zg=1e7",
+   "gap_250_vs_1150_dB": 3.5,
+   "f1_measured_hz": 230
+  },
+  {
+   "zg": "Zg=3e6",
+   "gap_250_vs_1150_dB": 1.9,
+   "f1_measured_hz": 210
+  },
+  {
+   "zg": "Zg=1e6",
+   "gap_250_vs_1150_dB": NaN,
+   "f1_measured_hz": 150
+  }
+ ],
+ "VERDICT": "FORMULATION HYPOTHESIS FALSIFIED — the finite glottal impedance does NOT kill the /u/ F1: FDTD-with-Zg(8.3e7, the waveguide's own operating point) keeps F1 = 230 Hz with +4.4 dB dominance over 1150 Hz (rigid baseline +4.5 dB; still +3.5 dB at Zg=1e7). Therefore the webster chain's ideal-flow-source assumption is NOT the artifact — the KL waveguide implementation carries a genuine low-frequency defect (~30 dB F1 relative deficit + 229-250->279 Hz shift) that the boundary condition cannot explain. Fix locus = waveguide lattice code audit (loss application per timestep, scattering formulation, low-frequency behavior of the delay-line structure). Note: Zg=1e6 diverges (conditional stability with soft boundaries — expected)."
+}
