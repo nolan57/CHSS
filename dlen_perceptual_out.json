@@ -1,0 +1,10 @@
+{
+ "component": "D-LEN perceptual check — aa/a contrast identifiability (ruling 2 B)",
+ "listener": "target speaker (self-perception)",
+ "task": "2AFC identification, 24 randomized trials (4 pairs x 6)",
+ "chance": 0.5,
+ "pre_registered_rule": ">=65% perceivable -> quality-based re-spec; ~50% -> droppable",
+ "score": "24/24 = 100%",
+ "verdict": "CONTRAST PERCEIVABLE (100%) — duration is not the duration-carrier finding stands, but the pairs are perfectly identifiable by QUALITY (formants); length machinery re-spec proceeds as quality-based (D-LEN resolved)",
+ "tool_bug_note": "first session scored 0/24 due to a choice-vs-filename comparison bug (fixed a500d57); answers recomputed from the pasted trial log"
+}
