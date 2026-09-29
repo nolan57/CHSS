@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>掩蔽效应 A/B — f0 匹配平滑 vs 原版 f0=200</title>
+<style>body{font-family:system-ui;max-width:700px;margin:2rem auto;background:#111;color:#eee;padding:0 1rem}
+.b{background:#1c1c1c;border-radius:10px;padding:1rem 1.5rem;margin:.8rem 0}
+audio{width:100%}h3{color:#7fb3ff}</style></head><body>
+<h1>DEF-01 掩蔽效应 A/B:同一韵母,f0 与 F1 的关系</h1>
+<p>每行上:原版(f0=200,谐波可能掩蔽 F1);下:f0 匹配(源基频放到 F1 附近,共振峰可听)。</p>
+<div class="b"><h3>/a/ — 诗类开口 (f0=620 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_a.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_a.wav"></audio>
+    </div><div class="b"><h3>/i/ — 衣类前高 (f0=550 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_i.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_i.wav"></audio>
+    </div><div class="b"><h3>/u/ — 乌类后高 (f0=110 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_u.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_u.wav"></audio>
+    </div><div class="b"><h3>/e/ — 呢类中前 (f0=430 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_e.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_e.wav"></audio>
+    </div><div class="b"><h3>/o/ — 波类后中 (f0=420 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_o.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_o.wav"></audio>
+    </div><div class="b"><h3>/v/ — 雨类圆唇 (f0=300 Hz)</h3>
+    <p>原版 f0=200(掩蔽):</p><audio controls src="p7_arm2_v.wav"></audio>
+    <p>平滑+f0 匹配(去掩蔽):</p><audio controls src="p7_smooth_f0matched_v.wav"></audio>
+    </div><p>对比要点:平滑+f0 版本里,每个韵母的'特征共振峰'是否变得可听?</p></body></html>

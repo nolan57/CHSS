@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>path-7 listening — 渲染元音听辨</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.5rem;margin:1rem 0}
+button{font-size:1.3rem;padding:.9rem 1.6rem;margin:.4rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button:hover{background:#1b5fd0}
+#done{color:#4caf50}
+#prog{color:#888}
+</style>
+</head>
+<body>
+<h1>渲染元音听辨(arm-2 渲染 / 先验渲染 / 真实参考 混排)</h1>
+<p>每题播放一个元音。请选你<b>听到的是哪个韵母</b>(a 妈 / i 衣 / u 乌 / e 呢 / o 波 / v 雨)。
+共 30 题:渲染 12 + 先验 12 不标注来源,真实参考 6 题标"真实"。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const F=["a","i","u","e","o","v"];
+let trials=[];
+F.forEach(t=>{
+ trials.push({src:"arm2",t,file:`p7_arm2_${t}.wav`});
+ trials.push({src:"prior",t,file:`p7_prior_${t}.wav`});
+ trials.push({src:"real",t,file:`p7_real_${t}_1.wav`});
+});
+trials.sort(()=>Math.random()-.5);
+let i=0;const answers=[];
+function render(){
+ if(i>=trials.length){document.getElementById("app").innerHTML="";
+  document.getElementById("done").style.display="block";
+  const by={};answers.forEach(a=>{by[a.src]=by[a.src]||[0,0];by[a.src][0]+=a.correct;by[a.src][1]++;});
+  document.getElementById("result").textContent=
+   Object.entries(by).map(([s,[c,n]])=>`${s}: ${c}/${n}`).join("  |  ")+
+   "\n"+answers.map(a=>`${a.trial+1}: [${a.src}] true ${a.t} -> chose ${a.choice} (${a.correct?"OK":"X"})`).join("\n");
+  return;}
+ const t=trials[i];
+ document.getElementById("prog").textContent=`第 ${i+1} / ${trials.length} 题`+(t.src==="real"?"(真实)":"");
+ document.getElementById("app").innerHTML=
+  `<div class="trial"><audio controls src="${t.file}"></audio><p>听到的是:</p>
+   ${F.map(x=>`<button onclick="pick('${x}')">${x}</button>`).join("")}</div>`;
+}
+function pick(c){
+ const t=trials[i];
+ answers.push({trial:i,src:t.src,t:t.t,choice:c,correct:c===t.t});
+ i++;render();
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "component": "f0-matched smooth renders (DEF-01 consequence fix)",
+ "method": "per-final f0 placed NEAR the expected F1 (u@110, i@550, a@620, e@430, o@420, v@300) + 6-pass smoothed geometry — the low-F1 resonance is no longer masked by the harmonic comb (DEF-01 consequence applied)",
+ "files": [
+  "p7_smooth_f0matched_a.wav",
+  "p7_smooth_f0matched_i.wav",
+  "p7_smooth_f0matched_u.wav",
+  "p7_smooth_f0matched_e.wav",
+  "p7_smooth_f0matched_o.wav",
+  "p7_smooth_f0matched_v.wav"
+ ],
+ "expected": "spectral peak at each final's designed F1 audible (u ~250, i ~250-500, a ~650-750, etc.)"
+}
