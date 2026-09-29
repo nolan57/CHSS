@@ -731,8 +731,14 @@
  ],
  "user_pool": {
   "n_takes": 21,
-  "n_perf": 0,
+  "n_perf": 21,
   "n_selected": 7,
+  "n_t2": 48,
+  "n_t2_gates": {
+   "T2-1": 24,
+   "T2-3": 8,
+   "T2-4": 16
+  },
   "manifest": "can_user_manifest.json"
  },
  "note": "P-class pinjam absent upstream; user pool tone identity is trusted input (ABX downstream); D4 stays Lexis-pool"

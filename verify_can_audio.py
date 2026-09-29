@@ -32,6 +32,23 @@ OUT = os.path.join(BASE, "can_audio_out.json")
 
 TAKE_RE = re.compile(r"^(CAN-\d{3})_([a-z0-9]+)_take([123])\.wav$")
 PERF_RE = re.compile(r"^PERF_([a-z]+)(\d*)\.wav$")
+# T2 targeted-recording classes (pre-registered 2026-09-28, can_t2_script.txt):
+#   T2<gate>_<tag>_<jyut>.wav  -- lowercase, tone digit ONLY at the end of the
+#   jyutping part; optional _takeN. Gate classes: 1 sp/citations, 3 nasal,
+#   4 cit/sen. Unknown T2 names fail D7; expected-item shortfalls are
+#   informational (the T2 gates live in verify_can_t2.py, not here).
+T2_RE = re.compile(
+    r"^T2([134])(?:_([a-z]+(?:_[a-z]+)*))?_([a-z]+[0-9])"
+    r"(?:_take([0-9]+))?\.wav$")
+T2_EXPECTED = {
+    "1": {"mel_si1", "mel_si2", "mel_si3", "mel_si4", "mel_si5", "mel_si6",
+          "sp_si1", "sp_si2", "sp_si3", "sp_si4", "sp_si5", "sp_si6"},
+    "3": {"saam1", "sam1", "sim1", "sin1", "song1", "syun1", "hoeng1",
+          "kong3"},
+    "4": {"cit_saam1", "cit_sam1", "cit_faan1", "cit_fan1", "cit_gaai1",
+          "cit_gai1", "cit_maai5", "cit_mai5", "sen1", "sen2", "sen3",
+          "sen4"},
+}
 
 # Generous plausibility bands (Hz) for the high female Lexis voice.
 BANDS = {"1": (300, 480), "2": (170, 430), "3": (220, 340),
@@ -210,10 +227,12 @@ def main():
                 "peak": round(peak, 3), "wav16": os.path.basename(out16)}
 
     takes, perf, user_problems = {}, [], []
+    t2 = []
     if os.path.isdir(USERDIR):
         for fn in sorted(os.listdir(USERDIR)):
             m = TAKE_RE.match(fn)
             p = PERF_RE.match(fn)
+            t = T2_RE.match(fn)
             if m:
                 cid = m.group(1)
                 if cid not in rec_by_id or rec_by_id[cid]["class"] != "P":
@@ -235,6 +254,17 @@ def main():
                 q = qc_take(os.path.join(USERDIR, fn))
                 q.update({"file": fn, "kind": "perf", "name": p.group(1)})
                 perf.append(q)
+            elif t:
+                key = ("%s_%s" % (t.group(2), t.group(3))) if t.group(2) \
+                    else t.group(3)
+                if key not in T2_EXPECTED[t.group(1)]:
+                    user_problems.append(fn + ":unknown-t2-item")
+                    continue
+                q = qc_take(os.path.join(USERDIR, fn))
+                q.update({"file": fn, "gate": "T2-" + t.group(1),
+                          "tag": t.group(2) or "", "jyut": t.group(3),
+                          "take": int(t.group(4) or 1)})
+                t2.append(q)
             elif fn.startswith("."):
                 continue
             else:
@@ -259,7 +289,7 @@ def main():
             selected[cid] = s
     # selection determinism: identical re-run must pick identically
     det_ok = all(select(takes[c]) == selected[c] for c in selected)
-    uman = {"speaker": "user", "takes": takes, "perf": perf,
+    uman = {"speaker": "user", "takes": takes, "perf": perf, "t2": t2,
             "selected": selected,
             "note": "tone identity trusted input for this pool; ABX verifies downstream"}
     json.dump(uman, open(USERMAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -276,13 +306,14 @@ def main():
     # Same-item re-uploads are the ranking layer's problem, not D8's.
     import hashlib
     seen_hash, dupes = {}, []
-    for cid in sorted(takes):
-        for t in takes[cid]:
-            with open(os.path.join(USERDIR, t["file"]), "rb") as fh:
-                h = hashlib.sha256(fh.read()).hexdigest()
-            if h in seen_hash and seen_hash[h] != cid:
-                dupes.append("%s=%s" % (seen_hash[h], cid))
-            seen_hash.setdefault(h, cid)
+    dupe_scan = ([(cid, t["file"]) for cid in sorted(takes) for t in takes[cid]]
+                 + [("T2:%s" % q["gate"], q["file"]) for q in t2])
+    for cid, fn in dupe_scan:
+        with open(os.path.join(USERDIR, fn), "rb") as fh:
+            h = hashlib.sha256(fh.read()).hexdigest()
+        if h in seen_hash and seen_hash[h] != cid:
+            dupes.append("%s=%s" % (seen_hash[h], cid))
+        seen_hash.setdefault(h, cid)
     check("D8_no_cross_item_dupes", not dupes, "dups=%s" % sorted(set(dupes)))
     all_pass = all(c["pass"] for c in checks.values())
     json.dump({"gate": "CAN-TRACK-D", "all_pass": all_pass, "checks": checks,
@@ -290,6 +321,10 @@ def main():
                "user_pool": {"n_takes": sum(len(v) for v in takes.values()),
                              "n_perf": len(perf),
                              "n_selected": len(selected),
+                             "n_t2": len(t2),
+                             "n_t2_gates": {g: sum(1 for q in t2
+                                                   if q["gate"] == g)
+                                            for g in ("T2-1", "T2-3", "T2-4")},
                              "manifest": os.path.basename(USERMAN)},
                "note": "P-class pinjam absent upstream; user pool tone identity "
                        "is trusted input (ABX downstream); D4 stays Lexis-pool"},
