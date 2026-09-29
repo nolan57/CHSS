@@ -106,6 +106,10 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--outdir", default="/root/stg2_run")
+    ap.add_argument("--arm1b", action="store_true",
+                    help="arm-1b rebalanced: qg-L1 anchor + A16-B barrier "
+                         "+ formant term (w=0.1) — fixes arm-1's "
+                         "physiology loss")
     ap.add_argument("--formant-loss", action="store_true",
                     help="arm-1: add the differentiable Webster-chain "
                          "envelope loss (bspline_44x19.npy must sit beside "
@@ -148,7 +152,7 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     loss_f = nn.L1Loss()
     Bm = None
-    if args.formant_loss:
+    if args.formant_loss or args.arm1b:
         bpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "data_pipeline", "bspline_44x19.npy")
         Bm = torch.from_numpy(np.load(bpath)).float().to(dev)
@@ -189,7 +193,16 @@ def main():
                     env_p = chain_env_db(y, Bm, freqs_t)
                     env_t = chain_env_db(ya, Bm, freqs_t).detach()
                     l_f = torch.sqrt(torch.mean((env_p - env_t) ** 2))
-                    loss = loss + args.w_formant * l_f / 10.0
+                    if args.arm1b:
+                        # A16-B barrier in log-area space: t in [0,1] maps
+                        # log10(a19) between the physiological bounds
+                        lo, hi = torch.log10(y.new_tensor(5e-6)),                             torch.log10(y.new_tensor(2e-3))
+                        tt = (torch.log10(y.clamp(1e-9)) - lo) / (hi - lo)
+                        barrier = (torch.relu(-tt) ** 2
+                                   + torch.relu(tt - 1) ** 2).mean()
+                        loss = loss + 10.0 * barrier + 0.1 * l_f
+                    else:
+                        loss = loss + args.w_formant * l_f / 10.0
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
