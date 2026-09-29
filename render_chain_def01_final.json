@@ -1,0 +1,8 @@
+{
+ "component": "DEF-01 low-frequency trace — final diagnosis (2026-09-30)",
+ "measurement": "/u/ canonical geometry, LF source f0=110, band levels through each stage:\n  LF source:     51/46/37/37/30 dB (80-160/160-320/320-640/640-1280/1280-2560)\n  waveguide out: 112/109/102/90/78 dB\n  16k resampled: 98/95/85/83/75 dB",
+ "diagnosis": "The waveguide output is a MONOTONICALLY DECAYING low-pass-filtered buzz — NO formant peaks at all. The chain predicts F1=250 dominant; the waveguide renders a structureless low-pass. The low-frequency energy IS present (80-160 Hz strongest). What is missing is the RESONANCE PEAK STRUCTURE (F1/F2/F3 enhancement).",
+ "implication": "Vowel identity requires distinct formant peaks in the spectrum; the waveguide renders constricted geometries as a generic low-pass buzz. This is why NOTHING is identifiable regardless of f0, smoothing, or loss — the formant peak STRUCTURE never forms.",
+ "root_cause_hypothesis": "The multi-junction scattering in a strongly constricted profile (0.3-7.4 cm2 range, R_j up to 0.89 between adjacent segments) creates so many reflections that the waveguide acts as a diffuse reflector rather than a resonant tube. The chain and FDTD models, which solve the continuous wave equation, still show the resonance. The KL delay-line discretization may need constricted-segment refinement.",
+ "status": "DIAGNOSIS COMPLETE. Fix = waveguide low-frequency refinement (nontrivial research problem) or accept the limitation and move to the perceptual residual (L4) to compensate. Independently: B-b-05 adapter, D-LEN check, path-7 recogniser upgrade all proceed."
+}
