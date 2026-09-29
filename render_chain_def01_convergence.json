@@ -1,0 +1,19 @@
+{
+ "component": "DEF-01 convergence matrix — FINAL formulation-level state (2026-09-30)",
+ "convergence_matrix": {
+  "waveguide lattice": "N=44/88/176/352 -> F1 279/283/285/286 Hz, gap -4.3..-4.9 dB (CONVERGED: 286, weak)",
+  "webster chain": "N=44/88/176/352 -> F1 250/255/255/255 Hz, gap +25.4..+23.7 dB (CONVERGED: 255, dominant)",
+  "FDTD": "N=44/88/132 -> F1 229/234/235 Hz (CONVERGED: 235)"
+ },
+ "two_segment_validation": {
+  "waveguide": "matches ideal-open analytic tan-formula to +/-1 Hz at ALL severities (490/491, 352/353, 262/263, 191/192)",
+  "chain": "systematically -2.6..-3.5% vs the same analytic (476/490, 186/191) — consistent with its resistive lip-load open-end correction (small, physical)"
+ },
+ "final_state": "MODEL-FORM DIVERGENCE on extreme multi-step constricted profiles: three formulations, each converged and each passing its own 2-segment validation, give F1 = 286 (weak) / 255 (dominant) / 235. Ground truth for the stepped-44-segment /u/ profile is UNRESOLVED. The 'implementation defect' wording is withdrawn — the waveguide passed every audit; the discrepancy is in how the three formulations represent sharp multi-step constrictions (FDTD implicitly smooths via staggered averaging; chain cascades sharp steps with ideal-flow source; waveguide cascades sharp steps with finite-Zg source).",
+ "practical_consequence": "UNCHANGED: rendered vowel identity is weak (0/6 baseline) under the current production chain, and the physical answer for smooth real tracts is likely closer to the smoothed-model consensus (250-235) than to the sharp-step waveguide answer (286 weak).",
+ "resolution_paths": [
+  "PHYSICS-MOTIVATED SMOOTHING (recommended, immediately testable): real vocal tracts are smooth; rendering the corpus geometries as smooth (interpolated) profiles rather than raw 44-seg steps is physically justified — clamp/floor experiments already showed the models converge at moderate constrictions",
+  "2-D or higher-fidelity reference for extreme profiles (long-term)",
+  "real articulatory data calibration (B-b-06/G2 hardware track)"
+ ]
+}
