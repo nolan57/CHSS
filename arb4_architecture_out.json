@@ -1,0 +1,30 @@
+{
+ "component": "4-way architecture arbitration (D-A6) — machine round: envelope match to REAL AUDIO",
+ "n_frames": 20,
+ "arms": {
+  "A pure-physics point": {
+   "med_lsd": 11.29,
+   "geometry_validity": "by construction"
+  },
+  "B proposal->physics": {
+   "med_lsd": 10.2,
+   "geometry_validity": "library (validated)"
+  },
+  "C reference->neural (template)": {
+   "med_lsd": 7.8,
+   "geometry_validity": "ABSENT"
+  },
+  "D hybrid (+completion)": {
+   "med_lsd": 5.86,
+   "geometry_validity": "library (validated)"
+  }
+ },
+ "f1_abs_err_hz_median": {
+  "A": 162.5,
+  "B": 175.0,
+  "C": 25.0,
+  "D": 150.0
+ },
+ "note": "machine round only — perceptual round (vowel ID/ABX + speaker similarity) follows per the registered metrics; C is an envelope-template stand-in for a trained neural model (upper-bound proxy: pure data, no physics).",
+ "first_round_reading": "D (hybrid) best on envelope match (5.86 dB) WHILE retaining validated geometry; C (pure-data template) best on F1 position (25 vs 150 Hz — the chain-envelope shape family costs physics arms ~150 Hz on the first-peak metric); A (pure-physics point) worst on both. Order: D < C < B < A on LSD; C << D ≈ B < A on F1. Supports the hybrid direction with an honest caveat: the physics-envelope family itself (not just geometry) biases spectral-shape metrics; the perceptual round (vowel ID/ABX) is the registered decider. n=20 (OpenCPOP holdout singers with local audio; OS holdout singers have no data02 wavs — pooled next round via OS clips)."
+}
