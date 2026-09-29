@@ -1,0 +1,16 @@
+{
+ "component": "path-7 HUMAN listening — rendered vowel identification (scaffold)",
+ "listener": "principal (target-singer project owner)",
+ "task": "6-way closed-set identification, 18 randomized trials (arm-2 render 6 / prior render 6 / real reference 6), steady 200 Hz",
+ "results": {
+  "arm2": "0/6 (a->i, i->o, e->a, o->a, v->a — everything collapses toward /a/)",
+  "prior": "2/6 (v, e OK; chance = 1/6 = 1.0 expected)",
+  "real": "3/6 — TASK-HARDNESS CAVEAT: real sung clips also only 50% (short coarticulated segments + 6-way closed set), so the instrument itself is noisy at the low end"
+ },
+ "findings": [
+  "F1: rendered vowels are NOT identifiable by human listening — arm-2 0/6 (below chance), confirming and exceeding the machine-side formant-shift diagnosis (rendered /i/ F1 high etc.)",
+  "F2: the LSD race vs the static prior was a red herring — prior also 2/6 (~chance); NEITHER geometry set produces identifiable vowels",
+  "F3: fix locus is the render-chain formant calibration + path-⑥ pitch-dependent geometry, NOT control-space loss design"
+ ],
+ "verdict": "perceptual-phase BASELINE MEASURED: current render chain cannot carry vowel identity audibly; Stage-2 accept-and-record verdict STANDS (the gap is now measured by the right instrument)"
+}
