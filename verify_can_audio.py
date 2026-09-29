@@ -38,9 +38,11 @@ PERF_RE = re.compile(r"^PERF_([a-z]+)(\d*)\.wav$")
 #   4 cit/sen. Unknown T2 names fail D7; expected-item shortfalls are
 #   informational (the T2 gates live in verify_can_t2.py, not here).
 T2_RE = re.compile(
-    r"^T2([134])(?:_([a-z]+(?:_[a-z]+)*))?_([a-z]+[0-9])"
+    r"^T2([134R])(?:_([a-z]+(?:_[a-z]+)*))?_([a-z]+[0-9])"
     r"(?:_take([0-9]+))?\.wav$")
 T2_EXPECTED = {
+    "R": {"lo_si1", "lo_si2", "lo_si3", "lo_si4", "lo_si5", "lo_si6",
+          "hi_si1", "hi_si2", "hi_si3", "hi_si4", "hi_si5", "hi_si6"},
     "1": {"mel_si1", "mel_si2", "mel_si3", "mel_si4", "mel_si5", "mel_si6",
           "sp_si1", "sp_si2", "sp_si3", "sp_si4", "sp_si5", "sp_si6"},
     "3": {"saam1", "sam1", "sim1", "sin1", "song1", "syun1", "hoeng1",
@@ -232,7 +234,7 @@ def main():
         for fn in sorted(os.listdir(USERDIR)):
             m = TAKE_RE.match(fn)
             p = PERF_RE.match(fn)
-            t = T2_RE.match(fn)
+            t = T2_RE.match(fn.replace("T2REG_", "T2R_", 1))
             if m:
                 cid = m.group(1)
                 if cid not in rec_by_id or rec_by_id[cid]["class"] != "P":
@@ -261,7 +263,9 @@ def main():
                     user_problems.append(fn + ":unknown-t2-item")
                     continue
                 q = qc_take(os.path.join(USERDIR, fn))
-                q.update({"file": fn, "gate": "T2-" + t.group(1),
+                q.update({"file": fn,
+                          "gate": "T2-" + ("REG" if t.group(1) == "R"
+                                           else t.group(1)),
                           "tag": t.group(2) or "", "jyut": t.group(3),
                           "take": int(t.group(4) or 1)})
                 t2.append(q)
@@ -324,7 +328,8 @@ def main():
                              "n_t2": len(t2),
                              "n_t2_gates": {g: sum(1 for q in t2
                                                    if q["gate"] == g)
-                                            for g in ("T2-1", "T2-3", "T2-4")},
+                                            for g in ("T2-1", "T2-3",
+                                                      "T2-4", "T2-REG")},
                              "manifest": os.path.basename(USERMAN)},
                "note": "P-class pinjam absent upstream; user pool tone identity "
                        "is trusted input (ABX downstream); D4 stays Lexis-pool"},
