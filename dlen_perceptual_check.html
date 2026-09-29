@@ -25,7 +25,7 @@ const PAIRS=[["saam1","三(長 aa)","sam1","心(短 a)"],["faan1","番(長 aa)",
 let trials=[];
 PAIRS.forEach((p,pi)=>{for(let k=0;k<6;k++){trials.push({pi,side:Math.random()<.5?"long":"short",file:`T24_cit_${p[0]}.wav`});}});
 // assign actual file by side
-trials=trials.map(t=>{const p=PAIRS[t.pi];t.file="T24_cit_"+(t.side==="long"?p[0]:p[2])+".wav";return t;});
+trials=trials.map(t=>{const p=PAIRS[t.pi];t.jyut=(t.side==="long"?p[0]:p[2]);t.file="T24_cit_"+t.jyut+".wav";return t;});
 trials.sort(()=>Math.random()-.5);
 let i=0;const answers=[];
 function render(){
@@ -45,7 +45,7 @@ function render(){
 }
 function pick(choice){
  const t=trials[i];
- answers.push({trial:i,file:t.file,choice,correct:choice===t.file});
+ answers.push({trial:i,file:t.file,choice,correct:choice===t.jyut});
  i++;render();
 }
 render();
