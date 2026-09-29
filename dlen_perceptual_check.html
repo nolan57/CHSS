@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>D-LEN perceptual check — aa/a contrast (二选一)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.5rem;margin:1rem 0}
+button{font-size:1.4rem;padding:1rem 2.4rem;margin:.5rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button:hover{background:#1b5fd0}
+#done{font-size:1.6rem;color:#4caf50}
+audio{width:100%}
+#prog{color:#888}
+</style>
+</head>
+<body>
+<h1>D-LEN 感知检查:長 aa / 短 a 对立可听性</h1>
+<p>每题播放<b>一个词</b>(已随机排序)。请判断你听到的是<b>左边</b>还是<b>右边</b>的字。
+只凭听感,不要看文件名。共 24 题(4 对 × 6 次,随机)。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none">完成!请把下面的结果文本保存/复制发给分析端:<pre id="result"></pre></div>
+<script>
+const PAIRS=[["saam1","三(長 aa)","sam1","心(短 a)"],["faan1","番(長 aa)","fan1","婚(短 a)"],["gaai1","街(長 aa)","gai1","雞(短 a)"],["maai5","買(長 aa)","mai5","米(短 a)"]];
+let trials=[];
+PAIRS.forEach((p,pi)=>{for(let k=0;k<6;k++){trials.push({pi,side:Math.random()<.5?"long":"short",file:`T24_cit_${p[0]}.wav`});}});
+// assign actual file by side
+trials=trials.map(t=>{const p=PAIRS[t.pi];t.file="T24_cit_"+(t.side==="long"?p[0]:p[2])+".wav";return t;});
+trials.sort(()=>Math.random()-.5);
+let i=0;const answers=[];
+function render(){
+ if(i>=trials.length){document.getElementById("app").innerHTML="";
+  document.getElementById("done").style.display="block";
+  const corr=answers.filter(a=>a.correct).length;
+  document.getElementById("result").textContent=
+   `score ${corr}/${answers.length}\n`+answers.map(a=>`${a.trial+1}: ${a.file} -> chose ${a.choice} (${a.correct?"OK":"X"})`).join("\n");
+  return;}
+ const t=trials[i];const p=PAIRS[t.pi];
+ document.getElementById("prog").textContent=`第 ${i+1} / ${trials.length} 题`;
+ document.getElementById("app").innerHTML=
+  `<div class="trial"><audio controls autoplay src="audio/${t.file}"></audio>
+   <p>听到的是:</p>
+   <button onclick="pick('${p[0]}')">${p[1]}</button>
+   <button onclick="pick('${p[2]}')">${p[3]}</button></div>`;
+}
+function pick(choice){
+ const t=trials[i];
+ answers.push({trial:i,file:t.file,choice,correct:choice===t.file});
+ i++;render();
+}
+render();
+</script>
+</body>
+</html>
