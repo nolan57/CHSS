@@ -1,134 +1,43 @@
 {
- "gate": "CAN-T2-02",
+ "gate": "CAN-T2-01/02/03/04",
  "all_pass": false,
  "checks": {
   "T2-02_closure_order": {
    "pass": false,
    "detail": "WITHDRAWN: padding-confound on fixed files (median k/t/p = 0.000/0.080/0.175 s VOID); retest needs controlled recordings"
+  },
+  "T2-01a_within_tone_consistency": {
+   "pass": false,
+   "detail": "steady-slope sign agreement in 3/6 tones {'si1': {'slopes': [0.4, 0.9, -1.8], 'rel(report-only)': [0.4, 7.7, 11.4]}, 'si2': {'slopes': [6.25, 3.1, 1.45], 'rel(report-only)': [1.25, 6.2, 10.3]}, 'si3': {'slopes': [0.5, -0.2, 0.15], 'rel(report-only)': [2.65, 5.2, 7.05]}, 'si4': {'slopes': [-1.55, -7.3, -7.8], 'rel(report-only)': [-1.8, 4.1, 6.9]}, 'si5': {'slopes': [1.15, -7.75, -1.75], 'rel(report-only)': [-1.7, 2.8, 6.15]}, 'si6': {'slopes': [-2.65, -5.95, -5.3], 'rel(report-only)': [-3.15, 3.6, 6.8]}}"
+  },
+  "T2-01b_mel_vs_sp_shape": {
+   "pass": false,
+   "detail": "slope-sign match in 3/6 tones {'si1': {'mel_slope': 0.4, 'sp_slope': 0.0}, 'si2': {'mel_slope': 3.1, 'sp_slope': 1.1}, 'si3': {'mel_slope': 0.15, 'sp_slope': 0.0}, 'si4': {'mel_slope': -7.3, 'sp_slope': 0.05}, 'si5': {'mel_slope': -1.75, 'sp_slope': 2.8}, 'si6': {'mel_slope': -5.3, 'sp_slope': 0.0}}"
+  },
+  "T2-03a_user_oral_zero": {
+   "pass": true,
+   "detail": "drop<=-6dB 8/8 user {'saam1': -20.06, 'sam1': -11.07, 'sim1': -11.81, 'sin1': -13.2, 'song1': -15.28, 'syun1': -14.49, 'hoeng1': -14.23, 'kong3': -20.51}"
+  },
+  "T2-03c_cross_vowel": {
+   "pass": true,
+   "detail": "contexts 6/6 ['aa', 'a', 'i', 'o', 'yu', 'oeng']; zero-depth {'saam1': 34.67, 'sam1': 29.57, 'sim1': 25.49, 'sin1': 20.15, 'song1': 32.72, 'syun1': 29.79, 'hoeng1': 20.86, 'kong3': 39.84}"
+  },
+  "T2-03b_lexis_speaker_zero": {
+   "pass": true,
+   "detail": "antiresonance depth >6dB 6/6 lexis (B0 G-CAN-05 method) {'sam1': {'depth': 65.3, 'freq': 2000.0}, 'jam1': {'depth': 54.2, 'freq': 484.4}, 'san1': {'depth': 46.8, 'freq': 2718.8}, 'man4': {'depth': 28.6, 'freq': 2328.1}, 'seng1': {'depth': 26.9, 'freq': 1375.0}, 'gang2': {'depth': 21.8, 'freq': 2968.8}}"
+  },
+  "T2-04a_citation_contrast": {
+   "pass": false,
+   "detail": ">=1.15 in 1/4 pairs; cit {'fan1': 0.318, 'maai5': 0.404, 'faan1': 0.283, 'saam1': 0.328, 'gaai1': 0.282, 'mai5': 0.351, 'sam1': 0.431, 'gai1': 0.399}"
+  },
+  "T2-04b_continuous_contrast": {
+   "pass": false,
+   "detail": ">=1.15 in 0/4 pairs; cont {}"
+  },
+  "T2-04c_style_retention": {
+   "pass": false,
+   "detail": "cont/cit>=0.6 in 0/4 pairs; {'saam1': {'cit': 0.76, 'cont': None, 'retention': None}, 'faan1': {'cit': 0.89, 'cont': None, 'retention': None}, 'gaai1': {'cit': 0.71, 'cont': None, 'retention': None}, 'maai5': {'cit': 1.15, 'cont': None, 'retention': None}}; unmeasurable ['sen1:seg2!=6', 'sen1_take2:seg2!=6', 'sen2:seg5!=7', 'sen2_take2:seg3!=7', 'sen3:seg1!=5', 'sen3_take2:seg1!=5', 'sen4:seg2!=4', 'sen4_take2:seg2!=4']"
   }
  },
- "per_file": [
-  {
-   "id": "CAN-019",
-   "jyutping": "kap1",
-   "place": "p",
-   "closure_dur": 0.21,
-   "capped": false
-  },
-  {
-   "id": "CAN-020",
-   "jyutping": "gaap3",
-   "place": "p",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-021",
-   "jyutping": "sap6",
-   "place": "p",
-   "closure_dur": 0.17,
-   "capped": false
-  },
-  {
-   "id": "CAN-022",
-   "jyutping": "cat1",
-   "place": "t",
-   "closure_dur": 0.21,
-   "capped": false
-  },
-  {
-   "id": "CAN-023",
-   "jyutping": "baat3",
-   "place": "t",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-024",
-   "jyutping": "bat6",
-   "place": "t",
-   "closure_dur": 0.08,
-   "capped": false
-  },
-  {
-   "id": "CAN-025",
-   "jyutping": "bak1",
-   "place": "k",
-   "closure_dur": 0.19,
-   "capped": false
-  },
-  {
-   "id": "CAN-026",
-   "jyutping": "baak3",
-   "place": "k",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-027",
-   "jyutping": "luk6",
-   "place": "k",
-   "closure_dur": 0.13,
-   "capped": false
-  },
-  {
-   "id": "CAN-051",
-   "jyutping": "aap2",
-   "place": "p",
-   "closure_dur": 0.21,
-   "capped": false
-  },
-  {
-   "id": "CAN-052",
-   "jyutping": "hap2",
-   "place": "p",
-   "closure_dur": 0.19,
-   "capped": false
-  },
-  {
-   "id": "CAN-053",
-   "jyutping": "hok2",
-   "place": "k",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-054",
-   "jyutping": "dip2",
-   "place": "p",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-055",
-   "jyutping": "gaap2",
-   "place": "p",
-   "closure_dur": 0.0,
-   "capped": false
-  },
-  {
-   "id": "CAN-056",
-   "jyutping": "gap2",
-   "place": "p",
-   "closure_dur": 0.18,
-   "capped": false
-  },
-  {
-   "id": "CAN-057",
-   "jyutping": "gok2",
-   "place": "k",
-   "closure_dur": 0.0,
-   "capped": false
-  }
- ],
- "median_closure_by_place_s": {
-  "p": 0.175,
-  "t": 0.08,
-  "k": 0.0
- },
- "blocked": {
-  "T2-01_melody_sweep": "BLOCKED: needs melody-varied recordings (user hum/sing scales on fixed syllables)",
-  "T2-03_cross_speaker": "BLOCKED: needs 2nd speaker (user recordings); single-speaker cross-vowel covered by G-CAN-05",
-  "T2-04_continuous": "BLOCKED: needs continuous Cantonese speech (user recordings); owns G-CAN-06 centrality retest"
- }
+ "note": "T2-02 FAIL-BY-WITHDRAWN (CAN-NEG-03); T2-01/03/04 analysis gates on CAN-REC-T2 material (2026-09-29)"
 }
