@@ -1,0 +1,11 @@
+[stg2] 3544 utt; train=3152 holdout=392 (singers (16, 17, 18, 27, 36, 45, 54, 63, 72, 81)) on cpu
+[stg2] arm-1 formant loss ON (w=1.0)
+[stg2] training core (train singers 0..15 held-out 16/17)
+  [stg2 core] ep 5/30 trainL1=0.12546
+  [stg2 core] ep 10/30 trainL1=0.11932
+  [stg2 core] ep 15/30 trainL1=0.11673
+  [stg2 core] ep 20/30 trainL1=0.11536
+  [stg2 core] ep 25/30 trainL1=0.11443
+  [stg2 core] ep 30/30 trainL1=0.11269
+[stg2] saved -> stg2_arm2_out/stg2_core.pt
+[stg2] gate: {"train": {"L1": 0.00022, "MSE": 0.0, "L1_qg_weighted": 0.00013, "frames": 1512794, "qg_mass": 137129.6, "n": 3152, "finite": true}, "holdout": {"L1": 0.00021, "MSE": 0.0, "L1_qg_weighted": 0.00012, "frames": 188859, "qg_mass": 16037.9, "n": 392, "finite": true}}
