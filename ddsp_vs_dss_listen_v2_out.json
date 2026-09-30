@@ -1,0 +1,31 @@
+{
+ "gate": "D-A9 perceptual half round-2 — DDSP-SVC vs DSS-hybrid-v2 (registered decider, head-to-head)",
+ "listener": "principal (self-administered, single listener — instrument tier)",
+ "instrument": "ddsp_vs_dss_listen_v2.html — per clip: reference = real recording (unscored), A/B = DDSP-SVC vs DSS-hybrid-v2 (render-paired L4 v2), order counterbalanced across clips; blind similarity + naturalness picks + naturalness ratings 1-5",
+ "date": "2026-10-01",
+ "trials": [
+  {"trial": 1, "clip": "1986-11_024", "ddsp_slot": "A", "sim_pick": "A", "nat_pick": "A", "nat_A": 5, "nat_B": 2},
+  {"trial": 2, "clip": "1986-11_026", "ddsp_slot": "B", "sim_pick": "B", "nat_pick": "B", "nat_A": 2, "nat_B": 5},
+  {"trial": 3, "clip": "1986-11_027", "ddsp_slot": "A", "sim_pick": "A", "nat_pick": "A", "nat_A": 5, "nat_B": 2}
+ ],
+ "summary": {
+  "similarity_wins": {"ddsp": 3, "dss": 0, "tie": 0},
+  "naturalness_wins": {"ddsp": 3, "dss": 0, "tie": 0},
+  "naturalness_ddsp_mean": 5.0,
+  "naturalness_dss_mean": 2.0,
+  "ratings_consistent_across_order_swaps": true
+ },
+ "objective_context": {
+  "ddsp": {"f0_r": 0.9575, "f0_r_folded": 0.9725, "mel_lsd_db": 6.62, "mcd_db": 4.98},
+  "dss_v2": {"f0_r": 0.594, "f0_r_folded": 0.9401, "mel_lsd_db": 18.9, "mcd_db": 12.79},
+  "dss_v1": {"f0_r_folded": 0.8907, "mel_lsd_db": 37.4, "mcd_db": 11.0}
+ },
+ "findings": [
+  "DDSP-SVC sweeps 3/3 on BOTH similarity and naturalness, with zero ties; ratings 5/5 vs 2/5 on every clip, consistent across order swaps.",
+  "The naturalness half of the D-A9 adoption condition is DECISIVELY LOST by the current DSS-hybrid at round 2 (2/5 vs 5/5).",
+  "The geometry half of the condition still HOLDS (F2 ordering end-to-end + folded F0 r 0.94 pitch carried + a44 in contract; L4-v2's own gains are conditioned on the physics renders as input).",
+  "Registered adoption condition (adopt DDSP-class ONLY IF DSS loses naturalness AND geometry stops constraining audio): one half lost, one half holds -> the AUTOMATIC trigger is NOT met; the ruling stays OPEN as a human decision.",
+  "Gap attribution: remaining LSD 18.9 vs 6.6 dB is the DEF-01 waveguide spectral absence at clip level; L4-v2 (one round of paired training on a tiny 3-layer conv) halved the gap — the completion layer's headroom is not yet exhausted."
+ ],
+ "verdict": "MEASURED (round-2 head-to-head): DDSP-SVC decisively wins the perceptual round at current DSS capacity. D-A9 automatic adoption trigger NOT met (geometry half holds); decision passes to the principal with the quantified menu: (a) push L4 completion capacity (stay-the-course test), (b) adopt DDSP-class architecture, (c) re-weight the hybrid contract."
+}
