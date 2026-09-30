@@ -1,0 +1,115 @@
+{
+ "gate": "D-A9 head-to-head objective metrics (DDSP vs DSS, same real references, same estimators)",
+ "note": "DSS renders 16 kHz upsampled to 44.1 kHz only inside the NSF vocoder; band limit 8 kHz inherited from the engine rate — LSD/MCD computed on the native files",
+ "arms": {
+  "ddsp": {
+   "pairs": [
+    {
+     "pair": "ddsp_out_1986-11_024.wav",
+     "duration_mismatch_ms": 2.2,
+     "voiced_frames_both": 1693,
+     "f0_pearson_r": 0.9473,
+     "f0_pearson_r_octave_folded": 0.9758,
+     "f0_correct_octave_frac": 0.998,
+     "f0_cents_rmse_folded": 79.3,
+     "f0_cents_rmse": 118.3,
+     "mel_lsd_db": 8.3,
+     "mel_lsd_p95_db": 10.81,
+     "mcd_db": 5.58,
+     "out_rms_dbfs": -24.8
+    },
+    {
+     "pair": "ddsp_out_1986-11_026.wav",
+     "duration_mismatch_ms": 2.1,
+     "voiced_frames_both": 1563,
+     "f0_pearson_r": 0.9473,
+     "f0_pearson_r_octave_folded": 0.9632,
+     "f0_correct_octave_frac": 0.993,
+     "f0_cents_rmse_folded": 88.0,
+     "f0_cents_rmse": 103.8,
+     "mel_lsd_db": 5.68,
+     "mel_lsd_p95_db": 7.18,
+     "mcd_db": 4.61,
+     "out_rms_dbfs": -23.0
+    },
+    {
+     "pair": "ddsp_out_1986-11_027.wav",
+     "duration_mismatch_ms": 3.4,
+     "voiced_frames_both": 2068,
+     "f0_pearson_r": 0.978,
+     "f0_pearson_r_octave_folded": 0.9784,
+     "f0_correct_octave_frac": 0.999,
+     "f0_cents_rmse_folded": 78.5,
+     "f0_cents_rmse": 79.4,
+     "mel_lsd_db": 5.87,
+     "mel_lsd_p95_db": 7.63,
+     "mcd_db": 4.75,
+     "out_rms_dbfs": -24.0
+    }
+   ],
+   "mean": {
+    "f0_pearson_r": 0.9575,
+    "f0_pearson_r_octave_folded": 0.9725,
+    "f0_correct_octave_frac": 0.9967,
+    "mel_lsd_db": 6.6167,
+    "mcd_db": 4.98
+   },
+   "sanity_ok": true
+  },
+  "dss": {
+   "pairs": [
+    {
+     "pair": "dA9_hybrid_v3_1986-11_024.wav",
+     "duration_mismatch_ms": 9.4,
+     "voiced_frames_both": 1566,
+     "f0_pearson_r": 0.9258,
+     "f0_pearson_r_octave_folded": 0.9643,
+     "f0_correct_octave_frac": 0.984,
+     "f0_cents_rmse_folded": 96.3,
+     "f0_cents_rmse": 143.9,
+     "mel_lsd_db": 22.11,
+     "mel_lsd_p95_db": 46.14,
+     "mcd_db": 12.35,
+     "out_rms_dbfs": -15.3
+    },
+    {
+     "pair": "dA9_hybrid_v3_1986-11_026.wav",
+     "duration_mismatch_ms": 9.5,
+     "voiced_frames_both": 1513,
+     "f0_pearson_r": 0.7952,
+     "f0_pearson_r_octave_folded": 0.95,
+     "f0_correct_octave_frac": 0.97,
+     "f0_cents_rmse_folded": 103.2,
+     "f0_cents_rmse": 230.1,
+     "mel_lsd_db": 20.05,
+     "mel_lsd_p95_db": 45.48,
+     "mcd_db": 11.56,
+     "out_rms_dbfs": -17.3
+    },
+    {
+     "pair": "dA9_hybrid_v3_1986-11_027.wav",
+     "duration_mismatch_ms": 8.2,
+     "voiced_frames_both": 1905,
+     "f0_pearson_r": 0.7979,
+     "f0_pearson_r_octave_folded": 0.9661,
+     "f0_correct_octave_frac": 0.972,
+     "f0_cents_rmse_folded": 109.1,
+     "f0_cents_rmse": 265.2,
+     "mel_lsd_db": 20.33,
+     "mel_lsd_p95_db": 47.46,
+     "mcd_db": 12.18,
+     "out_rms_dbfs": -17.1
+    }
+   ],
+   "mean": {
+    "f0_pearson_r": 0.8396,
+    "f0_pearson_r_octave_folded": 0.9601,
+    "f0_correct_octave_frac": 0.9753,
+    "mel_lsd_db": 20.83,
+    "mcd_db": 12.03
+   },
+   "sanity_ok": false
+  }
+ },
+ "verdict": "RECORDED"
+}

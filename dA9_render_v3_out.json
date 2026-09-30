@@ -1,0 +1,33 @@
+{
+ "component": "D-A9 round-3 renders (L4-v3 capacity push, mel128 native space)",
+ "l4v3": {
+  "component": "L4 completion v3 (capacity push, mel128@44.1k)",
+  "arch": "freq U-Net 48/96/192/384, ~3.2M params, delta prediction, f0 channel",
+  "train_clips": 96,
+  "holdout_clips": 10,
+  "epochs": 40,
+  "device": "cuda",
+  "holdout_mel_l1": 4.3635,
+  "holdout_mel_l1_uncorrected_render": 12.8421,
+  "improvement_pct": 66.0
+ },
+ "clips": {
+  "1986-11_024": {
+   "mel_frames": 783,
+   "finite": true
+  },
+  "1986-11_026": {
+   "mel_frames": 727,
+   "finite": true
+  },
+  "1986-11_027": {
+   "mel_frames": 939,
+   "finite": true
+  }
+ },
+ "config": {
+  "delta_band": "<=8 kHz only (>8 kHz masked: y_dsp carries no HF content; the trained HF delta forces the NSF into broadband artifacts)",
+  "delta_cap_ln": "[-4, +4]",
+  "note": "full-band delta without mask collapsed correct-octave to 23% (harvest read 86 Hz subharmonic noise); masked+cap restores 97.5%"
+ }
+}
