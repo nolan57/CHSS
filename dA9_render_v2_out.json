@@ -1,0 +1,29 @@
+{
+ "component": "D-A9 round-2 renders (render-paired L4 v2)",
+ "l4v2": {
+  "component": "L4 completion v2 (render-paired)",
+  "train_clips": 96,
+  "holdout_clips": 10,
+  "epochs": 60,
+  "holdout_mel_l1": 8.0469,
+  "holdout_mel_l1_uncorrected_render": 125.4937,
+  "improvement_pct": 93.6
+ },
+ "clips": {
+  "1986-11_024": {
+   "mel_frames": 783,
+   "low_bands": 105,
+   "finite": true
+  },
+  "1986-11_026": {
+   "mel_frames": 727,
+   "low_bands": 105,
+   "finite": true
+  },
+  "1986-11_027": {
+   "mel_frames": 939,
+   "low_bands": 105,
+   "finite": true
+  }
+ }
+}

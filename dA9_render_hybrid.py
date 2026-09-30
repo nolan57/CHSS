@@ -82,14 +82,15 @@ FINAL_MAP = {
 }
 
 
-def build_timeline(clip, T):
+def build_timeline(clip, T, csv_path=None):
     """SOFA ph_seq/ph_dur -> per-frame Mandarin-final id [T] (58-vocab);
     consonant frames are coarticulated with their syllable's final."""
+    csv_path = csv_path or SOFA_CSV
     row = None
-    for r in csv.DictReader(open(SOFA_CSV, encoding="utf-8")):
+    for r in csv.DictReader(open(csv_path, encoding="utf-8")):
         if r["name"] == clip:
             row = r
-    assert row is not None, f"{clip} not in {SOFA_CSV}"
+    assert row is not None, f"{clip} not in {csv_path}"
     ph = row["ph_seq"].split()
     dur = [float(x) for x in row["ph_dur"].split()]
     frames = np.full(T, VOCAB.index("SP"), dtype=np.int64)

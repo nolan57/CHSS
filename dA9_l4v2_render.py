@@ -66,7 +66,7 @@ def render_clip_fast(core, mean_emb, vae, ad, phn, logf0, ctrl, wg):
                      torch.from_numpy(laryn).float(),
                      torch.from_numpy(atk).float(),
                      n16f, noise_bias=-6.0)
-    u = u_g.numpy()                                   # [T, n16f]
+    u = u_g.detach().numpy()                           # [T, n16f]
     # phase-continuous framing (vectorized fractional shift per row)
     idx0 = np.arange(n16f)
     phase = np.cumsum(np.where(f0 > 0, f0, 0.0) * n16f / ENGINE_RATE) % 1.0
@@ -80,12 +80,12 @@ def render_clip_fast(core, mean_emb, vae, ad, phn, logf0, ctrl, wg):
         rows.append(np.interp(idx0 + shift[t], idx0, u[t],
                               left=u[t][0], right=u[t][-1]))
     u = np.stack(rows)
-    u[:, f0 <= 0] = 0.0
+    u[f0 <= 0, :] = 0.0
     u_lat = lf_to_lattice(torch.from_numpy(u), wg.sample_rate)
-    p = wg(a44, u_lat)                                 # [T, nlatf] batched
+    p = wg(a44.detach(), u_lat.detach())               # [T, nlatf] batched
     p16 = torch.nn.functional.interpolate(
         p.unsqueeze(1), size=n16f, mode="linear",
-        align_corners=False).squeeze(1).numpy()
+        align_corners=False).squeeze(1).detach().numpy()
     return np.concatenate(p16)[:T * n16f], a44.numpy()
 
 
@@ -112,7 +112,7 @@ def main():
         f0 = z["f0"].astype(np.float64)
         ctrl = z["controls"].astype(np.float32)
         T = len(f0)
-        phn_ids = build_timeline(clip, T)
+        phn_ids = build_timeline(clip, T, csv_path=SOFA_CSV_GLOB)
         phn = np.zeros((T, len(VOCAB)), dtype=np.float32)
         phn[np.arange(T), phn_ids] = 1.0
         logf0 = np.where(f0 > 0, np.log(np.maximum(f0, 1e-6)), 0.0)
