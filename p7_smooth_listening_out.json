@@ -1,0 +1,16 @@
+{
+ "component": "DEF-01 smooth-render HUMAN LISTENING result (2026-09-30)",
+ "listener": "principal (target singer)",
+ "task": "identify 5 smooth-rendered steady vowels (a/i/u/e/o), 200 Hz steady",
+ "result": {
+  "u": "80%+ similarity — STRONG, the deepest constriction renders correctly after smoothing",
+  "a": "high similarity — open geometry was already correct, smoothing preserves it",
+  "e": "~60% — partially identifiable",
+  "o": "low separation from e — e/o confusable",
+  "i": "low separation from e/o — the front-high vowel is the weakest"
+ },
+ "ranking": "u > a > e ~ o ~ i",
+ "reading": "SMOOTHING FIX CONFIRMED for the deepest constriction (/u/ F1=250 Hz was the hardest case, now 80%+). The /a/→/u/ contrast (the most important contrast in the vowel space) is NOW AUDIBLE. The /i/-/e/-/o/ cluster remains compressed — consistent with the T2-01 finding (register-dependent tone realization compresses front vowels) and the DEF-01 convergence matrix (three formulations disagree most on front vowels). The /e/|/o/|/i/ separation needs the acoustic-loss redesign (differentiable-chain formant loss in arm-2) to sharpen.",
+ "comparison_with_sharp_render": "the sharp (unsmoothed) render had ALL vowels collapsing toward /a/ — smoothing fixed the back-vowel collapse (/u/ now 80%+) but the front-vowel compression persists",
+ "verdict": "DEF-01 smooth-render fix PARTIALLY CONFIRMED: back vowels restored, front vowels still compressed — acoustic-loss redesign (arm-1b formant loss) is the registered next step for front-vowel sharpening"
+}
