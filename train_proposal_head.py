@@ -69,7 +69,12 @@ def pack(z, ids, qg):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", choices=["nll", "l1", "l1+nll"],
+                    default="l1+nll",
+                    help="v1: L1 pretrain (fixes the conditional mean) "
+                         "then NLL calibration (learns sigma)")
     ap.add_argument("--epochs", type=int, default=8)
+    ap.add_argument("--l1-epochs", type=int, default=8)
     ap.add_argument("--bs", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=1e-3)
     args = ap.parse_args()
@@ -94,20 +99,34 @@ def main():
     W = torch.from_numpy(fw_).float()
 
     n = X.shape[0]
-    for ep in range(args.epochs):
-        perm = torch.randperm(n)
-        tot = 0.0
-        for i in range(0, n, args.bs):
-            idx = perm[i:i + args.bs]
-            mu, ls = model(X[idx], F[idx], S[idx])
-            var = torch.exp(2 * ls).clamp(1e-10, 1e2)
-            nll = 0.5 * (torch.log(var)
-                         + (Y[idx] - mu) ** 2 / var)     # [B,19]
-            w = W[idx].unsqueeze(1)
-            loss = (nll * w).sum() / w.sum().clamp_min(1) / 19.0
-            opt.zero_grad(); loss.backward(); opt.step()
-            tot += float(loss) * len(idx)
-        print(f"[prop] ep {ep+1}/{args.epochs} nll {tot/n:.4f}", flush=True)
+
+    def run_epochs(epochs, mode, tag):
+        for ep in range(epochs):
+            perm = torch.randperm(n)
+            tot = 0.0
+            for i in range(0, n, args.bs):
+                idx = perm[i:i + args.bs]
+                mu, ls = model(X[idx], F[idx], S[idx])
+                w = W[idx].unsqueeze(1)
+                if mode == "l1":
+                    loss = ((mu - Y[idx]).abs() * w).sum() /                         w.sum().clamp_min(1) / 19.0
+                else:
+                    var = torch.exp(2 * ls).clamp(1e-10, 1e2)
+                    nll = 0.5 * (torch.log(var)
+                                 + (Y[idx] - mu) ** 2 / var)
+                    loss = (nll * w).sum() / w.sum().clamp_min(1) / 19.0
+                opt.zero_grad(); loss.backward(); opt.step()
+                tot += float(loss) * len(idx)
+            print(f"[prop:{tag}] ep {ep+1}/{epochs} loss {tot/n:.5f}",
+                  flush=True)
+
+    if args.stage in ("l1", "l1+nll"):
+        opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
+        run_epochs(args.l1_epochs, "l1", "l1")
+    if args.stage in ("nll", "l1+nll"):
+        opt = torch.optim.AdamW(model.parameters(),
+                                lr=args.lr * 0.3)   # calibrate gently
+        run_epochs(args.epochs, "nll", "nll")
 
     torch.save({"state": model.state_dict(),
                 "phn_dim": z["phn"].shape[-1],
