@@ -45,5 +45,11 @@
    "delta_smooth": 5,
    "finite": true
   }
+ },
+ "principal_verdict": {
+  "finding": "stop events produced loudness increase only; no perceptible articulation change",
+  "additional": "re-listen: clips 2/3 word articulation BETTER than clip 1; overall quality 'like a child learning to speak'",
+  "root_cause": "v4 was an event patch on an OPEN vowel geometry — the BB-C1 validated configuration requires the constriction to FORM at the junction first (closure = geometry state, silence = natural zero transmission), then the burst releases through it. Also every compound rime (aai/aau/ei/ou/iu/ui...) was collapsed to ONE static vowel final — no formant glides (the 'child speech' quality).",
+  "consequence": "v5 = geometry-level articulation: constrict a44 at the stop place during closure, release through the constricted junction; split compound rimes into nucleus+glide targets"
  }
 }
