@@ -1,0 +1,14 @@
+{
+ "component": "D-arm step 1: proposal head v0 (KAN repositioning)",
+ "result": {
+  "head_mean_point": 17.78,
+  "sampled_median": 16.79,
+  "sampled_best_of_20": 9.46,
+  "references": {
+   "library_best": 6.13,
+   "arm2_point": 12.57
+  }
+ },
+ "reading": "Learned Gaussian proposal + physics selection (9.46 dB) BEATS the point models (12.57 arm-2 / 17.78 head-mean) — the distribution mechanism transfers to a LEARNED head. Gap to the discrete library (6.13): the learned sigma is too TIGHT on unseen singers (holdout sigma 2.97e-3 vs the library's real cross-singer spread), so samples under-cover the true geometry diversity — exactly the calibration target for v1 (wider sigma / mixture head / singer-dropout training).",
+ "next": "v1: widen predictive spread (min-sigma floor, 2-component mixture, or singer-embedding dropout) to close 9.46 -> 6.13; then trained L4 completion on top of the selected geometry."
+}
