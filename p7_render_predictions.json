@@ -1,0 +1,32 @@
+{
+ "component": "path-7 recogniser UPGRADE + rendered-vowel classification (2026-09-30)",
+ "instrument": "32-mel-bin mean + StandardScaler + LogisticRegression (deliberately boring); real-vs-real 5-fold CV 71% ± 6% (n=328, >=70% threshold MET — instrument VALID)",
+ "rendered_classification": {
+  "a": {
+   "predicted": "a",
+   "conf": 1.0
+  },
+  "i": {
+   "predicted": "a",
+   "conf": 1.0
+  },
+  "u": {
+   "predicted": "a",
+   "conf": 1.0
+  },
+  "e": {
+   "predicted": "a",
+   "conf": 1.0
+  },
+  "o": {
+   "predicted": "a",
+   "conf": 1.0
+  },
+  "v": {
+   "predicted": "a",
+   "conf": 1.0
+  }
+ },
+ "verdict": "ALL rendered vowels classified as /a/ with confidence 1.00 — the instrument (now VALID at 71% real-vs-real) CONFIRMS the human listening finding (0/6) and the DEF-01 diagnosis: the KL waveguide renders constricted geometries as low-pass buzz without formant structure, so ALL vowels collapse to /a/. This is a PHYSICAL LAYER limitation, not a recogniser artifact.",
+ "consequence": "Path-7 gate measured with a valid instrument: current render chain CANNOT produce identifiable vowels. The fix = DEF-01 waveguide low-frequency remedy (R1-gated) or L4 neural completion (the hybrid architecture's answer). Either way, the physics backbone must change before intelligibility is achievable."
+}
