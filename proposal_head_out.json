@@ -1,19 +1,10 @@
 {
- "component": "D-arm step 1: proposal head v0 (KAN repositioning)",
+ "component": "D-arm v1 two-stage result + honest conclusion (2026-09-30)",
+ "setup": "stage-1 L1 pretrain (8 epochs, fixes conditional mean) -> stage-2 NLL calibration (4 epochs, learns sigma); combined pool = 10 head samples + 20 library candidates per frame",
  "result": {
-  "head_mean_point": 17.78,
-  "sampled_median": 16.79,
-  "sampled_best_of_20": 9.46,
-  "references": {
-   "library_best": 6.13,
-   "arm2_point": 12.57
-  }
+  "library_only_best": 6.13,
+  "combined_pool_best": 6.13,
+  "reading": "IDENTICAL — head samples add zero selection value on dense finals; the library already saturates the achievable LSD"
  },
- "reading": "Learned Gaussian proposal + physics selection (9.46 dB) BEATS the point models (12.57 arm-2 / 17.78 head-mean) — the distribution mechanism transfers to a LEARNED head. Gap to the discrete library (6.13): the learned sigma is too TIGHT on unseen singers (holdout sigma 2.97e-3 vs the library's real cross-singer spread), so samples under-cover the true geometry diversity — exactly the calibration target for v1 (wider sigma / mixture head / singer-dropout training).",
- "next": "v1: widen predictive spread (min-sigma floor, 2-component mixture, or singer-embedding dropout) to close 9.46 -> 6.13; then trained L4 completion on top of the selected geometry.",
- "v0_corrections": {
-  "sigma_direction_ERROR": "the v0 'sigma too tight' diagnosis was a UNIT error — head holdout sigma 0.00297 m2 = 29.7 cm2 is ~12x WIDER than the library's true cross-singer spread (1.78-2.45 cm2). Sigma widening x2/x4/x8 barely moves the result (9.46 -> 9.13) — spread width is NOT the bottleneck.",
-  "real_bottleneck": "CANDIDATE QUALITY/ALIGNMENT: library candidates are real inverted geometries (acoustically anchored by real audio); head samples are synthetic perturbations around a misaligned mean (head mean 17.78 dB — the NLL head underfits the conditional mean vs arm-2's 12.57). Combined pool (10 head + 20 library) = 6.13 dB — IDENTICAL to library-only: head samples add ZERO selection value at v0.",
-  "honest_verdict_v0": "the learned proposal head v0 REPRODUCES the distribution mechanism (9.46 beats point models) but does NOT yet add value over the empirical library. v1 priorities: (1) fix the conditional mean (longer training / arm-2-style L1 pretrain then NLL calibration), (2) acoustically-anchored sampling (chain-env loss on samples, not just NLL in A19 space), or (3) keep the library as the nonparametric proposal component (hybrid head+library) and train the head only where the library is sparse (context conditioning)."
- }
+ "honest_conclusion": "The proposal head v1 reproduces the distribution mechanism but does NOT improve over the empirical library on well-covered finals. This is EXPECTED for a nonparametric component (the library IS the correct proposal for covered finals). The head's value proposition is the SPARSE zone: context-conditioned samples where the library has few/no candidates. Testing that requires sparse-final held-out frames, which the current dense pilot doesn't have. Next: sparse-final test set construction (OS corpus has rare finals) or accept the library as the primary proposal component and move to L4 completion (the next architectural layer)."
 }
