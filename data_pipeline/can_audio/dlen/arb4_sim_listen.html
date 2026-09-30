@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>arb4 相似度测评 — 渲染 vs 真实锚点</title>
+<style>body{font-family:system-ui;max-width:700px;margin:2rem auto;background:#111;color:#eee;padding:0 1rem}
+.b{background:#1c1c1c;border-radius:10px;padding:1rem 1.5rem;margin:.8rem 0}audio{width:100%;display:block;margin:.4rem 0}
+button{padding:.5rem 1.2rem;margin:.2rem;border:none;border-radius:8px;background:#2d7ff9;color:#fff;cursor:pointer}</style>
+</head><body>
+<h1>渲染与真实的相似度测评</h1>
+<p>每题:①先播<b>真实锚点</b> ②再盲听 <b>X1 / X2</b>(两个渲染,乱序)。<br>
+任务:①选哪个渲染与锚点<b>更相似</b>;②分别打相似度分(1–5)。<br>
+做完把底部汇总行复制发回。</p>
+<div class="b"><p><b>第 1 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_00_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_00_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_00_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(0,'X1')">X1</button> <button onclick="rec(0,'X2')">X2</button> <span id="ans0"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_0"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_0"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 2 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_01_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_01_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_01_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(1,'X1')">X1</button> <button onclick="rec(1,'X2')">X2</button> <span id="ans1"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_1"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_1"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 3 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_02_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_02_A.wav"></audio>
+<p>X2:</p><audio controls src="arb4_02_D.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(2,'X1')">X1</button> <button onclick="rec(2,'X2')">X2</button> <span id="ans2"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 4 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_03_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_03_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_03_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(3,'X1')">X1</button> <button onclick="rec(3,'X2')">X2</button> <span id="ans3"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 5 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_04_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_04_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_04_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(4,'X1')">X1</button> <button onclick="rec(4,'X2')">X2</button> <span id="ans4"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_4"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_4"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 6 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_05_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_05_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_05_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(5,'X1')">X1</button> <button onclick="rec(5,'X2')">X2</button> <span id="ans5"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_5"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_5"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 7 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_06_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_06_A.wav"></audio>
+<p>X2:</p><audio controls src="arb4_06_D.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(6,'X1')">X1</button> <button onclick="rec(6,'X2')">X2</button> <span id="ans6"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_6"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_6"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 8 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_07_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_07_A.wav"></audio>
+<p>X2:</p><audio controls src="arb4_07_D.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(7,'X1')">X1</button> <button onclick="rec(7,'X2')">X2</button> <span id="ans7"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_7"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_7"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 9 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_08_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_08_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_08_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(8,'X1')">X1</button> <button onclick="rec(8,'X2')">X2</button> <span id="ans8"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_8"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_8"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 10 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_09_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_09_D.wav"></audio>
+<p>X2:</p><audio controls src="arb4_09_A.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(9,'X1')">X1</button> <button onclick="rec(9,'X2')">X2</button> <span id="ans9"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_9"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_9"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 11 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_10_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_10_A.wav"></audio>
+<p>X2:</p><audio controls src="arb4_10_D.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(10,'X1')">X1</button> <button onclick="rec(10,'X2')">X2</button> <span id="ans10"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_10"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_10"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+<div class="b"><p><b>第 12 题</b> — 先听真实锚点,再听两个渲染:</p>
+<p>真实锚点:</p><audio controls src="arb4_11_C.wav"></audio>
+<p>X1:</p><audio controls src="arb4_11_A.wav"></audio>
+<p>X2:</p><audio controls src="arb4_11_D.wav"></audio>
+<p>① 哪个渲染<b>与真实锚点更相似</b>? <button onclick="rec(11,'X1')">X1</button> <button onclick="rec(11,'X2')">X2</button> <span id="ans11"></span></p>
+<p>② 相似度打分(1=完全不像,5=非常像): X1 <select id="s1_11"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+X2 <select id="s2_11"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+
+<div class="b"><button onclick="finish()">完成并汇总</button>
+<pre id="result" style="display:none;white-space:pre-wrap"></pre></div>
+<script>
+const answers={};const scores={};
+function rec(t,x){answers[t]=x;document.getElementById('ans'+t).textContent=' ✓ '+x;}
+function finish(){
+ const sel=t=>[document.getElementById('s1_'+t).value,document.getElementById('s2_'+t).value];
+ let lines=[];
+ for(let t=0;t<12;t++){
+   if(answers[t]===undefined){lines.push((t+1)+':未答');continue;}
+   const s=sel(t);scores[t]=s;
+   lines.push((t+1)+':'+answers[t]+'('+s[0]+','+s[1]+')');
+ }
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').textContent='RESULT
+'+lines.join(' ');
+}
+</script></body></html>
