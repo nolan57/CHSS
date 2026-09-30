@@ -106,7 +106,7 @@ def main():
             rep["fail"].append(clip + ":no-alignment")
             continue
         outp = os.path.join(OUT_DIR, clip + ".npz")
-        if os.path.exists(outp):
+        if os.path.exists(outp) and "y16" in np.load(outp).files:
             continue
         z = np.load(fp, allow_pickle=False)
         f0 = z["f0"].astype(np.float64)
@@ -123,8 +123,7 @@ def main():
         except Exception as exc:                       # noqa: BLE001
             rep["fail"].append(f"{clip}:{exc!r}"[:100])
             continue
-        m = mel64_16k(y16)
-        np.savez_compressed(outp, mel64=m.astype(np.float32),
+        np.savez_compressed(outp, y16=y16.astype(np.float16),
                             f0=f0.astype(np.float32),
                             a44_cm2=(a44 * 1e4).astype(np.float32))
         rep["clips"][clip] = {"frames": T,
