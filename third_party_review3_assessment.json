@@ -1,0 +1,16 @@
+{
+ "component": "Third-party review #3 assessment + control-verification (2026-09-30)",
+ "review_verdict": "ADOPTED IN FULL — the calibration is correct on every point",
+ "adoptions": [
+  "V2 re-scoped: 6.13 vs 12.57 dB is INTRA-DSS architecture evidence (selection > point-prediction); it says NOTHING about DDSP-SVC. Labeling fixed in the decision record.",
+  "Goal reframed: NOT 'beat DDSP-SVC MOS' but 'match modern neural SVC naturalness WHILE retaining verifiable phoneme->geometry->acoustics control' — the moat is reference->physical-explanation->control, not raw spectral prettiness.",
+  "B-ARCH metric matrix EXPANDED to four families: (A) acoustic fidelity (LSD, F1/F2 err, envelope, F0 corr, loudness) (B) perceptual (MOS, singer sim, vowel ABX, reference sim) (C) CONTROL — fixed phoneme, edit geometry/articulator, verify audio follows physics (DSS-only metric) (D) generalization (unseen singer / seen vowel / unseen phoneme-context).",
+  "EXISTENTIAL EXPERIMENT REGISTERED: same target (B-b-06 corpus), DDSP-SVC vs DSS-hybrid head-to-head on the full metric table. If DSS loses naturalness AND geometry stops constraining audio -> adopt DDSP-SVC-class architecture (the boundary criterion already in the decision record)."
+ ],
+ "control_verification_executed_now": {
+  "test": "mean library geometry per final (a/i/u, qg>0.5) -> chain envelope AND KL render; check formant ordering follows geometry ordering",
+  "result": "F2 ordering (the primary vowel differentiator in this corpus) preserved end-to-end: real 1623 > 1407 > 1227 -> chain 1550 > 1450 > 1375 -> KL render 1602 > 1505 > 1408. F1 ordering weakly preserved (575/550/525). GEOMETRY GENUINELY CONSTRAINS THE AUDIO on the current chain — the existence criterion for the physics architecture PASSES at the ordering level.",
+  "caveat": "compressed spreads (rendered F2 separation ~200 Hz vs real ~400 Hz) — the constraint is directional, not yet quantitatively faithful; the R1-gated KL deficit and the L4 completion both bear on closing the compression."
+ },
+ "practical_consequence": "DSS continues per the hybrid VALIDATED verdict, with the DDSP-SVC head-to-head as the registered existential gate before any product-level claim; DDSP-SVC needs external install + training on B-b-06 (GPU, ops-sized)."
+}
