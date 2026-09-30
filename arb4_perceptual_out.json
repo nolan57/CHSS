@@ -1,0 +1,13 @@
+{
+ "component": "arb4 perceptual round — anchored similarity rating (single listener)",
+ "task": "real anchor -> two blind renders (A point-physics / D hybrid), pick more-similar + rate each 1-5",
+ "wins": {
+  "A": 2,
+  "D": 10
+ },
+ "mean_similarity": {
+  "A": 1.17,
+  "D": 2.08
+ },
+ "reading": "D (hybrid: proposal->physics->completion) WINS 10/12 over A (point physics), mean similarity 2.08 vs 1.17 /5 — direction CONFIRMED perceptually. ABSOLUTE levels are low (D 2/5): with only a band-gain completion stand-in, the hybrid is better but still far from 'sounds real' — the registered inference: production L4 must be a TRAINED completion network, and the KL/chain envelope shape-family deficit persists as the physics-side cap. THREE-ROUND VERDICT: machine (D 5.86 dB best, geometry valid) + similarity screen (D 79% of real ceiling, only generative arm close) + perceptual (D 10/12) — HYBRID ARCHITECTURE CONFIRMED across all three rounds."
+}
