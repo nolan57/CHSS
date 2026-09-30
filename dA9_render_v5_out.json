@@ -1,0 +1,48 @@
+{
+ "component": "D-A9 round-5 renders (geometry-level stops + rime nucleus/glide splits)",
+ "config": {
+  "stops": [
+   "k",
+   "kʰ",
+   "kʷ",
+   "kʷʰ",
+   "p",
+   "pʰ",
+   "t",
+   "ts",
+   "tsʰ",
+   "tʰ"
+  ],
+  "mechanism": "a44 constriction to 0.3cm^2 floor at the stop place over the phone span (closure = natural zero transmission); burst releases through the constricted junction (BB-C1 validated config); aspiration/frication ride the same constriction",
+  "places": "p(39-43) t/ts(31-36) k(16-22)",
+  "rimes": "compound finals split nucleus 65% + glide 35% (formant glides)",
+  "onset_feed": "Mandarin stop phones fed to the core",
+  "l4": "v3 delta, 5-frame smoothing, <=8kHz, cap [-4,4]"
+ },
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "render_s": 71.9,
+   "constriction_frames": 46,
+   "rtf": 7.9,
+   "mel_frames": 783,
+   "finite": true
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "render_s": 67.1,
+   "constriction_frames": 60,
+   "rtf": 7.94,
+   "mel_frames": 727,
+   "finite": true
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "render_s": 86.1,
+   "constriction_frames": 53,
+   "rtf": 7.89,
+   "mel_frames": 939,
+   "finite": true
+  }
+ }
+}
