@@ -1,0 +1,23 @@
+{
+ "component": "DEF-01 smooth-render listening v2 (2026-09-30, regenerated smooth renders)",
+ "listener": "principal",
+ "task": "identify 5 smooth-rendered steady vowels at 200 Hz",
+ "similarity_ratings": {
+  "u": 80,
+  "a": 80,
+  "e": "60-70",
+  "o": 50,
+  "i": 50
+ },
+ "key_findings": [
+  "BACK VOWELS FIXED: /u/ 80% and /a/ 80% — smoothing resolves the deepest-constriction collapse",
+  "FRONT VOWEL CLUSTER: /i/ ~50% and /o/ ~50% are hard to tell apart, /e/ ~60-70% is marginal",
+  "o-i confusion is the weakest pair — front/mid vowel compression persists"
+ ],
+ "comparison_across_rounds": {
+  "sharp_render": "all vowels collapse to /a/ (0% discrimination)",
+  "smooth_v1": "u 80%+ / a high / i-e-o compressed (60-70%)",
+  "smooth_v2": "same pattern — u 80 / a 80 / e 60-70 / o-i 50"
+ },
+ "verdict": "Smoothing CONFIRMED as a viable fix for back vowels; front-vowel sharpening needs the arm-1b formant-loss retrain. Current smooth-render quality is sufficient for back-vowel Stage-2 close; front-vowel sharpening is an improvement item, not a blocker."
+}
