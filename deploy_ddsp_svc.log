@@ -1,0 +1,92 @@
+== connected ==
+GPU: NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+data: 96
+854
+== installing deps ==
+deps: WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+== preprocessing (ContentVec + RMVPE + mel) ==
+preprocess: _IS_TORCHAUDIO_EXT_AVAILABLE = _load_lib("_torchaudio")
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torchaudio/_extension/utils.py", line 56, in _load_lib
+    torch.ops.load_library(paths[0])
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_ops.py", line 1478, in load_library
+    ctypes.CDLL(path)
+  File "/root/miniconda3/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+== launching training ==
+train: LAUNCHED
+[poll 0] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 1] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 2] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 3] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 4] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 5] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 6] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 7] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 8] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 9] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 10] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 11] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 12] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 13] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 14] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 15] self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libcudart.so.13: cannot open shared object file: No such file or directory
+[poll 16] usage: train_reflow.py [-h] -c CONFIG
+train_reflow.py: error: unrecognized arguments: -n ddssvc_target
+[poll 17] usage: train_reflow.py [-h] -c CONFIG
+train_reflow.py: error: unrecognized arguments: -n ddssvc_target
+[poll 18] usage: train_reflow.py [-h] -c CONFIG
+train_reflow.py: error: unrecognized arguments: -n ddssvc_target
+[poll 19]  many operators don't support it yet. (Triggered internally at /pytorch/aten/src/ATen/EmptyTensor.cpp:55.)
+  src_filter = torch.exp(ctrls['harmonic_magnitude'] + 1.j * np.pi * ctrls['harmonic_phase'])
+== final log ==
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+ > config: configs/reflow.yaml
+ >    exp: exp/ddssvc_target
+ [DDSP Model] Combtooth Subtractive Synthesiser
+Load all the data from : data/train
+Using 32 workers for parallel data loading
+Loading data:   0%|          | 0/96 [00:00<?, ?it/s]Loading data:  60%|██████    | 58/96 [00:00<00:00, 557.72it/s]Loading data: 100%|██████████| 96/96 [00:00<00:00, 708.14it/s]
+Load all the data from : data/val
+Using 32 workers for parallel data loading
+Loading data:   0%|          | 0/854 [00:00<?, ?it/s]Loading data:   9%|▊         | 74/854 [00:00<00:01, 730.74it/s]Loading data:  17%|█▋        | 148/854 [00:00<00:00, 722.58it/s]Loading data:  26%|██▌       | 221/854 [00:00<00:00, 694.46it/s]Loading data:  34%|███▍      | 291/854 [00:00<00:00, 677.58it/s]Loading data:  43%|████▎     | 363/854 [00:00<00:00, 684.45it/s]Loading data:  51%|█████     | 432/854 [00:00<00:00, 665.78it/s]Loading data:  58%|█████▊    | 499/854 [00:00<00:00, 647.71it/s]Loading data:  66%|██████▋   | 566/854 [00:00<00:00, 652.43it/s]Loading data:  74%|███████▍  | 633/854 [00:00<00:00, 656.43it/s]Loading data:  82%|████████▏ | 699/854 [00:01<00:00, 647.64it/s]Loading data:  89%|████████▉ | 764/854 [00:01<00:00, 638.89it/s]Loading data:  97%|█████████▋| 828/854 [00:01<00:00, 635.95it/s]Loading data: 100%|██████████| 854/854 [00:01<00:00, 668.24it/s]
+--- model size ---
+model: 54,914,696
+======= start training =======
+/root/autodl-tmp/DDSP-SVC/ddsp/vocoder.py:399: UserWarning: ComplexHalf support is experimental and many operators don't support it yet. (Triggered internally at /pytorch/aten/src/ATen/EmptyTensor.cpp:55.)
+  src_filter = torch.exp(ctrls['harmonic_magnitude'] + 1.j * np.pi * ctrls['harmonic_phase'])

@@ -1,0 +1,62 @@
+{
+ "gate": "D-A9 DDSP-SVC same-target objective metrics",
+ "protocol": "frame-aligned vs real reference; perceptual round (ddsp_ab_listen.html) is the registered decider",
+ "corpus": "B-b-06 target-singer corpus, 3 held-out val clips",
+ "pairs": [
+  {
+   "pair": "ddsp_out_1986-11_024.wav",
+   "ref": "real_ref_1986-11_024.wav",
+   "duration_mismatch_ms": 2.22,
+   "voiced_frames_both": 1693,
+   "f0_ref_median_hz": 383.7,
+   "f0_cents_rmse": 118.3,
+   "f0_pearson_r": 0.9473,
+   "mel_lsd_db": 8.3,
+   "mel_lsd_p95_db": 10.81,
+   "mcd_db": 5.58,
+   "out_rms_dbfs": -24.8,
+   "out_clip_frac": 0.0
+  },
+  {
+   "pair": "ddsp_out_1986-11_026.wav",
+   "ref": "real_ref_1986-11_026.wav",
+   "duration_mismatch_ms": 2.06,
+   "voiced_frames_both": 1563,
+   "f0_ref_median_hz": 292.5,
+   "f0_cents_rmse": 103.8,
+   "f0_pearson_r": 0.9473,
+   "mel_lsd_db": 5.68,
+   "mel_lsd_p95_db": 7.18,
+   "mcd_db": 4.61,
+   "out_rms_dbfs": -23.0,
+   "out_clip_frac": 0.0
+  },
+  {
+   "pair": "ddsp_out_1986-11_027.wav",
+   "ref": "real_ref_1986-11_027.wav",
+   "duration_mismatch_ms": 3.38,
+   "voiced_frames_both": 2068,
+   "f0_ref_median_hz": 305.3,
+   "f0_cents_rmse": 79.4,
+   "f0_pearson_r": 0.978,
+   "mel_lsd_db": 5.87,
+   "mel_lsd_p95_db": 7.63,
+   "mcd_db": 4.75,
+   "out_rms_dbfs": -24.0,
+   "out_clip_frac": 0.0
+  }
+ ],
+ "summary": {
+  "f0_pearson_r_mean": 0.9575,
+  "f0_cents_rmse_mean": 100.5,
+  "mel_lsd_db_mean": 6.62,
+  "mcd_db_mean": 4.98
+ },
+ "sanity_gates": {
+  "f0_r_ge_0.90_all": true,
+  "signal_above_-60dBFS_all": true,
+  "voiced_frames_ge_100_all": true,
+  "duration_mismatch_le_20ms_all": true
+ },
+ "verdict": "RECORDED"
+}

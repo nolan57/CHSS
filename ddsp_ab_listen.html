@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>D-A9 A/B — DDSP-SVC 转换 vs 真实录音</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+button{font-size:1.1rem;padding:.7rem 1.3rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button:hover{background:#1b5fd0}
+audio{width:100%}
+select{font-size:1rem;padding:.3rem .5rem;background:#222;color:#eee;border:1px solid #555;border-radius:6px}
+#done{color:#4caf50}
+#prog{color:#888}
+.hint{color:#999;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>D-A9 判据 · DDSP-SVC 头对头(感知轮)</h1>
+<p>每题两段音频 <b>甲 / 乙</b>:其中<b>一段是真实录音,另一段是 DDSP-SVC 转换</b>。
+请先各听一遍,然后回答:<b>哪段是真实录音?</b> 并分别给两段的<b>自然度</b>打分(1=很不自然,5=与真人无异)。
+同一首歌可能出现两次(甲乙互换),这是刻意的,请独立作答。</p>
+<p class="hint">共 6 题 = 3 段歌 × 2 种摆放。完成后点"完成并汇总",把 RESULT 文本发回。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result" style="white-space:pre-wrap"></pre></div>
+<script>
+// truth: R = which slot holds the real recording; clip = jyutping-free clip key
+const CLIPS=["1986-11_024","1986-11_026","1986-11_027"];
+let trials=[];
+CLIPS.forEach(c=>{
+  trials.push({clip:c,real:"A",src_a:`real_ref_${c}.wav`,src_b:`ddsp_out_${c}.wav`});
+  trials.push({clip:c,real:"B",src_a:`ddsp_out_${c}.wav`,src_b:`real_ref_${c}.wav`});
+});
+// interleave: clip0(A), clip1(B), clip2(A), clip0(B), clip1(A), clip2(B)
+trials=[trials[0],trials[3],trials[1],trials[4],trials[2],trials[5]];
+let i=0;const answers=[];
+const OPT=n=>`<select id="nat${n}"><option value="">自然度?</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join("")}</select>`;
+function render(){
+ if(i>=trials.length){
+  document.getElementById("app").innerHTML="";
+  document.getElementById("done").style.display="block";
+  let det=0,detn=0,corr=0,lines=[];
+  answers.forEach((a,k)=>{
+   if(a.choice!="?"){detn++;if(a.correct)corr++;}
+   if(a.correct)det++;
+   lines.push(`${k+1}: ${a.clip} real=${a.real} chose=${a.choice} ${a.correct?"OK":"X"} nat(A=${a.na},B=${a.nb})`);
+  });
+  document.getElementById("result").textContent=
+   "RESULT\n真伪辨别: "+corr+"/"+detn+" (选'分不出': "+(answers.length-detn)+")\n"
+   +lines.join("\n");
+  return;
+ }
+ const t=trials[i];
+ document.getElementById("prog").textContent=`第 ${i+1} / ${trials.length} 题`;
+ document.getElementById("app").innerHTML=
+  `<div class="trial">
+    <p><b>甲</b></p><audio controls src="${t.src_a}"></audio>
+    <p><b>乙</b></p><audio controls src="${t.src_b}"></audio>
+    <p>哪段是<b>真实录音</b>?
+      <button onclick="pick('A')">甲</button>
+      <button onclick="pick('B')">乙</button>
+      <button onclick="pick('?')">分不出</button></p>
+    <p>甲 ${OPT("a")} &nbsp; 乙 ${OPT("b")}</p>
+   </div>`;
+}
+function pick(c){
+ const na=document.getElementById("nata").value||"-";
+ const nb=document.getElementById("natb").value||"-";
+ if((na==="-"||nb==="-")&&!confirm("自然度没打完,仍要跳过?"))return;
+ const t=trials[i];
+ answers.push({clip:t.clip,real:t.real,choice:c,correct:c===t.real,na:na,nb:nb});
+ i++;render();
+}
+render();
+</script>
+</body>
+</html>
