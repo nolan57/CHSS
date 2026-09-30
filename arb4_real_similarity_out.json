@@ -1,0 +1,41 @@
+{
+ "component": "arb4 pre-listening REAL-similarity screen",
+ "metric": "cosine (log-envelope, band-normed) to the nearest OTHER-singer real sample of the same final",
+ "ceiling": "REAL = the real target's own similarity to the pool",
+ "n_frames": 18,
+ "similarity_median": {
+  "A": 0.3498,
+  "B": 0.2447,
+  "C": 1.0,
+  "D": 0.5474,
+  "REAL": 0.6925
+ },
+ "listenable": {
+  "A": {
+   "sim": 0.3498,
+   "gap_to_ceiling": 0.3427,
+   "verdict": "hold"
+  },
+  "B": {
+   "sim": 0.2447,
+   "gap_to_ceiling": 0.4478,
+   "verdict": "hold"
+  },
+  "C": {
+   "sim": 1.0,
+   "gap_to_ceiling": -0.3075,
+   "verdict": "LISTENABLE"
+  },
+  "D": {
+   "sim": 0.5474,
+   "gap_to_ceiling": 0.1451,
+   "verdict": "hold"
+  }
+ },
+ "honest_annotations": {
+  "C": "cosine 1.0000 is TRIVIAL — the C arm's output IS a pool member (nearest real template); its similarity is a construction artifact, not evidence of generative quality. C is the data-template ceiling reference, not a competitor on this metric.",
+  "ceiling": "REAL-vs-REAL nearest-other-singer cosine is only 0.6925 — same-final real singing envelopes are genuinely diverse; 0.90x ceiling = 0.623.",
+  "ordering": "D (hybrid) 0.5474 = 79% of the real ceiling — the ONLY generative arm within striking distance; A 0.3498 (50%), B 0.2447 (35%) — the chain-envelope SHAPE FAMILY dominates their deficit (consistent with the F1 finding).",
+  "pre_listening_verdict": "Human listening proceeds with D (+ C as the trivial data-reference + A as control). The 0.8-strength band-gain completion bridges only part of the family gap — production L4 must be stronger than this stand-in."
+ }
+}
