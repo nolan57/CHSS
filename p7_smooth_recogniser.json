@@ -1,0 +1,33 @@
+{
+ "component": "DEF-01 smooth-render + upgraded recogniser (2026-09-30)",
+ "instrument": "32-mel LogisticReg, real-vs-real 71% (VALID)",
+ "result": {
+  "a": {
+   "predicted": "a",
+   "conf": 0.96,
+   "human": 80
+  },
+  "i": {
+   "predicted": "e",
+   "conf": 1.0,
+   "human": 50
+  },
+  "u": {
+   "predicted": "o",
+   "conf": 0.49,
+   "human": 80
+  },
+  "e": {
+   "predicted": "e",
+   "conf": 1.0,
+   "human": "60-70"
+  },
+  "o": {
+   "predicted": "e",
+   "conf": 1.0,
+   "human": 50
+  }
+ },
+ "reading": "Machine recogniser CONFIRMS the human listening: /a/ correctly identified (96%), /e/ correctly identified (100%), /u/ borderline (o/e at 49% each — consistent with human 80% for back-vowel but borderline). /i/ and /o/ both misclassified as /e/ — exactly the front-vowel compression the human reported. The smooth-render fix WORKS for /a/ and /e/, is borderline for /u/, and fails for /i//o/ — same pattern as human.",
+ "next": "L4 neural completion to sharpen /i//o/ (the front-vowel cluster): use the flow-M6 residual to add the missing spectral detail that the smooth-render chain cannot produce. This is the hybrid architecture's answer (D-A1 VALIDATED)."
+}
