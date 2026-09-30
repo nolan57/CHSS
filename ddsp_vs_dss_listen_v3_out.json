@@ -1,0 +1,32 @@
+{
+ "gate": "D-A9 perceptual round-3 (menu-a capacity push) — DDSP-SVC vs DSS-hybrid-v3",
+ "listener": "principal (self-administered, single listener — instrument tier)",
+ "instrument": "ddsp_vs_dss_listen_v3.html — same protocol as round 2 (reference = real, A/B = DDSP vs DSS-v3 counterbalanced, blind similarity + naturalness picks + ratings 1-5)",
+ "date": "2026-10-01",
+ "trials": [
+  {"trial": 1, "clip": "1986-11_024", "ddsp_slot": "A", "sim_pick": "A", "nat_pick": "A", "nat_A": 5, "nat_B": 2},
+  {"trial": 2, "clip": "1986-11_026", "ddsp_slot": "B", "sim_pick": "B", "nat_pick": "B", "nat_A": 2, "nat_B": 5},
+  {"trial": 3, "clip": "1986-11_027", "ddsp_slot": "A", "sim_pick": "A", "nat_pick": "A", "nat_A": 5, "nat_B": 2}
+ ],
+ "summary": {
+  "similarity_wins": {"ddsp": 3, "dss": 0, "tie": 0},
+  "naturalness_wins": {"ddsp": 3, "dss": 0, "tie": 0},
+  "naturalness_ddsp_mean": 5.0,
+  "naturalness_dss_mean": 2.0,
+  "identical_to_round2": true
+ },
+ "objective_context": {
+  "ddsp": {"f0_r": 0.9575, "f0_r_folded": 0.9725, "correct_octave": 0.9967, "mel_lsd_db": 6.62, "mcd_db": 4.98},
+  "dss_v2": {"f0_r": 0.594, "f0_r_folded": 0.9401, "correct_octave": 0.9433, "mel_lsd_db": 18.9, "mcd_db": 12.79},
+  "dss_v3": {"f0_r": 0.8396, "f0_r_folded": 0.9601, "correct_octave": 0.9753, "mel_lsd_db": 20.83, "mcd_db": 12.03},
+  "l4v3_holdout": {"mel_l1_raw": 12.84, "mel_l1_corrected": 4.36}
+ },
+ "findings": [
+  "Capacity push (~0.4M -> 9.3M params, native mel128 space) improved EVERY objective metric (raw F0 r 0.594->0.840, correct-octave 94.3%->97.5%, holdout mel L1 12.84->4.36) yet the perceptual rating is UNCHANGED: 2/5 vs 5/5 on every clip, zero movement from round 2.",
+  "mel-L1 improvement does NOT convert to naturalness: a corrected envelope still 4.36 ln-L1 from real carries perceptually-critical structure errors (formant peak shape/bandwidth) that the envelope-delta design cannot fix.",
+  "The >8 kHz absence is principle-level (16 kHz engine rate): the HF delta forced the NSF into broadband artifacts (correct-octave collapsed to 23% unmasked) — content missing from the physics render cannot be honestly synthesized by an envelope filter.",
+  "Structural ceiling confirmed along two independent lines: (i) the A12-bounded residual contract caps any residual at <=30% of y_dsp energy (B-b-02 Q1 falsified the phoneme-residual arm at capacity); (ii) the mel-delta completion is falsified at two capacities with zero perceptual movement. The physics-primary skeleton carries too little signal for ANY bounded completion layer to reach naturalness parity.",
+  "Menu (a) as mel-delta capacity is EXHAUSTED. The remaining options are (b) adopt DDSP-class architecture, or (c) DDSP-class neural-primary renderer WITH the DSS control plane (geometry proposal + phoneme->geometry core + B-b-05 identity adapter + physical validity checks) — the architecture-consistent reading of the shift record's own D-A1 (L4 as PRIMARY perceptual completion layer)."
+ ],
+ "verdict": "MEASURED (round-3): objective gains from the capacity push did not convert to perceptual gains; naturalness rating identical to round 2 (2/5 vs 5/5). Menu (a) is exhausted as an envelope-correction path; the D-A9 ruling returns to the principal with the fork (b) vs (c)."
+}
