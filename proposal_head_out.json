@@ -10,5 +10,10 @@
   }
  },
  "reading": "Learned Gaussian proposal + physics selection (9.46 dB) BEATS the point models (12.57 arm-2 / 17.78 head-mean) — the distribution mechanism transfers to a LEARNED head. Gap to the discrete library (6.13): the learned sigma is too TIGHT on unseen singers (holdout sigma 2.97e-3 vs the library's real cross-singer spread), so samples under-cover the true geometry diversity — exactly the calibration target for v1 (wider sigma / mixture head / singer-dropout training).",
- "next": "v1: widen predictive spread (min-sigma floor, 2-component mixture, or singer-embedding dropout) to close 9.46 -> 6.13; then trained L4 completion on top of the selected geometry."
+ "next": "v1: widen predictive spread (min-sigma floor, 2-component mixture, or singer-embedding dropout) to close 9.46 -> 6.13; then trained L4 completion on top of the selected geometry.",
+ "v0_corrections": {
+  "sigma_direction_ERROR": "the v0 'sigma too tight' diagnosis was a UNIT error — head holdout sigma 0.00297 m2 = 29.7 cm2 is ~12x WIDER than the library's true cross-singer spread (1.78-2.45 cm2). Sigma widening x2/x4/x8 barely moves the result (9.46 -> 9.13) — spread width is NOT the bottleneck.",
+  "real_bottleneck": "CANDIDATE QUALITY/ALIGNMENT: library candidates are real inverted geometries (acoustically anchored by real audio); head samples are synthetic perturbations around a misaligned mean (head mean 17.78 dB — the NLL head underfits the conditional mean vs arm-2's 12.57). Combined pool (10 head + 20 library) = 6.13 dB — IDENTICAL to library-only: head samples add ZERO selection value at v0.",
+  "honest_verdict_v0": "the learned proposal head v0 REPRODUCES the distribution mechanism (9.46 beats point models) but does NOT yet add value over the empirical library. v1 priorities: (1) fix the conditional mean (longer training / arm-2-style L1 pretrain then NLL calibration), (2) acoustically-anchored sampling (chain-env loss on samples, not just NLL in A19 space), or (3) keep the library as the nonparametric proposal component (hybrid head+library) and train the head only where the library is sparse (context conditioning)."
+ }
 }
