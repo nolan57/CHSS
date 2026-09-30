@@ -1,0 +1,49 @@
+{
+ "component": "D-A9 round-4 renders (stops+affricates articulation integration)",
+ "class": {
+  "stops": [
+   "k",
+   "kʰ",
+   "kʷ",
+   "kʷʰ",
+   "p",
+   "pʰ",
+   "t",
+   "ts",
+   "tsʰ",
+   "tʰ"
+  ],
+  "mechanism": "closure (glottal gate 0) + 1-frame burst at EVENT_GAIN=3e-4 (P3-H1 validated) + aspiration 30ms@0.4x (aspirated) / frication 60ms@0.5x (affricates)",
+  "nodes": "p->42, t/ts->37 (BB-C1 validated), k->24 (place heuristic, unvalidated)"
+ },
+ "l4": "v3 delta, 5-frame temporal smoothing, <=8 kHz mask, ln-cap [-4,4]",
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "render_s": 71.3,
+   "stop_events": 9,
+   "rtf": 7.84,
+   "mel_frames": 783,
+   "delta_smooth": 5,
+   "finite": true
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "render_s": 66.6,
+   "stop_events": 8,
+   "rtf": 7.88,
+   "mel_frames": 727,
+   "delta_smooth": 5,
+   "finite": true
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "render_s": 86.3,
+   "stop_events": 9,
+   "rtf": 7.91,
+   "mel_frames": 939,
+   "delta_smooth": 5,
+   "finite": true
+  }
+ }
+}
