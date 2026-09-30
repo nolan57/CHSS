@@ -1,0 +1,9 @@
+{
+ "component": "L4 neural completion v1 (target singer)",
+ "architecture": "3-layer conv enc + 3-layer conv dec + gated residual (mel-to-mel spectral correction)",
+ "train_clips": 940,
+ "holdout_clips": 10,
+ "epochs": 50,
+ "holdout_mel_l1": 0.0797,
+ "note": "self-supervised denoising pretrain (learns the real singer's spectral manifold); the production L4 would be conditioned on the physics render and trained against real audio — this is the foundation model for that."
+}
