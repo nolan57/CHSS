@@ -1,0 +1,14 @@
+{
+ "component": "B-b-05 per-singer adapter (target singer)",
+ "architecture": "6D controls -> residual Zbio correction (Tanh-bounded, scale-initialized 0.1) on the frozen Zbio encoding",
+ "frozen_ckpt_sha": "7fbbc64d3ae38b54",
+ "train_frames": 38440,
+ "holdout_frames": 4054,
+ "epochs": 20,
+ "holdout_abs_err": {
+  "generic": 0.601843,
+  "adapted": 0.495454
+ },
+ "improvement_pct": 17.7,
+ "note": "self-consistency training (singer's own controls as target); per-singer identity enters through the residual correction to Zbio, never generation-time reference audio (D3)"
+}
