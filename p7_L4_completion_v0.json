@@ -1,0 +1,33 @@
+{
+ "component": "L4 completion v0 (simple formant-boost) — recogniser cross-check (2026-09-30)",
+ "method": "smooth render + 3-band formant boost (butter bandpass at the library's real F1/F2/F3, additive 0.3 gain, 6 dB for front vowels) — a STAND-IN for what a trained L4 neural network would do",
+ "result": {
+  "a": {
+   "predicted": "a",
+   "conf": 0.95,
+   "note": "correct"
+  },
+  "i": {
+   "predicted": "e",
+   "conf": 1.0,
+   "note": "wrong — same as without L4"
+  },
+  "u": {
+   "predicted": "e",
+   "conf": 0.54,
+   "note": "changed from o(49) to e(54) — worse"
+  },
+  "e": {
+   "predicted": "e",
+   "conf": 1.0,
+   "note": "correct"
+  },
+  "o": {
+   "predicted": "e",
+   "conf": 1.0,
+   "note": "wrong — same as without L4"
+  }
+ },
+ "verdict": "Simple formant-boost L4 stand-in DOES NOT fix the front-vowel compression. The problem is deeper than missing energy at F1/F2/F3 — the /i/-/e/-/o/ confusion is in the overall spectral shape (formant RATIOS and bandwidths), not just amplitudes. A trained L4 neural network (flow-M6) that can learn the full spectral transformation is needed, not a band-boost.",
+ "implication": "The simple stand-in confirms that the L4 completion is a real learning problem (not a simple filter), validating the hybrid architecture's decision to use a trained neural completion layer."
+}
