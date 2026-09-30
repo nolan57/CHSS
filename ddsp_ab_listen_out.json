@@ -1,0 +1,36 @@
+{
+ "gate": "D-A9 perceptual half — DDSP-SVC same-target blind A/B (registered decider, DDSP side)",
+ "listener": "principal (self-administered, single listener — instrument tier, not a MOS panel)",
+ "instrument": "ddsp_ab_listen.html — 3 held-out val clips × 2 trials with deliberate order swap (real position balanced); blind 'which is the real recording?' + naturalness 1-5 for both slots",
+ "date": "2026-09-30",
+ "trials": [
+  {"trial": 1, "clip": "1986-11_024", "real": "A", "chose": "A", "correct": true,  "nat_A": 5, "nat_B": 4},
+  {"trial": 2, "clip": "1986-11_026", "real": "B", "chose": "B", "correct": true,  "nat_A": 4, "nat_B": 5},
+  {"trial": 3, "clip": "1986-11_024", "real": "B", "chose": "B", "correct": true,  "nat_A": 4, "nat_B": 5},
+  {"trial": 4, "clip": "1986-11_027", "real": "A", "chose": "A", "correct": true,  "nat_A": 5, "nat_B": 4},
+  {"trial": 5, "clip": "1986-11_026", "real": "A", "chose": "B", "correct": false, "nat_A": 4, "nat_B": 5},
+  {"trial": 6, "clip": "1986-11_027", "real": "B", "chose": "B", "correct": true,  "nat_A": 4, "nat_B": 5}
+ ],
+ "summary": {
+  "discrimination_correct": "5/6",
+  "cant_tell": 0,
+  "binomial_p_one_tailed_vs_0.5": 0.1094,
+  "per_clip_discrimination": {"1986-11_024": "2/2", "1986-11_026": "1/2", "1986-11_027": "2/2"},
+  "naturalness_real_mean": 4.83,
+  "naturalness_ddsp_mean": 4.17,
+  "paired_diff_real_minus_ddsp_mean": 0.67,
+  "paired_diffs": [1, 1, 1, 1, -1, 1]
+ },
+ "findings": [
+  "Naturalness gap is small: converted 4.17/5 vs real 4.83/5 — the data-driven C-arm baseline is at near-real naturalness on the target singer at 106-clip training scale (~1/10 of the benchmark the review noted).",
+  "The single discrimination error is the converted clip 1986-11_026 rated MORE natural than its real reference (5 vs 4) — the conversion beat the real once.",
+  "Intra-rater reliability caveat: the SAME real clip 026 was rated 5 when placed in B (trial 2) and 4 when placed in A (trial 5) — position/rating noise at instrument tier.",
+  "Discrimination 5/6 with zero 'cannot tell' is not statistically significant at n=6 (binomial p≈0.11); the naturalness ratings are the stronger signal in this round."
+ ],
+ "implications": [
+  "This quantifies the bar for the D-A9 head-to-head: DSS-hybrid same-target must approach ~4+/5 naturalness.",
+  "D-A9 adoption condition (adopt DDSP-class only if DSS loses naturalness AND geometry stops constraining audio): the geometry-constrains-audio half already PASSES at the ordering level (record §3c CONTROL); the naturalness half is now the only open question.",
+  "Counter-signal strengthened: spectral detail lives in data — 1/10-scale training already reaches near-real on held-out clips."
+ ],
+ "verdict": "MEASURED (first round, DDSP side): near-real naturalness (4.17/5) + near-chance-to-moderate discrimination (5/6 n.s.). D-A9 ruling remains OPEN pending the DSS-hybrid same-target side (target singer into the render loop via B-b-05 adapter + trained L4 completion)."
+}
