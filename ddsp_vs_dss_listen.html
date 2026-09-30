@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>D-A9 v2 — DDSP-SVC vs DSS-hybrid 同目标对比</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+button{font-size:1.1rem;padding:.7rem 1.3rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button:hover{background:#1b5fd0}
+button.ghost{background:#555}
+audio{width:100%}
+select{font-size:1rem;padding:.3rem .5rem;background:#222;color:#eee;border:1px solid #555;border-radius:6px}
+#done{color:#4caf50}
+#prog{color:#888}
+.hint{color:#999;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>D-A9 头对头 · DDSP-SVC vs DSS-hybrid(同目标,共真实参考)</h1>
+<p>每题三段音频:<b>甲 / 乙 / 参考</b>。甲乙分别是 <b>DDSP-SVC 转换</b> 与 <b>DSS-hybrid 渲染</b>(顺序每题随机),<b>参考</b>是真实录音(不计分,只作对照)。</p>
+<p>请听甲乙后回答:</p>
+<p class="hint">
+ ① 更接近参考的是甲还是乙?<br>
+ ② 更自然(好听/像真人)的是?<br>
+ ③ 分别给甲乙的自然度打分(1–5)。
+</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result" style="white-space:pre-wrap"></pre></div>
+<script>
+const CLIPS=["1986-11_024","1986-11_026","1986-11_027"];
+let trials=CLIPS.map((c,k)=>({
+  clip:c, ddsp:(k%2===0)?"A":"B",
+  ref:`real_ref_${c}.wav`,
+  a:(k%2===0)?`ddsp_out_${c}.wav`:`dA9_hybrid_${c}.wav`,
+  b:(k%2===0)?`dA9_hybrid_${c}.wav`:`ddsp_out_${c}.wav`,
+}));
+let i=0;const answers=[];
+const OPT=n=>`<select id="nat${n}"><option value="">自然度?</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join("")}</select>`;
+function render(){
+ if(i>=trials.length){
+  document.getElementById("app").innerHTML="";
+  document.getElementById("done").style.display="block";
+  let sim=0,nat=0,lines=[];
+  answers.forEach((a,k)=>{
+   if(a.similar!=="-"){ if(a.similar===a.ddsp) a.sim_win="ddsp"; else if(a.similar==="tie") a.sim_win="tie"; else a.sim_win="dss"; }
+   if(a.natural!=="-"){ if(a.natural===a.ddsp) a.nat_win="ddsp"; else if(a.natural==="tie") a.nat_win="tie"; else a.nat_win="dss"; }
+   lines.push(`${k+1}: ${a.clip} ddsp=${a.ddsp} sim→${a.similar} nat→${a.natural} nat评分(A=${a.na},B=${a.nb})`);
+  });
+  const cnt=(w)=>lines.filter(l=>l.includes("| "+w)).length;
+  let dss_sim=0,ddsp_sim=0,tie_sim=0,dss_nat=0,ddsp_nat=0,tie_nat=0;
+  answers.forEach(a=>{if(a.sim_win==="dss")dss_sim++;else if(a.sim_win==="ddsp")ddsp_sim++;else tie_sim++;
+                      if(a.nat_win==="dss")dss_nat++;else if(a.nat_win==="ddsp")ddsp_nat++;else tie_nat++;});
+  document.getElementById("result").textContent=
+   "RESULT\n接近参考: DSS "+dss_sim+" / DDSP "+ddsp_sim+" / 平 "+tie_sim+
+   "\n更自然:   DSS "+dss_nat+" / DDSP "+ddsp_nat+" / 平 "+tie_nat+
+   "\n"+lines.join("\n");
+  return;
+ }
+ const t=trials[i];
+ document.getElementById("prog").textContent=`第 ${i+1} / ${trials.length} 题`;
+ document.getElementById("app").innerHTML=
+  `<div class="trial">
+    <p><b>参考(真实)</b></p><audio controls src="${t.ref}"></audio>
+    <p><b>甲</b></p><audio controls src="${t.a}"></audio>
+    <p><b>乙</b></p><audio controls src="${t.b}"></audio>
+    <p>① 更接近参考:
+      <button onclick="pick('similar','A')">甲</button>
+      <button onclick="pick('similar','B')">乙</button>
+      <button onclick="pick('similar','tie')">差不多</button></p>
+    <p>② 更自然:
+      <button onclick="pick('natural','A')">甲</button>
+      <button onclick="pick('natural','B')">乙</button>
+      <button onclick="pick('natural','tie')">差不多</button></p>
+    <p>③ 甲 ${OPT("a")} &nbsp; 乙 ${OPT("b")}</p>
+   </div>`;
+}
+function pick(kind,val){
+ if(kind==="similar") answers_SIM=val; else answers_NAT=val;
+ if(answers_SIM&&answers_NAT){
+  const na=document.getElementById("nata").value||"-";
+  const nb=document.getElementById("natb").value||"-";
+  if((na==="-"||nb==="-")&&!confirm("自然度没打完,仍要继续?"))return;
+  const t=trials[i];
+  answers.push({clip:t.clip,ddsp:t.ddsp,similar:answers_SIM,natural:answers_NAT,na:na,nb:nb});
+  answers_SIM=answers_NAT=null;
+  i++;render();
+ }
+}
+let answers_SIM=null,answers_NAT=null;
+render();
+</script>
+</body>
+</html>

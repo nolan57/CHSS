@@ -1,0 +1,54 @@
+{
+ "component": "D-A9 DSS-hybrid same-target render v0",
+ "chain": "SOFA-cantonese timeline -> arm-2 CoreArtic (mean-emb) -> a44 -> 6D(frozen VAE + bb05 adapter) LF -> KL lattice @16k -> L4 v1 envelope delta -> shared NSF-HiFiGAN @44.1k",
+ "vocoder": "NSF-HiFiGAN 44.1k/128mel, same model as DDSP-SVC",
+ "caveats": [
+  "jyutping->Mandarin 58-vocab final approximation (map in dA9_val_prep_out.json)",
+  "L4 v1 = denoising pretrain, not render-paired completion (v2 pending background paired training)",
+  "alignment confidence ~0.45 (SOFA cantonese ckpt)"
+ ],
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "prep_s": 0.0,
+   "render_s": 70.1,
+   "rtf": 7.7,
+   "mel_frames": 783,
+   "l4_delta": false,
+   "finite": true,
+   "peak": 1.0,
+   "a44_min_cm2": 0.3,
+   "a44_max_cm2": 6.167,
+   "a44_contract": true,
+   "voiced_pct": 83.0
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "prep_s": 0.0,
+   "render_s": 63.3,
+   "rtf": 7.49,
+   "mel_frames": 727,
+   "l4_delta": false,
+   "finite": true,
+   "peak": 1.0,
+   "a44_min_cm2": 0.3,
+   "a44_max_cm2": 5.686,
+   "a44_contract": true,
+   "voiced_pct": 86.5
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "prep_s": 0.0,
+   "render_s": 81.9,
+   "rtf": 7.51,
+   "mel_frames": 939,
+   "l4_delta": false,
+   "finite": true,
+   "peak": 1.0,
+   "a44_min_cm2": 0.3,
+   "a44_max_cm2": 6.339,
+   "a44_contract": true,
+   "voiced_pct": 84.3
+  }
+ }
+}
