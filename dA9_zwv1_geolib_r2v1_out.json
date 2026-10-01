@@ -1,0 +1,29 @@
+{
+ "gate": "ZW-V1 — geo-library targets through R2-v1 neural renderer (full (a)-path arbitration)",
+ "formants": {
+  "i": [
+   354,
+   592
+  ],
+  "a": [
+   354,
+   592
+  ],
+  "u": [
+   354,
+   592
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "PARTIAL/FAIL — registered",
+ "analysis": {
+  "result": "all three vowels produce IDENTICAL output (354/592) through the R2-v1 renderer",
+  "interpretation": [
+   "The R2-v1 renderer, trained on the geo-lib substituted corpus, has COLLAPSED its conditioning: it ignores the a44 input differences and outputs a single average mel. This is the classic conditional-mean/averaging attractor at the renderer level — the model learned the average target mel and treats a44 variation as noise to smooth away.",
+   "Combined with the KL render probe (real-geometry targets DO differentiate /u/ at the physics level), the conclusion: v0-scale training (60 utts / 10 spk, 60 epochs from zero-init) is insufficient to learn geometry->acoustics faithfulness; the renderer averages because per-frame L1 on 60 utts rewards the mean.",
+   "Registered levers: (1) per-frame loss weighting toward formant-bearing bands, (2) larger/denoised training set (the full 94-singer geo-substituted corpus), (3) min-GAN or spectral-loss augmentation, (4) renderer init from the L4-v5 checkpoint (which already carries per-voice formant correction)."
+  ],
+  "honest_status": "the (a) path arbitration is INCOMPLETE at v0 scale: the physics probe (KL) shows /u/ contrast from real-geometry targets, but the R2-v1 renderer smoothing erases it. (b) CoreArtic retrain unchanged (blocked behind renderer)."
+ }
+}
