@@ -1,0 +1,77 @@
+{
+ "gate": "P1 Target-Source Arbiter (same R1 FDTD, three target arms)",
+ "thresholds": {
+  "dF1_hz": 150.0,
+  "dF2_hz": 300.0
+ },
+ "arms": {
+  "A1_coreartic": {
+   "F1F2": {
+    "i": [
+     600,
+     1275
+    ],
+    "a": [
+     575,
+     1350
+    ],
+    "u": [
+     550,
+     1125
+    ]
+   },
+   "dF1_spread": 50,
+   "dF2_spread": 225,
+   "separated": false
+  },
+  "B1_lib_mean": {
+   "F1F2": {
+    "i": [
+     550,
+     1525
+    ],
+    "a": [
+     650,
+     1475
+    ],
+    "u": [
+     550,
+     1325
+    ]
+   },
+   "dF1_spread": 100,
+   "dF2_spread": 200,
+   "separated": false
+  },
+  "B2_lib_extreme": {
+   "F1F2": {
+    "i": [
+     425,
+     2425
+    ],
+    "a": [
+     550,
+     900
+    ],
+    "u": [
+     450,
+     1425
+    ]
+   },
+   "dF1_spread": 125,
+   "dF2_spread": 1525,
+   "separated": true
+  }
+ },
+ "verdict": "CASE 1 — target-source is the first bottleneck: oracle geometries separate through R1 while CoreArtic does not. Fix = library substitution / differentiation retrain (P2 ladder). R1 formulation is not the blocker for vowels.",
+ "analysis": {
+  "CASE 1 confirmed": "target-source is the first bottleneck — R1 formulation is NOT the vowel blocker.",
+  "key numbers": {
+   "A1 CoreArtic": "F1 spread 50 Hz, F2 spread 225 Hz — NOT separated",
+   "B1 lib-mean": "F1 spread 100 Hz, F2 spread 200 Hz — still NOT separated (mean-averaging collapses contrast)",
+   "B2 lib-extreme": "F1 spread 125 Hz, F2 spread 1525 Hz — SEPARATED, /i/ F2 reaches 2425 Hz (literature position) while /a/ F2 sits at 900"
+  },
+  "decisive_detail": "the B1-vs-B2 contrast isolates the mechanism: REAL single-window geometries DO carry vowel-distinct resonances through the faithful solver, but the SINGER-GENERAL MEAN of those same geometries does not — conditional averaging of real geometries collapses vowel contrast exactly as conditional-mean regression does. Fix = per-cluster (exemplar/cluster-centroid) library targets, NOT mean targets.",
+  "production_consequence": "the vowel-target source must be EXEMPLAR- or CLUSTER-based real geometries selected by measured acoustics; the substitution path (P2 E2) proceeds with extreme/cluster exemplars, and any CoreArtic retrain (E3) must be trained on per-window targets with a differentiation loss, not on singer-general means."
+ }
+}
