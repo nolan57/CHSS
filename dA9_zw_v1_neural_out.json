@@ -1,0 +1,23 @@
+{
+ "gate": "ZW-V1 vowel intervention gate — R2 NEURAL backend",
+ "backend": "r2 (a44+f0 conditioned, contract-2 clean)",
+ "fixed": "speaker(mean-emb condition zeros)/F0(120)/duration/seed/no-L4/no-reference",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   312,
+   514
+  ],
+  "a": [
+   312,
+   514
+  ],
+  "u": [
+   312,
+   514
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL — v0 does not yet express the contrast (registered; scale/data levers listed)"
+}

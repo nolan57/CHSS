@@ -1,0 +1,12 @@
+{
+ "component": "R2 neural-primary renderer v0 (a44+f0 -> mel, no y_dsp, no reference audio — contract-2 clean)",
+ "arch": "temporal conv enc-dec, 1.00M params",
+ "train_clips": 52,
+ "holdout_clips": 6,
+ "holdout_is_unseen_speakers": true,
+ "epochs": 60,
+ "device": "cuda",
+ "holdout_mel_l1_vs_real": 2.3094,
+ "holdout_mel_l1_kl_render_vs_real": 13.1026,
+ "note": "R2 generates acoustics from geometry alone; the KL render L1 is the physics-backend reference point"
+}

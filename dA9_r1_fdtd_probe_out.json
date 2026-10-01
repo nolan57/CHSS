@@ -1,0 +1,44 @@
+{
+ "probe": "R1 physics (FDTD) on registry a44 targets — pure vowels (validated FDTD domain)",
+ "vowels": {
+  "i": {
+   "F1F2": [
+    600,
+    1275
+   ],
+   "all_maxima": [
+    600,
+    1275,
+    1875,
+    2675
+   ]
+  },
+  "a": {
+   "F1F2": [
+    575,
+    1350
+   ],
+   "all_maxima": [
+    575,
+    1350,
+    1900,
+    2250
+   ]
+  },
+  "u": {
+   "F1F2": [
+    550,
+    1125
+   ],
+   "all_maxima": [
+    550,
+    1125,
+    3125,
+    3650
+   ]
+  }
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FDTD also fails -> registry a44 acoustic predictions need revision before renderer arbitration"
+}
