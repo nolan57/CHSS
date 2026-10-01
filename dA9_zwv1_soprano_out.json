@@ -1,0 +1,48 @@
+{
+ "gate": "ZW-V1 — 385 Hz soprano carrier arbitration (real-geometry targets, R0 KL + L4-v6)",
+ "carrier_register": "385 Hz (the register where Cantonese 027 carried 5 genuinely-heard words)",
+ "formants": {
+  "i": [
+   902,
+   1541
+  ],
+  "a": [
+   902,
+   1537
+  ],
+  "u": [
+   1416,
+   1723
+  ]
+ },
+ "library_measured_F1F2": {
+  "i": [
+   490,
+   1593
+  ],
+  "a": [
+   645,
+   1494
+  ],
+  "u": [
+   462,
+   1305
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "PARTIAL/FAIL — see directions",
+ "analysis": {
+  "result": "PARTIAL — /u/ differentiates strongly at soprano (1416/1723 vs a/i ~902/1540, F1 +514); /a/ and /i/ measure identical",
+  "instrument_blind_spot": {
+   "finding": "the estimator excludes < 2xF0 = 770 Hz (harmonic-comb region). /i/'s identity IS its low F1 (~300-400 Hz at this tract) — exactly in the excluded band. So 'a-i merged' is an INSTRUMENT-measurement statement, not evidence that the chain fails to render /i/.",
+   "supporting": "/u/'s rounded+back+close geometry produces mid/high resonances (1416/1723) which ARE inside the measurable band — hence /u/ differentiates while /i/ cannot be measured.",
+   "registered_u_gate_miss": "u measured 1416/1723 vs registry gate F1 250-400/F2 600-1000 — the rendered u envelope peaks are not at the gate positions either; the gate targets are human-tract literature values, the chain+resonance interaction shifts them (consistent with the compressed-spread CONTROL finding)."
+  },
+  "decision_logic": {
+   "u_vs_rest": "machine-proven differentiated at soprano register",
+   "a_vs_i": "NOT measurable by this instrument at this carrier — requires human ABX (the registered production-tier gate) or a wideband measurement (e.g., high-F0 excitation or pulse-train deconvolution)",
+   "do_not_conclude": "'a=i rendered' — the instrument cannot see i's identity band at 385 Hz"
+  }
+ }
+}
