@@ -1,0 +1,32 @@
+{
+ "gate": "ZW-V1 vowel intervention gate — R2-v2 NEURAL backend (formant-band weighted)",
+ "backend": "r2v2 (a44+f0+Zbio-FiLM, contract-2 clean, multi-utt-per-speaker, speaker-disjoint holdout)",
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed/no-L4/no-reference",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   344,
+   508
+  ],
+  "a": [
+   344,
+   510
+  ],
+  "u": [
+   344,
+   510
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL/PARTIAL — registered",
+ "analysis": {
+  "result": "R2-v2 (formant-band weighted loss, A-ladder arm) still merges all three vowels (344/508-510) at the 120 Hz carrier",
+  "interpretation": [
+   "Loss weighting alone does not break the conditional-mean collapse — the A-ladder lever is insufficient at this corpus scale (60 utts / 10 spk).",
+   "The registered sequence says: next lever = B (+94-singer corpus). But note the deeper finding from P1: the REAL target geometries (exemplar-based) DO separate through the faithful chain — the conditioning path (CoreArtic mean) is upstream. R2-v2-B on the current CoreArtic-conditioned corpus may still be bounded.",
+   "The cleanest next experiment per the review ladder: R2 conditioned on EXEMPLAR-substituted renders (the (a)-path corpus, already built) — geometry carries contrast, the renderer learns from real pairs that reflect it."
+  ],
+  "honest_status": "A-ladder arm exhausted; B and C remain registered but the upstream target-source issue (P1 Case 1) suggests re-sequencing: fix the conditioning source first (geo-lib corpus renders already exist), then retrain."
+ }
+}
