@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>OpenSinger 普通话直通测试 — DSS 定版链</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.05rem;padding:.6rem 1.1rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+input{background:#222;color:#eee;border:1px solid #555;border-radius:6px;padding:.3rem}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+#done{color:#4caf50}
+</style>
+</head>
+<body>
+<h1>普通话直通测试 · DSS 定版链(gain1.4+smooth3)</h1>
+<p>三首 OpenSinger 普通话歌(2 男 1 女歌手,<b>声母韵母直接来自语料对齐,无粤拼近似</b>)。每题先听<b>真实</b>录音,再听 DSS 渲染,回答:</p>
+<p class="hint">① 听出了哪些词?(能确定的才填) ② 与粤语轮(027 五词真听出)相比,普通话可懂度更好/相当/更差?</p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const UTTS = [
+  {n: "0_一如年少模样_0", zh: "一如年少模样 (男0)"},
+  {n: "1_呼吸决定_0", zh: "呼吸决定 (男1)"},
+  {n: "0_光年之外_0", zh: "光年之外 (女0)"}
+];
+const answers = [];
+function pick(idx, words, cmp) {
+  const a = {utt: UTTS[idx].zh, words: words, cmp: cmp};
+  answers.push(a);
+  if (answers.length === UTTS.length) {
+    document.getElementById("app").innerHTML = "";
+    document.getElementById("done").style.display = "block";
+    document.getElementById("result").textContent = "RESULT\n" +
+      answers.map(function (x) {
+        return x.utt + ": 词=[" + (x.words || "") + "] vs粤语=" + x.cmp;
+      }).join("\n");
+    return;
+  }
+  render(answers.length);
+}
+function render(idx) {
+  const u = UTTS[idx];
+  document.getElementById("app").innerHTML =
+    '<div class="trial"><h2>' + u.zh + '</h2>'
+    + '<p><b>真实</b></p><audio controls src="data_pipeline/dA9_opensinger/' + u.n + '_real.wav"></audio>'
+    + '<p><b>DSS 渲染</b></p><audio controls src="data_pipeline/dA9_opensinger/' + u.n + '_final.wav"></audio>'
+    + '<p>听出的词: <input id="w' + idx + '" size="34" placeholder="只填能确定的"></p>'
+    + '<p>对比粤语轮: <button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'更好\')">更好</button>'
+    + '<button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'相当\')">相当</button>'
+    + '<button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'更差\')">更差</button></p>'
+    + '</div>';
+}
+render(0);
+</script>
+</body>
+</html>
