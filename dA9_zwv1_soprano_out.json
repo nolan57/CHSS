@@ -44,5 +44,12 @@
    "a_vs_i": "NOT measurable by this instrument at this carrier — requires human ABX (the registered production-tier gate) or a wideband measurement (e.g., high-F0 excitation or pulse-train deconvolution)",
    "do_not_conclude": "'a=i rendered' — the instrument cannot see i's identity band at 385 Hz"
   }
+ },
+ "production_tier_abx": {
+  "gate": "/a/-vs-/i/ human ABX at 385 Hz (registered production-tier gate)",
+  "protocol": "6 shuffled trials, known-A (real /a/) + known-B (real /i/) + X",
+  "result": "6/6 correct — per-trial all consistent (X=i答i ×3, X=a答a ×3)",
+  "verdict": "ZW-V1 PRODUCTION TIER PASS: the human ear discriminates /a/ from /i/ perfectly on the real-geometry chain at 385 Hz — the machine estimator's 'a=i merged' was purely the documented instrument blind spot (<2xF0 exclusion covers /i/'s identity band)",
+  "closure": "at the demonstrated register, the real-geometry chain carries FULL vowel contrast: /u/ machine-proven (both registers), /a-i/ human-proven 6/6"
  }
 }
