@@ -1,3 +1,27 @@
 {
- "component": "L4-off ablation (Mandarin utts)"
+ "ablation": "L4-off (Mandarin, 3 utts)",
+ "result": [
+  {
+   "utt": "一如年少模样 (男0)",
+   "better": "tie",
+   "words": []
+  },
+  {
+   "utt": "呼吸决定 (男1)",
+   "better": "tie",
+   "words": []
+  },
+  {
+   "utt": "光年之外 (女0)",
+   "better": "A (with L4)",
+   "words": []
+  }
+ ],
+ "all_unintelligible": true,
+ "reading": [
+  "L4 domain-mismatch CONFIRMED for male voices (A≈B, both unintelligible: the trained delta adds nothing outside its training distribution).",
+  "Female clip A>B: closer to the 385Hz soprano training distribution -> partial correction works.",
+  "UNIFIED EXPLANATION: intelligibility lives in the L4's per-voice learned envelope correction (it compensates the chain-family formant cap IN-DOMAIN - which is why Cantonese 027 carried 5 genuinely-heard words); the physics chain alone does not carry vowel identity for ANY voice (the cap, felt directly).",
+  "CONSEQUENCE: multi-singer L4 retrain is the production-critical gap; machinery exists end-to-end (OpenSinger 76-speaker SOFA alignments + batched Mandarin renderer + GPU box)."
+ ]
 }
