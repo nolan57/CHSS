@@ -1,0 +1,97 @@
+{
+ "gate": "D-A9 EXISTENTIAL GATE — FORMAL VERDICT DATA (final round, config: gain1.4 + smooth-3)",
+ "listener": "principal (self-administered, single listener)",
+ "instrument": "ddsp_vs_dss_listen_final.html — reference = real, A/B = DDSP vs DSS-final counterbalanced",
+ "date": "2026-10-01",
+ "trials": [
+  {
+   "trial": 1,
+   "clip": "1986-11_024",
+   "ddsp_slot": "A",
+   "sim": "A",
+   "nat": "A",
+   "nat_A": 5,
+   "nat_B": 3
+  },
+  {
+   "trial": 2,
+   "clip": "1986-11_026",
+   "ddsp_slot": "B",
+   "sim": "B",
+   "nat": "A",
+   "nat_A": 4,
+   "nat_B": 5
+  },
+  {
+   "trial": 3,
+   "clip": "1986-11_027",
+   "ddsp_slot": "A",
+   "sim": "A",
+   "nat": "A",
+   "nat_A": 5,
+   "nat_B": 4
+  }
+ ],
+ "summary": {
+  "similarity_wins": {
+   "ddsp": 3,
+   "dss": 0
+  },
+  "naturalness_wins": {
+   "ddsp": 3,
+   "dss": 0
+  },
+  "naturalness_ddsp_mean": 5.0,
+  "naturalness_dss_mean": 3.67,
+  "dss_per_clip": [
+   3,
+   4,
+   4
+  ],
+  "gap_to_ddsp": 1.33
+ },
+ "trajectory": {
+  "word_intelligibility": {
+   "path7_baseline": "0/6 identifiable, machine: all renders -> /a/",
+   "rounds_1_3": "'humming', 0 words",
+   "round_7_gaps_closed": "8 words partially recognizable",
+   "round_8_sweep": "13 cumulative words",
+   "final": "13 cumulative words (same chain, tuned articulation)"
+  },
+  "naturalness_dss": {
+   "rounds_2_3": 2.0,
+   "round_7": 3.33,
+   "final": 3.67
+  },
+  "ddsp_all_rounds": 5.0
+ },
+ "objective_final": {
+  "ddsp": {
+   "f0_r": 0.9575,
+   "mel_lsd_db": 6.62,
+   "mcd_db": 4.98
+  },
+  "dss_final": {
+   "f0_r": 0.919,
+   "f0_r_folded": 0.962,
+   "correct_octave": 0.986,
+   "mel_lsd_db": 31.4,
+   "mcd_db": 10.43
+  }
+ },
+ "honest_scope": [
+  "REGISTERED (principal-directed): numeric naturalness convergence does NOT mean the listening experience is near DDSP — the real perceptual gap remains LARGE; 3.67 vs 5 with 0/3 wins on both axes.",
+  "Single listener, n=3 clips, self-administered — instrument tier, not a panel MOS.",
+  "The articulation schedule constants are HAND-SET stand-ins (tuned by one sweep round); production parameter generation is registered as the follow-up (G1 compiled gestures / G2 learned planner / G3 per-utterance optimization, record S3k).",
+  "DDSP-SVC trained on 106 clips (~1/10 benchmark scale) — its side is also a modest-compute baseline.",
+  "Cumulative word pool is across repeated listenings of the same 3 clips (familiarity not controlled)."
+ ],
+ "d_a9_formal_ruling": {
+  "adoption_condition": "adopt a DDSP-SVC-class architecture ONLY IF DSS loses naturalness AND geometry stops constraining audio",
+  "naturalness_half": "LOST on every round (2,3,7,final): DDSP preferred on every clip on both axes",
+  "geometry_half": "HOLDS (F2 ordering end-to-end, folded F0 r 0.962, a44 in contract, R1: smoothed-KL == validated chain 5/6; the ENTIRE intelligibility gain came through the physics/control side)",
+  "automatic_trigger": "NOT MET — the gate does not force architecture adoption",
+  "standing_decision": "(b) adopt DDSP-class vs (c) DDSP-class neural-primary renderer WITH the DSS control plane — deferred to the principal; the demonstrated control-plane value (zero-sample word synthesis via phoneme combination; intelligibility from articulation physics) supports (c); the honest residual gap is the counter-argument",
+  "key_differentiator_demonstrated": "DSS sang 13 recognizable words with ZERO word-level training samples — the words came from phoneme combination through the articulation physics; DDSP-SVC cannot synthesize any word outside its source-audio features"
+ }
+}
