@@ -1,0 +1,57 @@
+{
+ "gate": "Articulation Intervention Gate v0 (contract 2)",
+ "arms": {
+  "k": {
+   "wav": "dA9_interv_ka.wav",
+   "peak": 1.0
+  },
+  "t": {
+   "wav": "dA9_interv_ta.wav",
+   "peak": 1.0
+  },
+  "p": {
+   "wav": "dA9_interv_pa.wav",
+   "peak": 1.0
+  },
+  "s": {
+   "wav": "dA9_interv_sa.wav",
+   "peak": 1.0
+  },
+  "f": {
+   "wav": "dA9_interv_fa.wav",
+   "peak": 0.999
+  },
+  "m": {
+   "wav": "dA9_interv_ma.wav",
+   "peak": 1.0
+  }
+ },
+ "audio": {
+  "k": "(28160,)",
+  "t": "(28160,)",
+  "p": "(28160,)",
+  "s": "(28160,)",
+  "f": "(28160,)",
+  "m": "(28160,)"
+ },
+ "signatures": {
+  "burst_flux_k": 3996.3,
+  "burst_flux_t": 3854.0,
+  "burst_flux_p": 4522.6,
+  "burst_centroids": {
+   "p": 3784,
+   "k": 4106,
+   "t": 4183
+  },
+  "place_ordering_labial<velar<alveolar*1.6": true,
+  "fric_centroid_s": 4325,
+  "s_centroid_ge_3500": true,
+  "fric_centroid_f": 6047,
+  "f_centroid_in_4500_6500": true,
+  "m_lowfreq_frac": 0.405,
+  "m_lowfreq_ge_0.35": true
+ },
+ "passed": 4,
+ "total": 4,
+ "verdict": "PASS — control plane causally reaches the final audio"
+}

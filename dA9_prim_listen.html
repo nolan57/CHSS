@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构件引擎 vs 调度表 — 普通话三条件</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.05rem;padding:.6rem 1.1rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+input{background:#222;color:#eee;border:1px solid #555;border-radius:6px;padding:.3rem}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+#done{color:#4caf50}
+</style>
+</head>
+<body>
+<h1>构件引擎首测 · 三条件</h1>
+<p class="hint">PRIM = Registry+轨迹引擎（每音素=构件规格，连续过渡轨迹）；OLD = 手写调度表（上一版）；R = 真实。每条回答：哪个更可辨 + 听出的词。参考词：一如年少模样="昨日担当昨日敢想"；呼吸决定="嗨怎么那么坏"；光年之外="感受停在我发端的指尖"。</p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const UTTS = [
+  {n: "0_一如年少模样_0", zh: "一如年少模样 (男0)", words: "昨日担当昨日敢想"},
+  {n: "1_呼吸决定_0", zh: "呼吸决定 (男1)", words: "嗨怎么那么坏"},
+  {n: "0_光年之外_0", zh: "光年之外 (女0)", words: "感受停在我发端的指尖"}
+];
+const answers = [];
+let cur = {};
+function finish() {
+  document.getElementById("app").innerHTML = "";
+  document.getElementById("done").style.display = "block";
+  const lines = answers.map(function (x) {
+    return x.utt + ": 更可辨=" + x.better + " 词=[" + (x.words || "") + "]";
+  });
+  document.getElementById("result").textContent = "RESULT\n" + lines.join("\n");
+}
+function commit() {
+  const w = document.getElementById("words");
+  cur.words = w ? w.value.trim() : "";
+  answers.push(cur);
+  cur = {};
+  if (answers.length === UTTS.length) { finish(); return; }
+  render(answers.length);
+}
+function render(idx) {
+  const u = UTTS[idx];
+  const p = "data_pipeline/dA9_opensinger/" + u.n;
+  const app = document.getElementById("app");
+  app.innerHTML =
+    '<div class="trial"><h2>' + u.zh + '</h2>'
+    + '<p class="hint">歌词: ' + u.words + '</p>'
+    + '<p><b>真实 R</b></p><audio controls src="' + p + '_real.wav"></audio>'
+    + '<p><b>PRIM 构件引擎</b></p><audio controls src="' + p + '_prim.wav"></audio>'
+    + '<p><b>OLD 调度表</b></p><audio controls src="' + p + '_final.wav"></audio>'
+    + '<p>哪个更可辨: <span id="btns"></span></p>'
+    + '<p class="hint">听出的词(能确定的): <input id="words" size="30"></p>'
+    + '<button id="go" class="ghost">提交本题</button></div>';
+  const btns = document.getElementById("btns");
+  ["PRIM", "OLD", "tie"].forEach(function (v) {
+    const b = document.createElement("button");
+    b.textContent = (v === "tie") ? "差不多/都差" : v;
+    b.onclick = function () { cur.better = v; };
+    btns.appendChild(b);
+  });
+  document.getElementById("go").onclick = function () {
+    if (!cur.better) { alert("先选哪个更可辨"); return; }
+    commit();
+  };
+}
+render(0);
+</script>
+</body>
+</html>

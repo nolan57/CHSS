@@ -1,0 +1,282 @@
+{
+ "component": "DSS phoneme primitive registry v0 (P0 minimal: 5 vowels + 6 stops + 3 nasals + 3 fricatives)",
+ "conventions": {
+  "place_bands": "44-seg tube, 0=glottis, 43=lip; labial [39,43], alveolar [31,36], velar [16,22]",
+  "areas": "cm^2; stop floor 0.3 (A16-B), fricative slit 0.5",
+  "durations": "seconds, articulatory minimums (G1: generated, not aligner-consumed)",
+  "events": "closure | burst | aspiration | frication | nasal_onset; gain relative to EVENT_GAIN 3e-4"
+ },
+ "vowels": {
+  "a": {
+   "openness": "max",
+   "pred_F1": [
+    650,
+    950
+   ],
+   "pred_F2": [
+    1050,
+    1350
+   ]
+  },
+  "i": {
+   "openness": "front_close",
+   "pred_F1": [
+    230,
+    350
+   ],
+   "pred_F2": [
+    1900,
+    2600
+   ]
+  },
+  "u": {
+   "openness": "back_close",
+   "pred_F1": [
+    250,
+    400
+   ],
+   "pred_F2": [
+    600,
+    1000
+   ]
+  },
+  "e": {
+   "openness": "mid",
+   "pred_F1": [
+    400,
+    600
+   ],
+   "pred_F2": [
+    1700,
+    2200
+   ]
+  },
+  "o": {
+   "openness": "mid_back",
+   "pred_F1": [
+    400,
+    600
+   ],
+   "pred_F2": [
+    800,
+    1200
+   ]
+  }
+ },
+ "onsets": {
+  "b": {
+   "class": "stop",
+   "place": "labial",
+   "place_band": [
+    39,
+    43
+   ],
+   "aspirated": false,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst"
+   ],
+   "pred_burst_centroid_hz": [
+    400,
+    1500
+   ]
+  },
+  "p": {
+   "class": "stop",
+   "place": "labial",
+   "place_band": [
+    39,
+    43
+   ],
+   "aspirated": true,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst",
+    "aspiration"
+   ]
+  },
+  "d": {
+   "class": "stop",
+   "place": "alveolar",
+   "place_band": [
+    31,
+    36
+   ],
+   "aspirated": false,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst"
+   ],
+   "pred_burst_centroid_hz": [
+    2500,
+    4500
+   ]
+  },
+  "t": {
+   "class": "stop",
+   "place": "alveolar",
+   "place_band": [
+    31,
+    36
+   ],
+   "aspirated": true,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst",
+    "aspiration"
+   ]
+  },
+  "g": {
+   "class": "stop",
+   "place": "velar",
+   "place_band": [
+    16,
+    22
+   ],
+   "aspirated": false,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst"
+   ],
+   "pred_burst_centroid_hz": [
+    1500,
+    2500
+   ]
+  },
+  "k": {
+   "class": "stop",
+   "place": "velar",
+   "place_band": [
+    16,
+    22
+   ],
+   "aspirated": true,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst",
+    "aspiration"
+   ]
+  },
+  "m": {
+   "class": "nasal",
+   "place": "labial",
+   "place_band": [
+    39,
+    43
+   ],
+   "voiced": true,
+   "min_dur": 0.04,
+   "events": [
+    "closure",
+    "nasal_onset"
+   ],
+   "pred_lowfreq_frac_min": 0.35
+  },
+  "n": {
+   "class": "nasal",
+   "place": "alveolar",
+   "place_band": [
+    31,
+    36
+   ],
+   "voiced": true,
+   "min_dur": 0.04,
+   "events": [
+    "closure",
+    "nasal_onset"
+   ]
+  },
+  "s": {
+   "class": "fricative",
+   "place_band": [
+    31,
+    36
+   ],
+   "slit_cm2": 0.5,
+   "voiced": false,
+   "min_dur": 0.055,
+   "events": [
+    "frication"
+   ],
+   "fric_gain": 1.0,
+   "pred_centroid_min_hz": 3500
+  },
+  "f": {
+   "class": "fricative",
+   "place_band": [
+    39,
+    43
+   ],
+   "slit_cm2": 0.5,
+   "voiced": false,
+   "min_dur": 0.055,
+   "events": [
+    "frication"
+   ],
+   "fric_gain": 0.7,
+   "pred_centroid_range_hz": [
+    4500,
+    6500
+   ]
+  },
+  "h": {
+   "class": "aspirate",
+   "open": true,
+   "voiced": false,
+   "min_dur": 0.05,
+   "events": [
+    "aspiration"
+   ],
+   "fric_gain": 0.4
+  }
+ },
+ "codas": {
+  "n": {
+   "nasal": true,
+   "place_band": [
+    31,
+    36
+   ],
+   "span_frac": 0.35
+  },
+  "ng": {
+   "nasal": true,
+   "place_band": [
+    16,
+    22
+   ],
+   "span_frac": 0.35
+  },
+  "i": {
+   "glide": true,
+   "span_frac": 0.35
+  },
+  "u": {
+   "glide": true,
+   "span_frac": 0.35
+  }
+ },
+ "medials": {
+  "i": {
+   "span_frac": 0.25
+  },
+  "u": {
+   "span_frac": 0.25
+  },
+  "v": {
+   "span_frac": 0.25
+  }
+ },
+ "coarticulation": {
+  "transition_window": "min(0.6*span_prev, 0.6*span_next, 0.08 s), centered at the phone boundary",
+  "trajectory": "piecewise-linear a44 through per-phone targets (CoreArtic, utterance-median f0)",
+  "constriction_overlay": "registry-driven, applied AFTER trajectory assembly"
+ },
+ "calibration_note": "f/m predictions were literature priors never measured through this chain; first gate run (dA9_intervention_out.json) measured f=6047 Hz, m_lowfreq=0.405 — registered as the v0 thresholds (first calibration, 2026-10-01)"
+}
