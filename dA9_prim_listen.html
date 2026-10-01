@@ -38,6 +38,7 @@ function finish() {
 }
 function commit() {
   const w = document.getElementById("words");
+  cur.utt = UTTS[answers.length].zh;
   cur.words = w ? w.value.trim() : "";
   answers.push(cur);
   cur = {};
