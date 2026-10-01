@@ -1,0 +1,76 @@
+{
+ "gate": "D-A9 perceptual round-7 — head-to-head after ALL technical gaps closed",
+ "listener": "principal (self-administered)",
+ "instrument": "ddsp_vs_dss_listen_v7.html — reference = real, A/B = DDSP vs DSS-v7 counterbalanced",
+ "date": "2026-10-01",
+ "trials": [
+  {
+   "trial": 1,
+   "clip": "1986-11_024",
+   "ddsp_slot": "A",
+   "sim": "A",
+   "nat": "A",
+   "nat_A": 5,
+   "nat_B": 3
+  },
+  {
+   "trial": 2,
+   "clip": "1986-11_026",
+   "ddsp_slot": "B",
+   "sim": "B",
+   "nat": "B",
+   "nat_A": 3,
+   "nat_B": 5
+  },
+  {
+   "trial": 3,
+   "clip": "1986-11_027",
+   "ddsp_slot": "A",
+   "sim": "A",
+   "nat": "A",
+   "nat_A": 5,
+   "nat_B": 4
+  }
+ ],
+ "summary": {
+  "similarity_wins": {
+   "ddsp": 3,
+   "dss": 0
+  },
+  "naturalness_wins": {
+   "ddsp": 3,
+   "dss": 0
+  },
+  "naturalness_ddsp": [
+   5,
+   5,
+   5
+  ],
+  "naturalness_dss": [
+   3,
+   3,
+   4
+  ],
+  "naturalness_dss_mean": 3.33,
+  "gap_to_ddsp": "1-2 points per clip (was 3 points in rounds 2-3)"
+ },
+ "principal_breakthrough_note": {
+  "quote": "震惊，3个项目居然能大概听出词（说、声、凝、在、的、你、心、碎）",
+  "reading": "WORD INTELLIGIBILITY first achieved: ~8 words partially recognizable across the 3 clips — from 0/6 'nothing identifiable' (path-7 baseline) and 'humming' (rounds 1-3). The articulation layer (4 consonant classes + rime nucleus/glide glides) + L4-v5 retrain crossed the intelligibility threshold.",
+  "trajectory": "DSS naturalness: 2/5 (rounds 2-3) -> 2/5 (round 3 capacity push, no change) -> 3/3/4 = 3.33/5 (round 7, gaps closed) — the gap to DDSP narrowed from 3.0 to 1.7 points, single clip 4 vs 5."
+ },
+ "objective_context": {
+  "ddsp": {
+   "f0_r": 0.9575,
+   "mel_lsd_db": 6.62,
+   "mcd_db": 4.98
+  },
+  "dss_v7": {
+   "f0_r": 0.895,
+   "f0_r_folded": 0.961,
+   "mel_lsd_db": 31.4,
+   "mcd_db": 10.4
+  }
+ },
+ "verdict": "MEASURED (round-7): DDSP still sweeps 3/3+3/3, but the DSS side crossed word intelligibility (8 words partially recognizable) and converged to 3.33/5 naturalness (gap 1.7 points, was 3.0). The technical-gap-closure arc is validated end-to-end; a parameter-sweep round could plausibly close further before the final verdict."
+}
