@@ -1,0 +1,34 @@
+{
+ "component": "D-A9 round-7 renders (all technical gaps closed: full articulation + Zbio-FiLM L4 retrained on articulation-integrated renders)",
+ "config": {
+  "schedule": "stops+affricates (closure/burst/aspiration) + nasals (velum A4 profile + voiced) + fricatives (s/f slit+event, h open+aspiration) + rime nucleus/glide",
+  "l4": "v5 UNetFiLM retrained on renders_v2 (articulation-integrated)",
+  "vocoder": "shared NSF-HiFiGAN"
+ },
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "constr": 118,
+   "nasal": 63,
+   "events": 48,
+   "mel_frames": 783,
+   "finite": true
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "constr": 182,
+   "nasal": 120,
+   "events": 37,
+   "mel_frames": 727,
+   "finite": true
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "constr": 202,
+   "nasal": 113,
+   "events": 68,
+   "mel_frames": 939,
+   "finite": true
+  }
+ }
+}
