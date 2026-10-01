@@ -1,0 +1,39 @@
+{
+ "component": "D-A9 FINAL renders (gain_scale 1.4 + smooth-3, principal round-8 verdict)",
+ "config": {
+  "dur_scale": 1.0,
+  "gain_scale": 1.4,
+  "fric_slit_cm2": 0.5,
+  "velum_ramp_f": 4,
+  "glide_split": 0.65
+ },
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "constr": 118,
+   "nasal": 63,
+   "events": 48,
+   "mel_frames": 783,
+   "smooth_k": 3,
+   "finite": true
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "constr": 182,
+   "nasal": 120,
+   "events": 37,
+   "mel_frames": 727,
+   "smooth_k": 3,
+   "finite": true
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "constr": 202,
+   "nasal": 113,
+   "events": 68,
+   "mel_frames": 939,
+   "smooth_k": 3,
+   "finite": true
+  }
+ }
+}

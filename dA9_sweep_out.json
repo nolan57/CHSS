@@ -240,5 +240,64 @@
    "artic_mcd_db_mean": 10.51
   }
  ],
- "note": "artic-frame MCD is the sweep's screening metric; the final arbiter is the principal's intelligibility listening on the top variants"
+ "note": "artic-frame MCD is the sweep's screening metric; the final arbiter is the principal's intelligibility listening on the top variants",
+ "principal_intelligibility_listening": {
+  "date": "2026-10-01",
+  "instrument": "ddsp_sweep_listen.html (4 variants per clip + real reference)",
+  "trials": [
+   {
+    "clip": "1986-11_024",
+    "best": "none",
+    "second": "none",
+    "words": [
+     "声"
+    ]
+   },
+   {
+    "clip": "1986-11_026",
+    "best": "none",
+    "second": "none",
+    "words": [
+     "在",
+     "的",
+     "泪",
+     "你"
+    ]
+   },
+   {
+    "clip": "1986-11_027",
+    "best": "丙(gain1.4)",
+    "second": "丁(smooth3)",
+    "words": [
+     "不",
+     "知",
+     "你",
+     "是",
+     "你",
+     "心",
+     "里"
+    ]
+   }
+  ],
+  "cumulative_word_pool": [
+   "说",
+   "声",
+   "凝",
+   "在",
+   "的",
+   "你",
+   "心",
+   "碎",
+   "泪",
+   "不",
+   "知",
+   "是",
+   "里"
+  ],
+  "findings": [
+   "027 (dense stops) shows a gain1.4 preference; 024/026 variants indistinguishable (fewer/denser-stop differences below noticeability)",
+   "the cumulative recognizable word pool grew to 13 — intelligibility is climbing with articulation strength on stop-dense clips"
+  ],
+  "verdict": "FINAL CONFIGURATION = base + gain_scale 1.4 (variant 丙), L4 smooth 3; supported by 027 preference and the word-pool trend; 024/026 abstained"
+ }
 }
