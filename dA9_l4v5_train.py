@@ -111,7 +111,7 @@ class UNetFiLM(nn.Module):
         gamma = gb[..., :192].transpose(1, 2)  # [B,192,T]
         beta = gb[..., 192:].transpose(1, 2)   # [B,192,T]
         m = m * (1.0 + gamma[:, :, None, :]) + beta[:, :, None, :]
-        g3 = self.u3(m)
+        g3 = self.u3(m)[:, :, :h3.shape[2], :h3.shape[3]]
         g2 = self.c3(torch.cat([g3, h3], 1))
         g2 = self.u2(g2)
         g1 = self.c2(torch.cat([g2, h2], 1))

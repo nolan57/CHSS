@@ -330,7 +330,7 @@ def vocode(y16, f0, ctrl, vae, ad, model):
     return a / max(1e-9, np.abs(a).max()) * 0.8
 
 
-def render(core, mean_emb, vae, ad, wg, ph, dur, f0, ctrl):
+def render(core, mean_emb, vae, ad, wg, ph, dur, f0, ctrl, return_a44=False):
     T = len(f0)
     pid, glot, velum, evg, node, constr = mandarin_schedule(ph, dur, T)
     phn = np.zeros((T, len(VOCAB)), dtype=np.float32)
@@ -405,7 +405,10 @@ def render(core, mean_emb, vae, ad, wg, ph, dur, f0, ctrl):
             align_corners=False).squeeze(1).detach().numpy()
         for j2, t in enumerate(idxs):
             p16f[t] = p16[j2]
-    return np.concatenate(p16f)[:T * n16f]
+    y = np.concatenate(p16f)[:T * n16f]
+    if return_a44:
+        return y, a44
+    return y
 
 
 def main():

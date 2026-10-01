@@ -1,0 +1,44 @@
+{
+ "gate": "ZW-V1 — GEOMETRY-SOURCE SUBSTITUTION (real-geometry library targets, R0 KL backend, L4-v6)",
+ "formants": {
+  "i": [
+   312,
+   604
+  ],
+  "a": [
+   312,
+   713
+  ],
+  "u": [
+   604,
+   834
+  ]
+ },
+ "library_measured_F1F2": {
+  "i": [
+   490,
+   1593
+  ],
+  "a": [
+   645,
+   1494
+  ],
+  "u": [
+   462,
+   1305
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "PARTIAL/FAIL — see directions",
+ "analysis": {
+  "result": "PARTIAL — /u/ now differentiates strongly (604/834, F1 moved +290 Hz from the 312 cluster) but /a/ and /i/ remain merged at 312",
+  "library_measured_spread": "real-audio formants for these finals: i 490/1593, a 645/1494, u 462/1305 — the LIBRARY geometries DO differ measurably in real audio (i-vs-a F1 gap 155 Hz, a-vs-u F1 gap 183 Hz)",
+  "reading": [
+   "Geometry-source substitution PARTIALLY works: /u/ (most distinct articulation, rounded+back+close) breaks out of the cluster; /a/ vs /i/ (both unrounded, mid-to-open) still collapse in the KL render.",
+   "The 312 Hz peak = the lattice/closure resonance dominating the male-register envelope (same DEF-01 comb), masking the mid-frequency vowel distinctions.",
+   "FDTD R1 probe on CoreArtic targets also showed small spread (50 Hz F1) — consistent: at 120 Hz carrier the 1-D family expresses only LARGE articulatory differences (u-vs-a) but not mid-range ones (a-vs-i)."
+  ],
+  "implication": "the vowel-platform compression is a register+family interaction: real-geometry targets recover the EXTREME vowel (/u/) but the mid-vowel platform needs either (a) a higher carrier for arbitration (385 Hz soprano — the register where Cantonese 027 was intelligible), or (b) the neural renderer path (R2) trained on per-utterance pairs."
+ }
+}
