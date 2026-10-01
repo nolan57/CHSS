@@ -10,5 +10,41 @@
   "1986-11_027": {
    "finite": true
   }
+ },
+ "principal_listening": {
+  "result": [
+   {
+    "clip": "1986-11_024",
+    "better": "tie",
+    "words": [
+     "声"
+    ]
+   },
+   {
+    "clip": "1986-11_026",
+    "better": "tie",
+    "words": [
+     "你"
+    ]
+   },
+   {
+    "clip": "1986-11_027",
+    "better": "OLD",
+    "words": [
+     "不",
+     "要",
+     "知",
+     "是",
+     "你",
+     "心"
+    ]
+   }
+  ],
+  "benchmark": "027 five genuinely-heard words NOT preserved on G1 — OLD more intelligible on the dense clip",
+  "root_cause_hypothesis": [
+   "G1's trajectory engine blends vowel↔stop targets through transition windows: the nucleus no longer holds its geometry solid (OLD mapped the vowel geometry onto ALL syllable frames including onset/coda frames = full vowel-platform continuity).",
+   "G1 gates more spans voiceless (checked codas + stop closures + affricate tails) — more fragmentation of the voiced flow than OLD's fully-sung-through approach."
+  ],
+  "decision": "OLD (hand schedule, 13-word chain) remains the production reference chain; G1 v0 registered as first-class negative result with identified levers: (1) nucleus-hold guarantee (no transition window may intrude into the rime's central span), (2) checked-coda gate duration tuning, (3) vowel-platform continuity during onset transitions."
  }
 }
