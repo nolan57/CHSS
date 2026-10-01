@@ -1,15 +1,10 @@
 {
- "component": "OpenSinger utts re-rendered with MULTI-SINGER L4-v6 (58 spk, holdout 6 unseen spk: 12.72->4.75)",
- "z": "frozen-VAE mu only (matches v6 training)",
- "utts": {
-  "0_一如年少模样_0": {
-   "finite": true
-  },
-  "1_呼吸决定_0": {
-   "finite": true
-  },
-  "0_光年之外_0": {
-   "finite": true
-  }
- }
+ "ablation": "multi-singer L4-v6 vs OLD single-singer (Mandarin, 3 utts)",
+ "result": "all three clips: tie (V6 = OLD), zero words on all",
+ "interpretation": [
+  "Multi-singer generalization FAILED at this scale: 58 utts / ~58 speakers = ~1 utterance per speaker — the z-conditioning cannot learn a speaker->envelope-correction mapping from one example each (registered production refinement: multi-utt-per-speaker design, e.g. 10 spk x 6 utts).",
+  "The coherent final picture across all probes: intelligibility is carried by PER-VOICE learned envelope correction (L4 compensating the chain-family formant cap in-domain). Cantonese 027 + in-domain L4 = 5 words genuinely heard; any cross-voice condition = unintelligible; physics chain alone = unintelligible for every voice.",
+  "This mirrors SVC practice: DDSP-SVC also trains per voice. The difference: DDSP's encoder carries phonetic content from source audio; DSS must LEARN the formant mapping per voice because its chain cannot express it (P-c 7.59 dB cap)."
+ ],
+ "d_a9_consequence": "the honest capability statement for the final package: DSS + per-voice paired data (~106 clips) = word-level intelligibility (13 words, 3.67/5); cross-voice zero-shot intelligibility = OPEN (production item, requires multi-utt-per-speaker completion training). The control plane's zero-sample WORD generation is demonstrated only within the per-voice-completed chain."
 }
