@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>ABX — /a/ vs /i/ @385 Hz (生产级门)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.1rem;padding:.7rem 1.4rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+#prog{color:#888}
+#done{color:#4caf50}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>ABX · /a/ vs /i/ · 385 Hz 真实几何链</h1>
+<p class="hint">共 6 题。每题顺序随机：X 是 <b>/a/</b>（"啊"，开口大）或 <b>/i/</b>（"衣"，闭口扁）。参照 A=已知的 /a/、B=已知的 /i/。凭听感判断 X 是哪个。<b>不确定也要选</b>（数据同样有效）。页面音频为同一真实几何链、385 Hz 载体、仅元音目标不同。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const trials = [
+  {x: "a"}, {x: "i"}, {x: "a"}, {x: "i"}, {x: "a"}, {x: "i"}
+];
+// shuffle
+for (let i = trials.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [trials[i], trials[j]] = [trials[j], trials[i]];
+}
+let idx = 0;
+const answers = [];
+function render() {
+  if (idx >= trials.length) {
+    document.getElementById("app").innerHTML = "";
+    document.getElementById("done").style.display = "block";
+    const n_ok = answers.filter(a => a.correct).length;
+    const per = answers.map(a => (a.t + 1) + ": X=" + a.x + " 答=" + a.ans +
+      " " + (a.correct ? "对" : "错")).join("\n");
+    document.getElementById("result").textContent =
+      "RESULT\n正确 " + n_ok + "/" + trials.length + "\n" + per;
+    return;
+  }
+  const t = trials[idx];
+  document.getElementById("prog").textContent =
+    "第 " + (idx + 1) + " / " + trials.length + " 题";
+  document.getElementById("app").innerHTML =
+    '<div class="trial">'
+    + '<p><b>A = 已知 /a/</b>（啊）</p><audio controls src="dA9_sop_a.wav"></audio>'
+    + '<p><b>B = 已知 /i/</b>（衣）</p><audio controls src="dA9_sop_i.wav"></audio>'
+    + '<p><b>X = ？</b></p><audio controls src="dA9_sop_' + t.x + '.wav"></audio>'
+    + '<p>X 是: <button onclick="pick(\'a\')">/a/</button>'
+    + '<button onclick="pick(\'i\')">/i/</button></p>'
+    + '</div>';
+}
+function pick(ans) {
+  answers.push({t: idx + 1, x: trials[idx].x, ans: ans,
+                correct: ans === trials[idx].x});
+  idx += 1;
+  render();
+}
+render();
+</script>
+</body>
+</html>
