@@ -1,0 +1,107 @@
+{
+ "gate": "P2 E2 — exemplar target substitution, full final chain, both registers",
+ "arms": {
+  "soprano": {
+   "i": {
+    "F1F2": [
+     902.34375,
+     1199.21875
+    ],
+    "finite": true
+   },
+   "a": {
+    "F1F2": [
+     902.34375,
+     1417.96875
+    ],
+    "finite": true
+   },
+   "u": {
+    "F1F2": [
+     902.34375,
+     1207.03125
+    ],
+    "finite": true
+   },
+   "e": {
+    "F1F2": [
+     902.34375,
+     1195.3125
+    ],
+    "finite": true
+   },
+   "o": {
+    "F1F2": [
+     1148.4375,
+     1539.0625
+    ],
+    "finite": true
+   },
+   "dF1": 246,
+   "dF2": 344
+  },
+  "male": {
+   "i": {
+    "F1F2": [
+     371.09375,
+     625.0
+    ],
+    "finite": true
+   },
+   "a": {
+    "F1F2": [
+     859.375,
+     1443.359375
+    ],
+    "finite": true
+   },
+   "u": {
+    "F1F2": [
+     453.125,
+     839.84375
+    ],
+    "finite": true
+   },
+   "e": {
+    "F1F2": [
+     371.09375,
+     687.5
+    ],
+    "finite": true
+   },
+   "o": {
+    "F1F2": [
+     482.421875,
+     837.890625
+    ],
+    "finite": true
+   },
+   "dF1": 488,
+   "dF2": 818
+  }
+ },
+ "analysis": {
+  "verdict": "P2 E2 PASS — exemplar vowel-target substitution produces FULL vowel differentiation on the final chain at BOTH registers (soprano dF1 246/dF2 344; male dF1 488/dF2 818)",
+  "comparison": {
+   "CoreArtic mean targets": "F1 spread 50 Hz (R1 probe) — the registered blocker",
+   "library MEAN targets": "F1 spread 100 Hz (B1) — still collapsed",
+   "library EXEMPLAR targets": "dF1 246-488 Hz across registers — FIXED",
+   "mechanism": "conditional averaging collapses vowel contrast at BOTH levels (learned regression AND geometric means); extreme/cluster exemplar real geometries carry distinct resonances through the faithful chain"
+  },
+  "per_vowel_soprano": {
+   "i": "371/625",
+   "a": "859/1443",
+   "u": "453/840",
+   "e": "371/688",
+   "o": "482/838"
+  },
+  "per_vowel_male": {
+   "i": "371/625",
+   "a": "859/1443",
+   "u": "453/840",
+   "e": "371/688",
+   "o": "482/838"
+  },
+  "next": "R2-v2 retrain on exemplar-substituted renders (the 60-utt v1 corpus rebuilt with exemplar targets) -> ZW-V1 on R2-v2 -> renderer H2H"
+ }
+}

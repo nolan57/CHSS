@@ -102,14 +102,25 @@ class UNetFiLM(nn.Module):
         nn.init.zeros_(self.out.weight)
         nn.init.zeros_(self.out.bias)
 
-    def forward(self, x, z):                  # x [B,2,128,T], z [B,32,T]
+    def forward(self, x, z):                  # x [B,2,128,T]; z [B,32,Tz] or [B,Tz,32]
+        import torch.nn.functional as UF
         h1 = self.d1(self.inp(x))
         h2 = self.d2(self.p1(h1))
         h3 = self.d3(self.p2(h2))
         m = self.mid(self.p3(h3))             # [B,192,16,T]
-        gb = self.film(z.transpose(1, 2))     # [B,T,32] -> [B,T,384]
-        gamma = gb[..., :192].transpose(1, 2)  # [B,192,T]
-        beta = gb[..., 192:].transpose(1, 2)   # [B,192,T]
+        if z.dim() == 3 and z.shape[1] == 32:
+            gb = self.film(z.transpose(1, 2))     # [B,Tz,32]
+        else:
+            gb = self.film(z)
+        half = gb.shape[-1] // 2
+        gamma = gb[..., :half]                    # [B,Tz,256]
+        beta = gb[..., half:]
+        gamma4 = gamma.transpose(1, 2)[:, :, None, :]    # [B,256,1,Tz]
+        beta4 = beta.transpose(1, 2)[:, :, None, :]
+        gamma = UF.interpolate(gamma4, size=(1, m.shape[3]),
+                               mode='nearest')[:, :, 0, :]
+        beta = UF.interpolate(beta4, size=(1, m.shape[3]),
+                              mode='nearest')[:, :, 0, :]
         m = m * (1.0 + gamma[:, :, None, :]) + beta[:, :, None, :]
         g3 = self.u3(m)[:, :, :h3.shape[2], :h3.shape[3]]
         g2 = self.c3(torch.cat([g3, h3], 1))

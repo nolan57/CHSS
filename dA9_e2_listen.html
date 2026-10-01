@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>P2 E2 — 五元音可辨度听测（双音域）</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.1rem;padding:.6rem 1.2rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+#prog{color:#888}
+#done{color:#4caf50}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>P2 E2 · 五元音听辨（exemplar 目标替换链）</h1>
+<p class="hint">共 10 题：每题播放一段 385 Hz 或 120 Hz 载体的渲染元音，请选出你听到的是哪个韵母（a 啊 / i 衣 / u 乌 / e 呃 / o 喔）。不确定也要选。元音目标来自真实几何 exemplar（非均值）。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const V = ["a", "i", "u", "e", "o"];
+const REG = ["soprano", "male"];
+const trials = [];
+for (const r of REG) for (const v of V) trials.push({v: v, r: r});
+for (let i = trials.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [trials[i], trials[j]] = [trials[j], trials[i]];
+}
+let idx = 0;
+const answers = [];
+function render() {
+  if (idx >= trials.length) {
+    document.getElementById("app").innerHTML = "";
+    document.getElementById("done").style.display = "block";
+    const per = {};
+    answers.forEach(a => { per[a.r] = per[a.r] || [0, 0];
+      per[a.r][0] += a.correct ? 1 : 0; per[a.r][1] += 1; });
+    const summary = Object.keys(per).map(
+      r => r + " " + per[r][0] + "/" + per[r][1]).join(" | ");
+    const lines = answers.map((a, k) =>
+      (k + 1) + ": [" + a.r + "] 真=" + a.v + " 答=" + a.ans +
+      (a.correct ? " ✓" : " ✗"));
+    document.getElementById("result").textContent =
+      "RESULT\n分音域: " + summary + "\n" + lines.join("\n");
+    return;
+  }
+  const t = trials[idx];
+  document.getElementById("prog").textContent =
+    "第 " + (idx + 1) + " / " + trials.length + " 题 (" + t.r + ")";
+  document.getElementById("app").innerHTML =
+    '<div class="trial">'
+    + '<p class="hint">载体: ' + (t.r === "soprano" ? "385 Hz 女声域"
+      : "120 Hz 男声域") + '</p>'
+    + '<audio controls src="dA9_e2_' + t.v + '_' + t.r + '.wav"></audio>'
+    + '<p>听到的是: </p>'
+    + V.map(v => '<button onclick="pick(\'' + v + '\')">'
+      + ({a: "a 啊", i: "i 衣", u: "u 乌", e: "e 呃", o: "o 喔"}[v])
+      + '</button>').join("")
+    + '</div>';
+}
+function pick(ans) {
+  answers.push({v: trials[idx].v, r: trials[idx].r, ans: ans,
+                correct: ans === trials[idx].v});
+  idx += 1;
+  render();
+}
+render();
+</script>
+</body>
+</html>
