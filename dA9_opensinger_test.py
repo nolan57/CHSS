@@ -119,10 +119,27 @@ def mandarin_schedule(ph, dur, T):
             j += 1
         toks, ds = ph[i:j], dur[i:j]
         a, b = t, t + sum(ds)
+        # onset minimum duration: the pinyin aligner gives onsets ~10 ms
+        # (1 frame) — crush the closure/burst machinery. Enforce an
+        # articulatory minimum by borrowing from the final's span
+        # (G1 parameter-generation, first concrete instance).
+        fin_span = ds[-1]
+        MIN_ONSET = {"stop": 0.045, "fric": 0.055, "nasal": 0.040}
         tt = a
         for tok, d in zip(toks, ds):
             ta, tb = tt, tt + d
             tt = tb
+            is_stop = tok in M_STOP or tok in M_AFFR
+            is_fric = tok in M_FRIC
+            is_nas = tok in M_NASAL
+            if (is_stop or is_fric or is_nas) and len(toks) > 1:
+                need = MIN_ONSET["stop"] if is_stop else                     (MIN_ONSET["fric"] if is_fric else MIN_ONSET["nasal"])
+                cur = tb - ta
+                if cur < need:
+                    borrow = min(need - cur, fin_span * 0.5)
+                    tb = tb + borrow          # expand into the final
+                    if is_stop:
+                        ta = ta - (need - borrow - cur) * 0.5                             if (need - borrow) > cur else ta
             ia2, ib2 = fo(ta, tb)
             if tok in M_STOP or tok in M_AFFR:
                 pl, asp = M_STOP.get(tok) or M_AFFR[tok]
