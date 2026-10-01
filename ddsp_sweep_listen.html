@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Round-8 参数扫 — 哪个变体的词最可辨</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.05rem;padding:.6rem 1.1rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+#prog{color:#888}
+#done{color:#4caf50}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+input{background:#222;color:#eee;border:1px solid #555;border-radius:6px;padding:.3rem}
+</style>
+</head>
+<body>
+<h1>Round-8 参数扫 · 可辨度选优</h1>
+<p>每题 4 个<b>变体</b>（参数不同的 DSS 渲染）+ <b>参考</b>（真实录音，只作对照）。请挑出<b>词最容易听清</b>的变体，第二清晰的也选一下。</p>
+<p class="hint">变体差异：甲=当前默认；乙=辅音时长×1.25；丙=爆破/擦音增益×1.4；丁=补全锐化(平滑3帧)。若都不行选"都差"。</p>
+<p id="prog"></p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const CLIPS = ["1986-11_024", "1986-11_026", "1986-11_027"];
+const VAR = {"甲": "base", "乙": "dur1.25", "丙": "gain1.4", "丁": "smooth3"};
+const trials = CLIPS.map(function (c) { return { clip: c }; });
+let i = 0;
+const answers = [];
+let cur = {};
+function render() {
+  if (i >= trials.length) {
+    document.getElementById("app").innerHTML = "";
+    document.getElementById("done").style.display = "block";
+    const lines = answers.map(function (a) {
+      return a.clip + ": 最清晰=" + a.best + " 次=" + a.second
+        + (a.words ? " 词=[" + a.words + "]" : "");
+    });
+    document.getElementById("result").textContent =
+      "RESULT\n" + lines.join("\n");
+    return;
+  }
+  const t = trials[i];
+  document.getElementById("prog").textContent =
+    "第 " + (i + 1) + " / " + trials.length + " 题";
+  let html = '<div class="trial"><p><b>参考(真实)</b></p>'
+    + '<audio controls src="real_ref_' + t.clip + '.wav"></audio>';
+  for (const lbl of Object.keys(VAR)) {
+    const v = VAR[lbl];
+    html += '<p><b>' + lbl + '</b> (' + v + ')</p>'
+      + '<audio controls src="dA9_sweep/' + v + '/' + t.clip + '.wav"></audio>';
+  }
+  html += '<p>词最清晰: '
+    + '<button onclick="pick(0, \'甲\')">甲</button>'
+    + '<button onclick="pick(0, \'乙\')">乙</button>'
+    + '<button onclick="pick(0, \'丙\')">丙</button>'
+    + '<button onclick="pick(0, \'丁\')">丁</button>'
+    + '<button class="ghost" onclick="pick(0, \'none\')">都差</button></p>';
+  html += '<p>第二: '
+    + '<button onclick="pick(1, \'甲\')">甲</button>'
+    + '<button onclick="pick(1, \'乙\')">乙</button>'
+    + '<button onclick="pick(1, \'丙\')">丙</button>'
+    + '<button onclick="pick(1, \'丁\')">丁</button>'
+    + '<button class="ghost" onclick="pick(1, \'none\')">无</button></p>';
+  html += '<p class="hint">可选: 新听清了哪些词? '
+    + '<input id="words" size="30" placeholder="例如: 心,在,你"></p></div>';
+  document.getElementById("app").innerHTML = html;
+}
+function pick(stage, val) {
+  if (stage === 0) { cur.best = val; } else { cur.second = val; }
+  if (cur.best && cur.second) {
+    cur.clip = trials[i].clip;
+    const w = document.getElementById("words");
+    cur.words = w ? w.value.trim() : "";
+    answers.push(cur);
+    cur = {};
+    i += 1;
+    render();
+  }
+}
+render();
+</script>
+</body>
+</html>

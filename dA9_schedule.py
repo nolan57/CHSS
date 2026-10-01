@@ -40,9 +40,16 @@ ONSET_MAP = {"p": "p", "pʰ": "p", "t": "t", "tʰ": "t", "k": "k",
              "kʰ": "k", "kʷ": "k", "kʷʰ": "k", "ts": "z", "tsʰ": "c",
              "m": "m", "n": "n", "s": "s", "f": "f", "h": "h"}
 VELUM_IDX = 22
+# --- sweep-able articulation parameters (defaults = round-7 values) ---
+PARAMS = {
+    "dur_scale": 1.0,       # consonant span scale around its center
+    "gain_scale": 1.0,      # burst/frication event gain scale
+    "fric_slit_cm2": 0.5,   # fricative slit area
+    "velum_ramp_f": 4,      # velum open ramp frames (~10 ms each)
+    "glide_split": 0.65,    # rime nucleus/glide split point
+}
 VELUM_RAMP_F = 4
 STOP_FLOOR = 0.3e-4       # m^2 (A16-B floor = closure)
-FRIC_SLIT = 0.5e-4        # narrow slit for frication
 DIPHTHONG = {
     "aai": ("a", "i"), "aau": ("a", "u"), "ai": ("a", "i"),
     "au": ("a", "u"), "ei": ("e", "i"), "ou": ("o", "u"),
@@ -97,7 +104,7 @@ def build_schedule(csv_path, clip, T):
         rn = b - r_start
         if jyut in DIPHTHONG and rn > 0.12:
             nuc, gli = DIPHTHONG[jyut]
-            cut = r_start + 0.65 * rn
+            cut = r_start + PARAMS["glide_split"] * rn
             ia1, ib1 = frames_of(r_start, cut, T)
             ia2, ib2 = frames_of(cut, b, T)
             if ib1 > ia1:
@@ -114,6 +121,10 @@ def build_schedule(csv_path, clip, T):
         for tok, d in zip(toks, ds):
             ta, tb = tt, tt + d
             tt = tb
+            if tok in STOPS or tok in NASALS or tok in FRICATIVES:
+                c = (ta + tb) / 2.0
+                ta = c - (c - ta) * PARAMS["dur_scale"]
+                tb = c + (tb - c) * PARAMS["dur_scale"]
             ia2, ib2 = frames_of(ta, tb, T)
             is_stop = tok in STOPS
             is_nasal = tok in NASALS
@@ -128,29 +139,32 @@ def build_schedule(csv_path, clip, T):
                     constr[k] = (lo, hi, STOP_FLOOR)
             elif tok in PLACE_FRIC:
                 lo, hi = PLACE_FRIC[tok]
+                slit = PARAMS["fric_slit_cm2"] * 1e-4
                 for k in range(ia2, ib2):
-                    constr[k] = (lo, hi, FRIC_SLIT)
+                    constr[k] = (lo, hi, slit)
             if ONSET_MAP.get(tok) and ib2 > ia2:
                 pid[ia2:ib2] = VOCAB.index(ONSET_MAP[tok])
             if is_nasal:
                 for k in range(ia2, ib2):
-                    ramp = min(1.0, (k - ia2 + 1) / VELUM_RAMP_F)
+                    ramp = min(1.0, (k - ia2 + 1)
+                               / PARAMS["velum_ramp_f"])
                     velum[k] = max(velum[k], ramp)
                 continue
             if is_fric:
                 for k in range(ia2, ib2):
                     glot[k] = 0.0
-                    evg[k] = FRIC_GAIN[tok]
+                    evg[k] = FRIC_GAIN[tok] * PARAMS["gain_scale"]
                     node[k] = NODE_OF[tok]
                 continue
             # stop: release burst + aspiration/frication through the
             # same constriction
             rb2 = min(ib2 - 1, T - 1)
-            evg[rb2] = 1.0
+            evg[rb2] = PARAMS["gain_scale"]
             node[rb2] = NODE_OF[tok[0]]
             n_rel = int(round(0.03 * 100)) if tok in ASPIRATED else \
                 (int(round(0.06 * 100)) if tok in AFFRICATES else 0)
-            g = 0.4 if tok in ASPIRATED else 0.5
+            g = (0.4 if tok in ASPIRATED else 0.5) \
+                * PARAMS["gain_scale"]
             for k in range(1, n_rel + 1):
                 if rb2 + k < T:
                     evg[rb2 + k] = g

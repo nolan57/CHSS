@@ -1,0 +1,244 @@
+{
+ "gate": "round-8 parameter sweep (menu b)",
+ "honesty": "REGISTERED: the round-7 numeric naturalness convergence (2/5 -> 3.33/5) does NOT mean the listening experience is near DDSP — the real gap remains large; the sweep tunes the hand-set schedule constants, and the architectural question of how such parameters should be GENERATED (compiled gestures vs learned planner vs per-utterance optimization) is registered as the production follow-up",
+ "variants": {
+  "base": {
+   "params": {},
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\base\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\base\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\base\\1986-11_027.wav"
+   },
+   "render_s": 28.3,
+   "metrics": {
+    "variant": "base",
+    "mcd_db_mean": 10.43,
+    "artic_mcd_db_mean": 10.47
+   }
+  },
+  "dur0.8": {
+   "params": {
+    "dur_scale": 0.8
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur0.8\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur0.8\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur0.8\\1986-11_027.wav"
+   },
+   "render_s": 14.8,
+   "metrics": {
+    "variant": "dur0.8",
+    "mcd_db_mean": 10.42,
+    "artic_mcd_db_mean": 10.45
+   }
+  },
+  "dur1.25": {
+   "params": {
+    "dur_scale": 1.25
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur1.25\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur1.25\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\dur1.25\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "dur1.25",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.51
+   }
+  },
+  "gain0.7": {
+   "params": {
+    "gain_scale": 0.7
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain0.7\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain0.7\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain0.7\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "gain0.7",
+    "mcd_db_mean": 10.42,
+    "artic_mcd_db_mean": 10.55
+   }
+  },
+  "gain1.4": {
+   "params": {
+    "gain_scale": 1.4
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain1.4\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain1.4\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\gain1.4\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "gain1.4",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.51
+   }
+  },
+  "slit0.4": {
+   "params": {
+    "fric_slit_cm2": 0.4
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.4\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.4\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.4\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "slit0.4",
+    "mcd_db_mean": 10.4,
+    "artic_mcd_db_mean": 10.49
+   }
+  },
+  "slit0.7": {
+   "params": {
+    "fric_slit_cm2": 0.7
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.7\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.7\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\slit0.7\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "slit0.7",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  },
+  "velum2": {
+   "params": {
+    "velum_ramp_f": 2
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum2\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum2\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum2\\1986-11_027.wav"
+   },
+   "render_s": 13.6,
+   "metrics": {
+    "variant": "velum2",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.52
+   }
+  },
+  "velum8": {
+   "params": {
+    "velum_ramp_f": 8
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum8\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum8\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\velum8\\1986-11_027.wav"
+   },
+   "render_s": 16.1,
+   "metrics": {
+    "variant": "velum8",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  },
+  "glide55": {
+   "params": {
+    "glide_split": 0.55
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide55\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide55\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide55\\1986-11_027.wav"
+   },
+   "render_s": 13.8,
+   "metrics": {
+    "variant": "glide55",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  },
+  "glide75": {
+   "params": {
+    "glide_split": 0.75
+   },
+   "smooth_k": 5,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide75\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide75\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\glide75\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "glide75",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  },
+  "smooth3": {
+   "params": {},
+   "smooth_k": 3,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth3\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth3\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth3\\1986-11_027.wav"
+   },
+   "render_s": 13.5,
+   "metrics": {
+    "variant": "smooth3",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  },
+  "smooth7": {
+   "params": {},
+   "smooth_k": 7,
+   "clips": {
+    "1986-11_024": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth7\\1986-11_024.wav",
+    "1986-11_026": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth7\\1986-11_026.wav",
+    "1986-11_027": "D:\\Docs\\SS\\DSS_project\\dA9_sweep\\smooth7\\1986-11_027.wav"
+   },
+   "render_s": 13.6,
+   "metrics": {
+    "variant": "smooth7",
+    "mcd_db_mean": 10.41,
+    "artic_mcd_db_mean": 10.54
+   }
+  }
+ },
+ "ranking_by_artic_mcd": [
+  {
+   "variant": "dur0.8",
+   "mcd_db_mean": 10.42,
+   "artic_mcd_db_mean": 10.45
+  },
+  {
+   "variant": "base",
+   "mcd_db_mean": 10.43,
+   "artic_mcd_db_mean": 10.47
+  },
+  {
+   "variant": "slit0.4",
+   "mcd_db_mean": 10.4,
+   "artic_mcd_db_mean": 10.49
+  },
+  {
+   "variant": "dur1.25",
+   "mcd_db_mean": 10.41,
+   "artic_mcd_db_mean": 10.51
+  }
+ ],
+ "note": "artic-frame MCD is the sweep's screening metric; the final arbiter is the principal's intelligibility listening on the top variants"
+}
