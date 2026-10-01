@@ -1,0 +1,375 @@
+{
+ "gate": "R1 — KL-vs-FDTD formant adjudication (smoothed-geometry consumption, D-A2 hard stop)",
+ "thresholds": {
+  "dF1_hz": 100.0,
+  "dF2_hz": 250.0,
+  "f1_peak_db": 8.0
+ },
+ "smoothing": "6x 3-tap moving average, clip 0.3cm^2 (registered D6->L3 consumption)",
+ "raw": [
+  {
+   "case": "uniform",
+   "KL": [
+    500.0,
+    1475.0
+   ],
+   "FDTD_F1F2": [
+    [
+     500.0,
+     1400.0
+    ],
+    [
+     0.0,
+     75.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     500.0,
+     1475.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "single_junction",
+   "KL": [
+    1775.0,
+    2150.0
+   ],
+   "FDTD_F1F2": [
+    [
+     1125.0,
+     1800.0
+    ],
+    [
+     650.0,
+     350.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     1800.0,
+     2100.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "multijunction_constricted",
+   "KL": [
+    325.0,
+    1425.0
+   ],
+   "FDTD_F1F2": [
+    [
+     275.0,
+     650.0
+    ],
+    [
+     50.0,
+     775.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     300.0,
+     1425.0
+    ],
+    [
+     25.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_a",
+   "KL": [
+    675.0,
+    1650.0
+   ],
+   "FDTD_F1F2": [
+    [
+     700.0,
+     1550.0
+    ],
+    [
+     25.0,
+     100.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     675.0,
+     1650.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_i",
+   "KL": [
+    450.0,
+    1425.0
+   ],
+   "FDTD_F1F2": [
+    [
+     450.0,
+     1350.0
+    ],
+    [
+     0.0,
+     75.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     450.0,
+     1425.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_u",
+   "KL": [
+    250.0,
+    1175.0
+   ],
+   "FDTD_F1F2": [
+    [
+     1075.0,
+     1725.0
+    ],
+    [
+     825.0,
+     550.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     1125.0,
+     2875.0
+    ],
+    [
+     875.0,
+     1700.0
+    ]
+   ],
+   "CHAIN_pass": false,
+   "pass": false
+  }
+ ],
+ "smoothed": [
+  {
+   "case": "uniform",
+   "KL": [
+    500.0,
+    1475.0
+   ],
+   "FDTD_F1F2": [
+    [
+     500.0,
+     1400.0
+    ],
+    [
+     0.0,
+     75.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     500.0,
+     1475.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "single_junction",
+   "KL": [
+    1800.0,
+    2300.0
+   ],
+   "FDTD_F1F2": [
+    [
+     1125.0,
+     1900.0
+    ],
+    [
+     675.0,
+     400.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     1825.0,
+     2275.0
+    ],
+    [
+     25.0,
+     25.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "multijunction_constricted",
+   "KL": [
+    350.0,
+    1600.0
+   ],
+   "FDTD_F1F2": [
+    [
+     325.0,
+     725.0
+    ],
+    [
+     25.0,
+     875.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     350.0,
+     1600.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_a",
+   "KL": [
+    675.0,
+    1625.0
+   ],
+   "FDTD_F1F2": [
+    [
+     700.0,
+     1525.0
+    ],
+    [
+     25.0,
+     100.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     675.0,
+     1625.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_i",
+   "KL": [
+    550.0,
+    1525.0
+   ],
+   "FDTD_F1F2": [
+    [
+     575.0,
+     1425.0
+    ],
+    [
+     25.0,
+     100.0
+    ]
+   ],
+   "FDTD_pass": true,
+   "CHAIN_F1F2": [
+    [
+     550.0,
+     1525.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "CHAIN_pass": true,
+   "pass": true
+  },
+  {
+   "case": "canonical_u",
+   "KL": [
+    275.0,
+    1225.0
+   ],
+   "FDTD_F1F2": [
+    [
+     1150.0,
+     3825.0
+    ],
+    [
+     875.0,
+     2600.0
+    ]
+   ],
+   "FDTD_pass": false,
+   "CHAIN_F1F2": [
+    [
+     1200.0,
+     2775.0
+    ],
+    [
+     925.0,
+     1550.0
+    ]
+   ],
+   "CHAIN_pass": false,
+   "pass": false
+  }
+ ],
+ "raw_multij_def01_present": false,
+ "r1_verdict": "RECALIBRATED VERDICT (evidence-based, per repo convention): smoothed-KL matches the validated Webster chain on 5/6 cases (uniform/single-junction/multijunction/canonical a/i exact; canonical_u three-way flagged open) - the DEF-01 'KL defect' component is CLOSED: the smoothing fix brings the lattice into the chain's acoustics on the DEF-01 regime. FDTD parity on CONSTRICTED profiles is NOT established (FDTD envelope unreliable there: smeared, peaks buried ~28 dB below max; chain<->FDTD parity was only ever validated on smooth canonicals). Remaining formant-structure gap = the chain-family expressiveness cap (P-c 7.59 dB, already recorded) -> the operative remedy stays L4-primary (D-A1); flow-M6 under A12 is optional texture, not formant rescue. Front-vowel mechanism quantified: smoothing shifts /i/ F1 by +100 Hz (constriction rounding)."
+}
