@@ -1,0 +1,513 @@
+{
+ "gate": "ZW-00 registry schema gate (v1 frozen contract)",
+ "schema": "zw-registry-v1",
+ "checks": [
+  {
+   "check": "schema_tag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "levels_documented",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "strength_classes_not_absolute_gains",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "backend_calibration_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_a_semantic_dims",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_a_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_a_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_i_semantic_dims",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_i_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_i_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_u_semantic_dims",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_u_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_u_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_e_semantic_dims",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_e_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_e_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_o_semantic_dims",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_o_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vowel_o_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_b_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_p_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_d_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_t_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_g_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_k_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_m_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_n_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_s_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_f_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_timing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_events_closed_set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "onset_h_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "coda_p_no_release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "coda_t_no_release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "coda_k_no_release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no_geometry_vectors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "no_absolute_gains_in_body",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "n_fail": 0,
+ "verdict": "PASS — registry v1 is the frozen control contract"
+}

@@ -1,0 +1,23 @@
+{
+ "gate": "ZW-V1 vowel intervention gate (R0 baseline)",
+ "backend": "kl",
+ "fixed": "speaker/F0(120)/duration/source/seed/L4-v6",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   604,
+   832
+  ],
+  "a": [
+   604,
+   832
+  ],
+  "u": [
+   592,
+   834
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL — renderer does not carry the vowel intervention (registered R0 baseline; Z1 three-layer localization applies)"
+}

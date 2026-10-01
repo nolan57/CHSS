@@ -1,0 +1,194 @@
+{
+ "schema": "zw-registry-v1",
+ "schema_frozen": "2026-10-01",
+ "design": {
+  "levels": {
+   "semantic": "phonological identity — what the phoneme IS (never renderer input)",
+   "gestures": "compiler constraints — what the gesture compiler must enforce (bands, timing, source constraints)",
+   "events": "event specifications with STRENGTH CLASSES (absolute gains are renderer/backend calibration, not phoneme properties)",
+   "acoustic_gate": "validation targets for ZW gates (per-backend calibrated; NOT compiler input, NOT renderer guarantees)"
+  },
+  "strength_classes": {"weak": 0.4, "normal": 1.0, "strong": 1.4},
+  "backend_calibration": {
+   "kl_smoothed": {"event_gain_abs": 3e-4, "source": "P3-H1",
+    "measured": {"f_centroid_hz": 6047, "m_lowfreq_frac": 0.405},
+    "date": "2026-10-01"}
+  },
+  "place_bands_44seg": {"labial": [39, 43], "alveolar": [31, 36], "velar": [16, 22]},
+  "context_policy_schema": {"left": "optional|required", "right": "optional|required", "coarticulation": "bounded"},
+  "no_a44_vectors": "the registry NEVER contains geometry vectors; a44 is produced by CoreArtic targets + the trajectory engine under gesture constraints"
+ },
+ "vowels": {
+  "a": {
+   "semantic": {"height": "low", "backness": "back", "rounding": "unrounded"},
+   "gestures": {"openness": "max"},
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"F1_hz": [650, 950], "F2_hz": [1050, 1350], "calibrated_on": "literature-prior (NOT chain-measured; measured kl 120Hz values in dA9_z1_vowel_out.json)"}
+  },
+  "i": {
+   "semantic": {"height": "close", "backness": "front", "rounding": "unrounded"},
+   "gestures": {"constriction": {"location": "front", "degree": "close"}},
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"F1_hz": [230, 350], "F2_hz": [1900, 2600], "calibrated_on": "literature-prior"}
+  },
+  "u": {
+   "semantic": {"height": "close", "backness": "back", "rounding": "rounded"},
+   "gestures": {"constriction": {"location": "back", "degree": "close"}, "lip_rounding": "rounded"},
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"F1_hz": [250, 400], "F2_hz": [600, 1000], "calibrated_on": "literature-prior"}
+  },
+  "e": {
+   "semantic": {"height": "mid", "backness": "front", "rounding": "unrounded"},
+   "gestures": {"openness": "mid"},
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"F1_hz": [400, 600], "F2_hz": [1700, 2200], "calibrated_on": "literature-prior"}
+  },
+  "o": {
+   "semantic": {"height": "mid", "backness": "back", "rounding": "rounded"},
+   "gestures": {"openness": "mid", "lip_rounding": "rounded"},
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"F1_hz": [400, 600], "F2_hz": [800, 1200], "calibrated_on": "literature-prior"}
+  }
+ },
+ "onsets": {
+  "b": {
+   "semantic": {"class": "stop", "place": "labial", "voicing": "off"},
+   "gestures": {"constriction": {"band": [39, 43], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.7, "release_frac": 0.3},
+                "source_constraints": {"voicing_during_closure": "off"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [400, 1500], "calibrated_on": "literature-prior"}
+  },
+  "p": {
+   "semantic": {"class": "stop", "place": "labial", "voicing": "off", "aspirated": true},
+   "gestures": {"constriction": {"band": [39, 43], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.6, "release_frac": 0.4, "aspiration_frames": 3},
+                "source_constraints": {"voicing_during_closure": "off", "voicing_during_aspiration": "off", "VOT": "positive"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}, {"type": "aspiration", "strength": "weak"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [400, 1500], "VOT_ms_min": 10, "calibrated_on": "literature-prior"}
+  },
+  "d": {
+   "semantic": {"class": "stop", "place": "alveolar", "voicing": "off"},
+   "gestures": {"constriction": {"band": [31, 36], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.7, "release_frac": 0.3},
+                "source_constraints": {"voicing_during_closure": "off"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [2500, 4500], "calibrated_on": "literature-prior"}
+  },
+  "t": {
+   "semantic": {"class": "stop", "place": "alveolar", "voicing": "off", "aspirated": true},
+   "gestures": {"constriction": {"band": [31, 36], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.6, "release_frac": 0.4, "aspiration_frames": 3},
+                "source_constraints": {"voicing_during_closure": "off", "voicing_during_aspiration": "off", "VOT": "positive"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}, {"type": "aspiration", "strength": "weak"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [2500, 4500], "VOT_ms_min": 10, "calibrated_on": "literature-prior"}
+  },
+  "g": {
+   "semantic": {"class": "stop", "place": "velar", "voicing": "off"},
+   "gestures": {"constriction": {"band": [16, 22], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.7, "release_frac": 0.3},
+                "source_constraints": {"voicing_during_closure": "off"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [1500, 2500], "calibrated_on": "literature-prior"}
+  },
+  "k": {
+   "semantic": {"class": "stop", "place": "velar", "voicing": "off", "aspirated": true},
+   "gestures": {"constriction": {"band": [16, 22], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.045, "closure_frac": 0.6, "release_frac": 0.4, "aspiration_frames": 3},
+                "source_constraints": {"voicing_during_closure": "off", "voicing_during_aspiration": "off", "VOT": "positive"}},
+   "events": [{"type": "closure", "strength": "normal"}, {"type": "burst", "strength": "normal"}, {"type": "aspiration", "strength": "weak"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"burst_centroid_hz": [1500, 2500], "VOT_ms_min": 10, "calibrated_on": "literature-prior"}
+  },
+  "m": {
+   "semantic": {"class": "nasal", "place": "labial", "voicing": "on"},
+   "gestures": {"constriction": {"band": [39, 43], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.040},
+                "velum": "lowered",
+                "source_constraints": {"voicing": "on", "nasal_coupling": "on"}},
+   "events": [{"type": "nasal_onset", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"lowfreq_frac_min": 0.35, "calibrated_on": "measured kl_smoothed 2026-10-01"}
+  },
+  "n": {
+   "semantic": {"class": "nasal", "place": "alveolar", "voicing": "on"},
+   "gestures": {"constriction": {"band": [31, 36], "floor_cm2": 0.3},
+                "timing": {"min_dur": 0.040},
+                "velum": "lowered",
+                "source_constraints": {"voicing": "on", "nasal_coupling": "on"}},
+   "events": [{"type": "nasal_onset", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"lowfreq_frac_min": 0.35, "calibrated_on": "measured kl_smoothed 2026-10-01"}
+  },
+  "s": {
+   "semantic": {"class": "fricative", "place": "alveolar", "voicing": "off"},
+   "gestures": {"constriction": {"band": [31, 36], "slit_cm2": 0.5},
+                "timing": {"min_dur": 0.055},
+                "source_constraints": {"voicing": "off", "turbulence": "on"}},
+   "events": [{"type": "frication", "strength": "normal"}],
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"centroid_hz_min": 3500, "calibrated_on": "measured kl_smoothed 2026-10-01"}
+  },
+  "f": {
+   "semantic": {"class": "fricative", "place": "labial", "voicing": "off"},
+   "gestures": {"constriction": {"band": [39, 43], "slit_cm2": 0.5},
+                "timing": {"min_dur": 0.055},
+                "source_constraints": {"voicing": "off", "turbulence": "on"}},
+   "events": [{"type": "frication", "strength": "weak"}],
+   "context_policy": {"left": "optional", "right": "optional", "coarticulation": "bounded"},
+   "acoustic_gate": {"centroid_hz_range": [4500, 6500], "calibrated_on": "measured kl_smoothed 2026-10-01"}
+  },
+  "h": {
+   "semantic": {"class": "aspirate", "place": "laryngeal", "voicing": "off"},
+   "gestures": {"constriction": null,
+                "timing": {"min_dur": 0.050},
+                "source_constraints": {"voicing": "off", "aspiration": "on"}},
+   "events": [{"type": "aspiration", "strength": "weak"}],
+   "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"},
+   "acoustic_gate": {"calibrated_on": "pending"}
+  }
+ },
+ "codas": {
+  "n": {"semantic": {"class": "nasal_coda", "place": "alveolar", "voicing": "on"},
+        "gestures": {"constriction": {"band": [31, 36], "floor_cm2": 0.3}, "span_frac": 0.35, "velum": "lowered"},
+        "events": [{"type": "nasal_onset", "strength": "normal"}],
+        "context_policy": {"left": "required", "right": "optional", "coarticulation": "bounded"}},
+  "ng": {"semantic": {"class": "nasal_coda", "place": "velar", "voicing": "on"},
+         "gestures": {"constriction": {"band": [16, 22], "floor_cm2": 0.3}, "span_frac": 0.35, "velum": "lowered"},
+         "events": [{"type": "nasal_onset", "strength": "normal"}],
+         "context_policy": {"left": "required", "right": "optional", "coarticulation": "bounded"}},
+  "p": {"semantic": {"class": "checked_coda", "place": "labial", "voicing": "off"},
+        "gestures": {"constriction": {"band": [39, 43], "floor_cm2": 0.3}, "span_frac": 0.60, "release": "none (E0 truncation)"},
+        "events": [],
+        "context_policy": {"left": "required", "right": "forbidden", "coarticulation": "none"}},
+  "t": {"semantic": {"class": "checked_coda", "place": "alveolar", "voicing": "off"},
+        "gestures": {"constriction": {"band": [31, 36], "floor_cm2": 0.3}, "span_frac": 0.60, "release": "none (E0 truncation)"},
+        "events": [],
+        "context_policy": {"left": "required", "right": "forbidden", "coarticulation": "none"}},
+  "k": {"semantic": {"class": "checked_coda", "place": "velar", "voicing": "off"},
+        "gestures": {"constriction": {"band": [16, 22], "floor_cm2": 0.3}, "span_frac": 0.60, "release": "none (E0 truncation)"},
+        "events": [],
+        "context_policy": {"left": "required", "right": "forbidden", "coarticulation": "none"}},
+  "i": {"semantic": {"class": "offglide", "target": "i"},
+        "gestures": {"span_frac": 0.35},
+        "events": [],
+        "context_policy": {"left": "required", "right": "optional", "coarticulation": "bounded"}},
+  "u": {"semantic": {"class": "offglide", "target": "u"},
+        "gestures": {"span_frac": 0.35},
+        "events": [],
+        "context_policy": {"left": "required", "right": "optional", "coarticulation": "bounded"}}
+ },
+ "medials": {
+  "i": {"semantic": {"class": "onglide", "target": "i"}, "gestures": {"span_frac": 0.25},
+        "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"}},
+  "u": {"semantic": {"class": "onglide", "target": "u"}, "gestures": {"span_frac": 0.25},
+        "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"}},
+  "v": {"semantic": {"class": "onglide", "target": "v"}, "gestures": {"span_frac": 0.25},
+        "context_policy": {"left": "optional", "right": "required", "coarticulation": "bounded"}}
+ }
+}
