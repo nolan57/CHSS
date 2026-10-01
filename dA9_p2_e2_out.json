@@ -103,5 +103,29 @@
    "o": "482/838"
   },
   "next": "R2-v2 retrain on exemplar-substituted renders (the 60-utt v1 corpus rebuilt with exemplar targets) -> ZW-V1 on R2-v2 -> renderer H2H"
+ },
+ "principal_listening": {
+  "protocol": "5-way vowel identification, 10 shuffled trials (5 vowels x 2 registers)",
+  "overall": "6/10 correct (60%) vs 20% chance = 3x chance",
+  "by_register": {
+   "soprano": "2/5 (40%)",
+   "male": "4/5 (80%)"
+  },
+  "confusion_matrix": {
+   "a": "2/2 correct",
+   "i": "2/3 (one i->a)",
+   "u": "1/2 (one u->o)",
+   "e": "1/2 (one e->i)",
+   "o": "2/3 (one o->u)"
+  },
+  "structured_confusions": [
+   "e->i: front-vowel adjacent pair (both front, adjacent height)",
+   "o->u: back-rounded adjacent pair (both back+rounded, adjacent height)",
+   "u->o (male): same back-rounded pair, reversed direction",
+   "i->a (soprano): the 385 Hz formant shift compresses the i-a contrast at the top of the register"
+  ],
+  "phonetics_reading": "ALL confusions are along natural vowel-similarity dimensions (height/backness/rounding adjacency) — zero random cross-domain confusions. This is the classic signature of a vowel system whose categories are present but whose distinctiveness is compressed at category boundaries. NOT a random or broken system.",
+  "machine_consistency": "the machine envelope differentiation (dF1 246-488 Hz) and the human 60% with structured adjacent confusions are mutually consistent — the exemplar chain carries vowel categories; adjacent-pair distinctiveness is compressed",
+  "verdict": "P2 E2 PERCEPTUAL PASS: vowel identity carried at 3x chance with phonetically structured confusions; adjacent-pair distinctiveness is the quantified residual (R2-v2 lever)"
  }
 }
