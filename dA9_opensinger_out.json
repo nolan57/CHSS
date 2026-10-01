@@ -4,50 +4,50 @@
   "0_一如年少模样_0": {
    "speaker": "Man_0",
    "frames": 315,
-   "render_s": 5.3,
+   "render_s": 4.9,
    "phones": "SP z uo SP r ir SP d an SP d ang SP z uo r ir SP g an SP x iang SP",
    "final_wav": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_opensinger\\0_一如年少模样_0_final.wav",
    "finite": true,
-   "metrics_minonset": {
-    "f0_r": 0.927,
-    "f0_r_folded": 0.947,
-    "correct_octave": 0.991,
-    "mel_lsd_db": 35.86,
-    "mcd_db": 9.75
+   "metrics_spmerge": {
+    "f0_r": 0.924,
+    "f0_r_folded": 0.945,
+    "correct_octave": 0.989,
+    "mel_lsd_db": 36.34,
+    "mcd_db": 9.85
    }
   },
   "1_呼吸决定_0": {
    "speaker": "Man_1",
    "frames": 887,
-   "render_s": 5.3,
+   "render_s": 5.0,
    "phones": "SP h ai SP z en SP m e SP n a SP m e SP h uai SP",
    "final_wav": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_opensinger\\1_呼吸决定_0_final.wav",
    "finite": true,
-   "metrics_minonset": {
-    "f0_r": 0.947,
-    "f0_r_folded": 0.974,
-    "correct_octave": 0.993,
-    "mel_lsd_db": 37.85,
-    "mcd_db": 8.91
+   "metrics_spmerge": {
+    "f0_r": 0.967,
+    "f0_r_folded": 0.973,
+    "correct_octave": 0.997,
+    "mel_lsd_db": 37.89,
+    "mcd_db": 8.85
    }
   },
   "0_光年之外_0": {
    "speaker": "Woman_0",
    "frames": 410,
-   "render_s": 3.8,
+   "render_s": 3.6,
    "phones": "SP g an SP sh ou SP t ing SP z ai w o SP f a SP d uan SP d e SP zh ir SP j ian SP",
    "final_wav": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_opensinger\\0_光年之外_0_final.wav",
    "finite": true,
-   "metrics_minonset": {
-    "f0_r": 0.669,
-    "f0_r_folded": 0.771,
-    "correct_octave": 0.976,
-    "mel_lsd_db": 41.05,
-    "mcd_db": 10.45
+   "metrics_spmerge": {
+    "f0_r": 0.598,
+    "f0_r_folded": 0.777,
+    "correct_octave": 0.971,
+    "mel_lsd_db": 41.36,
+    "mcd_db": 10.58
    }
   }
  },
- "min_onset_fix": {
-  "note": "onset min-duration 45-55ms enforced (borrowed from final span) - G1 parameter-generation first instance"
+ "sp_merge_fix": {
+  "note": "short inter-syllable SPs (<0.35s) absorbed into the syllable span - OpenSinger inserts SP between EVERY syllable; the previous render muted 59% of the timeline. SP% now 28-52% (real pauses)."
  }
 }

@@ -107,6 +107,12 @@ def mandarin_schedule(ph, dur, T):
             ramp = min(1.0, (k - ia2 + 1) / S.PARAMS["velum_ramp_f"])
             velum[k] = max(velum[k], ramp)
 
+    # OpenSinger convention: SP between EVERY syllable (~0.1-0.26 s) even
+    # mid-phrase — the real audio sings through them. Only long gaps are
+    # true pauses; short SPs are absorbed into the syllable's span
+    # (G1: the timeline must be INTERPRETED, not consumed verbatim).
+    GAP_S = 0.35
+    sylls = []          # (start, toks, durs, end) with short SPs absorbed
     t = 0.0
     i = 0
     while i < len(ph):
@@ -117,8 +123,16 @@ def mandarin_schedule(ph, dur, T):
         j = i
         while j < len(ph) and ph[j] not in ("SP", "AP"):
             j += 1
+        syl_a = t
         toks, ds = ph[i:j], dur[i:j]
-        a, b = t, t + sum(ds)
+        t += sum(ds)
+        while j < len(ph) and ph[j] in ("SP", "AP") and dur[j] < GAP_S:
+            t += dur[j]
+            j += 1
+        sylls.append((syl_a, toks, ds, t))
+        i = j
+    for syl_a, toks, ds, syl_b in sylls:
+        a, b = syl_a, syl_b
         # onset minimum duration: the pinyin aligner gives onsets ~10 ms
         # (1 frame) — crush the closure/burst machinery. Enforce an
         # articulatory minimum by borrowing from the final's span
@@ -210,8 +224,6 @@ def mandarin_schedule(ph, dur, T):
             ia1, ib1 = fo(pos, b, T)
             if ib1 > ia1:
                 pid[ia1:ib1] = VOCAB.index(core)
-        t = b
-        i = j
     return pid, glot, velum, evg, node, constr
 
 
