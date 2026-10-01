@@ -1,0 +1,12 @@
+{
+ "component": "L4 completion v5 (Zbio-FiLM, articulation-integrated renders)",
+ "arch": "v3 freq U-Net + Zbio FiLM at bottleneck, 3.19M params",
+ "z_source": "frozen VAE encode + B-b-05 adapter residual (D3-conformant conditioning)",
+ "train_clips": 48,
+ "holdout_clips": 10,
+ "epochs": 40,
+ "device": "cuda",
+ "holdout_mel_l1": 4.7501,
+ "holdout_mel_l1_uncorrected_render": 12.7175,
+ "improvement_pct": 62.6
+}

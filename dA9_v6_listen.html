@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>多歌手 L4-v6 — 消融复测</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+.trial{background:#1c1c1c;border-radius:12px;padding:1.4rem;margin:1.2rem 0}
+audio{width:100%}
+button{font-size:1.05rem;padding:.6rem 1.1rem;margin:.3rem;border-radius:10px;border:none;cursor:pointer;background:#2d7ff9;color:#fff}
+button.ghost{background:#555}
+input{background:#222;color:#eee;border:1px solid #555;border-radius:6px;padding:.3rem}
+pre{white-space:pre-wrap}
+.hint{color:#999;font-size:.9rem}
+#done{color:#4caf50}
+</style>
+</head>
+<body>
+<h1>多歌手 L4-v6 · 三条件复测</h1>
+<p class="hint">V6 = 多歌手补全（58 段/约58人训练，6 个未见歌手留出）；OLD = 上一版（仅粤语歌手训练）；R = 真实。每条回答：哪个更可辨（V6/OLD/都差）+ 听出的词。</p>
+<div id="app"></div>
+<div id="done" style="display:none"><h2>完成</h2><pre id="result"></pre></div>
+<script>
+const UTTS = [
+  {n: "0_一如年少模样_0", zh: "一如年少模样 (男0)"},
+  {n: "1_呼吸决定_0", zh: "呼吸决定 (男1)"},
+  {n: "0_光年之外_0", zh: "光年之外 (女0)"}
+];
+const answers = [];
+function pick(idx, better, words) {
+  answers.push({utt: UTTS[idx].zh, better: better, words: words});
+  if (answers.length === UTTS.length) {
+    document.getElementById("app").innerHTML = "";
+    document.getElementById("done").style.display = "block";
+    document.getElementById("result").textContent = "RESULT\n" +
+      answers.map(function (x) {
+        return x.utt + ": 更可辨=" + x.better + " 词=[" + (x.words || "") + "]";
+      }).join("\n");
+    return;
+  }
+  render(answers.length);
+}
+function render(idx) {
+  const u = UTTS[idx];
+  const p = "data_pipeline/dA9_opensinger/" + u.n;
+  document.getElementById("app").innerHTML =
+    '<div class="trial"><h2>' + u.zh + '</h2>'
+    + '<p><b>真实 R</b></p><audio controls src="' + p + '_real.wav"></audio>'
+    + '<p><b>V6 多歌手</b></p><audio controls src="' + p + '_v6.wav"></audio>'
+    + '<p><b>OLD 单歌手</b></p><audio controls src="' + p + '_final.wav"></audio>'
+    + '<p>哪个更可辨: '
+    + '<button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'V6\')">V6</button>'
+    + '<button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'OLD\')">OLD</button>'
+    + '<button onclick="pick(' + idx + ', document.getElementById(\'w' + idx + '\').value.trim(), \'tie\')">差不多/都差</button></p>'
+    + '<p class="hint">听出的词: <input id="w' + idx + '" size="30"></p></div>';
+}
+render(0);
+</script>
+</body>
+</html>
