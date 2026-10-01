@@ -1,0 +1,45 @@
+{
+ "component": "D-A9 round-6 renders (nasal branch + Zbio-FiLM L4)",
+ "config": {
+  "nasals": [
+   "m",
+   "m̩",
+   "n",
+   "ŋ"
+  ],
+  "mechanism": "oral constriction at nasal place + velum open (canonical A4 profile, 40ms ramp) + voiced source = murmur",
+  "l4": "v4 UNetFiLM (Zbio FiLM at bottleneck), 5-frame smoothing, <=8kHz mask, cap [-4,4]"
+ },
+ "clips": {
+  "1986-11_024": {
+   "frames": 910,
+   "render_s": 80.3,
+   "constriction_frames": 101,
+   "nasal_frames": 63,
+   "rtf": 8.82,
+   "mel_frames": 783,
+   "film": true,
+   "finite": true
+  },
+  "1986-11_026": {
+   "frames": 845,
+   "render_s": 82.4,
+   "constriction_frames": 177,
+   "nasal_frames": 120,
+   "rtf": 9.75,
+   "mel_frames": 727,
+   "film": true,
+   "finite": true
+  },
+  "1986-11_027": {
+   "frames": 1091,
+   "render_s": 100.2,
+   "constriction_frames": 164,
+   "nasal_frames": 113,
+   "rtf": 9.19,
+   "mel_frames": 939,
+   "film": true,
+   "finite": true
+  }
+ }
+}
