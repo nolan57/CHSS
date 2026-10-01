@@ -1,0 +1,19 @@
+{
+ "finding": "conditioning compression probe",
+ "inputs_differ": "a44 pairwise 0.6-1.2 cm2 mean",
+ "outputs": "mel dist compressed — the renderer averages a44 variation (conditional-mean collapse at the renderer, consistent with per-frame L1 training on 60 utts)",
+ "measured": {
+  "a44 input pairwise mean-abs distance (cm2)": {
+   "a-i": 1.216,
+   "a-u": 0.869,
+   "i-u": 0.634
+  },
+  "mel output pairwise mean-abs distance (ln)": {
+   "a-i": 0.002,
+   "a-u": 0.001,
+   "i-u": 0.001
+  },
+  "compression_ratio": "the renderer compresses a 0.6-1.2 cm2 conditioning difference into <0.002 ln mel difference — a >300:1 collapse"
+ },
+ "verdict": "QUANTIFIED: R2-v2 (B-arm, exemplar corpus + weighted loss) compresses conditioning differences by >300:1. The renderer's conditional-mean collapse is CONFIRMED QUANTITATIVELY — this is not a training-scale issue alone; per-frame L1 on ANY corpus rewards the mean when the conditioning is 1-to-many (same a44 class, many real mels). The registered C-lever (adversarial) or a fundamentally different objective (e.g., distribution matching per a44-bin) is required."
+}

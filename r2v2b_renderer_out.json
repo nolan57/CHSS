@@ -1,0 +1,11 @@
+{
+ "component": "R2 v2-B neural-primary renderer (multi-utt-per-speaker + Zbio-FiLM)",
+ "arch": "temporal conv enc-dec + Zbio FiLM, 1.81M params",
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cuda",
+ "holdout_mel_l1_vs_real": 2.519,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024
+}

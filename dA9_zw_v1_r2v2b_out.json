@@ -1,0 +1,23 @@
+{
+ "gate": "ZW-V1 vowel intervention gate — R2-v2-B NEURAL backend (exemplar corpus + formant-band weighting)",
+ "backend": "r2v2b (a44+f0+Zbio-FiLM, contract-2 clean, multi-utt-per-speaker, speaker-disjoint holdout)",
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed/no-L4/no-reference",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   344,
+   508
+  ],
+  "a": [
+   344,
+   510
+  ],
+  "u": [
+   344,
+   510
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL/PARTIAL — registered"
+}
