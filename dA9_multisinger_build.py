@@ -46,14 +46,21 @@ def lyric_dense(phs, durs):
     return n_syl >= MIN_SYL and (sp_t / max(sum(durs), 1e-9)) < MAX_SP_FRAC
 
 
-def pick_utts():
+def pick_utts(per_spk=6, max_spk=10):
+    """v1 design (ZW-5): MULTI-UTT per speaker — 10 spk x 6 lyric-dense
+    utts, so the completion can learn a speaker mapping (1 utt/speaker
+    cannot generalize — registered negative)."""
     picked = []
     for sex in ("Man", "Woman"):
+        want = per_spk * (max_spk // 2)
         got = 0
         spks = sorted(d for d in os.listdir(LABELS) if d.startswith(sex))
-        for spk in spks:
+        for spk in spks[:6]:
             csvp = os.path.join(LABELS, spk, "transcriptions.csv")
+            n_spk = 0
             for r in csv.DictReader(open(csvp, encoding="utf-8")):
+                if n_spk >= per_spk:
+                    break
                 phs = r["ph_seq"].split()
                 durs = [float(x) for x in r["ph_dur"].split()]
                 if not lyric_dense(phs, durs):
@@ -64,16 +71,16 @@ def pick_utts():
                     continue
                 picked.append((spk, name, phs, durs, wavp))
                 got += 1
-                break
-            if got >= TARGET_PER_SEX:
+                n_spk += 1
+            if got >= want:
                 break
     return picked
 
 
 def main():
-    os.makedirs(os.path.join(OUT, "renders"), exist_ok=True)
-    os.makedirs(os.path.join(OUT, "clips"), exist_ok=True)
-    os.makedirs(os.path.join(OUT, "zcache"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "renders_v1"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "clips_v1"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "zcache_v1"), exist_ok=True)
     S.VOCAB = VOCAB
     S.PARAMS.update({"gain_scale": 1.4})
     core, mean_emb, vae, ad, _ = load_models()
@@ -109,34 +116,36 @@ def main():
                          norm01(omega)], axis=1)
         return y16[:m * 160], f0, np.nan_to_num(ctrl).astype(np.float32)
 
-    utts = pick_utts()
+    utts = pick_utts(per_spk=6, max_spk=10)
     print(f"[msl4] {len(utts)} lyric-dense utts selected", flush=True)
     rep = {"component": "multi-singer L4-v6 corpus", "utts": {}, "fail": []}
     t00 = time.time()
     for i, (spk, name, phs, durs, wavp) in enumerate(utts):
-        rp = os.path.join(OUT, "renders", name + ".npz")
+        rp = os.path.join(OUT, "renders_v1", name + ".npz")
         if os.path.exists(rp):
             continue
         try:
             y16, f0, ctrl = extract(wavp)
             T = len(f0)
-            y = M.render(core, mean_emb, vae, ad, wg, phs, durs, f0, ctrl)
+            y, a44 = M.render(core, mean_emb, vae, ad, wg, phs, durs,
+                              f0, ctrl, return_a44=True)
             np.savez_compressed(rp, y16=y.astype(np.float16),
-                                f0=f0.astype(np.float32))
+                                f0=f0.astype(np.float32),
+                                a44_cm2=(a44 * 1e4).astype(np.float32))
             with torch.no_grad():
                 mu, _ = vae.encode(torch.from_numpy(ctrl).unsqueeze(1),
                                    torch.zeros(T, 32))
                 np.savez_compressed(
-                    os.path.join(OUT, "zcache", name + ".npz"),
+                    os.path.join(OUT, "zcache_v1", name + ".npz"),
                     z=mu.squeeze(1).numpy().astype(np.float16))
-            shutil.copy(wavp, os.path.join(OUT, "clips", name + ".wav"))
+            shutil.copy(wavp, os.path.join(OUT, "clips_v1", name + ".wav"))
             rep["utts"][name] = {"speaker": spk, "frames": int(T)}
         except Exception as exc:                   # noqa: BLE001
             rep["fail"].append(f"{name}:{exc!r}"[:90])
         if (i + 1) % 10 == 0:
             print(f"[msl4 {i+1}/{len(utts)}] ({time.time()-t00:.0f}s)",
                   flush=True)
-    rep["n_ok"] = len(glob.glob(os.path.join(OUT, "renders", "*.npz")))
+    rep["n_ok"] = len(glob.glob(os.path.join(OUT, "renders_v1", "*.npz")))
     rep["total_s"] = round(time.time() - t00, 1)
     json.dump(rep, open(OUTJ, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
