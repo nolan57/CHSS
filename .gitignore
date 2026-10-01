@@ -116,3 +116,14 @@ dA9_sweep/
 dA9_hybrid_final_*.wav
 data_pipeline/dA9_opensinger/*.wav
 data_pipeline/dA9_opensinger/*_v6.wav
+
+# L4 checkpoints >1MB (evidence JSONs are committed; ckpts local-only)
+l4_completion_v2.pt
+l4_completion_v3.pt
+l4_completion_v4.pt
+l4_completion_v5.pt
+l4_completion_v6.pt
+# render caches / transfer packages (local-only, re-generable)
+data_pipeline/dA9_l4v2/renders_v2/
+data_pipeline/dA9_multisinger/
+*.tgz
