@@ -6,5 +6,14 @@
   "The coherent final picture across all probes: intelligibility is carried by PER-VOICE learned envelope correction (L4 compensating the chain-family formant cap in-domain). Cantonese 027 + in-domain L4 = 5 words genuinely heard; any cross-voice condition = unintelligible; physics chain alone = unintelligible for every voice.",
   "This mirrors SVC practice: DDSP-SVC also trains per voice. The difference: DDSP's encoder carries phonetic content from source audio; DSS must LEARN the formant mapping per voice because its chain cannot express it (P-c 7.59 dB cap)."
  ],
- "d_a9_consequence": "the honest capability statement for the final package: DSS + per-voice paired data (~106 clips) = word-level intelligibility (13 words, 3.67/5); cross-voice zero-shot intelligibility = OPEN (production item, requires multi-utt-per-speaker completion training). The control plane's zero-sample WORD generation is demonstrated only within the per-voice-completed chain."
+ "d_a9_consequence": "the honest capability statement for the final package: DSS + per-voice paired data (~106 clips) = word-level intelligibility (13 words, 3.67/5); cross-voice zero-shot intelligibility = OPEN (production item, requires multi-utt-per-speaker completion training). The control plane's zero-sample WORD generation is demonstrated only within the per-voice-completed chain.",
+ "principal_architectural_ruling": {
+  "quote": "DSS逐人学习共振峰映射是符合架构的，架构本来就不追求跨歌手零样本可懂",
+  "consequence": [
+   "The per-voice L4 requirement is ARCHITECTURALLY CONSISTENT, not an open gap: the architecture's zero-sample claim lives at the WORD/PHONEME level (phoneme->geometry->articulation core, D5 singer-independent geometry), while per-voice identity/formants were always routed through B-b-05 adapter + B-b-06 per-singer data (D3: identity only via residual correction).",
+   "The multi-singer L4-v6 probe was testing something the architecture does not promise; its 'tie' is a neutral result, not a failure.",
+   "RE-WORDED capability statement: with the architecture's designed per-voice data (~106 clips), DSS delivers word-level intelligibility (13 words, some genuinely heard at first listen) at 3.67/5 naturalness with ZERO word-level samples — the zero-sample claim holds exactly where the architecture places it (words, not singers).",
+   "Under this reading DSS's per-voice training cost matches SVC field practice (DDSP-SVC also trains per voice), while adding what SVC lacks: zero-shot word synthesis from phoneme combination + explicit physical control/validation."
+  ]
+ }
 }
