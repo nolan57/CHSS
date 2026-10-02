@@ -43,10 +43,11 @@ def main() -> int:
         })
 
     # detect systematic a/i inversion at 385
-    ai385 = [r for r in rows if r["f0"] == 385 and "a" in r["target"] or
-             (r["f0"] == 385 and "i" in r["target"])]
-    ai385 = [r for r in rows if r["f0"] == 385 and r["target"] in ("/a/", "/i/")]
-    ai385_swap = all(r["result"] == "WRONG" for r in ai385) and len(ai385) >= 2
+    # pure /a/ vs /i/ pair presentations at 385 (same file pair, both orders)
+    ai385 = [r for r in rows if r["f0"] == 385 and r["target"] in ("/a/", "/i/")
+             and {os.path.basename(r["A"]), os.path.basename(r["B"])}
+             == {"pcf5_d0_a_f0385.wav", "pcf5_d0_i_f0385.wav"}]
+    ai385_swap = len(ai385) >= 2 and all(r["result"] == "WRONG" for r in ai385)
 
     ai120 = [r for r in rows if r["f0"] == 120 and r["target"] in ("/a/", "/i/")]
     ai120_ok = sum(1 for r in ai120 if r["result"] == "CORRECT")
