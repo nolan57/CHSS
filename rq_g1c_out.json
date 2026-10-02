@@ -1,0 +1,126 @@
+{
+ "gate": "RQ-2 G1-C perceptual (human ABX package)",
+ "date": "2026-10-02T21:06:11Z",
+ "listener_answers_ts": "2026-10-02T20:57:03.844Z",
+ "trials": [
+  {
+   "trial_id": "real_a_120",
+   "type": "which_is_real",
+   "A": "real_ref_1986-11_027.wav",
+   "B": "pcf5_d0_a_f0120.wav",
+   "answer": "A",
+   "answer_key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "real_a_385",
+   "type": "which_is_real",
+   "A": "real_ref_1986-11_024.wav",
+   "B": "pcf5_d0_a_f0385.wav",
+   "answer": "A",
+   "answer_key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "distinct_ai_120",
+   "type": "vowel_identity",
+   "A": "pcf5_d0_a_f0120.wav",
+   "B": "pcf5_d0_i_f0120.wav",
+   "answer": "unsure",
+   "answer_key": "A",
+   "result": "UNSURE"
+  },
+  {
+   "trial_id": "real_i_120",
+   "type": "which_is_real",
+   "A": "real_ref_1986-11_027.wav",
+   "B": "pcf5_d0_i_f0120.wav",
+   "answer": "A",
+   "answer_key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "real_i_385",
+   "type": "which_is_real",
+   "A": "pcf5_d0_i_f0385.wav",
+   "B": "real_ref_1986-11_024.wav",
+   "answer": "B",
+   "answer_key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "distinct_ai_120",
+   "type": "vowel_identity",
+   "A": "pcf5_d0_a_f0120.wav",
+   "B": "pcf5_d0_i_f0120.wav",
+   "answer": "unsure",
+   "answer_key": "A",
+   "result": "UNSURE"
+  },
+  {
+   "trial_id": "real_u_120",
+   "type": "which_is_real",
+   "A": "pcf5_d0_u_f0120.wav",
+   "B": "real_ref_1986-11_027.wav",
+   "answer": "B",
+   "answer_key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "real_u_385",
+   "type": "which_is_real",
+   "A": "real_ref_1986-11_024.wav",
+   "B": "pcf5_d0_u_f0385.wav",
+   "answer": "A",
+   "answer_key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "trial_id": "distinct_ai_120",
+   "type": "vowel_identity",
+   "A": "pcf5_d0_i_f0120.wav",
+   "B": "pcf5_d0_a_f0120.wav",
+   "answer": "unsure",
+   "answer_key": "B",
+   "result": "UNSURE"
+  }
+ ],
+ "scores": {
+  "which_is_real": {
+   "n": 6,
+   "correct": 6,
+   "rate": 1.0
+  },
+  "vowel_identity": {
+   "n": 3,
+   "correct": 0,
+   "rate": 0.0
+  },
+  "unsure": 3,
+  "overall": {
+   "n": 9,
+   "correct": 6,
+   "rate": 0.667
+  }
+ },
+ "bars": {
+  "G11_ABX": ">80% forced-choice",
+  "pilot_PASS_PILOT": ">=0.75 (historical single-listener pilot)",
+  "production_claim_requires": "which_is_real >=0.8 AND vowel_identity >=0.8"
+ },
+ "G1C_PILOT_PASS": false,
+ "G1C_PRODUCTION_CLAIM": false,
+ "production_ready_120_385": false,
+ "scope": "realization quality only; Component identity unchanged",
+ "note": "single-listener package; unsure counted as miss (conservative)",
+ "G1C_reading": {
+  "which_is_real_6/6": "listener always separates real vs render — realization quality gap is large (consistent with D-A9 naturalness)",
+  "vowel_identity_0/3_unsure": "at F0=120 listener could NOT confirm /a/ vs /i/ on D0 NSF renders; machine IG-3 R1 PASS is NOT sufficient perceptual identity",
+  "production_ready": false,
+  "component_valid": true,
+  "invariant": "G1-C fail on identity perception does NOT mark Component FAIL — it marks Realization Quality Track incomplete",
+  "D3-R2": "HOLD (written reason: perceptual identity not confirmed on candidates; no renderer certification plan yet)",
+  "next": "g1c_followup.html identity isolation at 385 (historical 6/6 register) + 120"
+ },
+ "date_finalized": "2026-10-02T21:07:13Z"
+}

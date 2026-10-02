@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'/>
+<title>G1-C follow-up — vowel identity @385 / 120</title>
+<style>body{font-family:sans-serif;margin:24px;background:#0f1115;color:#eee}
+.t{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:12px;margin:10px 0}
+audio{width:100%}</style></head><body>
+<h1>G1-C follow-up — which file is the target vowel?</h1>
+<p>Earlier: real-vs-render 6/6, identity @120 all unsure. This sheet isolates <b>vowel identity</b> at the historical 385 Hz register and at 120. Choose A or B; use Unsure if you cannot tell.</p>
+<div class='t'><b>1.</b> Which file is the rendered /a/ @ F0=385?<br/>
+A: <audio controls src='pcf5_d0_i_f0385.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0385.wav'></audio><br/>
+<select id='a0'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>2.</b> Which file is the rendered /i/ @ F0=385?<br/>
+A: <audio controls src='pcf5_d0_i_f0385.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0385.wav'></audio><br/>
+<select id='a1'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>3.</b> Which file is the rendered /a/ @ F0=385?<br/>
+A: <audio controls src='pcf5_d0_a_f0385.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_u_f0385.wav'></audio><br/>
+<select id='a2'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>4.</b> Which file is the rendered /u/ @ F0=385?<br/>
+A: <audio controls src='pcf5_d0_a_f0385.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_u_f0385.wav'></audio><br/>
+<select id='a3'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>5.</b> Which file is the rendered /i/ @ F0=385?<br/>
+A: <audio controls src='pcf5_d0_i_f0385.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_u_f0385.wav'></audio><br/>
+<select id='a4'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>6.</b> Which file is the rendered /a/ @ F0=120?<br/>
+A: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+<select id='a5'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>7.</b> Which file is the rendered /i/ @ F0=120?<br/>
+A: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+<select id='a6'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>8.</b> Which file is the rendered /a/ @ F0=120?<br/>
+A: <audio controls src='pcf5_d0_u_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+<select id='a7'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>9.</b> Which file is the rendered /u/ @ F0=120?<br/>
+A: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_u_f0120.wav'></audio><br/>
+<select id='a8'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>10.</b> Which file is the rendered /i/ @ F0=120?<br/>
+A: <audio controls src='pcf5_d0_u_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+<select id='a9'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+
+<button onclick="save()">Export</button>
+<script>
+function save(){
+  const n=10;
+  const rows=[];
+  for(let i=0;i<n;i++) rows.push({trial_index:i, answer:document.getElementById('a'+i).value});
+  const blob=new Blob([JSON.stringify({answers:rows,ts:new Date().toISOString()},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='g1c_followup_answers.json';a.click();
+}
+</script></body></html>
