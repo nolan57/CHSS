@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>listen_rq_compare — Render vs Real (RQ candidates)</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 24px; background:#0f1115; color:#e8eaed; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color:#9aa0a6; font-size: 13px; margin-bottom: 20px; }
+  .card { background:#1a1d24; border:1px solid #2a2f3a; border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .item { flex:1 1 220px; min-width:200px; }
+  .label { font-size:12px; color:#9aa0a6; margin-bottom:4px; }
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .pass { background:#1b5e20; color:#c8e6c9; }
+  .cand { background:#0d47a1; color:#bbdefb; }
+  .obs { background:#e65100; color:#ffe0b2; }
+  .real { background:#4a148c; color:#e1bee7; }
+  audio { width:100%; margin-top:4px; }
+  .note { font-size:12px; color:#9aa0a6; margin-top:8px; line-height:1.5; }
+  code { background:#2a2f3a; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>listen_rq_compare — Render vs Real</h1>
+<div class="sub">
+  PCA-2 certificate admission basis · Realization Quality Track candidates only ·
+  invariant: Renderer FAIL ⇏ Component FAIL · production_ready = FALSE until G1-C
+</div>
+
+<div class="card">
+  <div><span class="tag cand">RQ CANDIDATE</span> F0=120 · Physics+NSF (D0) vs Real target-singer</div>
+  <div class="row">
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /a/ @120</div>
+      <audio controls src="pcf5_d0_a_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /i/ @120</div>
+      <audio controls src="pcf5_d0_i_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /u/ @120</div>
+      <audio controls src="pcf5_d0_u_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag real">REAL</span>Target singer clip 027</div>
+      <audio controls src="real_ref_1986-11_027.wav"></audio>
+    </div>
+  </div>
+  <div class="note">
+    Certificate: F0=120 NSF realization <b>PASS</b> (IG-3 R1/R2). Identity source = geo-lib.
+    Compare vowel identity / timbre / naturalness against the real clip (full phrase — isolated-vowel real refs not available for this singer).
+  </div>
+</div>
+
+<div class="card">
+  <div><span class="tag cand">RQ CANDIDATE</span> F0=385 · Physics+NSF (D0) — soprano register</div>
+  <div class="row">
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /a/ @385</div>
+      <audio controls src="pcf5_d0_a_f0385.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /i/ @385</div>
+      <audio controls src="pcf5_d0_i_f0385.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag pass">PASS</span>Render /u/ @385</div>
+      <audio controls src="pcf5_d0_u_f0385.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label"><span class="tag real">REAL</span>Target singer clip 024</div>
+      <audio controls src="real_ref_1986-11_024.wav"></audio>
+    </div>
+  </div>
+  <div class="note">
+    Historical note: at 385 Hz, /a/–/i/ human ABX was 6/6 on the real-geometry chain.
+    This is the strongest register for G1-C first pass.
+  </div>
+</div>
+
+<div class="card">
+  <div><span class="tag obs">PHYSICS-ONLY</span> KL path (no NSF) — structural identity carrier</div>
+  <div class="row">
+    <div class="item">
+      <div class="label">KL /a/ @120</div>
+      <audio controls src="pcf1_canon_a_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label">KL /i/ @120</div>
+      <audio controls src="pcf1_canon_i_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label">KL /u/ @120</div>
+      <audio controls src="pcf1_canon_u_f0120.wav"></audio>
+    </div>
+    <div class="item">
+      <div class="label">Static set /a/ (research)</div>
+      <audio controls src="pcf17_static_a.wav"></audio>
+    </div>
+  </div>
+  <div class="note">
+    Physics carries formant structure; NSF adds texture. If KL “sounds more like the vowel” but less natural,
+    that is the expected Renderer-quality gap — not a Component identity failure.
+  </div>
+</div>
+
+<div class="card">
+  <div class="note">
+    <b>How to use (G1-C style):</b> blind the order if possible; ask (1) which is the sung sample,
+    (2) are /a/ /i/ /u/ distinct, (3) does the render preserve the target singer’s identity enough for production.
+    Record answers in <code>listen_rq_compare/manifest.json</code>.
+    Do <b>not</b> retune Component identity from listening — listening judges realization quality only.
+  </div>
+</div>
+</body>
+</html>

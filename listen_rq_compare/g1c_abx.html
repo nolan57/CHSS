@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'/>
+<title>G1-C ABX — RQ track</title>
+<style>body{font-family:sans-serif;margin:24px;background:#0f1115;color:#eee}
+.t{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:12px;margin:10px 0}
+audio{width:100%}select,button{margin:6px}</style></head><body>
+<h1>G1-C ABX — Realization Quality Track</h1>
+<p class='sub'>Candidates only (120 / 385). Listening = realization quality. Do not change Component identity from these answers.</p>
+<div class='t'><b>Trial 1</b> · Which is the real singer? (render /a/ @120)<br/>
+A: <audio controls src='real_ref_1986-11_027.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+<label>Answer: <select id='a0'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 2</b> · Which is the real singer? (render /a/ @385)<br/>
+A: <audio controls src='real_ref_1986-11_024.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0385.wav'></audio><br/>
+<label>Answer: <select id='a1'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 3</b> · A and B are two rendered vowels. Does A sound like /a/ and B like /i/?<br/>
+A: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+<label>Answer: <select id='a2'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 4</b> · Which is the real singer? (render /i/ @120)<br/>
+A: <audio controls src='real_ref_1986-11_027.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+<label>Answer: <select id='a3'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 5</b> · Which is the real singer? (render /i/ @385)<br/>
+A: <audio controls src='pcf5_d0_i_f0385.wav'></audio><br/>
+B: <audio controls src='real_ref_1986-11_024.wav'></audio><br/>
+<label>Answer: <select id='a4'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 6</b> · A and B are two rendered vowels. Does A sound like /a/ and B like /i/?<br/>
+A: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+<label>Answer: <select id='a5'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 7</b> · Which is the real singer? (render /u/ @120)<br/>
+A: <audio controls src='pcf5_d0_u_f0120.wav'></audio><br/>
+B: <audio controls src='real_ref_1986-11_027.wav'></audio><br/>
+<label>Answer: <select id='a6'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 8</b> · Which is the real singer? (render /u/ @385)<br/>
+A: <audio controls src='real_ref_1986-11_024.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_u_f0385.wav'></audio><br/>
+<label>Answer: <select id='a7'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<div class='t'><b>Trial 9</b> · A and B are two rendered vowels. Does A sound like /a/ and B like /i/?<br/>
+A: <audio controls src='pcf5_d0_i_f0120.wav'></audio><br/>
+B: <audio controls src='pcf5_d0_a_f0120.wav'></audio><br/>
+<label>Answer: <select id='a8'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></label></div>
+<button onclick="save()">Export answers JSON</button>
+
+<script>
+function save(){
+  const n = 9;
+  const rows=[];
+  for(let i=0;i<n;i++){
+    rows.push({trial_index:i, answer:document.getElementById('a'+i).value});
+  }
+  const blob=new Blob([JSON.stringify({answers:rows,ts:new Date().toISOString()},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='g1c_answers.json';a.click();
+}
+</script>
+
+</body></html>

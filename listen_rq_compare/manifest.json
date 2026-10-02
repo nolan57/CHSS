@@ -1,0 +1,41 @@
+{
+  "package": "listen_rq_compare",
+  "date": "2026-10-02",
+  "purpose": "Render vs Real comparison on PCA-2 Realization Quality Track admission regimes",
+  "invariant": "Renderer FAIL != Component FAIL; listening judges realization quality only",
+  "certificate_scope": {
+    "candidates": ["F0=120", "F0=385", "F0=300 alpha=0"],
+    "excluded": ["F0=220 OBSERVABLE-LIMITED", "F0=300 alpha=0.1 FAIL", "alpha>=0.2 FAIL"],
+    "production_ready": false,
+    "next_gate": "G1-C ABX + IG-3 on final audio"
+  },
+  "samples": [
+    {"id": "rq120_a", "file": "pcf5_d0_a_f0120.wav", "kind": "render", "phoneme": "a", "f0": 120, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "rq120_i", "file": "pcf5_d0_i_f0120.wav", "kind": "render", "phoneme": "i", "f0": 120, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "rq120_u", "file": "pcf5_d0_u_f0120.wav", "kind": "render", "phoneme": "u", "f0": 120, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "rq385_a", "file": "pcf5_d0_a_f0385.wav", "kind": "render", "phoneme": "a", "f0": 385, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "rq385_i", "file": "pcf5_d0_i_f0385.wav", "kind": "render", "phoneme": "i", "f0": 385, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "rq385_u", "file": "pcf5_d0_u_f0385.wav", "kind": "render", "phoneme": "u", "f0": 385, "chain": "geo-lib->KL->NSF", "nsf_status": "PASS"},
+    {"id": "kl120_a", "file": "pcf1_canon_a_f0120.wav", "kind": "physics", "phoneme": "a", "f0": 120, "chain": "geo-lib->KL", "nsf_status": "N/A"},
+    {"id": "kl120_i", "file": "pcf1_canon_i_f0120.wav", "kind": "physics", "phoneme": "i", "f0": 120, "chain": "geo-lib->KL", "nsf_status": "N/A"},
+    {"id": "kl120_u", "file": "pcf1_canon_u_f0120.wav", "kind": "physics", "phoneme": "u", "f0": 120, "chain": "geo-lib->KL", "nsf_status": "N/A"},
+    {"id": "real_027", "file": "real_ref_1986-11_027.wav", "kind": "real", "speaker": "target-1986-11", "note": "full phrase reference"},
+    {"id": "real_024", "file": "real_ref_1986-11_024.wav", "kind": "real", "speaker": "target-1986-11", "note": "full phrase reference"}
+  ],
+  "listening_protocol": {
+    "questions": [
+      "Which sample is the real singer?",
+      "Are /a/ /i/ /u/ perceptually distinct in the render set?",
+      "Does the render preserve enough speaker identity for production?"
+    ],
+    "do_not": "retune Component identity from listening; listening = realization quality only",
+    "record_to": "this manifest under listening_results"
+  },
+  "listening_results": [],
+  "artifacts": {
+    "index": "index.html",
+    "certificates": "../component_certificates/",
+    "c0_gate": "../phoneme_component_c0_out.json",
+    "pca2_gate": "../phoneme_component_pca2_out.json"
+  }
+}

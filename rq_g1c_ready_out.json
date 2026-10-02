@@ -1,0 +1,57 @@
+{
+ "gate": "RQ-1/RQ-2 G1-C readiness (Realization Quality Track)",
+ "date": "2026-10-02T15:52:52Z",
+ "reopen_sequence": "Realization Quality Track -> G1-C -> re-evaluate D3-R2",
+ "candidates": [
+  120.0,
+  385.0
+ ],
+ "excluded": [
+  "F0=220 OBSERVABLE-LIMITED",
+  "F0=300 alpha=0.1 FAIL",
+  "alpha>=0.2 FAIL"
+ ],
+ "checks": [
+  {
+   "check": "RQ_assets",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "check": "RQ_cert_admission",
+   "ok": true,
+   "detail": "{\"a\": {\"component_valid\": \"VALID\", \"F0=120\": \"PASS\", \"F0=385\": \"PASS\", \"production_ready\": \"False\"}, \"i\": {\"component_valid\": \"VALID\", \"F0=120\": \"PASS\", \"F0=385\": \"PASS\", \"production_ready\": \"False\"}, \"u\": {\"component_valid\": \"VALID\", \"F0=120\": \"PASS\", \"F0=385\": \"PASS\", \"production_ready\": \"False\"}}"
+  },
+  {
+   "check": "RQ_locks",
+   "ok": true,
+   "detail": "PCA-3+/Continuous/PCF-6 stay LOCKED; G1-C judges realization quality only"
+  }
+ ],
+ "cert_rows": {
+  "a": {
+   "component_valid": "VALID",
+   "F0=120": "PASS",
+   "F0=385": "PASS",
+   "production_ready": "False"
+  },
+  "i": {
+   "component_valid": "VALID",
+   "F0=120": "PASS",
+   "F0=385": "PASS",
+   "production_ready": "False"
+  },
+  "u": {
+   "component_valid": "VALID",
+   "F0=120": "PASS",
+   "F0=385": "PASS",
+   "production_ready": "False"
+  }
+ },
+ "n_trials": 9,
+ "abx_html": "listen_rq_compare\\g1c_abx.html",
+ "results_schema": "listen_rq_compare\\g1c_results.json",
+ "production_ready": false,
+ "PASS_READINESS": true,
+ "next_human_action": "Open listen_rq_compare/g1c_abx.html, answer trials, export JSON, record in g1c_results.json"
+}
