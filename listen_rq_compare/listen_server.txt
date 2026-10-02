@@ -1,0 +1,11 @@
+listen_rq_compare local server
+Generated 2026-10-02T21:13:49.865944+00:00
+
+If <audio> controls are grey under file://, serve this folder:
+
+  cd D:\Docs\SS\DSS_project\listen_rq_compare
+  python -m http.server 8765 --bind 127.0.0.1
+
+Then open:
+  http://127.0.0.1:8765/index.html
+  http://127.0.0.1:8765/g1c_followup.html
