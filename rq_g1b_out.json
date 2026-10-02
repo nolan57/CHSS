@@ -1,0 +1,82 @@
+{
+ "gate": "RQ-2 G1-B / IG-3 machine half (candidate regimes only)",
+ "date": "2026-10-02T20:45:36Z",
+ "scope": {
+  "candidates": [
+   120.0,
+   385.0
+  ],
+  "excluded": [
+   "220",
+   "300_a0.1",
+   "alpha>=0.2"
+  ]
+ },
+ "invariant": "machine FAIL on a register does not mark Component FAIL",
+ "rows": [
+  {
+   "f0": 120.0,
+   "kind": "render_NSF",
+   "F1": {
+    "a": 662.14599609375,
+    "i": 398.3642578125,
+    "u": 398.3642578125
+   },
+   "F2": {
+    "a": 815.570068359375,
+    "i": 602.9296875,
+    "u": 605.621337890625
+   },
+   "geo_lib_F1": {
+    "a": 644.578857421875,
+    "i": 490.02301025390625,
+    "u": 462.0528869628906
+   },
+   "R1_F1_a_max": true,
+   "R2_basin": true,
+   "basin_detail": {
+    "a": true,
+    "i": true,
+    "u": true
+   },
+   "IG3": "PASS",
+   "tol_f1_hz": 200.0,
+   "instrument": "env_formants (independent; not training proxy)"
+  },
+  {
+   "f0": 385.0,
+   "kind": "render_NSF",
+   "F1": {
+    "a": 686.370849609375,
+    "i": 460.272216796875,
+    "u": 476.422119140625
+   },
+   "F2": {
+    "a": 858.636474609375,
+    "i": 627.154541015625,
+    "u": 672.91259765625
+   },
+   "geo_lib_F1": {
+    "a": 644.578857421875,
+    "i": 490.02301025390625,
+    "u": 462.0528869628906
+   },
+   "R1_F1_a_max": true,
+   "R2_basin": true,
+   "basin_detail": {
+    "a": true,
+    "i": true,
+    "u": true
+   },
+   "IG3": "PASS",
+   "tol_f1_hz": 200.0,
+   "instrument": "env_formants (independent; not training proxy)"
+  }
+ ],
+ "per_register_hard_gate": true,
+ "agrees_with_certificate_candidates": true,
+ "G1C_human_required": true,
+ "production_ready": false,
+ "PASS": true,
+ "next": "human G1-C on listen_rq_compare/g1c_abx.html"
+}
