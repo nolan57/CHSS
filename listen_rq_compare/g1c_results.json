@@ -1,98 +1,35 @@
 {
- "schema": "g1c-results-v1",
+ "schema": "g1c-results-v2",
  "filled_by": "human listener",
- "answers_file": "g1c_answers.json",
- "answers_ts": "2026-10-02T20:57:03.844Z",
- "trials": [
-  {
-   "trial_id": "real_a_120",
-   "type": "which_is_real",
-   "A": "real_ref_1986-11_027.wav",
-   "B": "pcf5_d0_a_f0120.wav",
-   "answer": "A",
-   "answer_key": "A",
-   "result": "CORRECT"
+ "package": "listen_rq_compare",
+ "main_g1c": {
+  "which_is_real": "6/6",
+  "vowel_identity_120": "0/3 UNSURE",
+  "file": "rq_g1c_out.json"
+ },
+ "followup_identity": {
+  "overall": {
+   "ok": 4,
+   "n": 10,
+   "rate": 0.4
   },
-  {
-   "trial_id": "real_a_385",
-   "type": "which_is_real",
-   "A": "real_ref_1986-11_024.wav",
-   "B": "pcf5_d0_a_f0385.wav",
-   "answer": "A",
-   "answer_key": "A",
-   "result": "CORRECT"
+  "F0=385": {
+   "ok": 1,
+   "n": 5,
+   "rate": 0.2
   },
-  {
-   "trial_id": "distinct_ai_120",
-   "type": "vowel_identity",
-   "A": "pcf5_d0_a_f0120.wav",
-   "B": "pcf5_d0_i_f0120.wav",
-   "answer": "unsure",
-   "answer_key": "A",
-   "result": "UNSURE"
+  "F0=120": {
+   "ok": 3,
+   "n": 5,
+   "rate": 0.6
   },
-  {
-   "trial_id": "real_i_120",
-   "type": "which_is_real",
-   "A": "real_ref_1986-11_027.wav",
-   "B": "pcf5_d0_i_f0120.wav",
-   "answer": "A",
-   "answer_key": "A",
-   "result": "CORRECT"
-  },
-  {
-   "trial_id": "real_i_385",
-   "type": "which_is_real",
-   "A": "pcf5_d0_i_f0385.wav",
-   "B": "real_ref_1986-11_024.wav",
-   "answer": "B",
-   "answer_key": "B",
-   "result": "CORRECT"
-  },
-  {
-   "trial_id": "distinct_ai_120",
-   "type": "vowel_identity",
-   "A": "pcf5_d0_a_f0120.wav",
-   "B": "pcf5_d0_i_f0120.wav",
-   "answer": "unsure",
-   "answer_key": "A",
-   "result": "UNSURE"
-  },
-  {
-   "trial_id": "real_u_120",
-   "type": "which_is_real",
-   "A": "pcf5_d0_u_f0120.wav",
-   "B": "real_ref_1986-11_027.wav",
-   "answer": "B",
-   "answer_key": "B",
-   "result": "CORRECT"
-  },
-  {
-   "trial_id": "real_u_385",
-   "type": "which_is_real",
-   "A": "real_ref_1986-11_024.wav",
-   "B": "pcf5_d0_u_f0385.wav",
-   "answer": "A",
-   "answer_key": "A",
-   "result": "CORRECT"
-  },
-  {
-   "trial_id": "distinct_ai_120",
-   "type": "vowel_identity",
-   "A": "pcf5_d0_i_f0120.wav",
-   "B": "pcf5_d0_a_f0120.wav",
-   "answer": "unsure",
-   "answer_key": "B",
-   "result": "UNSURE"
-  }
- ],
+  "a_i_at_385_systematic_inversion": false,
+  "file": "rq_g1c_followup_out.json"
+ },
  "summary": {
-  "which_is_real_correct": "6/6 (100%)",
-  "vowel_identity_correct": "0/3 (0%)",
-  "unsure": 3,
-  "G1C_PILOT_PASS": false,
   "G1C_PRODUCTION_CLAIM": false,
-  "production_ready_recommendation": "DO NOT FLIP — pilot/insufficient identity or real-discrimination"
+  "production_ready_recommendation": "DO NOT FLIP",
+  "component_valid": true
  },
  "note": "G1-C judges realization quality only; IG-3 remains machine acceptance"
 }

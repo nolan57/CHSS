@@ -1,9 +1,158 @@
 {
- "gate": "G1-C follow-up identity sheet",
- "date": "2026-10-02T21:06:56Z",
+ "gate": "G1-C follow-up vowel identity (which-is-target)",
+ "date": "2026-10-02T21:30:07Z",
+ "answers_ts": "2026-10-02T21:25:00.970Z",
  "n_trials": 10,
- "html": "listen_rq_compare/g1c_followup.html",
- "keys": "listen_rq_compare/g1c_followup_keys.json",
- "reason": "main G1-C: which_is_real 6/6 but vowel_identity @120 0/3 unsure; need identity isolation at 385 (historical ABX 6/6 register)",
- "production_ready": false
+ "n_answers": 9,
+ "rows": [
+  {
+   "i": 0,
+   "trial_id": "which_is_a_385",
+   "target": "/a/",
+   "f0": 385,
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG",
+   "A": "pcf5_d0_i_f0385.wav",
+   "B": "pcf5_d0_a_f0385.wav"
+  },
+  {
+   "i": 1,
+   "trial_id": "which_is_i_385",
+   "target": "/i/",
+   "f0": 385,
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG",
+   "A": "pcf5_d0_a_f0385.wav",
+   "B": "pcf5_d0_i_f0385.wav"
+  },
+  {
+   "i": 2,
+   "trial_id": "which_is_a_385",
+   "target": "/a/",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT",
+   "A": "pcf5_d0_a_f0385.wav",
+   "B": "pcf5_d0_u_f0385.wav"
+  },
+  {
+   "i": 3,
+   "trial_id": "which_is_u_385",
+   "target": "/u/",
+   "f0": 385,
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG",
+   "A": "pcf5_d0_a_f0385.wav",
+   "B": "pcf5_d0_u_f0385.wav"
+  },
+  {
+   "i": 4,
+   "trial_id": "which_is_i_385",
+   "target": "/i/",
+   "f0": 385,
+   "answer": "B",
+   "key": "A",
+   "result": "WRONG",
+   "A": "pcf5_d0_i_f0385.wav",
+   "B": "pcf5_d0_u_f0385.wav"
+  },
+  {
+   "i": 5,
+   "trial_id": "which_is_a_120",
+   "target": "/a/",
+   "f0": 120,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT",
+   "A": "pcf5_d0_a_f0120.wav",
+   "B": "pcf5_d0_i_f0120.wav"
+  },
+  {
+   "i": 6,
+   "trial_id": "which_is_i_120",
+   "target": "/i/",
+   "f0": 120,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT",
+   "A": "pcf5_d0_a_f0120.wav",
+   "B": "pcf5_d0_i_f0120.wav"
+  },
+  {
+   "i": 7,
+   "trial_id": "which_is_a_120",
+   "target": "/a/",
+   "f0": 120,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT",
+   "A": "pcf5_d0_a_f0120.wav",
+   "B": "pcf5_d0_u_f0120.wav"
+  },
+  {
+   "i": 8,
+   "trial_id": "which_is_u_120",
+   "target": "/u/",
+   "f0": 120,
+   "answer": "unsure",
+   "key": "A",
+   "result": "UNSURE",
+   "A": "pcf5_d0_u_f0120.wav",
+   "B": "pcf5_d0_a_f0120.wav"
+  },
+  {
+   "i": 9,
+   "trial_id": "which_is_i_120",
+   "target": "/i/",
+   "f0": 120,
+   "answer": "",
+   "key": "B",
+   "result": "UNSURE",
+   "A": "pcf5_d0_u_f0120.wav",
+   "B": "pcf5_d0_i_f0120.wav"
+  }
+ ],
+ "scores": {
+  "overall": {
+   "ok": 4,
+   "n": 10,
+   "rate": 0.4
+  },
+  "F0=385": {
+   "ok": 1,
+   "n": 5,
+   "rate": 0.2
+  },
+  "F0=120": {
+   "ok": 3,
+   "n": 5,
+   "rate": 0.6
+  },
+  "unsure_or_missing": 2,
+  "a_i_at_385": {
+   "ok": 1,
+   "n": 4,
+   "systematic_inversion": false
+  },
+  "a_i_at_120": {
+   "ok": 3,
+   "n": 4
+  }
+ },
+ "reading": {
+  "which_is_real_prior": "6/6 — naturalness gap obvious",
+  "identity_385": "FAIL — /a/ vs /i/ systematically inverted (listener swapped labels)",
+  "identity_120": "PARTIAL — /a/ vs /i/ and /a/ vs /u/ often correct; /u/ weak; 1 trial missing",
+  "note": "385 clips are ~0.6 s; historical 385 ABX 6/6 used known-template ABX, not which-is-target"
+ },
+ "G1C_PRODUCTION_CLAIM": false,
+ "production_ready": false,
+ "component_valid": true,
+ "invariant": "perceptual identity fail = realization quality, not Component FAIL",
+ "D3-R2": "HOLD",
+ "next": "do not flip production_ready; if identity at 385 is required, run longer-stimulus / known-template ABX (historical protocol) rather than which-is-target on 0.6 s clips"
 }
