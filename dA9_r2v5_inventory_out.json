@@ -1,0 +1,96 @@
+{
+ "gate": "V1-VOWEL-INVENTORY (decision record §5.2) — R2-v5 C1(b) NEURAL backend",
+ "backend": "r2v5 C1(b) (r2v5_gpu_renderer.pt)",
+ "scope": "closed Cantonese/Mandarin inventory coverage; NOT open-set / cross-lingual generalization",
+ "claimed_inventory": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
+ "zwv1_gate_sample": [
+  "i",
+  "a",
+  "u"
+ ],
+ "formants": {
+  "a": [
+   312,
+   475
+  ],
+  "i": [
+   342,
+   508
+  ],
+  "u": [
+   340,
+   508
+  ],
+  "e": [
+   344,
+   510
+  ],
+  "o": [
+   344,
+   512
+  ]
+ },
+ "separation_hz_threshold": 80.0,
+ "pairwise": {
+  "a-i": {
+   "dF1": 29.3,
+   "dF2": 33.2,
+   "sep_ok": false
+  },
+  "a-u": {
+   "dF1": 27.3,
+   "dF2": 33.2,
+   "sep_ok": false
+  },
+  "a-e": {
+   "dF1": 31.2,
+   "dF2": 35.2,
+   "sep_ok": false
+  },
+  "a-o": {
+   "dF1": 31.2,
+   "dF2": 37.1,
+   "sep_ok": false
+  },
+  "i-u": {
+   "dF1": 2.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "i-e": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "i-o": {
+   "dF1": 2.0,
+   "dF2": 3.9,
+   "sep_ok": false
+  },
+  "u-e": {
+   "dF1": 3.9,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "u-o": {
+   "dF1": 3.9,
+   "dF2": 3.9,
+   "sep_ok": false
+  },
+  "e-o": {
+   "dF1": 0.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  }
+ },
+ "n_pairs_ok": 0,
+ "n_pairs": 10,
+ "eo_all_separated": false,
+ "verdict": "FAIL/PARTIAL — claimed inventory not fully covered (three-template overfit hole open)"
+}

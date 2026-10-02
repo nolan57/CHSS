@@ -1,0 +1,1554 @@
+{
+ "gate": "P4-B instrument holdout — F1_mode_track independent validation",
+ "DEV_excluded": "a→i@220 smoothstep N=65 (pcf12) — method discovery only",
+ "frozen": [
+  "geometry + identity targets + renderer/NSF + P1.3 IG-3",
+  "mode_track + continuity_cost_hz=80 (no retune)",
+  "no geo-lib targets in assignment",
+  "no pass-rate threshold (report only)"
+ ],
+ "holdout_grid": {
+  "pairs": [
+   "a->i",
+   "i->u",
+   "a->u",
+   "u->i"
+  ],
+  "shapes": [
+   "smoothstep",
+   "linear",
+   "smootherstep"
+  ],
+  "F0": [
+   120.0,
+   220.0,
+   300.0,
+   385.0
+  ],
+  "alpha": [
+   0.0,
+   0.1
+  ],
+  "T": 72
+ },
+ "metrics_per_cell": [
+  "raw_F1_jump_count",
+  "tracked_F1_jump_count",
+  "tracking_failures",
+  "mode_switch_count",
+  "endpoint_identity",
+  "geometry_continuity"
+ ],
+ "cells": [
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 7,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 4,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 8,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 4,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 8,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 4,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->i",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 4,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "i->u",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 8,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 7,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 7,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "a->u",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 4,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 6,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smoothstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 6,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "linear",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 6,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  },
+  {
+   "pair": "u->i",
+   "shape": "smootherstep",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0
+  }
+ ],
+ "aggregate": {
+  "n_cells": 96,
+  "raw_jump_total": 178,
+  "tracked_jump_total": 8,
+  "tracking_failures_total": 0,
+  "mode_switch_total": 8,
+  "endpoint_ok": 96,
+  "geo_ok": 96,
+  "cells_tracked_better": 65,
+  "cells_tracked_worse": 0,
+  "cells_equal": 31
+ },
+ "by_pair": {
+  "a->i": {
+   "n": 24,
+   "raw_jumps": 61,
+   "tracked_jumps": 4
+  },
+  "i->u": {
+   "n": 24,
+   "raw_jumps": 23,
+   "tracked_jumps": 0
+  },
+  "a->u": {
+   "n": 24,
+   "raw_jumps": 62,
+   "tracked_jumps": 4
+  },
+  "u->i": {
+   "n": 24,
+   "raw_jumps": 32,
+   "tracked_jumps": 0
+  }
+ },
+ "by_F0": {
+  "120": {
+   "raw_jumps": 80,
+   "tracked_jumps": 8
+  },
+  "220": {
+   "raw_jumps": 13,
+   "tracked_jumps": 0
+  },
+  "300": {
+   "raw_jumps": 52,
+   "tracked_jumps": 0
+  },
+  "385": {
+   "raw_jumps": 33,
+   "tracked_jumps": 0
+  }
+ },
+ "promote_to_P4_B_instrument": false,
+ "status": {
+  "P4_B": "PARTIAL",
+  "F1_mode_track": "HOLDOUT_VALIDATED_REPORTED",
+  "P4_continuous": "LOCKED",
+  "P3_B": "DEFERRED"
+ },
+ "interpretation": {
+  "headline": "Holdout SUPPORTS F1_mode_track stability. 96 cells, pairs a->i/i->u/a->u/u->i x 3 shapes x 4 F0 x 2 alpha.",
+  "tracking_stability": "raw jumps 178 -> tracked 8. Never worse (65 better, 0 worse, 31 equal). tracking_failures=0.",
+  "geometric_consistency": "geometry_continuity 96/96; estimator does not invent extra acoustic discontinuities beyond 8 residual forced breaks.",
+  "pair_consistency": "holds on a->u / u->i (not optimized only for a->i@220).",
+  "F0_robustness": "220 included on all pairs; tracked jumps near-zero at 220.",
+  "endpoint_identity": "96/96 start+end in F1 basin.",
+  "residual": "8 tracked jumps = 8 forced mode assignments (cost>80) — real continuity breaks remain, not washed away.",
+  "promotion": "REPORT-ONLY. promote_to_P4_B_instrument remains False pending principal contract decision. No threshold was retuned.",
+  "status_unchanged": "P4-B PARTIAL; continuous LOCKED; P3-B DEFERRED; P1.3 not replaced."
+ }
+}

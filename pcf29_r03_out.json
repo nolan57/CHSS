@@ -1,0 +1,530 @@
+{
+ "gate": "D3-R0.3 Experiment A — continuous path t*",
+ "theory": "定位 pipeline boundary 与 observable boundary 的数学理论.md",
+ "F0": 300.0,
+ "m_t": "m0 + t (m* − m0)",
+ "margins": "g = F1a − F1v − 20 on P1.3 post-NSF",
+ "arms": [
+  {
+   "alpha": 0.1,
+   "witness": {
+    "eps": 6.0,
+    "sigma": 10.0,
+    "E_local": 0.04809
+   },
+   "path": [
+    {
+     "t": 0.0,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.5,
+      "u": 361.6
+     },
+     "g_i_pre": -8.8,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.3,
+     "g_u_post": 202.8,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.1,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.5,
+      "u": 361.6
+     },
+     "g_i_pre": -8.8,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.3,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.2,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.5,
+      "u": 361.6
+     },
+     "g_i_pre": -8.8,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.3,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.3,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.5,
+      "u": 361.6
+     },
+     "g_i_pre": -8.8,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.3,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.4,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": -8.8,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.2,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.5,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": -8.7,
+     "g_u_pre": 29.0,
+     "g_i_post": -8.2,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.6,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 576.9,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": -8.2,
+     "g_u_pre": 29.5,
+     "g_i_post": -8.2,
+     "g_u_post": 202.9,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.7,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 581.9,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": -3.2,
+     "g_u_pre": 34.5,
+     "g_i_post": -8.2,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.8,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 609.5,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": 24.3,
+     "g_u_pre": 62.1,
+     "g_i_post": -8.2,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.85,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 627.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": 42.3,
+     "g_u_pre": 80.0,
+     "g_i_post": -8.2,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.9,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 637.5,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": 52.4,
+     "g_u_pre": 90.1,
+     "g_i_post": -8.2,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    },
+    {
+     "t": 0.95,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 641.4,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": 56.3,
+     "g_u_pre": 94.0,
+     "g_i_post": -8.1,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    },
+    {
+     "t": 1.0,
+     "F1_pre": {
+      "i": 565.1,
+      "a": 642.7,
+      "u": 527.4
+     },
+     "F1_post": {
+      "i": 572.8,
+      "a": 584.6,
+      "u": 361.6
+     },
+     "g_i_pre": 57.6,
+     "g_u_pre": 95.3,
+     "g_i_post": -8.1,
+     "g_u_post": 203.0,
+     "identity_pass_post": false
+    }
+   ],
+   "t_star_post": null,
+   "t_star_pre": null,
+   "g_i_post_at_t0": -8.3,
+   "g_i_post_at_t1": -8.1,
+   "boundary_kind": "no_crossing_in_path"
+  },
+  {
+   "alpha": 0.0,
+   "witness": {
+    "eps": 6.0,
+    "sigma": 10.0,
+    "E_local": 0.04809
+   },
+   "path": [
+    {
+     "t": 0.0,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.5,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.1,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.5,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.2,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.5,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.3,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.5,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.4,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.5,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.6,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.0,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -10.9,
+     "g_u_pre": -0.9,
+     "g_i_post": 189.3,
+     "g_u_post": 282.3,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.7,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 579.1,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -10.8,
+     "g_u_pre": -0.8,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.8,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 580.3,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -9.6,
+     "g_u_pre": 0.4,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.85,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 583.1,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": -6.8,
+     "g_u_pre": 3.2,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.9,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 590.7,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": 0.8,
+     "g_u_pre": 10.8,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    },
+    {
+     "t": 0.95,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 606.2,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": 16.3,
+     "g_u_pre": 26.3,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    },
+    {
+     "t": 1.0,
+     "F1_pre": {
+      "i": 569.9,
+      "a": 624.4,
+      "u": 559.9
+     },
+     "F1_post": {
+      "i": 375.2,
+      "a": 584.6,
+      "u": 282.2
+     },
+     "g_i_pre": 34.5,
+     "g_u_pre": 44.5,
+     "g_i_post": 189.4,
+     "g_u_post": 282.4,
+     "identity_pass_post": true
+    }
+   ],
+   "t_star_post": null,
+   "t_star_pre": null,
+   "g_i_post_at_t0": 189.3,
+   "g_i_post_at_t1": 189.4,
+   "boundary_kind": "no_crossing_in_path"
+  }
+ ],
+ "conformity": {
+  "theory_doc": "定位 pipeline boundary 与 observable boundary 的数学理论.md",
+  "pipeline_definition": "m* in C but R(m*) not in C — SATISFIED (300/0.1 pcf27)",
+  "margin_not_raw_F1": "SATISFIED — g_i/g_u reported",
+  "continuous_path_t_star": "RUN (this script)",
+  "jacobian_split_J_h_J_R": "NOT_RUN optional",
+  "observable_boundary_hP13_ne_hA5": "SATISFIED (pcf28 220Hz)",
+  "third_observable_triangulation": "PARTIAL (mel peaks as h3; no geometry-solver reference yet)",
+  "margin_robustness_radius": "NOT_RUN optional",
+  "D3_R0_3A_experiment": "DONE",
+  "D3_R0_3B_experiment": "PARTIAL (pcf28 covers P13/A5/peak; spectrum plot not filed)"
+ },
+ "status": {
+  "D3_R0_3A": "RUN",
+  "D3_R2": "HOLD",
+  "continuous": "LOCKED"
+ },
+ "path_finding": {
+  "alpha_0_1": "g_i_post ≈ −8.3 at t=0 AND −8.1 at t=1 — NO interior t*. Entire segment fails post-NSF identity.",
+  "alpha_0_0": "g_i_post ≈ +189 flat — whole path feasible (control).",
+  "interpretation": "Not a single crossing along m0→m*. At α=0.1 the NSF map already places even baseline m0 outside C_I on g_i; constructive representation repair does not re-enter audio identity. Strengthens pipeline-boundary claim: R(C) ⊄ C_Y on this family.",
+  "pre_vs_post": "see path[].g_i_pre / g_i_post"
+ }
+}

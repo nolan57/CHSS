@@ -1,0 +1,269 @@
+{
+ "gate": "B2-R2-DEV continuous-F0 × speaker interaction",
+ "design": "P3-B_B2-R2_ContinuousF0_SpeakerInteraction_DEV.md",
+ "DEV_only": true,
+ "holdout_used": false,
+ "bars_frozen": true,
+ "parameterization": {
+  "R2": "continuous blend of f0_bin geometries + bounded residual",
+  "bound_mean_abs_delta_a44": 0.00025,
+  "baseline": "pooled speaker geometry"
+ },
+ "rows": [
+  {
+   "mode": "pooled",
+   "singer_id": 11,
+   "mean_abs_F1": 23.65,
+   "worst_F0": 4.83,
+   "f0_stratified": {
+    "120": 61.63,
+    "220": 4.83,
+    "300": 11.97,
+    "385": 16.17
+   },
+   "effect_envelope": {
+    "120": {
+     "i": -93.4,
+     "a": -88.4,
+     "u": 3.1
+    },
+    "220": {
+     "i": -2.5,
+     "a": -11.9,
+     "u": 0.1
+    },
+    "300": {
+     "i": -21.4,
+     "a": 9.4,
+     "u": 5.1
+    },
+    "385": {
+     "i": -22.6,
+     "a": -22.9,
+     "u": 3.0
+    }
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -34.98,
+     "std": 34.66
+    },
+    "a": {
+     "mean": -28.45,
+     "std": 36.51
+    },
+    "u": {
+     "mean": 2.83,
+     "std": 1.78
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS"
+  },
+  {
+   "mode": "r2_cont_f0",
+   "singer_id": 11,
+   "mean_abs_F1": 24.95,
+   "worst_F0": 4.93,
+   "f0_stratified": {
+    "120": 63.1,
+    "220": 4.93,
+    "300": 11.6,
+    "385": 20.17
+   },
+   "effect_envelope": {
+    "120": {
+     "i": -93.4,
+     "a": -92.8,
+     "u": 3.1
+    },
+    "220": {
+     "i": -2.5,
+     "a": -12.2,
+     "u": 0.1
+    },
+    "300": {
+     "i": -21.4,
+     "a": 8.3,
+     "u": 5.1
+    },
+    "385": {
+     "i": -22.6,
+     "a": -34.9,
+     "u": 3.0
+    }
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -34.98,
+     "std": 34.66
+    },
+    "a": {
+     "mean": -32.9,
+     "std": 37.81
+    },
+    "u": {
+     "mean": 2.83,
+     "std": 1.78
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS"
+  },
+  {
+   "mode": "pooled",
+   "singer_id": 25,
+   "mean_abs_F1": 19.06,
+   "worst_F0": 5.67,
+   "f0_stratified": {
+    "120": 36.87,
+    "220": 5.67,
+    "300": 10.47,
+    "385": 23.23
+   },
+   "effect_envelope": {
+    "120": {
+     "i": -13.7,
+     "a": -92.3,
+     "u": -4.6
+    },
+    "220": {
+     "i": 1.2,
+     "a": -15.7,
+     "u": 0.1
+    },
+    "300": {
+     "i": -3.5,
+     "a": -17.6,
+     "u": 10.3
+    },
+    "385": {
+     "i": -7.7,
+     "a": -61.1,
+     "u": 0.9
+    }
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -5.92,
+     "std": 5.48
+    },
+    "a": {
+     "mean": -46.67,
+     "std": 31.99
+    },
+    "u": {
+     "mean": 1.68,
+     "std": 5.4
+    }
+   },
+   "n_stable_vowels": 2,
+   "B1": "PASS"
+  },
+  {
+   "mode": "r2_cont_f0",
+   "singer_id": 25,
+   "mean_abs_F1": 29.9,
+   "worst_F0": 5.9,
+   "f0_stratified": {
+    "120": 39.07,
+    "220": 5.9,
+    "300": 28.73,
+    "385": 45.9
+   },
+   "effect_envelope": {
+    "120": {
+     "i": -13.7,
+     "a": -98.9,
+     "u": -4.6
+    },
+    "220": {
+     "i": 1.2,
+     "a": -16.4,
+     "u": 0.1
+    },
+    "300": {
+     "i": -3.5,
+     "a": -72.4,
+     "u": 10.3
+    },
+    "385": {
+     "i": -7.7,
+     "a": -129.1,
+     "u": 0.9
+    }
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -5.92,
+     "std": 5.48
+    },
+    "a": {
+     "mean": -79.2,
+     "std": 41.44
+    },
+    "u": {
+     "mean": 1.68,
+     "std": 5.4
+    }
+   },
+   "n_stable_vowels": 2,
+   "B1": "PASS"
+  }
+ ],
+ "mechanism_check": [
+  {
+   "singer_id": 11,
+   "pooled": {
+    "mean": 23.65,
+    "worst": 4.83,
+    "st": 1,
+    "B1": "PASS"
+   },
+   "r2": {
+    "mean": 24.95,
+    "worst": 4.93,
+    "st": 1,
+    "B1": "PASS"
+   },
+   "dual_failure_eliminated": false
+  },
+  {
+   "singer_id": 25,
+   "pooled": {
+    "mean": 19.06,
+    "worst": 5.67,
+    "st": 2,
+    "B1": "PASS"
+   },
+   "r2": {
+    "mean": 29.9,
+    "worst": 5.9,
+    "st": 2,
+    "B1": "PASS"
+   },
+   "dual_failure_eliminated": false
+  }
+ ],
+ "verdict": {
+  "dual_failure_eliminated_all_dev": false,
+  "proceed_to_holdout": false,
+  "production_GO": false,
+  "stopping_rule": "if not proceed_to_holdout → P3-B production personalization CLOSED / research-only"
+ },
+ "status": {
+  "B2_v1": "FAIL_FROZEN",
+  "B2_R1": "NEGATIVE",
+  "B2_R2_DEV": "RUN",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "R2_DEV": "NEGATIVE for dual-failure elimination. proceed_to_holdout=False.",
+  "s11": "pooled worst 4.8 st1 → r2 worst 4.9 st1 (no fix). B1 PASS.",
+  "s25": "pooled worst 5.7 st2 → r2 worst 5.9 st2 (no fix). B1 PASS. Envelope still F0-heterogeneous (a offsets -90 to -130).",
+  "stopping_rule_fires": "P3-B production personalization CLOSED / research-only.",
+  "bars": "FROZEN (never moved).",
+  "continuous_LOCKED": true,
+  "parallel": "D3 capacity track remains open and separate."
+ }
+}

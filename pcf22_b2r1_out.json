@@ -1,0 +1,334 @@
+{
+ "gate": "P3-B-B2-R1 F0-conditioned personalization",
+ "hypothesis": "speaker realization should be F0-conditioned",
+ "bars": "P3-B_B2_Stats_v1 FROZEN",
+ "B1": "IG-3 unchanged",
+ "rows": [
+  {
+   "mode": "pooled",
+   "singer_id": 11,
+   "mean_abs_F1": 23.65,
+   "mean_env": 0.15296,
+   "worst_F0": 4.83,
+   "f0_stratified": {
+    "120": 61.63,
+    "220": 4.83,
+    "300": 11.97,
+    "385": 16.17
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -34.98,
+     "std": 34.66
+    },
+    "a": {
+     "mean": -28.45,
+     "std": 36.51
+    },
+    "u": {
+     "mean": 2.83,
+     "std": 1.78
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "dev"
+  },
+  {
+   "mode": "f0cond",
+   "singer_id": 11,
+   "mean_abs_F1": 24.58,
+   "mean_env": 0.15517,
+   "worst_F0": 4.93,
+   "f0_stratified": {
+    "120": 61.63,
+    "220": 4.93,
+    "300": 11.6,
+    "385": 20.17
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -34.98,
+     "std": 34.66
+    },
+    "a": {
+     "mean": -31.8,
+     "std": 36.07
+    },
+    "u": {
+     "mean": 2.83,
+     "std": 1.78
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "dev"
+  },
+  {
+   "mode": "pooled",
+   "singer_id": 25,
+   "mean_abs_F1": 19.06,
+   "mean_env": 0.10287,
+   "worst_F0": 5.67,
+   "f0_stratified": {
+    "120": 36.87,
+    "220": 5.67,
+    "300": 10.47,
+    "385": 23.23
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -5.92,
+     "std": 5.48
+    },
+    "a": {
+     "mean": -46.67,
+     "std": 31.99
+    },
+    "u": {
+     "mean": 1.68,
+     "std": 5.4
+    }
+   },
+   "n_stable_vowels": 2,
+   "B1": "PASS",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "dev"
+  },
+  {
+   "mode": "f0cond",
+   "singer_id": 25,
+   "mean_abs_F1": 29.35,
+   "mean_env": 0.12072,
+   "worst_F0": 5.9,
+   "f0_stratified": {
+    "120": 36.87,
+    "220": 5.9,
+    "300": 28.73,
+    "385": 45.9
+   },
+   "per_vowel": {
+    "i": {
+     "mean": -5.92,
+     "std": 5.48
+    },
+    "a": {
+     "mean": -77.55,
+     "std": 40.75
+    },
+    "u": {
+     "mean": 1.68,
+     "std": 5.4
+    }
+   },
+   "n_stable_vowels": 2,
+   "B1": "PASS",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "dev"
+  },
+  {
+   "mode": "pooled",
+   "singer_id": 23,
+   "mean_abs_F1": 35.15,
+   "mean_env": 0.10097,
+   "worst_F0": 13.6,
+   "f0_stratified": {
+    "120": 16.0,
+    "220": 61.63,
+    "300": 49.37,
+    "385": 13.6
+   },
+   "per_vowel": {
+    "i": {
+     "mean": 40.92,
+     "std": 52.0
+    },
+    "a": {
+     "mean": 56.7,
+     "std": 72.06
+    },
+    "u": {
+     "mean": -7.83,
+     "std": 5.16
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "new_holdout"
+  },
+  {
+   "mode": "f0cond",
+   "singer_id": 23,
+   "mean_abs_F1": 27.09,
+   "mean_env": 0.0967,
+   "worst_F0": 10.07,
+   "f0_stratified": {
+    "120": 16.0,
+    "220": 30.53,
+    "300": 51.77,
+    "385": 10.07
+   },
+   "per_vowel": {
+    "i": {
+     "mean": 43.07,
+     "std": 56.02
+    },
+    "a": {
+     "mean": 30.38,
+     "std": 33.49
+    },
+    "u": {
+     "mean": -7.83,
+     "std": 5.16
+    }
+   },
+   "n_stable_vowels": 1,
+   "B1": "PASS",
+   "B2_1": false,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "new_holdout"
+  },
+  {
+   "mode": "pooled",
+   "singer_id": 12,
+   "mean_abs_F1": 59.54,
+   "mean_env": 0.12166,
+   "worst_F0": 33.3,
+   "f0_stratified": {
+    "120": 42.57,
+    "220": 66.3,
+    "300": 96.0,
+    "385": 33.3
+   },
+   "per_vowel": {
+    "i": {
+     "mean": 58.05,
+     "std": 58.92
+    },
+    "a": {
+     "mean": 62.57,
+     "std": 82.04
+    },
+    "u": {
+     "mean": 45.35,
+     "std": 40.81
+    }
+   },
+   "n_stable_vowels": 0,
+   "B1": "FAIL",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "new_holdout"
+  },
+  {
+   "mode": "f0cond",
+   "singer_id": 12,
+   "mean_abs_F1": 59.85,
+   "mean_env": 0.12076,
+   "worst_F0": 31.17,
+   "f0_stratified": {
+    "120": 42.57,
+    "220": 66.2,
+    "300": 99.47,
+    "385": 31.17
+   },
+   "per_vowel": {
+    "i": {
+     "mean": 58.05,
+     "std": 58.92
+    },
+    "a": {
+     "mean": 58.3,
+     "std": 84.78
+    },
+    "u": {
+     "mean": 45.35,
+     "std": 40.81
+    }
+   },
+   "n_stable_vowels": 0,
+   "B1": "FAIL",
+   "B2_1": true,
+   "B2_2": true,
+   "B2_3": false,
+   "B2": "FAIL",
+   "label": "new_holdout"
+  }
+ ],
+ "deltas_vs_pooled": [
+  {
+   "singer_id": 11,
+   "d_worst_F0": 0.1,
+   "d_stable": 0,
+   "pooled_B2": "FAIL",
+   "f0cond_B2": "FAIL"
+  },
+  {
+   "singer_id": 25,
+   "d_worst_F0": 0.23,
+   "d_stable": 0,
+   "pooled_B2": "FAIL",
+   "f0cond_B2": "FAIL"
+  },
+  {
+   "singer_id": 23,
+   "d_worst_F0": -3.53,
+   "d_stable": 0,
+   "pooled_B2": "FAIL",
+   "f0cond_B2": "FAIL"
+  },
+  {
+   "singer_id": 12,
+   "d_worst_F0": -2.13,
+   "d_stable": 0,
+   "pooled_B2": "FAIL",
+   "f0cond_B2": "FAIL"
+  }
+ ],
+ "verdict": {
+  "B2_v1": "FAIL_FROZEN",
+  "R1_new_holdout_B2_PASS": false,
+  "R1_improves_worst_F0": true,
+  "production_GO": false
+ },
+ "status": {
+  "B2_v1": "FAIL_STABILITY_F0",
+  "B2_R1": "RUN",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "R1_result": "NEGATIVE under frozen B2 v1 bars. No new-holdout B2-PASS.",
+  "f0cond_vs_pooled": "mild mean/worst-F0 shifts; B2-3 still fails (stability 0-2 vowels).",
+  "s12": "large effect (F1~60) but B1 FAIL — too much change erodes identity; same class as s10 risk.",
+  "f0_bin_note": "Stage-2 rec_f0_bin only {0,2} — coarse conditioning; may under-resolve F0 structure.",
+  "bars": "NOT changed.",
+  "production_GO": false,
+  "next_options": [
+   "finer F0-conditioned adaptation (continuous f0, not 2 bins)",
+   "speaker latent + F0 interaction model",
+   "accept B2 limited and scope personalization claims"
+  ]
+ }
+}

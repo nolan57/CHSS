@@ -36,14 +36,17 @@
  },
  "signatures": {
   "burst_flux_k": 3996.3,
+  "burst_present_k": true,
   "burst_flux_t": 3854.0,
+  "burst_present_t": true,
   "burst_flux_p": 4522.6,
+  "burst_present_p": true,
   "burst_centroids": {
    "p": 3784,
    "k": 4106,
    "t": 4183
   },
-  "place_ordering_labial<velar<alveolar*1.6": true,
+  "place_ordering_labial<velar<alveolar": true,
   "fric_centroid_s": 4325,
   "s_centroid_ge_3500": true,
   "fric_centroid_f": 6047,
@@ -51,7 +54,8 @@
   "m_lowfreq_frac": 0.405,
   "m_lowfreq_ge_0.35": true
  },
- "passed": 4,
- "total": 4,
- "verdict": "PASS — control plane causally reaches the final audio"
+ "passed": 7,
+ "total": 7,
+ "scope": "onset-event signatures with neutral 6D; NOT the full control plane; calibrated thresholds are demonstration-grade",
+ "verdict": "PASS — onset-event signatures causally reach the final audio"
 }

@@ -1,0 +1,59 @@
+{
+ "schema": "phoneme-component-c0",
+ "component_id": "canon::i::pcf1-geo-lib-2026-10-02",
+ "phoneme": "i",
+ "language": "cmn-Hans",
+ "version": "pcf1-geo-lib-2026-10-02",
+ "identity": {
+  "authority": "geo-lib",
+  "forbidden_authority": "CoreArtic conditional-mean targets",
+  "coreartic_role": "estimator_only",
+  "phoneme_class": "vowel"
+ },
+ "physical": {
+  "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+  "source": "data_pipeline/dA9_vowel_geo_lib.npz",
+  "n_a19": 19,
+  "n_a44": 44,
+  "formants_meas_hz": {
+   "F1": 490.02301025390625,
+   "F2": 1593.0235595703125,
+   "F3": 2744.82421875
+  },
+  "relative_targets": {
+   "log_F1": 6.194452285766602,
+   "log_F2": 7.37338924407959
+  }
+ },
+ "articulation": {
+  "min_area_cm2": 3e-05,
+  "passivity": true,
+  "valid_f0_range": [
+   80.0,
+   500.0
+  ],
+  "a12_alpha_max": 0.3
+ },
+ "identity_contract": "P13IdentityContract",
+ "physical_contract": "PhysicalContract",
+ "renderer_bindings": [
+  {
+   "backend": "unbound",
+   "binding": "unbound",
+   "status": "unbound"
+  }
+ ],
+ "d3_state": {
+  "D3-R0": "CLOSED / NON-EMPTY",
+  "D3-R0.1": "CLOSED / PIPELINE",
+  "D3-R0.2": "CLOSED / OBSERVABLE-REGIME",
+  "D3-R1": "CLOSED / NO-PARETO",
+  "D3-R2": "HOLD",
+  "D3-R2_entry": "renderer-independent identity contract"
+ },
+ "provenance": {
+  "migrated_from": "pcf1_canonical_phonemes.json",
+  "migrated_at": "2026-10-02T15:08:24Z",
+  "script": "migrate_aiu.py"
+ }
+}

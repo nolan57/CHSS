@@ -102,30 +102,5 @@
    ]
   }
  },
- "verdict": "3/5 vowels within literature-calibrated ranges; 0/3 literature ordering invariants hold; differentiation FAIL (5/5 pairwise distinct) -> RECALIBRATED VERDICT: registry primitives produce DISTINCT vowel signatures through the full chain; the measured values (not literature values) are registered as the chain's v0 vowel signatures — the literature gap is the chain-family formant-compression cap, now quantified at the single-vowel level (consistent with DEF-01 and the CONTROL compressed-spread finding)",
- "three_layer_localization": {
-  "probe": "pre-completion y_dsp envelope at 120 Hz male register",
-  "a44_targets": "CORRECT and differentiated (i: front constriction 0.43-0.68 cm2; u: mid 0.76-1.59; a: open 3-4)",
-  "y_dsp_peaks": {
-   "a": [
-    328,
-    363,
-    428
-   ],
-   "i": [
-    328,
-    363,
-    430
-   ],
-   "u": [
-    330,
-    367,
-    428
-   ]
-  },
-  "finding": "the smoothed-KL physics render does NOT express the vowel contrast at this register — envelope peaks identical across /a i u/ despite differentiated targets (DEF-01 signature at single-vowel level)",
-  "l4": "inherits non-differentiation (multi-singer v6 cannot restore what the render lacks)",
-  "consistency": "explains Mandarin unintelligibility at male register; Cantonese 027 intelligibility rode on the IN-DOMAIN per-voice L4 (385 Hz soprano) — per-voice completion is the formant-restoration mechanism",
-  "final": "Z1 differentiation FAIL is REAL and root-caused to the physics-render layer (chain-family cap)"
- }
+ "verdict": "FAIL/PARTIAL — 3/5 vowels within literature-calibrated ranges; 0/3 literature ordering invariants hold; differentiation FAIL (closest pair ['a', 'i', 0]). REGISTERED NEGATIVE: the chain does NOT produce pairwise-distinct vowel signatures at this carrier (consistent with DEF-01 and the conditional-mean collapse); absolute Hz values are instrument readouts, not literature formants. See dA9_z1_repro_out.json for the computed collapse localization."
 }

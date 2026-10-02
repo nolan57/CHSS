@@ -1,0 +1,95 @@
+{
+ "gate": "V1-VOWEL-HELDOUT (decision record §5.2) — R2-v4 REC-K2 NEURAL backend",
+ "backend": "r2v4 REC-K2 (r2v4_renderer.pt)",
+ "purpose": "close the ZW-V1 three-template overfit hole: e/o are outside ZW-V1's i/a/u test set",
+ "held_out_vs_zwv1": [
+  "e",
+  "o"
+ ],
+ "zwv1_test_set": [
+  "i",
+  "a",
+  "u"
+ ],
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed",
+ "varied": "vowel primitive only",
+ "formants": {
+  "a": [
+   359,
+   600
+  ],
+  "i": [
+   359,
+   527
+  ],
+  "u": [
+   359,
+   602
+  ],
+  "e": [
+   480,
+   646
+  ],
+  "o": [
+   480,
+   646
+  ]
+ },
+ "separation_hz_threshold": 80.0,
+ "pairwise": {
+  "a-i": {
+   "dF1": 0.0,
+   "dF2": 72.3,
+   "sep_ok": false
+  },
+  "a-u": {
+   "dF1": 0.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "a-e": {
+   "dF1": 121.1,
+   "dF2": 46.9,
+   "sep_ok": true
+  },
+  "a-o": {
+   "dF1": 121.1,
+   "dF2": 46.9,
+   "sep_ok": true
+  },
+  "i-u": {
+   "dF1": 0.0,
+   "dF2": 74.2,
+   "sep_ok": false
+  },
+  "i-e": {
+   "dF1": 121.1,
+   "dF2": 119.1,
+   "sep_ok": true
+  },
+  "i-o": {
+   "dF1": 121.1,
+   "dF2": 119.1,
+   "sep_ok": true
+  },
+  "u-e": {
+   "dF1": 121.1,
+   "dF2": 44.9,
+   "sep_ok": true
+  },
+  "u-o": {
+   "dF1": 121.1,
+   "dF2": 44.9,
+   "sep_ok": true
+  },
+  "e-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  }
+ },
+ "n_pairs_ok": 6,
+ "n_pairs": 10,
+ "eo_all_separated": false,
+ "verdict": "FAIL/PARTIAL — held-out vowels not separated (three-template overfit hole open)"
+}

@@ -1,0 +1,92 @@
+{
+ "gate": "Branch A — R2 + IG-1 formant pull (single factor vs PCF-3 R2)",
+ "arm": "R2 + IG-1 (REC-K2 soft-centroid pull)",
+ "scaffold": "R2Head shared+phoneme head (pcf3_pilot_train)",
+ "loss": "band-weighted mel L1 (λ=1) + relative-log formant pull (λ=25.0, F1 (250.0, 800.0) / F2 (1100.0, 2000.0))",
+ "single_factor_vs": "pcf3_pilot_train --arm r2 (pure L1)",
+ "identity_source": "geo-lib formants_meas (PCF-2 lock)",
+ "epochs": 1,
+ "smoke": true,
+ "train_hist_tail": [
+  {
+   "mel": 12.6293,
+   "form": 0.0652
+  }
+ ],
+ "M2_holdout_mel_l1": 7.0424,
+ "M2_holdout_kl_vs_real": 12.4024,
+ "M2_abort_vs_C0": true,
+ "C0_bar": 2.6581,
+ "M1_canonical_f0_120": {
+  "peaks": {
+   "a": [
+    327.3,
+    729.5
+   ],
+   "i": [
+    327.3,
+    672.0
+   ],
+   "u": [
+    327.3,
+    729.5
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M3_canonical_f0_385": {
+  "peaks": {
+   "a": [
+    327.3,
+    729.5
+   ],
+   "i": [
+    327.3,
+    700.8
+   ],
+   "u": [
+    327.3,
+    729.5
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M4_intervention_a44_swap": {
+  "peaks_when_a44_is_i": [
+   327.3,
+   672.0
+  ],
+  "peaks_when_a44_is_a": [
+   327.3,
+   729.5
+  ],
+  "moved": false
+ },
+ "M1_mel_L1_between_vowels": {
+  "a-i": 0.00192,
+  "a-u": 0.00226,
+  "i-u": 0.00046
+ },
+ "baseline_pcf3_r2": {
+  "M2_holdout_mel_l1": 2.5133,
+  "M1_F1_a_max": false,
+  "M1_F2_order": false,
+  "M4_moved": true,
+  "mel_delta": {
+   "a-i": 0.32832,
+   "a-u": 0.47619,
+   "i-u": 0.38415
+  }
+ },
+ "verdict": {
+  "M1_identity": "FAIL",
+  "M2_fidelity": "ABORT",
+  "M4_sensitivity": "no"
+ },
+ "status": {
+  "branch_A_ig1": "SMOKE",
+  "PCF-6_personalization": "LOCKED_until_M1_pass"
+ }
+}

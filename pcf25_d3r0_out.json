@@ -1,0 +1,333 @@
+{
+ "experiment": "D3-R0",
+ "name": "Constraint Feasibility / Non-Empty Witness",
+ "reference": "docs/design/D3-R0_Constraint_Feasibility_Non_Empty_Witness.md",
+ "frozen": {
+  "identity_instrument": "P1.3_soft_centroid",
+  "identity_margin_hz": 20.0,
+  "geometry_basin_hz": 200.0,
+  "m2_threshold": 0.15,
+  "m2_definition": "L1(m*, m0) mel; tau=A1 abort delta 0.15",
+  "renderer_R2Head": "used only as m0 source (not optimized)",
+  "nsf": "FROZEN",
+  "A5": "SECONDARY_DIAGNOSTIC"
+ },
+ "search_space": {
+  "representation": "mel",
+  "perturbation": "Gaussian local F1_a basis on /a/ only",
+  "sigmas_hz": [
+   10.0,
+   20.0,
+   40.0,
+   80.0
+  ],
+  "eps_grid": [
+   0.0,
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0
+  ]
+ },
+ "evaluation": {
+  "groups": "F0 x alpha = 8 joint identity groups (3 vowels)",
+  "vowel_cells": 24,
+  "F0": [
+   120.0,
+   220.0,
+   300.0,
+   385.0
+  ],
+  "alpha": [
+   0.0,
+   0.1
+  ]
+ },
+ "groups": [
+  {
+   "f0": 120,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 579.8,
+    "a": 677.2,
+    "u": 570.8
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 677.2,
+    "F1i": 579.8,
+    "F1u": 570.8,
+    "dAi": 97.4,
+    "dAu": 106.5,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 567.4,
+    "dAi_post": -12.4,
+    "M2_post": 2.08258,
+    "A5_F1_secondary": [
+     714.8,
+     865.2
+    ],
+    "identity_kept_post": false
+   }
+  },
+  {
+   "f0": 120,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 569.9,
+    "a": 675.3,
+    "u": 536.0
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 675.3,
+    "F1i": 569.9,
+    "F1u": 536.0,
+    "dAi": 105.4,
+    "dAu": 139.3,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 597.2,
+    "dAi_post": 27.4,
+    "M2_post": 1.89875,
+    "A5_F1_secondary": [
+     712.9,
+     865.2
+    ],
+    "identity_kept_post": true
+   }
+  },
+  {
+   "f0": 220,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 415.7,
+    "a": 625.5,
+    "u": 415.0
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 625.5,
+    "F1i": 415.7,
+    "F1u": 415.0,
+    "dAi": 209.8,
+    "dAu": 210.4,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 602.7,
+    "dAi_post": 187.1,
+    "M2_post": 2.67834,
+    "A5_F1_secondary": [
+     322.3,
+     560.5
+    ],
+    "identity_kept_post": true
+   }
+  },
+  {
+   "f0": 220,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 417.1,
+    "a": 637.7,
+    "u": 416.6
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 637.7,
+    "F1i": 417.1,
+    "F1u": 416.6,
+    "dAi": 220.6,
+    "dAu": 221.2,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 621.4,
+    "dAi_post": 204.3,
+    "M2_post": 2.261,
+    "A5_F1_secondary": [
+     326.2,
+     560.5
+    ],
+    "identity_kept_post": true
+   }
+  },
+  {
+   "f0": 300,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 569.9,
+    "a": 579.0,
+    "u": 559.9
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 6.0,
+    "F1a": 624.4,
+    "F1i": 569.9,
+    "F1u": 559.9,
+    "dAi": 54.5,
+    "dAu": 64.5,
+    "basin": true,
+    "M2": 0.04809,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 584.6,
+    "dAi_post": 14.7,
+    "M2_post": 3.91168,
+    "A5_F1_secondary": [
+     599.6,
+     787.1
+    ],
+    "identity_kept_post": false
+   }
+  },
+  {
+   "f0": 300,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 565.1,
+    "a": 576.4,
+    "u": 527.4
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 6.0,
+    "F1a": 642.7,
+    "F1i": 565.1,
+    "F1u": 527.4,
+    "dAi": 77.6,
+    "dAu": 115.3,
+    "basin": true,
+    "M2": 0.04809,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 584.6,
+    "dAi_post": 19.5,
+    "M2_post": 3.42991,
+    "A5_F1_secondary": [
+     599.6,
+     787.1
+    ],
+    "identity_kept_post": false
+   }
+  },
+  {
+   "f0": 385,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 358.0,
+    "a": 650.0,
+    "u": 358.0
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 650.0,
+    "F1i": 358.0,
+    "F1u": 358.0,
+    "dAi": 291.9,
+    "dAu": 292.0,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 707.7,
+    "dAi_post": 349.7,
+    "M2_post": 2.79653,
+    "A5_F1_secondary": [
+     480.5,
+     681.6
+    ],
+    "identity_kept_post": true
+   }
+  },
+  {
+   "f0": 385,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 358.8,
+    "a": 645.3,
+    "u": 358.0
+   },
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "F1a": 645.3,
+    "F1i": 358.8,
+    "F1u": 358.0,
+    "dAi": 286.5,
+    "dAu": 287.3,
+    "basin": true,
+    "M2": 0.0,
+    "feasible": true
+   },
+   "feasible": true,
+   "round_trip": {
+    "F1a_post": 747.1,
+    "dAi_post": 388.3,
+    "M2_post": 2.47525,
+    "A5_F1_secondary": [
+     476.6,
+     697.3
+    ],
+    "identity_kept_post": true
+   }
+  }
+ ],
+ "verdict": {
+  "n_groups": 8,
+  "n_feasible": 8,
+  "n_roundtrip_identity_kept": 5,
+  "C_I_cap_C_F_nonempty_all": true,
+  "stop": "STOP_A_nonempty_witness",
+  "grade": "PARTIAL representation-space only"
+ },
+ "status": {
+  "D3_R0": "RUN",
+  "D3_R1": "NO_PARETO",
+  "D3_R2": "STOP_A_C1_pareto_already",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "representation_space": "C_I ∩ C_F ≠ ∅ for 8/8 groups (STOP_A constructive).",
+  "m0_already_feasible": "Most groups need ε=0 — centroid m0 already satisfies P1.3 identity+basin+M2. Only F0=300 needs ε=6 (M2 0.048<<0.15).",
+  "audio_roundtrip": "identity kept 5/8 — grade PARTIAL (representation-space witness only). NSF/vocoder can erode F1 identity.",
+  "instrument_note": "P1.3 soft-centroid sees identity on m0 that A5 peaks previously rejected — consistent with D3 mechanism (proxy vs peaks).",
+  "relation_to_D3_R2": "Feasible acoustic target exists; R2Head question isolated to representability of m*.",
+  "grade": "PARTIAL representation-space GO; audio-space not fully witnessed.",
+  "continuous": "LOCKED"
+ }
+}

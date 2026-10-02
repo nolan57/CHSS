@@ -95,47 +95,97 @@ def main():
                      "y16_rms_db": round(float(20 * np.log10(
                          np.sqrt(np.mean(y ** 2)) + 1e-12)), 1)}
 
-    # stage 3: final-audio formants (from the committed Z1 gate output)
+    # stage 3: final-audio formants (from the regenerated Z1 gate output)
     z1 = json.load(open(os.path.join(BASE, "dA9_z1_vowel_out.json"),
                         encoding="utf-8"))
     stage3 = {v: {"final_F1": z1["vowels"][v]["measured_F1"],
                   "final_F2": z1["vowels"][v]["measured_F2"]}
               for v in VOWELS}
+    stage3_src = "inherited_from:dA9_z1_vowel_out.json (re-run same day)"
 
-    sets = {v: set(s["y_dsp_env_peaks"]) for v, s in stage2.items()}
+    # --- collapse detection (tolerance-based; the estimator merge window
+    # is 150 Hz, so peaks within 150 Hz count as the SAME lobe) ---
     import itertools
-    jacc = [len(sets[a] & sets[b]) / max(1, len(sets[a] | sets[b]))
-            for a, b in itertools.combinations(VOWELS, 2)]
-    dominant_shared = all(
-        set(s["y_dsp_env_peaks"][:3]) == set(stage2["a"]["y_dsp_env_peaks"][:3])
-        for s in stage2.values())
+    MERGE_HZ = 150.0
+
+    def lists_match(pa, pb, tol=MERGE_HZ):
+        """fraction of a's peaks that have a partner in b within tol"""
+        if not pa or not pb:
+            return 0.0
+        hit = sum(1 for x in pa if any(abs(x - y) <= tol for y in pb))
+        return hit / len(pa)
+
+    pairs = list(itertools.combinations(VOWELS, 2))
+    share = {f"{a}-{b}": round(lists_match(stage2[a]["y_dsp_env_peaks"],
+                                           stage2[b]["y_dsp_env_peaks"]), 3)
+             for a, b in pairs}
+    physics_collapsed = all(s >= 0.6 for s in share.values())
+    dom = {v: [p for p in stage2[v]["y_dsp_env_peaks"][:3]] for v in VOWELS}
+    dom_shared = all(
+        all(any(abs(x - y) <= MERGE_HZ for y in dom["a"])
+            for x in dom[v])
+        for v in VOWELS)
+
+    # stage differentiation (each stage: does it distinguish a/i/u?)
+    import itertools as it
+    ctrl_diff = bool(stage1["differentiated"])
+    physics_diff = not physics_collapsed
+
+    def pair_diff(pairs_f, tol_f=40, tol_g=150):
+        return all((abs(p[0] - q[0]) > tol_f and abs(p[1] - q[1]) > tol_f)
+                   or abs(p[1] - q[1]) > tol_g or abs(p[0] - q[0]) > 100
+                   for p, q in it.combinations(pairs_f, 2))
+    final_pairs = [(stage3[v]["final_F1"], stage3[v]["final_F2"])
+                   for v in VOWELS]
+    final_diff = bool(pair_diff(final_pairs))
+
+    if ctrl_diff and physics_collapsed and not final_diff:
+        loc = "PHYSICS RENDER"
+        loc_why = ("control space differentiates; the smoothed-KL render "
+                   "collapses the vowels to shared envelope lobes (within "
+                   "the 150 Hz estimator window); final audio inherits.")
+    elif ctrl_diff and physics_diff and not final_diff:
+        loc = "L4 COMPLETION"
+        loc_why = ("control and physics differentiate; the completion/"
+                   "vocoder stage loses the contrast.")
+    elif ctrl_diff and physics_diff and final_diff:
+        loc = "NO COLLAPSE"
+        loc_why = "all three stages differentiate the vowels."
+    elif not ctrl_diff:
+        loc = "CONTROL SPACE"
+        loc_why = "control-space targets themselves are not differentiated."
+    else:
+        loc = "AMBIGUOUS"
+        loc_why = "stage differentiation pattern not covered by the rules."
     collapse = {
-        "control_space": stage1["differentiated"],
-        "physics_render": all(j >= 0.6 for j in jacc) and dominant_shared,
-        "peak_jaccard": {f"{a}-{b}": round(j, 2)
-                         for (a, b), j in zip(
-                             itertools.combinations(VOWELS, 2), jacc)},
-        "dominant_low_peaks_shared": bool(dominant_shared),
-        "vowel_distinctive_peaks": "NONE (all three lists share the same dominant comb; no formant-distinctive peaks)"
+        "control_space": ctrl_diff,
+        "physics_render_collapsed": physics_collapsed,
+        "peak_share_within_150hz": share,
+        "dominant_low_peaks_shared": bool(dom_shared),
+        "vowel_distinctive_peaks": (
+            "NONE (dominant peaks shared within %d Hz across all vowels; "
+            "no formant-distinctive peaks)" % int(MERGE_HZ))
+        if physics_collapsed else
+        "present (peak lists differ beyond the %d Hz merge window)" % int(MERGE_HZ),
     }
     out = {"package": "Z1 exact reproducible collapse localization",
            "carrier": {"F0": F0, "T_frames": T, "seed": "deterministic"},
            "stage1_control_space": stage1,
            "stage2_physics_render": stage2,
            "stage3_final_audio": stage3,
+           "stage3_source": stage3_src,
            "collapse_localization": collapse,
-           "verdict": (
-               "Collapse occurs at the PHYSICS RENDER stage: control "
-               "space differentiates the three vowels; the smoothed-KL "
-               "render collapses them to the same envelope peaks; the "
-               "final audio inherits.") if stage1["differentiated"]
-               and not collapse["physics_render"] else
-               "See stage data."}
+           "stage_differentiation": {"control": ctrl_diff,
+                                     "physics": physics_diff,
+                                     "final": final_diff},
+           "localization": loc,
+           "verdict": f"Collapse located at: {loc}. {loc_why}"}
     json.dump(out, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("stage1:", stage1)
     for v in VOWELS:
         print(f"stage2[{v}]:", stage2[v])
+    print("localization:", loc)
     print("verdict:", out["verdict"])
 
 

@@ -1,0 +1,77 @@
+{
+ "gate": "REC-K8 best-of-N + ZW-V1 acoustic selection",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md §3.2",
+ "ckpt": "r2v6_gpu_renderer.pt",
+ "n_per_vowel": 16,
+ "sigma_z": 0.15,
+ "sigma_a": 0.04,
+ "geolib_inputs": false,
+ "selection_score": "min(F1a-Fi, F1a-Fu, Fi2-Fa2, Fa2-Fu2)",
+ "baseline_n0": {
+  "formants": {
+   "i": [
+    312.5,
+    466.796875
+   ],
+   "a": [
+    322.265625,
+    509.765625
+   ],
+   "u": [
+    312.5,
+    468.75
+   ]
+  },
+  "score": -43.0,
+  "d1": true,
+  "d2": false,
+  "verdict": "FAIL"
+ },
+ "best_of_n": {
+  "indices": {
+   "i": 0,
+   "a": 3,
+   "u": 0
+  },
+  "formants": {
+   "i": [
+    312.5,
+    466.796875
+   ],
+   "a": [
+    337.890625,
+    492.1875
+   ],
+   "u": [
+    312.5,
+    468.75
+   ]
+  },
+  "score": -25.4,
+  "d1": true,
+  "d2": false,
+  "verdict": "FAIL"
+ },
+ "n_candidates_per_vowel": 16,
+ "search_space": 4096,
+ "candidate_stats": {
+  "i": {
+   "F1_mean": 312.5,
+   "F1_std": 0.0,
+   "F2_mean": 466.8,
+   "F2_std": 0.0
+  },
+  "a": {
+   "F1_mean": 335.1,
+   "F1_std": 6.2,
+   "F2_mean": 504.4,
+   "F2_std": 8.2
+  },
+  "u": {
+   "F1_mean": 333.0,
+   "F1_std": 11.8,
+   "F2_mean": 519.9,
+   "F2_std": 30.3
+  }
+ }
+}

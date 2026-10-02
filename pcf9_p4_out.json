@@ -1,0 +1,606 @@
+{
+ "gate": "P4 two-phoneme transitions (a→i, i→u)",
+ "not_a_naturalness_test": true,
+ "transitions": [
+  "a->i",
+  "i->u"
+ ],
+ "grid": {
+  "F0": [
+   120.0,
+   220.0
+  ],
+  "alpha": [
+   0.0,
+   0.1
+  ],
+  "T_frames": 80,
+  "n_cells": 8,
+  "trajectory": "smoothstep geometry interp"
+ },
+ "gates": {
+  "P4_A_identity_endpoints": "start/end in component F1 basin (±200)",
+  "P4_B_trajectory_continuity": "max adjacent |ΔF1| ≤ 120.0 Hz",
+  "P4_C_transition_realization": "mid F1 between endpoints, distinct from both; vs concat control"
+ },
+ "cells": [
+  {
+   "transition": "a->i",
+   "f0": 120,
+   "alpha": 0.0,
+   "F1_slices": [
+    654.1,
+    650.8,
+    644.1,
+    620.9,
+    585.8,
+    526.7,
+    501.0,
+    471.0
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 59.2,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": true,
+    "mid_F1": 585.8,
+    "start": 654.1,
+    "end": 471.0,
+    "endpoint_band": [
+     490.0,
+     644.6
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": true,
+    "direction_consistent": true
+   },
+   "concat_control": {
+    "F1_slices": [
+     655.2,
+     666.1,
+     654.9,
+     649.4,
+     516.8,
+     513.3,
+     508.2,
+     480.5
+    ],
+    "P4_B": false,
+    "P4_C": true,
+    "jump": {
+     "max_adjacent_jump_hz": 132.6,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 516.8,
+     "start": 655.2,
+     "end": 480.5,
+     "endpoint_band": [
+      490.0,
+      644.6
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": true,
+     "direction_consistent": false
+    }
+   },
+   "action": "EMIT"
+  },
+  {
+   "transition": "a->i",
+   "f0": 120,
+   "alpha": 0.1,
+   "F1_slices": [
+    665.8,
+    664.8,
+    649.3,
+    627.7,
+    599.8,
+    539.3,
+    526.9,
+    521.4
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 60.5,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": true,
+    "mid_F1": 599.8,
+    "start": 665.8,
+    "end": 521.4,
+    "endpoint_band": [
+     490.0,
+     644.6
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": true,
+    "direction_consistent": true
+   },
+   "concat_control": {
+    "F1_slices": [
+     655.2,
+     666.1,
+     654.9,
+     649.4,
+     516.8,
+     513.3,
+     508.2,
+     480.5
+    ],
+    "P4_B": false,
+    "P4_C": true,
+    "jump": {
+     "max_adjacent_jump_hz": 132.6,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 516.8,
+     "start": 655.2,
+     "end": 480.5,
+     "endpoint_band": [
+      490.0,
+      644.6
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": true,
+     "direction_consistent": false
+    }
+   },
+   "action": "EMIT"
+  },
+  {
+   "transition": "a->i",
+   "f0": 220,
+   "alpha": 0.0,
+   "F1_slices": [
+    651.9,
+    647.0,
+    665.4,
+    657.8,
+    479.4,
+    450.3,
+    444.3,
+    450.2
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": false,
+    "max_adjacent_jump_hz": 178.4,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": true,
+    "mid_F1": 479.4,
+    "start": 651.9,
+    "end": 450.2,
+    "endpoint_band": [
+     490.0,
+     644.6
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": true,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     652.1,
+     648.6,
+     670.8,
+     663.8,
+     450.3,
+     446.6,
+     444.3,
+     450.0
+    ],
+    "P4_B": false,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 213.5,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 450.3,
+     "start": 652.1,
+     "end": 450.0,
+     "endpoint_band": [
+      490.0,
+      644.6
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  },
+  {
+   "transition": "a->i",
+   "f0": 220,
+   "alpha": 0.1,
+   "F1_slices": [
+    653.1,
+    650.1,
+    667.4,
+    655.8,
+    486.4,
+    451.1,
+    447.7,
+    455.2
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": false,
+    "max_adjacent_jump_hz": 169.4,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": true,
+    "mid_F1": 486.4,
+    "start": 653.1,
+    "end": 455.2,
+    "endpoint_band": [
+     490.0,
+     644.6
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": true,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     652.1,
+     648.6,
+     670.8,
+     663.8,
+     450.3,
+     446.6,
+     444.3,
+     450.0
+    ],
+    "P4_B": false,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 213.5,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 450.3,
+     "start": 652.1,
+     "end": 450.0,
+     "endpoint_band": [
+      490.0,
+      644.6
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  },
+  {
+   "transition": "i->u",
+   "f0": 120,
+   "alpha": 0.0,
+   "F1_slices": [
+    519.7,
+    483.3,
+    516.5,
+    516.8,
+    517.6,
+    514.6,
+    503.4,
+    511.3
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 36.5,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": false,
+    "mid_F1": 517.6,
+    "start": 519.7,
+    "end": 511.3,
+    "endpoint_band": [
+     462.1,
+     490.0
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": false,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     519.8,
+     481.2,
+     515.4,
+     515.0,
+     519.1,
+     515.4,
+     503.0,
+     511.4
+    ],
+    "P4_B": true,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 38.6,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 519.1,
+     "start": 519.8,
+     "end": 511.4,
+     "endpoint_band": [
+      462.1,
+      490.0
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  },
+  {
+   "transition": "i->u",
+   "f0": 120,
+   "alpha": 0.1,
+   "F1_slices": [
+    522.7,
+    514.2,
+    518.1,
+    520.4,
+    519.6,
+    516.6,
+    510.4,
+    511.8
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 8.5,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": false,
+    "mid_F1": 519.6,
+    "start": 522.7,
+    "end": 511.8,
+    "endpoint_band": [
+     462.1,
+     490.0
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": false,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     519.8,
+     481.2,
+     515.4,
+     515.0,
+     519.1,
+     515.4,
+     503.0,
+     511.4
+    ],
+    "P4_B": true,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 38.6,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 519.1,
+     "start": 519.8,
+     "end": 511.4,
+     "endpoint_band": [
+      462.1,
+      490.0
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  },
+  {
+   "transition": "i->u",
+   "f0": 220,
+   "alpha": 0.0,
+   "F1_slices": [
+    447.8,
+    458.4,
+    454.5,
+    449.4,
+    451.3,
+    449.2,
+    450.1,
+    449.6
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 10.6,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": false,
+    "mid_F1": 451.3,
+    "start": 447.8,
+    "end": 449.6,
+    "endpoint_band": [
+     462.1,
+     490.0
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": false,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     447.9,
+     458.9,
+     455.9,
+     448.2,
+     454.5,
+     453.0,
+     450.0,
+     449.7
+    ],
+    "P4_B": true,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 11.0,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 454.5,
+     "start": 447.9,
+     "end": 449.7,
+     "endpoint_band": [
+      462.1,
+      490.0
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  },
+  {
+   "transition": "i->u",
+   "f0": 220,
+   "alpha": 0.1,
+   "F1_slices": [
+    447.6,
+    456.9,
+    457.7,
+    449.2,
+    453.6,
+    452.2,
+    445.9,
+    452.2
+   ],
+   "P4_A_endpoints": {
+    "start_ok": true,
+    "end_ok": true,
+    "PASS": true
+   },
+   "P4_B_continuity": {
+    "PASS": true,
+    "max_adjacent_jump_hz": 9.3,
+    "jump_bar_hz": 120.0
+   },
+   "P4_C_transition": {
+    "PASS": false,
+    "mid_F1": 453.6,
+    "start": 447.6,
+    "end": 452.2,
+    "endpoint_band": [
+     462.1,
+     490.0
+    ],
+    "inside_band": true,
+    "distinct_from_endpoints": false,
+    "direction_consistent": false
+   },
+   "concat_control": {
+    "F1_slices": [
+     447.9,
+     458.9,
+     455.9,
+     448.2,
+     454.5,
+     453.0,
+     450.0,
+     449.7
+    ],
+    "P4_B": true,
+    "P4_C": false,
+    "jump": {
+     "max_adjacent_jump_hz": 11.0,
+     "jump_bar_hz": 120.0
+    },
+    "trans": {
+     "mid_F1": 454.5,
+     "start": 447.9,
+     "end": 449.7,
+     "endpoint_band": [
+      462.1,
+      490.0
+     ],
+     "inside_band": true,
+     "distinct_from_endpoints": false,
+     "direction_consistent": false
+    }
+   },
+   "action": "ABORT"
+  }
+ ],
+ "verdict": {
+  "P4_A": "PASS",
+  "P4_B": "FAIL",
+  "P4_C": "FAIL",
+  "P4_overall": "PARTIAL"
+ },
+ "P3_B": "DEFERRED_RESEARCH_EVIDENCE",
+ "status": {
+  "P3_A": "CLOSED",
+  "P3_B": "DEFERRED",
+  "P4": "RUN",
+  "P4_continuous_speech": "LOCKED_until_P4",
+  "P5_D3": "DEFERRED"
+ },
+ "interpretation": {
+  "P4_A": "PASS 8/8 — endpoints stay in component F1 basin.",
+  "P4_B": "PARTIAL — a->i @120 smooth (max jump small, monotone 654->471). a->i @220 FAIL jump ~177 Hz at mid (658->479). i->u continuous (flat).",
+  "P4_C": "PARTIAL — a->i realizes a real path (mid between endpoints). i->u F1 almost flat (lib 490 vs 462) so distinct-from-endpoints bar is pair-inappropriate; path is continuous but not F1-separable.",
+  "concat_note": "concat control recorded per cell; a->i path is graded, not two static plates.",
+  "finding": "Coarticulation geometry interpolation works; register-dependent mid-transition jump at 220 is a residual trajectory/realization issue (same family as earlier 220 instrument/register work, now on the path not endpoints).",
+  "P3_B": "DEFERRED_RESEARCH_EVIDENCE (per route).",
+  "next": [
+   "P4-B: inspect 220 a->i mid path (duration/smoothing on geometry traj)",
+   "P4-C: add F2 or mel-distance transition metric for close-F1 pairs like i->u"
+  ]
+ }
+}

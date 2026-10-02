@@ -1,0 +1,59 @@
+{
+ "gate": "C1 regression — old == component",
+ "date": "2026-10-02T15:08:24Z",
+ "frozen_set": [
+  "a",
+  "i",
+  "u"
+ ],
+ "f0_grid": [
+  120.0,
+  220.0,
+  300.0,
+  385.0
+ ],
+ "alphas": [
+  0.0,
+  0.1
+ ],
+ "rows": [
+  {
+   "phoneme": "a",
+   "geometry_match": true,
+   "formants_match": true,
+   "relative_targets_match": true,
+   "f0_grid_admitted": true,
+   "alpha_grid_admitted": true,
+   "state_consistent": true,
+   "physical_contract_on_states": true,
+   "identity_package_preserved": true,
+   "PASS": true
+  },
+  {
+   "phoneme": "i",
+   "geometry_match": true,
+   "formants_match": true,
+   "relative_targets_match": true,
+   "f0_grid_admitted": true,
+   "alpha_grid_admitted": true,
+   "state_consistent": true,
+   "physical_contract_on_states": true,
+   "identity_package_preserved": true,
+   "PASS": true
+  },
+  {
+   "phoneme": "u",
+   "geometry_match": true,
+   "formants_match": true,
+   "relative_targets_match": true,
+   "f0_grid_admitted": true,
+   "alpha_grid_admitted": true,
+   "state_consistent": true,
+   "physical_contract_on_states": true,
+   "identity_package_preserved": true,
+   "PASS": true
+  }
+ ],
+ "PASS": true,
+ "note": "structural/state regression only; audio bit-equality is a renderer-certification concern (not required for C1 architecture refactor)"
+}

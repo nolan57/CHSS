@@ -1,0 +1,68 @@
+{
+ "gate": "A5 independent instrument — ZW-V1 env_formants on NSF audio (A2 R2Head λ=10)",
+ "independence": "NOT the IG-1 soft-centroid training estimator; FFT envelope peak-pick on vocoded audio (dA9_r2v3_zwv1 / z1 family)",
+ "checkpoint": "pcf3c_a2_lam10_renderer.pt",
+ "inputs": "geo-lib a44 + neutral Z + fixed F0 (no CoreArtic)",
+ "registers": {
+  "120": {
+   "formants": {
+    "i": [
+     475,
+     627
+    ],
+    "a": [
+     312,
+     740
+    ],
+    "u": [
+     469,
+     639
+    ]
+   },
+   "F1_a_max": false,
+   "F2_order": false
+  },
+  "385": {
+   "formants": {
+    "i": [
+     430,
+     645
+    ],
+    "a": [
+     340,
+     734
+    ],
+    "u": [
+     395,
+     646
+    ]
+   },
+   "F1_a_max": false,
+   "F2_order": false
+  }
+ },
+ "library_measured_F1F2": {
+  "i": [
+   490,
+   1593
+  ],
+  "a": [
+   645,
+   1494
+  ],
+  "u": [
+   462,
+   1305
+  ]
+ },
+ "verdict": {
+  "both_ZWV1_directions_any_register": false,
+  "F1_a_max_all_registers": false,
+  "A5_independent_agrees_with_IG1": false
+ },
+ "status": {
+  "A5_independent": "RUN",
+  "PCF-4_IG_wire": "NOT_RUN",
+  "PCF-5_G1C_ABX": "NOT_RUN"
+ }
+}

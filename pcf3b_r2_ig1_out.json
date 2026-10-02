@@ -1,0 +1,154 @@
+{
+ "gate": "Branch A — R2 + IG-1 formant pull (single factor vs PCF-3 R2)",
+ "arm": "R2 + IG-1 (REC-K2 soft-centroid pull)",
+ "scaffold": "R2Head shared+phoneme head (pcf3_pilot_train)",
+ "loss": "band-weighted mel L1 (λ=1) + relative-log formant pull (λ=25.0, F1 (250.0, 800.0) / F2 (1100.0, 2000.0))",
+ "single_factor_vs": "pcf3_pilot_train --arm r2 (pure L1)",
+ "identity_source": "geo-lib formants_meas (PCF-2 lock)",
+ "epochs": 30,
+ "smoke": false,
+ "train_hist_tail": [
+  {
+   "mel": 5.8534,
+   "form": 0.0415
+  },
+  {
+   "mel": 5.7896,
+   "form": 0.0345
+  },
+  {
+   "mel": 5.7972,
+   "form": 0.0398
+  },
+  {
+   "mel": 5.7877,
+   "form": 0.0398
+  },
+  {
+   "mel": 5.7305,
+   "form": 0.0408
+  }
+ ],
+ "M2_holdout_mel_l1": 2.7966,
+ "M2_holdout_kl_vs_real": 12.4024,
+ "M2_abort_vs_C0": true,
+ "C0_bar": 2.6581,
+ "M1_canonical_f0_120": {
+  "peaks": {
+   "a": [
+    212.4,
+    413.5
+   ],
+   "i": [
+    499.7,
+    729.5
+   ],
+   "u": [
+    442.2,
+    614.6
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M3_canonical_f0_385": {
+  "peaks": {
+   "a": [
+    212.4,
+    413.5
+   ],
+   "i": [
+    499.7,
+    729.5
+   ],
+   "u": [
+    442.2,
+    614.6
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M4_intervention_a44_swap": {
+  "peaks_when_a44_is_i": [
+   499.7,
+   729.5
+  ],
+  "peaks_when_a44_is_a": [
+   212.4,
+   413.5
+  ],
+  "moved": true
+ },
+ "M1_mel_L1_between_vowels": {
+  "a-i": 0.55085,
+  "a-u": 0.68722,
+  "i-u": 0.3597
+ },
+ "baseline_pcf3_r2": {
+  "M2_holdout_mel_l1": 2.5133,
+  "M1_F1_a_max": false,
+  "M1_F2_order": false,
+  "M4_moved": true,
+  "mel_delta": {
+   "a-i": 0.32832,
+   "a-u": 0.47619,
+   "i-u": 0.38415
+  }
+ },
+ "verdict": {
+  "M1_identity": "FAIL",
+  "M2_fidelity": "ABORT",
+  "M4_sensitivity": "yes",
+  "M1_IG1_instrument": "FAIL"
+ },
+ "status": {
+  "branch_A_ig1": "RUN",
+  "PCF-6_personalization": "LOCKED_until_M1_pass"
+ },
+ "IG1_centroid_probe": {
+  "rows": {
+   "a": {
+    "ig1_centroid_F1": 642.5,
+    "target_F1": 644.6,
+    "ig1_centroid_F2": 1174.9,
+    "target_F2": 1493.8,
+    "dF1": -2.1,
+    "dF2": -318.8
+   },
+   "i": {
+    "ig1_centroid_F1": 498.0,
+    "target_F1": 490.0,
+    "ig1_centroid_F2": 1586.8,
+    "target_F2": 1593.0,
+    "dF1": 8.0,
+    "dF2": -6.3
+   },
+   "u": {
+    "ig1_centroid_F1": 476.0,
+    "target_F1": 462.1,
+    "ig1_centroid_F2": 1543.6,
+    "target_F2": 1305.5,
+    "dF1": 13.9,
+    "dF2": 238.1
+   }
+  },
+  "F1_a_max": true,
+  "F2_order": false,
+  "note": "IG-1 training instrument (soft centroid in fixed windows) — A5: independent of peak-picker M1"
+ },
+ "interpretation": {
+  "question": "Can identity survive neural realization if we steer R2 a44-sensitivity with IG-1 formant pull?",
+  "answer": "PARTIAL — F1 identity direction RESTORED on the IG-1 instrument; F2 incomplete; fidelity ABORT.",
+  "IG1_instrument": {
+   "F1_centroids_vs_targets": "a 642.5/644.6 · i 498/490 · u 476/462 — F1 almost exact",
+   "F1_a_max": true,
+   "F2": "i 1587/1593 excellent; a 1175/1494 short; u 1544/1306 high → F2_order FAIL (i>u>a)"
+  },
+  "peak_picker_M1": "Still FAIL (different instrument; A5). Mel Δ increased vs PCF-3 R2 (0.55/0.69/0.36).",
+  "M2_fidelity": "ABORT 2.7966 > 2.6581 — contrast cost is real (A1 / C1 REC-K2 lesson).",
+  "vs_C1_RECK2": "Same family: geo-lib d1 PARTIAL, holdout abort. New: scaffold is R2 heads, F1 centroids land on target almost exactly.",
+  "vs_PCF3_R2": "PCF-3 R2 pure-L1: sensitivity yes, identity direction no. +IG-1: F1 direction yes on training instrument.",
+  "branch_status": "A executed → PARTIAL. Do NOT auto-upgrade C1(a). Next single-factor options: (A2) λ_form rebalance for fidelity, (D) identity-on-geometry + IG as acceptance guard only, (C) IG-2 physics critic."
+ }
+}

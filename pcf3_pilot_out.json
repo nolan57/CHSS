@@ -1,0 +1,242 @@
+{
+ "gate": "PCF-3 narrow renderer pilot",
+ "date_note": "canonical speaker only; 3 arms; same data/budget/loss",
+ "corpus": "renders_v1 + geo-lib substituted a44 (voweltrack)",
+ "loss": "band-weighted mel L1 3x 250-3200 (NO contrast vehicle)",
+ "identity_source": "geo-lib (PCF-2 lock)",
+ "holdout": "SPEAKER-DISJOINT last 12 (2 speakers x 6)",
+ "smoke": false,
+ "arms": {
+  "r0": {
+   "params_M": 1.807,
+   "epochs": 30,
+   "train_hist_tail": [
+    5.0812,
+    5.0687,
+    5.1785,
+    5.2006,
+    5.0951
+   ],
+   "M2_holdout_mel_l1": 2.4773,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": false,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      241.1,
+      614.6
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      241.1,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      241.1,
+      614.6
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      241.1,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     241.1,
+     614.6
+    ],
+    "peaks_when_a44_is_a": [
+     241.1,
+     614.6
+    ],
+    "moved": false
+   },
+   "M1_mel_L1_between_vowels": {
+    "a-i": 0.07305,
+    "a-u": 0.07407,
+    "i-u": 0.00402
+   },
+   "M1_collapse": false
+  },
+  "r1": {
+   "params_M": 1.81,
+   "epochs": 30,
+   "train_hist_tail": [
+    5.0798,
+    5.0672,
+    5.1753,
+    5.1975,
+    5.0934
+   ],
+   "M2_holdout_mel_l1": 2.476,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": false,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      241.1,
+      614.6
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      241.1,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      241.1,
+      614.6
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      241.1,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     241.1,
+     614.6
+    ],
+    "peaks_when_a44_is_a": [
+     241.1,
+     614.6
+    ],
+    "moved": false
+   },
+   "M1_mel_L1_between_vowels": {
+    "a-i": 0.07633,
+    "a-u": 0.01527,
+    "i-u": 0.08247
+   },
+   "M1_collapse": false
+  },
+  "r2": {
+   "params_M": 1.931,
+   "epochs": 30,
+   "train_hist_tail": [
+    5.0629,
+    5.0425,
+    5.1345,
+    5.1307,
+    5.0744
+   ],
+   "M2_holdout_mel_l1": 2.5133,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": false,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      212.4,
+      442.2
+     ],
+     "i": [
+      241.1,
+      442.2
+     ],
+     "u": [
+      298.6,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      212.4,
+      442.2
+     ],
+     "i": [
+      241.1,
+      442.2
+     ],
+     "u": [
+      298.6,
+      614.6
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     241.1,
+     442.2
+    ],
+    "peaks_when_a44_is_a": [
+     212.4,
+     442.2
+    ],
+    "moved": true
+   },
+   "M1_mel_L1_between_vowels": {
+    "a-i": 0.32832,
+    "a-u": 0.47619,
+    "i-u": 0.38415
+   },
+   "M1_collapse": false
+  }
+ },
+ "status": {
+  "PCF-3_pilot": "RUN",
+  "PCF-4_identity_guard": "NOT_RUN",
+  "PCF-5_ZWV1_production": "NOT_RUN"
+ },
+ "interpretation": {
+  "question": "Given frozen geo-lib identity targets as inputs, does identity survive realization (pure band-weighted L1, no contrast vehicle)?",
+  "answer": "NO — identity as G1-B formant directions does not survive pure-L1 realization on R0/R1/R2. R2 is the only arm with clear a44 sensitivity (M4) and large mel separation, but the identity basin is wrong. Fidelity (M2) is not the blocker.",
+  "M2": "All arms clear holdout abort (2.48/2.48/2.51 <= 2.658) — fidelity is NOT the failure.",
+  "M1": "R0/R1: a/i/u predicted mels essentially identical (collapse). R2: peaks move and a44 is sensitive (M4) but identity order FAIL.",
+  "M3": "F0 shift does not repair identity (R0/R1 still identical; R2 peaks stable but wrong direction).",
+  "M4": "R0/R1 ignore a44 swap; R2 moves with a44 (routing-level sensitivity, not acoustic identity).",
+  "branch_per_freeze": [
+   "do NOT scale personalization (PCF-6 stays deferred)",
+   "option A: strengthen target injection / formant pull (IG-1) under realization-quality C1",
+   "option B: REC-K1 split + contrast vehicle (C1b) — known fidelity/contrast tradeoff",
+   "option C: physics-as-critic IG-2 ceiling",
+   "option D: accept identity stays on geometry plane; renderer = texture only with IG ABORT"
+  ],
+  "principles_unchanged": "Component selected != realized; R2 failure does not falsify componentization (geometry identity PASS remains).",
+  "M1_precise": "Not a pure point-mass: mel L1 between vowels is ~0.07 (R0/R1) and ~0.33-0.48 (R2). Failure is G1-B formant-direction: peaks do not satisfy F1(a) max and F2(i)>F2(a)>F2(u).",
+  "M1_mel_delta": {
+   "r0": "~0.07",
+   "r1": "~0.02-0.08",
+   "r2": "~0.33-0.48"
+  }
+ }
+}

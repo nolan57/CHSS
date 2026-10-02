@@ -1,0 +1,271 @@
+{
+ "gate": "NSF structured sensitivity / attribution",
+ "case": "F0=300 α=0.1 /a/ witness",
+ "directions": {
+  "F1_band": {
+   "rows": [
+    {
+     "lam": -2.0,
+     "F1_post": 584.5,
+     "dF1_from_base": -0.15,
+     "E_post_vs_base_mel": 0.81369
+    },
+    {
+     "lam": -1.0,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.06,
+     "E_post_vs_base_mel": 0.54408
+    },
+    {
+     "lam": -0.5,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.03,
+     "E_post_vs_base_mel": 0.30579
+    },
+    {
+     "lam": 0.0,
+     "F1_post": 584.6,
+     "dF1_from_base": 0.0,
+     "E_post_vs_base_mel": 0.0
+    },
+    {
+     "lam": 0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.02,
+     "E_post_vs_base_mel": 0.32031
+    },
+    {
+     "lam": 1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.04,
+     "E_post_vs_base_mel": 0.55757
+    },
+    {
+     "lam": 2.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.07,
+     "E_post_vs_base_mel": 0.81991
+    }
+   ],
+   "dF1_dlam_near0": 0.05,
+   "max_abs_dF1": 0.1
+  },
+  "F2_band": {
+   "rows": [
+    {
+     "lam": -2.0,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.02,
+     "E_post_vs_base_mel": 0.40339
+    },
+    {
+     "lam": -1.0,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.01,
+     "E_post_vs_base_mel": 0.2597
+    },
+    {
+     "lam": -0.5,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.01,
+     "E_post_vs_base_mel": 0.14217
+    },
+    {
+     "lam": 0.0,
+     "F1_post": 584.6,
+     "dF1_from_base": 0.0,
+     "E_post_vs_base_mel": 0.0
+    },
+    {
+     "lam": 0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.01,
+     "E_post_vs_base_mel": 0.19679
+    },
+    {
+     "lam": 1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.03,
+     "E_post_vs_base_mel": 0.37716
+    },
+    {
+     "lam": 2.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.07,
+     "E_post_vs_base_mel": 0.67938
+    }
+   ],
+   "dF1_dlam_near0": 0.02,
+   "max_abs_dF1": 0.1
+  },
+  "tilt": {
+   "rows": [
+    {
+     "lam": -2.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.1,
+     "E_post_vs_base_mel": 1.03811
+    },
+    {
+     "lam": -1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.01,
+     "E_post_vs_base_mel": 0.67231
+    },
+    {
+     "lam": -0.5,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.02,
+     "E_post_vs_base_mel": 0.41696
+    },
+    {
+     "lam": 0.0,
+     "F1_post": 584.6,
+     "dF1_from_base": 0.0,
+     "E_post_vs_base_mel": 0.0
+    },
+    {
+     "lam": 0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.05,
+     "E_post_vs_base_mel": 0.43708
+    },
+    {
+     "lam": 1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.09,
+     "E_post_vs_base_mel": 0.71918
+    },
+    {
+     "lam": 2.0,
+     "F1_post": 584.8,
+     "dF1_from_base": 0.16,
+     "E_post_vs_base_mel": 1.18257
+    }
+   ],
+   "dF1_dlam_near0": 0.05,
+   "max_abs_dF1": 0.2
+  },
+  "harmonic": {
+   "rows": [
+    {
+     "lam": -2.0,
+     "F1_post": 584.8,
+     "dF1_from_base": 0.1,
+     "E_post_vs_base_mel": 0.88292
+    },
+    {
+     "lam": -1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.04,
+     "E_post_vs_base_mel": 0.53572
+    },
+    {
+     "lam": -0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.01,
+     "E_post_vs_base_mel": 0.28279
+    },
+    {
+     "lam": 0.0,
+     "F1_post": 584.6,
+     "dF1_from_base": 0.0,
+     "E_post_vs_base_mel": 0.0
+    },
+    {
+     "lam": 0.5,
+     "F1_post": 584.6,
+     "dF1_from_base": -0.0,
+     "E_post_vs_base_mel": 0.25138
+    },
+    {
+     "lam": 1.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.01,
+     "E_post_vs_base_mel": 0.43385
+    },
+    {
+     "lam": 2.0,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.05,
+     "E_post_vs_base_mel": 0.67035
+    }
+   ],
+   "dF1_dlam_near0": -0.01,
+   "max_abs_dF1": 0.1
+  },
+  "loudness": {
+   "rows": [
+    {
+     "lam": -2.0,
+     "F1_post": 584.9,
+     "dF1_from_base": 0.25,
+     "E_post_vs_base_mel": 2.81791
+    },
+    {
+     "lam": -1.0,
+     "F1_post": 584.8,
+     "dF1_from_base": 0.15,
+     "E_post_vs_base_mel": 1.14059
+    },
+    {
+     "lam": -0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.06,
+     "E_post_vs_base_mel": 0.53111
+    },
+    {
+     "lam": 0.0,
+     "F1_post": 584.6,
+     "dF1_from_base": 0.0,
+     "E_post_vs_base_mel": 0.0
+    },
+    {
+     "lam": 0.5,
+     "F1_post": 584.7,
+     "dF1_from_base": 0.07,
+     "E_post_vs_base_mel": 0.4245
+    },
+    {
+     "lam": 1.0,
+     "F1_post": 584.8,
+     "dF1_from_base": 0.17,
+     "E_post_vs_base_mel": 0.69702
+    },
+    {
+     "lam": 2.0,
+     "F1_post": 585.0,
+     "dF1_from_base": 0.31,
+     "E_post_vs_base_mel": 1.05595
+    }
+   ],
+   "dF1_dlam_near0": 0.01,
+   "max_abs_dF1": 0.3
+  }
+ },
+ "attribution": {
+  "dominant_direction": "F1_band",
+  "abs_slopes": {
+   "F1_band": 0.05,
+   "F2_band": 0.02,
+   "tilt": 0.05,
+   "harmonic": 0.01,
+   "loudness": 0.01
+  },
+  "reading": "F1-band aligned distortion"
+ },
+ "status": {
+  "D3_R0_1": "CLOSED_PIPELINE",
+  "struct_sens": "RUN",
+  "D3_R2": "HOLD_requires_renderer_independent_identity_contract",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "local_structured_slopes": "all |dF1/dλ| ≤ 0.05 Hz per unit; max |ΔF1| ≤ 0.3 Hz on these directions at the witness",
+  "not_anisotropic_proof": "F1_band (0.05) ≈ tilt (0.05) ≫ F2/harmonic/loud — weak, not a clean formant-band Jacobian claim",
+  "key": "58 Hz /a/ F1 drop pre→post is a FINITE R_NSF map effect, not captured by local J at m*",
+  "refined_mechanism": "systematic NSF bias (finite mapping / mel-reextract), not chaotic noise, not strongly anisotropic locally",
+  "geo_ref_role": "physical prior only — not independent acoustic oracle",
+  "D3_R2": "HOLD — requires renderer-independent identity contract first"
+ }
+}

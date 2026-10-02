@@ -1,0 +1,86 @@
+{
+ "component": "R2-v5 = C1 Phase-1b C1(b) group-separation",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md",
+ "contrast_vehicle": "C1(b) ONLY (mutex: no REC-K2/C1a in this arm)",
+ "c1b_definition": "variance-preservation + group-separation on geo-lib vowel bins; conditioning-driven (dominant-vowel from voweltrack); NO unconditional prior; NO adversarial",
+ "corpus": "renders_v1 + exemplar-substituted clean-nucleus a44 (voweltrack_v1 x geo-lib), planner a44 on -1 frames",
+ "loss": {
+  "mel": "band-weighted L1 3x 250-3200 Hz, lambda=1.0",
+  "c1b": "batch group-separation hinge (margin=1.0 ln-mel L2) + between-bin std match (pred vs target), lambda=2.0",
+  "fidelity_note": "co-equal fidelity kept (amendment A1)"
+ },
+ "arch": "r2v1 A44ToMelFiLM (imported), 1.81M params",
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cpu",
+ "smoke": false,
+ "holdout_mel_l1_vs_real": 2.6956,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024,
+ "c0_baseline_holdout_mel_l1": 2.5081,
+ "abort_window": 0.15,
+ "holdout_l1_abort": true,
+ "history": [
+  {
+   "epoch": 51,
+   "mel_l1": 5.478317181269328,
+   "c1b": 0.642346610625585,
+   "n_pairs": 20
+  },
+  {
+   "epoch": 52,
+   "mel_l1": 5.2096794446309405,
+   "c1b": 0.8118098725875219,
+   "n_pairs": 28
+  },
+  {
+   "epoch": 53,
+   "mel_l1": 5.2613914012908936,
+   "c1b": 0.6862274706363678,
+   "n_pairs": 21
+  },
+  {
+   "epoch": 54,
+   "mel_l1": 5.373007138570149,
+   "c1b": 0.4758838613828023,
+   "n_pairs": 26
+  },
+  {
+   "epoch": 55,
+   "mel_l1": 5.378664096196492,
+   "c1b": 0.7082632184028625,
+   "n_pairs": 34
+  },
+  {
+   "epoch": 56,
+   "mel_l1": 5.390427986780803,
+   "c1b": 0.5073166092236837,
+   "n_pairs": 21
+  },
+  {
+   "epoch": 57,
+   "mel_l1": 5.391245683034261,
+   "c1b": 0.503951499859492,
+   "n_pairs": 22
+  },
+  {
+   "epoch": 58,
+   "mel_l1": 5.345100084940593,
+   "c1b": 0.13711796204249063,
+   "n_pairs": 24
+  },
+  {
+   "epoch": 59,
+   "mel_l1": 5.348886013031006,
+   "c1b": 0.5257984399795532,
+   "n_pairs": 31
+  },
+  {
+   "epoch": 60,
+   "mel_l1": 5.47721807161967,
+   "c1b": 0.3876260320345561,
+   "n_pairs": 27
+  }
+ ]
+}

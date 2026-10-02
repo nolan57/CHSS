@@ -1,0 +1,528 @@
+{
+ "experiment": "D3-R0 / R0.1 / R0.2",
+ "checklist": "D3-R0_Feasible_Set_Existence_Experiment_Complete_Execution_Checklist.md",
+ "frozen": {
+  "identity_instrument": "P1.3_soft_centroid",
+  "DELTA_ID": 20.0,
+  "BASIN_HZ": 200.0,
+  "TAU_LOCAL_MEL": 0.15,
+  "TAU_note": "local mel perturbation budget only — not physical/perceptual truth",
+  "A5": "SECONDARY_DIAGNOSTIC",
+  "R2Head": "m0 source only, not optimized"
+ },
+ "search": {
+  "family": "Gaussian F1_a basis on /a/",
+  "sigmas": [
+   10.0,
+   20.0,
+   40.0,
+   80.0
+  ],
+  "eps_grid": [
+   0.0,
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   32.0
+  ],
+  "selection": "min E_local among feasible (no hand-pick)"
+ },
+ "groups": [
+  {
+   "f0": 120,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 579.8,
+    "a": 677.2,
+    "u": 570.8
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 677.2,
+    "f1_i": 579.8,
+    "f1_u": 570.8,
+    "dAi": 97.4,
+    "dAu": 106.5,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 415.8,
+     "a": 567.4,
+     "u": 451.6
+    },
+    "dAi_post": 151.6,
+    "dAu_post": 115.8,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      480.5,
+      644.5
+     ],
+     "a": [
+      714.8,
+      865.2
+     ],
+     "u": [
+      597.7,
+      839.8
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  },
+  {
+   "f0": 120,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 569.9,
+    "a": 675.3,
+    "u": 536.0
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 675.3,
+    "f1_i": 569.9,
+    "f1_u": 536.0,
+    "dAi": 105.4,
+    "dAu": 139.3,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 450.3,
+     "a": 597.2,
+     "u": 454.8
+    },
+    "dAi_post": 146.9,
+    "dAu_post": 142.4,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      480.5,
+      644.5
+     ],
+     "a": [
+      712.9,
+      865.2
+     ],
+     "u": [
+      595.7,
+      767.6
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  },
+  {
+   "f0": 220,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 415.7,
+    "a": 625.5,
+    "u": 415.0
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 625.5,
+    "f1_i": 415.7,
+    "f1_u": 415.0,
+    "dAi": 209.8,
+    "dAu": 210.4,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 414.2,
+     "a": 602.7,
+     "u": 414.2
+    },
+    "dAi_post": 188.5,
+    "dAu_post": 188.5,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      337.9,
+      548.8
+     ],
+     "a": [
+      322.3,
+      560.5
+     ],
+     "u": [
+      328.1,
+      548.8
+     ]
+    },
+    "A5_F1_a_max": false
+   }
+  },
+  {
+   "f0": 220,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 417.1,
+    "a": 637.7,
+    "u": 416.6
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 637.7,
+    "f1_i": 417.1,
+    "f1_u": 416.6,
+    "dAi": 220.6,
+    "dAu": 221.2,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 414.3,
+     "a": 621.4,
+     "u": 414.3
+    },
+    "dAi_post": 207.2,
+    "dAu_post": 207.2,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      337.9,
+      546.9
+     ],
+     "a": [
+      326.2,
+      560.5
+     ],
+     "u": [
+      339.8,
+      546.9
+     ]
+    },
+    "A5_F1_a_max": false
+   }
+  },
+  {
+   "f0": 300,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 569.9,
+    "a": 579.0,
+    "u": 559.9
+   },
+   "baseline_identity_pass": false,
+   "witness_kind": "CONSTRUCTIVE_REPAIRED",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 6.0,
+    "f1_a": 624.4,
+    "f1_i": 569.9,
+    "f1_u": 559.9,
+    "dAi": 54.5,
+    "dAu": 64.5,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.04809,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 375.2,
+     "a": 584.6,
+     "u": 282.2
+    },
+    "dAi_post": 209.4,
+    "dAu_post": 302.4,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.75964,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      396.5,
+      556.6
+     ],
+     "a": [
+      599.6,
+      787.1
+     ],
+     "u": [
+      394.5,
+      595.7
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  },
+  {
+   "f0": 300,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 565.1,
+    "a": 576.4,
+    "u": 527.4
+   },
+   "baseline_identity_pass": false,
+   "witness_kind": "CONSTRUCTIVE_REPAIRED",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 6.0,
+    "f1_a": 642.7,
+    "f1_i": 565.1,
+    "f1_u": 527.4,
+    "dAi": 77.6,
+    "dAu": 115.3,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.04809,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "B_NSF_preservation_failure",
+    "F1_post": {
+     "i": 572.8,
+     "a": 584.6,
+     "u": 361.6
+    },
+    "dAi_post": 11.9,
+    "dAu_post": 223.0,
+    "basin_post": true,
+    "identity_pass_post": false,
+    "E_RT": {
+     "a": 0.78917,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      503.9,
+      693.4
+     ],
+     "a": [
+      599.6,
+      787.1
+     ],
+     "u": [
+      396.5,
+      595.7
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  },
+  {
+   "f0": 385,
+   "alpha": 0.0,
+   "m0_F1": {
+    "i": 358.0,
+    "a": 650.0,
+    "u": 358.0
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 650.0,
+    "f1_i": 358.0,
+    "f1_u": 358.0,
+    "dAi": 291.9,
+    "dAu": 292.0,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 357.9,
+     "a": 707.7,
+     "u": 357.9
+    },
+    "dAi_post": 349.8,
+    "dAu_post": 349.8,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      425.8,
+      679.7
+     ],
+     "a": [
+      480.5,
+      681.6
+     ],
+     "u": [
+      425.8,
+      677.7
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  },
+  {
+   "f0": 385,
+   "alpha": 0.1,
+   "m0_F1": {
+    "i": 358.8,
+    "a": 645.3,
+    "u": 358.0
+   },
+   "baseline_identity_pass": true,
+   "witness_kind": "BASELINE_WITNESS",
+   "witness": {
+    "sigma": 10.0,
+    "eps": 0.0,
+    "f1_a": 645.3,
+    "f1_i": 358.8,
+    "f1_u": 358.0,
+    "dAi": 286.5,
+    "dAu": 287.3,
+    "identity_pass": true,
+    "basin_pass": true,
+    "local_fidelity_pass": true,
+    "E_local": 0.0,
+    "feasible": true
+   },
+   "round_trip": {
+    "case": "A_audio_witness",
+    "F1_post": {
+     "i": 357.9,
+     "a": 747.1,
+     "u": 357.9
+    },
+    "dAi_post": 389.2,
+    "dAu_post": 389.2,
+    "basin_post": true,
+    "identity_pass_post": true,
+    "E_RT": {
+     "a": 0.0,
+     "i": 0.0,
+     "u": 0.0
+    },
+    "A5_secondary": {
+     "i": [
+      425.8,
+      662.1
+     ],
+     "a": [
+      476.6,
+      697.3
+     ],
+     "u": [
+      427.7,
+      679.7
+     ]
+    },
+    "A5_F1_a_max": true
+   }
+  }
+ ],
+ "tally": {
+  "representation_witness": 8,
+  "baseline_witnesses": 6,
+  "constructive_repaired": 2,
+  "audio_witness": 7,
+  "nsf_break": 1,
+  "A5_F1_a_max_agree": 6
+ },
+ "three_level": {
+  "L1_representation": "NON-EMPTY",
+  "L2_audio": "PARTIAL",
+  "L3_independent_A5": "DISAGREE_PARTIAL"
+ },
+ "Q1_Q7": {
+  "Q1_feasible_set_empty": false,
+  "Q2_baseline_self_witness": 6,
+  "Q3_constructive_repair": 2,
+  "Q4_nsf_identity": "7/8",
+  "Q5_nsf_fidelity": "reported as E_RT per vowel (not conflated)",
+  "Q6_P13_vs_A5": "agree 6/8",
+  "Q7_production_target_exists": false,
+  "Q7_note": "need R0.1+R0.2 full pass for end-to-end claim"
+ },
+ "status": {
+  "D3_R0": "CLOSED_REPRESENTATION",
+  "D3_R0_1": "RUN",
+  "D3_R0_2": "RUN",
+  "D3_R2": "HOLD_until_R0_1",
+  "P3_B": "CLOSED",
+  "continuous": "LOCKED"
+ }
+}

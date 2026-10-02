@@ -1,0 +1,160 @@
+{
+ "gate": "D3-R2 capacity-only (R2Head width/depth)",
+ "fixed": [
+  "peak-aware loss",
+  "lambda=10.0",
+  "data/seed",
+  "NSF",
+  "A5 env_formants",
+  "M2",
+  "bars"
+ ],
+ "capacity_grid_preregistered": {
+  "C0": [
+   64,
+   128,
+   256
+  ],
+  "C1": [
+   128,
+   256,
+   512
+  ],
+  "C2": [
+   256,
+   512,
+   1024
+  ]
+ },
+ "arms": [
+  {
+   "capacity": "C0",
+   "ch": [
+    64,
+    128,
+    256
+   ],
+   "params_M": 1.931,
+   "M2_holdout": 2.7,
+   "M2_PASS": false,
+   "A5_F1": {
+    "a": [
+     658,
+     812
+    ],
+    "i": [
+     424,
+     596
+    ],
+    "u": [
+     359,
+     510
+    ]
+   },
+   "A5_F1_a_max": true,
+   "A5_F1_basin": true,
+   "pareto": false
+  },
+  {
+   "capacity": "C1",
+   "ch": [
+    128,
+    256,
+    512
+   ],
+   "params_M": 7.358,
+   "M2_holdout": 2.6479,
+   "M2_PASS": true,
+   "A5_F1": {
+    "a": [
+     602,
+     766
+    ],
+    "i": [
+     477,
+     711
+    ],
+    "u": [
+     359,
+     596
+    ]
+   },
+   "A5_F1_a_max": true,
+   "A5_F1_basin": true,
+   "pareto": true
+  },
+  {
+   "capacity": "C2",
+   "ch": [
+    256,
+    512,
+    1024
+   ],
+   "params_M": 28.708,
+   "M2_holdout": 2.525,
+   "M2_PASS": true,
+   "A5_F1": {
+    "a": [
+     312,
+     648
+    ],
+    "i": [
+     396,
+     555
+    ],
+    "u": [
+     357,
+     510
+    ]
+   },
+   "A5_F1_a_max": false,
+   "A5_F1_basin": false,
+   "pareto": false
+  }
+ ],
+ "pareto": {
+  "exists": true,
+  "levels": [
+   "C1"
+  ]
+ },
+ "stop_rule": "STOP_A_capacity_supported",
+ "interpretation": {
+  "headline": "STOP_A — capacity hypothesis SUPPORTED. C1 (2×) is Pareto-feasible.",
+  "matrix": {
+   "C0": {
+    "M2": 2.7,
+    "M2_PASS": false,
+    "A5": true,
+    "basin": true
+   },
+   "C1": {
+    "M2": 2.6479,
+    "M2_PASS": true,
+    "A5": true,
+    "basin": true,
+    "PARETO": true
+   },
+   "C2": {
+    "M2": 2.525,
+    "M2_PASS": true,
+    "A5": false,
+    "basin": false
+   }
+  },
+  "pattern": "C0 identity-only · C1 both · C2 fidelity-only (identity drops) — intermediate region exists → capacity was a real bottleneck; more is not monotonically better.",
+  "A5_unchanged": true,
+  "fixed_unchanged": "peak loss, lambda=10, data, NSF, M2, bars",
+  "candidate": "C1 ch=(128,256,512) ~?M — freeze candidate for next validation",
+  "not_claimed": "not production promotion; needs independent validation / holdout-style confirmation before P1.3 or product claims",
+  "continuous": "LOCKED",
+  "P3_B_production": "CLOSED"
+ },
+ "status": {
+  "P3_B_production": "CLOSED",
+  "D3_mechanism": "CONFIRMED",
+  "D3_R1": "NO_PARETO",
+  "D3_R2": "RUN",
+  "continuous": "LOCKED"
+ }
+}

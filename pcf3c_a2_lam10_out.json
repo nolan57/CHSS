@@ -1,0 +1,328 @@
+{
+ "gate": "Branch A — R2 + IG-1 formant pull (single factor vs PCF-3 R2)",
+ "arm": "R2 + IG-1 (REC-K2 soft-centroid pull)",
+ "scaffold": "R2Head shared+phoneme head (pcf3_pilot_train)",
+ "loss": "band-weighted mel L1 (λ=1) + relative-log formant pull (λ=10.0, F1 (250.0, 800.0) / F2 (1100.0, 2000.0))",
+ "lambda_form": 10.0,
+ "single_factor_vs": "pcf3_pilot_train --arm r2 (pure L1)",
+ "identity_source": "geo-lib formants_meas (PCF-2 lock)",
+ "epochs": 30,
+ "smoke": false,
+ "train_hist_tail": [
+  {
+   "mel": 5.3519,
+   "form": 0.0441
+  },
+  {
+   "mel": 5.3211,
+   "form": 0.0453
+  },
+  {
+   "mel": 5.3955,
+   "form": 0.0455
+  },
+  {
+   "mel": 5.3909,
+   "form": 0.0437
+  },
+  {
+   "mel": 5.3181,
+   "form": 0.0537
+  }
+ ],
+ "M2_holdout_mel_l1": 2.5827,
+ "M2_holdout_kl_vs_real": 12.4024,
+ "M2_abort_vs_C0": false,
+ "C0_bar": 2.6581,
+ "M1_canonical_f0_120": {
+  "peaks": {
+   "a": [
+    212.4,
+    413.5
+   ],
+   "i": [
+    241.1,
+    528.4
+   ],
+   "u": [
+    442.2,
+    614.6
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M3_canonical_f0_385": {
+  "peaks": {
+   "a": [
+    212.4,
+    413.5
+   ],
+   "i": [
+    241.1,
+    528.4
+   ],
+   "u": [
+    442.2,
+    614.6
+   ]
+  },
+  "F1_a_max": false,
+  "F2_order": false
+ },
+ "M4_intervention_a44_swap": {
+  "peaks_when_a44_is_i": [
+   241.1,
+   528.4
+  ],
+  "peaks_when_a44_is_a": [
+   212.4,
+   413.5
+  ],
+  "moved": true
+ },
+ "M1_mel_L1_between_vowels": {
+  "a-i": 0.32762,
+  "a-u": 0.47514,
+  "i-u": 0.38409
+ },
+ "baseline_pcf3_r2": {
+  "M2_holdout_mel_l1": 2.5133,
+  "M1_F1_a_max": false,
+  "M1_F2_order": false,
+  "M4_moved": true,
+  "mel_delta": {
+   "a-i": 0.32832,
+   "a-u": 0.47619,
+   "i-u": 0.38415
+  }
+ },
+ "baseline_branch_A_lambda25": {
+  "lambda_form": 25.0,
+  "M2_holdout_mel_l1": 2.7966,
+  "M2_abort": true,
+  "IG1_F1_a_max": true,
+  "IG1_F2_order": false,
+  "peak_M1": false
+ },
+ "verdict": {
+  "M1_identity": "FAIL",
+  "M2_fidelity": "PASS",
+  "M4_sensitivity": "yes",
+  "M1_IG1_instrument": "PASS",
+  "A5_independent": "FAIL",
+  "production_accept": "NO"
+ },
+ "status": {
+  "branch_A_ig1": "RUN",
+  "PCF-6_personalization": "LOCKED_until_M1_pass"
+ },
+ "IG1_centroid_probe": {
+  "rows": {
+   "a": {
+    "cF1": 643.3,
+    "tF1": 644.6,
+    "cF2": 1416.7,
+    "tF2": 1493.8
+   },
+   "i": {
+    "cF1": 496.4,
+    "tF1": 490.0,
+    "cF2": 1541.2,
+    "tF2": 1593.0
+   },
+   "u": {
+    "cF1": 470.8,
+    "tF1": 462.1,
+    "cF2": 1170.4,
+    "tF2": 1305.5
+   }
+  },
+  "F1_a_max": true,
+  "F2_order": true,
+  "abs_errors": {
+   "a": {
+    "abs_dF1": 1.3,
+    "abs_dF2": 77.1
+   },
+   "i": {
+    "abs_dF1": 6.4,
+    "abs_dF2": 51.8
+   },
+   "u": {
+    "abs_dF1": 8.7,
+    "abs_dF2": 135.1
+   }
+  }
+ },
+ "interpretation": {
+  "arm": "A2 lambda_form=10 (single factor vs Branch A λ=25 and PCF-3 R2 pure L1)",
+  "headline": "FIRST arm with M2 fidelity PASS AND IG-1 d1+d2 both true.",
+  "M2": "holdout 2.5827 ≤ 2.6581 PASS (Branch A λ=25 was 2.7966 ABORT)",
+  "IG1_instrument": {
+   "F1": "a 643.3/644.6 · i 496.4/490 · u 470.8/462.1 (abs err ≤ 12 Hz)",
+   "F2": "a 1416.7/1493.8 · i 1541.2/1593 · u 1170.4/1305.5 (abs err ≤ 135 Hz)",
+   "F1_a_max": true,
+   "F2_order": true
+  },
+  "independent_peak_picker": "still FAIL (A5) — different instrument; must not accept on training estimator alone",
+  "vs_series": {
+   "PCF3_R2_pure_L1": "M2 PASS, identity FAIL",
+   "Branch_A_lam25": "IG1 F1 PASS, F2 FAIL, M2 ABORT",
+   "A2_lam10": "IG1 F1+F2 PASS, M2 PASS"
+  },
+  "next": [
+   "independent instrument: env_formants on NSF-rendered audio or spectrogram peak with F0-excluded envelope (A5)",
+   "PCF-4 IG guard wiring (IG-1 as ABORT check)",
+   "production ZW-V1 + G1-C ABX if independent instrument agrees"
+  ],
+  "C1a_still": "not needed for this claim; abort window not hit",
+  "A5_result": "FAIL - ZW-V1 env_formants on NSF audio disagrees with IG-1 soft centroid.",
+  "A5_formants_nsf": {
+   "120": {
+    "formants": {
+     "i": [
+      475,
+      627
+     ],
+     "a": [
+      312,
+      740
+     ],
+     "u": [
+      469,
+      639
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      430,
+      645
+     ],
+     "a": [
+      340,
+      734
+     ],
+     "u": [
+      395,
+      646
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   }
+  },
+  "root_cause": "IG-1 optimizes energy-weighted soft centroid in fixed windows. That quantity is near geo-lib F1/F2, but the envelope does NOT have corresponding local maxima (mel peaks a212/i241/u299; NSF env_formants flatter). Training estimator != acceptance estimator (A5) confirmed at the mechanism level.",
+  "claim_downgrade": "A2 is NOT production-accepted. Best-of-series only on IG-1 instrument. Identity still does not survive independent ZW-V1.",
+  "standing_architecture": "D - identity on geometry/physics plane (already PASS: geo-lib, P2 E2, ABX 6/6). Neural renderer = texture/realization with IG ABORT. Do not scale personalization.",
+  "optional_next_research": "peak-matched formant loss (align IG-1 with env_formants peaks) - new recipe, not a free fix; C1 series cost/benefit suggests deprioritize vs D."
+ },
+ "A5_independent_instrument": {
+  "gate": "A5 independent instrument — ZW-V1 env_formants on NSF audio (A2 R2Head λ=10)",
+  "independence": "NOT the IG-1 soft-centroid training estimator; FFT envelope peak-pick on vocoded audio (dA9_r2v3_zwv1 / z1 family)",
+  "checkpoint": "pcf3c_a2_lam10_renderer.pt",
+  "inputs": "geo-lib a44 + neutral Z + fixed F0 (no CoreArtic)",
+  "registers": {
+   "120": {
+    "formants": {
+     "i": [
+      475,
+      627
+     ],
+     "a": [
+      312,
+      740
+     ],
+     "u": [
+      469,
+      639
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      430,
+      645
+     ],
+     "a": [
+      340,
+      734
+     ],
+     "u": [
+      395,
+      646
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   }
+  },
+  "library_measured_F1F2": {
+   "i": [
+    490,
+    1593
+   ],
+   "a": [
+    645,
+    1494
+   ],
+   "u": [
+    462,
+    1305
+   ]
+  },
+  "verdict": {
+   "both_ZWV1_directions_any_register": false,
+   "F1_a_max_all_registers": false,
+   "A5_independent_agrees_with_IG1": false
+  },
+  "status": {
+   "A5_independent": "RUN",
+   "PCF-4_IG_wire": "NOT_RUN",
+   "PCF-5_G1C_ABX": "NOT_RUN"
+  }
+ },
+ "A5_diagnostic_mel_vs_nsf": {
+  "note": "diagnostic: identity in mel vs after NSF+env_formants",
+  "rows": {
+   "a": {
+    "mel_peak_F1F2": [
+     212.37014371412062,
+     413.468644713928
+    ],
+    "IG1_cF1": 643.3,
+    "IG1_cF2": 1416.7,
+    "tF1": 644.6,
+    "tF2": 1493.8
+   },
+   "i": {
+    "mel_peak_F1F2": [
+     241.0985009998074,
+     442.19700199961477
+    ],
+    "IG1_cF1": 496.4,
+    "IG1_cF2": 1541.2,
+    "tF1": 490.0,
+    "tF2": 1593.0
+   },
+   "u": {
+    "mel_peak_F1F2": [
+     298.5552155711809,
+     614.5671457137353
+    ],
+    "IG1_cF1": 470.8,
+    "IG1_cF2": 1170.4,
+    "tF1": 462.1,
+    "tF2": 1305.5
+   }
+  },
+  "IG1_d1": true
+ }
+}

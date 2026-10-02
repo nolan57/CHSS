@@ -1,0 +1,2332 @@
+{
+ "contract": "ITC-v2 CANDIDATE (not acceptance)",
+ "v1_status": "FROZEN_UNCHANGED",
+ "v2_params_frozen": {
+  "transition_scale": 0.5,
+  "switch_penalty": 25.0,
+  "emit_amp_gain": 0.02,
+  "low_conf_margin": 30.0,
+  "max_peaks_per_frame": 4
+ },
+ "fresh_holdout": {
+  "note": "shapes/T not used in 220/120 discovery or pcf13",
+  "shapes": [
+   "cosine",
+   "asym_pow15",
+   "plateau"
+  ],
+  "T": 96,
+  "pairs": [
+   "a->i",
+   "i->u",
+   "a->u",
+   "u->i"
+  ],
+  "F0": [
+   120.0,
+   220.0,
+   300.0,
+   385.0
+  ],
+  "alpha": [
+   0.0,
+   0.1
+  ]
+ },
+ "guards": {
+  "G1": "endpoint identity",
+  "G2": "geometry continuity",
+  "G3": "candidate assignment validity",
+  "G4": "sequence cost / confidence (low-conf exposed)",
+  "G5": "no silent low-confidence accept"
+ },
+ "cells": [
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 8,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 8,
+    "tracked_jumps": 1,
+    "n_low_conf": 16,
+    "n_forced": 1
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 10,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 6,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 6,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 6,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 6,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 8,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 8,
+    "tracked_jumps": 0,
+    "n_low_conf": 6,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 6,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 6,
+    "tracked_jumps": 1,
+    "n_low_conf": 15,
+    "n_forced": 1
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 2,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->i",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 6,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 1,
+    "n_low_conf": 11,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 6,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 1,
+    "n_low_conf": 12,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 8,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 1,
+    "n_low_conf": 11,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "i->u",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 9,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 9,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 10,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 8,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 9,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 9,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 10,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 9,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 16,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 8,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 8,
+    "tracked_jumps": 0,
+    "n_low_conf": 7,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 7,
+    "tracked_jumps": 1,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 7,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 2,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 1,
+    "n_low_conf": 14,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 1,
+    "tracked_jumps": 0,
+    "n_low_conf": 6,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "a->u",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 3,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 6,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 6,
+    "tracked_jumps": 1,
+    "n_low_conf": 15,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "cosine",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 8,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 5,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 5,
+    "tracked_jumps": 1,
+    "n_low_conf": 14,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 13,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "asym_pow15",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": true,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 11,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 120,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 15,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 220,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 8,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 4,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 4,
+    "tracked_jumps": 1,
+    "n_low_conf": 15,
+    "n_forced": 1
+   },
+   "v2_worse": true
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 300,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 2,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.0,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 12,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  },
+  {
+   "pair": "u->i",
+   "shape": "plateau",
+   "f0": 385,
+   "alpha": 0.1,
+   "G2_geometry": false,
+   "G1_endpoints": {
+    "start": true,
+    "end": true
+   },
+   "v1": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "tracking_failures": 0
+   },
+   "v2": {
+    "raw_jumps": 0,
+    "tracked_jumps": 0,
+    "n_low_conf": 14,
+    "n_forced": 0
+   },
+   "v2_worse": false
+  }
+ ],
+ "aggregate": {
+  "n_cells": 96,
+  "v1_tracked_jumps": 13,
+  "v2_tracked_jumps": 9,
+  "v1_forced_like": 11,
+  "v2_forced_cells": 9,
+  "v2_better": 9,
+  "v2_worse": 7,
+  "v2_equal": 80,
+  "G1_endpoints_ok": 96,
+  "G2_geometry_ok": 64,
+  "v2_low_conf_total": 1179
+ },
+ "success_rules": {
+  "no_universal_zero_bar": true,
+  "must_not_hide_v2_worse": true,
+  "must_keep_G1_G2": true
+ },
+ "promote_to_ITC_v2_formal": false,
+ "status": {
+  "ITC_v1": "VALIDATED_FROZEN",
+  "ITC_v2": "CANDIDATE_HOLDOUT_RUN",
+  "P4_B": "OPEN",
+  "continuous": "LOCKED",
+  "P1_3": "UNCHANGED",
+  "P3_B": "DEFERRED"
+ },
+ "interpretation": {
+  "v1_vs_v2": "tracked jumps 13->9 (modest). better 9 / worse 7 / equal 80.",
+  "G1": "96/96 endpoints OK",
+  "G2": "64/96 geometry_ok — plateau/asym second-diff detector flags some paths (report, not hidden)",
+  "G5_low_conf": "1179 low-confidence frames across 96 cells — v2 must NOT silently accept; confidence is weak at margin=30",
+  "v2_worse_cells": [
+   {
+    "pair": "i->u",
+    "shape": "cosine",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "i->u",
+    "shape": "asym_pow15",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "i->u",
+    "shape": "plateau",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "a->u",
+    "shape": "plateau",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "u->i",
+    "shape": "cosine",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "u->i",
+    "shape": "asym_pow15",
+    "f0": 300,
+    "alpha": 0.0
+   },
+   {
+    "pair": "u->i",
+    "shape": "plateau",
+    "f0": 300,
+    "alpha": 0.0
+   }
+  ],
+  "verdict": "CANDIDATE ONLY — NOT formalized as P4-B-ITC v2. Modest gain, explicit regressions, high low-conf rate. v1 remains the frozen validated diagnostic.",
+  "locks": "P1.3 unchanged; continuous LOCKED; P3-B DEFERRED; no tracker iteration-for-closure."
+ }
+}

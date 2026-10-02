@@ -1,0 +1,110 @@
+{
+ "component": "R2-v7 = C1(a) adversarial per-bin on REC-K1 scaffold",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md",
+ "contrast_vehicle": "C1(a) ONLY (mutex: no REC-K2/C1(b))",
+ "prior_note": "adversarial prior can invent contrast — ABX + Intervention Gate still REQUIRED for acceptance",
+ "arch": "A44ToMelSplit + CondPatchDisc",
+ "adv_schedule": {
+  "start": 0.05,
+  "end": 0.3,
+  "anneal": "linear over all steps"
+ },
+ "loss": {
+  "mel": "band-weighted L1 on geo+tex, lambda=1.0",
+  "geo": "band-weighted L1 vs smoothed target, lambda=1.0",
+  "adv": "non-saturating GAN, D(mel, vowel_onehot), λ_annealed"
+ },
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cuda",
+ "smoke": false,
+ "holdout_mel_l1_vs_real": 2.562,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024,
+ "c0_baseline_holdout_mel_l1": 2.5081,
+ "abort_window": 0.15,
+ "holdout_l1_abort": false,
+ "history": [
+  {
+   "epoch": 51,
+   "mel_l1": 5.00892957051595,
+   "geo_l1": 3.6871076027552285,
+   "adv_g": 1.219493329524994,
+   "adv_d": 0.8905885318915049,
+   "lam_adv": 0.26180555555555557
+  },
+  {
+   "epoch": 52,
+   "mel_l1": 5.05272364616394,
+   "geo_l1": 3.7014852364857993,
+   "adv_g": 1.3398147225379944,
+   "adv_d": 0.879051129023234,
+   "lam_adv": 0.2659722222222222
+  },
+  {
+   "epoch": 53,
+   "mel_l1": 5.063974539438884,
+   "geo_l1": 3.7194655338923135,
+   "adv_g": 1.2324341932932537,
+   "adv_d": 0.962997963031133,
+   "lam_adv": 0.2701388888888889
+  },
+  {
+   "epoch": 54,
+   "mel_l1": 5.096559047698975,
+   "geo_l1": 3.7222554286321006,
+   "adv_g": 1.3084331353505452,
+   "adv_d": 0.8949348032474518,
+   "lam_adv": 0.2743055555555556
+  },
+  {
+   "epoch": 55,
+   "mel_l1": 5.146217505137126,
+   "geo_l1": 3.721158266067505,
+   "adv_g": 1.3243420620759327,
+   "adv_d": 1.1021883686383565,
+   "lam_adv": 0.27847222222222223
+  },
+  {
+   "epoch": 56,
+   "mel_l1": 5.084725459416707,
+   "geo_l1": 3.685000419616699,
+   "adv_g": 0.9760811030864716,
+   "adv_d": 1.0999208490053813,
+   "lam_adv": 0.2826388888888889
+  },
+  {
+   "epoch": 57,
+   "mel_l1": 5.088518142700195,
+   "geo_l1": 3.6882338921229043,
+   "adv_g": 1.2889571984608967,
+   "adv_d": 1.0835913022359211,
+   "lam_adv": 0.28680555555555554
+  },
+  {
+   "epoch": 58,
+   "mel_l1": 5.093234300613403,
+   "geo_l1": 3.6276660760243735,
+   "adv_g": 0.9886787037054697,
+   "adv_d": 1.070042073726654,
+   "lam_adv": 0.29097222222222224
+  },
+  {
+   "epoch": 59,
+   "mel_l1": 5.109551111857097,
+   "geo_l1": 3.6836684147516885,
+   "adv_g": 1.1763436396916707,
+   "adv_d": 1.0472470025221507,
+   "lam_adv": 0.2951388888888889
+  },
+  {
+   "epoch": 60,
+   "mel_l1": 5.130520661671956,
+   "geo_l1": 3.7330751021703086,
+   "adv_g": 1.165276676416397,
+   "adv_d": 1.027524044116338,
+   "lam_adv": 0.29930555555555555
+  }
+ ]
+}

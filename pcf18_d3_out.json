@@ -1,0 +1,190 @@
+{
+ "gate": "D3 research — peak-aware vs soft-centroid formant loss",
+ "single_factor": "loss geometry only (tau 0.25 vs 0.05)",
+ "frozen": [
+  "geo-lib",
+  "R2Head",
+  "data/seed/budget",
+  "LAMBDA_FORM=10",
+  "acceptance = independent env_formants"
+ ],
+ "arms": {
+  "centroid": {
+   "params_M": 1.931,
+   "train_hist_tail": [
+    {
+     "mel": 5.4036,
+     "form": 0.0432
+    },
+    {
+     "mel": 5.3934,
+     "form": 0.0452
+    },
+    {
+     "mel": 5.338,
+     "form": 0.0453
+    }
+   ],
+   "M2_holdout": 2.6273,
+   "M2_abort": false,
+   "M1_peak_picker": {
+    "a": {
+     "peaks": [
+      212.4,
+      413.5
+     ],
+     "mel_mean": -2.0942561626434326
+    },
+    "i": {
+     "peaks": [
+      241.1,
+      528.4
+     ],
+     "mel_mean": -2.0567092895507812
+    },
+    "u": {
+     "peaks": [
+      442.2,
+      614.6
+     ],
+     "mel_mean": -2.188900947570801
+    }
+   },
+   "A5_independent": {
+    "formants": {
+     "a": [
+      318,
+      730
+     ],
+     "i": [
+      477,
+      627
+     ],
+     "u": [
+      469,
+      637
+     ]
+    },
+    "F1_a_max": false
+   },
+   "verdict": {
+    "fidelity": "PASS",
+    "independent_F1": "FAIL"
+   }
+  },
+  "peak": {
+   "params_M": 1.931,
+   "train_hist_tail": [
+    {
+     "mel": 5.4881,
+     "form": 0.061
+    },
+    {
+     "mel": 5.4718,
+     "form": 0.0641
+    },
+    {
+     "mel": 5.4367,
+     "form": 0.0696
+    }
+   ],
+   "M2_holdout": 2.6794,
+   "M2_abort": true,
+   "M1_peak_picker": {
+    "a": {
+     "peaks": [
+      212.4,
+      413.5
+     ],
+     "mel_mean": -2.173856258392334
+    },
+    "i": {
+     "peaks": [
+      241.1,
+      442.2
+     ],
+     "mel_mean": -2.192329168319702
+    },
+    "u": {
+     "peaks": [
+      327.3,
+      614.6
+     ],
+     "mel_mean": -2.39058256149292
+    }
+   },
+   "A5_independent": {
+    "formants": {
+     "a": [
+      688,
+      852
+     ],
+     "i": [
+      424,
+      598
+     ],
+     "u": [
+      396,
+      559
+     ]
+    },
+    "F1_a_max": true
+   },
+   "verdict": {
+    "fidelity": "ABORT",
+    "independent_F1": "PASS"
+   }
+  }
+ },
+ "interpretation": {
+  "headline": "D3 MECHANISM RESULT: peak-aware loss restores independent F1 identity; soft-centroid does not.",
+  "centroid": {
+   "M2": 2.6273,
+   "abort": false,
+   "A5_F1": {
+    "a": [
+     318,
+     730
+    ],
+    "i": [
+     477,
+     627
+    ],
+    "u": [
+     469,
+     637
+    ]
+   },
+   "F1_a_max": false
+  },
+  "peak": {
+   "M2": 2.6794,
+   "abort": true,
+   "A5_F1": {
+    "a": [
+     688,
+     852
+    ],
+    "i": [
+     424,
+     598
+    ],
+    "u": [
+     396,
+     559
+    ]
+   },
+   "F1_a_max": true
+  },
+  "mechanism": "Soft-centroid proxy can look right while output lacks resonance peaks (A5 family). Sharp soft-peak loss (tau=0.05) puts a=688 > i=424 > u=396 into env_formants — identity expressible when loss constrains peak structure.",
+  "caveat": "Peak arm holdout 2.679 marginally ABORTs vs 2.658 — not production-ready; fidelity/contrast tradeoff remains.",
+  "research_claim": "Supports: problem is not renderer capacity alone — training proxy must constrain resonance peaks for independent identity. Exactly the D3 hypothesis.",
+  "not_done": "Not promoted to P1.3; not a P3-B unlock; continuous LOCKED."
+ },
+ "status": {
+  "P4_tracker": "STOPPED",
+  "P3_B": "DEFERRED",
+  "D3": "RUN",
+  "continuous": "LOCKED"
+ }
+}

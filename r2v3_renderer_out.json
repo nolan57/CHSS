@@ -1,0 +1,14 @@
+{
+ "component": "R2-v3 = C0 arm (target-source fix ONLY)",
+ "corpus": "renders_v1 + exemplar-substituted clean-nucleus a44 (voweltrack_v1 x geo-lib), planner a44 kept on -1 frames",
+ "loss": "band-weighted L1 3x 250-3200 Hz (unchanged from A/B — single factor vs B)",
+ "arch": "r2v1 A44ToMelFiLM (imported), 1.81M params",
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cuda",
+ "smoke": false,
+ "holdout_mel_l1_vs_real": 2.5081,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024
+}

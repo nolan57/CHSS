@@ -1,0 +1,322 @@
+{
+ "contract": "P4-B-ITC v1",
+ "F1_mode_track_status": "P4_B_VALIDATED_CANDIDATE",
+ "scope": "P4 trajectory acceptance ONLY. NOT P1.3 IG-3 replacement. Continuous Speech LOCKED. P3-B DEFERRED.",
+ "assignment": {
+  "tracker_cost_hz": 80.0,
+  "jump_bar_hz": 80.0,
+  "geo_lib_in_assignment": false,
+  "identity_target_in_assignment": false,
+  "adaptive_retune": false
+ },
+ "required": {
+  "endpoint_identity": "PASS (P4-A basin)",
+  "geometry_continuity": "PASS",
+  "tracking_failures": 0
+ },
+ "failure_classes": [
+  "1 geometry_discontinuity",
+  "2 tracker_failure",
+  "3 unexplained_tracked_discontinuity",
+  "4 explained_raw_mode_switch → NOT P4-B failure"
+ ],
+ "no_universal_zero_jump_bar": true,
+ "holdout_evidence_ref": "pcf13_holdout_out.json (178→8, 0 worse)",
+ "rescore_cells": [
+  {
+   "pair": "a->i",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 2,
+   "tracked_F1_jump_count": 2,
+   "tracking_failures": 0,
+   "mode_switch_count": 2,
+   "P4B_class": "unexplained_tracked_discontinuity",
+   "P4B_fail": true,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 1,
+   "tracking_failures": 0,
+   "mode_switch_count": 1,
+   "P4B_class": "unexplained_tracked_discontinuity",
+   "P4B_fail": true,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "a->i",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 3,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 120,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 120,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 220,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 220,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 300,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 5,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 300,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 1,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "explained_raw_mode_switch",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 385,
+   "alpha": 0.0,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  },
+  {
+   "pair": "i->u",
+   "f0": 385,
+   "alpha": 0.1,
+   "geometry_continuity": true,
+   "endpoint_identity": {
+    "start": true,
+    "end": true
+   },
+   "raw_F1_jump_count": 0,
+   "tracked_F1_jump_count": 0,
+   "tracking_failures": 0,
+   "mode_switch_count": 0,
+   "P4B_class": "clean",
+   "P4B_fail": false,
+   "P4_A": true
+  }
+ ],
+ "verdict": {
+  "P4_A": "CLOSED",
+  "P4_B_v1": "OPEN",
+  "P4_B_fail_cells": 2,
+  "explained_mode_switch_cells": 7,
+  "P4_C": "SEE_PAIR_METRICS (i→u F2+mel; a→i class-4 ok)",
+  "continuous_speech": "LOCKED"
+ },
+ "status": {
+  "P1_3": "CLOSED_UNCHANGED",
+  "P4_B_ITC": "V1_WRITTEN",
+  "F1_mode_track": "VALIDATED_CANDIDATE_P4B_ONLY",
+  "P3_B": "DEFERRED",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "promotion": "F1_mode_track = P4_B_VALIDATED_CANDIDATE (scoped). P4-B-ITC v1 written.",
+  "rescore": "a->i@220 now class-4 explained_raw_mode_switch (NOT P4-B fail). 7 cells class-4. 2 cells remain class-3 unexplained_tracked_discontinuity at a->i@120 (trk jumps 2 and 1).",
+  "P4_B_v1": "OPEN (2 fail cells) — honest under classification; not closed.",
+  "a_i_220_cliff": "classified as instrument-explained raw mode switch, not geometry.",
+  "locks": "P1.3 unchanged; continuous LOCKED; P3-B DEFERRED.",
+  "next": "inspect a->i@120 tracked jumps (class 3) or accept P4-B PARTIAL with contract in force"
+ }
+}

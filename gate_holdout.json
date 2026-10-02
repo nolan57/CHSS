@@ -14,15 +14,83 @@
     81
   ],
   "n_holdout_speakers": 10,
+  "eval_protocol_holdout": "mean-trained-singer-embedding (singer-agnostic shared core)",
+  "leakage_audit": {
+    "status": "UNVERIFIABLE (checkpoint has no training meta — pre-hardening artifact; do not cite as D5 confirmation)",
+    "ckpt_heldout_ids": [
+      16,
+      17,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81
+    ],
+    "file_heldout_ids": [
+      16,
+      17,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81
+    ],
+    "file_matches_ckpt_ids": true
+  },
+  "split_requested": "both",
+  "note": "L3 waveform + FDTD physical re-verify stays LOCAL (decision-record B-b-04 Q3)",
   "n_holdout_utterances": 392,
+  "holdout": {
+    "n_frames": 188859,
+    "qg_mass": 16037.9,
+    "deterministic_passes": true,
+    "finite": true,
+    "min_A19_pos": false,
+    "L1_vs_ref_geometry": 0.007335,
+    "L1_qg_weighted": 0.003844,
+    "MSE_vs_ref_geometry": 0.00019284
+  },
+  "L1_qg_weighted": 0.003844,
+  "L1_vs_ref_geometry": 0.007335,
+  "MSE_vs_ref_geometry": 0.00019284,
   "n_holdout_frames": 188859,
   "qg_mass": 16037.9,
-  "eval_protocol": "mean-trained-singer-embedding (singer-agnostic shared core)",
   "deterministic_passes": true,
   "finite": true,
   "min_A19_pos": false,
-  "L1_vs_ref_geometry": 0.007335,
-  "L1_qg_weighted": 0.003844,
-  "MSE_vs_ref_geometry": 0.00019284,
-  "note": "L3 waveform + FDTD physical re-verify stays LOCAL (decision-record B-b-04 Q3)"
+  "train": {
+    "protocol_mean_emb": {
+      "n_frames": 1512794,
+      "qg_mass": 137129.6,
+      "deterministic_passes": true,
+      "finite": true,
+      "min_A19_pos": false,
+      "L1_vs_ref_geometry": 0.007343,
+      "L1_qg_weighted": 0.003851,
+      "MSE_vs_ref_geometry": 0.00019324
+    },
+    "protocol_per_singer_emb": {
+      "n_frames": 1512794,
+      "qg_mass": 137129.6,
+      "deterministic_passes": true,
+      "finite": true,
+      "min_A19_pos": false,
+      "L1_vs_ref_geometry": 0.004255,
+      "L1_qg_weighted": 0.003935,
+      "MSE_vs_ref_geometry": 3.337e-05
+    },
+    "n_train_speakers": 84
+  },
+  "generalization_gap": {
+    "holdout_qg_L1": 0.003844,
+    "train_qg_L1_mean_emb": 0.003851,
+    "ratio_holdout_over_train": 0.9982,
+    "protocol": "both sides mean-trained-singer-embedding (fair D5 comparison)"
+  }
 }

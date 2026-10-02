@@ -1,0 +1,23 @@
+{
+ "gate": "ZW-V1 vowel intervention gate — R2-v3 C0 NEURAL backend (geolib inputs)",
+ "backend": "r2v3 (exemplar-substituted clean-nucleus a44 conditioning, band-weighted L1, r2v1 arch)",
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed/no-L4/no-reference",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   328,
+   510
+  ],
+  "a": [
+   330,
+   510
+  ],
+  "u": [
+   328,
+   510
+  ]
+ },
+ "direction_1_F1(a)_max": true,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL/PARTIAL — registered"
+}

@@ -1,0 +1,190 @@
+{
+ "gate": "PCF-3 narrow renderer pilot",
+ "date_note": "canonical speaker only; 3 arms; same data/budget/loss",
+ "corpus": "renders_v1 + geo-lib substituted a44 (voweltrack)",
+ "loss": "band-weighted mel L1 3x 250-3200 (NO contrast vehicle)",
+ "identity_source": "geo-lib (PCF-2 lock)",
+ "holdout": "SPEAKER-DISJOINT last 12 (2 speakers x 6)",
+ "smoke": true,
+ "arms": {
+  "r0": {
+   "params_M": 1.807,
+   "epochs": 1,
+   "train_hist_tail": [
+    12.6288
+   ],
+   "M2_holdout_mel_l1": 7.0411,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": true,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      212.4,
+      585.8
+     ],
+     "i": [
+      212.4,
+      585.8
+     ],
+     "u": [
+      212.4,
+      585.8
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      212.4,
+      585.8
+     ],
+     "i": [
+      212.4,
+      585.8
+     ],
+     "u": [
+      212.4,
+      585.8
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     212.4,
+     585.8
+    ],
+    "peaks_when_a44_is_a": [
+     212.4,
+     585.8
+    ],
+    "moved": false
+   }
+  },
+  "r1": {
+   "params_M": 1.81,
+   "epochs": 1,
+   "train_hist_tail": [
+    12.6288
+   ],
+   "M2_holdout_mel_l1": 7.0411,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": true,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      212.4,
+      585.8
+     ],
+     "i": [
+      212.4,
+      585.8
+     ],
+     "u": [
+      212.4,
+      585.8
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      212.4,
+      585.8
+     ],
+     "i": [
+      212.4,
+      585.8
+     ],
+     "u": [
+      212.4,
+      585.8
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     212.4,
+     585.8
+    ],
+    "peaks_when_a44_is_a": [
+     212.4,
+     585.8
+    ],
+    "moved": false
+   }
+  },
+  "r2": {
+   "params_M": 1.931,
+   "epochs": 1,
+   "train_hist_tail": [
+    12.6288
+   ],
+   "M2_holdout_mel_l1": 7.0411,
+   "M2_holdout_kl_vs_real": 12.4024,
+   "M2_abort_vs_C0": true,
+   "C0_bar": 2.6581,
+   "M1_canonical_f0_120": {
+    "peaks": {
+     "a": [
+      356.0,
+      528.4
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      298.6,
+      557.1
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "M3_canonical_f0_385": {
+    "peaks": {
+     "a": [
+      356.0,
+      528.4
+     ],
+     "i": [
+      241.1,
+      614.6
+     ],
+     "u": [
+      298.6,
+      557.1
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "M4_intervention_a44_swap": {
+    "peaks_when_a44_is_i": [
+     241.1,
+     614.6
+    ],
+    "peaks_when_a44_is_a": [
+     356.0,
+     528.4
+    ],
+    "moved": true
+   }
+  }
+ },
+ "status": {
+  "PCF-3_pilot": "SMOKE",
+  "PCF-4_identity_guard": "NOT_RUN",
+  "PCF-5_ZWV1_production": "NOT_RUN"
+ }
+}

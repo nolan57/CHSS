@@ -145,3 +145,15 @@ dA9_zwv1_r2v2_*.wav
 dA9_zwv1_r2v2b_*.wav
 r2v2b_renderer.pt
 r2v2_renderer.pt
+
+# PCA/PCF oversize checkpoints (>1MB policy) — train logs / gate JSONs are the evidence
+pcf*.pt
+r2v*_renderer.pt
+r2v*_smoke*.pt
+r2v8_*.wav
+# PCA/PCF wave dumps (local-only listening assets; regenerate via scripts)
+pcf1_canon_*.wav
+pcf5_d0_*.wav
+pcf17_*.wav
+dA9_zwv1_*.wav
+listen_rq_compare/**/*.wav

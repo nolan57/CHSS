@@ -1,0 +1,387 @@
+{
+ "gate": "C0 Phoneme Component Contract infrastructure",
+ "date": "2026-10-02T15:40:23Z",
+ "d3_basis": {
+  "F_representation": "NON-EMPTY",
+  "R_NSF_subset_F_identity": false,
+  "h_P13_eq_h_peak": false,
+  "D3-R2": "HOLD",
+  "C0": "GO"
+ },
+ "phases": {
+  "C0.1": "schema",
+  "C0.2": "registry",
+  "C0.3": "identity contract",
+  "C0.4": "physical contract",
+  "C0.5": "renderer interface",
+  "C0.6": "observable interface",
+  "C0.7": "certification framework"
+ },
+ "checks": [
+  {
+   "check": "C0_imports",
+   "ok": true,
+   "detail": "phoneme_component/registry/validator"
+  },
+  {
+   "check": "C01_schema_api",
+   "ok": true,
+   "detail": "Identity/Physical/Articulation specs present"
+  },
+  {
+   "check": "C03_identity_above_renderer",
+   "ok": true,
+   "detail": "identity_contract.validate(observation) — not renderer.validate(audio)"
+  },
+  {
+   "check": "C04_physical_contract",
+   "ok": true,
+   "detail": "PhysicalContract.evaluate(component, state)"
+  },
+  {
+   "check": "C05_renderer_iface",
+   "ok": true,
+   "detail": "Renderer Protocol + multi RendererBinding"
+  },
+  {
+   "check": "C06_observable_regime",
+   "ok": true,
+   "detail": "ObservationContext carries F0 / signal_regime / harmonic_spacing"
+  },
+  {
+   "check": "C07_certification_matrix",
+   "ok": true,
+   "detail": "Renderer certification is a matrix (never bare PASS)"
+  },
+  {
+   "check": "D01_identity_independent_of_renderer",
+   "ok": true,
+   "detail": "Component holds identity_contract; renderer_bindings is a tuple"
+  },
+  {
+   "check": "D02_component_validity_neq_renderer_cert",
+   "ok": true,
+   "detail": "CertificationReport separates identity_preservation from component validity"
+  },
+  {
+   "check": "REG_pcf1_inventory",
+   "ok": true,
+   "detail": "5/5 registered"
+  },
+  {
+   "check": "REG_component_ids_unique",
+   "ok": true,
+   "detail": "component_id uniqueness"
+  },
+  {
+   "check": "ID_contract_no_renderer",
+   "ok": true,
+   "detail": "P13IdentityContract PASS=True"
+  },
+  {
+   "check": "PHYS_contract_states",
+   "ok": true,
+   "detail": "24/24 states PASS"
+  },
+  {
+   "check": "RENDER_cert_matrix",
+   "ok": true,
+   "detail": "identity_preservation=FAIL (component remains VALID)"
+  },
+  {
+   "check": "RENDER_fail_component_still_valid",
+   "ok": true,
+   "detail": "component gates 9/9 after NSF FAIL row"
+  },
+  {
+   "check": "C1_migration_registered",
+   "ok": true,
+   "detail": "registry_size=3"
+  },
+  {
+   "check": "C1_regression_old_eq_component",
+   "ok": true,
+   "detail": "geometry/formants/f0/alpha/state/identity preserved"
+  },
+  {
+   "check": "ACCEPT_rule_present",
+   "ok": true,
+   "detail": "Acceptance Principle: training proxy != physical observable != perceptual"
+  }
+ ],
+ "PASS": true,
+ "n_pass": 18,
+ "n_total": 18,
+ "registry_rows": [
+  {
+   "phoneme": "a",
+   "component_id": "canon::a::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9,
+   "gates": [
+    {
+     "name": "COMPONENT-G01",
+     "ok": true,
+     "detail": "n19=19 n44=44 finite=True"
+    },
+    {
+     "name": "COMPONENT-G02",
+     "ok": true,
+     "detail": "min_area=3e-05"
+    },
+    {
+     "name": "COMPONENT-G03",
+     "ok": true,
+     "detail": "passivity=True f0=[80.0,500.0]"
+    },
+    {
+     "name": "COMPONENT-I01",
+     "ok": true,
+     "detail": "authority=geo-lib contract=P13IdentityContract F1=644.578857421875 F2=1493.7774658203125"
+    },
+    {
+     "name": "COMPONENT-P01",
+     "ok": true,
+     "detail": "PhysicalContract"
+    },
+    {
+     "name": "COMPONENT-R01",
+     "ok": true,
+     "detail": "unbound:unbound"
+    },
+    {
+     "name": "COMPONENT-V01",
+     "ok": true,
+     "detail": "canon::a::pcf1-geo-lib-2026-10-02"
+    },
+    {
+     "name": "COMPONENT-C01",
+     "ok": true,
+     "detail": "may=7 must_not=4"
+    },
+    {
+     "name": "COMPONENT-D01",
+     "ok": true,
+     "detail": "identity/physical/realization present"
+    }
+   ]
+  },
+  {
+   "phoneme": "i",
+   "component_id": "canon::i::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9,
+   "gates": [
+    {
+     "name": "COMPONENT-G01",
+     "ok": true,
+     "detail": "n19=19 n44=44 finite=True"
+    },
+    {
+     "name": "COMPONENT-G02",
+     "ok": true,
+     "detail": "min_area=3e-05"
+    },
+    {
+     "name": "COMPONENT-G03",
+     "ok": true,
+     "detail": "passivity=True f0=[80.0,500.0]"
+    },
+    {
+     "name": "COMPONENT-I01",
+     "ok": true,
+     "detail": "authority=geo-lib contract=P13IdentityContract F1=490.02301025390625 F2=1593.0235595703125"
+    },
+    {
+     "name": "COMPONENT-P01",
+     "ok": true,
+     "detail": "PhysicalContract"
+    },
+    {
+     "name": "COMPONENT-R01",
+     "ok": true,
+     "detail": "unbound:unbound"
+    },
+    {
+     "name": "COMPONENT-V01",
+     "ok": true,
+     "detail": "canon::i::pcf1-geo-lib-2026-10-02"
+    },
+    {
+     "name": "COMPONENT-C01",
+     "ok": true,
+     "detail": "may=7 must_not=4"
+    },
+    {
+     "name": "COMPONENT-D01",
+     "ok": true,
+     "detail": "identity/physical/realization present"
+    }
+   ]
+  },
+  {
+   "phoneme": "u",
+   "component_id": "canon::u::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9,
+   "gates": [
+    {
+     "name": "COMPONENT-G01",
+     "ok": true,
+     "detail": "n19=19 n44=44 finite=True"
+    },
+    {
+     "name": "COMPONENT-G02",
+     "ok": true,
+     "detail": "min_area=3e-05"
+    },
+    {
+     "name": "COMPONENT-G03",
+     "ok": true,
+     "detail": "passivity=True f0=[80.0,500.0]"
+    },
+    {
+     "name": "COMPONENT-I01",
+     "ok": true,
+     "detail": "authority=geo-lib contract=P13IdentityContract F1=462.0528869628906 F2=1305.4620361328125"
+    },
+    {
+     "name": "COMPONENT-P01",
+     "ok": true,
+     "detail": "PhysicalContract"
+    },
+    {
+     "name": "COMPONENT-R01",
+     "ok": true,
+     "detail": "unbound:unbound"
+    },
+    {
+     "name": "COMPONENT-V01",
+     "ok": true,
+     "detail": "canon::u::pcf1-geo-lib-2026-10-02"
+    },
+    {
+     "name": "COMPONENT-C01",
+     "ok": true,
+     "detail": "may=7 must_not=4"
+    },
+    {
+     "name": "COMPONENT-D01",
+     "ok": true,
+     "detail": "identity/physical/realization present"
+    }
+   ]
+  },
+  {
+   "phoneme": "e",
+   "component_id": "canon::e::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9,
+   "gates": [
+    {
+     "name": "COMPONENT-G01",
+     "ok": true,
+     "detail": "n19=19 n44=44 finite=True"
+    },
+    {
+     "name": "COMPONENT-G02",
+     "ok": true,
+     "detail": "min_area=3e-05"
+    },
+    {
+     "name": "COMPONENT-G03",
+     "ok": true,
+     "detail": "passivity=True f0=[80.0,500.0]"
+    },
+    {
+     "name": "COMPONENT-I01",
+     "ok": true,
+     "detail": "authority=geo-lib contract=P13IdentityContract F1=548.2244262695312 F2=1481.3721923828125"
+    },
+    {
+     "name": "COMPONENT-P01",
+     "ok": true,
+     "detail": "PhysicalContract"
+    },
+    {
+     "name": "COMPONENT-R01",
+     "ok": true,
+     "detail": "unbound:unbound"
+    },
+    {
+     "name": "COMPONENT-V01",
+     "ok": true,
+     "detail": "canon::e::pcf1-geo-lib-2026-10-02"
+    },
+    {
+     "name": "COMPONENT-C01",
+     "ok": true,
+     "detail": "may=7 must_not=4"
+    },
+    {
+     "name": "COMPONENT-D01",
+     "ok": true,
+     "detail": "identity/physical/realization present"
+    }
+   ]
+  },
+  {
+   "phoneme": "o",
+   "component_id": "canon::o::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9,
+   "gates": [
+    {
+     "name": "COMPONENT-G01",
+     "ok": true,
+     "detail": "n19=19 n44=44 finite=True"
+    },
+    {
+     "name": "COMPONENT-G02",
+     "ok": true,
+     "detail": "min_area=3e-05"
+    },
+    {
+     "name": "COMPONENT-G03",
+     "ok": true,
+     "detail": "passivity=True f0=[80.0,500.0]"
+    },
+    {
+     "name": "COMPONENT-I01",
+     "ok": true,
+     "detail": "authority=geo-lib contract=P13IdentityContract F1=580.281005859375 F2=1328.7373046875"
+    },
+    {
+     "name": "COMPONENT-P01",
+     "ok": true,
+     "detail": "PhysicalContract"
+    },
+    {
+     "name": "COMPONENT-R01",
+     "ok": true,
+     "detail": "unbound:unbound"
+    },
+    {
+     "name": "COMPONENT-V01",
+     "ok": true,
+     "detail": "canon::o::pcf1-geo-lib-2026-10-02"
+    },
+    {
+     "name": "COMPONENT-C01",
+     "ok": true,
+     "detail": "may=7 must_not=4"
+    },
+    {
+     "name": "COMPONENT-D01",
+     "ok": true,
+     "detail": "identity/physical/realization present"
+    }
+   ]
+  }
+ ]
+}

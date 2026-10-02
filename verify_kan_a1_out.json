@@ -1,0 +1,196 @@
+{
+ "component": "V4.2-A1 KAN operator gate suite (evidence backfill 2026-10-02 — numbers were prose-only before this writer; see DSS_Credibility_Audit_2026-10-02.md)",
+ "config": {
+  "ssteps": 4000,
+  "seeds": 8,
+  "seed": 7,
+  "quick": false,
+  "battery": "full 4000/300"
+ },
+ "runtime_s": 1537.0,
+ "n_pass": 29,
+ "n_fail": 0,
+ "all_pass": true,
+ "gates": [
+  {
+   "name": "A1-0.1a knot non-decreasing (deg 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.1b nbasis=11",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.1c partition of unity <=1e-3 (0.00e+00)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.1d boundary/interior unit sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.2a knot non-decreasing (deg 2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.2b nbasis=11",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.2c partition of unity <=1e-3 (1.19e-07)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.2d boundary/interior unit sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.3a knot non-decreasing (deg 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.3b nbasis=11",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.3c partition of unity <=1e-3 (1.19e-07)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.3d boundary/interior unit sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.4a primitive weighted gradient cos>=0.999 (min 1.000000)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.4b layer gradient cos>=0.99 (1.00000, 8 dims)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.4c full DSSKAN.area gradient cos>=0.99 (min 0.99921)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.5 deterministic init+forward (bitwise)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-0.6 perturbation locality near/far ratio = 2930953400.2 >= 5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-1.1 MAE-CSA 19-node reported (val) = 0.00007 m^2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-1.2 geometry validity >= 90% (100.0%)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-1.3 spectral LSD < 1.5 dB (1.440 dB)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-1.4 spectral LSD <= 1-NN oracle (1.440 <= 2.133 dB)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-1.5 sub-band <= oracle each band ([0.17  0.197 0.278] <= [0.24  0.252 0.322])",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-2.1 gate in (0,1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-2.2 mass-conservation residual 0.0089 < 0.01",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-2.3 momentum-consistency residual 0.0050 < 0.5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-2.4 deterministic init+forward (bitwise)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-3.1 solver-consistent spectral LSD 1.440 dB < 1.5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-3.2 spectral LSD <= oracle (1.440 <= 2.133 dB)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1-3.3 sub-band <= oracle each ([0.17  0.197 0.278] <= [0.24  0.252 0.322])",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "metrics": {
+  "a11_mae19_cm2": 0.7460535562131554,
+  "a11_mae19_m2": 7.460535562131554e-05,
+  "a11_mae_log10_area": 0.08027341961860657,
+  "a11_validity": 1.0,
+  "a11_lsd_db": 1.4404200124952937,
+  "a11_sub_bands": [
+   0.1697579317844262,
+   0.19736010332618947,
+   0.2777237385349477
+  ],
+  "a11_oracle_lsd_db": 2.1333140066866614,
+  "a11_oracle_sub_bands": [
+   0.2401544444499945,
+   0.2523545897707373,
+   0.3220514506980668
+  ],
+  "a11_formant_abs_hz": {
+   "f1": 93.09757768199925,
+   "f2": 226.5894192714118,
+   "f3": 334.25797724735344
+  },
+  "a11_oracle_formant_abs_hz": {
+   "f1": 84.15643395490625,
+   "f2": 234.9876322584316,
+   "f3": 335.8762237402911
+  },
+  "a13_lsd_db": 1.4404200124952937,
+  "a13_sub_bands": [
+   0.1697579317844262,
+   0.19736010332618947,
+   0.2777237385349477
+  ],
+  "a13_oracle_lsd_db": 2.1333140066866614
+ }
+}

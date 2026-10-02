@@ -1,0 +1,151 @@
+{
+ "gate": "PCA-2 Component Certification",
+ "date": "2026-10-02T15:24:23Z",
+ "objective": "D3 evidence -> per-component certificates -> renderer certification matrix",
+ "not_objective": "D3 -> train another model",
+ "entry_gates": {
+  "C0_pass": true,
+  "C0_n": "18/18",
+  "PCA1_migration_pass": true,
+  "D3_evidence_bound": true,
+  "Continuous": "LOCKED",
+  "PCF-6": "LOCKED"
+ },
+ "d3_state": {
+  "D3-R0": "CLOSED / NON-EMPTY",
+  "D3-R0.1": "CLOSED / PIPELINE",
+  "D3-R0.2": "CLOSED / OBSERVABLE-REGIME",
+  "D3-R1": "CLOSED / NO-PARETO",
+  "D3-R2": "HOLD",
+  "PCA-0": "CLOSED / GATED",
+  "PCA-1": "CLOSED / MIGRATED",
+  "PCA-2": "GO",
+  "Continuous": "LOCKED",
+  "PCF-6": "LOCKED"
+ },
+ "components": {
+  "a": {
+   "component_id": "canon::a::pcf1-geo-lib-2026-10-02",
+   "component_valid": "VALID",
+   "physical": "PASS",
+   "identity": "PASS",
+   "observable": "VALID_WITH_REGIME_FLAGS",
+   "renderer": "NSFRenderer-v1",
+   "renderer_certification": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
+   "production_ready": "False",
+   "nsf_regimes": [
+    {
+     "regime": "F0=120",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=220",
+     "status": "OBSERVABLE-LIMITED"
+    },
+    {
+     "regime": "F0=300 α=0.1",
+     "status": "FAIL"
+    },
+    {
+     "regime": "F0=300 α=0",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=385",
+     "status": "PASS"
+    },
+    {
+     "regime": "α=0.2",
+     "status": "FAIL"
+    },
+    {
+     "regime": "α=0.3 (A12 cap)",
+     "status": "FAIL"
+    }
+   ]
+  },
+  "i": {
+   "component_id": "canon::i::pcf1-geo-lib-2026-10-02",
+   "component_valid": "VALID",
+   "physical": "PASS",
+   "identity": "PASS",
+   "observable": "VALID_WITH_REGIME_FLAGS",
+   "renderer": "NSFRenderer-v1",
+   "renderer_certification": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
+   "production_ready": "False",
+   "nsf_regimes": [
+    {
+     "regime": "F0=120",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=220",
+     "status": "OBSERVABLE-LIMITED"
+    },
+    {
+     "regime": "F0=300 α=0.1",
+     "status": "FAIL"
+    },
+    {
+     "regime": "F0=300 α=0",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=385",
+     "status": "PASS"
+    },
+    {
+     "regime": "α=0.2",
+     "status": "FAIL"
+    },
+    {
+     "regime": "α=0.3 (A12 cap)",
+     "status": "FAIL"
+    }
+   ]
+  },
+  "u": {
+   "component_id": "canon::u::pcf1-geo-lib-2026-10-02",
+   "component_valid": "VALID",
+   "physical": "PASS",
+   "identity": "PASS",
+   "observable": "VALID_WITH_REGIME_FLAGS",
+   "renderer": "NSFRenderer-v1",
+   "renderer_certification": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
+   "production_ready": "False",
+   "nsf_regimes": [
+    {
+     "regime": "F0=120",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=220",
+     "status": "OBSERVABLE-LIMITED"
+    },
+    {
+     "regime": "F0=300 α=0.1",
+     "status": "FAIL"
+    },
+    {
+     "regime": "F0=300 α=0",
+     "status": "PASS"
+    },
+    {
+     "regime": "F0=385",
+     "status": "PASS"
+    },
+    {
+     "regime": "α=0.2",
+     "status": "FAIL"
+    },
+    {
+     "regime": "α=0.3 (A12 cap)",
+     "status": "FAIL"
+    }
+   ]
+  }
+ },
+ "never_collapse_rule_HOLD": true,
+ "printed_certificate_a": "ComponentCertificate  canon::a::pcf1-geo-lib-2026-10-02\n────────────────────────────────────────────────\nComponent validity     VALID\nPhysicalContract       PASS\nIdentityContract       PASS\nObservableContract:\n    P1.3: VALID\n    A5[F0=120]: usable\n    A5[F0=220]: OBSERVABLE-LIMITED\n    A5[F0=300]: usable (control) / FAIL (α=0.1 via NSF)\n    A5[F0=385]: usable\n    restriction: F0=220 harmonic-dominated: peak-F1 ill-posed (spectrum n·F0)\n    restriction: never treat estimator FAIL as phoneme FAIL\n    restriction: per-register hard gate (aggregate must not average a good register over a broken one)\n    ambiguity: h_P13 != h_peak at F0=220 (D3-R0.2)\n    ambiguity: geo_ref = physical prior, not independent acoustic oracle\nNSFRenderer-v1 Realization:\n    F0=120             PASS  D0 F1_a_max=True; D2 α=0/0.1 EMIT\n    F0=220             OBSERVABLE-LIMITED  P1.3 PASS (register-safe IG-3) but A5 disagree @220 (h_P13 != h_peak)\n    F0=300 α=0.1       FAIL  Case B — R_NSF(C_I) ⊄ C_I; pre=True post=False control_α0=True (R_NSF(C_I) ⊄ C_I)\n    F0=300 α=0         PASS  control α=0 post P1.3 PASS (boundary is α-specific)\n    F0=385             PASS  D0 F1_a_max=True\n    α=0.2              FAIL  D1 cliff: residual destroys D0 identity at α≥0.2\n    α=0.3 (A12 cap)    FAIL  D1/D2: A12 0.3 is engineering budget, NOT identity budget\nRenderer certification: CONDITIONAL / NOT PRODUCTION-CERTIFIED\nproduction_ready:       False\nnote: Component Validity != Renderer Certification != Observable Identifiability; renderer FAIL must not mark component FAIL",
+ "PASS": true
+}

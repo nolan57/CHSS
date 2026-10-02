@@ -1,0 +1,250 @@
+{
+ "gate": "D3-R1 pre-registered λ sweep (peak-aware)",
+ "not_fixing_D3": true,
+ "frozen": [
+  "peak loss tau=0.05",
+  "R2Head",
+  "data/split/seed",
+  "A5 env_formants",
+  "thresholds",
+  "epochs=30"
+ ],
+ "lambda_grid_pre_registered": [
+  2.5,
+  5.0,
+  10.0,
+  15.0,
+  20.0
+ ],
+ "arms": [
+  {
+   "lambda_form": 2.5,
+   "M2_holdout": 2.5758,
+   "M2_PASS": true,
+   "A5_F1": {
+    "a": [
+     312,
+     609
+    ],
+    "i": [
+     342,
+     520
+    ],
+    "u": [
+     342,
+     516
+    ]
+   },
+   "A5_F1_a_max": false,
+   "A5_F1_basin": false,
+   "pareto": false
+  },
+  {
+   "lambda_form": 5.0,
+   "M2_holdout": 2.6014,
+   "M2_PASS": true,
+   "A5_F1": {
+    "a": [
+     312,
+     555
+    ],
+    "i": [
+     475,
+     637
+    ],
+    "u": [
+     359,
+     514
+    ]
+   },
+   "A5_F1_a_max": false,
+   "A5_F1_basin": false,
+   "pareto": false
+  },
+  {
+   "lambda_form": 10.0,
+   "M2_holdout": 2.6866,
+   "M2_PASS": false,
+   "A5_F1": {
+    "a": [
+     688,
+     887
+    ],
+    "i": [
+     424,
+     596
+    ],
+    "u": [
+     422,
+     596
+    ]
+   },
+   "A5_F1_a_max": true,
+   "A5_F1_basin": true,
+   "pareto": false
+  },
+  {
+   "lambda_form": 15.0,
+   "M2_holdout": 2.7166,
+   "M2_PASS": false,
+   "A5_F1": {
+    "a": [
+     312,
+     693
+    ],
+    "i": [
+     359,
+     520
+    ],
+    "u": [
+     418,
+     580
+    ]
+   },
+   "A5_F1_a_max": false,
+   "A5_F1_basin": false,
+   "pareto": false
+  },
+  {
+   "lambda_form": 20.0,
+   "M2_holdout": 2.7958,
+   "M2_PASS": false,
+   "A5_F1": {
+    "a": [
+     312,
+     650
+    ],
+    "i": [
+     471,
+     641
+    ],
+    "u": [
+     451,
+     639
+    ]
+   },
+   "A5_F1_a_max": false,
+   "A5_F1_basin": false,
+   "pareto": false
+  }
+ ],
+ "pareto_region": {
+  "exists": false,
+  "lambdas": []
+ },
+ "interpretation": {
+  "pareto": "NONE. Pre-registered grid 2.5/5/10/15/20 all fail combined gate.",
+  "table": {
+   "2.5": {
+    "M2": 2.5758,
+    "M2_PASS": true,
+    "F1_a_max": false,
+    "basin": false,
+    "F1": {
+     "a": [
+      312,
+      609
+     ],
+     "i": [
+      342,
+      520
+     ],
+     "u": [
+      342,
+      516
+     ]
+    }
+   },
+   "5.0": {
+    "M2": 2.6014,
+    "M2_PASS": true,
+    "F1_a_max": false,
+    "basin": false,
+    "F1": {
+     "a": [
+      312,
+      555
+     ],
+     "i": [
+      475,
+      637
+     ],
+     "u": [
+      359,
+      514
+     ]
+    }
+   },
+   "10.0": {
+    "M2": 2.6866,
+    "M2_PASS": false,
+    "F1_a_max": true,
+    "basin": true,
+    "F1": {
+     "a": [
+      688,
+      887
+     ],
+     "i": [
+      424,
+      596
+     ],
+     "u": [
+      422,
+      596
+     ]
+    }
+   },
+   "15.0": {
+    "M2": 2.7166,
+    "M2_PASS": false,
+    "F1_a_max": false,
+    "basin": false,
+    "F1": {
+     "a": [
+      312,
+      693
+     ],
+     "i": [
+      359,
+      520
+     ],
+     "u": [
+      418,
+      580
+     ]
+    }
+   },
+   "20.0": {
+    "M2": 2.7958,
+    "M2_PASS": false,
+    "F1_a_max": false,
+    "basin": false,
+    "F1": {
+     "a": [
+      312,
+      650
+     ],
+     "i": [
+      471,
+      641
+     ],
+     "u": [
+      451,
+      639
+     ]
+    }
+   }
+  },
+  "boundary": "Identity PASS only at lambda=10 (M2 2.687 abort). Fidelity PASS at 2.5/5 (identity FAIL). Higher lambda worse both. Irreducible trade-off under current R2Head/data/capacity.",
+  "principle": "Peak-aware targets the right structure but at current capacity cannot hold independent identity AND fidelity simultaneously.",
+  "locks": "P1.3 unchanged; P3-B DEFERRED; continuous LOCKED; D3 mechanism still CONFIRMED."
+ },
+ "status": {
+  "D3_mechanism": "CONFIRMED",
+  "D3_R1": "RUN",
+  "P1_3": "UNCHANGED",
+  "P3_B": "DEFERRED",
+  "continuous": "LOCKED"
+ }
+}

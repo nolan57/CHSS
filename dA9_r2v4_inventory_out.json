@@ -1,0 +1,99 @@
+{
+ "gate": "V1-VOWEL-INVENTORY (decision record §5.2) — R2-v4 REC-K2 NEURAL backend",
+ "backend": "r2v4 REC-K2 (r2v4_gpu_renderer.pt)",
+ "scope": "closed Cantonese/Mandarin inventory coverage; NOT open-set / cross-lingual generalization",
+ "purpose": "close the ZW-V1 three-template overfit hole: e/o are in training but outside the ZW-V1 gate sample",
+ "claimed_inventory": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
+ "zwv1_gate_sample": [
+  "i",
+  "a",
+  "u"
+ ],
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed",
+ "varied": "vowel primitive only",
+ "formants": {
+  "a": [
+   477,
+   641
+  ],
+  "i": [
+   477,
+   641
+  ],
+  "u": [
+   477,
+   641
+  ],
+  "e": [
+   479,
+   643
+  ],
+  "o": [
+   479,
+   643
+  ]
+ },
+ "separation_hz_threshold": 80.0,
+ "pairwise": {
+  "a-i": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "a-u": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "a-e": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "a-o": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "i-u": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "i-e": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "i-o": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "u-e": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "u-o": {
+   "dF1": 2.0,
+   "dF2": 2.0,
+   "sep_ok": false
+  },
+  "e-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  }
+ },
+ "n_pairs_ok": 0,
+ "n_pairs": 10,
+ "eo_all_separated": false,
+ "verdict": "FAIL/PARTIAL — claimed inventory not fully covered (three-template overfit hole open)"
+}

@@ -1,0 +1,86 @@
+{
+ "component": "R2-v4 = C1 Phase-1 REC-K2 (soft formant-target pull)",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md",
+ "contrast_vehicle": "REC-K2 ONLY (mutex: no C1b/C1a in this arm)",
+ "corpus": "renders_v1 + exemplar-substituted clean-nucleus a44 (voweltrack_v1 x geo-lib), planner a44 on -1 frames",
+ "loss": {
+  "mel": "band-weighted L1 3x 250-3200 Hz, lambda=1.0",
+  "formant": "relative log soft-centroid pull to geo-lib formants_meas F1/F2; fixed windows F1 (250.0, 800.0) Hz / F2 (1100.0, 2000.0) Hz (NOT target-centered), tau=0.25, lambda=25.0",
+  "fidelity_note": "co-equal weights (amendment A1 — Stage-2 arm-1 'physiology lost' lesson)"
+ },
+ "arch": "r2v1 A44ToMelFiLM (imported), 1.81M params",
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cuda",
+ "smoke": false,
+ "holdout_mel_l1_vs_real": 2.7287,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024,
+ "holdout_formant_pull": 0.0324,
+ "c0_baseline_holdout_mel_l1": 2.5081,
+ "abort_window": 0.15,
+ "holdout_l1_abort": true,
+ "history": [
+  {
+   "epoch": 51,
+   "mel_l1": 6.244262218475342,
+   "form_pull": 0.04876989317412622,
+   "form_samples": 36
+  },
+  {
+   "epoch": 52,
+   "mel_l1": 6.145174105962117,
+   "form_pull": 0.04618800566622211,
+   "form_samples": 37
+  },
+  {
+   "epoch": 53,
+   "mel_l1": 6.09801173210144,
+   "form_pull": 0.041354263799642486,
+   "form_samples": 35
+  },
+  {
+   "epoch": 54,
+   "mel_l1": 6.062933365503947,
+   "form_pull": 0.04163968328235549,
+   "form_samples": 41
+  },
+  {
+   "epoch": 55,
+   "mel_l1": 6.022559642791748,
+   "form_pull": 0.053644931462195476,
+   "form_samples": 38
+  },
+  {
+   "epoch": 56,
+   "mel_l1": 5.925765037536621,
+   "form_pull": 0.04881134127310096,
+   "form_samples": 35
+  },
+  {
+   "epoch": 57,
+   "mel_l1": 5.924088716506958,
+   "form_pull": 0.05161050486815488,
+   "form_samples": 35
+  },
+  {
+   "epoch": 58,
+   "mel_l1": 5.876812060674031,
+   "form_pull": 0.05367992636817209,
+   "form_samples": 36
+  },
+  {
+   "epoch": 59,
+   "mel_l1": 5.824525435765584,
+   "form_pull": 0.053338712681763434,
+   "form_samples": 32
+  },
+  {
+   "epoch": 60,
+   "mel_l1": 5.799927473068237,
+   "form_pull": 0.0499450025218359,
+   "form_samples": 38
+  }
+ ]
+}

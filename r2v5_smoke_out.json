@@ -1,0 +1,32 @@
+{
+ "component": "R2-v5 = C1 Phase-1b C1(b) group-separation",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md",
+ "contrast_vehicle": "C1(b) ONLY (mutex: no REC-K2/C1a in this arm)",
+ "c1b_definition": "variance-preservation + group-separation on geo-lib vowel bins; conditioning-driven (dominant-vowel from voweltrack); NO unconditional prior; NO adversarial",
+ "corpus": "renders_v1 + exemplar-substituted clean-nucleus a44 (voweltrack_v1 x geo-lib), planner a44 on -1 frames",
+ "loss": {
+  "mel": "band-weighted L1 3x 250-3200 Hz, lambda=1.0",
+  "c1b": "batch group-separation hinge (margin=1.0 ln-mel L2) + between-bin std match (pred vs target), lambda=2.0",
+  "fidelity_note": "co-equal fidelity kept (amendment A1)"
+ },
+ "arch": "r2v1 A44ToMelFiLM (imported), 1.81M params",
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 1,
+ "device": "cpu",
+ "smoke": true,
+ "holdout_mel_l1_vs_real": 7.0418,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024,
+ "c0_baseline_holdout_mel_l1": 2.5081,
+ "abort_window": 0.15,
+ "holdout_l1_abort": true,
+ "history": [
+  {
+   "epoch": 1,
+   "mel_l1": 12.62883472442627,
+   "c1b": 2.1811721324920654,
+   "n_pairs": 6
+  }
+ ]
+}

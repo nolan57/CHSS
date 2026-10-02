@@ -156,6 +156,15 @@ def main():
     print(f"[r2v1] A44ToMelFiLM params {n_par/1e6:.2f}M", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-4)
     loss_f = nn.L1Loss()
+    # R2-v2 lever 1: formant-band weighted loss (L1 3x inside F1-F3 band)
+    # built per-batch from the target mel: 128 mel bands, F1-F3 ~ 250-3200 Hz
+    sr_m = SRV
+    hop_hz = sr_m / 2048 * 1  # per STFT bin; mel bands span bins
+    f_low, f_high = 250.0, 3200.0
+    # approximate mel-band -> Hz mapping via librosa
+    mels_hz = librosa.mel_frequencies(n_mels=128, fmin=40.0, fmax=16000.0)
+    band_w = torch.where((mels_hz >= f_low) & (mels_hz <= f_high),
+                         torch.tensor(3.0), torch.tensor(1.0))  # [128]
 
     epochs = 60
     for ep in range(epochs):
@@ -190,7 +199,8 @@ def main():
                 Zl.append(Zi)
             Z = torch.from_numpy(np.stack(Zl).astype(np.float32)).to(dev)
             pred = model(X, Z)
-            loss = loss_f(pred, Yd)
+            w = band_w.to(dev)[:, None]              # [128,1]
+            loss = (torch.abs(pred - Yd) * w).mean()
             opt.zero_grad()
             loss.backward()
             opt.step()

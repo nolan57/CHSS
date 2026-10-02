@@ -1,0 +1,453 @@
+{
+ "gate": "P3-B B2 v1 preregistered bars + speaker-disjoint set",
+ "prereg": "P3-B_B2_Stats_v1.md (frozen before this run)",
+ "bars": {
+  "F1_mean": 15.0,
+  "env": 0.1,
+  "loudness_only": 0,
+  "worst_F0": 8.0,
+  "vowel_std_max_ok": 30.0,
+  "min_stable_vowels": 2
+ },
+ "speakers": [
+  {
+   "label": "dev",
+   "singer_id": 11,
+   "n_windows": {
+    "i": 133,
+    "a": 22,
+    "u": 85
+   },
+   "stats": {
+    "mean_abs_F1_offset": 23.65,
+    "mean_env_delta": 0.15296,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 4.83,
+    "f0_stratified_mean_abs": {
+     "120": 61.63,
+     "220": 4.83,
+     "300": 11.97,
+     "385": 16.17
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": -34.98,
+      "std_offset": 34.66,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": -28.45,
+      "std_offset": 36.51,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": 2.83,
+      "std_offset": 1.78,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 1
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": true,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  },
+  {
+   "label": "prior_holdout",
+   "singer_id": 14,
+   "n_windows": {
+    "i": 125,
+    "a": 24,
+    "u": 91
+   },
+   "stats": {
+    "mean_abs_F1_offset": 12.15,
+    "mean_env_delta": 0.11488,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 5.73,
+    "f0_stratified_mean_abs": {
+     "120": 7.93,
+     "220": 5.73,
+     "300": 10.93,
+     "385": 24.0
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": -11.85,
+      "std_offset": 7.96,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": -17.02,
+      "std_offset": 28.15,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": -1.32,
+      "std_offset": 2.68,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 3
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": false,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  },
+  {
+   "label": "holdout",
+   "singer_id": 1,
+   "n_windows": {
+    "i": 125,
+    "a": 26,
+    "u": 79
+   },
+   "stats": {
+    "mean_abs_F1_offset": 14.24,
+    "mean_env_delta": 0.06226,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 5.23,
+    "f0_stratified_mean_abs": {
+     "120": 20.07,
+     "220": 5.23,
+     "300": 22.23,
+     "385": 9.43
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": -13.85,
+      "std_offset": 8.83,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": -6.17,
+      "std_offset": 8.31,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": -18.75,
+      "std_offset": 14.87,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 3
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": false,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  },
+  {
+   "label": "holdout",
+   "singer_id": 10,
+   "n_windows": {
+    "i": 117,
+    "a": 24,
+    "u": 86
+   },
+   "stats": {
+    "mean_abs_F1_offset": 52.68,
+    "mean_env_delta": 0.11632,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 25.87,
+    "f0_stratified_mean_abs": {
+     "120": 25.87,
+     "220": 65.77,
+     "300": 88.03,
+     "385": 31.03
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": 40.05,
+      "std_offset": 54.25,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": 59.9,
+      "std_offset": 81.2,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": 47.58,
+      "std_offset": 39.39,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 0
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": true,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  },
+  {
+   "label": "holdout",
+   "singer_id": 18,
+   "n_windows": {
+    "i": 126,
+    "a": 24,
+    "u": 80
+   },
+   "stats": {
+    "mean_abs_F1_offset": 12.49,
+    "mean_env_delta": 0.11006,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 3.97,
+    "f0_stratified_mean_abs": {
+     "120": 31.37,
+     "220": 3.97,
+     "300": 10.47,
+     "385": 4.17
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": -7.3,
+      "std_offset": 9.3,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": 1.12,
+      "std_offset": 6.35,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": -22.25,
+      "std_offset": 27.62,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 3
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": false,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  },
+  {
+   "label": "holdout",
+   "singer_id": 25,
+   "n_windows": {
+    "i": 127,
+    "a": 21,
+    "u": 86
+   },
+   "stats": {
+    "mean_abs_F1_offset": 19.06,
+    "mean_env_delta": 0.10287,
+    "loudness_only_cells": 0,
+    "worst_F0_mean_abs_offset": 5.67,
+    "f0_stratified_mean_abs": {
+     "120": 36.87,
+     "220": 5.67,
+     "300": 10.47,
+     "385": 23.23
+    },
+    "per_vowel": {
+     "i": {
+      "mean_offset": -5.92,
+      "std_offset": 5.48,
+      "n_F0": 4
+     },
+     "a": {
+      "mean_offset": -46.67,
+      "std_offset": 31.99,
+      "n_F0": 4
+     },
+     "u": {
+      "mean_offset": 1.68,
+      "std_offset": 5.4,
+      "n_F0": 4
+     }
+    },
+    "n_vowels_std_le_30": 2
+   },
+   "B1": "PASS",
+   "B2_parts": {
+    "B2_1_effect": true,
+    "B2_2_non_loudness": true,
+    "B2_3_stability": false
+   },
+   "B2": "FAIL",
+   "bars": {
+    "F1_mean": 15.0,
+    "env": 0.1,
+    "worst_F0": 8.0,
+    "vowel_std": 30.0,
+    "min_stable_vowels": 2
+   }
+  }
+ ],
+ "summary": {
+  "B1_all": true,
+  "B2_dev": [
+   "FAIL"
+  ],
+  "B2_prior_holdout": [
+   "FAIL"
+  ],
+  "B2_new_holdout": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B2_new_holdout_rate": 0.0
+ },
+ "verdict": {
+  "B1": "PASS",
+  "B2": "OPEN",
+  "B3": "BARS_PENDING",
+  "production_GO": false
+ },
+ "status": {
+  "P3_B": "B2_V1_MEASURED",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "preregistered_bars": "held frozen; no post-hoc threshold changes.",
+  "B1": "PASS all speakers.",
+  "B2_under_v1": "FAIL for ALL speakers including s11 (provisional pass did not survive worst-F0 + stability).",
+  "binding_constraints": "B2-3: worst_F0_mean_abs mostly 4-6 Hz (<8); s10 strong mean (52.7) but 0 vowels with std<=30.",
+  "effect_reality": "B2-2 non-loudness holds; formant/envelope side moves — but NOT stably across F0/speakers.",
+  "production_GO": false,
+  "table": [
+   {
+    "s": 11,
+    "label": "dev",
+    "B2": "FAIL",
+    "F1": 23.65,
+    "env": 0.15296,
+    "worstF0": 4.83,
+    "stable": 1,
+    "parts": {
+     "B2_1_effect": true,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   },
+   {
+    "s": 14,
+    "label": "prior_holdout",
+    "B2": "FAIL",
+    "F1": 12.15,
+    "env": 0.11488,
+    "worstF0": 5.73,
+    "stable": 3,
+    "parts": {
+     "B2_1_effect": false,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   },
+   {
+    "s": 1,
+    "label": "holdout",
+    "B2": "FAIL",
+    "F1": 14.24,
+    "env": 0.06226,
+    "worstF0": 5.23,
+    "stable": 3,
+    "parts": {
+     "B2_1_effect": false,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   },
+   {
+    "s": 10,
+    "label": "holdout",
+    "B2": "FAIL",
+    "F1": 52.68,
+    "env": 0.11632,
+    "worstF0": 25.87,
+    "stable": 0,
+    "parts": {
+     "B2_1_effect": true,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   },
+   {
+    "s": 18,
+    "label": "holdout",
+    "B2": "FAIL",
+    "F1": 12.49,
+    "env": 0.11006,
+    "worstF0": 3.97,
+    "stable": 3,
+    "parts": {
+     "B2_1_effect": false,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   },
+   {
+    "s": 25,
+    "label": "holdout",
+    "B2": "FAIL",
+    "F1": 19.06,
+    "env": 0.10287,
+    "worstF0": 5.67,
+    "stable": 2,
+    "parts": {
+     "B2_1_effect": true,
+     "B2_2_non_loudness": true,
+     "B2_3_stability": false
+    }
+   }
+  ],
+  "next": "either (a) improve personalization strength/stability, or (b) redefine effect model (F0-dependent adaptation). Do not loosen v1 bars."
+ }
+}

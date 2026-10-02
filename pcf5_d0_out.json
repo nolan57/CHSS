@@ -1,0 +1,135 @@
+{
+ "gate": "D0 — Physical (geo-lib a44 → KL) → NSF → env_formants",
+ "ladder": "D0 of D0–D3; independent acceptance identical to A5",
+ "identity_source": "geo-lib (PCF-2 lock)",
+ "path": "geo-lib a44 → TractWaveguide → NSF HiFiGAN → env_formants",
+ "neural_residual": false,
+ "registers": {
+  "120": {
+   "formants": {
+    "i": [
+     480,
+     645
+    ],
+    "a": [
+     715,
+     865
+    ],
+    "u": [
+     598,
+     840
+    ]
+   },
+   "F1_a_max": true,
+   "F2_order": false
+  },
+  "385": {
+   "formants": {
+    "i": [
+     426,
+     680
+    ],
+    "a": [
+     480,
+     682
+    ],
+    "u": [
+     426,
+     678
+    ]
+   },
+   "F1_a_max": true,
+   "F2_order": false
+  }
+ },
+ "library_measured_F1F2": {
+  "i": [
+   490,
+   1593
+  ],
+  "a": [
+   645,
+   1494
+  ],
+  "u": [
+   462,
+   1305
+  ]
+ },
+ "verdict": {
+  "both_directions_any_register": false,
+  "F1_a_max_all_registers": true,
+  "D0_baseline": "IDENTITY_NOT_THROUGH_PHYS_NSF"
+ },
+ "status": {
+  "D0": "RUN",
+  "D1_phys_plus_residual": "NOT_RUN",
+  "D2_plus_IG3": "NOT_RUN",
+  "D3_peak_loss": "DEFERRED",
+  "PCF-6": "LOCKED"
+ },
+ "comparison": {
+  "A2_neural_NSF": {
+   "f0_120": {
+    "a": [
+     312,
+     740
+    ],
+    "i": [
+     475,
+     627
+    ],
+    "u": [
+     469,
+     639
+    ]
+   },
+   "F1_a_max": false
+  },
+  "D0_phys_NSF": {
+   "f0_120": {
+    "formants": {
+     "i": [
+      480,
+      645
+     ],
+     "a": [
+      715,
+      865
+     ],
+     "u": [
+      598,
+      840
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "f0_385": {
+    "formants": {
+     "i": [
+      426,
+      680
+     ],
+     "a": [
+      480,
+      682
+     ],
+     "u": [
+      426,
+      678
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   }
+  },
+  "reading": "F1 identity DOES survive physical→NSF (F1_a_max true both registers) — unlike A2 neural. F2_order still FAIL (env_formants F2 cluster ~645-865). Physics is the correct identity carrier for F1; F2 needs either better instrument or D1 residual care."
+ },
+ "interpretation": {
+  "D0_result": "PARTIAL — F1_a_max PASS both registers; F2_order FAIL",
+  "vs_A2": "Physical path preserves F1(a) max where neural A2 inverted it. Strengthens Architecture D.",
+  "F2_note": "Library F2 spread is 1305-1593; NSF env_formants finds 645-865 — known F2 instrument/register limitation on this chain (register F2 deferred historically). Do not claim full ZW-V1 from F1 alone.",
+  "next": "D1 = D0 + neural residual (A12-bounded), same env_formants acceptance; D2 = D1 + IG-3 ABORT on F1 basin"
+ }
+}

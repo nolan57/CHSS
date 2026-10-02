@@ -1,0 +1,247 @@
+{
+ "gate": "D2 — IG-3 post-render identity gate (ABORT)",
+ "purpose": "deterministic ABORT when residual leaves F1 basin; NOT alpha tuning",
+ "IG3": {
+  "instrument": "independent env_formants (NOT IG-1)",
+  "R1": "F1(a) > F1(i) AND F1(a) > F1(u) per register",
+  "R2": "each F1 within 200.0 Hz of geo-lib F1",
+  "policy": "FAIL → ABORT (no retrain, no threshold relax)",
+  "per_register_hard_gate": true
+ },
+ "acceptance_owns_truth": true,
+ "arms": {
+  "0.0": {
+   "alpha": 0.0,
+   "a12_cap": 0.3,
+   "registers": {
+    "120": {
+     "F1": {
+      "i": 480.46875,
+      "a": 714.84375,
+      "u": 597.65625
+     },
+     "R1_F1_a_max": true,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": true,
+     "action": "EMIT"
+    },
+    "385": {
+     "F1": {
+      "i": 425.78125,
+      "a": 480.46875,
+      "u": 425.78125
+     },
+     "R1_F1_a_max": true,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": true,
+     "action": "EMIT"
+    }
+   },
+   "arm_action": "EMIT",
+   "per_register_hard_gate": true,
+   "emitted": [
+    "pcf5_d2_i_f0120_a0.0.wav",
+    "pcf5_d2_a_f0120_a0.0.wav",
+    "pcf5_d2_u_f0120_a0.0.wav",
+    "pcf5_d2_i_f0385_a0.0.wav",
+    "pcf5_d2_a_f0385_a0.0.wav",
+    "pcf5_d2_u_f0385_a0.0.wav"
+   ],
+   "aborted": [],
+   "reason": "all registers inside F1 basin"
+  },
+  "0.1": {
+   "alpha": 0.1,
+   "a12_cap": 0.3,
+   "registers": {
+    "120": {
+     "F1": {
+      "i": 480.46875,
+      "a": 712.890625,
+      "u": 595.703125
+     },
+     "R1_F1_a_max": true,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": true,
+     "action": "EMIT"
+    },
+    "385": {
+     "F1": {
+      "i": 425.78125,
+      "a": 476.5625,
+      "u": 427.734375
+     },
+     "R1_F1_a_max": true,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": true,
+     "action": "EMIT"
+    }
+   },
+   "arm_action": "EMIT",
+   "per_register_hard_gate": true,
+   "emitted": [
+    "pcf5_d2_i_f0120_a0.1.wav",
+    "pcf5_d2_a_f0120_a0.1.wav",
+    "pcf5_d2_u_f0120_a0.1.wav",
+    "pcf5_d2_i_f0385_a0.1.wav",
+    "pcf5_d2_a_f0385_a0.1.wav",
+    "pcf5_d2_u_f0385_a0.1.wav"
+   ],
+   "aborted": [],
+   "reason": "all registers inside F1 basin"
+  },
+  "0.2": {
+   "alpha": 0.2,
+   "a12_cap": 0.3,
+   "registers": {
+    "120": {
+     "F1": {
+      "i": 478.515625,
+      "a": 312.5,
+      "u": 478.515625
+     },
+     "R1_F1_a_max": false,
+     "R2_F1_basin": false,
+     "basin_detail": {
+      "i": true,
+      "a": false,
+      "u": true
+     },
+     "PASS": false,
+     "action": "ABORT"
+    },
+    "385": {
+     "F1": {
+      "i": 503.90625,
+      "a": 462.890625,
+      "u": 425.78125
+     },
+     "R1_F1_a_max": false,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": false,
+     "action": "ABORT"
+    }
+   },
+   "arm_action": "ABORT",
+   "per_register_hard_gate": true,
+   "emitted": [],
+   "aborted": [
+    "pcf5_d2_i_f0120_a0.2.wav",
+    "pcf5_d2_a_f0120_a0.2.wav",
+    "pcf5_d2_u_f0120_a0.2.wav",
+    "pcf5_d2_i_f0385_a0.2.wav",
+    "pcf5_d2_a_f0385_a0.2.wav",
+    "pcf5_d2_u_f0385_a0.2.wav"
+   ],
+   "reason": "at least one register left F1 basin → ABORT"
+  },
+  "0.3": {
+   "alpha": 0.3,
+   "a12_cap": 0.3,
+   "registers": {
+    "120": {
+     "F1": {
+      "i": 589.84375,
+      "a": 714.84375,
+      "u": 478.515625
+     },
+     "R1_F1_a_max": true,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": true,
+     "action": "EMIT"
+    },
+    "385": {
+     "F1": {
+      "i": 494.140625,
+      "a": 462.890625,
+      "u": 462.890625
+     },
+     "R1_F1_a_max": false,
+     "R2_F1_basin": true,
+     "basin_detail": {
+      "i": true,
+      "a": true,
+      "u": true
+     },
+     "PASS": false,
+     "action": "ABORT"
+    }
+   },
+   "arm_action": "ABORT",
+   "per_register_hard_gate": true,
+   "emitted": [],
+   "aborted": [
+    "pcf5_d2_i_f0385_a0.3.wav",
+    "pcf5_d2_a_f0385_a0.3.wav",
+    "pcf5_d2_u_f0385_a0.3.wav"
+   ],
+   "reason": "at least one register left F1 basin → ABORT"
+  }
+ },
+ "expected_from_D1": {
+  "0.0": "EMIT",
+  "0.1": "EMIT",
+  "0.2": "ABORT",
+  "0.3": "ABORT"
+ },
+ "matrix_matches_D1": true,
+ "standing": {
+  "A12_0.3": "engineering residual budget ONLY",
+  "identity_safe_alpha_observed": 0.1,
+  "identity_budget_source": "post-render IG-3, not assumed"
+ },
+ "status": {
+  "D0": "PASS_F1",
+  "D1": "CLIFF_at_0.2",
+  "D2": "RUN",
+  "D3_peak_loss": "DEFERRED",
+  "PCF-6": "LOCKED"
+ },
+ "interpretation": {
+  "result": "D2 SUCCESS — IG-3 is a deterministic ABORT gate; matrix matches D1 4/4.",
+  "matrix": {
+   "0.0": "EMIT (both registers R1+R2 PASS)",
+   "0.1": "EMIT (both PASS) — residual inside basin",
+   "0.2": "ABORT (R1 fails both; 120 also basin fail)",
+   "0.3": "ABORT — 120 alone would EMIT but 385 R1 FAIL; per-register hard gate blocks aggregate false-PASS"
+  },
+  "key_control_property": "alpha=0.3@120 is locally good but arm ABORTS because 385 fails. No cross-register averaging.",
+  "standing_contract": {
+   "A12_0.3": "engineering residual budget ONLY — not identity budget",
+   "identity_budget": "whatever survives IG-3 post-render; observed safe alpha<=0.1",
+   "on_FAIL": "ABORT emit/adaptation — never retrain-or-relax"
+  },
+  "architecture_D_status": "now an executable control system: Component → Physical identity → Residual budget → Independent measurement → IG-3 → EMIT/ABORT",
+  "three_word_form": "Component owns identity. Renderer owns realization. Acceptance owns truth."
+ }
+}

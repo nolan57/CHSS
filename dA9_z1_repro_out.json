@@ -228,16 +228,23 @@
    "final_F2": 631
   }
  },
+ "stage3_source": "inherited_from:dA9_z1_vowel_out.json (re-run same day)",
  "collapse_localization": {
   "control_space": true,
-  "physics_render": false,
-  "peak_jaccard": {
-   "a-i": 0.23,
-   "a-u": 0.1,
-   "i-u": 0.06
+  "physics_render_collapsed": true,
+  "peak_share_within_150hz": {
+   "a-i": 0.917,
+   "a-u": 0.607,
+   "i-u": 0.726
   },
-  "dominant_low_peaks_shared": false,
-  "vowel_distinctive_peaks": "NONE (all three lists share the same dominant comb; no formant-distinctive peaks)"
+  "dominant_low_peaks_shared": true,
+  "vowel_distinctive_peaks": "NONE (dominant peaks shared within 150 Hz across all vowels; no formant-distinctive peaks)"
  },
- "verdict": "Collapse occurs at the PHYSICS RENDER stage: control space differentiates the three vowels; the smoothed-KL render collapses them to the same envelope peaks; the final audio inherits."
+ "stage_differentiation": {
+  "control": true,
+  "physics": false,
+  "final": false
+ },
+ "localization": "PHYSICS RENDER",
+ "verdict": "Collapse located at: PHYSICS RENDER. control space differentiates; the smoothed-KL render collapses the vowels to shared envelope lobes (within the 150 Hz estimator window); final audio inherits."
 }

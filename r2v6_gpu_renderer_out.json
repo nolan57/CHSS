@@ -1,0 +1,100 @@
+{
+ "component": "R2-v6 = C1 Phase-2 REC-K1 target-space split + C1(b) on geometry head",
+ "decision_record": "docs/reports/DSS_C1_Recipe_Decision_Record.md",
+ "contrast_vehicle": "C1(b) on GEOMETRY head only (mutex held)",
+ "arch": {
+  "class": "A44ToMelSplit",
+  "geometry_head": "a44+f0+Zbio → freq-smoothed envelope",
+  "texture_head": "Zbio+f0 only (a44 zeroed) → residual (structurally cannot carry vowel identity)",
+  "params": 1831744
+ },
+ "loss": {
+  "mel": "band-weighted L1 on geo+tex, lambda=1.0",
+  "geo": "band-weighted L1 vs smoothed target, lambda=1.0",
+  "c1b": "group-separation + var-match on geo head, lambda=2.0"
+ },
+ "holdout": "SPEAKER-DISJOINT (2 unseen speakers x 6 utts)",
+ "train_clips": 48,
+ "holdout_clips": 12,
+ "epochs": 60,
+ "device": "cuda",
+ "smoke": false,
+ "holdout_mel_l1_vs_real": 2.5992,
+ "holdout_mel_l1_kl_render_vs_real": 12.4024,
+ "holdout_geo_envelope_l1": 2.2318,
+ "c0_baseline_holdout_mel_l1": 2.5081,
+ "abort_window": 0.15,
+ "holdout_l1_abort": false,
+ "history": [
+  {
+   "epoch": 51,
+   "mel_l1": 5.217947642008464,
+   "geo_l1": 3.8824590047200522,
+   "c1b": 0.31516439219315845,
+   "n_pairs": 20
+  },
+  {
+   "epoch": 52,
+   "mel_l1": 5.17416516939799,
+   "geo_l1": 3.793414314587911,
+   "c1b": 0.3682987590630849,
+   "n_pairs": 28
+  },
+  {
+   "epoch": 53,
+   "mel_l1": 5.15535322825114,
+   "geo_l1": 3.8231913248697915,
+   "c1b": 0.3488965630531311,
+   "n_pairs": 21
+  },
+  {
+   "epoch": 54,
+   "mel_l1": 5.249452908833821,
+   "geo_l1": 3.867359240849813,
+   "c1b": 0.3758486211299896,
+   "n_pairs": 26
+  },
+  {
+   "epoch": 55,
+   "mel_l1": 5.226937611897786,
+   "geo_l1": 3.863902727762858,
+   "c1b": 0.7263513803482056,
+   "n_pairs": 34
+  },
+  {
+   "epoch": 56,
+   "mel_l1": 5.139441251754761,
+   "geo_l1": 3.7954736948013306,
+   "c1b": 0.5104106366634369,
+   "n_pairs": 21
+  },
+  {
+   "epoch": 57,
+   "mel_l1": 5.15354601542155,
+   "geo_l1": 3.8135780096054077,
+   "c1b": 0.5564847191174825,
+   "n_pairs": 22
+  },
+  {
+   "epoch": 58,
+   "mel_l1": 5.174369017283122,
+   "geo_l1": 3.797802209854126,
+   "c1b": 0.23828023672103882,
+   "n_pairs": 24
+  },
+  {
+   "epoch": 59,
+   "mel_l1": 5.195018450419108,
+   "geo_l1": 3.836172660191854,
+   "c1b": 0.41717732946077984,
+   "n_pairs": 31
+  },
+  {
+   "epoch": 60,
+   "mel_l1": 5.253162145614624,
+   "geo_l1": 3.9410201708475747,
+   "c1b": 0.13508220513661703,
+   "n_pairs": 27
+  }
+ ]
+}

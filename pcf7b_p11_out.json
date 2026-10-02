@@ -1,0 +1,290 @@
+{
+ "gate": "P1.1 — 220 Hz identity-hole localization",
+ "question": "Where does /a i u/ F1 separation first disappear?",
+ "frozen": "geo-lib geometry, α=0, no retrain, no threshold relax",
+ "L0_geometry_mean_abs_diff": {
+  "a-i": 5.954382140771486e-05,
+  "a-u": 5.651748870150186e-05,
+  "i-u": 2.696569572435692e-05
+ },
+ "layers": {
+  "120": {
+   "L1_physics_envF1": {
+    "i": [
+     600,
+     791
+    ],
+    "a": [
+     707,
+     891
+    ],
+    "u": [
+     600,
+     791
+    ]
+   },
+   "L2_phys_mel_centroid": {
+    "i": {
+     "cF1": 579.8,
+     "cF2": 1519.6
+    },
+    "a": {
+     "cF1": 677.2,
+     "cF2": 1495.5
+    },
+    "u": {
+     "cF1": 570.8,
+     "cF2": 1390.1
+    }
+   },
+   "L3_NSF_envF1": {
+    "i": [
+     480,
+     645
+    ],
+    "a": [
+     715,
+     865
+    ],
+    "u": [
+     598,
+     840
+    ]
+   },
+   "sep_L1": {
+    "F1_a_max": true,
+    "spread_hz": 107
+   },
+   "sep_L2": {
+    "F1_a_max": true,
+    "spread_hz": 106.4
+   },
+   "sep_L3": {
+    "F1_a_max": true,
+    "spread_hz": 235
+   },
+   "lib_F1": {
+    "i": 490,
+    "a": 645,
+    "u": 462
+   }
+  },
+  "220": {
+   "L1_physics_envF1": {
+    "i": [
+     545,
+     703
+    ],
+    "a": [
+     689,
+     869
+    ],
+    "u": [
+     545,
+     703
+    ]
+   },
+   "L2_phys_mel_centroid": {
+    "i": {
+     "cF1": 415.7,
+     "cF2": 1514.2
+    },
+    "a": {
+     "cF1": 625.5,
+     "cF2": 1495.3
+    },
+    "u": {
+     "cF1": 415.0,
+     "cF2": 1389.9
+    }
+   },
+   "L3_NSF_envF1": {
+    "i": [
+     338,
+     549
+    ],
+    "a": [
+     322,
+     561
+    ],
+    "u": [
+     328,
+     549
+    ]
+   },
+   "sep_L1": {
+    "F1_a_max": true,
+    "spread_hz": 144
+   },
+   "sep_L2": {
+    "F1_a_max": true,
+    "spread_hz": 210.5
+   },
+   "sep_L3": {
+    "F1_a_max": false,
+    "spread_hz": 16
+   },
+   "lib_F1": {
+    "i": 490,
+    "a": 645,
+    "u": 462
+   }
+  },
+  "300": {
+   "L1_physics_envF1": {
+    "i": [
+     594,
+     785
+    ],
+    "a": [
+     688,
+     887
+    ],
+    "u": [
+     594,
+     787
+    ]
+   },
+   "L2_phys_mel_centroid": {
+    "i": {
+     "cF1": 569.9,
+     "cF2": 1530.6
+    },
+    "a": {
+     "cF1": 579.0,
+     "cF2": 1462.7
+    },
+    "u": {
+     "cF1": 559.9,
+     "cF2": 1323.9
+    }
+   },
+   "L3_NSF_envF1": {
+    "i": [
+     396,
+     557
+    ],
+    "a": [
+     598,
+     812
+    ],
+    "u": [
+     395,
+     596
+    ]
+   },
+   "sep_L1": {
+    "F1_a_max": true,
+    "spread_hz": 94
+   },
+   "sep_L2": {
+    "F1_a_max": true,
+    "spread_hz": 19.1
+   },
+   "sep_L3": {
+    "F1_a_max": true,
+    "spread_hz": 203
+   },
+   "lib_F1": {
+    "i": 490,
+    "a": 645,
+    "u": 462
+   }
+  },
+  "385": {
+   "L1_physics_envF1": {
+    "i": [
+     494,
+     691
+    ],
+    "a": [
+     691,
+     885
+    ],
+    "u": [
+     494,
+     691
+    ]
+   },
+   "L2_phys_mel_centroid": {
+    "i": {
+     "cF1": 358.0,
+     "cF2": 1392.7
+    },
+    "a": {
+     "cF1": 650.0,
+     "cF2": 1308.6
+    },
+    "u": {
+     "cF1": 358.0,
+     "cF2": 1183.0
+    }
+   },
+   "L3_NSF_envF1": {
+    "i": [
+     426,
+     680
+    ],
+    "a": [
+     480,
+     682
+    ],
+    "u": [
+     426,
+     678
+    ]
+   },
+   "sep_L1": {
+    "F1_a_max": true,
+    "spread_hz": 197
+   },
+   "sep_L2": {
+    "F1_a_max": true,
+    "spread_hz": 292.0
+   },
+   "sep_L3": {
+    "F1_a_max": true,
+    "spread_hz": 54
+   },
+   "lib_F1": {
+    "i": 490,
+    "a": 645,
+    "u": 462
+   }
+  }
+ },
+ "localization": {
+  "F0_120_control_first_fail": "none",
+  "F0_220_first_fail": "L3_NSF_env_formants",
+  "reading": "physics+mel hold; collapse at NSF/env_formants → renderer or acceptance instrument (do NOT touch geometry)"
+ },
+ "P3_status": {
+  "personalization": "GUARDED_PILOT_ELIGIBLE",
+  "production_unlock": false,
+  "exclude_F0": [
+   220
+  ],
+  "IG3": "mandatory"
+ },
+ "G4": {
+  "G4_A_isolation": "PASS_PERFECT_CLOSED",
+  "G4_B_positive_control": "geometry+mel (F1-peak diagnostic only)"
+ },
+ "status": {
+  "P0_D0_D2": "CLOSED",
+  "P1_identity": "CONDITIONAL_FAIL_220",
+  "P2_G4A": "CLOSED",
+  "P1_1_localization": "RUN",
+  "P3": "GUARDED_PILOT_ELIGIBLE",
+  "P4": "LOCKED",
+  "P5_D3": "DEFERRED"
+ },
+ "interpretation": {
+  "headline": "220 Hz identity hole is L3 (NSF waveform / env_formants), NOT geometry/physics.",
+  "F0_220": "L1 physics F1_a_max True (spread 144) · L2 mel True (210) · L3 NSF/env False (spread 16).",
+  "F0_120_control": "all layers True.",
+  "decision_tree_branch": "Case B/C hybrid — do NOT touch geometry path ⑥. Investigate NSF register response and/or env_formants peak extraction at ~220 Hz F0.",
+  "G4_note": "isolation unchanged; 220 collapse is realization/instrument, not component crosstalk.",
+  "P3": "GUARDED_PILOT_ELIGIBLE with 220 excluded stands."
+ }
+}

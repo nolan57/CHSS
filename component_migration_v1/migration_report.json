@@ -1,0 +1,38 @@
+{
+ "gate": "C1 /a i u/ migration",
+ "date": "2026-10-02T15:08:24Z",
+ "acceptance": "old pipeline == component pipeline (structural + state)",
+ "d3_state": {
+  "D3-R0": "CLOSED / NON-EMPTY",
+  "D3-R0.1": "CLOSED / PIPELINE",
+  "D3-R0.2": "CLOSED / OBSERVABLE-REGIME",
+  "D3-R1": "CLOSED / NO-PARETO",
+  "D3-R2": "HOLD",
+  "D3-R2_entry": "renderer-independent identity contract"
+ },
+ "components": [
+  {
+   "phoneme": "a",
+   "component_id": "canon::a::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9
+  },
+  {
+   "phoneme": "i",
+   "component_id": "canon::i::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9
+  },
+  {
+   "phoneme": "u",
+   "component_id": "canon::u::pcf1-geo-lib-2026-10-02",
+   "registered": true,
+   "gates_pass": 9,
+   "gates_total": 9
+  }
+ ],
+ "registry_size": 3,
+ "all_registered": true
+}

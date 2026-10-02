@@ -1,0 +1,386 @@
+{
+ "gate": "Jacobian split + 220 Hz spectrum triangulation",
+ "theory": "§4 J_h∘J_R · §10 triangulation",
+ "jacobian_FD": {
+  "case": "F0=300 α=0.1 /a/ witness",
+  "eps_grid": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "rows": [
+   {
+    "eps_mel": 0.05,
+    "J_R_mel_stretch": 4.661,
+    "J_h_dF1_per_melpost": 0.02,
+    "total_dF1_per_mel": 0.1,
+    "dF1": 0.0
+   },
+   {
+    "eps_mel": 0.1,
+    "J_R_mel_stretch": 3.474,
+    "J_h_dF1_per_melpost": 0.0,
+    "total_dF1_per_mel": 0.0,
+    "dF1": 0.0
+   },
+   {
+    "eps_mel": 0.2,
+    "J_R_mel_stretch": 2.208,
+    "J_h_dF1_per_melpost": 0.02,
+    "total_dF1_per_mel": 0.04,
+    "dF1": 0.01
+   }
+  ],
+  "control_alpha0": [
+   {
+    "eps_mel": 0.05,
+    "J_R_mel_stretch": 3.658,
+    "J_h_dF1_per_melpost": 0.01,
+    "total_dF1_per_mel": 0.03,
+    "dF1": 0.0
+   },
+   {
+    "eps_mel": 0.1,
+    "J_R_mel_stretch": 2.716,
+    "J_h_dF1_per_melpost": 0.0,
+    "total_dF1_per_mel": 0.01,
+    "dF1": -0.0
+   },
+   {
+    "eps_mel": 0.2,
+    "J_R_mel_stretch": 1.853,
+    "J_h_dF1_per_melpost": 0.01,
+    "total_dF1_per_mel": 0.02,
+    "dF1": -0.0
+   }
+  ],
+  "classification": {
+   "mean_J_R": 3.448,
+   "mean_J_h": 0.01,
+   "reading": "renderer stretch dominant"
+  }
+ },
+ "spectrum_triangulation": {
+  "220": {
+   "rows": {
+    "i": {
+     "geo_lib_F1": 490.0,
+     "P13_soft_centroid_F1": 440.0,
+     "P13_soft_centroid_F2": 1320.0,
+     "A5_env_formants": [
+      339.8,
+      544.9
+     ],
+     "mel_peaks": [
+      183.6,
+      413.5,
+      643.3
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 220.7,
+       "db": 40.4,
+       "n_f0": 1
+      },
+      {
+       "f": 439.5,
+       "db": 55.2,
+       "n_f0": 2
+      },
+      {
+       "f": 660.2,
+       "db": 40.8,
+       "n_f0": 3
+      },
+      {
+       "f": 880.9,
+       "db": 31.4,
+       "n_f0": 4
+      }
+     ]
+    },
+    "a": {
+     "geo_lib_F1": 644.6,
+     "P13_soft_centroid_F1": 439.9,
+     "P13_soft_centroid_F2": 1758.9,
+     "A5_env_formants": [
+      328.1,
+      554.7
+     ],
+     "mel_peaks": [
+      183.6,
+      413.5,
+      643.3
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 220.7,
+       "db": 47.1,
+       "n_f0": 1
+      },
+      {
+       "f": 439.5,
+       "db": 53.8,
+       "n_f0": 2
+      },
+      {
+       "f": 660.2,
+       "db": 47.0,
+       "n_f0": 3
+      },
+      {
+       "f": 880.9,
+       "db": 41.3,
+       "n_f0": 4
+      }
+     ]
+    },
+    "u": {
+     "geo_lib_F1": 462.1,
+     "P13_soft_centroid_F1": 440.0,
+     "P13_soft_centroid_F2": 1320.0,
+     "A5_env_formants": [
+      339.8,
+      544.9
+     ],
+     "mel_peaks": [
+      183.6,
+      413.5,
+      643.3
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 220.7,
+       "db": 39.8,
+       "n_f0": 1
+      },
+      {
+       "f": 439.5,
+       "db": 55.3,
+       "n_f0": 2
+      },
+      {
+       "f": 660.2,
+       "db": 39.3,
+       "n_f0": 3
+      },
+      {
+       "f": 880.9,
+       "db": 30.8,
+       "n_f0": 4
+      }
+     ]
+    }
+   },
+   "triangulation": {
+    "P13": {
+     "F1": {
+      "i": 440.0,
+      "a": 439.9,
+      "u": 440.0
+     },
+     "a_max": false
+    },
+    "A5": {
+     "F1": {
+      "i": 339.8,
+      "a": 328.1,
+      "u": 339.8
+     },
+     "a_max": false
+    },
+    "melpeak": {
+     "F1": {
+      "i": 183.6,
+      "a": 183.6,
+      "u": 183.6
+     },
+     "a_max": false
+    },
+    "geo_ref": {
+     "F1": {
+      "i": 490.0,
+      "a": 644.6,
+      "u": 462.1
+     },
+     "a_max": true
+    }
+   }
+  },
+  "120": {
+   "rows": {
+    "i": {
+     "geo_lib_F1": 490.0,
+     "P13_soft_centroid_F1": 373.5,
+     "P13_soft_centroid_F2": 1200.2,
+     "A5_env_formants": [
+      359.4,
+      599.6
+     ],
+     "mel_peaks": [
+      212.4,
+      470.9,
+      700.8
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 240.2,
+       "db": 49.1,
+       "n_f0": 2
+      },
+      {
+       "f": 480.5,
+       "db": 47.6,
+       "n_f0": 4
+      },
+      {
+       "f": 720.7,
+       "db": 34.1,
+       "n_f0": 6
+      },
+      {
+       "f": 1199.2,
+       "db": 36.9,
+       "n_f0": 10
+      }
+     ]
+    },
+    "a": {
+     "geo_lib_F1": 644.6,
+     "P13_soft_centroid_F1": 360.2,
+     "P13_soft_centroid_F2": 1414.5,
+     "A5_env_formants": [
+      599.6,
+      808.6
+     ],
+     "mel_peaks": [
+      212.4,
+      470.9,
+      700.8
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 359.4,
+       "db": 46.2,
+       "n_f0": 3
+      },
+      {
+       "f": 720.7,
+       "db": 43.8,
+       "n_f0": 6
+      },
+      {
+       "f": 1199.2,
+       "db": 31.6,
+       "n_f0": 10
+      },
+      {
+       "f": 1679.7,
+       "db": 31.5,
+       "n_f0": 14
+      }
+     ]
+    },
+    "u": {
+     "geo_lib_F1": 462.1,
+     "P13_soft_centroid_F1": 365.5,
+     "P13_soft_centroid_F2": 1200.1,
+     "A5_env_formants": [
+      359.4,
+      513.7
+     ],
+     "mel_peaks": [
+      212.4,
+      470.9,
+      700.8
+     ],
+     "harm_norm_peaks": [
+      {
+       "f": 240.2,
+       "db": 50.3,
+       "n_f0": 2
+      },
+      {
+       "f": 480.5,
+       "db": 47.2,
+       "n_f0": 4
+      },
+      {
+       "f": 839.8,
+       "db": 32.9,
+       "n_f0": 7
+      },
+      {
+       "f": 1199.2,
+       "db": 35.7,
+       "n_f0": 10
+      }
+     ]
+    }
+   },
+   "triangulation": {
+    "P13": {
+     "F1": {
+      "i": 373.5,
+      "a": 360.2,
+      "u": 365.5
+     },
+     "a_max": false
+    },
+    "A5": {
+     "F1": {
+      "i": 359.4,
+      "a": 599.6,
+      "u": 359.4
+     },
+     "a_max": true
+    },
+    "melpeak": {
+     "F1": {
+      "i": 212.4,
+      "a": 212.4,
+      "u": 212.4
+     },
+     "a_max": false
+    },
+    "geo_ref": {
+     "F1": {
+      "i": 490.0,
+      "a": 644.6,
+      "u": 462.1
+     },
+     "a_max": true
+    }
+   }
+  }
+ },
+ "verdict": {
+  "jac_reading": "systematic NSF bias (not random-sensitivity); J_R stretch 2–5×, J_h~0 on noise",
+  "triangulation_220": "see spectrum_triangulation.220",
+  "note": "J_R/J_h are finite-difference local probes, not full autograd"
+ },
+ "status": {
+  "D3_R0_3_optional": "RUN",
+  "D3_R2": "HOLD",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "Jacobian_FD": {
+   "J_R_stretch": "2.2–4.7 (NSF amplifies local mel L2 ~2–5×)",
+   "J_h": "≈0.01 (F1 almost insensitive to isotropic mel noise; dF1≈0)",
+   "total": "≈0 under random directions",
+   "classification_refined": "NOT chaotic observable jump. Pipeline loss at 300/0.1 is a SYSTEMATIC bias of R_NSF, not captured by isotropic J. Random-walk Jacobian understates structured (formant-band) sensitivity."
+  },
+  "spectrum_220": {
+   "harm_peaks_on_a": "220.7 / 439.5 / 660.2 / 880.9 = pure n·F0 series (1..4)",
+   "P13_on_audio": "all 440 = 2·F0 — soft centroid locked to harmonic",
+   "A5": "328/340/340 clustered",
+   "melpeak": "all 183.6",
+   "geo_ref": "a 645 > i 490 > u 462 — only source with clear a_max",
+   "reading": "At 220 NSF audio is a harmonic stack without a free F1 formant; identity exists only in geo/rep space (or mel energy distribution), not as acoustic peak."
+  },
+  "spectrum_120_control": "A5 a_max True (599.6) near geo 645; P13-on-audio still weak — instruments disagree even at 120.",
+  "triangulation": "geo_ref is the only consistent identity oracle in this set. P1.3-on-mel (formal) ≠ P1.3-on-audio ≠ A5 peaks. Measurement-model mismatch confirmed (theory §9–11).",
+  "D3_R2": "HOLD"
+ }
+}

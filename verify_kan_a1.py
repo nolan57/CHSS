@@ -9,6 +9,7 @@ solver spectral consistency (L1-style adapter evidence).
 Usage:  python verify_kan_a1.py [--steps 600] [--seed 7]
 """
 import argparse
+import json
 import os
 import sys
 import time
@@ -37,6 +38,7 @@ class SpectralDecoder(torch.nn.Module):
         return self.net(x)
 
 RESULTS = []
+METRICS = {}
 
 
 def gate(name, ok, detail=""):
@@ -336,6 +338,19 @@ def a11_l0_mapping(battery, steps_per, seeds):
     print(f"       CHAIN formant |err| KAN {fg['f1']:.0f}/{fg['f2']:.0f}/{fg['f3']:.0f} Hz  "
           f"(1-NN oracle {o['fg']['f1']:.0f}/{o['fg']['f2']:.0f}/{o['fg']['f3']:.0f} Hz; "
           f"peak metric -- report-only)")
+    METRICS.update({
+        "a11_mae19_cm2": mae19 * 1e4,
+        "a11_mae19_m2": mae19,
+        "a11_mae_log10_area": mae_log,
+        "a11_validity": valid,
+        "a11_lsd_db": float(lsd),
+        "a11_sub_bands": [float(x) for x in sub],
+        "a11_oracle_lsd_db": float(o["lsd"]),
+        "a11_oracle_sub_bands": [float(x) for x in o["sub"]],
+        "a11_formant_abs_hz": {k: float(fg[k]) for k in ("f1", "f2", "f3")},
+        "a11_oracle_formant_abs_hz": {k: float(o["fg"][k])
+                                      for k in ("f1", "f2", "f3")},
+    })
     return ok, model
 
 
@@ -429,6 +444,11 @@ def a13_adapter(battery, model, seeds, steps_per):
                lsd <= o["lsd"])
     ok &= gate(f"A1-3.3 sub-band <= oracle each ({np.round(sub, 3)} <= {np.round(o['sub'], 3)})",
                bool((sub <= o["sub"] + 1e-9).all()))
+    METRICS.update({
+        "a13_lsd_db": float(lsd),
+        "a13_sub_bands": [float(x) for x in sub],
+        "a13_oracle_lsd_db": float(o["lsd"]),
+    })
     return ok
 
 
@@ -438,6 +458,9 @@ def main():
     ap.add_argument("--seeds", type=int, default=8)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--out", default="verify_kan_a1_out.json",
+                    help="evidence JSON (decision: every accepted gate "
+                         "writes committed evidence)")
     args = ap.parse_args()
     t0 = time.time()
     ok = True
@@ -459,8 +482,26 @@ def main():
     ok &= a13_adapter(battery, model, seeds, steps_per)
     np_ = sum(1 for _, o, _ in RESULTS if o)
     nf_ = len(RESULTS) - np_
+    total_ok = bool(ok)
     print(f"\nTOTAL: {'ALL PASS' if ok else f'FAILURES PRESENT ({np_}/{len(RESULTS)} PASS, {nf_} FAIL)'} "
           f"in {time.time()-t0:.1f}s")
+    ev = {
+        "component": "V4.2-A1 KAN operator gate suite (evidence backfill "
+                     "2026-10-02 — numbers were prose-only before this "
+                     "writer; see DSS_Credibility_Audit_2026-10-02.md)",
+        "config": {"ssteps": args.ssteps, "seeds": args.seeds,
+                   "seed": args.seed, "quick": bool(args.quick),
+                   "battery": "quick 1200/300" if args.quick
+                              else "full 4000/300"},
+        "runtime_s": round(time.time() - t0, 1),
+        "n_pass": np_, "n_fail": nf_, "all_pass": total_ok,
+        "gates": [{"name": n, "pass": bool(o), "detail": d}
+                  for n, o, d in RESULTS],
+        "metrics": METRICS,
+    }
+    json.dump(ev, open(args.out, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print(f"evidence -> {args.out}")
     return ok
 
 

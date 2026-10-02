@@ -1,0 +1,82 @@
+{
+ "gate": "V1-VOWEL-INVENTORY — R2-v6 REC-K1+C1(b)",
+ "backend": "r2v6 (r2v7_gpu_renderer.pt)",
+ "scope": "closed CN/HK inventory; NOT open-set generalization",
+ "formants": {
+  "a": [
+   318,
+   590
+  ],
+  "i": [
+   318,
+   590
+  ],
+  "u": [
+   318,
+   590
+  ],
+  "e": [
+   318,
+   590
+  ],
+  "o": [
+   318,
+   590
+  ]
+ },
+ "pairwise": {
+  "a-i": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "a-u": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "a-e": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "a-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "i-u": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "i-e": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "i-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "u-e": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "u-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  },
+  "e-o": {
+   "dF1": 0.0,
+   "dF2": 0.0,
+   "sep_ok": false
+  }
+ },
+ "n_pairs_ok": 0,
+ "n_pairs": 10,
+ "verdict": "FAIL/PARTIAL — claimed inventory not fully covered"
+}

@@ -1,0 +1,300 @@
+{
+ "gate": "Observable disagreement diagnosis P1.3 vs A5",
+ "context": "D3-R0.2: A5 F1_a_max disagree on F0=220 both α",
+ "instruments": {
+  "P1.3": "soft-centroid F1 on mel (formal existence instrument)",
+  "A5": "env_formants peaks on NSF audio (secondary / independent)",
+  "melpeak": "local maxima on post-NSF mel (diagnostic)"
+ },
+ "cells": [
+  {
+   "f0": 220,
+   "alpha": 0.0,
+   "witness_eps": 0.0,
+   "rows": {
+    "i": {
+     "P13_pre": 415.7,
+     "P13_post": 414.2,
+     "A5_F1F2": [
+      337.9,
+      548.8
+     ],
+     "A5_F1": 337.9,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 2,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 76.3
+    },
+    "a": {
+     "P13_pre": 625.5,
+     "P13_post": 602.7,
+     "A5_F1F2": [
+      322.3,
+      560.5
+     ],
+     "A5_F1": 322.3,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 1,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 280.4
+    },
+    "u": {
+     "P13_pre": 415.0,
+     "P13_post": 414.2,
+     "A5_F1F2": [
+      328.1,
+      548.8
+     ],
+     "A5_F1": 328.1,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 1,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 86.1
+    }
+   },
+   "P13_F1_a_max": true,
+   "A5_F1_a_max": false,
+   "melpeak_F1_a_max": false,
+   "P13_A5_agree": false
+  },
+  {
+   "f0": 220,
+   "alpha": 0.1,
+   "witness_eps": 0.0,
+   "rows": {
+    "i": {
+     "P13_pre": 417.1,
+     "P13_post": 414.3,
+     "A5_F1F2": [
+      337.9,
+      546.9
+     ],
+     "A5_F1": 337.9,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 2,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 76.4
+    },
+    "a": {
+     "P13_pre": 637.7,
+     "P13_post": 621.4,
+     "A5_F1F2": [
+      326.2,
+      560.5
+     ],
+     "A5_F1": 326.2,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 1,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 295.3
+    },
+    "u": {
+     "P13_pre": 416.6,
+     "P13_post": 414.3,
+     "A5_F1F2": [
+      339.8,
+      546.9
+     ],
+     "A5_F1": 339.8,
+     "mel_peaks_post": [
+      183.6,
+      413.5
+     ],
+     "A5_F1_harm": {
+      "n": 2,
+      "locked": false
+     },
+     "P13_vs_A5_dF1": 74.4
+    }
+   },
+   "P13_F1_a_max": true,
+   "A5_F1_a_max": false,
+   "melpeak_F1_a_max": false,
+   "P13_A5_agree": false
+  },
+  {
+   "f0": 120,
+   "alpha": 0.0,
+   "witness_eps": 0.0,
+   "rows": {
+    "i": {
+     "P13_pre": 579.8,
+     "P13_post": 415.8,
+     "A5_F1F2": [
+      480.5,
+      644.5
+     ],
+     "A5_F1": 480.5,
+     "mel_peaks_post": [
+      269.8,
+      499.7
+     ],
+     "A5_F1_harm": {
+      "n": 4,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -64.7
+    },
+    "a": {
+     "P13_pre": 677.2,
+     "P13_post": 567.4,
+     "A5_F1F2": [
+      714.8,
+      865.2
+     ],
+     "A5_F1": 714.8,
+     "mel_peaks_post": [
+      269.8,
+      643.3
+     ],
+     "A5_F1_harm": {
+      "n": 6,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -147.4
+    },
+    "u": {
+     "P13_pre": 570.8,
+     "P13_post": 451.6,
+     "A5_F1F2": [
+      597.7,
+      839.8
+     ],
+     "A5_F1": 597.7,
+     "mel_peaks_post": [
+      269.8,
+      499.7
+     ],
+     "A5_F1_harm": {
+      "n": 5,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -146.1
+    }
+   },
+   "P13_F1_a_max": true,
+   "A5_F1_a_max": true,
+   "melpeak_F1_a_max": false,
+   "P13_A5_agree": true
+  },
+  {
+   "f0": 120,
+   "alpha": 0.1,
+   "witness_eps": 0.0,
+   "rows": {
+    "i": {
+     "P13_pre": 569.9,
+     "P13_post": 450.3,
+     "A5_F1F2": [
+      480.5,
+      644.5
+     ],
+     "A5_F1": 480.5,
+     "mel_peaks_post": [
+      269.8,
+      499.7
+     ],
+     "A5_F1_harm": {
+      "n": 4,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -30.2
+    },
+    "a": {
+     "P13_pre": 675.3,
+     "P13_post": 597.2,
+     "A5_F1F2": [
+      712.9,
+      865.2
+     ],
+     "A5_F1": 712.9,
+     "mel_peaks_post": [
+      269.8,
+      643.3
+     ],
+     "A5_F1_harm": {
+      "n": 6,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -115.7
+    },
+    "u": {
+     "P13_pre": 536.0,
+     "P13_post": 454.8,
+     "A5_F1F2": [
+      595.7,
+      767.6
+     ],
+     "A5_F1": 595.7,
+     "mel_peaks_post": [
+      269.8,
+      499.7
+     ],
+     "A5_F1_harm": {
+      "n": 5,
+      "locked": true
+     },
+     "P13_vs_A5_dF1": -140.9
+    }
+   },
+   "P13_F1_a_max": true,
+   "A5_F1_a_max": true,
+   "melpeak_F1_a_max": false,
+   "P13_A5_agree": true
+  }
+ ],
+ "summary": {
+  "n_disagree": 2,
+  "disagree_cells": [
+   [
+    220,
+    0.0
+   ],
+   [
+    220,
+    0.1
+   ]
+  ],
+  "note": "P1.3 and A5 are different observables (frozen); disagreement ≠ infeasibility"
+ },
+ "status": {
+  "D3_R0_2": "CLOSED_PARTIAL",
+  "obs_diag_220": "RUN",
+  "D3_R2": "HOLD",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "F0_220": "P1.3 F1_a_max TRUE (a 602/621 vs i/u 414). A5 F1_a_max FALSE (322/326 vs 338/328 clustered). mel peaks identical 183.6/413.5 for all vowels.",
+  "F0_120_control": "P1.3 and A5 AGREE on F1_a_max True. A5 peaks harmonic-locked (n=4..6) at 120.",
+  "gap": "P13−A5 on /a/ at 220 is 280–295 Hz — soft centroid sits near 600 while peak picker locks ~322.",
+  "mechanism": "At 220 NSF audio: energy distribution (P1.3) carries vowel identity; local maxima (A5 env_formants and mel peaks) are degenerate/shared. Instrument disagreement, not infeasibility.",
+  "harmonic": "A5 F1 at 220 not cleanly n·F0-locked (n=1–2) — peak structure is a shared resonance, not formant separation.",
+  "conclusion": "P1.3 ↔ A5 disagree by construction (frozen). Do not convert A5 FAIL into representation-impossible. Production independent-truth still not claimed.",
+  "D3_R2": "HOLD"
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "P4_C_v0": {
+  "definition": {
+   "C1": "endpoint identity (P4-A basin ±200) — unchanged",
+   "C2": "geometry continuous AND no unexplained acoustic mode-switch jumps; switches = diagnostic FAIL/PARTIAL",
+   "C3": "pair-appropriate movement: a→i F1 and/or F2/mel; i→u F2+mel required, F1 NOT required"
+  },
+  "bars_used": {
+   "C3_F1_MIN_a_i": 80.0,
+   "C3_F2_MIN": 40.0,
+   "C3_MEL_EP_MIN": 5.0,
+   "note": "data-derived from observed pair physics (i→u lib F1 gap ~28 Hz); not an F1 rescue bar"
+  },
+  "rescore": {
+   "a->i": [
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": false,
+     "C2_note": "2 F1 centroid mode switches (unexplained acoustic jumps)",
+     "C3_pair_movement": true,
+     "C3_note": "F1 236.3 / F2 120.7 / melEP 12.7744",
+     "P4_C_v0": false,
+     "mode_hops": 2,
+     "f0": 120,
+     "alpha": 0.0,
+     "F1_span": 236.3,
+     "F2_span": 120.7,
+     "mel_ep": 12.7744
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": true,
+     "C2_note": "no multi mode-switch",
+     "C3_pair_movement": true,
+     "C3_note": "F1 210.7 / F2 158.7 / melEP 12.6502",
+     "P4_C_v0": true,
+     "mode_hops": 1,
+     "f0": 120,
+     "alpha": 0.1,
+     "F1_span": 210.7,
+     "F2_span": 158.7,
+     "mel_ep": 12.6502
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": false,
+     "C2_note": "3 F1 centroid mode switches (unexplained acoustic jumps)",
+     "C3_pair_movement": true,
+     "C3_note": "F1 199.6 / F2 37.8 / melEP 11.4827",
+     "P4_C_v0": false,
+     "mode_hops": 3,
+     "f0": 220,
+     "alpha": 0.0,
+     "F1_span": 199.6,
+     "F2_span": 37.8,
+     "mel_ep": 11.4827
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": false,
+     "C2_note": "3 F1 centroid mode switches (unexplained acoustic jumps)",
+     "C3_pair_movement": true,
+     "C3_note": "F1 187.1 / F2 171.9 / melEP 11.2184",
+     "P4_C_v0": false,
+     "mode_hops": 3,
+     "f0": 220,
+     "alpha": 0.1,
+     "F1_span": 187.1,
+     "F2_span": 171.9,
+     "mel_ep": 11.2184
+    }
+   ],
+   "i->u": [
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": true,
+     "C2_note": "no multi mode-switch",
+     "C3_pair_movement": true,
+     "C3_note": "F2 86.9 + melEP 13.4411 (F1 not required; span=27.6)",
+     "P4_C_v0": true,
+     "mode_hops": 0,
+     "f0": 120,
+     "alpha": 0.0,
+     "F1_span": 27.6,
+     "F2_span": 86.9,
+     "mel_ep": 13.4411
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": true,
+     "C2_note": "no multi mode-switch",
+     "C3_pair_movement": true,
+     "C3_note": "F2 80.4 + melEP 13.0492 (F1 not required; span=17.9)",
+     "P4_C_v0": true,
+     "mode_hops": 0,
+     "f0": 120,
+     "alpha": 0.1,
+     "F1_span": 17.9,
+     "F2_span": 80.4,
+     "mel_ep": 13.0492
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": true,
+     "C2_note": "no multi mode-switch",
+     "C3_pair_movement": true,
+     "C3_note": "F2 71.5 + melEP 11.5937 (F1 not required; span=17.2)",
+     "P4_C_v0": true,
+     "mode_hops": 0,
+     "f0": 220,
+     "alpha": 0.0,
+     "F1_span": 17.2,
+     "F2_span": 71.5,
+     "mel_ep": 11.5937
+    },
+    {
+     "C1_endpoint_identity": true,
+     "C2_trajectory_continuity": true,
+     "C2_note": "no multi mode-switch",
+     "C3_pair_movement": true,
+     "C3_note": "F2 169.5 + melEP 10.9974 (F1 not required; span=22.8)",
+     "P4_C_v0": true,
+     "mode_hops": 0,
+     "f0": 220,
+     "alpha": 0.1,
+     "F1_span": 22.8,
+     "F2_span": 169.5,
+     "mel_ep": 10.9974
+    }
+   ]
+  },
+  "expected_structure": "P4-A CLOSED; P4-B/C PARTIAL (a→i@220)"
+ },
+ "F1_mode_track": {
+  "role": "DIAGNOSTIC ONLY — not P1.3 IG-3 replacement",
+  "F0": 220.0,
+  "pair": "a->i",
+  "N": 65,
+  "raw_centroid": [
+   431.5,
+   611.5,
+   657.4,
+   661.9,
+   652.9,
+   655.7,
+   658.5,
+   648.7,
+   646.4,
+   510.0,
+   540.6,
+   670.1,
+   660.0,
+   642.5,
+   465.8,
+   457.5,
+   661.5,
+   648.7,
+   652.1,
+   438.8,
+   441.8,
+   449.0,
+   664.4,
+   450.6,
+   444.1,
+   442.8,
+   438.6,
+   643.1,
+   442.5,
+   435.1,
+   436.1,
+   444.7,
+   644.7,
+   443.3,
+   443.4,
+   443.1,
+   444.9,
+   469.3,
+   443.0,
+   443.7,
+   434.9,
+   447.1,
+   456.4,
+   441.4,
+   437.4,
+   440.6,
+   446.0,
+   453.7,
+   443.4,
+   443.8,
+   443.6,
+   443.9,
+   452.9,
+   446.7,
+   440.3,
+   438.0,
+   441.4,
+   448.8,
+   444.7,
+   438.1,
+   437.7,
+   445.5,
+   444.6,
+   441.5,
+   442.6
+  ],
+  "tracked_F1": [
+   429.7,
+   441.4,
+   451.2,
+   443.4,
+   437.5,
+   431.6,
+   449.2,
+   453.1,
+   441.4,
+   445.3,
+   445.3,
+   449.2,
+   453.1,
+   443.4,
+   441.4,
+   443.4,
+   449.2,
+   449.2,
+   429.7,
+   439.5,
+   443.4,
+   447.3,
+   455.1,
+   445.3,
+   443.4,
+   445.3,
+   439.5,
+   437.5,
+   441.4,
+   435.5,
+   435.5,
+   445.3,
+   457.0,
+   443.4,
+   445.3,
+   445.3,
+   445.3,
+   455.1,
+   443.4,
+   443.4,
+   445.3,
+   447.3,
+   457.0,
+   441.4,
+   437.5,
+   443.4,
+   447.3,
+   455.1,
+   443.4,
+   447.3,
+   443.4,
+   445.3,
+   451.2,
+   445.3,
+   437.5,
+   435.5,
+   441.4,
+   451.2,
+   445.3,
+   437.5,
+   441.4,
+   447.3,
+   445.3,
+   441.4,
+   443.4
+  ],
+  "raw_switches_ge80": 12,
+  "tracked_switches_ge80": 0,
+  "raw_jumps": [
+   {
+    "i": 0,
+    "dF1": 179.9
+   },
+   {
+    "i": 8,
+    "dF1": -136.4
+   },
+   {
+    "i": 10,
+    "dF1": 129.5
+   },
+   {
+    "i": 13,
+    "dF1": -176.8
+   },
+   {
+    "i": 15,
+    "dF1": 204.0
+   },
+   {
+    "i": 18,
+    "dF1": -213.3
+   },
+   {
+    "i": 21,
+    "dF1": 215.4
+   },
+   {
+    "i": 22,
+    "dF1": -213.8
+   },
+   {
+    "i": 26,
+    "dF1": 204.5
+   },
+   {
+    "i": 27,
+    "dF1": -200.6
+   },
+   {
+    "i": 31,
+    "dF1": 200.0
+   },
+   {
+    "i": 32,
+    "dF1": -201.3
+   }
+  ],
+  "tracked_jumps": [],
+  "explanation": "tracked F1 continuous while raw centroid switches → estimator mode-switch instability"
+ },
+ "status": {
+  "P4_C_v0": "DEFINED_AND_SCORED",
+  "F1_mode_track": "DIAGNOSTIC_RUN",
+  "P4_continuous": "LOCKED",
+  "P1_3_replacement": "NOT_YET",
+  "geometry_change": "FORBIDDEN"
+ },
+ "interpretation": {
+  "P4_C_v0": "DEFINED. i->u 4/4 PASS (F2+mel, F1 not required). a->i C1+C3 PASS; C2 FAIL where mode hops>=2 (3/4 cells).",
+  "F1_mode_track": "raw switches 12 vs tracked 0 on a->i@220 → ESTIMATOR MODE-SWITCH INSTABILITY (not necessarily two real acoustic resonances jumping).",
+  "naming": "P4-B failure = raw observable mode-switch instability; tracked observable can be continuous.",
+  "NOT_done": "tracked F1 does NOT replace P1.3 IG-3. Needs independent validation set + acceptance contract.",
+  "structure": "P4-A CLOSED · P4-B PARTIAL · P4-C PARTIAL · continuous LOCKED",
+  "next": "optional independent validation of mode-track; then decide if P4-B can close on tracked observable with separate contract"
+ }
+}

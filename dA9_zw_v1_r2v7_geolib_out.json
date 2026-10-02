@@ -1,0 +1,50 @@
+{
+ "gate": "ZW-V1 — R2-v6 REC-K1+C1(b) (geolib inputs)",
+ "backend": "r2v6 split (r2v7_gpu_renderer.pt)",
+ "formants_sum": {
+  "i": [
+   318,
+   590
+  ],
+  "a": [
+   318,
+   590
+  ],
+  "u": [
+   318,
+   590
+  ]
+ },
+ "formants_geo_only": {
+  "i": [
+   312,
+   508
+  ],
+  "a": [
+   312,
+   508
+  ],
+  "u": [
+   312,
+   508
+  ]
+ },
+ "texture_audit_F1F2": {
+  "i": {
+   "dF1_sum_minus_geo": 5.9,
+   "dF2_sum_minus_geo": 82.0
+  },
+  "a": {
+   "dF1_sum_minus_geo": 5.9,
+   "dF2_sum_minus_geo": 82.0
+  },
+  "u": {
+   "dF1_sum_minus_geo": 5.9,
+   "dF2_sum_minus_geo": 82.0
+  }
+ },
+ "texture_resmooth_risk": true,
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL/PARTIAL — registered"
+}

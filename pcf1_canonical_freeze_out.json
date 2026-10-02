@@ -1,0 +1,229 @@
+{
+ "gate": "PCF-1/2 Canonical Freeze + Geo-lib Target Lock",
+ "date": "2026-10-02T06:49:52Z",
+ "canonical_version": "pcf1-geo-lib-2026-10-02",
+ "source_npz": "data_pipeline/dA9_vowel_geo_lib.npz",
+ "n_windows": {
+  "a": 254,
+  "i": 1494,
+  "u": 1095,
+  "e": 1579,
+  "o": 1113
+ },
+ "library_measured_F1F2": {
+  "a": [
+   645,
+   1494
+  ],
+  "i": [
+   490,
+   1593
+  ],
+  "u": [
+   462,
+   1305
+  ],
+  "e": [
+   548,
+   1481
+  ],
+  "o": [
+   580,
+   1329
+  ]
+ },
+ "G1-B_pairwise": {
+  "bar_hz": 80.0,
+  "pairs": [
+   {
+    "pair": "a-i",
+    "dF1": 154.6,
+    "dF2": 99.2,
+    "gap_hz": 154.6,
+    "pass": true
+   },
+   {
+    "pair": "a-u",
+    "dF1": 182.5,
+    "dF2": 188.3,
+    "gap_hz": 188.3,
+    "pass": true
+   },
+   {
+    "pair": "a-e",
+    "dF1": 96.4,
+    "dF2": 12.4,
+    "gap_hz": 96.4,
+    "pass": true
+   },
+   {
+    "pair": "a-o",
+    "dF1": 64.3,
+    "dF2": 165.0,
+    "gap_hz": 165.0,
+    "pass": true
+   },
+   {
+    "pair": "i-u",
+    "dF1": 28.0,
+    "dF2": 287.6,
+    "gap_hz": 287.6,
+    "pass": true
+   },
+   {
+    "pair": "i-e",
+    "dF1": 58.2,
+    "dF2": 111.7,
+    "gap_hz": 111.7,
+    "pass": true
+   },
+   {
+    "pair": "i-o",
+    "dF1": 90.3,
+    "dF2": 264.3,
+    "gap_hz": 264.3,
+    "pass": true
+   },
+   {
+    "pair": "u-e",
+    "dF1": 86.2,
+    "dF2": 175.9,
+    "gap_hz": 175.9,
+    "pass": true
+   },
+   {
+    "pair": "u-o",
+    "dF1": 118.2,
+    "dF2": 23.3,
+    "gap_hz": 118.2,
+    "pass": true
+   },
+   {
+    "pair": "e-o",
+    "dF1": 32.1,
+    "dF2": 152.6,
+    "gap_hz": 152.6,
+    "pass": true
+   }
+  ],
+  "pilot_a_i_u_pass": true,
+  "inventory_a_i_u_e_o_pass": true
+ },
+ "ZW_V1_library_directions": {
+  "F1_a_max": true,
+  "F2_i_a_u_order": true,
+  "note": "on geo-lib measured formants (identity authority), not on collapsed R2 audio"
+ },
+ "identity_source_lock": {
+  "authority": "geo-lib",
+  "coreartic": "estimator_only",
+  "forbidden_as_identity": true
+ },
+ "render_samples": {
+  "status": "OK",
+  "n": 6
+ },
+ "samples": [
+  {
+   "file": "pcf1_canon_a_f0120.wav",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  },
+  {
+   "file": "pcf1_canon_a_f0385.wav",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  },
+  {
+   "file": "pcf1_canon_i_f0120.wav",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  },
+  {
+   "file": "pcf1_canon_i_f0385.wav",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  },
+  {
+   "file": "pcf1_canon_u_f0120.wav",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  },
+  {
+   "file": "pcf1_canon_u_f0385.wav",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "sr": 16000,
+   "backend": "R0-KL-physical",
+   "duration_s": 0.6
+  }
+ ],
+ "package": "pcf1_canonical_phonemes.json",
+ "status": {
+  "PCF-1_canonical_package": "DONE",
+  "PCF-2_target_lock": "DONE",
+  "PCF-3_renderer_pilot": "NOT_RUN",
+  "personalization": "DEFERRED"
+ },
+ "physics_path_G1B_KL_samples": {
+  "status": "PARTIAL",
+  "instrument": "env_formants on raw R0-KL (no L4/NSF)",
+  "findings": [
+   {
+    "f0": 120,
+    "formants": {
+     "a": [
+      707,
+      891
+     ],
+     "i": [
+      600,
+      791
+     ],
+     "u": [
+      600,
+      791
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   {
+    "f0": 385,
+    "formants": {
+     "a": [
+      691,
+      885
+     ],
+     "i": [
+      494,
+      691
+     ],
+     "u": [
+      494,
+      691
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   }
+  ],
+  "reading": "F1_a_max holds at 120 and 385 Hz on KL output; F2 order FAILS on the envelope estimator (known lattice-lobe / raw-buzz instrument caveat). Identity authority remains geo-lib formants_meas (real-audio Stage-2), NOT the KL envelope instrument. Render samples are physics-path demos, not identity redefinition.",
+  "evidence": "pcf1_canon_kl_formants_out.json"
+ }
+}

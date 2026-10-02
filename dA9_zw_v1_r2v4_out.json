@@ -1,0 +1,23 @@
+{
+ "gate": "ZW-V1 vowel intervention gate — R2-v4 REC-K2 NEURAL backend (coreartic inputs)",
+ "backend": "r2v4 REC-K2 soft formant-target pull (r2v4_gpu_renderer.pt)",
+ "fixed": "speaker-neutral-z/F0(120)/duration/seed/no-L4/no-reference",
+ "varied": "vowel primitive only",
+ "formants": {
+  "i": [
+   477,
+   641
+  ],
+  "a": [
+   477,
+   641
+  ],
+  "u": [
+   477,
+   641
+  ]
+ },
+ "direction_1_F1(a)_max": false,
+ "direction_2_F2(i)>F2(a)>F2(u)": false,
+ "verdict": "FAIL/PARTIAL — registered"
+}

@@ -1,0 +1,91 @@
+{
+ "gate": "RESEARCH LISTENING SET — not a P4-B / P3-B gate",
+ "n_samples": 9,
+ "samples": [
+  {
+   "file": "pcf17_trans_a2i_f0120_a0.0.wav",
+   "kind": "transition",
+   "pair": "a->i",
+   "f0": 120.0,
+   "alpha": 0.0,
+   "purpose": "tracker-limitation perceptual?"
+  },
+  {
+   "file": "pcf17_trans_a2i_f0120_a0.1.wav",
+   "kind": "transition",
+   "pair": "a->i",
+   "f0": 120.0,
+   "alpha": 0.1,
+   "purpose": "tracker-limitation perceptual?"
+  },
+  {
+   "file": "pcf17_trans_a2i_f0220_a0.0.wav",
+   "kind": "transition",
+   "pair": "a->i",
+   "f0": 220.0,
+   "alpha": 0.0,
+   "purpose": "mode-switch audible?"
+  },
+  {
+   "file": "pcf17_trans_a2i_f0220_a0.1.wav",
+   "kind": "transition",
+   "pair": "a->i",
+   "f0": 220.0,
+   "alpha": 0.1,
+   "purpose": "mode-switch audible?"
+  },
+  {
+   "file": "pcf17_trans_i2u_f0220_a0.0.wav",
+   "kind": "transition",
+   "pair": "i->u",
+   "f0": 220.0,
+   "alpha": 0.0,
+   "purpose": "F2/mel transition control"
+  },
+  {
+   "file": "pcf17_trans_i2u_f0220_a0.1.wav",
+   "kind": "transition",
+   "pair": "i->u",
+   "f0": 220.0,
+   "alpha": 0.1,
+   "purpose": "F2/mel transition control"
+  },
+  {
+   "file": "pcf17_static_a.wav",
+   "kind": "baseline",
+   "vowel": "a",
+   "f0": 120.0,
+   "alpha": 0.0,
+   "purpose": "static identity reference"
+  },
+  {
+   "file": "pcf17_static_i.wav",
+   "kind": "baseline",
+   "vowel": "i",
+   "f0": 120.0,
+   "alpha": 0.0,
+   "purpose": "static identity reference"
+  },
+  {
+   "file": "pcf17_static_u.wav",
+   "kind": "baseline",
+   "vowel": "u",
+   "f0": 120.0,
+   "alpha": 0.0,
+   "purpose": "static identity reference"
+  }
+ ],
+ "questions": [
+  "a→i@220: audible correlate of explained mode-switch?",
+  "a→i@120: tracker-limitation perceptual anomaly?",
+  "i→u@220: clean F2/mel transition control",
+  "α=0 vs 0.1: residual perceptible?"
+ ],
+ "status": {
+  "P4_B_tracker_iteration": "STOPPED",
+  "ITC_v2": "NOT_PROMOTED",
+  "P3_B_contract": "V1_WRITTEN",
+  "listening": "SAMPLES_READY",
+  "continuous": "LOCKED"
+ }
+}

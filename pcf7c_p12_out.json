@@ -1,0 +1,318 @@
+{
+ "gate": "P1.2 — NSF vs env_formants instrument at 220 Hz",
+ "question": "L3 collapse = vocoder or peak-extraction?",
+ "results": {
+  "120": {
+   "A_mel_peaks_nonsf": {
+    "i": [
+     270,
+     528
+    ],
+    "a": [
+     241,
+     643
+    ],
+    "u": [
+     270,
+     528
+    ]
+   },
+   "B_env_180": {
+    "i": [
+     480,
+     645
+    ],
+    "a": [
+     715,
+     865
+    ],
+    "u": [
+     598,
+     840
+    ]
+   },
+   "C_env_2F0": {
+    "i": [
+     480,
+     645
+    ],
+    "a": [
+     715,
+     865
+    ],
+    "u": [
+     598,
+     840
+    ]
+   },
+   "D_env_3F0": {
+    "i": [
+     492,
+     645
+    ],
+    "a": [
+     715,
+     865
+    ],
+    "u": [
+     598,
+     840
+    ]
+   },
+   "E_harmonic_hits_B": {
+    "i": [
+     {
+      "f": 480,
+      "harmonic": true,
+      "n": 4
+     },
+     {
+      "f": 645,
+      "harmonic": false,
+      "n": 5
+     }
+    ],
+    "a": [
+     {
+      "f": 715,
+      "harmonic": true,
+      "n": 6
+     },
+     {
+      "f": 865,
+      "harmonic": true,
+      "n": 7
+     }
+    ],
+    "u": [
+     {
+      "f": 598,
+      "harmonic": true,
+      "n": 5
+     },
+     {
+      "f": 840,
+      "harmonic": true,
+      "n": 7
+     }
+    ]
+   },
+   "F1_a_max": {
+    "A_mel": false,
+    "B_env180": true,
+    "C_env2F0": true,
+    "D_env3F0": true
+   },
+   "F1_maps": {
+    "A": {
+     "i": 270,
+     "a": 241,
+     "u": 270
+    },
+    "B": {
+     "i": 480,
+     "a": 715,
+     "u": 598
+    },
+    "C": {
+     "i": 480,
+     "a": 715,
+     "u": 598
+    },
+    "D": {
+     "i": 492,
+     "a": 715,
+     "u": 598
+    }
+   }
+  },
+  "220": {
+   "A_mel_peaks_nonsf": {
+    "i": [
+     212,
+     442
+    ],
+    "a": [
+     184,
+     442
+    ],
+    "u": [
+     212,
+     442
+    ]
+   },
+   "B_env_180": {
+    "i": [
+     338,
+     549
+    ],
+    "a": [
+     322,
+     561
+    ],
+    "u": [
+     328,
+     549
+    ]
+   },
+   "C_env_2F0": {
+    "i": [
+     572,
+     768
+    ],
+    "a": [
+     572,
+     758
+    ],
+    "u": [
+     572,
+     734
+    ]
+   },
+   "D_env_3F0": {
+    "i": [
+     791,
+     982
+    ],
+    "a": [
+     791,
+     1000
+    ],
+    "u": [
+     791,
+     1008
+    ]
+   },
+   "E_harmonic_hits_B": {
+    "i": [
+     {
+      "f": 338,
+      "harmonic": false,
+      "n": 2
+     },
+     {
+      "f": 549,
+      "harmonic": false,
+      "n": 2
+     }
+    ],
+    "a": [
+     {
+      "f": 322,
+      "harmonic": false,
+      "n": 1
+     },
+     {
+      "f": 561,
+      "harmonic": false,
+      "n": 3
+     }
+    ],
+    "u": [
+     {
+      "f": 328,
+      "harmonic": false,
+      "n": 1
+     },
+     {
+      "f": 549,
+      "harmonic": false,
+      "n": 2
+     }
+    ]
+   },
+   "F1_a_max": {
+    "A_mel": false,
+    "B_env180": false,
+    "C_env2F0": false,
+    "D_env3F0": false
+   },
+   "F1_maps": {
+    "A": {
+     "i": 212,
+     "a": 184,
+     "u": 212
+    },
+    "B": {
+     "i": 338,
+     "a": 322,
+     "u": 328
+    },
+    "C": {
+     "i": 572,
+     "a": 572,
+     "u": 572
+    },
+    "D": {
+     "i": 791,
+     "a": 791,
+     "u": 791
+    }
+   }
+  }
+ },
+ "harmonic_hits_at_220_B_peaks": {
+  "hit": 0,
+  "total": 6
+ },
+ "verdict": "INSTRUMENT — env_formants peak extraction is register-unsafe at 220. NSF audio DOES carry F1 identity (soft centroid a 660 > i/u 440). Physical mel also holds (a 626 > i/u 415). 2*F0 floor does not fix peak picker (all F1=572).",
+ "status": {
+  "P1_1": "L3_fail_220",
+  "P1_2": "INSTRUMENT_ROOT_CAUSE",
+  "P3": "GUARDED_PILOT_ELIGIBLE"
+ },
+ "centroid_diag": {
+  "120": {
+   "i": {
+    "mel_cF1": 579.8,
+    "nsf_cF1": 438.7,
+    "mel_cF2": 1519.6,
+    "nsf_cF2": 1212.5
+   },
+   "a": {
+    "mel_cF1": 677.2,
+    "nsf_cF1": 599.9,
+    "mel_cF2": 1495.5,
+    "nsf_cF2": 1439.6
+   },
+   "u": {
+    "mel_cF1": 570.8,
+    "nsf_cF1": 480.3,
+    "mel_cF2": 1390.1,
+    "nsf_cF2": 1320.0
+   }
+  },
+  "220": {
+   "i": {
+    "mel_cF1": 415.7,
+    "nsf_cF1": 440.0,
+    "mel_cF2": 1514.2,
+    "nsf_cF2": 1102.1
+   },
+   "a": {
+    "mel_cF1": 625.5,
+    "nsf_cF1": 659.9,
+    "mel_cF2": 1495.3,
+    "nsf_cF2": 1320.0
+   },
+   "u": {
+    "mel_cF1": 415.0,
+    "nsf_cF1": 440.0,
+    "mel_cF2": 1389.9,
+    "nsf_cF2": 1147.7
+   }
+  }
+ },
+ "interpretation": {
+  "L3_split": "NSF is NOT the collapse source; peak extractor is.",
+  "evidence": {
+   "220_mel_soft_centroid": "a 625.5 > i 415.7 / u 415.0 — F1_a_max True",
+   "220_nsf_soft_centroid": "a 659.9 > i 440.0 / u 440.0 — F1_a_max True",
+   "220_env_formants_peaks": "a 322 / i 338 / u 328 clustered — FAIL",
+   "220_env_2F0_floor": "a/i/u all 572 — still FAIL"
+  },
+  "mechanism": "At F0=220, peak picker locks onto harmonics / a common resonance (~572 or ~2*F0=440) instead of formant energy distribution. Same A5 family: physical observable ≠ acceptance estimator.",
+  "decision": "Do NOT change NSF or geometry. Fix/replace acceptance instrument for high-F0 (harmonic-aware centroid or LPC), then re-run IG-3. 220 may be closable without model change.",
+  "P3": "GUARDED-PILOT-ELIGIBLE stands; optionally re-score 220 after instrument fix."
+ }
+}

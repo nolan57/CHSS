@@ -18,6 +18,7 @@ Outputs: stg2_core.pt (checkpoint, final state), train_log.json,
 gate_holdout.json (per-singer MSE on held-out singers), all deterministic.
 """
 import argparse
+import hashlib
 import json
 import os
 import time
@@ -170,9 +171,11 @@ def main():
                          "envelope loss (bspline_44x19.npy must sit beside "
                          "the corpus)")
     ap.add_argument("--w-formant", type=float, default=1.0)
-    ap.add_argument("--holdout-file", default="",
+    ap.add_argument("--holdout-file", default="stg2_d5_holdout.json",
                     help="pre-registered stg2_d5_holdout.json (stratified "
-                         "D5 holdout; default legacy = OpenCPOP {16,17})")
+                         "D5 holdout; SHARED default with gate_stg2_holdout "
+                         "— falls back to legacy OpenCPOP {16,17} only if "
+                         "the file is absent)")
     args = ap.parse_args()
 
     dev = torch.device(args.device if torch.cuda.is_available()
@@ -190,11 +193,15 @@ def main():
     N = phn.shape[0]
     phn_dim = phn.shape[-1]
 
-    if args.holdout_file:
+    if args.holdout_file and os.path.exists(args.holdout_file):
         hcfg = json.load(open(args.holdout_file, encoding="utf-8"))
         heldout = tuple(hcfg["heldout_merged_ids"])
+        holdout_file_used = args.holdout_file
     else:
         heldout = (16, 17)
+        holdout_file_used = ""
+        print("[stg2] WARNING: holdout file missing — legacy (16,17); "
+              "D5 claim not supported by this run", flush=True)
     tr = [i for i in range(N) if singer[i] not in heldout]
     ho = [i for i in range(N) if singer[i] in heldout]
     print(f"[stg2] {N} utt; train={len(tr)} holdout={len(ho)} "
@@ -321,10 +328,16 @@ def main():
                           "qg_mass": round(float(fw_.sum()), 1),
                           "n": len(dids), "finite": finite}
 
+    h_sha = (hashlib.sha256(open(holdout_file_used, "rb").read())
+             .hexdigest()[:16] if holdout_file_used else "")
     torch.save({"state": model.state_dict(),
                 "arm": "artic" if args.arm2 else "a19",
                 "singer_dim": singer_dim,
                 "heldout_ids": list(heldout),
+                "holdout_file": holdout_file_used,
+                "holdout_sha16": h_sha,
+                "train_singer_ids": sorted(set(
+                    int(s) for s in singer[tr])),
                 "phn_dim": phn_dim},
                f"{args.outdir}/stg2_core.pt")
     with open(f"{args.outdir}/train_log.json", "w", encoding="utf-8") as f:

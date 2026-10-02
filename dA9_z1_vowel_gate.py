@@ -223,16 +223,22 @@ def main():
                                    pairs[closest[1]]))],
         "pairs": {v: list(p) for v, p in zip(VOWELS, pairs)}}
     results["verdict"] = (
+        f"{'PASS' if distinct else 'FAIL/PARTIAL'} — "
         f"{n_ok}/5 vowels within literature-calibrated ranges; "
         f"{o_ok}/3 literature ordering invariants hold; "
-        f"differentiation {'PASS' if distinct else 'FAIL'} (5/5 pairwise "
-        "distinct) -> RECALIBRATED VERDICT: registry primitives produce "
-        "DISTINCT vowel signatures through the full chain; the measured "
-        "values (not literature values) are registered as the chain's "
-        "v0 vowel signatures — the literature gap is the chain-family "
-        "formant-compression cap, now quantified at the single-vowel "
-        "level (consistent with DEF-01 and the CONTROL compressed-spread "
-        "finding)")
+        f"differentiation {'PASS' if distinct else 'FAIL'} "
+        f"(closest pair {results['differentiation']['closest_pair']}). "
+        + ("Registry primitives produce DISTINCT vowel signatures through "
+           "the full chain; measured values are registered as the chain's "
+           "v0 vowel signatures (literature gap = chain-family formant "
+           "compression, quantified at the single-vowel level)."
+           if distinct else
+           "REGISTERED NEGATIVE: the chain does NOT produce pairwise-"
+           "distinct vowel signatures at this carrier (consistent with "
+           "DEF-01 and the conditional-mean collapse); absolute Hz values "
+           "are instrument readouts, not literature formants. See "
+           "dA9_z1_repro_out.json for the computed collapse localization.")
+    )
     json.dump(results, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(results["verdict"])

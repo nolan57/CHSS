@@ -1,0 +1,161 @@
+{
+ "gate": "PCA-2 Component Certification",
+ "date": "2026-10-02T15:40:23Z",
+ "objective": "D3 evidence -> per-component certificates -> renderer matrix",
+ "mainline": "D3-R2 HOLD || PCA-2 GO",
+ "checks": [
+  {
+   "check": "ENTRY_C0",
+   "ok": true,
+   "detail": "18/18"
+  },
+  {
+   "check": "ENTRY_PCA1_migration",
+   "ok": true,
+   "detail": "old == component"
+  },
+  {
+   "check": "ENTRY_locks",
+   "ok": true,
+   "detail": "Continuous LOCKED · PCF-6 LOCKED (standing)"
+  },
+  {
+   "check": "SCHEMA_certificate",
+   "ok": true,
+   "detail": "ComponentCertificate,IdentityContractCert,PhysicalContractCert,RealizationContractCert,ObservableContractCert,CertificationStatus,RegimeStatus"
+  },
+  {
+   "check": "PCA2_report_exists",
+   "ok": true,
+   "detail": "PCA-2 Component Certification"
+  },
+  {
+   "check": "PCA2_entry_gates",
+   "ok": true,
+   "detail": "{\"C0_pass\": true, \"C0_n\": \"18/18\", \"PCA1_migration_pass\": true, \"D3_evidence_bound\": true, \"Continuous\": \"LOCKED\", \"PCF-"
+  },
+  {
+   "check": "CERT_a_exists",
+   "ok": true,
+   "detail": "canon::a::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "check": "CERT_i_exists",
+   "ok": true,
+   "detail": "canon::i::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "check": "CERT_u_exists",
+   "ok": true,
+   "detail": "canon::u::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "check": "RULE_a_component_VALID",
+   "ok": true,
+   "detail": "VALID"
+  },
+  {
+   "check": "RULE_a_has_FAIL_row",
+   "ok": true,
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+  },
+  {
+   "check": "RULE_a_not_collapse",
+   "ok": true,
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+  },
+  {
+   "check": "OBS_a_220_flag",
+   "ok": true,
+   "detail": "OBSERVABLE-LIMITED"
+  },
+  {
+   "check": "PIPE_a_300_a01_FAIL",
+   "ok": true,
+   "detail": "FAIL"
+  },
+  {
+   "check": "D3_a_bound",
+   "ok": true,
+   "detail": "HOLD"
+  },
+  {
+   "check": "RULE_i_component_VALID",
+   "ok": true,
+   "detail": "VALID"
+  },
+  {
+   "check": "RULE_i_has_FAIL_row",
+   "ok": true,
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+  },
+  {
+   "check": "RULE_i_not_collapse",
+   "ok": true,
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+  },
+  {
+   "check": "OBS_i_220_flag",
+   "ok": true,
+   "detail": "OBSERVABLE-LIMITED"
+  },
+  {
+   "check": "PIPE_i_300_a01_FAIL",
+   "ok": true,
+   "detail": "FAIL"
+  },
+  {
+   "check": "D3_i_bound",
+   "ok": true,
+   "detail": "HOLD"
+  },
+  {
+   "check": "RULE_u_component_VALID",
+   "ok": true,
+   "detail": "VALID"
+  },
+  {
+   "check": "RULE_u_has_FAIL_row",
+   "ok": true,
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+  },
+  {
+   "check": "RULE_u_not_collapse",
+   "ok": true,
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+  },
+  {
+   "check": "OBS_u_220_flag",
+   "ok": true,
+   "detail": "OBSERVABLE-LIMITED"
+  },
+  {
+   "check": "PIPE_u_300_a01_FAIL",
+   "ok": true,
+   "detail": "FAIL"
+  },
+  {
+   "check": "D3_u_bound",
+   "ok": true,
+   "detail": "HOLD"
+  },
+  {
+   "check": "GLOBAL_never_collapse",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "check": "FORM_a_certificate",
+   "ok": true,
+   "detail": "required /a/ certificate form"
+  },
+  {
+   "check": "LOCKS_unchanged",
+   "ok": true,
+   "detail": "{\"D3-R0\": \"CLOSED / NON-EMPTY\", \"D3-R0.1\": \"CLOSED / PIPELINE\", \"D3-R0.2\": \"CLOSED / OBSERVABLE-REGIME\", \"D3-R1\": \"CLOSED / NO-PARETO\", \"D3-"
+  }
+ ],
+ "PASS": true,
+ "n_pass": 30,
+ "n_total": 30
+}

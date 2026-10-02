@@ -1,0 +1,149 @@
+{
+ "gate": "NSF boundary diagnosis F0=300 α=0.1",
+ "case": "Case B — R_NSF(C_I) ⊄ C_I",
+ "F0": 300.0,
+ "fail_arm": {
+  "tag": "FAIL_0.1",
+  "alpha": 0.1,
+  "witness": {
+   "sigma": 10.0,
+   "eps": 6.0,
+   "E_local": 0.04809,
+   "dAi": 77.6,
+   "dAu": 115.3
+  },
+  "m0_F1": {
+   "i": 565.1,
+   "a": 576.4,
+   "u": 527.4
+  },
+  "pre_identity": {
+   "dAi": 77.6,
+   "dAu": 115.3
+  },
+  "post_identity": {
+   "dAi": 11.8,
+   "dAu": 223.0,
+   "pass": false
+  },
+  "layers": {
+   "i": {
+    "F1_pre_P13": 565.1,
+    "F1_post_P13": 572.8,
+    "dF1_pre_post": 7.7,
+    "A5_F1F2": [
+     503.9,
+     693.4
+    ],
+    "mel_drift_pre_post": 2.43166,
+    "basin_post": true
+   },
+   "a": {
+    "F1_pre_P13": 642.7,
+    "F1_post_P13": 584.6,
+    "dF1_pre_post": -58.1,
+    "A5_F1F2": [
+     599.6,
+     787.1
+    ],
+    "mel_drift_pre_post": 3.47572,
+    "basin_post": true
+   },
+   "u": {
+    "F1_pre_P13": 527.4,
+    "F1_post_P13": 361.6,
+    "dF1_pre_post": -165.7,
+    "A5_F1F2": [
+     396.5,
+     595.7
+    ],
+    "mel_drift_pre_post": 2.5362,
+    "basin_post": true
+   }
+  }
+ },
+ "control_alpha0": {
+  "tag": "CTRL_0.0",
+  "alpha": 0.0,
+  "witness": {
+   "sigma": 10.0,
+   "eps": 6.0,
+   "E_local": 0.04809,
+   "dAi": 54.5,
+   "dAu": 64.5
+  },
+  "m0_F1": {
+   "i": 569.9,
+   "a": 579.0,
+   "u": 559.9
+  },
+  "pre_identity": {
+   "dAi": 54.5,
+   "dAu": 64.5
+  },
+  "post_identity": {
+   "dAi": 209.4,
+   "dAu": 302.4,
+   "pass": true
+  },
+  "layers": {
+   "i": {
+    "F1_pre_P13": 569.9,
+    "F1_post_P13": 375.2,
+    "dF1_pre_post": -194.7,
+    "A5_F1F2": [
+     396.5,
+     556.6
+    ],
+    "mel_drift_pre_post": 2.67987,
+    "basin_post": true
+   },
+   "a": {
+    "F1_pre_P13": 624.4,
+    "F1_post_P13": 584.6,
+    "dF1_pre_post": -39.8,
+    "A5_F1F2": [
+     599.6,
+     787.1
+    ],
+    "mel_drift_pre_post": 3.95659,
+    "basin_post": true
+   },
+   "u": {
+    "F1_pre_P13": 559.9,
+    "F1_post_P13": 282.2,
+    "dF1_pre_post": -277.7,
+    "A5_F1F2": [
+     394.5,
+     595.7
+    ],
+    "mel_drift_pre_post": 2.68201,
+    "basin_post": true
+   }
+  }
+ },
+ "attribution": {
+  "pre_P13_identity_pass": true,
+  "post_P13_identity_pass": false,
+  "worst_drift_vowel": "u",
+  "worst_drift_hz": 165.7,
+  "reading": "NSF/mel-reextract erodes F1 identity on /a/ (or listed vowel) from a feasible representation witness — pipeline boundary, not R2Head representation",
+  "control_alpha0_post_pass": true
+ },
+ "status": {
+  "D3_R0_1": "CLOSED_PARTIAL",
+  "nsf_boundary_diag": "RUN",
+  "D3_R2": "HOLD",
+  "continuous": "LOCKED"
+ },
+ "interpretation": {
+  "case": "Case B confirmed at F0=300 α=0.1.",
+  "pre_vs_post": "pre dAi 77.6 PASS → post dAi 11.8 FAIL. dAu stays high (223) because /u/ F1 also drops.",
+  "vowel_drift": "/a/ F1 −58 Hz (642.7→584.6) moves toward /i/ (572.8). /u/ −166 Hz (527→362). /i/ stable +8.",
+  "control": "α=0 same F0: post dAi 209 PASS — break is α=0.1-specific.",
+  "mel_drift": "pre→post mel L1 2.4–3.5 (large vocoder/reextract change).",
+  "attribution": "NSF + mel re-extraction erodes /a/ F1 identity on a feasible representation witness. R_NSF(C_I) ⊄ C_I. Pipeline boundary, not R2Head capacity.",
+  "A5_note": "A5 on FAIL /a/ 599.6 also below pre P1.3 642.7 — both instruments see /a/ drop.",
+  "D3_R2": "HOLD unchanged."
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "schema": "component-certificate-pca2",
+ "component_id": "canon::u::pcf1-geo-lib-2026-10-02",
+ "phoneme": "u",
+ "language": "cmn-Hans",
+ "version": "pcf1-geo-lib-2026-10-02",
+ "identity": {
+  "estimator": "P13IdentityContract (register-safe IG-3 soft centroid) + geo-lib targets",
+  "regime": "F0-dependent; peak estimators limited at harmonic-dominated registers",
+  "thresholds": {
+   "G1-B_pair_gap_hz": 80.0,
+   "IG3_F1_basin_hz": 200.0,
+   "R1": "F1(a) > F1(i), F1(u)"
+  },
+  "status": "PASS",
+  "evidence": [
+   {
+    "artifact": "pcf1_canonical_phonemes.json",
+    "field": "components.u.acoustic_signature.formants_meas_hz",
+    "value": {
+     "F1": 462.0528869628906,
+     "F2": 1305.4620361328125,
+     "F3": 2769.309814453125
+    },
+    "note": "identity authority = geo-lib"
+   },
+   {
+    "artifact": "pcf7d_p13_out.json",
+    "field": "hard_acceptance.all_F0_all_alpha_PASS",
+    "value": true,
+    "note": "P1.3 register-safe closed"
+   },
+   {
+    "artifact": "pcf1_canonical_freeze_out.json",
+    "field": "G1-B_pairwise",
+    "value": "10/10 inventory pairs PASS",
+    "note": "pairwise ≥80 Hz"
+   }
+  ]
+ },
+ "physical": {
+  "geometry_contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+  "constraints": {
+   "min_area_cm2": 3e-05,
+   "passivity": true,
+   "valid_f0_range": [
+    80.0,
+    500.0
+   ],
+   "a12_alpha_max": 0.3,
+   "identity_safe_alpha_obs": 0.1
+  },
+  "status": "PASS",
+  "evidence": [
+   {
+    "artifact": "pcf1_canonical_phonemes.json",
+    "field": "components.u.geometry",
+    "value": {
+     "n_a19": 19,
+     "n_a44": 44
+    },
+    "note": "D6/D7"
+   },
+   {
+    "artifact": "phoneme_component_c0_out.json",
+    "field": "PHYS_contract_states",
+    "value": "12/12 states PASS",
+    "note": "PhysicalContract on frozen grid"
+   },
+   {
+    "artifact": "pcf31_struct_sens_out.json",
+    "field": "attribution.abs_slopes",
+    "value": {
+     "F1_band": 0.05,
+     "F2_band": 0.02,
+     "tilt": 0.05,
+     "harmonic": 0.01,
+     "loudness": 0.01
+    },
+    "note": "local sens ≤0.05 Hz — finite map, not local J"
+   }
+  ]
+ },
+ "realization": {
+  "renderer": "NSFRenderer-v1",
+  "certified": [
+   {
+    "regime": "F0=120",
+    "status": "PASS",
+    "detail": "D0 F1_a_max=True; D2 α=0/0.1 EMIT"
+   },
+   {
+    "regime": "F0=220",
+    "status": "OBSERVABLE-LIMITED",
+    "detail": "P1.3 PASS (register-safe IG-3) but A5 disagree @220 (h_P13 != h_peak)"
+   },
+   {
+    "regime": "F0=300 α=0.1",
+    "status": "FAIL",
+    "detail": "Case B — R_NSF(C_I) ⊄ C_I; pre=True post=False control_α0=True (R_NSF(C_I) ⊄ C_I)"
+   },
+   {
+    "regime": "F0=300 α=0",
+    "status": "PASS",
+    "detail": "control α=0 post P1.3 PASS (boundary is α-specific)"
+   },
+   {
+    "regime": "F0=385",
+    "status": "PASS",
+    "detail": "D0 F1_a_max=True"
+   },
+   {
+    "regime": "α=0.2",
+    "status": "FAIL",
+    "detail": "D1 cliff: residual destroys D0 identity at α≥0.2"
+   },
+   {
+    "regime": "α=0.3 (A12 cap)",
+    "status": "FAIL",
+    "detail": "D1/D2: A12 0.3 is engineering budget, NOT identity budget"
+   }
+  ],
+  "overall": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
+  "evidence": [
+   {
+    "artifact": "pcf5_d0_out.json",
+    "field": "registers",
+    "value": {
+     "120": {
+      "formants": {
+       "i": [
+        480,
+        645
+       ],
+       "a": [
+        715,
+        865
+       ],
+       "u": [
+        598,
+        840
+       ]
+      },
+      "F1_a_max": true,
+      "F2_order": false
+     },
+     "385": {
+      "formants": {
+       "i": [
+        426,
+        680
+       ],
+       "a": [
+        480,
+        682
+       ],
+       "u": [
+        426,
+        678
+       ]
+      },
+      "F1_a_max": true,
+      "F2_order": false
+     }
+    },
+    "note": "D0 Physical→NSF F1 identity"
+   },
+   {
+    "artifact": "pcf5_d2_out.json",
+    "field": "arms",
+    "value": "α matrix EMIT/ABORT",
+    "note": "IG-3 judges only"
+   },
+   {
+    "artifact": "pcf27_nsf_boundary_out.json",
+    "field": "case",
+    "value": "Case B — R_NSF(C_I) ⊄ C_I",
+    "note": "pipeline boundary 300/α=0.1"
+   },
+   {
+    "artifact": "phoneme_component_c0_out.json",
+    "field": "RENDER_fail_component_still_valid",
+    "value": true,
+    "note": "NSF FAIL row leaves component VALID"
+   }
+  ]
+ },
+ "observable": {
+  "p13": {
+   "status": "VALID",
+   "instrument": "register-safe soft centroid (P1.3 family)",
+   "note": "training-proxy grade; production still needs independent acceptance"
+  },
+  "a5": {
+   "status": "regime-dependent",
+   "F0=120": "usable",
+   "F0=220": "OBSERVABLE-LIMITED",
+   "F0=300": "usable (control) / FAIL (α=0.1 via NSF)",
+   "F0=385": "usable"
+  },
+  "regime_restrictions": [
+   "F0=220 harmonic-dominated: peak-F1 ill-posed (spectrum n·F0)",
+   "never treat estimator FAIL as phoneme FAIL",
+   "per-register hard gate (aggregate must not average a good register over a broken one)"
+  ],
+  "ambiguity_flags": [
+   "h_P13 != h_peak at F0=220 (D3-R0.2)",
+   "geo_ref = physical prior, not independent acoustic oracle"
+  ],
+  "status": "VALID_WITH_REGIME_FLAGS",
+  "evidence": [
+   {
+    "artifact": "pcf28_obs_220_out.json",
+    "field": "summary",
+    "value": {
+     "n_disagree": 2,
+     "disagree_cells": [
+      [
+       220,
+       0.0
+      ],
+      [
+       220,
+       0.1
+      ]
+     ],
+     "note": "P1.3 and A5 are different observables (frozen); disagreement ≠ infeasibility"
+    },
+    "note": "P1.3 vs A5 disagreement"
+   },
+   {
+    "artifact": "pcf5_d0_out.json",
+    "field": "verdict.F2_order",
+    "value": false,
+    "note": "F2 instrument-limited — not claimed"
+   },
+   {
+    "artifact": "D3-R0_EXISTENCE_REPORT.md",
+    "field": "R0.2",
+    "value": "CLOSED / OBSERVABLE-REGIME",
+    "note": "frozen"
+   }
+  ]
+ },
+ "status": {
+  "component_valid": "VALID",
+  "renderer_certified": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
+  "production_ready": "False",
+  "never_collapse_note": "Component Validity != Renderer Certification != Observable Identifiability; renderer FAIL must not mark component FAIL"
+ },
+ "d3_binding": {
+  "D3-R0": "NON-EMPTY",
+  "D3-R0.1": "CLOSED / PIPELINE  (R_NSF(C_I) ⊄ C_I)",
+  "D3-R0.2": "CLOSED / OBSERVABLE-REGIME  (h_P13 != h_peak)",
+  "D3-R1": "CLOSED / NO-PARETO",
+  "D3-R2": "HOLD",
+  "rule": "Component Validity != Renderer Certification != Observable Identifiability"
+ },
+ "generated_from": [
+  "pcf1_canonical_phonemes.json",
+  "phoneme_component_c0_out.json",
+  "component_migration_v1/regression_report.json",
+  "pcf5_d0_out.json",
+  "pcf5_d1_out.json",
+  "pcf5_d2_out.json",
+  "pcf7d_p13_out.json",
+  "pcf27_nsf_boundary_out.json",
+  "pcf28_obs_220_out.json",
+  "pcf31_struct_sens_out.json"
+ ],
+ "provenance": {
+  "generated_at": "2026-10-02T15:24:23Z",
+  "script": "certify_components.py",
+  "phase": "PCA-2",
+  "principle": "D3 evidence -> certificates; NOT D3 -> train another model"
+ }
+}

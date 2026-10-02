@@ -1,0 +1,198 @@
+{
+ "gate": "D1 — Physical + A12-bounded neural residual → NSF → env_formants",
+ "ladder": "D1 of D0–D3; baseline = D0 (not A2)",
+ "question": "Does A12-bounded residual preserve D0 F1 identity?",
+ "path": "mel = mel_phys + α*(mel_neural - mel_phys); α≤0.3 (A12)",
+ "neural_source": "A2 R2Head (research residual only; not identity authority)",
+ "acceptance": "independent env_formants only (NOT IG-1)",
+ "alphas": [
+  0.0,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "results": {
+  "0.0": {
+   "120": {
+    "formants": {
+     "i": [
+      480,
+      645
+     ],
+     "a": [
+      715,
+      865
+     ],
+     "u": [
+      598,
+      840
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      426,
+      680
+     ],
+     "a": [
+      480,
+      682
+     ],
+     "u": [
+      426,
+      678
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   }
+  },
+  "0.1": {
+   "120": {
+    "formants": {
+     "i": [
+      480,
+      645
+     ],
+     "a": [
+      713,
+      865
+     ],
+     "u": [
+      596,
+      768
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      426,
+      662
+     ],
+     "a": [
+      477,
+      697
+     ],
+     "u": [
+      428,
+      662
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   }
+  },
+  "0.2": {
+   "120": {
+    "formants": {
+     "i": [
+      479,
+      643
+     ],
+     "a": [
+      312,
+      713
+     ],
+     "u": [
+      479,
+      645
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      504,
+      660
+     ],
+     "a": [
+      463,
+      699
+     ],
+     "u": [
+      426,
+      660
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   }
+  },
+  "0.3": {
+   "120": {
+    "formants": {
+     "i": [
+      590,
+      744
+     ],
+     "a": [
+      715,
+      865
+     ],
+     "u": [
+      479,
+      643
+     ]
+    },
+    "F1_a_max": true,
+    "F2_order": false
+   },
+   "385": {
+    "formants": {
+     "i": [
+      494,
+      660
+     ],
+     "a": [
+      463,
+      709
+     ],
+     "u": [
+      463,
+      660
+     ]
+    },
+    "F1_a_max": false,
+    "F2_order": false
+   }
+  }
+ },
+ "D0_baseline_F1_ok": true,
+ "D1_alpha_0_3_F1_ok": false,
+ "verdict": {
+  "F1_identity_preserved_at_A12": false,
+  "D1": "FAIL — residual destroys D0 identity even at α≤0.3"
+ },
+ "status": {
+  "D0": "PASS_F1",
+  "D1": "RUN",
+  "D2_IG3": "NOT_RUN",
+  "D3_peak_loss": "DEFERRED",
+  "PCF-6": "LOCKED"
+ },
+ "interpretation": {
+  "D0_baseline": "alpha=0 reproduces D0 exactly (F1_a_max True both registers).",
+  "alpha_sweep": {
+   "0.0": "F1 PASS both — D0",
+   "0.1": "F1 PASS both — residual coexists with identity",
+   "0.2": "F1 FAIL both — residual DESTROYS identity",
+   "0.3": "mixed (120 PASS / 385 FAIL) — non-monotonic; peak instrument noisy near cliff"
+  },
+  "headline": "A12 alpha<=0.3 is NOT sufficient to protect F1 identity on this residual. Observed safe band alpha<=0.1; identity cliff between 0.1 and 0.2.",
+  "D1_verdict": "CONDITIONAL FAIL at A12 max — residual does not freely coexist up to 0.3.",
+  "implications": [
+   "D2 IG-3 post-render abort is now mandatory, not optional: it must reject alpha/residual that break F1 basin",
+   "A12 product cap 0.3 may stay for texture, but identity-preserving realization needs tighter alpha or guard",
+   "F2_order remains FAIL across all arms (instrument limit; not claimed)"
+  ],
+  "next": "D2 = D1 + IG-3 (F1 basin check on env_formants) ABORT; optionally re-test alpha in {0.05..0.15}"
+ }
+}
