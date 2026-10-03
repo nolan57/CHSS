@@ -1,0 +1,122 @@
+{
+ "gate": "WORD-C1..C10 composition boundary + SYL-C formal close",
+ "date": "2026-10-03T13:14:56Z",
+ "semantic_rule": "Word SHALL reference syllables/phonemes; SHALL NOT mutate phoneme Identity or Acoustic. Stress may alter realization only.",
+ "SYL_C": {
+  "status": "CLOSED",
+  "C1_to_C8": "PASS",
+  "identity_audit": "PASS",
+  "C4_F0t": "Realization only; Acoustic F0-free"
+ },
+ "WORD_C": {
+  "C1_2to4_syllables": "PASS",
+  "C2_nonuniform_duration": "PASS",
+  "C3_inter_syllable_transition": "PASS",
+  "C4_stress_realization_only": "PASS",
+  "C5_word_schedule_exec": "PASS",
+  "C6_identity_unchanged": "PASS",
+  "C7_acoustic_unchanged": "PASS",
+  "C8_relocate_determinism": "PASS",
+  "C9_destroy_recreate_syllable": "PASS",
+  "C10_no_identity_dup": "PASS",
+  "FINAL_identity_audit": "PASS"
+ },
+ "forbidden_on_word_layer": [
+  "WordIdentityAcoustic",
+  "WordFormants",
+  "WordGeometry"
+ ],
+ "D_RTF": "CLOSED_ALL_MET",
+ "D_RTF_note": "Status label corrected: C++ production RTF is D-RTF = CLOSED_ALL_MET (B1–B6). Separate from deployment ABI (still unfrozen).",
+ "status_tree": {
+  "P0_dual_domain": "CLOSED",
+  "P1_geometry_5D": "CLOSED",
+  "19_to_44": "DEFERRED",
+  "Phoneme_Runtime_Object": "PASS",
+  "Single_Memory_Body_v0": "EXPERIMENTAL_PASS",
+  "Syllable_Memory_Body_v0": "EXPERIMENTAL_PASS",
+  "SYL_C1_C8": "CLOSED",
+  "Composition_semantic_boundary": "FROZEN",
+  "Word_Memory_Body_v0": "EXPERIMENTAL_PASS",
+  "WORD_C1_C10": "CLOSED",
+  "F0t_glide": "PASS",
+  "D_RTF": "CLOSED_ALL_MET",
+  "G1C_perceptual": "OPEN (identity@385 PASS; which_real@385 CONFOUNDED; @120 OPEN)",
+  "ABI": "NOT_FROZEN"
+ },
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "WORD-C1..C10 composition boundary stress",
+  "semantic_rule": "Word SHALL NOT mutate phoneme Identity/Acoustic; stress may alter realization only",
+  "abi_frozen": false,
+  "checks": [
+   {
+    "id": "WORD-C1_2to4_syllables",
+    "ok": true,
+    "detail": "3 syllables (in 2..4)"
+   },
+   {
+    "id": "WORD-C2_nonuniform_dur",
+    "ok": true,
+    "detail": "120/90/150 ms"
+   },
+   {
+    "id": "WORD-C3_inter_syl_gap",
+    "ok": true,
+    "detail": "gaps 10/8/12 ms recorded"
+   },
+   {
+    "id": "WORD-C4_stress_recorded",
+    "ok": true,
+    "detail": "prominence 1.0/0.6/0.85"
+   },
+   {
+    "id": "WORD-C4_stress_not_in_acoustic",
+    "ok": true,
+    "detail": "Acoustic F1 unchanged when stress set"
+   },
+   {
+    "id": "WORD-C5_schedule_exec",
+    "ok": true,
+    "detail": "word schedule executes finite energy"
+   },
+   {
+    "id": "WORD-C6_identity_unchanged",
+    "ok": true,
+    "detail": "phoneme IdentityState intact"
+   },
+   {
+    "id": "WORD-C7_acoustic_unchanged",
+    "ok": true,
+    "detail": "phoneme Acoustic F1/F2/F3 intact"
+   },
+   {
+    "id": "WORD-C8_relocate",
+    "ok": true,
+    "detail": "relocated stack composes"
+   },
+   {
+    "id": "WORD-C8_determinism",
+    "ok": true,
+    "detail": "relocated vs original bit-match"
+   },
+   {
+    "id": "WORD-C9_destroy_recreate_syllable",
+    "ok": true,
+    "detail": "recreated syllable; phoneme identity held"
+   },
+   {
+    "id": "WORD-C10_no_identity_dup",
+    "ok": true,
+    "detail": "word layer has no F1/geometry identity fields (forbidden list)"
+   },
+   {
+    "id": "WORD_FINAL_identity_audit",
+    "ok": true,
+    "detail": "4 phonemes unchanged after C1-C10"
+   }
+  ],
+  "PASS": true
+ },
+ "PASS": true
+}
