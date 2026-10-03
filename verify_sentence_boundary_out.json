@@ -1,0 +1,145 @@
+{
+ "gate": "SENT-C1..C8 minimal sentence body + V4.2 status freeze",
+ "date": "2026-10-03T13:37:01Z",
+ "scope": "MINIMAL experiment — NOT full sentence/singing system",
+ "semantic_rule": "Sentence prosody MAY drive F0(t)/prominence on Realization; MUST NOT mutate phoneme Identity or Acoustic.",
+ "SENT_C": {
+  "C1_2to4_words": "PASS",
+  "C2_nonuniform_word_timing": "PASS",
+  "C3_inter_word_timing": "PASS",
+  "C4_sentence_prosody": "PASS (Realization only)",
+  "C5_realization_only_propagation": "PASS",
+  "C6_acoustic_unchanged": "PASS",
+  "C7_identity_unchanged": "PASS",
+  "C8_relocate_determinism": "PASS"
+ },
+ "DSS_V4_2_status": {
+  "Identity_Acoustic": {
+   "P0": "CLOSED",
+   "P1_5D_geometry": "CLOSED"
+  },
+  "Runtime_architecture": {
+   "Phoneme_Object": "PASS",
+   "Single_Memory_Body_v0": "EXPERIMENTAL_PASS",
+   "Syllable_Body_v0": "EXPERIMENTAL_PASS",
+   "SYL_C1_C8": "CLOSED",
+   "Composition_boundary": "FROZEN",
+   "Word_Body_v0": "EXPERIMENTAL_PASS",
+   "WORD_C1_C10": "CLOSED",
+   "Sentence_Body_v0": "EXPERIMENTAL_PASS",
+   "SENT_C1_C8": "CLOSED"
+  },
+  "Engineering": {
+   "F0t_glide": "PASS",
+   "D_RTF": "CLOSED_ALL_MET"
+  },
+  "Perceptual": {
+   "G1-C": "OPEN",
+   "identity_385": "PASS",
+   "which_real_385": "CONFOUNDED",
+   "f0_120": "OPEN"
+  },
+  "ABI": "NOT_FROZEN",
+  "19_to_44": "DEFERRED"
+ },
+ "forbidden_sentence_layer": [
+  "SentenceIdentity",
+  "SentenceFormants",
+  "SentenceGeometry"
+ ],
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "SENT-C1..C8 sentence body minimal experiment",
+  "abi_frozen": false,
+  "full_singing_system": false,
+  "checks": [
+   {
+    "id": "SENT_S0_magic",
+    "ok": true,
+    "detail": "SENT"
+   },
+   {
+    "id": "SENT_S0_version",
+    "ok": true,
+    "detail": "v1"
+   },
+   {
+    "id": "SENT_S0_size",
+    "ok": true,
+    "detail": "size"
+   },
+   {
+    "id": "SENT_S0_n_words",
+    "ok": true,
+    "detail": "1..6 words"
+   },
+   {
+    "id": "SENT-C1_2to4_words",
+    "ok": true,
+    "detail": "2 words"
+   },
+   {
+    "id": "SENT-C2_nonuniform_word_dur",
+    "ok": true,
+    "detail": "220 vs 90 ms"
+   },
+   {
+    "id": "SENT-C3_inter_word_gap",
+    "ok": true,
+    "detail": "gaps 25/20 ms"
+   },
+   {
+    "id": "SENT-C4_prosody_recorded",
+    "ok": true,
+    "detail": "F0 glide 110→150 / 130→120"
+   },
+   {
+    "id": "SENT-C4_prosody_on_realization",
+    "ok": true,
+    "detail": "prosody writes Realization F0(t) + prominence only"
+   },
+   {
+    "id": "SENT-C5_schedule_exec",
+    "ok": true,
+    "detail": "sentence schedule executes"
+   },
+   {
+    "id": "SENT-C5_f0t_on_realization",
+    "ok": true,
+    "detail": "phoneme Realization F0(t) set"
+   },
+   {
+    "id": "SENT-C6_acoustic_unchanged",
+    "ok": true,
+    "detail": "phoneme Acoustic F1/F2/F3 intact"
+   },
+   {
+    "id": "SENT-C7_identity_unchanged",
+    "ok": true,
+    "detail": "phoneme IdentityState intact"
+   },
+   {
+    "id": "SENT-C8_relocate",
+    "ok": true,
+    "detail": "relocated sentence stack"
+   },
+   {
+    "id": "SENT-C8_determinism",
+    "ok": true,
+    "detail": "bit-identical after relocate"
+   },
+   {
+    "id": "SENT_no_identity_dup",
+    "ok": true,
+    "detail": "sentence layer has prosody/timing/schedule only"
+   },
+   {
+    "id": "SENT_FINAL_identity_audit",
+    "ok": true,
+    "detail": "6 phonemes unchanged after SENT-C1..C8"
+   }
+  ],
+  "PASS": true
+ },
+ "PASS": true
+}
