@@ -1,0 +1,143 @@
+{
+ "gate": "SING-0 contract + SING-C1..C11 (minimal executable singing)",
+ "date": "2026-10-03T13:52:49Z",
+ "phase": "SING-0 architecture + SING-1 minimal (NOT SING-2 production)",
+ "invariant": {
+  "Singing_to_Realization": true,
+  "Singing_to_Acoustic": "FORBIDDEN",
+  "Singing_to_Identity": "FORBIDDEN",
+  "Singing_to_Geometry": "FORBIDDEN"
+ },
+ "SING_C": {
+  "C1_2to4_words": "PASS",
+  "C2_nonuniform_note_duration": "PASS",
+  "C3_note_syllable_mapping": "PASS",
+  "C4_F0t_trajectory": "PASS",
+  "C5_pitch_transition": "PASS",
+  "C6_vibrato": "PASS",
+  "C7_dynamics_realization_only": "PASS",
+  "C8_acoustic_unchanged": "PASS",
+  "C9_identity_unchanged": "PASS",
+  "C10_relocate": "PASS",
+  "C11_determinism": "PASS"
+ },
+ "stack": "phoneme → syllable → word → sentence → singing trajectory → realization → renderer",
+ "not_in_SING1": [
+  "production melody quality",
+  "full lyrics",
+  "legato engine",
+  "perceptual singing gate",
+  "ABI freeze"
+ ],
+ "G1C_status": {
+  "identity_385": "PASS",
+  "production_ready_385": true,
+  "identity_120": "OPEN (committed v2 3/6; human/C3 thread)",
+  "note": "G1-C @120 remains product perceptual gate in parallel"
+ },
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "SING-C1..C11 minimal executable singing",
+  "invariant": "Singing->Realization; not Acoustic/Identity/Geometry",
+  "abi_frozen": false,
+  "checks": [
+   {
+    "id": "SING_S0_magic",
+    "ok": true,
+    "detail": "SING"
+   },
+   {
+    "id": "SING_S0_version",
+    "ok": true,
+    "detail": "v1"
+   },
+   {
+    "id": "SING_S0_size",
+    "ok": true,
+    "detail": "size"
+   },
+   {
+    "id": "SING_S0_n_notes",
+    "ok": true,
+    "detail": "1..8 notes"
+   },
+   {
+    "id": "SING-C1_2to4_words",
+    "ok": true,
+    "detail": "2 words in sentence"
+   },
+   {
+    "id": "SING-C2_nonuniform_note_dur",
+    "ok": true,
+    "detail": "80/120/100/150 ms"
+   },
+   {
+    "id": "SING-C3_note_syllable_map",
+    "ok": true,
+    "detail": "notes tagged to syllables"
+   },
+   {
+    "id": "SING-C4_pitch_trajectory",
+    "ok": true,
+    "detail": "note F0(t) + global glide"
+   },
+   {
+    "id": "SING-C5_pitch_transition",
+    "ok": true,
+    "detail": "220→233 glide"
+   },
+   {
+    "id": "SING-C6_vibrato",
+    "ok": true,
+    "detail": "5.5 Hz / 25 cents"
+   },
+   {
+    "id": "SING-C7_dynamics_recorded",
+    "ok": true,
+    "detail": "velocity 1.0..0.7"
+   },
+   {
+    "id": "SING_exec",
+    "ok": true,
+    "detail": "singing execute"
+   },
+   {
+    "id": "SING-C7_dynamics_on_realization",
+    "ok": true,
+    "detail": "musical F0(t) on Realization"
+   },
+   {
+    "id": "SING-C8_acoustic_unchanged",
+    "ok": true,
+    "detail": "Acoustic F1/F2/F3 intact"
+   },
+   {
+    "id": "SING-C9_identity_unchanged",
+    "ok": true,
+    "detail": "IdentityState intact"
+   },
+   {
+    "id": "SING-C10_relocate",
+    "ok": true,
+    "detail": "relocated singing stack"
+   },
+   {
+    "id": "SING-C11_determinism",
+    "ok": true,
+    "detail": "two runs bit-identical"
+   },
+   {
+    "id": "SING_no_identity_dup",
+    "ok": true,
+    "detail": "singing layer has notes/pitch/dynamics/vibrato only"
+   },
+   {
+    "id": "SING_FINAL_identity_audit",
+    "ok": true,
+    "detail": "4 phonemes unchanged"
+   }
+  ],
+  "PASS": true
+ },
+ "PASS": true
+}
