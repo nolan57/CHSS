@@ -1,6 +1,6 @@
 {
  "gate": "G1-C C3 rebuilt packages — c3_re + c3_120 scoring",
- "date": "2026-10-03T14:09:36Z",
+ "date": "2026-10-03T23:25:15Z",
  "supersedes": "production_ready_385 from old c3/ (HPS octave INVALID_CONFOUNDED)",
  "packages": [
   {
@@ -130,7 +130,7 @@
  ],
  "production_gate": {
   "formula": "identity >= 0.8 AND valid_real_render_discrimination >= 0.8",
-  "C1_identity_385": "PASS 6/6 (answers_2, unchanged)",
+  "C1_identity_385": "PASS 6/6 (rate 1.0, answers_2)",
   "C3_c3_re": {
    "ok": 2,
    "n": 5,
@@ -154,11 +154,18 @@
   "G1C_385_120_closed": false,
   "note": "Only pyin-matched c3_re/c3_120 may feed production. Old c3/ 4/5 is a response fact, not realism evidence."
  },
- "PASS": false,
+ "perceptual_power": {
+  "listeners": 1,
+  "listener": "principal",
+  "pre_registered": true,
+  "status": "SINGLE_LISTENER_PRE_REGISTERED",
+  "claim_bound": "directional result; add listeners before any production claim"
+ },
  "semantic_label": {
   "which_real_family": "REALISM_TASK",
   "authority": "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md",
   "effective": "label-only; scores unchanged; new C3 from next version",
   "labeled_at": "2026-10-03T15:16:10Z"
- }
+ },
+ "PASS": false
 }

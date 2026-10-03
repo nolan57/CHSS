@@ -1,6 +1,6 @@
 {
  "gate": "RRC-1 aspiration β calibration",
- "date": "2026-10-03T14:52:37Z",
+ "date": "2026-10-03T23:30:20Z",
  "single_lever": "noise_bias = β",
  "betas": [
   -6.0,
@@ -184,7 +184,8 @@
  "G1C_freeze_unchanged": {
   "c3_120": "0.8 PASS",
   "c3_re": "0.4 FAIL",
-  "overall": "OPEN"
+  "overall": "OPEN",
+  "source": "rq_g1c_c3_rebuilt_score_out.json (computed cross-check)"
  },
  "PASS": true
 }

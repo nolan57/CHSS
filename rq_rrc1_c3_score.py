@@ -32,6 +32,19 @@ PACKS = [
     },
 ]
 
+# Project-level semantic label applied to the whole which-real family
+# (semantic revision DR, labeling event 2026-10-03T15:16:10Z). Emitted by the
+# scorer so re-scoring never drops it (credibility-audit repair 2026-10-04).
+SEMANTIC_LABEL = {
+    "which_real_family": "REALISM_TASK",
+    "authority": (
+        "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_"
+        "2026-10-03.md"
+    ),
+    "effective": "label-only; scores unchanged; new C3 from next version",
+    "labeled_at": "2026-10-03T15:16:10Z",
+}
+
 
 def score_pack(p):
     keys = json.load(open(p["keys"], encoding="utf-8"))["trials"]
@@ -68,43 +81,31 @@ def main() -> int:
     nat = by["rrc1_nat"]["score"]
     n120 = by["rrc1_120"]["score"]
 
-    reg = json.load(open(REG, encoding="utf-8")) if os.path.exists(REG) else {}
-    c1_pass = bool(reg.get("C1_identity", {}).get("PASS", True))
+    # regression evidence is REQUIRED (credibility-audit repair 2026-10-04:
+    # was optional with C1 defaulting True — fail loudly instead).
+    if not os.path.exists(REG):
+        raise SystemExit(
+            f"FATAL: missing regression evidence {REG} — refusing to score "
+            f"C3 without the C1/RQD regression record (fail-closed)"
+        )
+    reg = json.load(open(REG, encoding="utf-8"))
+    c1_pass = bool(reg.get("C1_identity", {}).get("PASS", False))
     rqd = reg.get("RQD_regression", {}).get("aggregate", {})
 
-    # Case A/B/C
+    # Case classification — single computed ladder (audit repair: the prior
+    # dual ladder contained a dead `or True` branch)
     if not c1_pass:
-        case = "C"
-        meaning = "C1 changed — reject / redesign aspiration"
+        case, meaning = "C", "C1 changed — reject / redesign aspiration"
     elif nat["PASS"] and n120["PASS"]:
-        case = "A"
-        meaning = "C1 PASS + C3 both ≥0.8 — renderer correction candidate validated"
-    elif c1_pass and (nat["PASS"] or n120["PASS"] or True):
-        # C3 below bar on at least one regime
-        if nat["PASS"] or n120["PASS"]:
-            case = "A_partial"
-            meaning = ("one regime ≥0.8, other below — mixed; keep β*, "
-                       "do not open second lever yet")
-        else:
-            case = "B"
-            meaning = ("C1 PASS + RQD improved but C3 <0.8 — "
-                       "spectral improvement ≠ perceptual closure")
+        case, meaning = "A", "C1 PASS + C3 nat AND @120 ≥0.8 — validated"
+    elif nat["PASS"] or n120["PASS"]:
+        case = "A_partial"
+        meaning = (
+            f"nat {nat['rate']} / @120 {n120['rate']} — one regime clears bar"
+        )
     else:
         case = "B"
-        meaning = "C3 not met"
-
-    # refine: both fail = B; both pass = A; one pass = A_partial
-    if c1_pass:
-        if nat["PASS"] and n120["PASS"]:
-            case, meaning = "A", "C1 PASS + C3 nat AND @120 ≥0.8 — validated"
-        elif nat["PASS"] or n120["PASS"]:
-            case = "A_partial"
-            meaning = (
-                f"nat {nat['rate']} / @120 {n120['rate']} — one regime clears bar"
-            )
-        else:
-            case = "B"
-            meaning = "C1 PASS · RQD improved · both C3 <0.8 — spectral ≠ perceptual"
+        meaning = "C1 PASS · RQD improved · both C3 <0.8 — spectral ≠ perceptual"
 
     payload = {
         "gate": "RRC-1 β=-1 matched C3 scoring + Case classification",
@@ -116,6 +117,16 @@ def main() -> int:
         "case": case,
         "case_meaning": meaning,
         "production_bar_unchanged": BAR,
+        "perceptual_power": {
+            "listeners": 1,
+            "listener": "principal",
+            "pre_registered": True,
+            "status": "SINGLE_LISTENER_PRE_REGISTERED",
+            "claim_bound": (
+                "directional result; add listeners before any production claim"
+            ),
+        },
+        "semantic_label": SEMANTIC_LABEL,
         "G1C_status": {
             "baseline_c3_re": "0.4 FAIL (pre-β)",
             "baseline_c3_120": "0.8 PASS (pre-β)",

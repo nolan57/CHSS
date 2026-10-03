@@ -283,6 +283,18 @@ def main() -> int:
         if hf is not None and hf <= -3.0:
             dark.append(f"{r['tag']}/{r['vowel']} HF {hf} dB")
 
+    # computed status (credibility-audit repair 2026-10-04): PASS = execution
+    # validity only; the finding is computed from measurements, never asserted.
+    n_expected = 2 * len(VOWELS)
+    n_valid = sum(1 for r in rows if not r.get("missing"))
+    agg_complete = all(
+        v is not None and math.isfinite(v)
+        for tag in agg.values() for v in tag.values()
+    )
+    execution_ok = bool(n_valid == n_expected and agg_complete)
+    hf_re = agg["c3_re"]["mean_HF_3_8k_delta_db"]
+    dark_supported = bool(hf_re is not None and hf_re <= -3.0)
+
     payload = {
         "gate": "RQD v0 — renderer quality diagnostic (independent of P0/P1)",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -308,13 +320,23 @@ def main() -> int:
             "If F1–F3 ~aligned and HF_3_8k_delta << 0 → "
             "renderer spectral realization too dark (not identity FAIL)."
         ),
+        "finding": {
+            "renderer_too_dark_supported": dark_supported,
+            "criterion": "mean HF 3-8k delta <= -3.0 dB on c3_re",
+            "mean_HF_3_8k_delta_db_c3_re": hf_re,
+            "dark_cells_ge_3db": len(dark),
+            "note": (
+                "diagnostic, non-gating; PASS below = execution validity, "
+                "not a quality verdict"
+            ),
+        },
         "G1C_freeze_unchanged": {
             "c3_120": "PASS 0.8",
             "c3_re_natural": "FAIL 0.4",
             "overall": "OPEN",
             "architecture": "CLOSED",
         },
-        "PASS": True,
+        "PASS": execution_ok,
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
@@ -322,6 +344,8 @@ def main() -> int:
     print("AGGREGATE")
     for tag, a in agg.items():
         print(tag, a)
+    print("finding: too_dark_supported", dark_supported,
+          "| execution_ok", execution_ok)
     print("dark HF candidates:", dark)
     for r in rows:
         if r.get("missing"):
@@ -334,7 +358,7 @@ def main() -> int:
               "F2d", r["RQD2_formants"]["F2"]["delta_f_hz"],
               "F3d", r["RQD2_formants"]["F3"]["delta_f_hz"],
               "tilt", r["RQD3_tilt_centroid"]["delta_tilt_db_oct"])
-    return 0
+    return 0 if execution_ok else 1
 
 
 if __name__ == "__main__":

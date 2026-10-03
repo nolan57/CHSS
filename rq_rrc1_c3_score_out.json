@@ -1,6 +1,6 @@
 {
  "gate": "RRC-1 β=-1 matched C3 scoring + Case classification",
- "date": "2026-10-03T15:11:17Z",
+ "date": "2026-10-03T23:25:16Z",
  "beta": -1.0,
  "C1_PASS": true,
  "RQD_aggregate": {
@@ -115,6 +115,19 @@
  "case": "B",
  "case_meaning": "C1 PASS · RQD improved · both C3 <0.8 — spectral ≠ perceptual",
  "production_bar_unchanged": 0.8,
+ "perceptual_power": {
+  "listeners": 1,
+  "listener": "principal",
+  "pre_registered": true,
+  "status": "SINGLE_LISTENER_PRE_REGISTERED",
+  "claim_bound": "directional result; add listeners before any production claim"
+ },
+ "semantic_label": {
+  "which_real_family": "REALISM_TASK",
+  "authority": "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md",
+  "effective": "label-only; scores unchanged; new C3 from next version",
+  "labeled_at": "2026-10-03T15:16:10Z"
+ },
  "G1C_status": {
   "baseline_c3_re": "0.4 FAIL (pre-β)",
   "baseline_c3_120": "0.8 PASS (pre-β)",
@@ -136,11 +149,5 @@
   },
   "overall": "OPEN until case resolved + @120 regression complete"
  },
- "PASS": false,
- "semantic_label": {
-  "which_real_family": "REALISM_TASK",
-  "authority": "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md",
-  "effective": "label-only; scores unchanged; new C3 from next version",
-  "labeled_at": "2026-10-03T15:16:10Z"
- }
+ "PASS": false
 }

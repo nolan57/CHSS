@@ -228,6 +228,20 @@ def main() -> int:
             "first_major_HF_shift": first or "none_ge_3dB",
         })
 
+    # computed status + finding (credibility-audit repair 2026-10-04):
+    # PASS = execution validity; conclusions are computed from measurements.
+    n_expected = len(VOWELS) * len(F0S)
+    r1_r3_deltas = [r["transfer_R1_to_R3"]["delta_hf_3_8k_db"] for r in rows]
+    execution_ok = bool(
+        len(rows) == n_expected
+        and all(math.isfinite(d) for d in r1_r3_deltas)
+    )
+    radiation_flat = bool(all(abs(d) <= 0.5 for d in r1_r3_deltas))
+    shift_counts = {}
+    for r in first_drop:
+        k = r["first_major_HF_shift"]
+        shift_counts[k] = shift_counts.get(k, 0) + 1
+
     payload = {
         "gate": "HF-R0..R3 renderer HF attribution",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -239,11 +253,27 @@ def main() -> int:
         ),
         "rows": rows,
         "first_drop_summary": first_drop,
-        "PASS": True,
+        "finding": {
+            "radiation_flat_confirmed": radiation_flat,
+            "criterion": "|HF 3-8k delta| <= 0.5 dB across R1→R3 in every cell",
+            "first_major_HF_shift_counts": shift_counts,
+            "darkness_source": (
+                "source spectrum + tube transfer (R0→R1)"
+                if shift_counts.get("R0_to_R1", 0) >= max(1, n_expected // 2)
+                else "mixed — see first_drop_summary"
+            ),
+            "note": (
+                "diagnostic, non-gating; PASS below = execution validity, "
+                "not a quality verdict"
+            ),
+        },
+        "PASS": execution_ok,
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
 
+    print("finding: radiation_flat", radiation_flat,
+          "| execution_ok", execution_ok, "| shifts", shift_counts)
     print("first HF shifts:")
     for r in first_drop:
         print(r)
@@ -254,7 +284,7 @@ def main() -> int:
                 if k.startswith("HF"):
                     print(k, v)
             print("transfer", r["transfer_R0_to_R3"])
-    return 0
+    return 0 if execution_ok else 1
 
 
 if __name__ == "__main__":

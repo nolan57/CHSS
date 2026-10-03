@@ -1,0 +1,53 @@
+{
+ "gate": "P1-6 VOI provenance bridge (audit repair 2026-10-04 R2)",
+ "date": "2026-10-03T23:23:59Z",
+ "source": "rq_p1_6_voi_challenger_out.json",
+ "method": "re-derived technical WIN rule (0.5 Hz) + material-gain layer (2 Hz) from the committed arm aggregates; compared field-by-field with the recorded verdict block. No re-render: the cold multi-start arm is non-reproducible by finding.",
+ "material_gain_Hz": 2.0,
+ "checks": [
+  {
+   "field": "B_warm_technical_WIN_by_0p5_rule",
+   "recorded": true,
+   "rederived": true,
+   "match": true
+  },
+  {
+   "field": "B_warm_material_gain",
+   "recorded": false,
+   "rederived": false,
+   "match": true
+  },
+  {
+   "field": "C_cold_unstable",
+   "recorded": true,
+   "rederived": true,
+   "match": true
+  },
+  {
+   "field": "challenger_material_WIN",
+   "recorded": false,
+   "rederived": false,
+   "match": true
+  },
+  {
+   "field": "recommendation",
+   "recorded": "RETAIN_5D_DEFER_19to44",
+   "rederived": "RETAIN_5D_DEFER_19to44",
+   "match": true
+  },
+  {
+   "field": "B_d_mean_e1",
+   "recorded": 0.0,
+   "rederived": 0.0,
+   "match": true
+  },
+  {
+   "field": "B_d_mean_e2",
+   "recorded": -0.58,
+   "rederived": -0.58,
+   "match": true
+  }
+ ],
+ "script_schema_repaired": "rq_p1_6_voi_challenger.py now computes the material-gain layer itself; future runs emit the full verdict schema",
+ "PASS": true
+}

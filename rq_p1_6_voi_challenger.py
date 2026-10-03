@@ -266,6 +266,44 @@ def main() -> int:
     win_B, win_C = is_win(arm_B), is_win(arm_C)
     challenger_win = bool(win_B or win_C)
 
+    # material-gain decision layer (credibility-audit repair 2026-10-04:
+    # this layer was previously hand-added to the evidence JSON; it is now
+    # computed here. The pre-registered 0.5 Hz rule is TECHNICAL; the review
+    # material bar is 2 Hz and governs the final recommendation.)
+    MATERIAL_GAIN_HZ = 2.0
+    d_b = delta(arm_B)
+    b_material = bool(
+        -d_b["d_mean_e1"] >= MATERIAL_GAIN_HZ
+        or -d_b["d_mean_e2"] >= MATERIAL_GAIN_HZ
+    )
+    c_unstable = bool(
+        arm_C["mean_e1"] - arm_A["mean_e1"] > MATERIAL_GAIN_HZ
+        or arm_C["mean_e2"] - arm_A["mean_e2"] > MATERIAL_GAIN_HZ
+    )
+    challenger_material = bool(
+        (win_B and b_material) or (win_C and not c_unstable)
+    )
+    if challenger_material:
+        recommendation = "CONTINUE_DR_19to44"
+        reason = (
+            f"Material bar met: warm d_mean_e1 {d_b['d_mean_e1']} / "
+            f"d_mean_e2 {d_b['d_mean_e2']} Hz vs material bar "
+            f"{MATERIAL_GAIN_HZ} Hz. One VOI round complete."
+        )
+    else:
+        recommendation = "RETAIN_5D_DEFER_19to44"
+        reason = (
+            f"Warm 19→44 gain is marginal (d_mean_e1 {d_b['d_mean_e1']}; "
+            f"d_mean_e2 {d_b['d_mean_e2']}; d_max_e2 {d_b['d_max_e2']}). "
+            f"Cold multi-start {'unstable' if c_unstable else 'stable'} "
+            f"(mean_e1 {round(arm_C['mean_e1'], 1)}). DOF {N19} vs 5 and "
+            f"{arm_B.get('n_fevals')}-{arm_C.get('n_fevals')} fevals do not "
+            f"justify complexity/regression risk. Pre-registered 0.5 Hz bar "
+            f"is technical only; review material bar {MATERIAL_GAIN_HZ} Hz "
+            f"is {'met' if b_material else 'NOT met'}. Retain 5-D; one VOI "
+            f"round complete; do not auto-upgrade to 19→44 migration."
+        )
+
     payload = {
         "gate": "P1-6 19→44 Full Inversion Challenger (VOI — not a migration)",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -279,7 +317,7 @@ def main() -> int:
         ],
         "variable": "19 area nodes → 44 segs (cubic/linear log-area interp)",
         "arms": {"A": arm_A, "B": arm_B, "C": arm_C},
-        "delta_vs_A": {"B": delta(arm_B), "C": delta(arm_C)},
+        "delta_vs_A": {"B": d_b, "C": delta(arm_C)},
         "decision_rule": {
             "WIN": (
                 "material acoustic gain (mean e1 or e2 better by >0.5 Hz) "
@@ -287,15 +325,18 @@ def main() -> int:
                 "budget AND positivity"
             ),
             "ELSE": "retain 5-D; defer 19→44 (insufficient VOI)",
+            "material_gain_Hz": MATERIAL_GAIN_HZ,
         },
         "verdict": {
-            "B_warm_WIN": win_B,
+            "B_warm_technical_WIN_by_0p5_rule": win_B,
             "C_cold_WIN": win_C,
-            "challenger_WIN": challenger_win,
-            "recommendation": (
-                "CONTINUE_DR_19to44" if challenger_win
-                else "RETAIN_5D_DEFER_19to44"
-            ),
+            "B_warm_material_gain": b_material,
+            "C_cold_unstable": c_unstable,
+            "B_d_mean_e1": d_b["d_mean_e1"],
+            "B_d_mean_e2": d_b["d_mean_e2"],
+            "challenger_material_WIN": challenger_material,
+            "recommendation": recommendation,
+            "reason": reason,
         },
         "complexity": {
             "A_DOF": 5,

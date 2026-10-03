@@ -232,6 +232,45 @@ def main() -> int:
         if r["aggregate"]["objective"] <= thr
     ]
 
+    # computed status (credibility-audit repair 2026-10-04): PASS = the
+    # calibration executed with a unique finite best and a non-empty
+    # candidate interval — not an unconditional literal.
+    best_obj = best["aggregate"]["objective"]
+    unique_best = (
+        sum(1 for r in rows if r["aggregate"]["objective"] == best_obj) == 1
+    )
+    all_finite = all(
+        r["aggregate"]["objective"] is not None
+        and math.isfinite(r["aggregate"]["objective"])
+        for r in rows
+    )
+    calibration_ok = bool(
+        len(rows) == len(BETAS) and unique_best and interval and all_finite
+    )
+
+    # freeze baselines read from the committed rebuilt-C3 score (was a
+    # literal "0.8 PASS"/"0.4 FAIL" — computed cross-check now).
+    try:
+        with open(os.path.join(BASE, "rq_g1c_c3_rebuilt_score_out.json"),
+                  encoding="utf-8") as f:
+            pg = json.load(f).get("production_gate", {})
+        def _fmt(tag):
+            s = pg.get(tag) or {}
+            if not s:
+                return "UNAVAILABLE"
+            return f"{s.get('rate')} {'PASS' if s.get('PASS') else 'FAIL'}"
+        baseline_c3_re = _fmt("C3_c3_re")
+        baseline_c3_120 = _fmt("C3_c3_120")
+        overall = (
+            "CLOSED"
+            if (pg.get("production_ready_385") and pg.get("production_ready_120"))
+            else "OPEN"
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"WARN: cannot read rebuilt-C3 score baselines: {exc}")
+        baseline_c3_re, baseline_c3_120, overall = (
+            "UNAVAILABLE", "UNAVAILABLE", "OPEN")
+
     payload = {
         "gate": "RRC-1 aspiration β calibration",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -260,16 +299,21 @@ def main() -> int:
             "C3 bar unchanged. Do not skip RQD if C3 alone looks good."
         ),
         "G1C_freeze_unchanged": {
-            "c3_120": "0.8 PASS", "c3_re": "0.4 FAIL", "overall": "OPEN",
+            "c3_120": baseline_c3_120,
+            "c3_re": baseline_c3_re,
+            "overall": overall,
+            "source": "rq_g1c_c3_rebuilt_score_out.json (computed cross-check)",
         },
-        "PASS": True,
+        "PASS": calibration_ok,
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
 
     print("BEST β", best["aggregate"]["beta"], "obj", best["aggregate"]["objective"])
     print("interval", interval)
-    return 0
+    print("calibration_ok", calibration_ok,
+          "| baselines", baseline_c3_re, "/", baseline_c3_120, "/", overall)
+    return 0 if calibration_ok else 1
 
 
 if __name__ == "__main__":

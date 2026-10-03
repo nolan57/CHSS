@@ -1,6 +1,6 @@
 {
  "gate": "RQD v0 — renderer quality diagnostic (independent of P0/P1)",
- "date": "2026-10-03T14:21:50Z",
+ "date": "2026-10-03T23:25:33Z",
  "hypothesis": "c3_re FAIL is renderer realization (dull / low HF), not phoneme mispronunciation. Identity/architecture out of scope.",
  "hard_rule": "do not modify formants_meas / AcousticState / P1 geometry / phoneme targets / C3 bars",
  "items": [
@@ -1026,6 +1026,13 @@
   "c3_120/o HF -16.69 dB"
  ],
  "verdict_template": "If F1–F3 ~aligned and HF_3_8k_delta << 0 → renderer spectral realization too dark (not identity FAIL).",
+ "finding": {
+  "renderer_too_dark_supported": true,
+  "criterion": "mean HF 3-8k delta <= -3.0 dB on c3_re",
+  "mean_HF_3_8k_delta_db_c3_re": -17.62,
+  "dark_cells_ge_3db": 9,
+  "note": "diagnostic, non-gating; PASS below = execution validity, not a quality verdict"
+ },
  "G1C_freeze_unchanged": {
   "c3_120": "PASS 0.8",
   "c3_re_natural": "FAIL 0.4",

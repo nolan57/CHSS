@@ -76,6 +76,15 @@ def main() -> int:
             k: {"ok": v["ok"], "n": v["n"], "rate": v["ok"] / max(1, v["n"])}
             for k, v in by_src.items()
         },
+        "perceptual_power": {
+            "listeners": 1,
+            "listener": "principal",
+            "pre_registered": True,
+            "status": "SINGLE_LISTENER_PRE_REGISTERED",
+            "claim_bound": (
+                "directional result; add listeners before any production claim"
+            ),
+        },
         "historical_which_real": "REALISM_TASK — not re-graded here",
         "PASS": bool(n > 0 and rate >= bar),
     }

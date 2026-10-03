@@ -1,6 +1,6 @@
 {
  "gate": "HF-R0..R3 renderer HF attribution",
- "date": "2026-10-03T14:29:03Z",
+ "date": "2026-10-03T23:25:52Z",
  "scope": "renderer path only (source → WG → radiation → output)",
  "hard_rule": "no formants_meas / P0 / P1 / C3 bar changes",
  "radiation_finding": "WG lip radiation is (1+r_lip)*f_lip = constant 0.05 — flat gain, cannot create spectral tilt by itself.",
@@ -602,5 +602,15 @@
    "first_major_HF_shift": "R0_to_R1"
   }
  ],
+ "finding": {
+  "radiation_flat_confirmed": true,
+  "criterion": "|HF 3-8k delta| <= 0.5 dB across R1→R3 in every cell",
+  "first_major_HF_shift_counts": {
+   "R0_to_R1": 8,
+   "none_ge_3dB": 1
+  },
+  "darkness_source": "source spectrum + tube transfer (R0→R1)",
+  "note": "diagnostic, non-gating; PASS below = execution validity, not a quality verdict"
+ },
  "PASS": true
 }
