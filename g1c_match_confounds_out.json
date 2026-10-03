@@ -1,0 +1,276 @@
+{
+ "gate": "G1-C which_real confound measurement (not a re-score)",
+ "date": "2026-10-03T13:08:30Z",
+ "purpose": "Document F0/duration/intensity mismatch between real and render stimuli used in which_real. Scores in rq_g1c_v2_answers2_out.json are NOT modified.",
+ "rows": [
+  {
+   "vowel": "a",
+   "f0_tag": 120,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.43,
+    "f0_hz": 206.2,
+    "rms": 0.14349
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 119.7,
+    "rms": 0.42857
+   },
+   "delta": {
+    "f0_hz": -86.5,
+    "dur_s": 0.37,
+    "rms": 0.28508
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "a",
+   "f0_tag": 385,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.43,
+    "f0_hz": 206.2,
+    "rms": 0.14349
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 191.9,
+    "rms": 0.31953
+   },
+   "delta": {
+    "f0_hz": -14.3,
+    "dur_s": 0.37,
+    "rms": 0.17604
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "i",
+   "f0_tag": 120,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.472,
+    "f0_hz": 195.4,
+    "rms": 0.06932
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 119.7,
+    "rms": 0.43906
+   },
+   "delta": {
+    "f0_hz": -75.7,
+    "dur_s": 0.328,
+    "rms": 0.36974
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "i",
+   "f0_tag": 385,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.472,
+    "f0_hz": 195.4,
+    "rms": 0.06932
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 191.9,
+    "rms": 0.33696
+   },
+   "delta": {
+    "f0_hz": -3.5,
+    "dur_s": 0.328,
+    "rms": 0.26765
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "u",
+   "f0_tag": 120,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3,
+    "f0_hz": 195.4,
+    "rms": 0.05795
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 119.7,
+    "rms": 0.43685
+   },
+   "delta": {
+    "f0_hz": -75.7,
+    "dur_s": 0.5,
+    "rms": 0.3789
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "u",
+   "f0_tag": 385,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3,
+    "f0_hz": 195.4,
+    "rms": 0.05795
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 191.9,
+    "rms": 0.33191
+   },
+   "delta": {
+    "f0_hz": -3.5,
+    "dur_s": 0.5,
+    "rms": 0.27397
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "e",
+   "f0_tag": 120,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3,
+    "f0_hz": 173.6,
+    "rms": 0.10042
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 119.7,
+    "rms": 0.43074
+   },
+   "delta": {
+    "f0_hz": -53.9,
+    "dur_s": 0.5,
+    "rms": 0.33032
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "e",
+   "f0_tag": 385,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3,
+    "f0_hz": 173.6,
+    "rms": 0.10042
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 191.9,
+    "rms": 0.31392
+   },
+   "delta": {
+    "f0_hz": 18.3,
+    "dur_s": 0.5,
+    "rms": 0.2135
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "o",
+   "f0_tag": 120,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3955,
+    "f0_hz": 117.3,
+    "rms": 0.07729
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 119.7,
+    "rms": 0.43358
+   },
+   "delta": {
+    "f0_hz": 2.5,
+    "dur_s": 0.4045,
+    "rms": 0.3563
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  },
+  {
+   "vowel": "o",
+   "f0_tag": 385,
+   "real": {
+    "sr": 48000,
+    "dur_s": 0.3955,
+    "f0_hz": 117.3,
+    "rms": 0.07729
+   },
+   "render": {
+    "sr": 44100,
+    "dur_s": 0.8,
+    "f0_hz": 191.9,
+    "rms": 0.30784
+   },
+   "delta": {
+    "f0_hz": 74.6,
+    "dur_s": 0.4045,
+    "rms": 0.23055
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": true,
+    "intensity_mismatch": true
+   }
+  }
+ ],
+ "summary": {
+  "n_pairs": 10,
+  "n_f0_mismatch": 7,
+  "n_duration_mismatch": 10,
+  "n_intensity_mismatch": 10,
+  "which_real_validity": "INVALID_CONFOUNDED"
+ },
+ "PASS": true,
+ "note": "Measurement only. Realism inference requires matched Task B (C3)."
+}

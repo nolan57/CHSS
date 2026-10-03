@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<title>G1-C C3 c3_120 matched</title>
+<style>body{font-family:sans-serif;margin:24px;background:#0f1115;color:#eee}
+.t{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:12px;margin:10px 0}
+audio{width:100%;display:block;margin:4px 0}select{margin:8px 2px}</style></head><body>
+<h1>G1-C C3 — c3_120 (F0 matched, pyin-verified)</h1>
+<p>Pairs matched on <b>F0, duration, loudness</b>. Judge <b>timbre / naturalness</b> only.</p>
+<div class='t'><b>1.</b> Which is the real /a/?<br/>A: <audio controls preload="metadata" src="render_c3_120_a.wav"></audio>B: <audio controls preload="metadata" src="real_c3_120_a.wav"></audio><select id='a0'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>2.</b> Which is the real /i/?<br/>A: <audio controls preload="metadata" src="render_c3_120_i.wav"></audio>B: <audio controls preload="metadata" src="real_c3_120_i.wav"></audio><select id='a1'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>3.</b> Which is the real /u/?<br/>A: <audio controls preload="metadata" src="real_c3_120_u.wav"></audio>B: <audio controls preload="metadata" src="render_c3_120_u.wav"></audio><select id='a2'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>4.</b> Which is the real /e/?<br/>A: <audio controls preload="metadata" src="render_c3_120_e.wav"></audio>B: <audio controls preload="metadata" src="real_c3_120_e.wav"></audio><select id='a3'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<div class='t'><b>5.</b> Which is the real /o/?<br/>A: <audio controls preload="metadata" src="render_c3_120_o.wav"></audio>B: <audio controls preload="metadata" src="real_c3_120_o.wav"></audio><select id='a4'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select></div>
+<button onclick="save()">Export answers</button><script>function save(){const n=5;const rows=[];for(let i=0;i<n;i++)rows.push({trial_index:i,answer:(document.getElementById('a'+i)||{}).value||''});const blob=new Blob([JSON.stringify({answers:rows,ts:new Date().toISOString()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='g1c_c3_120_answers.json';a.click();}</script></body></html>

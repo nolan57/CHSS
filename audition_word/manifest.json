@@ -1,0 +1,62 @@
+{
+ "date": "2026-10-03T12:07:32Z",
+ "role": "real word example via Word Memory Body composition + KLRenderer",
+ "word": {
+  "word_id": "baa_baa",
+  "gloss": "爸爸",
+  "jyutping": "baa4 baa1",
+  "n_syllables": 2,
+  "inter_syl_gap_ms": 12.0,
+  "stress": [
+   1.0,
+   0.75
+  ],
+  "primary_index": 0,
+  "syllables": [
+   {
+    "id": "S1",
+    "onset": "b",
+    "nucleus": "aa",
+    "dur_ms": 220.0,
+    "phoneme_refs": [
+     "b",
+     "aa"
+    ]
+   },
+   {
+    "id": "S2",
+    "onset": "b",
+    "nucleus": "aa",
+    "dur_ms": 180.0,
+    "phoneme_refs": [
+     "b",
+     "aa"
+    ]
+   }
+  ]
+ },
+ "path": "Phoneme trajectory → Syllable schedule → Word stress/timing → KLRenderer → AudioBuffer",
+ "semantic_boundary": "Word stores timing/stress only; identity stays on phoneme (AcousticState sha of nucleus recorded per syllable)",
+ "sample_rate": 44100,
+ "duration_s": 0.542,
+ "file": "word_baa_baa.wav",
+ "syllables_rendered": [
+  {
+   "syllable": "S1",
+   "gloss": "爸",
+   "prominence": 1.0,
+   "dur_ms": 255.0,
+   "buf_sha16": "4d936054499ddb95",
+   "identity_sha16_nucleus": "65b7907a7e76aa32"
+  },
+  {
+   "syllable": "S2",
+   "gloss": "爸",
+   "prominence": 0.75,
+   "dur_ms": 255.0,
+   "buf_sha16": "4d936054499ddb95",
+   "identity_sha16_nucleus": "65b7907a7e76aa32"
+  }
+ ],
+ "P0_P1_context": "identity via AcousticState; formants_meas frozen"
+}

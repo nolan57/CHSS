@@ -1,0 +1,206 @@
+{
+ "gate": "G1-C C3 confusion matrix / error directions (diagnostic)",
+ "date": "2026-10-03T14:16:28Z",
+ "production_bars_unchanged": true,
+ "packs": [
+  {
+   "tag": "c3_re",
+   "f0_regime": "natural_high_234_412",
+   "rows": [
+    {
+     "i": 0,
+     "phoneme": "a",
+     "answer": "A",
+     "chosen": "render_c3_re_a.wav",
+     "truth_real": "real_c3_re_a.wav",
+     "truth_render": "render_c3_re_a.wav",
+     "outcome": "RENDER_CALLED_REAL",
+     "error_direction": "render→real"
+    },
+    {
+     "i": 1,
+     "phoneme": "i",
+     "answer": "B",
+     "chosen": "render_c3_re_i.wav",
+     "truth_real": "real_c3_re_i.wav",
+     "truth_render": "render_c3_re_i.wav",
+     "outcome": "RENDER_CALLED_REAL",
+     "error_direction": "render→real"
+    },
+    {
+     "i": 2,
+     "phoneme": "u",
+     "answer": "A",
+     "chosen": "render_c3_re_u.wav",
+     "truth_real": "real_c3_re_u.wav",
+     "truth_render": "render_c3_re_u.wav",
+     "outcome": "RENDER_CALLED_REAL",
+     "error_direction": "render→real"
+    },
+    {
+     "i": 3,
+     "phoneme": "e",
+     "answer": "A",
+     "chosen": "real_c3_re_e.wav",
+     "truth_real": "real_c3_re_e.wav",
+     "truth_render": "render_c3_re_e.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    },
+    {
+     "i": 4,
+     "phoneme": "o",
+     "answer": "A",
+     "chosen": "real_c3_re_o.wav",
+     "truth_real": "real_c3_re_o.wav",
+     "truth_render": "render_c3_re_o.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    }
+   ],
+   "summary": {
+    "n": 5,
+    "hit_real": 2,
+    "render_called_real": 3,
+    "unsure": 0,
+    "hit_rate": 0.4
+   },
+   "confusion_by_vowel": {
+    "a": {
+     "hit": 0,
+     "render→real": 1,
+     "unsure": 0,
+     "n": 1
+    },
+    "i": {
+     "hit": 0,
+     "render→real": 1,
+     "unsure": 0,
+     "n": 1
+    },
+    "u": {
+     "hit": 0,
+     "render→real": 1,
+     "unsure": 0,
+     "n": 1
+    },
+    "e": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    },
+    "o": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    }
+   },
+   "note": "render→real means listener selected the render as the real recording (false alarm on realism)."
+  },
+  {
+   "tag": "c3_120",
+   "f0_regime": "matched_120",
+   "rows": [
+    {
+     "i": 0,
+     "phoneme": "a",
+     "answer": "B",
+     "chosen": "real_c3_120_a.wav",
+     "truth_real": "real_c3_120_a.wav",
+     "truth_render": "render_c3_120_a.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    },
+    {
+     "i": 1,
+     "phoneme": "i",
+     "answer": "B",
+     "chosen": "real_c3_120_i.wav",
+     "truth_real": "real_c3_120_i.wav",
+     "truth_render": "render_c3_120_i.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    },
+    {
+     "i": 2,
+     "phoneme": "u",
+     "answer": "B",
+     "chosen": "render_c3_120_u.wav",
+     "truth_real": "real_c3_120_u.wav",
+     "truth_render": "render_c3_120_u.wav",
+     "outcome": "RENDER_CALLED_REAL",
+     "error_direction": "render→real"
+    },
+    {
+     "i": 3,
+     "phoneme": "e",
+     "answer": "B",
+     "chosen": "real_c3_120_e.wav",
+     "truth_real": "real_c3_120_e.wav",
+     "truth_render": "render_c3_120_e.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    },
+    {
+     "i": 4,
+     "phoneme": "o",
+     "answer": "B",
+     "chosen": "real_c3_120_o.wav",
+     "truth_real": "real_c3_120_o.wav",
+     "truth_render": "render_c3_120_o.wav",
+     "outcome": "HIT_REAL",
+     "error_direction": null
+    }
+   ],
+   "summary": {
+    "n": 5,
+    "hit_real": 4,
+    "render_called_real": 1,
+    "unsure": 0,
+    "hit_rate": 0.8
+   },
+   "confusion_by_vowel": {
+    "a": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    },
+    "i": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    },
+    "u": {
+     "hit": 0,
+     "render→real": 1,
+     "unsure": 0,
+     "n": 1
+    },
+    "e": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    },
+    "o": {
+     "hit": 1,
+     "render→real": 0,
+     "unsure": 0,
+     "n": 1
+    }
+   },
+   "note": "render→real means listener selected the render as the real recording (false alarm on realism)."
+  }
+ ],
+ "comparison": {
+  "c3_120_hit_rate": 0.8,
+  "c3_re_hit_rate": 0.4,
+  "delta_re_minus_120": -0.4
+ },
+ "PASS": true,
+ "note": "Diagnostic only. Does not alter G1-C freeze (0.4 FAIL / 0.8 PASS)."
+}

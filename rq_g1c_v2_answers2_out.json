@@ -1,0 +1,392 @@
+{
+ "gate": "G1-C v2 human re-listen — answers_2 scoring",
+ "date": "2026-10-03T12:56:40Z",
+ "answers_file": "rq_gt_pair/g1c_v2_answers_2.json",
+ "answers_ts": "2026-10-03T12:53:45.969Z",
+ "supersedes": "none (historical rq_g1c_v2_out.json preserved)",
+ "package": "Track-A KLRenderer re-render + multi-cue @120 guidance",
+ "rows": [
+  {
+   "i": 0,
+   "id": "which_real_a_385",
+   "type": "which_is_real",
+   "f0": 385,
+   "answer": "B",
+   "key": "A",
+   "result": "WRONG"
+  },
+  {
+   "i": 1,
+   "id": "which_real_a_120",
+   "type": "which_is_real",
+   "f0": 120,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 2,
+   "id": "which_real_i_385",
+   "type": "which_is_real",
+   "f0": 385,
+   "answer": "unsure",
+   "key": "A",
+   "result": "UNSURE"
+  },
+  {
+   "i": 3,
+   "id": "which_real_i_120",
+   "type": "which_is_real",
+   "f0": 120,
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG"
+  },
+  {
+   "i": 4,
+   "id": "which_real_u_385",
+   "type": "which_is_real",
+   "f0": 385,
+   "answer": "unsure",
+   "key": "B",
+   "result": "UNSURE"
+  },
+  {
+   "i": 5,
+   "id": "which_real_u_120",
+   "type": "which_is_real",
+   "f0": 120,
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG"
+  },
+  {
+   "i": 6,
+   "id": "which_real_e_385",
+   "type": "which_is_real",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 7,
+   "id": "which_real_e_120",
+   "type": "which_is_real",
+   "f0": 120,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 8,
+   "id": "which_real_o_385",
+   "type": "which_is_real",
+   "f0": 385,
+   "answer": "unsure",
+   "key": "A",
+   "result": "UNSURE"
+  },
+  {
+   "i": 9,
+   "id": "which_real_o_120",
+   "type": "which_is_real",
+   "f0": 120,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 10,
+   "id": "which_is_a_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 11,
+   "id": "which_is_i_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 12,
+   "id": "which_is_u_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 13,
+   "id": "which_is_e_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 14,
+   "id": "which_is_o_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 15,
+   "id": "which_is_a_385",
+   "type": "vowel_identity",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 16,
+   "id": "which_is_a_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 17,
+   "id": "which_is_i_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 18,
+   "id": "which_is_u_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 19,
+   "id": "which_is_e_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "unsure",
+   "key": "B",
+   "result": "UNSURE"
+  },
+  {
+   "i": 20,
+   "id": "which_is_o_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "unsure",
+   "key": "B",
+   "result": "UNSURE"
+  },
+  {
+   "i": 21,
+   "id": "which_is_a_120",
+   "type": "vowel_identity",
+   "f0": 120,
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT"
+  },
+  {
+   "i": 22,
+   "id": "same_vowel_a_385",
+   "type": "same_vowel",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 23,
+   "id": "same_vowel_i_385",
+   "type": "same_vowel",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  },
+  {
+   "i": 24,
+   "id": "same_vowel_u_385",
+   "type": "same_vowel",
+   "f0": 385,
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT"
+  }
+ ],
+ "scores": {
+  "overall": {
+   "ok": 17,
+   "n": 25,
+   "unsure": 5,
+   "rate": 0.68
+  },
+  "which_is_real": {
+   "n": 10,
+   "ok": 4,
+   "rate": 0.4
+  },
+  "vowel_identity": {
+   "n": 12,
+   "ok": 10,
+   "rate": 0.833
+  },
+  "same_vowel": {
+   "n": 3,
+   "ok": 3,
+   "rate": 1.0
+  },
+  "F0=385_identity": {
+   "n": 6,
+   "ok": 6,
+   "rate": 1.0
+  },
+  "F0=385_which_real": {
+   "n": 5,
+   "ok": 1,
+   "rate": 0.2
+  },
+  "F0=120_identity": {
+   "n": 6,
+   "ok": 4,
+   "rate": 0.667
+  },
+  "F0=120_which_real": {
+   "n": 5,
+   "ok": 3,
+   "rate": 0.6
+  },
+  "same_vowel_385": {
+   "n": 3,
+   "ok": 3,
+   "rate": 1.0
+  }
+ },
+ "bars": {
+  "G11_ABX": ">80%",
+  "production_claim": "per-regime identity AND which_real >= 0.8"
+ },
+ "G1C_PRODUCTION_CLAIM_385": false,
+ "G1C_PRODUCTION_CLAIM_120": false,
+ "production_ready_385": false,
+ "production_ready_120": false,
+ "component_valid": true,
+ "invariant": "Renderer quality pass does not redefine Component identity",
+ "note": "Single-listener re-listen after Track-A re-render. Multi-cue @120.",
+ "validity_schema": {
+  "which_real_validity": [
+   "VALID",
+   "INVALID_CONFOUNDED",
+   "VALID_WITH_CAVEAT"
+  ],
+  "rule": "scores are response facts; validity gates realism inference only"
+ },
+ "metrics_with_validity": [
+  {
+   "metric": "identity",
+   "layer": "C1",
+   "f0_hz": 385,
+   "score": 6,
+   "n": 6,
+   "valid_for_realism_inference": null,
+   "confounds": [],
+   "interpretation": "phoneme identity of render — PASS (not a realism measure)"
+  },
+  {
+   "metric": "same_vowel",
+   "layer": "C2",
+   "f0_hz": 385,
+   "score": 3,
+   "n": 3,
+   "valid_for_realism_inference": null,
+   "confounds": [],
+   "interpretation": "render and real judged same phoneme — PASS (consistency, not realism)"
+  },
+  {
+   "metric": "which_real",
+   "layer": "C3_unmatched",
+   "f0_hz": 385,
+   "score": 1,
+   "n": 5,
+   "valid_for_realism_inference": false,
+   "validity": "INVALID_CONFOUNDED",
+   "confounds": [
+    "f0_mismatch",
+    "duration_mismatch",
+    "intensity_mismatch"
+   ],
+   "confound_evidence": "g1c_match_confounds_out.json (10/10 duration, 7/10 F0, 10/10 intensity)",
+   "interpretation": "identity correct, real/render discrimination not isolatable under F0/duration mismatch — NOT a pure realism measure"
+  },
+  {
+   "metric": "which_real",
+   "layer": "C3_unmatched",
+   "f0_hz": 120,
+   "score": 3,
+   "n": 5,
+   "valid_for_realism_inference": false,
+   "validity": "INVALID_CONFOUNDED",
+   "confounds": [
+    "f0_mismatch",
+    "duration_mismatch",
+    "intensity_mismatch",
+    "low_F0_multi_cue"
+   ],
+   "confound_evidence": "g1c_match_confounds_out.json",
+   "interpretation": "same confounds plus low-F0 multi-cue regime — not valid for realism"
+  },
+  {
+   "metric": "identity",
+   "layer": "C1",
+   "f0_hz": 120,
+   "score": 4,
+   "n": 6,
+   "valid_for_realism_inference": null,
+   "confounds": [
+    "low_F0_harmonic_spacing"
+   ],
+   "interpretation": "identity @120 improved vs historical 3/6; multi-cue regime"
+  }
+ ],
+ "production_gate": {
+  "formula": "identity >= 0.8 AND valid_real_render_discrimination >= 0.8",
+  "identity_385": "PASS (6/6)",
+  "valid_real_render_discrimination_385": "NOT_YET_MEASURED (needs matched C3 Task B)",
+  "G1C_PRODUCTION_CLAIM_385": "NOT_YET_DETERMINED",
+  "G1C_PRODUCTION_CLAIM_120": "NOT_YET_DETERMINED",
+  "production_ready_385": "NOT_YET_DETERMINED",
+  "production_ready_120": "NOT_YET_DETERMINED",
+  "note": "Prior G1C_PRODUCTION_CLAIM_* false flags referred to unmatched which_real and are superseded by validity overlay. Numeric scores in scores.* are unchanged."
+ },
+ "g1c_structure": {
+  "C1_Identity": "Is it the correct phoneme?",
+  "C2_SameVowel": "Are both items the same phoneme?",
+  "C3_Realism": "Which is real? (F0/duration/intensity matched) — ONLY C3 is production realism gate"
+ },
+ "superseded_interpretation": "which_real@385=1/5 must NOT be read as realism FAIL; it is INVALID_CONFOUNDED.",
+ "date_validity": "2026-10-03T13:08:59Z",
+ "semantic_label": {
+  "which_real_family": "REALISM_TASK",
+  "authority": "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md",
+  "effective": "label-only; scores unchanged; new C3 from next version",
+  "labeled_at": "2026-10-03T15:16:10Z"
+ }
+}

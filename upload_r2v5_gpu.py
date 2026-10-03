@@ -17,7 +17,7 @@ import paramiko
 
 BASE = r"D:\Docs\SS\DSS_project"
 HOST, PORT, USER, PW = ("connect.bjb2.seetacloud.com", 16346, "root",
-                        os.environ.get("SS_BOX_PW", "6KYbgLGC/fMq"))
+                        os.environ["SS_BOX_PW"])
 SMOKE_ONLY = "--smoke-only" in sys.argv
 
 ssh = paramiko.SSHClient()

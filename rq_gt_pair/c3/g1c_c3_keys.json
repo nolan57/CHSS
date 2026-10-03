@@ -1,0 +1,57 @@
+{
+ "seed": 20261005,
+ "layer": "C3",
+ "matched": true,
+ "trials": [
+  {
+   "trial_id": "c3_which_real_a",
+   "type": "C3_realism_matched",
+   "question": "Matched pair /a/ (same F0, duration, loudness). Which is the real recording?",
+   "A": "render_c3_a.wav",
+   "B": "real_c3_a.wav",
+   "answer_key": "B",
+   "phoneme": "a",
+   "matched": true
+  },
+  {
+   "trial_id": "c3_which_real_i",
+   "type": "C3_realism_matched",
+   "question": "Matched pair /i/ (same F0, duration, loudness). Which is the real recording?",
+   "A": "render_c3_i.wav",
+   "B": "real_c3_i.wav",
+   "answer_key": "B",
+   "phoneme": "i",
+   "matched": true
+  },
+  {
+   "trial_id": "c3_which_real_u",
+   "type": "C3_realism_matched",
+   "question": "Matched pair /u/ (same F0, duration, loudness). Which is the real recording?",
+   "A": "render_c3_u.wav",
+   "B": "real_c3_u.wav",
+   "answer_key": "B",
+   "phoneme": "u",
+   "matched": true
+  },
+  {
+   "trial_id": "c3_which_real_e",
+   "type": "C3_realism_matched",
+   "question": "Matched pair /e/ (same F0, duration, loudness). Which is the real recording?",
+   "A": "real_c3_e.wav",
+   "B": "render_c3_e.wav",
+   "answer_key": "A",
+   "phoneme": "e",
+   "matched": true
+  },
+  {
+   "trial_id": "c3_which_real_o",
+   "type": "C3_realism_matched",
+   "question": "Matched pair /o/ (same F0, duration, loudness). Which is the real recording?",
+   "A": "render_c3_o.wav",
+   "B": "real_c3_o.wav",
+   "answer_key": "B",
+   "phoneme": "o",
+   "matched": true
+  }
+ ]
+}

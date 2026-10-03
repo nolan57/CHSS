@@ -1,39 +1,39 @@
 {
  "suite": "ENG-SYS-03 engine performance baseline (60 s stream)",
  "ok": true,
- "date": "2026-09-19 14:57:21",
+ "date": "2026-10-03 19:47:03",
  "hardware": {
   "machine": "oosiopc",
   "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
   "python": "3.13.12",
-  "os": "Windows-11-10.0.29671-SP0"
+  "os": "Windows-11-10.0.29680-SP0"
  },
  "results": [
   {
    "voices": 1,
    "duration_s": 60.0,
    "n_frames": 6000,
-   "wall_s": 0.2081,
-   "rtf": 0.003468,
+   "wall_s": 0.2072,
+   "rtf": 0.003453,
    "frame_us_p50": 33.7,
-   "frame_us_p95": 35.7,
-   "frame_us_max": 173.9,
+   "frame_us_p95": 39.3,
+   "frame_us_max": 76.5,
    "frame_budget_us": 10000.0,
-   "peak_working_set_mb": 4.5,
+   "peak_working_set_mb": 4.7,
    "rtf_le_1": true,
-   "wall_driver_s": 1.3
+   "wall_driver_s": 1.7
   },
   {
    "voices": 16,
    "duration_s": 60.0,
    "n_frames": 6000,
-   "wall_s": 3.3403,
-   "rtf": 0.055671,
-   "frame_us_p50": 33.8,
-   "frame_us_p95": 38.0,
-   "frame_us_max": 1796.5,
+   "wall_s": 3.3114,
+   "rtf": 0.055191,
+   "frame_us_p50": 33.7,
+   "frame_us_p95": 39.4,
+   "frame_us_max": 165.2,
    "frame_budget_us": 10000.0,
-   "peak_working_set_mb": 6.5,
+   "peak_working_set_mb": 6.7,
    "rtf_le_1": true,
    "wall_driver_s": 3.4
   },
@@ -41,34 +41,34 @@
    "voices": 1,
    "duration_s": 60.0,
    "n_frames": 6000,
-   "wall_s": 0.1512,
-   "rtf": 0.00252,
-   "frame_us_p50": 24.7,
-   "frame_us_p95": 26.4,
-   "frame_us_max": 47.8,
+   "wall_s": 0.1569,
+   "rtf": 0.002615,
+   "frame_us_p50": 25.7,
+   "frame_us_p95": 27.5,
+   "frame_us_max": 78.4,
    "frame_budget_us": 10000.0,
-   "peak_working_set_mb": 4.8,
+   "peak_working_set_mb": 4.7,
    "rtf_le_1": true,
-   "wall_driver_s": 1.0
+   "wall_driver_s": 1.2
   },
   {
    "voices": 16,
    "duration_s": 60.0,
    "n_frames": 6000,
-   "wall_s": 2.8051,
-   "rtf": 0.046751,
-   "frame_us_p50": 26.8,
-   "frame_us_p95": 52.2,
-   "frame_us_max": 195.9,
+   "wall_s": 2.4508,
+   "rtf": 0.040847,
+   "frame_us_p50": 25.0,
+   "frame_us_p95": 28.0,
+   "frame_us_max": 100.4,
    "frame_budget_us": 10000.0,
    "peak_working_set_mb": 6.7,
    "rtf_le_1": true,
-   "wall_driver_s": 2.8
+   "wall_driver_s": 2.5
   }
  ],
  "metrics": {
-  "p_v1_rtf": 0.00252,
-  "p_v16_rtf": 0.046751
+  "p_v1_rtf": 0.002615,
+  "p_v16_rtf": 0.040847
  },
  "notes": "single thread per voice, 16 voices rendered sequentially; frame budget 10 ms; RTF<=1.0 gate is the System hard limit on single voice; JUCE processBlock wrapper pending (plugin integration task)"
 }

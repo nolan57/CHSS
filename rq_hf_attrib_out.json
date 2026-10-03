@@ -1,0 +1,606 @@
+{
+ "gate": "HF-R0..R3 renderer HF attribution",
+ "date": "2026-10-03T14:29:03Z",
+ "scope": "renderer path only (source → WG → radiation → output)",
+ "hard_rule": "no formants_meas / P0 / P1 / C3 bar changes",
+ "radiation_finding": "WG lip radiation is (1+r_lip)*f_lip = constant 0.05 — flat gain, cannot create spectral tilt by itself.",
+ "rows": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 29.8,
+     "tilt_db_oct": -5.09,
+     "band_1_3k_db": -6.07,
+     "band_3_5k_db": -21.11,
+     "band_5_8k_db": -27.19,
+     "hf_3_8k_db": -23.73
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 115.9,
+     "tilt_db_oct": -4.94,
+     "band_1_3k_db": 3.72,
+     "band_3_5k_db": -9.25,
+     "band_5_8k_db": -14.55,
+     "hf_3_8k_db": -11.64
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 115.9,
+     "tilt_db_oct": -4.94,
+     "band_1_3k_db": 3.72,
+     "band_3_5k_db": -9.25,
+     "band_5_8k_db": -14.55,
+     "hf_3_8k_db": -11.64
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 115.9,
+     "tilt_db_oct": -4.94,
+     "band_1_3k_db": 3.72,
+     "band_3_5k_db": -9.25,
+     "band_5_8k_db": -14.55,
+     "hf_3_8k_db": -11.64
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 86.1,
+    "delta_tilt_db_oct": 0.15,
+    "delta_hf_3_8k_db": 12.09,
+    "delta_3_5k_db": 11.86,
+    "delta_5_8k_db": 12.64
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "a",
+   "f0": 250.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 60.3,
+     "tilt_db_oct": -6.57,
+     "band_1_3k_db": 5.61,
+     "band_3_5k_db": -11.94,
+     "band_5_8k_db": -21.14,
+     "hf_3_8k_db": -15.2
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 234.9,
+     "tilt_db_oct": -6.79,
+     "band_1_3k_db": 17.59,
+     "band_3_5k_db": 3.97,
+     "band_5_8k_db": -6.14,
+     "hf_3_8k_db": 0.58
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 234.9,
+     "tilt_db_oct": -6.79,
+     "band_1_3k_db": 17.59,
+     "band_3_5k_db": 3.97,
+     "band_5_8k_db": -6.14,
+     "hf_3_8k_db": 0.58
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 234.9,
+     "tilt_db_oct": -6.79,
+     "band_1_3k_db": 17.59,
+     "band_3_5k_db": 3.97,
+     "band_5_8k_db": -6.14,
+     "hf_3_8k_db": 0.58
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 174.6,
+    "delta_tilt_db_oct": -0.22,
+    "delta_hf_3_8k_db": 15.78,
+    "delta_3_5k_db": 15.91,
+    "delta_5_8k_db": 15.0
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 91.9,
+     "tilt_db_oct": -5.34,
+     "band_1_3k_db": 18.5,
+     "band_3_5k_db": -5.58,
+     "band_5_8k_db": -15.73,
+     "hf_3_8k_db": -8.98
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 518.2,
+     "tilt_db_oct": -7.38,
+     "band_1_3k_db": 16.25,
+     "band_3_5k_db": -5.85,
+     "band_5_8k_db": -14.06,
+     "hf_3_8k_db": -8.94
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 518.2,
+     "tilt_db_oct": -7.38,
+     "band_1_3k_db": 16.25,
+     "band_3_5k_db": -5.85,
+     "band_5_8k_db": -14.06,
+     "hf_3_8k_db": -8.94
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 518.2,
+     "tilt_db_oct": -7.38,
+     "band_1_3k_db": 16.25,
+     "band_3_5k_db": -5.85,
+     "band_5_8k_db": -14.06,
+     "hf_3_8k_db": -8.94
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 426.3,
+    "delta_tilt_db_oct": -2.04,
+    "delta_hf_3_8k_db": 0.04,
+    "delta_3_5k_db": -0.27,
+    "delta_5_8k_db": 1.67
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 29.8,
+     "tilt_db_oct": -5.09,
+     "band_1_3k_db": -6.07,
+     "band_3_5k_db": -21.11,
+     "band_5_8k_db": -27.19,
+     "hf_3_8k_db": -23.73
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 89.0,
+     "tilt_db_oct": -3.94,
+     "band_1_3k_db": 4.11,
+     "band_3_5k_db": -11.6,
+     "band_5_8k_db": -15.66,
+     "hf_3_8k_db": -13.57
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 89.0,
+     "tilt_db_oct": -3.94,
+     "band_1_3k_db": 4.11,
+     "band_3_5k_db": -11.6,
+     "band_5_8k_db": -15.66,
+     "hf_3_8k_db": -13.57
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 89.0,
+     "tilt_db_oct": -3.94,
+     "band_1_3k_db": 4.11,
+     "band_3_5k_db": -11.6,
+     "band_5_8k_db": -15.66,
+     "hf_3_8k_db": -13.57
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 59.2,
+    "delta_tilt_db_oct": 1.15,
+    "delta_hf_3_8k_db": 10.16,
+    "delta_3_5k_db": 9.51,
+    "delta_5_8k_db": 11.53
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "i",
+   "f0": 250.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 60.3,
+     "tilt_db_oct": -6.57,
+     "band_1_3k_db": 5.61,
+     "band_3_5k_db": -11.94,
+     "band_5_8k_db": -21.14,
+     "hf_3_8k_db": -15.2
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 220.3,
+     "tilt_db_oct": -5.65,
+     "band_1_3k_db": 8.26,
+     "band_3_5k_db": -1.59,
+     "band_5_8k_db": -11.21,
+     "hf_3_8k_db": -4.91
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 220.3,
+     "tilt_db_oct": -5.65,
+     "band_1_3k_db": 8.26,
+     "band_3_5k_db": -1.59,
+     "band_5_8k_db": -11.21,
+     "hf_3_8k_db": -4.91
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 220.3,
+     "tilt_db_oct": -5.65,
+     "band_1_3k_db": 8.26,
+     "band_3_5k_db": -1.59,
+     "band_5_8k_db": -11.21,
+     "hf_3_8k_db": -4.91
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 160.0,
+    "delta_tilt_db_oct": 0.92,
+    "delta_hf_3_8k_db": 10.29,
+    "delta_3_5k_db": 10.35,
+    "delta_5_8k_db": 9.93
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 91.9,
+     "tilt_db_oct": -5.34,
+     "band_1_3k_db": 18.5,
+     "band_3_5k_db": -5.58,
+     "band_5_8k_db": -15.73,
+     "hf_3_8k_db": -8.98
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 457.9,
+     "tilt_db_oct": -5.79,
+     "band_1_3k_db": 18.71,
+     "band_3_5k_db": -2.52,
+     "band_5_8k_db": -5.79,
+     "hf_3_8k_db": -4.18
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 457.9,
+     "tilt_db_oct": -5.79,
+     "band_1_3k_db": 18.71,
+     "band_3_5k_db": -2.52,
+     "band_5_8k_db": -5.79,
+     "hf_3_8k_db": -4.18
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 457.9,
+     "tilt_db_oct": -5.79,
+     "band_1_3k_db": 18.71,
+     "band_3_5k_db": -2.52,
+     "band_5_8k_db": -5.79,
+     "hf_3_8k_db": -4.18
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 366.0,
+    "delta_tilt_db_oct": -0.45,
+    "delta_hf_3_8k_db": 4.8,
+    "delta_3_5k_db": 3.06,
+    "delta_5_8k_db": 9.94
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 29.8,
+     "tilt_db_oct": -5.09,
+     "band_1_3k_db": -6.07,
+     "band_3_5k_db": -21.11,
+     "band_5_8k_db": -27.19,
+     "hf_3_8k_db": -23.73
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 96.8,
+     "tilt_db_oct": -4.29,
+     "band_1_3k_db": 2.52,
+     "band_3_5k_db": -13.04,
+     "band_5_8k_db": -17.33,
+     "hf_3_8k_db": -15.09
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 96.8,
+     "tilt_db_oct": -4.29,
+     "band_1_3k_db": 2.52,
+     "band_3_5k_db": -13.04,
+     "band_5_8k_db": -17.33,
+     "hf_3_8k_db": -15.09
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 96.8,
+     "tilt_db_oct": -4.29,
+     "band_1_3k_db": 2.52,
+     "band_3_5k_db": -13.04,
+     "band_5_8k_db": -17.33,
+     "hf_3_8k_db": -15.09
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 67.0,
+    "delta_tilt_db_oct": 0.8,
+    "delta_hf_3_8k_db": 8.64,
+    "delta_3_5k_db": 8.07,
+    "delta_5_8k_db": 9.86
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "u",
+   "f0": 250.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 60.3,
+     "tilt_db_oct": -6.57,
+     "band_1_3k_db": 5.61,
+     "band_3_5k_db": -11.94,
+     "band_5_8k_db": -21.14,
+     "hf_3_8k_db": -15.2
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 229.6,
+     "tilt_db_oct": -5.99,
+     "band_1_3k_db": 5.69,
+     "band_3_5k_db": -2.29,
+     "band_5_8k_db": -12.35,
+     "hf_3_8k_db": -5.67
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 229.6,
+     "tilt_db_oct": -5.99,
+     "band_1_3k_db": 5.69,
+     "band_3_5k_db": -2.29,
+     "band_5_8k_db": -12.35,
+     "hf_3_8k_db": -5.67
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 229.6,
+     "tilt_db_oct": -5.99,
+     "band_1_3k_db": 5.69,
+     "band_3_5k_db": -2.29,
+     "band_5_8k_db": -12.35,
+     "hf_3_8k_db": -5.67
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 169.3,
+    "delta_tilt_db_oct": 0.58,
+    "delta_hf_3_8k_db": 9.53,
+    "delta_3_5k_db": 9.65,
+    "delta_5_8k_db": 8.79
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "stages": {
+    "HF_R0_source_u_lat": {
+     "centroid_hz": 91.9,
+     "tilt_db_oct": -5.34,
+     "band_1_3k_db": 18.5,
+     "band_3_5k_db": -5.58,
+     "band_5_8k_db": -15.73,
+     "hf_3_8k_db": -8.98
+    },
+    "HF_R1_pre_radiation_f_lip": {
+     "centroid_hz": 304.9,
+     "tilt_db_oct": -5.12,
+     "band_1_3k_db": 17.3,
+     "band_3_5k_db": -1.29,
+     "band_5_8k_db": -6.61,
+     "hf_3_8k_db": -3.68
+    },
+    "HF_R2_radiated_p_out": {
+     "centroid_hz": 304.9,
+     "tilt_db_oct": -5.12,
+     "band_1_3k_db": 17.3,
+     "band_3_5k_db": -1.29,
+     "band_5_8k_db": -6.61,
+     "hf_3_8k_db": -3.68
+    },
+    "HF_R3_final_normalized": {
+     "centroid_hz": 304.9,
+     "tilt_db_oct": -5.12,
+     "band_1_3k_db": 17.3,
+     "band_3_5k_db": -1.29,
+     "band_5_8k_db": -6.61,
+     "hf_3_8k_db": -3.68
+    },
+    "notes": {
+     "radiation_model": "p_out = (1+r_lip)*f_lip with r_lip=-0.95 → constant 0.05 gain",
+     "radiation_is_flat_gain": true
+    }
+   },
+   "transfer_R0_to_R3": {
+    "delta_centroid_hz": 213.0,
+    "delta_tilt_db_oct": 0.22,
+    "delta_hf_3_8k_db": 5.3,
+    "delta_3_5k_db": 4.29,
+    "delta_5_8k_db": 9.12
+   },
+   "transfer_R1_to_R3": {
+    "delta_centroid_hz": 0.0,
+    "delta_tilt_db_oct": 0.0,
+    "delta_hf_3_8k_db": 0.0,
+    "delta_3_5k_db": 0.0,
+    "delta_5_8k_db": 0.0
+   }
+  }
+ ],
+ "first_drop_summary": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 12.09,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "a",
+   "f0": 250.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 15.78,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 0.04,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "none_ge_3dB"
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 10.16,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "i",
+   "f0": 250.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 10.29,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 4.8,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 8.64,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "u",
+   "f0": 250.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 9.53,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "stage_hf_deltas_db": {
+    "R0_to_R1": 5.3,
+    "R1_to_R2": 0.0,
+    "R2_to_R3": 0.0
+   },
+   "first_major_HF_shift": "R0_to_R1"
+  }
+ ],
+ "PASS": true
+}

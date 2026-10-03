@@ -1,0 +1,333 @@
+{
+ "gate": "G1-C C3 rebuild — fix HPS octave-mismatch in first package",
+ "date": "2026-10-03T13:49:03Z",
+ "defect": {
+  "what": "HPS est_f0 returned ~½ true F0; first C3 package rendered at that half",
+  "evidence_pyin_on_old_c3": [
+   {
+    "vowel": "a",
+    "real_pyin": 412.32,
+    "render_pyin": 206.16,
+    "ratio": 0.5
+   },
+   {
+    "vowel": "i",
+    "real_pyin": 391.43,
+    "render_pyin": 195.72,
+    "ratio": 0.5
+   },
+   {
+    "vowel": "u",
+    "real_pyin": 386.94,
+    "render_pyin": 195.72,
+    "ratio": 0.5058
+   },
+   {
+    "vowel": "e",
+    "real_pyin": 348.73,
+    "render_pyin": 173.86,
+    "ratio": 0.4986
+   },
+   {
+    "vowel": "o",
+    "real_pyin": 234.09,
+    "render_pyin": 117.73,
+    "ratio": 0.5029
+   }
+  ],
+  "effect": "old c3/ pairs were F0-mismatched (ratio ≈ 0.5) despite confounds flags false",
+  "disposition": "production_ready_385 from old C3 is INVALID_CONFOUNDED on F0; must re-test on c3_re"
+ },
+ "packages": {
+  "c3_re": {
+   "tag": "c3_re",
+   "f0_mode": "real",
+   "out_dir": "rq_gt_pair\\c3_re",
+   "pairs": [
+    {
+     "vowel": "a",
+     "f0_mode": "real",
+     "f0_target": 412.31877626814713,
+     "f0_true_src": 412.32,
+     "real": {
+      "f0_hz": 412.32,
+      "dur_s": 0.43,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 412.32,
+      "dur_s": 0.43,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_re_a.wav",
+      "render_c3_re_a.wav"
+     ]
+    },
+    {
+     "vowel": "i",
+     "f0_mode": "real",
+     "f0_target": 391.43158157012545,
+     "f0_true_src": 391.43,
+     "real": {
+      "f0_hz": 391.43,
+      "dur_s": 0.472,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 391.43,
+      "dur_s": 0.472,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_re_i.wav",
+      "render_c3_re_i.wav"
+     ]
+    },
+    {
+     "vowel": "u",
+     "f0_mode": "real",
+     "f0_target": 386.93560639097734,
+     "f0_true_src": 386.94,
+     "real": {
+      "f0_hz": 386.94,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 386.94,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_re_u.wav",
+      "render_c3_re_u.wav"
+     ]
+    },
+    {
+     "vowel": "e",
+     "f0_mode": "real",
+     "f0_target": 348.7258942604705,
+     "f0_true_src": 348.73,
+     "real": {
+      "f0_hz": 348.73,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 348.73,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_re_e.wav",
+      "render_c3_re_e.wav"
+     ]
+    },
+    {
+     "vowel": "o",
+     "f0_mode": "real",
+     "f0_target": 234.09489832078265,
+     "f0_true_src": 234.09,
+     "real": {
+      "f0_hz": 234.09,
+      "dur_s": 0.3955,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 234.09,
+      "dur_s": 0.3955,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_re_o.wav",
+      "render_c3_re_o.wav"
+     ]
+    }
+   ],
+   "all_matched_ok": true,
+   "n_trials": 5
+  },
+  "c3_120": {
+   "tag": "c3_120",
+   "f0_mode": "120",
+   "out_dir": "rq_gt_pair\\c3_120",
+   "pairs": [
+    {
+     "vowel": "a",
+     "f0_mode": "120",
+     "f0_target": 120.0,
+     "f0_true_src": 412.32,
+     "real": {
+      "f0_hz": 120.48,
+      "dur_s": 0.43,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 120.48,
+      "dur_s": 0.43,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_120_a.wav",
+      "render_c3_120_a.wav"
+     ]
+    },
+    {
+     "vowel": "i",
+     "f0_mode": "120",
+     "f0_target": 120.0,
+     "f0_true_src": 391.43,
+     "real": {
+      "f0_hz": 120.48,
+      "dur_s": 0.472,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 120.48,
+      "dur_s": 0.472,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_120_i.wav",
+      "render_c3_120_i.wav"
+     ]
+    },
+    {
+     "vowel": "u",
+     "f0_mode": "120",
+     "f0_target": 120.0,
+     "f0_true_src": 386.94,
+     "real": {
+      "f0_hz": 119.44,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 120.48,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0087,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_120_u.wav",
+      "render_c3_120_u.wav"
+     ]
+    },
+    {
+     "vowel": "e",
+     "f0_mode": "120",
+     "f0_target": 120.0,
+     "f0_true_src": 348.73,
+     "real": {
+      "f0_hz": 119.78,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 120.48,
+      "dur_s": 0.3,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0058,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_120_e.wav",
+      "render_c3_120_e.wav"
+     ]
+    },
+    {
+     "vowel": "o",
+     "f0_mode": "120",
+     "f0_target": 120.0,
+     "f0_true_src": 234.09,
+     "real": {
+      "f0_hz": 119.78,
+      "dur_s": 0.3955,
+      "rms": 0.1
+     },
+     "render": {
+      "f0_hz": 120.48,
+      "dur_s": 0.3955,
+      "rms": 0.1
+     },
+     "f0_ratio_render_over_real": 1.0058,
+     "confounds": {
+      "f0_mismatch": false,
+      "duration_mismatch": false,
+      "intensity_mismatch": false
+     },
+     "matched_ok": true,
+     "files": [
+      "real_c3_120_o.wav",
+      "render_c3_120_o.wav"
+     ]
+    }
+   ],
+   "all_matched_ok": true,
+   "n_trials": 5
+  }
+ },
+ "hard_rule": "P0/P1/formants_meas/PCA-R/5-D/KLRenderer untouched",
+ "PASS": true
+}

@@ -1,0 +1,164 @@
+{
+ "gate": "G1-C C3 rebuilt packages — c3_re + c3_120 scoring",
+ "date": "2026-10-03T14:09:36Z",
+ "supersedes": "production_ready_385 from old c3/ (HPS octave INVALID_CONFOUNDED)",
+ "packages": [
+  {
+   "tag": "c3_re",
+   "answers_ts": "2026-10-03T14:05:52.155Z",
+   "matched_stimuli": true,
+   "rows": [
+    {
+     "i": 0,
+     "id": "c3_re_which_real_a",
+     "phoneme": "a",
+     "answer": "A",
+     "key": "B",
+     "result": "WRONG",
+     "validity": "VALID"
+    },
+    {
+     "i": 1,
+     "id": "c3_re_which_real_i",
+     "phoneme": "i",
+     "answer": "B",
+     "key": "A",
+     "result": "WRONG",
+     "validity": "VALID"
+    },
+    {
+     "i": 2,
+     "id": "c3_re_which_real_u",
+     "phoneme": "u",
+     "answer": "A",
+     "key": "B",
+     "result": "WRONG",
+     "validity": "VALID"
+    },
+    {
+     "i": 3,
+     "id": "c3_re_which_real_e",
+     "phoneme": "e",
+     "answer": "A",
+     "key": "A",
+     "result": "CORRECT",
+     "validity": "VALID"
+    },
+    {
+     "i": 4,
+     "id": "c3_re_which_real_o",
+     "phoneme": "o",
+     "answer": "A",
+     "key": "A",
+     "result": "CORRECT",
+     "validity": "VALID"
+    }
+   ],
+   "score": {
+    "ok": 2,
+    "n": 5,
+    "unsure": 0,
+    "rate": 0.4,
+    "bar": 0.8,
+    "validity": "VALID",
+    "PASS": false
+   },
+   "feeds": "production_ready_385"
+  },
+  {
+   "tag": "c3_120",
+   "answers_ts": "2026-10-03T14:06:57.371Z",
+   "matched_stimuli": true,
+   "rows": [
+    {
+     "i": 0,
+     "id": "c3_120_which_real_a",
+     "phoneme": "a",
+     "answer": "B",
+     "key": "B",
+     "result": "CORRECT",
+     "validity": "VALID"
+    },
+    {
+     "i": 1,
+     "id": "c3_120_which_real_i",
+     "phoneme": "i",
+     "answer": "B",
+     "key": "B",
+     "result": "CORRECT",
+     "validity": "VALID"
+    },
+    {
+     "i": 2,
+     "id": "c3_120_which_real_u",
+     "phoneme": "u",
+     "answer": "B",
+     "key": "A",
+     "result": "WRONG",
+     "validity": "VALID"
+    },
+    {
+     "i": 3,
+     "id": "c3_120_which_real_e",
+     "phoneme": "e",
+     "answer": "B",
+     "key": "B",
+     "result": "CORRECT",
+     "validity": "VALID"
+    },
+    {
+     "i": 4,
+     "id": "c3_120_which_real_o",
+     "phoneme": "o",
+     "answer": "B",
+     "key": "B",
+     "result": "CORRECT",
+     "validity": "VALID"
+    }
+   ],
+   "score": {
+    "ok": 4,
+    "n": 5,
+    "unsure": 0,
+    "rate": 0.8,
+    "bar": 0.8,
+    "validity": "VALID",
+    "PASS": true
+   },
+   "feeds": "production_ready_120"
+  }
+ ],
+ "production_gate": {
+  "formula": "identity >= 0.8 AND valid_real_render_discrimination >= 0.8",
+  "C1_identity_385": "PASS 6/6 (answers_2, unchanged)",
+  "C3_c3_re": {
+   "ok": 2,
+   "n": 5,
+   "unsure": 0,
+   "rate": 0.4,
+   "bar": 0.8,
+   "validity": "VALID",
+   "PASS": false
+  },
+  "C3_c3_120": {
+   "ok": 4,
+   "n": 5,
+   "unsure": 0,
+   "rate": 0.8,
+   "bar": 0.8,
+   "validity": "VALID",
+   "PASS": true
+  },
+  "production_ready_385": false,
+  "production_ready_120": true,
+  "G1C_385_120_closed": false,
+  "note": "Only pyin-matched c3_re/c3_120 may feed production. Old c3/ 4/5 is a response fact, not realism evidence."
+ },
+ "PASS": false,
+ "semantic_label": {
+  "which_real_family": "REALISM_TASK",
+  "authority": "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md",
+  "effective": "label-only; scores unchanged; new C3 from next version",
+  "labeled_at": "2026-10-03T15:16:10Z"
+ }
+}

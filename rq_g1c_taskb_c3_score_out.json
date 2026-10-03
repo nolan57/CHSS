@@ -1,0 +1,86 @@
+{
+ "gate": "G1-C Task B — C3 matched realism scoring",
+ "date": "2026-10-03T13:31:59Z",
+ "answers_ts": "2026-10-03T13:31:05.222Z",
+ "layer": "C3",
+ "matched_stimuli": true,
+ "rows": [
+  {
+   "i": 0,
+   "id": "c3_which_real_a",
+   "type": "C3_realism_matched",
+   "phoneme": "a",
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT",
+   "valid_for_realism_inference": true,
+   "validity": "VALID"
+  },
+  {
+   "i": 1,
+   "id": "c3_which_real_i",
+   "type": "C3_realism_matched",
+   "phoneme": "i",
+   "answer": "A",
+   "key": "B",
+   "result": "WRONG",
+   "valid_for_realism_inference": true,
+   "validity": "VALID"
+  },
+  {
+   "i": 2,
+   "id": "c3_which_real_u",
+   "type": "C3_realism_matched",
+   "phoneme": "u",
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT",
+   "valid_for_realism_inference": true,
+   "validity": "VALID"
+  },
+  {
+   "i": 3,
+   "id": "c3_which_real_e",
+   "type": "C3_realism_matched",
+   "phoneme": "e",
+   "answer": "A",
+   "key": "A",
+   "result": "CORRECT",
+   "valid_for_realism_inference": true,
+   "validity": "VALID"
+  },
+  {
+   "i": 4,
+   "id": "c3_which_real_o",
+   "type": "C3_realism_matched",
+   "phoneme": "o",
+   "answer": "B",
+   "key": "B",
+   "result": "CORRECT",
+   "valid_for_realism_inference": true,
+   "validity": "VALID"
+  }
+ ],
+ "scores": {
+  "valid_real_render_discrimination": {
+   "ok": 4,
+   "n": 5,
+   "unsure": 0,
+   "rate": 0.8,
+   "bar": 0.8,
+   "validity": "VALID"
+  }
+ },
+ "production_gate": {
+  "formula": "identity >= 0.8 AND valid_real_render_discrimination >= 0.8",
+  "C1_identity_385": "PASS (6/6, answers_2)",
+  "C3_valid_discrimination": {
+   "rate": 0.8,
+   "PASS": true,
+   "validity": "VALID"
+  },
+  "production_ready_385": true,
+  "note": "C3 only. Unmatched which_real is excluded from this metric."
+ },
+ "PASS": true
+}

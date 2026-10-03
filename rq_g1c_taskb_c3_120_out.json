@@ -1,0 +1,148 @@
+{
+ "gate": "G1-C Task B — C3 matched realism @120 Hz",
+ "date": "2026-10-03T13:41:24Z",
+ "layer": "C3",
+ "f0_hz": 120.0,
+ "regime": "low-F0 / multi-cue",
+ "match_policy": {
+  "f0": "both sides at 120 Hz (real via librosa pitch_shift)",
+  "duration": "both = real duration",
+  "intensity": "both RMS 0.1",
+  "sr": 44100,
+  "hard_rule": "no change to P0/P1/formants_meas/PCA-R/5-D/KLRenderer"
+ },
+ "pairs": [
+  {
+   "vowel": "a",
+   "f0_target_hz": 120.0,
+   "f0_real_src_hz": 205.77,
+   "duration_s": 0.43,
+   "n_samples": 18963,
+   "real": {
+    "f0_hz": 120.37,
+    "dur_s": 0.43,
+    "rms": 0.1,
+    "file": "real_c3_120_a.wav"
+   },
+   "render": {
+    "f0_hz": 119.72,
+    "dur_s": 0.43,
+    "rms": 0.1,
+    "file": "render_c3_120_a.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "i",
+   "f0_target_hz": 120.0,
+   "f0_real_src_hz": 196.07,
+   "duration_s": 0.472,
+   "n_samples": 20815,
+   "real": {
+    "f0_hz": 119.72,
+    "dur_s": 0.472,
+    "rms": 0.1,
+    "file": "real_c3_120_i.wav"
+   },
+   "render": {
+    "f0_hz": 119.72,
+    "dur_s": 0.472,
+    "rms": 0.1,
+    "file": "render_c3_120_i.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "u",
+   "f0_target_hz": 120.0,
+   "f0_real_src_hz": 196.07,
+   "duration_s": 0.3,
+   "n_samples": 13230,
+   "real": {
+    "f0_hz": 224.2,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "real_c3_120_u.wav"
+   },
+   "render": {
+    "f0_hz": 119.72,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "render_c3_120_u.wav"
+   },
+   "confounds": {
+    "f0_mismatch": true,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": false
+  },
+  {
+   "vowel": "e",
+   "f0_target_hz": 120.0,
+   "f0_real_src_hz": 173.32,
+   "duration_s": 0.3,
+   "n_samples": 13230,
+   "real": {
+    "f0_hz": 119.72,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "real_c3_120_e.wav"
+   },
+   "render": {
+    "f0_hz": 119.72,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "render_c3_120_e.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "o",
+   "f0_target_hz": 120.0,
+   "f0_real_src_hz": 117.18,
+   "duration_s": 0.3955,
+   "n_samples": 17443,
+   "real": {
+    "f0_hz": 119.72,
+    "dur_s": 0.3955,
+    "rms": 0.1,
+    "file": "real_c3_120_o.wav"
+   },
+   "render": {
+    "f0_hz": 119.72,
+    "dur_s": 0.3955,
+    "rms": 0.1,
+    "file": "render_c3_120_o.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  }
+ ],
+ "all_matched_ok": false,
+ "n_trials": 5,
+ "html": "rq_gt_pair/c3_120/g1c_c3_120.html",
+ "keys": "rq_gt_pair/c3_120/g1c_c3_120_keys.json",
+ "production_gate_role": "valid_real_render_discrimination_120",
+ "PASS": false,
+ "note": "Only remaining G1-C item after @385 close. If PASS → anchors 385/120 closed; if FAIL → low-F0 perceptual robustness only (do not reopen identity/geometry/renderer)."
+}

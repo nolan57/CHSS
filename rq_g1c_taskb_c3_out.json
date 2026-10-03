@@ -1,0 +1,140 @@
+{
+ "gate": "G1-C Task B — C3 matched realism stimuli",
+ "date": "2026-10-03T13:14:38Z",
+ "layer": "C3",
+ "match_policy": {
+  "f0": "render at measured real F0 (clipped 80–400 Hz)",
+  "duration": "render duration = real duration (center crop/pad)",
+  "intensity": "both RMS-normalized to 0.1",
+  "sr": 44100
+ },
+ "pairs": [
+  {
+   "vowel": "a",
+   "f0_target_hz": 205.77,
+   "duration_s": 0.43,
+   "n_samples": 18963,
+   "real": {
+    "f0_hz": 205.77,
+    "dur_s": 0.43,
+    "rms": 0.1,
+    "file": "real_c3_a.wav"
+   },
+   "render": {
+    "f0_hz": 205.77,
+    "dur_s": 0.43,
+    "rms": 0.1,
+    "file": "render_c3_a.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "i",
+   "f0_target_hz": 196.07,
+   "duration_s": 0.472,
+   "n_samples": 20815,
+   "real": {
+    "f0_hz": 196.07,
+    "dur_s": 0.472,
+    "rms": 0.1,
+    "file": "real_c3_i.wav"
+   },
+   "render": {
+    "f0_hz": 196.07,
+    "dur_s": 0.472,
+    "rms": 0.1,
+    "file": "render_c3_i.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "u",
+   "f0_target_hz": 196.07,
+   "duration_s": 0.3,
+   "n_samples": 13230,
+   "real": {
+    "f0_hz": 196.07,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "real_c3_u.wav"
+   },
+   "render": {
+    "f0_hz": 196.07,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "render_c3_u.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "e",
+   "f0_target_hz": 173.32,
+   "duration_s": 0.3,
+   "n_samples": 13230,
+   "real": {
+    "f0_hz": 173.32,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "real_c3_e.wav"
+   },
+   "render": {
+    "f0_hz": 173.32,
+    "dur_s": 0.3,
+    "rms": 0.1,
+    "file": "render_c3_e.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  },
+  {
+   "vowel": "o",
+   "f0_target_hz": 117.18,
+   "duration_s": 0.3955,
+   "n_samples": 17443,
+   "real": {
+    "f0_hz": 117.18,
+    "dur_s": 0.3955,
+    "rms": 0.1,
+    "file": "real_c3_o.wav"
+   },
+   "render": {
+    "f0_hz": 117.18,
+    "dur_s": 0.3955,
+    "rms": 0.1,
+    "file": "render_c3_o.wav"
+   },
+   "confounds": {
+    "f0_mismatch": false,
+    "duration_mismatch": false,
+    "intensity_mismatch": false
+   },
+   "matched_ok": true
+  }
+ ],
+ "all_matched_ok": true,
+ "n_trials": 5,
+ "html": "rq_gt_pair/c3/g1c_c3.html",
+ "keys": "rq_gt_pair/c3/g1c_c3_keys.json",
+ "production_gate_role": "valid_real_render_discrimination",
+ "PASS": true,
+ "note": "Unmatched which_real is INVALID_CONFOUNDED. Only this C3 package may feed production realism."
+}

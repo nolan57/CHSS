@@ -18,7 +18,7 @@ BASE = r"D:\Docs\SS\DSS_project"
 ssh = paramiko.SSHClient()
 ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 ssh.connect("connect.bjb2.seetacloud.com", port=16346, username="root",
-            password=os.environ.get("SS_BOX_PW", "6KYbgLGC/fMq"),
+            password=os.environ["SS_BOX_PW"],
             timeout=25, banner_timeout=40,
             look_for_keys=False, allow_agent=False)
 

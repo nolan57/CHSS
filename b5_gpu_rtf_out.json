@@ -1,0 +1,30 @@
+{
+ "gate": "B5 GPU L2 RTF (ONNX Runtime, 8-step Euler)",
+ "date": "2026-10-03T12:38:39Z",
+ "provider": "cuda",
+ "ort_version": "1.20.0",
+ "active_providers": [
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "device_note": "same graphs as ENG-AI-02 (ai_enc/ai_vel); product L2 path",
+ "N": 16000,
+ "duration_s": 1.0,
+ "steps": 8,
+ "walls_s": [
+  0.048538,
+  0.047331,
+  0.046376,
+  0.042223,
+  0.043431
+ ],
+ "best_wall_s": 0.042223,
+ "rtf": 0.042223,
+ "bar": 0.05,
+ "rel_err_dy_vs_torch_ref": 9.177772500014024e-06,
+ "rel_err_y_final_vs_torch_ref": 8.70609246508659e-06,
+ "a17_sha256_identical": true,
+ "sha256_16": "4ee0c9a6d9da651c",
+ "PASS": true,
+ "note": "GPU-oriented M6 bar B5 (RTF<=0.05). CPU C++ reference was 0.552 (kernel-bound)."
+}

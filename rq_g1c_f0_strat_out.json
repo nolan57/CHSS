@@ -1,0 +1,547 @@
+{
+ "gate": "G1-C F0-stratified realism diagnostic (build)",
+ "date": "2026-10-03T14:20:21Z",
+ "production_bars_unchanged": true,
+ "f0_grid": [
+  {
+   "f0": 120,
+   "band": "anchor_120"
+  },
+  {
+   "f0": 250,
+   "band": "B1"
+  },
+  {
+   "f0": 270,
+   "band": "B1"
+  },
+  {
+   "f0": 300,
+   "band": "B2"
+  },
+  {
+   "f0": 320,
+   "band": "B2"
+  },
+  {
+   "f0": 350,
+   "band": "B3"
+  },
+  {
+   "f0": 370,
+   "band": "B3"
+  },
+  {
+   "f0": 390,
+   "band": "B4"
+  },
+  {
+   "f0": 410,
+   "band": "B4"
+  }
+ ],
+ "n_pairs": 45,
+ "n_matched_ok": 45,
+ "pairs": [
+  {
+   "f0_target": 120,
+   "band": "anchor_120",
+   "vowel": "a",
+   "real_f0_pyin": 120.48,
+   "render_f0_pyin": 120.48,
+   "duration_s": 0.43,
+   "real_file": "real_120_a.wav",
+   "render_file": "render_120_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 120,
+   "band": "anchor_120",
+   "vowel": "i",
+   "real_f0_pyin": 120.48,
+   "render_f0_pyin": 120.48,
+   "duration_s": 0.472,
+   "real_file": "real_120_i.wav",
+   "render_file": "render_120_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 120,
+   "band": "anchor_120",
+   "vowel": "u",
+   "real_f0_pyin": 119.44,
+   "render_f0_pyin": 120.48,
+   "duration_s": 0.3,
+   "real_file": "real_120_u.wav",
+   "render_file": "render_120_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 120,
+   "band": "anchor_120",
+   "vowel": "e",
+   "real_f0_pyin": 119.78,
+   "render_f0_pyin": 120.48,
+   "duration_s": 0.3,
+   "real_file": "real_120_e.wav",
+   "render_file": "render_120_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 120,
+   "band": "anchor_120",
+   "vowel": "o",
+   "real_f0_pyin": 119.78,
+   "render_f0_pyin": 120.48,
+   "duration_s": 0.3955,
+   "real_file": "real_120_o.wav",
+   "render_file": "render_120_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 250,
+   "band": "B1",
+   "vowel": "a",
+   "real_f0_pyin": 250.9,
+   "render_f0_pyin": 250.17,
+   "duration_s": 0.43,
+   "real_file": "real_250_a.wav",
+   "render_file": "render_250_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 250,
+   "band": "B1",
+   "vowel": "i",
+   "real_f0_pyin": 249.45,
+   "render_f0_pyin": 250.9,
+   "duration_s": 0.472,
+   "real_file": "real_250_i.wav",
+   "render_file": "render_250_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 250,
+   "band": "B1",
+   "vowel": "u",
+   "real_f0_pyin": 248.73,
+   "render_f0_pyin": 250.9,
+   "duration_s": 0.3,
+   "real_file": "real_250_u.wav",
+   "render_file": "render_250_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 250,
+   "band": "B1",
+   "vowel": "e",
+   "real_f0_pyin": 249.45,
+   "render_f0_pyin": 250.9,
+   "duration_s": 0.3,
+   "real_file": "real_250_e.wav",
+   "render_file": "render_250_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 250,
+   "band": "B1",
+   "vowel": "o",
+   "real_f0_pyin": 249.45,
+   "render_f0_pyin": 250.9,
+   "duration_s": 0.3955,
+   "real_file": "real_250_o.wav",
+   "render_file": "render_250_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 270,
+   "band": "B1",
+   "vowel": "a",
+   "real_f0_pyin": 270.46,
+   "render_f0_pyin": 270.46,
+   "duration_s": 0.43,
+   "real_file": "real_270_a.wav",
+   "render_file": "render_270_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 270,
+   "band": "B1",
+   "vowel": "i",
+   "real_f0_pyin": 270.46,
+   "render_f0_pyin": 270.46,
+   "duration_s": 0.472,
+   "real_file": "real_270_i.wav",
+   "render_file": "render_270_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 270,
+   "band": "B1",
+   "vowel": "u",
+   "real_f0_pyin": 267.36,
+   "render_f0_pyin": 270.46,
+   "duration_s": 0.3,
+   "real_file": "real_270_u.wav",
+   "render_file": "render_270_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 270,
+   "band": "B1",
+   "vowel": "e",
+   "real_f0_pyin": 268.9,
+   "render_f0_pyin": 270.46,
+   "duration_s": 0.3,
+   "real_file": "real_270_e.wav",
+   "render_file": "render_270_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 270,
+   "band": "B1",
+   "vowel": "o",
+   "real_f0_pyin": 268.9,
+   "render_f0_pyin": 270.46,
+   "duration_s": 0.3955,
+   "real_file": "real_270_o.wav",
+   "render_file": "render_270_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 300,
+   "band": "B2",
+   "vowel": "a",
+   "real_f0_pyin": 300.1,
+   "render_f0_pyin": 300.1,
+   "duration_s": 0.43,
+   "real_file": "real_300_a.wav",
+   "render_file": "render_300_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 300,
+   "band": "B2",
+   "vowel": "i",
+   "real_f0_pyin": 300.1,
+   "render_f0_pyin": 300.1,
+   "duration_s": 0.472,
+   "real_file": "real_300_i.wav",
+   "render_file": "render_300_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 300,
+   "band": "B2",
+   "vowel": "u",
+   "real_f0_pyin": 298.37,
+   "render_f0_pyin": 300.1,
+   "duration_s": 0.3,
+   "real_file": "real_300_u.wav",
+   "render_file": "render_300_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 300,
+   "band": "B2",
+   "vowel": "e",
+   "real_f0_pyin": 298.37,
+   "render_f0_pyin": 300.1,
+   "duration_s": 0.3,
+   "real_file": "real_300_e.wav",
+   "render_file": "render_300_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 300,
+   "band": "B2",
+   "vowel": "o",
+   "real_f0_pyin": 298.37,
+   "render_f0_pyin": 300.1,
+   "duration_s": 0.3955,
+   "real_file": "real_300_o.wav",
+   "render_file": "render_300_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 320,
+   "band": "B2",
+   "vowel": "a",
+   "real_f0_pyin": 319.78,
+   "render_f0_pyin": 319.78,
+   "duration_s": 0.43,
+   "real_file": "real_320_a.wav",
+   "render_file": "render_320_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 320,
+   "band": "B2",
+   "vowel": "i",
+   "real_f0_pyin": 319.78,
+   "render_f0_pyin": 319.78,
+   "duration_s": 0.472,
+   "real_file": "real_320_i.wav",
+   "render_file": "render_320_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 320,
+   "band": "B2",
+   "vowel": "u",
+   "real_f0_pyin": 317.94,
+   "render_f0_pyin": 319.78,
+   "duration_s": 0.3,
+   "real_file": "real_320_u.wav",
+   "render_file": "render_320_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 320,
+   "band": "B2",
+   "vowel": "e",
+   "real_f0_pyin": 319.78,
+   "render_f0_pyin": 319.78,
+   "duration_s": 0.3,
+   "real_file": "real_320_e.wav",
+   "render_file": "render_320_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 320,
+   "band": "B2",
+   "vowel": "o",
+   "real_f0_pyin": 319.78,
+   "render_f0_pyin": 319.78,
+   "duration_s": 0.3955,
+   "real_file": "real_320_o.wav",
+   "render_file": "render_320_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 350,
+   "band": "B3",
+   "vowel": "a",
+   "real_f0_pyin": 350.75,
+   "render_f0_pyin": 350.75,
+   "duration_s": 0.43,
+   "real_file": "real_350_a.wav",
+   "render_file": "render_350_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 350,
+   "band": "B3",
+   "vowel": "i",
+   "real_f0_pyin": 350.75,
+   "render_f0_pyin": 350.75,
+   "duration_s": 0.472,
+   "real_file": "real_350_i.wav",
+   "render_file": "render_350_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 350,
+   "band": "B3",
+   "vowel": "u",
+   "real_f0_pyin": 346.72,
+   "render_f0_pyin": 350.75,
+   "duration_s": 0.3,
+   "real_file": "real_350_u.wav",
+   "render_file": "render_350_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 350,
+   "band": "B3",
+   "vowel": "e",
+   "real_f0_pyin": 348.73,
+   "render_f0_pyin": 350.75,
+   "duration_s": 0.3,
+   "real_file": "real_350_e.wav",
+   "render_file": "render_350_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 350,
+   "band": "B3",
+   "vowel": "o",
+   "real_f0_pyin": 348.73,
+   "render_f0_pyin": 350.75,
+   "duration_s": 0.3955,
+   "real_file": "real_350_o.wav",
+   "render_file": "render_350_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 370,
+   "band": "B3",
+   "vowel": "a",
+   "real_f0_pyin": 369.46,
+   "render_f0_pyin": 369.46,
+   "duration_s": 0.43,
+   "real_file": "real_370_a.wav",
+   "render_file": "render_370_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 370,
+   "band": "B3",
+   "vowel": "i",
+   "real_f0_pyin": 369.46,
+   "render_f0_pyin": 369.46,
+   "duration_s": 0.472,
+   "real_file": "real_370_i.wav",
+   "render_file": "render_370_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 370,
+   "band": "B3",
+   "vowel": "u",
+   "real_f0_pyin": 369.47,
+   "render_f0_pyin": 369.46,
+   "duration_s": 0.3,
+   "real_file": "real_370_u.wav",
+   "render_file": "render_370_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 370,
+   "band": "B3",
+   "vowel": "e",
+   "real_f0_pyin": 369.46,
+   "render_f0_pyin": 369.46,
+   "duration_s": 0.3,
+   "real_file": "real_370_e.wav",
+   "render_file": "render_370_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 370,
+   "band": "B3",
+   "vowel": "o",
+   "real_f0_pyin": 369.46,
+   "render_f0_pyin": 369.46,
+   "duration_s": 0.3955,
+   "real_file": "real_370_o.wav",
+   "render_file": "render_370_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 390,
+   "band": "B4",
+   "vowel": "a",
+   "real_f0_pyin": 391.43,
+   "render_f0_pyin": 389.18,
+   "duration_s": 0.43,
+   "real_file": "real_390_a.wav",
+   "render_file": "render_390_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 390,
+   "band": "B4",
+   "vowel": "i",
+   "real_f0_pyin": 391.43,
+   "render_f0_pyin": 391.43,
+   "duration_s": 0.472,
+   "real_file": "real_390_i.wav",
+   "render_file": "render_390_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 390,
+   "band": "B4",
+   "vowel": "u",
+   "real_f0_pyin": 389.18,
+   "render_f0_pyin": 391.43,
+   "duration_s": 0.3,
+   "real_file": "real_390_u.wav",
+   "render_file": "render_390_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 390,
+   "band": "B4",
+   "vowel": "e",
+   "real_f0_pyin": 389.18,
+   "render_f0_pyin": 391.43,
+   "duration_s": 0.3,
+   "real_file": "real_390_e.wav",
+   "render_file": "render_390_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 390,
+   "band": "B4",
+   "vowel": "o",
+   "real_f0_pyin": 389.18,
+   "render_f0_pyin": 389.18,
+   "duration_s": 0.3955,
+   "real_file": "real_390_o.wav",
+   "render_file": "render_390_o.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 410,
+   "band": "B4",
+   "vowel": "a",
+   "real_f0_pyin": 409.94,
+   "render_f0_pyin": 409.94,
+   "duration_s": 0.43,
+   "real_file": "real_410_a.wav",
+   "render_file": "render_410_a.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 410,
+   "band": "B4",
+   "vowel": "i",
+   "real_f0_pyin": 409.94,
+   "render_f0_pyin": 409.94,
+   "duration_s": 0.472,
+   "real_file": "real_410_i.wav",
+   "render_file": "render_410_i.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 410,
+   "band": "B4",
+   "vowel": "u",
+   "real_f0_pyin": 407.58,
+   "render_f0_pyin": 409.94,
+   "duration_s": 0.3,
+   "real_file": "real_410_u.wav",
+   "render_file": "render_410_u.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 410,
+   "band": "B4",
+   "vowel": "e",
+   "real_f0_pyin": 407.58,
+   "render_f0_pyin": 409.94,
+   "duration_s": 0.3,
+   "real_file": "real_410_e.wav",
+   "render_file": "render_410_e.wav",
+   "matched_ok": true
+  },
+  {
+   "f0_target": 410,
+   "band": "B4",
+   "vowel": "o",
+   "real_f0_pyin": 409.94,
+   "render_f0_pyin": 409.94,
+   "duration_s": 0.3955,
+   "real_file": "real_410_o.wav",
+   "render_file": "render_410_o.wav",
+   "matched_ok": true
+  }
+ ],
+ "html": "rq_gt_pair/c3_f0strat/g1c_f0strat.html",
+ "keys": "rq_gt_pair/c3_f0strat/g1c_f0strat_keys.json",
+ "design": "strict F0 A/B — same vowel/duration/RMS/pipeline; only F0 changes",
+ "PASS": true,
+ "note": "Diagnostic for F0-dependent realism regime. Does not alter G1-C freeze (c3_re 0.4 FAIL / c3_120 0.8 PASS)."
+}

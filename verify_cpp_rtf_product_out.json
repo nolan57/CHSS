@@ -1,0 +1,85 @@
+{
+ "gate": "Product C++ RTF acceptance bars (D-RTF)",
+ "date": "2026-10-03T12:39:23Z",
+ "bars": {
+  "B1_hard_fullchain_rtf": 1.0,
+  "B2_l3_only_rtf": 0.01,
+  "B3_v16_l3_rtf": 1.0,
+  "B4_frame_p95_us": 10000.0,
+  "B5_l2_gpu_oriented_rtf": 0.05,
+  "B6_python_ref_rtf": 20.0
+ },
+ "rows": [
+  {
+   "bar": "B1_hard_fullchain_rtf",
+   "limit": 1.0,
+   "measured": 0.668,
+   "build": "fast",
+   "source": "eng_voice_out.json",
+   "PASS": true
+  },
+  {
+   "bar": "B2_l3_only_rtf",
+   "limit": 0.01,
+   "measured": 0.003,
+   "build": "fast",
+   "source": "eng_voice_out.json (integration L3 split)",
+   "PASS": true
+  },
+  {
+   "bar": "B3_v16_l3_rtf",
+   "limit": 1.0,
+   "measured": 0.055191,
+   "source": "eng_sys03_out.json",
+   "PASS": true
+  },
+  {
+   "bar": "B4_frame_p95_us",
+   "limit": 10000.0,
+   "measured": 39.4,
+   "source": "eng_sys03_out.json",
+   "PASS": true
+  },
+  {
+   "bar": "B5_l2_gpu_oriented_rtf",
+   "limit": 0.05,
+   "measured": 0.042223,
+   "source": "b5_gpu_rtf_out.json",
+   "provider": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "status": "PASS",
+   "note": "GPU ORT CUDA EP, same ai_enc/ai_vel graphs as ENG-AI-02; 8-step Euler. CPU C++ reference was 0.552 (kernel-bound).",
+   "PASS": true,
+   "hard_fail": true
+  },
+  {
+   "bar": "B6_python_ref_rtf",
+   "limit": 20.0,
+   "measured": 8.537,
+   "glide_PASS": true,
+   "source": "verify_eng_f0_out.json",
+   "note": "Python offline reference only; not the C++ product bar.",
+   "PASS": true
+  }
+ ],
+ "hard_product_ok": true,
+ "D_RTF": "CLOSED_ALL_MET",
+ "claims": {
+  "single_voice_fullchain": "L2+L3 RTF <= 1.0 (System hard limit)",
+  "l3_physics": "L3-only RTF well under 0.01",
+  "multi_voice": "16-voice sequential L3 RTF << 1.0",
+  "l2_gpu_oriented": "GPU ORT CUDA EP 8-step Euler RTF <= 0.05",
+  "python_reference": "KL RTF(F0) grid + F0(t) glide PASS (offline)"
+ },
+ "sources": [
+  "eng_voice_out.json",
+  "eng_sys03_out.json",
+  "eng_ai02_out.json",
+  "b5_gpu_rtf_out.json",
+  "verify_eng_f0_out.json"
+ ],
+ "PASS": true,
+ "note": "Product RTF claim is C++ runtime. Python KL RTF ~8.5 is an offline reference (verify_eng_f0), not the product bar."
+}

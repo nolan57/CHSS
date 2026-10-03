@@ -1,0 +1,1036 @@
+{
+ "gate": "RQD v0 — renderer quality diagnostic (independent of P0/P1)",
+ "date": "2026-10-03T14:21:50Z",
+ "hypothesis": "c3_re FAIL is renderer realization (dull / low HF), not phoneme mispronunciation. Identity/architecture out of scope.",
+ "hard_rule": "do not modify formants_meas / AcousticState / P1 geometry / phoneme targets / C3 bars",
+ "items": [
+  "RQD-1 H(f) spectral envelope",
+  "RQD-2 F1/F2/F3 + BW/Q",
+  "RQD-3 HF tilt / centroid",
+  "RQD-4 lip radiation proxy",
+  "RQD-5 loudness-normalized band energy 0–8 kHz"
+ ],
+ "rows": [
+  {
+   "tag": "c3_re",
+   "vowel": "a",
+   "RQD1_envelope": {
+    "l1_db": 28.0,
+    "max_abs_db": 55.74
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 829.0,
+      "level_db": 52.87,
+      "bw_hz": 32.3,
+      "Q": 25.67
+     },
+     "render": {
+      "f_hz": 419.9,
+      "level_db": 50.48,
+      "bw_hz": 32.3,
+      "Q": 13.0
+     },
+     "delta_f_hz": -409.1,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 829.0,
+      "level_db": 52.87,
+      "bw_hz": 32.3,
+      "Q": 25.67
+     },
+     "render": {
+      "f_hz": 829.0,
+      "level_db": 48.22,
+      "bw_hz": 21.5,
+      "Q": 38.5
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 3305.3,
+      "level_db": 39.77,
+      "bw_hz": 43.1,
+      "Q": 76.75
+     },
+     "render": {
+      "f_hz": 2476.3,
+      "level_db": 30.75,
+      "bw_hz": 32.3,
+      "Q": 76.67
+     },
+     "delta_f_hz": -829.0,
+     "delta_bw_hz": -10.8
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 1133.0,
+    "centroid_render_hz": 326.5,
+    "delta_centroid_hz": -806.4,
+    "tilt_real_db_oct": -3.93,
+    "tilt_render_db_oct": -5.17,
+    "delta_tilt_db_oct": -1.25
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -11.41,
+    "slope_render_db_oct": -4.45,
+    "delta_db_oct": 6.96
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 42.49,
+     "render_db": 46.06,
+     "delta_db": 3.57
+    },
+    "mid_1_3k": {
+     "real_db": 39.43,
+     "render_db": 25.33,
+     "delta_db": -14.09
+    },
+    "high_3_5k": {
+     "real_db": 27.52,
+     "render_db": 2.08,
+     "delta_db": -25.44
+    },
+    "air_5_8k": {
+     "real_db": 9.86,
+     "render_db": -0.88,
+     "delta_db": -10.74
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 23.65,
+    "render_db": 0.55,
+    "delta_db": -23.1
+   }
+  },
+  {
+   "tag": "c3_re",
+   "vowel": "i",
+   "RQD1_envelope": {
+    "l1_db": 30.88,
+    "max_abs_db": 51.84
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 387.6,
+      "level_db": 54.35,
+      "bw_hz": 32.3,
+      "Q": 12.0
+     },
+     "render": {
+      "f_hz": 398.4,
+      "level_db": 52.28,
+      "bw_hz": 32.3,
+      "Q": 12.33
+     },
+     "delta_f_hz": 10.8,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 1571.9,
+      "level_db": 49.06,
+      "bw_hz": 32.3,
+      "Q": 48.67
+     },
+     "render": {
+      "f_hz": 1571.9,
+      "level_db": 34.4,
+      "bw_hz": 21.5,
+      "Q": 73.0
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2756.2,
+      "level_db": 35.73,
+      "bw_hz": 43.1,
+      "Q": 64.0
+     },
+     "render": {
+      "f_hz": 2357.9,
+      "level_db": 14.37,
+      "bw_hz": 32.3,
+      "Q": 73.0
+     },
+     "delta_f_hz": -398.3,
+     "delta_bw_hz": -10.8
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 708.9,
+    "centroid_render_hz": 248.5,
+    "delta_centroid_hz": -460.4,
+    "tilt_real_db_oct": -3.71,
+    "tilt_render_db_oct": -4.13,
+    "delta_tilt_db_oct": -0.42
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -3.93,
+    "slope_render_db_oct": -3.37,
+    "delta_db_oct": 0.56
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 44.63,
+     "render_db": 46.09,
+     "delta_db": 1.46
+    },
+    "mid_1_3k": {
+     "real_db": 35.51,
+     "render_db": 23.45,
+     "delta_db": -12.06
+    },
+    "high_3_5k": {
+     "real_db": 18.58,
+     "render_db": 8.8,
+     "delta_db": -9.78
+    },
+    "air_5_8k": {
+     "real_db": 15.78,
+     "render_db": -7.51,
+     "delta_db": -23.3
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 17.13,
+    "render_db": 4.97,
+    "delta_db": -12.15
+   }
+  },
+  {
+   "tag": "c3_re",
+   "vowel": "u",
+   "RQD1_envelope": {
+    "l1_db": 27.23,
+    "max_abs_db": 61.7
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 387.6,
+      "level_db": 56.53,
+      "bw_hz": 43.1,
+      "Q": 9.0
+     },
+     "render": {
+      "f_hz": 387.6,
+      "level_db": 48.32,
+      "bw_hz": 32.3,
+      "Q": 12.0
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": -10.8
+    },
+    "F2": {
+     "real": {
+      "f_hz": 1173.6,
+      "level_db": 49.85,
+      "bw_hz": 43.1,
+      "Q": 27.25
+     },
+     "render": {
+      "f_hz": 1162.8,
+      "level_db": 30.59,
+      "bw_hz": 32.3,
+      "Q": 36.0
+     },
+     "delta_f_hz": -10.8,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2357.9,
+      "level_db": 13.4,
+      "bw_hz": 43.1,
+      "Q": 54.75
+     },
+     "render": {
+      "f_hz": 3488.4,
+      "level_db": 22.31,
+      "bw_hz": 21.5,
+      "Q": 162.0
+     },
+     "delta_f_hz": 1130.5,
+     "delta_bw_hz": -21.6
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 643.5,
+    "centroid_render_hz": 241.8,
+    "delta_centroid_hz": -401.7,
+    "tilt_real_db_oct": -7.99,
+    "tilt_render_db_oct": -4.93,
+    "delta_tilt_db_oct": 3.06
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -2.06,
+    "slope_render_db_oct": -4.11,
+    "delta_db_oct": -2.05
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.25,
+     "render_db": 46.1,
+     "delta_db": 0.86
+    },
+    "mid_1_3k": {
+     "real_db": 35.45,
+     "render_db": 20.14,
+     "delta_db": -15.32
+    },
+    "high_3_5k": {
+     "real_db": 23.82,
+     "render_db": 9.93,
+     "delta_db": -13.89
+    },
+    "air_5_8k": {
+     "real_db": 10.19,
+     "render_db": -5.5,
+     "delta_db": -15.68
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 20.12,
+    "render_db": 6.13,
+    "delta_db": -13.98
+   }
+  },
+  {
+   "tag": "c3_re",
+   "vowel": "e",
+   "RQD1_envelope": {
+    "l1_db": 28.9,
+    "max_abs_db": 56.25
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 355.3,
+      "level_db": 55.46,
+      "bw_hz": 32.3,
+      "Q": 11.0
+     },
+     "render": {
+      "f_hz": 355.3,
+      "level_db": 49.89,
+      "bw_hz": 21.5,
+      "Q": 16.5
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": -10.8
+    },
+    "F2": {
+     "real": {
+      "f_hz": 1744.2,
+      "level_db": 46.31,
+      "bw_hz": 53.8,
+      "Q": 32.4
+     },
+     "render": {
+      "f_hz": 1055.1,
+      "level_db": 29.97,
+      "bw_hz": 32.3,
+      "Q": 32.67
+     },
+     "delta_f_hz": -689.1,
+     "delta_bw_hz": -21.5
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2088.7,
+      "level_db": 36.31,
+      "bw_hz": 53.8,
+      "Q": 38.8
+     },
+     "render": {
+      "f_hz": 3488.4,
+      "level_db": 14.59,
+      "bw_hz": 10.8,
+      "Q": 324.0
+     },
+     "delta_f_hz": 1399.7,
+     "delta_bw_hz": -43.0
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 599.4,
+    "centroid_render_hz": 295.4,
+    "delta_centroid_hz": -303.9,
+    "tilt_real_db_oct": -2.14,
+    "tilt_render_db_oct": -6.17,
+    "delta_tilt_db_oct": -4.03
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -7.84,
+    "slope_render_db_oct": -4.86,
+    "delta_db_oct": 2.98
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.12,
+     "render_db": 46.08,
+     "delta_db": 0.97
+    },
+    "mid_1_3k": {
+     "real_db": 33.64,
+     "render_db": 20.2,
+     "delta_db": -13.43
+    },
+    "high_3_5k": {
+     "real_db": 21.04,
+     "render_db": 4.9,
+     "delta_db": -16.14
+    },
+    "air_5_8k": {
+     "real_db": 12.66,
+     "render_db": -8.22,
+     "delta_db": -20.88
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 17.92,
+    "render_db": 1.23,
+    "delta_db": -16.69
+   }
+  },
+  {
+   "tag": "c3_re",
+   "vowel": "o",
+   "RQD1_envelope": {
+    "l1_db": 19.62,
+    "max_abs_db": 47.88
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 473.7,
+      "level_db": 51.9,
+      "bw_hz": 21.5,
+      "Q": 22.0
+     },
+     "render": {
+      "f_hz": 236.9,
+      "level_db": 47.96,
+      "bw_hz": 32.3,
+      "Q": 7.33
+     },
+     "delta_f_hz": -236.8,
+     "delta_bw_hz": 10.8
+    },
+    "F2": {
+     "real": {
+      "f_hz": 936.7,
+      "level_db": 48.84,
+      "bw_hz": 32.3,
+      "Q": 29.0
+     },
+     "render": {
+      "f_hz": 1410.4,
+      "level_db": 30.98,
+      "bw_hz": 21.5,
+      "Q": 65.5
+     },
+     "delta_f_hz": 473.7,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 3036.2,
+      "level_db": 32.18,
+      "bw_hz": 32.3,
+      "Q": 94.0
+     },
+     "render": {
+      "f_hz": 2573.2,
+      "level_db": 13.2,
+      "bw_hz": 32.3,
+      "Q": 79.67
+     },
+     "delta_f_hz": -463.0,
+     "delta_bw_hz": 0.0
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 675.6,
+    "centroid_render_hz": 173.8,
+    "delta_centroid_hz": -501.8,
+    "tilt_real_db_oct": -4.41,
+    "tilt_render_db_oct": -6.14,
+    "delta_tilt_db_oct": -1.74
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": 2.25,
+    "slope_render_db_oct": -4.24,
+    "delta_db_oct": -6.5
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.25,
+     "render_db": 46.42,
+     "delta_db": 1.17
+    },
+    "mid_1_3k": {
+     "real_db": 23.95,
+     "render_db": 18.84,
+     "delta_db": -5.12
+    },
+    "high_3_5k": {
+     "real_db": 23.2,
+     "render_db": 1.35,
+     "delta_db": -21.84
+    },
+    "air_5_8k": {
+     "real_db": 14.82,
+     "render_db": -9.58,
+     "delta_db": -24.4
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 20.07,
+    "render_db": -2.13,
+    "delta_db": -22.2
+   }
+  },
+  {
+   "tag": "c3_120",
+   "vowel": "a",
+   "RQD1_envelope": {
+    "l1_db": 16.03,
+    "max_abs_db": 44.42
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 366.1,
+      "level_db": 51.9,
+      "bw_hz": 32.3,
+      "Q": 11.33
+     },
+     "render": {
+      "f_hz": 247.6,
+      "level_db": 40.8,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "delta_f_hz": -118.5,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 969.0,
+      "level_db": 38.08,
+      "bw_hz": 32.3,
+      "Q": 30.0
+     },
+     "render": {
+      "f_hz": 1571.9,
+      "level_db": 15.2,
+      "bw_hz": 32.3,
+      "Q": 48.67
+     },
+     "delta_f_hz": 602.9,
+     "delta_bw_hz": 0.0
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2293.3,
+      "level_db": 20.37,
+      "bw_hz": 43.1,
+      "Q": 53.25
+     },
+     "render": {
+      "f_hz": 2519.4,
+      "level_db": 8.47,
+      "bw_hz": 43.1,
+      "Q": 58.5
+     },
+     "delta_f_hz": 226.1,
+     "delta_bw_hz": 0.0
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 318.7,
+    "centroid_render_hz": 38.1,
+    "delta_centroid_hz": -280.7,
+    "tilt_real_db_oct": -11.86,
+    "tilt_render_db_oct": -5.62,
+    "delta_tilt_db_oct": 6.23
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -16.07,
+    "slope_render_db_oct": -5.05,
+    "delta_db_oct": 11.01
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.71,
+     "render_db": 46.86,
+     "delta_db": 1.15
+    },
+    "mid_1_3k": {
+     "real_db": 20.34,
+     "render_db": 7.24,
+     "delta_db": -13.11
+    },
+    "high_3_5k": {
+     "real_db": -6.48,
+     "render_db": -5.78,
+     "delta_db": 0.7
+    },
+    "air_5_8k": {
+     "real_db": -20.83,
+     "render_db": -11.82,
+     "delta_db": 9.01
+    }
+   },
+   "HF_3_8k": {
+    "real_db": -10.22,
+    "render_db": -8.38,
+    "delta_db": 1.85
+   }
+  },
+  {
+   "tag": "c3_120",
+   "vowel": "i",
+   "RQD1_envelope": {
+    "l1_db": 19.07,
+    "max_abs_db": 40.73
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 247.6,
+      "level_db": 47.36,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "render": {
+      "f_hz": 247.6,
+      "level_db": 41.28,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 850.6,
+      "level_db": 34.84,
+      "bw_hz": 32.3,
+      "Q": 26.33
+     },
+     "render": {
+      "f_hz": 1571.9,
+      "level_db": 15.02,
+      "bw_hz": 32.3,
+      "Q": 48.67
+     },
+     "delta_f_hz": 721.3,
+     "delta_bw_hz": 0.0
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2530.2,
+      "level_db": 23.36,
+      "bw_hz": 43.1,
+      "Q": 58.75
+     },
+     "render": {
+      "f_hz": 3477.6,
+      "level_db": 4.83,
+      "bw_hz": 10.8,
+      "Q": 323.0
+     },
+     "delta_f_hz": 947.4,
+     "delta_bw_hz": -32.3
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 201.0,
+    "centroid_render_hz": 39.1,
+    "delta_centroid_hz": -161.8,
+    "tilt_real_db_oct": -6.42,
+    "tilt_render_db_oct": -4.48,
+    "delta_tilt_db_oct": 1.94
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -16.7,
+    "slope_render_db_oct": -3.79,
+    "delta_db_oct": 12.91
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.74,
+     "render_db": 46.84,
+     "delta_db": 1.09
+    },
+    "mid_1_3k": {
+     "real_db": 19.7,
+     "render_db": 5.05,
+     "delta_db": -14.65
+    },
+    "high_3_5k": {
+     "real_db": 8.8,
+     "render_db": -6.75,
+     "delta_db": -15.55
+    },
+    "air_5_8k": {
+     "real_db": -22.21,
+     "render_db": -13.74,
+     "delta_db": 8.47
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 4.83,
+    "render_db": -9.59,
+    "delta_db": -14.42
+   }
+  },
+  {
+   "tag": "c3_120",
+   "vowel": "u",
+   "RQD1_envelope": {
+    "l1_db": 19.45,
+    "max_abs_db": 43.28
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 366.1,
+      "level_db": 50.13,
+      "bw_hz": 32.3,
+      "Q": 11.33
+     },
+     "render": {
+      "f_hz": 247.6,
+      "level_db": 41.38,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "delta_f_hz": -118.5,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 1464.3,
+      "level_db": 37.71,
+      "bw_hz": 43.1,
+      "Q": 34.0
+     },
+     "render": {
+      "f_hz": 1442.7,
+      "level_db": 17.5,
+      "bw_hz": 32.3,
+      "Q": 44.67
+     },
+     "delta_f_hz": -21.6,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 3068.5,
+      "level_db": 21.48,
+      "bw_hz": 64.6,
+      "Q": 47.5
+     },
+     "render": {
+      "f_hz": 2637.8,
+      "level_db": 6.09,
+      "bw_hz": 32.3,
+      "Q": 81.67
+     },
+     "delta_f_hz": -430.7,
+     "delta_bw_hz": -32.3
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 224.4,
+    "centroid_render_hz": 39.5,
+    "delta_centroid_hz": -184.9,
+    "tilt_real_db_oct": -5.21,
+    "tilt_render_db_oct": -5.64,
+    "delta_tilt_db_oct": -0.43
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -10.0,
+    "slope_render_db_oct": -3.97,
+    "delta_db_oct": 6.02
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.21,
+     "render_db": 46.86,
+     "delta_db": 1.64
+    },
+    "mid_1_3k": {
+     "real_db": 24.8,
+     "render_db": 6.67,
+     "delta_db": -18.13
+    },
+    "high_3_5k": {
+     "real_db": 9.84,
+     "render_db": -8.06,
+     "delta_db": -17.91
+    },
+    "air_5_8k": {
+     "real_db": -8.06,
+     "render_db": -14.62,
+     "delta_db": -6.56
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 5.97,
+    "render_db": -10.8,
+    "delta_db": -16.77
+   }
+  },
+  {
+   "tag": "c3_120",
+   "vowel": "e",
+   "RQD1_envelope": {
+    "l1_db": 18.7,
+    "max_abs_db": 39.27
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 247.6,
+      "level_db": 45.58,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "render": {
+      "f_hz": 247.6,
+      "level_db": 41.07,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 958.2,
+      "level_db": 32.25,
+      "bw_hz": 43.1,
+      "Q": 22.25
+     },
+     "render": {
+      "f_hz": 1442.7,
+      "level_db": 12.26,
+      "bw_hz": 32.3,
+      "Q": 44.67
+     },
+     "delta_f_hz": 484.5,
+     "delta_bw_hz": -10.8
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2874.7,
+      "level_db": 22.18,
+      "bw_hz": 43.1,
+      "Q": 66.75
+     },
+     "render": {
+      "f_hz": 2530.2,
+      "level_db": 5.07,
+      "bw_hz": 43.1,
+      "Q": 58.75
+     },
+     "delta_f_hz": -344.5,
+     "delta_bw_hz": 0.0
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 170.4,
+    "centroid_render_hz": 40.2,
+    "delta_centroid_hz": -130.2,
+    "tilt_real_db_oct": -6.29,
+    "tilt_render_db_oct": -5.43,
+    "delta_tilt_db_oct": 0.86
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -10.5,
+    "slope_render_db_oct": -4.18,
+    "delta_db_oct": 6.32
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.91,
+     "render_db": 46.86,
+     "delta_db": 0.96
+    },
+    "mid_1_3k": {
+     "real_db": 20.67,
+     "render_db": 4.8,
+     "delta_db": -15.87
+    },
+    "high_3_5k": {
+     "real_db": 7.67,
+     "render_db": -6.34,
+     "delta_db": -14.01
+    },
+    "air_5_8k": {
+     "real_db": -6.64,
+     "render_db": -12.78,
+     "delta_db": -6.14
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 3.93,
+    "render_db": -9.04,
+    "delta_db": -12.97
+   }
+  },
+  {
+   "tag": "c3_120",
+   "vowel": "o",
+   "RQD1_envelope": {
+    "l1_db": 14.54,
+    "max_abs_db": 46.28
+   },
+   "RQD2_formants": {
+    "F1": {
+     "real": {
+      "f_hz": 247.6,
+      "level_db": 51.05,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "render": {
+      "f_hz": 247.6,
+      "level_db": 40.94,
+      "bw_hz": 32.3,
+      "Q": 7.67
+     },
+     "delta_f_hz": 0.0,
+     "delta_bw_hz": 0.0
+    },
+    "F2": {
+     "real": {
+      "f_hz": 1561.2,
+      "level_db": 31.47,
+      "bw_hz": 32.3,
+      "Q": 48.33
+     },
+     "render": {
+      "f_hz": 1442.7,
+      "level_db": 20.59,
+      "bw_hz": 32.3,
+      "Q": 44.67
+     },
+     "delta_f_hz": -118.5,
+     "delta_bw_hz": 0.0
+    },
+    "F3": {
+     "real": {
+      "f_hz": 2034.9,
+      "level_db": 29.41,
+      "bw_hz": 32.3,
+      "Q": 63.0
+     },
+     "render": {
+      "f_hz": 3477.6,
+      "level_db": 4.68,
+      "bw_hz": 43.1,
+      "Q": 80.75
+     },
+     "delta_f_hz": 1442.7,
+     "delta_bw_hz": 10.8
+    }
+   },
+   "RQD3_tilt_centroid": {
+    "centroid_real_hz": 343.7,
+    "centroid_render_hz": 38.7,
+    "delta_centroid_hz": -305.0,
+    "tilt_real_db_oct": -2.33,
+    "tilt_render_db_oct": -6.09,
+    "delta_tilt_db_oct": -3.77
+   },
+   "RQD4_radiation_proxy": {
+    "slope_real_db_oct": -2.97,
+    "slope_render_db_oct": -4.71,
+    "delta_db_oct": -1.74
+   },
+   "RQD5_band_energy": {
+    "low_0_1k": {
+     "real_db": 45.35,
+     "render_db": 46.85,
+     "delta_db": 1.5
+    },
+    "mid_1_3k": {
+     "real_db": 23.71,
+     "render_db": 9.69,
+     "delta_db": -14.02
+    },
+    "high_3_5k": {
+     "real_db": 10.72,
+     "render_db": -6.77,
+     "delta_db": -17.49
+    },
+    "air_5_8k": {
+     "real_db": 0.68,
+     "render_db": -12.71,
+     "delta_db": -13.39
+    }
+   },
+   "HF_3_8k": {
+    "real_db": 7.34,
+    "render_db": -9.34,
+    "delta_db": -16.69
+   }
+  }
+ ],
+ "aggregate": {
+  "c3_re": {
+   "mean_env_l1_db": 26.93,
+   "mean_delta_centroid_hz": -494.84,
+   "mean_delta_tilt_db_oct": -0.88,
+   "mean_HF_3_8k_delta_db": -17.62,
+   "mean_delta_F1_hz": -127.02,
+   "mean_delta_F2_hz": -45.24,
+   "mean_delta_F3_hz": 167.98,
+   "mean_rad_delta_db_oct": 0.39
+  },
+  "c3_120": {
+   "mean_env_l1_db": 17.56,
+   "mean_delta_centroid_hz": -212.52,
+   "mean_delta_tilt_db_oct": 0.97,
+   "mean_HF_3_8k_delta_db": -11.8,
+   "mean_delta_F1_hz": -47.4,
+   "mean_delta_F2_hz": 333.72,
+   "mean_delta_F3_hz": 368.2,
+   "mean_rad_delta_db_oct": 6.9
+  }
+ },
+ "candidates_dark_render": [
+  "c3_re/a HF -23.1 dB",
+  "c3_re/i HF -12.15 dB",
+  "c3_re/u HF -13.98 dB",
+  "c3_re/e HF -16.69 dB",
+  "c3_re/o HF -22.2 dB",
+  "c3_120/i HF -14.42 dB",
+  "c3_120/u HF -16.77 dB",
+  "c3_120/e HF -12.97 dB",
+  "c3_120/o HF -16.69 dB"
+ ],
+ "verdict_template": "If F1–F3 ~aligned and HF_3_8k_delta << 0 → renderer spectral realization too dark (not identity FAIL).",
+ "G1C_freeze_unchanged": {
+  "c3_120": "PASS 0.8",
+  "c3_re_natural": "FAIL 0.4",
+  "overall": "OPEN",
+  "architecture": "CLOSED"
+ },
+ "PASS": true
+}

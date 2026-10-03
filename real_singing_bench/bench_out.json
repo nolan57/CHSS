@@ -1,0 +1,379 @@
+{
+ "gate": "Real-Singing Benchmark v0 (SING-1→SING-2 baseline)",
+ "date": "2026-10-03T14:57:51Z",
+ "role": "baseline evaluation — NOT production gate",
+ "principle": "Real singing REFERENCE → DSS representation/realization consistency; NOT gold-waveform sample match",
+ "forbidden": "do not inject real harmonic peaks into AcousticState",
+ "n_clips": 7,
+ "clips": [
+  {
+   "id": "rs_00_e",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_克卜勒\\0_克卜勒_40.wav",
+   "lyric": "给你",
+   "lab": [
+    "g",
+    "ei",
+    "n",
+    "i"
+   ],
+   "vowels_mapped": [
+    "e",
+    "i"
+   ],
+   "real_dur_s": 4.83,
+   "dss_dur_s": 4.83,
+   "RS_C1_F0_corr": 0.832,
+   "RS_C1_F0_median_cents": 0.0,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 2,
+   "RS_C3_vowel_count_dss": 2,
+   "RS_C4_AcousticState": {
+    "vowel": "e",
+    "F1": 606.0,
+    "F2": 1516.0,
+    "identity_sha16": "77be6de3feea01fa",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.338,
+   "buf_sha16": "084e736de5eddc44"
+  },
+  {
+   "id": "rs_01_o",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_克卜勒\\0_克卜勒_3.wav",
+   "lyric": "投射给你",
+   "lab": [
+    "t",
+    "ou",
+    "sh",
+    "e",
+    "g",
+    "ei",
+    "n",
+    "i"
+   ],
+   "vowels_mapped": [
+    "o",
+    "e",
+    "e",
+    "i"
+   ],
+   "real_dur_s": 2.74,
+   "dss_dur_s": 2.74,
+   "RS_C1_F0_corr": 0.828,
+   "RS_C1_F0_median_cents": 0.0,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 4,
+   "RS_C3_vowel_count_dss": 4,
+   "RS_C4_AcousticState": {
+    "vowel": "o",
+    "F1": 638.0,
+    "F2": 1442.0,
+    "identity_sha16": "2f5cc4c0f4a7e687",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.7,
+   "buf_sha16": "011838359924d5a9"
+  },
+  {
+   "id": "rs_02_e",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_克卜勒\\0_克卜勒_35.wav",
+   "lyric": "更迭的人海里",
+   "lab": [
+    "g",
+    "eng",
+    "d",
+    "ie",
+    "d",
+    "e",
+    "r",
+    "en",
+    "h",
+    "ai",
+    "l",
+    "i"
+   ],
+   "vowels_mapped": [
+    "e",
+    "i",
+    "e",
+    "e",
+    "a",
+    "i"
+   ],
+   "real_dur_s": 2.345,
+   "dss_dur_s": 2.345,
+   "RS_C1_F0_corr": 0.816,
+   "RS_C1_F0_median_cents": 0.0,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 6,
+   "RS_C3_vowel_count_dss": 6,
+   "RS_C4_AcousticState": {
+    "vowel": "e",
+    "F1": 606.0,
+    "F2": 1516.0,
+    "identity_sha16": "77be6de3feea01fa",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.283,
+   "buf_sha16": "cb5458dea12fec7a"
+  },
+  {
+   "id": "rs_03_i",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_克卜勒\\0_克卜勒_41.wav",
+   "lyric": "一闪一闪亮晶晶",
+   "lab": [
+    "i",
+    "sh",
+    "an",
+    "i",
+    "sh",
+    "an",
+    "l",
+    "iang",
+    "j",
+    "ing",
+    "j",
+    "ing"
+   ],
+   "vowels_mapped": [
+    "i",
+    "a",
+    "i",
+    "a",
+    "i",
+    "i",
+    "i"
+   ],
+   "real_dur_s": 3.762,
+   "dss_dur_s": 3.762,
+   "RS_C1_F0_corr": 0.729,
+   "RS_C1_F0_median_cents": 0.0,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 7,
+   "RS_C3_vowel_count_dss": 7,
+   "RS_C4_AcousticState": {
+    "vowel": "i",
+    "F1": 562.0,
+    "F2": 1558.0,
+    "identity_sha16": "cf3e3cfba5f1fadc",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.399,
+   "buf_sha16": "836aedffbbd0cd3a"
+  },
+  {
+   "id": "rs_04_u",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_克卜勒\\0_克卜勒_16.wav",
+   "lyric": "挂在天上放光明",
+   "lab": [
+    "g",
+    "ua",
+    "z",
+    "ai",
+    "t",
+    "ian",
+    "sh",
+    "ang",
+    "f",
+    "ang",
+    "g",
+    "uang",
+    "m",
+    "ing"
+   ],
+   "vowels_mapped": [
+    "u",
+    "a",
+    "i",
+    "a",
+    "a",
+    "u",
+    "i"
+   ],
+   "real_dur_s": 3.785,
+   "dss_dur_s": 3.785,
+   "RS_C1_F0_corr": 0.799,
+   "RS_C1_F0_median_cents": 0.0,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 7,
+   "RS_C3_vowel_count_dss": 7,
+   "RS_C4_AcousticState": {
+    "vowel": "u",
+    "F1": 554.0,
+    "F2": 1422.0,
+    "identity_sha16": "d6c10da5194c1700",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.539,
+   "buf_sha16": "bbfe1244d666b5cd"
+  },
+  {
+   "id": "rs_05_u",
+   "source": "data_pipeline\\opensinger_extracted\\OpenSinger\\WomanRaw\\0_光年之外\\0_光年之外_1.wav",
+   "lyric": "如何瞬间冻结时间",
+   "lab": [
+    "r",
+    "u",
+    "h",
+    "e",
+    "sh",
+    "uen",
+    "j",
+    "ian",
+    "d",
+    "ong",
+    "j",
+    "ie",
+    "sh",
+    "i",
+    "j",
+    "ian"
+   ],
+   "vowels_mapped": [
+    "u",
+    "e",
+    "u",
+    "i",
+    "o",
+    "i",
+    "i",
+    "i"
+   ],
+   "real_dur_s": 5.248,
+   "dss_dur_s": 5.0,
+   "RS_C1_F0_corr": 0.345,
+   "RS_C1_F0_median_cents": 178.8,
+   "RS_C2_dur_ratio": 1.05,
+   "RS_C3_vowel_count_real": 8,
+   "RS_C3_vowel_count_dss": 8,
+   "RS_C4_AcousticState": {
+    "vowel": "u",
+    "F1": 554.0,
+    "F2": 1422.0,
+    "identity_sha16": "d6c10da5194c1700",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.451,
+   "buf_sha16": "8220916060ac64c3"
+  },
+  {
+   "id": "rs_06_i",
+   "source": "D:\\Docs\\output\\prompt\\1988-2-04_000.wav",
+   "lyric": "沉 寂 午 夜 沉 默 自 閉 空 想 似 無 謂 離 別 你 後",
+   "lab": [
+    "SP",
+    "tsʰ",
+    "ɐ",
+    "m",
+    "ts",
+    "ɪ",
+    "k",
+    "ŋ",
+    "j",
+    "ɛ:",
+    "SP",
+    "tsʰ",
+    "ɐ",
+    "m",
+    "m",
+    "ɐ",
+    "k",
+    "ts",
+    "i:",
+    "p",
+    "ɐi",
+    "AP",
+    "h",
+    "ʊ",
+    "ŋ",
+    "s",
+    "œ:",
+    "ŋ",
+    "tsʰ",
+    "i:",
+    "m",
+    "ou",
+    "w",
+    "ɐi",
+    "SP",
+    "l",
+    "ei",
+    "p",
+    "i:",
+    "t",
+    "n",
+    "ei",
+    "h",
+    "ɐu",
+    "AP",
+    "SP"
+   ],
+   "vowels_mapped": [
+    "i",
+    "e",
+    "a",
+    "a",
+    "i",
+    "a",
+    "u",
+    "e",
+    "i",
+    "o",
+    "a",
+    "e",
+    "i",
+    "e",
+    "a"
+   ],
+   "real_dur_s": 12.469,
+   "dss_dur_s": 12.469,
+   "RS_C1_F0_corr": -0.189,
+   "RS_C1_F0_median_cents": 448.6,
+   "RS_C2_dur_ratio": 1.0,
+   "RS_C3_vowel_count_real": 15,
+   "RS_C3_vowel_count_dss": 15,
+   "RS_C4_AcousticState": {
+    "vowel": "i",
+    "F1": 562.0,
+    "F2": 1558.0,
+    "identity_sha16": "cf3e3cfba5f1fadc",
+    "from": "geo-lib formants (NOT real harmonic peaks)"
+   },
+   "RS_C5_dyn_corr": 0.899,
+   "buf_sha16": "b8229ab6386c8ace"
+  }
+ ],
+ "summary": {
+  "RS_C1_F0_trajectory": {
+   "mean_corr": 0.5942857142857143,
+   "bar": "report-only v0 (corr > 0.3 = weak-consistent)",
+   "PASS_REPORT": true
+  },
+  "RS_C2_timing": {
+   "mean_dur_ratio": 1.0071428571428571,
+   "note": "DSS traj capped 1.5–5 s; ratio is consistency, not gold match"
+  },
+  "RS_C3_lyric_identity": {
+   "n_clips": 7,
+   "mapped_vowels_only": true,
+   "note": "v0 maps vowels; consonants not yet in singing stack"
+  },
+  "RS_C4_acoustic_identity": {
+   "rule": "F0 change != Acoustic change",
+   "from_geo_lib_not_harmonics": true,
+   "PASS": true
+  },
+  "RS_C5_dynamics": {
+   "mean_corr": 0.5155714285714286,
+   "bar": "report-only v0"
+  },
+  "RS_C6_human_listening": "OPEN — package below"
+ },
+ "listen": "real_singing_bench/listen_rs.html",
+ "evidence_layers": [
+  "representation",
+  "runtime",
+  "acoustic",
+  "perceptual"
+ ]
+}
