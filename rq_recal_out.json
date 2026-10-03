@@ -1,0 +1,909 @@
+{
+ "gate": "RQ Realization calibration loop (vs real phoneme segments)",
+ "date": "2026-10-03T00:35:05Z",
+ "principle": "closed loop: real-segment GT formants → render → error → implementation params only; Component identity FROZEN",
+ "ground_truth": {
+  "source": "data_pipeline/dA9_vowel_geo_lib.npz formants_meas",
+  "origin": "Stage-2 aligned nucleus windows on real singing audio",
+  "per_vowel_n_windows": {
+   "a": 254,
+   "i": 1494,
+   "u": 1095,
+   "e": 1579,
+   "o": 1113
+  },
+  "targets": {
+   "a": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "i": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "u": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "e": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "o": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ]
+  }
+ },
+ "implementation_search": {
+  "loss_alpha": [
+   0.15,
+   0.25,
+   0.5,
+   0.8,
+   1.2
+  ],
+  "r_lip": [
+   -0.99,
+   -0.95,
+   -0.9,
+   -0.85
+  ],
+  "a_glottis": [
+   3e-06,
+   5e-06,
+   8e-06,
+   1.2e-05
+  ],
+  "identity_forbidden": [
+   "a44",
+   "formants_meas",
+   "component_id"
+  ]
+ },
+ "baseline_params": {
+  "loss_alpha": 0.5,
+  "r_lip": -0.95,
+  "a_glottis": 5e-06
+ },
+ "best_params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "baseline_total_err": 3742.091259939889,
+ "best_total_err": 3252.133230858931,
+ "summary": {
+  "mean_abs_e1_before": 121.240234375,
+  "mean_abs_e1_after": 111.328125,
+  "mean_abs_e2_before": 69.49858074078425,
+  "mean_abs_e2_after": 43.44278505205373,
+  "mean_err_total_before": 374.2091259939889,
+  "mean_err_total_after": 325.2133230858931,
+  "n_improved": 6,
+  "n_cells": 10,
+  "real_audio_windows_compared": 6
+ },
+ "per_cell": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     644.578857421875,
+     1493.7774658203125,
+     2650.5087890625
+    ],
+    "n_real_windows": 254,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     709.9609375,
+     1500.0036554227268,
+     NaN
+    ],
+    "e1": 65.382080078125,
+    "e2": 6.226189602414252,
+    "err_total": 74.72136448174638
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     709.9609375,
+     1500.0194350035972,
+     NaN
+    ],
+    "e1": 65.382080078125,
+    "e2": 6.241969183284709,
+    "err_total": 74.74503385305206
+   },
+   "delta_err": -0.023669371305686582,
+   "F2_closed": false
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     644.578857421875,
+     1493.7774658203125,
+     2650.5087890625
+    ],
+    "n_real_windows": 254,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     384.765625,
+     1360.9232485376165,
+     NaN
+    ],
+    "e1": 259.813232421875,
+    "e2": 132.85421728269603,
+    "err_total": 459.09455834591904
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     384.765625,
+     1474.3840588568405,
+     NaN
+    ],
+    "e1": 259.813232421875,
+    "e2": 19.39340696347199,
+    "err_total": 288.903342867083
+   },
+   "delta_err": 170.19121547883606,
+   "F2_closed": true
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     490.02301025390625,
+     1593.0235595703125,
+     2744.82421875
+    ],
+    "n_real_windows": 1494,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     609.86328125,
+     1524.7752984045242,
+     NaN
+    ],
+    "e1": 119.84027099609375,
+    "e2": 68.24826116578834,
+    "err_total": 222.21266274477625
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     609.86328125,
+     1539.3991256905003,
+     NaN
+    ],
+    "e1": 119.84027099609375,
+    "e2": 53.62443387981216,
+    "err_total": 200.276921815812
+   },
+   "delta_err": 21.935740928964265,
+   "F2_closed": true
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     490.02301025390625,
+     1593.0235595703125,
+     2744.82421875
+    ],
+    "n_real_windows": 1494,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     390.13671875,
+     1443.4651968839446,
+     777.34375
+    ],
+    "e1": 99.88629150390625,
+    "e2": 149.5583626863679,
+    "err_total": 816.0939527209581
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     390.13671875,
+     1532.8655752423049,
+     777.34375
+    ],
+    "e1": 99.88629150390625,
+    "e2": 60.157984328007615,
+    "err_total": 681.9933851834177
+   },
+   "delta_err": 134.10056753754043,
+   "F2_closed": true
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     462.0528869628906,
+     1305.4620361328125,
+     2769.309814453125
+    ],
+    "n_real_windows": 1095,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     609.86328125,
+     1399.9238002289553,
+     NaN
+    ],
+    "e1": 147.81039428710938,
+    "e2": 94.46176409614282,
+    "err_total": 289.5030404313236
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     510.25390625,
+     1399.996473234107,
+     NaN
+    ],
+    "e1": 48.201019287109375,
+    "e2": 94.53443710129454,
+    "err_total": 190.0026749390512
+   },
+   "delta_err": 99.50036549227241,
+   "F2_closed": false
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     462.0528869628906,
+     1305.4620361328125,
+     2769.309814453125
+    ],
+    "n_real_windows": 1095,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     390.13671875,
+     1310.3628627108412,
+     777.34375
+    ],
+    "e1": 71.91616821289062,
+    "e2": 4.9008265780287275,
+    "err_total": 577.258924193215
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     390.13671875,
+     1396.3915112487502,
+     777.34375
+    ],
+    "e1": 71.91616821289062,
+    "e2": 90.92947511593775,
+    "err_total": 706.3018970000785
+   },
+   "delta_err": -129.04297280686353,
+   "F2_closed": false
+  },
+  {
+   "vowel": "e",
+   "f0": 120.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     548.2244262695312,
+     1481.3721923828125,
+     2766.249755859375
+    ],
+    "n_real_windows": 1579,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     609.86328125,
+     1499.9884720862615,
+     NaN
+    ],
+    "e1": 61.63885498046875,
+    "e2": 18.61627970344898,
+    "err_total": 89.56327453564222
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     609.86328125,
+     1500.004701578925,
+     NaN
+    ],
+    "e1": 61.63885498046875,
+    "e2": 18.63250919611255,
+    "err_total": 89.58761877463758
+   },
+   "delta_err": -0.024344238995354317,
+   "F2_closed": false
+  },
+  {
+   "vowel": "e",
+   "f0": 385.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     548.2244262695312,
+     1481.3721923828125,
+     2766.249755859375
+    ],
+    "n_real_windows": 1579,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     386.71875,
+     1466.4995126491237,
+     776.85546875
+    ],
+    "e1": 161.50567626953125,
+    "e2": 14.872679733688756,
+    "err_total": 681.1632676474081
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     386.23046875,
+     1498.3624840490172,
+     776.85546875
+    ],
+    "e1": 161.99395751953125,
+    "e2": 16.990291666204712,
+    "err_total": 684.8279667961821
+   },
+   "delta_err": -3.664699148773934,
+   "F2_closed": false
+  },
+  {
+   "vowel": "o",
+   "f0": 120.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     580.281005859375,
+     1328.7373046875,
+     2709.326171875
+    ],
+    "n_real_windows": 1113,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     610.3515625,
+     1400.2714511250715,
+     NaN
+    ],
+    "e1": 30.070556640625,
+    "e2": 71.53414643757151,
+    "err_total": 137.37177629698226
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     610.3515625,
+     1400.2595267182057,
+     NaN
+    ],
+    "e1": 30.070556640625,
+    "e2": 71.52222203070573,
+    "err_total": 137.3538896866836
+   },
+   "delta_err": 0.017886610298660344,
+   "F2_closed": true
+  },
+  {
+   "vowel": "o",
+   "f0": 385.0,
+   "ground_truth_from_real_segments": {
+    "F1F2F3": [
+     580.281005859375,
+     1328.7373046875,
+     2709.326171875
+    ],
+    "n_real_windows": 1113,
+    "source": "geo-lib formants_meas (aligned nucleus windows)"
+   },
+   "before": {
+    "params": {
+     "loss_alpha": 0.5,
+     "r_lip": -0.95,
+     "a_glottis": 5e-06
+    },
+    "F1F2F3": [
+     385.7421875,
+     1195.0242245658048,
+     NaN
+    ],
+    "e1": 194.538818359375,
+    "e2": 133.71308012169516,
+    "err_total": 395.10843854191774
+   },
+   "after": {
+    "params": {
+     "loss_alpha": 0.15,
+     "r_lip": -0.95,
+     "a_glottis": 8e-06
+    },
+    "F1F2F3": [
+     385.7421875,
+     1331.1384257432055,
+     NaN
+    ],
+    "e1": 194.538818359375,
+    "e2": 2.4011210557055165,
+    "err_total": 198.14049994293327
+   },
+   "delta_err": 196.96793859898446,
+   "F2_closed": true
+  }
+ ],
+ "real_audio_instrument_check": [
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_0.wav",
+   "windows_env_formants": [
+    [
+     282.2265625
+    ],
+    [
+     298.828125,
+     572.265625,
+     828.61328125
+    ],
+    [
+     330.56640625
+    ]
+   ],
+   "nearest_gt_vowel": "u",
+   "nearest_gt_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "dist_to_nearest_gt": 896.4211730957031,
+   "meas_on_real": [
+    298.828125,
+    572.265625,
+    828.61328125
+   ]
+  },
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_1.wav",
+   "windows_env_formants": [
+    [
+     348.14453125
+    ],
+    [
+     206.0546875
+    ],
+    [
+     344.7265625
+    ]
+   ],
+   "nearest_gt_vowel": null,
+   "nearest_gt_F1F2F3": null,
+   "dist_to_nearest_gt": 1e+18,
+   "meas_on_real": null
+  },
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_10.wav",
+   "windows_env_formants": [
+    [
+     262.6953125,
+     524.4140625,
+     1050.78125
+    ],
+    [
+     220.21484375,
+     438.4765625
+    ],
+    [
+     202.63671875,
+     405.76171875,
+     608.88671875
+    ]
+   ],
+   "nearest_gt_vowel": "u",
+   "nearest_gt_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "dist_to_nearest_gt": 980.4055480957031,
+   "meas_on_real": [
+    262.6953125,
+    524.4140625,
+    1050.78125
+   ]
+  },
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_11.wav",
+   "windows_env_formants": [
+    [
+     255.859375,
+     512.20703125,
+     761.71875
+    ],
+    [
+     232.421875,
+     466.796875
+    ],
+    []
+   ],
+   "nearest_gt_vowel": "u",
+   "nearest_gt_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "dist_to_nearest_gt": 999.4485168457031,
+   "meas_on_real": [
+    255.859375,
+    512.20703125,
+    761.71875
+   ]
+  },
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_12.wav",
+   "windows_env_formants": [
+    [
+     206.54296875,
+     413.0859375
+    ],
+    [
+     253.41796875,
+     521.97265625,
+     1620.60546875
+    ],
+    [
+     224.12109375,
+     446.77734375
+    ]
+   ],
+   "nearest_gt_vowel": "u",
+   "nearest_gt_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "dist_to_nearest_gt": 992.1242980957031,
+   "meas_on_real": [
+    253.41796875,
+    521.97265625,
+    1620.60546875
+   ]
+  },
+  {
+   "file": "data_pipeline\\data02_out_opensinger\\real\\0_一如年少模样_13.wav",
+   "windows_env_formants": [
+    [
+     210.9375,
+     421.875,
+     838.37890625
+    ],
+    [
+     191.89453125,
+     382.8125,
+     574.70703125
+    ],
+    [
+     348.6328125,
+     489.2578125,
+     613.76953125
+    ]
+   ],
+   "nearest_gt_vowel": "u",
+   "nearest_gt_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "dist_to_nearest_gt": 929.6242980957031,
+   "meas_on_real": [
+    348.6328125,
+    489.2578125,
+    613.76953125
+   ]
+  }
+ ],
+ "render_vs_real_segments": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "gt_real_segments_F1F2F3": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "render_before_F1F2": [
+    709.9609375,
+    1500.0036554227268
+   ],
+   "render_after_F1F2": [
+    709.9609375,
+    1500.0194350035972
+   ],
+   "eF1_after": 65.382080078125,
+   "eF2_after": 6.241969183284709
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "gt_real_segments_F1F2F3": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "render_before_F1F2": [
+    384.765625,
+    1360.9232485376165
+   ],
+   "render_after_F1F2": [
+    384.765625,
+    1474.3840588568405
+   ],
+   "eF1_after": 259.813232421875,
+   "eF2_after": 19.39340696347199
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "gt_real_segments_F1F2F3": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "render_before_F1F2": [
+    609.86328125,
+    1524.7752984045242
+   ],
+   "render_after_F1F2": [
+    609.86328125,
+    1539.3991256905003
+   ],
+   "eF1_after": 119.84027099609375,
+   "eF2_after": 53.62443387981216
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "gt_real_segments_F1F2F3": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "render_before_F1F2": [
+    390.13671875,
+    1443.4651968839446
+   ],
+   "render_after_F1F2": [
+    390.13671875,
+    1532.8655752423049
+   ],
+   "eF1_after": 99.88629150390625,
+   "eF2_after": 60.157984328007615
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "gt_real_segments_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "render_before_F1F2": [
+    609.86328125,
+    1399.9238002289553
+   ],
+   "render_after_F1F2": [
+    510.25390625,
+    1399.996473234107
+   ],
+   "eF1_after": 48.201019287109375,
+   "eF2_after": 94.53443710129454
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "gt_real_segments_F1F2F3": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "render_before_F1F2": [
+    390.13671875,
+    1310.3628627108412
+   ],
+   "render_after_F1F2": [
+    390.13671875,
+    1396.3915112487502
+   ],
+   "eF1_after": 71.91616821289062,
+   "eF2_after": 90.92947511593775
+  },
+  {
+   "vowel": "e",
+   "f0": 120.0,
+   "gt_real_segments_F1F2F3": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "render_before_F1F2": [
+    609.86328125,
+    1499.9884720862615
+   ],
+   "render_after_F1F2": [
+    609.86328125,
+    1500.004701578925
+   ],
+   "eF1_after": 61.63885498046875,
+   "eF2_after": 18.63250919611255
+  },
+  {
+   "vowel": "e",
+   "f0": 385.0,
+   "gt_real_segments_F1F2F3": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "render_before_F1F2": [
+    386.71875,
+    1466.4995126491237
+   ],
+   "render_after_F1F2": [
+    386.23046875,
+    1498.3624840490172
+   ],
+   "eF1_after": 161.99395751953125,
+   "eF2_after": 16.990291666204712
+  },
+  {
+   "vowel": "o",
+   "f0": 120.0,
+   "gt_real_segments_F1F2F3": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "render_before_F1F2": [
+    610.3515625,
+    1400.2714511250715
+   ],
+   "render_after_F1F2": [
+    610.3515625,
+    1400.2595267182057
+   ],
+   "eF1_after": 30.070556640625,
+   "eF2_after": 71.52222203070573
+  },
+  {
+   "vowel": "o",
+   "f0": 385.0,
+   "gt_real_segments_F1F2F3": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "render_before_F1F2": [
+    385.7421875,
+    1195.0242245658048
+   ],
+   "render_after_F1F2": [
+    385.7421875,
+    1331.1384257432055
+   ],
+   "eF1_after": 194.538818359375,
+   "eF2_after": 2.4011210557055165
+  }
+ ],
+ "identity_package_untouched": true,
+ "PASS_improved": true,
+ "PASS_F2": true,
+ "note": "PASS_improved means realization got closer to real-segment formants; it does NOT flip production_ready or re-open PCA-3+",
+ "audio_dir": "rq_recal_audio/"
+}
