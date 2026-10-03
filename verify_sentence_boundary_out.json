@@ -141,5 +141,16 @@
   ],
   "PASS": true
  },
- "PASS": true
+ "PASS": true,
+ "architecture_reference_baseline": {
+  "git": "6ec8e01",
+  "status": "CLOSED",
+  "doc": "docs/design/DSS_V4.2_Architecture_Reference_Baseline_Freeze.md",
+  "meaning": "architectural reference composition CLOSED — not full DSS V4.2 complete",
+  "remaining": [
+   "G1-C @120 C3 matched",
+   "Runtime ABI (layout/ownership/allocator/serialization/versioning)"
+  ],
+  "rule": "future work = new experiments/versions; do not rewrite CLOSED contracts"
+ }
 }
