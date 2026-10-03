@@ -1,0 +1,58 @@
+{
+  "name": "DSS Runtime compatibility matrix",
+  "track": "PCA-R",
+  "date": "2026-10-03",
+  "schemas": {
+    "runtime_schema": 1,
+    "component_schema": 1,
+    "trajectory_schema": 1,
+    "renderer_api": 1,
+    "observable_schema": 1,
+    "certification_schema": 1
+  },
+  "core_objects": [
+    "RuntimeContext",
+    "RuntimeState",
+    "Timeline",
+    "PhonemeComponent",
+    "PhonemeInstance",
+    "ExecutionContext",
+    "PhonemeState",
+    "Trajectory",
+    "Syllable",
+    "Word",
+    "Sentence",
+    "SingingNote",
+    "Renderer",
+    "RendererState",
+    "SpeakerProfile",
+    "AudioBuffer",
+    "Certification"
+  ],
+  "forbidden_in_core": [
+    "LLM",
+    "GAN",
+    "specific_neural_architecture",
+    "specific_KAN",
+    "specific_DSP_backend",
+    "specific_GPU",
+    "specific_vocoder"
+  ],
+  "forbidden_patterns": [
+    "Phoneme -> WAV",
+    "Phoneme -> standalone renderer",
+    "Word -> concatenate WAV",
+    "Sentence -> concatenate WAV"
+  ],
+  "python_reference": {
+    "module": "dss_runtime.py",
+    "executable_alignment": "phoneme_executable.py",
+    "gate": "verify_pca_r.py"
+  },
+  "cpp_mapping": {
+    "status": "NOT_STARTED",
+    "abi": "NOT_FROZEN",
+    "semantic_contract": "THIS_MATRIX"
+  },
+  "notes": "Language-agnostic semantic contract. Python is first implementation; C++ second. Do not create Python object graphs that C++ cannot express."
+}

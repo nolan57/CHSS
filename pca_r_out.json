@@ -1,0 +1,88 @@
+{
+ "gate": "PCA-R Runtime Object Model + Python Reference",
+ "date": "2026-10-03T03:04:14Z",
+ "track": "PCA-R",
+ "principle": "Runtime Model First → Python Reference → C++ later",
+ "status": {
+  "R0_contract": "FROZEN (this gate)",
+  "R1_python_objects": "IMPLEMENTED_SKELETON",
+  "R2_executable_phoneme": "ALIGNED_PCA3",
+  "R3_continuous_transition": "SAMPLE_PASS",
+  "R4_linguistic": "SKELETON",
+  "R5_singing": "SKELETON",
+  "C++": "NOT_STARTED"
+ },
+ "checks": [
+  {
+   "check": "RUNTIME-00_object_creation",
+   "ok": true,
+   "detail": "schema={'runtime_schema': 1, 'component_schema': 1, 'trajectory_schema': 1, 'renderer_api': 1, 'observable_schema': 1, 'certification_schema': 1}"
+  },
+  {
+   "check": "RUNTIME-01_component_to_instance",
+   "ok": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "RUNTIME-02_instance_to_state",
+   "ok": true,
+   "detail": "canon::a::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "check": "RUNTIME-03_state_to_trajectory",
+   "ok": true,
+   "detail": "n_frames=15"
+  },
+  {
+   "check": "RUNTIME-04_trajectory_to_renderer",
+   "ok": true,
+   "detail": "n=6615"
+  },
+  {
+   "check": "RUNTIME-05_continuous_audiobuffer",
+   "ok": true,
+   "detail": "dur=0.300s sha=9d55c9c2f49808c7"
+  },
+  {
+   "check": "RUNTIME-06_a_to_i_transition",
+   "ok": true,
+   "detail": "{\"CONT-04_F0_continuity\": true, \"CONT-06_articulation_continuity\": true, \"CONT-01_phase_continuity\": true, \"CONT-05_energy_continuity\": true}"
+  },
+  {
+   "check": "CONT_sample_steady",
+   "ok": true,
+   "detail": "{\"CONT-04_F0_continuity\": true, \"CONT-06_articulation_continuity\": true, \"CONT-01_phase_continuity\": true, \"CONT-05_energy_continuity\": true}"
+  },
+  {
+   "check": "FORBID_phoneme_to_wav",
+   "ok": true,
+   "detail": "ExecutablePhoneme has no render/to_wav"
+  },
+  {
+   "check": "RUNTIME_snapshot_restore",
+   "ok": true,
+   "detail": "t1=325.0"
+  },
+  {
+   "check": "OBJ_syllable_word_sentence_note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "SCHEMA_compatibility_matrix",
+   "ok": true,
+   "detail": "{\"runtime_schema\": 1, \"component_schema\": 1, \"trajectory_schema\": 1, \"renderer_api\": 1, \"observable_schema\": 1, \"certification_schema\": 1}"
+  }
+ ],
+ "PASS": true,
+ "n_pass": 12,
+ "n_total": 12,
+ "schema_matrix": {
+  "runtime_schema": 1,
+  "component_schema": 1,
+  "trajectory_schema": 1,
+  "renderer_api": 1,
+  "observable_schema": 1,
+  "certification_schema": 1
+ }
+}
