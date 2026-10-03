@@ -1,0 +1,89 @@
+{
+ "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze",
+ "date": "2026-10-03T09:39:20Z",
+ "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+ "contract_schema": 1,
+ "invariants": {
+  "I1_acoustic_no_f0": "AcousticState MUST NOT contain instantaneous F0",
+  "I2_realization_may_have_f0": "RealizationState MAY contain F0 / F0(t)",
+  "I3_geometry_not_identity": "GeometryState MUST NOT redefine frozen identity target (formants_meas / IdentityState)",
+  "I4_identity_not_harmonic_peaks": "IdentityState MUST NOT depend on harmonic-peak observability",
+  "I5_no_phoneme_wav": "Phoneme ↛ WAV; continuous AudioBuffer only",
+  "I6_p1_not_1944": "P1 retarget CLOSED ≠ 19→44 approved"
+ },
+ "phoneme_object_invariants": {
+  "contract_schema": 1,
+  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+  "invariants": {
+   "I1_acoustic_no_f0": "AcousticState MUST NOT contain instantaneous F0",
+   "I2_realization_may_have_f0": "RealizationState MAY contain F0 / F0(t)",
+   "I3_geometry_not_identity": "GeometryState MUST NOT redefine frozen identity target (formants_meas / IdentityState)",
+   "I4_identity_not_harmonic_peaks": "IdentityState MUST NOT depend on harmonic-peak observability",
+   "I5_no_phoneme_wav": "Phoneme ↛ WAV; continuous AudioBuffer only",
+   "I6_p1_not_1944": "P1 retarget CLOSED ≠ 19→44 approved"
+  },
+  "checks": {
+   "I1_acoustic_no_f0": {
+    "ok": true,
+    "detail": {
+     "f0_fields": []
+    }
+   },
+   "I2_realization_may_have_f0": {
+    "ok": true,
+    "detail": {
+     "has_f0": true
+    }
+   },
+   "I3_geometry_not_identity": {
+    "ok": true,
+    "detail": {
+     "geometry_fields": [
+      "n_seg",
+      "a44_m2",
+      "a19_m2",
+      "geometry_sha16"
+     ]
+    }
+   },
+   "I4_identity_not_harmonic_peaks": {
+    "ok": true,
+    "detail": {
+     "forbidden_fields": []
+    }
+   },
+   "I5_no_phoneme_wav": {
+    "ok": true,
+    "detail": "PhonemeObject is parameters only; render goes to AudioBuffer"
+   },
+   "I6_p1_not_1944": {
+    "ok": true,
+    "detail": "P1 retarget CLOSED ≠ 19→44 approved"
+   }
+  },
+  "PASS": true,
+  "phoneme_sha16": "3bf4646a0db2a957"
+ },
+ "negative_detector": {
+  "identity_forbidden_field_detector": true
+ },
+ "regressions": {
+  "PCA-R": true,
+  "KLRenderer": true
+ },
+ "status_tree": {
+  "P0_dual_domain": "CLOSED",
+  "P1_geometry_5D": "CLOSED",
+  "19_to_44": "DEFERRED",
+  "Engineering_F0": "PROVISIONAL (RTF OPEN, F0(t) OPEN)",
+  "G1-C": "OPEN",
+  "oe_yu": "PENDING_GEOMETRY",
+  "Runtime_contract": "FROZEN (this gate)"
+ },
+ "next_threads": [
+  "A Engineering closure: RTF(F0) + continuous F0(t) glide",
+  "B G1-C perceptual (independent of P0/P1)",
+  "C C++ Runtime object model from this contract"
+ ],
+ "PASS": true
+}
