@@ -73,7 +73,13 @@ def render_traj(traj, f0_regime="120"):
     r.prepare(rctx, rstate)
     buf = r.render(traj, rctx, rstate)
     r.finalize()
-    return np.asarray(buf.data, dtype=np.float64), buf, rstate
+    y = np.asarray(buf.data, dtype=np.float64)
+    # release fade — hard stop makes the waveguide ring as a trailing beep
+    n_fade = max(1, int(0.035 * TARGET_SR))
+    if y.size > n_fade:
+        y = y.copy()
+        y[-n_fade:] *= np.linspace(1.0, 0.0, n_fade)
+    return y, buf, rstate
 
 
 def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
