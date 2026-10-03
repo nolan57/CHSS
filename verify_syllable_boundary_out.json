@@ -1,0 +1,88 @@
+{
+ "gate": "Syllable composition boundary stress SYL-C1..C8",
+ "date": "2026-10-03T11:53:10Z",
+ "semantic_boundary_frozen": true,
+ "semantic_rule": "Composition objects SHALL reference executable phoneme bodies rather than absorb or redefine phoneme identity. Composition layers may control timing, transition trajectories, scheduling, and later prosodic relations, but SHALL NOT mutate phoneme Identity or Acoustic state.",
+ "abi_frozen": false,
+ "gates": {
+  "SYL-C1_3to5_phonemes": "PASS",
+  "SYL-C2_nonuniform_durations": "PASS",
+  "SYL-C3_overlapping_transitions": "PASS",
+  "SYL-C4_F0t_syllable_layer": "PASS (Acoustic still F0-free)",
+  "SYL-C5_independent_realization": "PASS",
+  "SYL-C6_relocate_after_compose": "PASS",
+  "SYL-C7_destroy_recreate_ref": "PASS",
+  "SYL-C8_determinism": "PASS",
+  "FINAL_identity_audit": "PASS"
+ },
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "Syllable composition boundary stress SYL-C1..C8",
+  "semantic_rule": "composition SHALL NOT mutate phoneme Identity/Acoustic",
+  "abi_frozen": false,
+  "checks": [
+   {
+    "id": "SYL-C1_n5",
+    "ok": true,
+    "detail": "5 phoneme refs"
+   },
+   {
+    "id": "SYL-C1_exec",
+    "ok": true,
+    "detail": "5-phoneme execute"
+   },
+   {
+    "id": "SYL-C2_nonuniform_dur",
+    "ok": true,
+    "detail": "non-uniform schedule execute"
+   },
+   {
+    "id": "SYL-C3_overlap_transition",
+    "ok": true,
+    "detail": "transition windows recorded + execute"
+   },
+   {
+    "id": "SYL-C4_f0t_on_realization",
+    "ok": true,
+    "detail": "syllable F0(t) written to Realization only"
+   },
+   {
+    "id": "SYL-C4_acoustic_still_f0free",
+    "ok": true,
+    "detail": "Acoustic F1/F2/F3 unchanged after F0(t) control"
+   },
+   {
+    "id": "SYL-C5_independent_realization",
+    "ok": true,
+    "detail": "phoneme realization addressable without syllable rewrite"
+   },
+   {
+    "id": "SYL-C6_relocate_after_compose",
+    "ok": true,
+    "detail": "relocated syllable+phonemes; identity snapshots match"
+   },
+   {
+    "id": "SYL-C7_destroy_recreate_ref",
+    "ok": true,
+    "detail": "recreated phoneme keeps identity; syllable still composes"
+   },
+   {
+    "id": "SYL-C8_determinism",
+    "ok": true,
+    "detail": "two runs bit-identical"
+   },
+   {
+    "id": "SYL_FINAL_identity_audit",
+    "ok": true,
+    "detail": "all 5 phonemes Identity+Acoustic unchanged after C1-C8"
+   }
+  ],
+  "PASS": true
+ },
+ "next": "Word Memory Body v0 (refs only; no WordIdentityAcoustic)",
+ "parallel_product": {
+  "C++_production_RTF": "OPEN",
+  "G1-C_human_listening": "OPEN"
+ },
+ "PASS": true
+}

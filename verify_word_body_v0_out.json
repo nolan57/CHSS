@@ -1,0 +1,110 @@
+{
+ "gate": "Word Memory Body v0 (experimental)",
+ "date": "2026-10-03T11:56:42Z",
+ "status": "EXPERIMENTAL_PASS",
+ "abi_frozen": false,
+ "v0_fields": [
+  "Header",
+  "Syllable refs/offsets",
+  "Inter-syllable timing",
+  "Stress/prominence",
+  "Word schedule",
+  "Scratch"
+ ],
+ "forbidden": [
+  "WordIdentityAcoustic",
+  "WordFormants",
+  "WordGeometry"
+ ],
+ "layering": {
+  "Phoneme": "Identity/Geometry/Acoustic/Source/Realization",
+  "Syllable": "timing/transition/schedule",
+  "Word": "syllable relation/stress/word timing",
+  "Sentence": "word relation/prosody/timing (future)",
+  "Singing": "F0 trajectory/musical timing (future)"
+ },
+ "semantic_rule": "Composition objects SHALL reference executable bodies; SHALL NOT mutate phoneme Identity or Acoustic state.",
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "Word Memory Body v0 (experimental)",
+  "abi_frozen": false,
+  "forbidden": [
+   "WordIdentityAcoustic",
+   "WordFormants",
+   "WordGeometry"
+  ],
+  "checks": [
+   {
+    "id": "W_S0_magic",
+    "ok": true,
+    "detail": "WRDB"
+   },
+   {
+    "id": "W_S0_version",
+    "ok": true,
+    "detail": "v1"
+   },
+   {
+    "id": "W_S0_size",
+    "ok": true,
+    "detail": "size"
+   },
+   {
+    "id": "W_S0_n_syl",
+    "ok": true,
+    "detail": "1..6 syllables"
+   },
+   {
+    "id": "W_S0_offsets",
+    "ok": true,
+    "detail": "contiguous"
+   },
+   {
+    "id": "W_COMPOSE_syl_refs",
+    "ok": true,
+    "detail": "word refs 2 independent syllables"
+   },
+   {
+    "id": "W_no_identity_fields",
+    "ok": true,
+    "detail": "word layer has stress/timing/schedule only"
+   },
+   {
+    "id": "W_S2_execute",
+    "ok": true,
+    "detail": "word execute finite"
+   },
+   {
+    "id": "W_S2_energy",
+    "ok": true,
+    "detail": "energy present"
+   },
+   {
+    "id": "W_ID_phonemes_unchanged",
+    "ok": true,
+    "detail": "word composition did not mutate phoneme Acoustic"
+   },
+   {
+    "id": "W_ID_rule",
+    "ok": true,
+    "detail": "semantic boundary holds at word layer"
+   },
+   {
+    "id": "W_S6_relocate",
+    "ok": true,
+    "detail": "relocated word stack composes; identity held"
+   },
+   {
+    "id": "W_churn",
+    "ok": true,
+    "detail": "8 create/execute/destroy cycles"
+   }
+  ],
+  "PASS": true
+ },
+ "parallel_product": {
+  "C++_production_RTF": "OPEN",
+  "G1-C_human_listening": "OPEN"
+ },
+ "PASS": true
+}
