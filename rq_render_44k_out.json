@@ -1,0 +1,186 @@
+{
+ "gate": "RQ render @ 44.1 kHz (continuous waveguide)",
+ "date": "2026-10-03T01:03:08Z",
+ "target_sr": 44100,
+ "path": "LF@44.1k → lattice 86.5k → linear resample 44.1k (no frame concat)",
+ "implementation_params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "identity_frozen": true,
+ "renders": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.2668,
+    "mean_abs_d_env": 0.4425,
+    "p95_abs_d_env": 0.7693,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.0295,
+    "mean_abs_d_env": 0.0182,
+    "p95_abs_d_env": 0.0591,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.2685,
+    "mean_abs_d_env": 0.4441,
+    "p95_abs_d_env": 0.77,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.0257,
+    "mean_abs_d_env": 0.0132,
+    "p95_abs_d_env": 0.0376,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.2696,
+    "mean_abs_d_env": 0.4456,
+    "p95_abs_d_env": 0.775,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.0264,
+    "mean_abs_d_env": 0.014,
+    "p95_abs_d_env": 0.0369,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "e",
+   "f0": 120.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.2652,
+    "mean_abs_d_env": 0.4403,
+    "p95_abs_d_env": 0.7583,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "e",
+   "f0": 385.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.0283,
+    "mean_abs_d_env": 0.0158,
+    "p95_abs_d_env": 0.0497,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "o",
+   "f0": 120.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.2671,
+    "mean_abs_d_env": 0.443,
+    "p95_abs_d_env": 0.7694,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  },
+  {
+   "vowel": "o",
+   "f0": 385.0,
+   "sr": 44100,
+   "metrics": {
+    "envelope_modulation_depth": 0.0298,
+    "mean_abs_d_env": 0.0174,
+    "p95_abs_d_env": 0.0528,
+    "sr": 44100,
+    "duration_s": 1.0
+   }
+  }
+ ],
+ "real_metrics": [
+  {
+   "vowel": "a",
+   "kind": "real",
+   "envelope_modulation_depth": 0.1627,
+   "mean_abs_d_env": 0.0291,
+   "p95_abs_d_env": 0.0835,
+   "sr": 48000,
+   "duration_s": 0.43
+  },
+  {
+   "vowel": "i",
+   "kind": "real",
+   "envelope_modulation_depth": 0.3571,
+   "mean_abs_d_env": 0.0399,
+   "p95_abs_d_env": 0.0606,
+   "sr": 48000,
+   "duration_s": 0.472
+  },
+  {
+   "vowel": "u",
+   "kind": "real",
+   "envelope_modulation_depth": 0.5036,
+   "mean_abs_d_env": 0.0545,
+   "p95_abs_d_env": 0.1642,
+   "sr": 48000,
+   "duration_s": 0.3
+  },
+  {
+   "vowel": "e",
+   "kind": "real",
+   "envelope_modulation_depth": 0.2941,
+   "mean_abs_d_env": 0.0973,
+   "p95_abs_d_env": 0.213,
+   "sr": 48000,
+   "duration_s": 0.3
+  },
+  {
+   "vowel": "o",
+   "kind": "real",
+   "envelope_modulation_depth": 0.0867,
+   "mean_abs_d_env": 0.0875,
+   "p95_abs_d_env": 0.1672,
+   "sr": 48000,
+   "duration_s": 0.396
+  }
+ ],
+ "updated": [
+  "rq_gt_pair/render_*.wav (44.1k)",
+  "rq_recal_audio/recal_*.wav (44.1k)"
+ ],
+ "note": "Listen rq_gt_pair/index.html — render side is now 44.1 kHz."
+}

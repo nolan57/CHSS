@@ -119,23 +119,24 @@ def soft_centroid(audio, sr, lo, hi, tau=0.15):
 # ---------------------------------------------------------------------------
 
 def render_kl(a44_m2, f0, loss_alpha, r_lip, a_glottis, T=T_FRAMES):
-    """Return (y_16k, sr_16k). Lattice is ~86 kHz; resample for instruments."""
+    """Return (y_16k, sr_16k) via ONE continuous waveguide pass.
+
+    Do NOT split/concatenate 10 ms frames — that creates a pulse/stutter
+    artifact every frame (see rq_render_smooth.py root cause).
+    """
+    from tract.source_interface import render_engine_16k
     a44 = np.clip(np.asarray(a44_m2, dtype=np.float32), 0.3e-4, None)
     wg = TractWaveguide(loss_alpha=float(loss_alpha), r_lip=float(r_lip),
                         a_glottis=float(a_glottis))
-    a44t = np.tile(a44[None, :], (T, 1))
-    n16f = int(round(0.01 * ENGINE_RATE))
-    u_g, _ = lf_flow(float(f0), 0.5, 0.4, 0.5, 0.5, 0.3, T * n16f,
-                     noise_bias=-6.0)
-    u = u_g.detach().numpy().ravel()
-    rows = np.stack([u[t * n16f:(t + 1) * n16f] for t in range(T)])
-    u_lat = lf_to_lattice(torch.from_numpy(rows), wg.sample_rate)
+    areas = torch.from_numpy(a44)[None, :].float()
+    controls = {"tension": 0.5, "airflow": 0.4, "omega": 0.5,
+                "larynx_r": 0.5, "attack": 0.3}
+    duration = max(0.25, T * 0.01)
     with torch.no_grad():
-        p = wg(torch.from_numpy(a44t).float(), u_lat)
-        p16 = torch.nn.functional.interpolate(
-            p.unsqueeze(1), size=n16f, mode="linear",
-            align_corners=False).squeeze(1).detach().numpy()
-    y = np.concatenate(p16).astype(np.float64)
+        p16, _, _ = render_engine_16k(
+            areas, f0=float(f0), duration=float(duration),
+            controls=controls, wg=wg)
+    y = p16.squeeze(0).cpu().numpy().astype(np.float64)
     y = y / max(1e-9, np.abs(y).max()) * 0.8
     return y, float(ENGINE_RATE)
 

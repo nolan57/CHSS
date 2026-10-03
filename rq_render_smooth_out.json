@@ -1,0 +1,235 @@
+{
+ "gate": "RQ smooth render — fix pulse/stutter (continuous waveguide)",
+ "date": "2026-10-03T01:00:55Z",
+ "root_cause": "rq_recal_loop.render_kl concatenated independently resampled 10 ms frames -> discontinuity every 10 ms = 脉冲/突突. Real audio is a continuous glottal source through one tract.",
+ "fix": "tract.source_interface.render_engine_16k continuous LF->lattice->WG->16k",
+ "implementation_params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "identity_frozen": true,
+ "new_renders": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1366,
+    "mean_abs_d_env": 0.1369,
+    "p95_abs_d_env": 0.343,
+    "rms": 9.93663,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1321,
+    "mean_abs_d_env": 0.1422,
+    "p95_abs_d_env": 0.3632,
+    "rms": 10.75468,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1233,
+    "mean_abs_d_env": 0.1257,
+    "p95_abs_d_env": 0.3295,
+    "rms": 10.38484,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.103,
+    "mean_abs_d_env": 0.1076,
+    "p95_abs_d_env": 0.2499,
+    "rms": 11.3182,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1417,
+    "mean_abs_d_env": 0.1538,
+    "p95_abs_d_env": 0.3663,
+    "rms": 11.62823,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1151,
+    "mean_abs_d_env": 0.1215,
+    "p95_abs_d_env": 0.2905,
+    "rms": 12.9488,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "e",
+   "f0": 120.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1379,
+    "mean_abs_d_env": 0.1403,
+    "p95_abs_d_env": 0.3558,
+    "rms": 10.33939,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "e",
+   "f0": 385.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1215,
+    "mean_abs_d_env": 0.1217,
+    "p95_abs_d_env": 0.2989,
+    "rms": 11.06294,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "o",
+   "f0": 120.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.1274,
+    "mean_abs_d_env": 0.1342,
+    "p95_abs_d_env": 0.3284,
+    "rms": 10.84078,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  },
+  {
+   "vowel": "o",
+   "f0": 385.0,
+   "smooth_render": {
+    "envelope_modulation_depth": 0.12,
+    "mean_abs_d_env": 0.1218,
+    "p95_abs_d_env": 0.3137,
+    "rms": 11.67359,
+    "duration_s": 1.0
+   },
+   "path": "continuous render_engine_16k (no frame concat)"
+  }
+ ],
+ "real_vs_render_metrics": [
+  {
+   "vowel": "a",
+   "kind": "real",
+   "envelope_modulation_depth": 0.1627,
+   "mean_abs_d_env": 0.0291,
+   "p95_abs_d_env": 0.0835,
+   "rms": 0.14349,
+   "duration_s": 0.43
+  },
+  {
+   "vowel": "a",
+   "kind": "render_smooth",
+   "envelope_modulation_depth": 0.1366,
+   "mean_abs_d_env": 0.137,
+   "p95_abs_d_env": 0.343,
+   "rms": 0.20824,
+   "duration_s": 1.0
+  },
+  {
+   "vowel": "i",
+   "kind": "real",
+   "envelope_modulation_depth": 0.3571,
+   "mean_abs_d_env": 0.0399,
+   "p95_abs_d_env": 0.0606,
+   "rms": 0.06932,
+   "duration_s": 0.472
+  },
+  {
+   "vowel": "i",
+   "kind": "render_smooth",
+   "envelope_modulation_depth": 0.1233,
+   "mean_abs_d_env": 0.1257,
+   "p95_abs_d_env": 0.3296,
+   "rms": 0.21785,
+   "duration_s": 1.0
+  },
+  {
+   "vowel": "u",
+   "kind": "real",
+   "envelope_modulation_depth": 0.5036,
+   "mean_abs_d_env": 0.0545,
+   "p95_abs_d_env": 0.1642,
+   "rms": 0.05795,
+   "duration_s": 0.3
+  },
+  {
+   "vowel": "u",
+   "kind": "render_smooth",
+   "envelope_modulation_depth": 0.1417,
+   "mean_abs_d_env": 0.1538,
+   "p95_abs_d_env": 0.3663,
+   "rms": 0.22474,
+   "duration_s": 1.0
+  },
+  {
+   "vowel": "e",
+   "kind": "real",
+   "envelope_modulation_depth": 0.2941,
+   "mean_abs_d_env": 0.0973,
+   "p95_abs_d_env": 0.213,
+   "rms": 0.10042,
+   "duration_s": 0.3
+  },
+  {
+   "vowel": "e",
+   "kind": "render_smooth",
+   "envelope_modulation_depth": 0.1379,
+   "mean_abs_d_env": 0.1403,
+   "p95_abs_d_env": 0.3558,
+   "rms": 0.19469,
+   "duration_s": 1.0
+  },
+  {
+   "vowel": "o",
+   "kind": "real",
+   "envelope_modulation_depth": 0.0867,
+   "mean_abs_d_env": 0.0875,
+   "p95_abs_d_env": 0.1672,
+   "rms": 0.07729,
+   "duration_s": 0.396
+  },
+  {
+   "vowel": "o",
+   "kind": "render_smooth",
+   "envelope_modulation_depth": 0.1274,
+   "mean_abs_d_env": 0.1342,
+   "p95_abs_d_env": 0.3285,
+   "rms": 0.19767,
+   "duration_s": 1.0
+  }
+ ],
+ "old_frame_concat_metric": {
+  "file": "listen_rq_compare/pcf5_d0_a_f0120.wav",
+  "envelope_modulation_depth": 0.9944,
+  "mean_abs_d_env": 0.1434,
+  "p95_abs_d_env": 0.6868,
+  "rms": 0.33126,
+  "duration_s": 2.054
+ },
+ "note": "Listen rq_gt_pair/index.html — real_* vs render_* should now be smooth vowels rather than pulses. Identity package unchanged."
+}
