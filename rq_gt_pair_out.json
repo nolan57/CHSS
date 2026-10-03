@@ -1,0 +1,188 @@
+{
+ "gate": "GT real phoneme segments paired with renders",
+ "date": "2026-10-03T00:50:31Z",
+ "out_dir": "rq_gt_pair/",
+ "pairs": [
+  {
+   "vowel": "a",
+   "gt_formants_geo_lib": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "picked_window": {
+    "utt": "acesinger_25#2100003752",
+    "final": "ai",
+    "slot": 0,
+    "qg": 0.6895507574081421,
+    "formants": [
+     650.7267456054688,
+     1485.5838623046875,
+     2256.667236328125
+    ],
+    "lib": "data03_stg2_real_geo"
+   },
+   "real_span": {
+    "phone": "ai",
+    "t0": 2.978,
+    "t1": 3.408,
+    "nucleus_window": [
+     3.0855,
+     3.279
+    ]
+   },
+   "real_wav": "real_a.wav",
+   "real_wav_seconds": 0.194,
+   "source_real_wav": "data_pipeline\\data02_out\\real\\acesinger_25_2100003752.wav",
+   "renders": [
+    "render_a_f0120.wav",
+    "render_a_f0385.wav"
+   ]
+  },
+  {
+   "vowel": "i",
+   "gt_formants_geo_lib": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "picked_window": {
+    "utt": "acesinger_10#2092003435",
+    "final": "ai",
+    "slot": 1,
+    "qg": 0.9489376544952393,
+    "formants": [
+     488.9891052246094,
+     1630.0888671875,
+     2743.0126953125
+    ],
+    "lib": "data03_stg2_real_geo"
+   },
+   "real_span": {
+    "phone": "ai",
+    "t0": 2.216,
+    "t1": 2.688,
+    "nucleus_window": [
+     2.334,
+     2.5464
+    ]
+   },
+   "real_wav": "real_i.wav",
+   "real_wav_seconds": 0.212,
+   "source_real_wav": "data_pipeline\\data02_out\\real\\acesinger_10_2092003435.wav",
+   "renders": [
+    "render_i_f0120.wav",
+    "render_i_f0385.wav"
+   ]
+  },
+  {
+   "vowel": "u",
+   "gt_formants_geo_lib": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "picked_window": {
+    "utt": "acesinger_24#2100003715",
+    "final": "u",
+    "slot": 0,
+    "qg": 0.5862594246864319,
+    "formants": [
+     454.03033447265625,
+     1316.9957275390625,
+     2204.897705078125
+    ],
+    "lib": "data03_stg2_real_geo"
+   },
+   "real_span": {
+    "phone": "u",
+    "t0": 2.397,
+    "t1": 2.432,
+    "nucleus_window": [
+     2.40575,
+     2.4215
+    ]
+   },
+   "real_wav": "real_u.wav",
+   "real_wav_seconds": 0.05,
+   "source_real_wav": "data_pipeline\\data02_out\\real\\acesinger_24_2100003715.wav",
+   "renders": [
+    "render_u_f0120.wav",
+    "render_u_f0385.wav"
+   ]
+  },
+  {
+   "vowel": "e",
+   "gt_formants_geo_lib": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "picked_window": {
+    "utt": "acesinger_25#2092003424",
+    "final": "en",
+    "slot": 0,
+    "qg": 0.5920515656471252,
+    "formants": [
+     548.6701049804688,
+     1479.272216796875,
+     2339.1845703125
+    ],
+    "lib": "data03_stg2_real_geo"
+   },
+   "real_span": {
+    "phone": "en",
+    "t0": 3.479,
+    "t1": 3.711,
+    "nucleus_window": [
+     3.537,
+     3.6414
+    ]
+   },
+   "real_wav": "real_e.wav",
+   "real_wav_seconds": 0.104,
+   "source_real_wav": "data_pipeline\\data02_out\\real\\acesinger_25_2092003424.wav",
+   "renders": [
+    "render_e_f0120.wav",
+    "render_e_f0385.wav"
+   ]
+  },
+  {
+   "vowel": "o",
+   "gt_formants_geo_lib": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "picked_window": {
+    "utt": "acesinger_10#2093003450",
+    "final": "ong",
+    "slot": 0,
+    "qg": 0.5351406335830688,
+    "formants": [
+     582.7059936523438,
+     1337.6702880859375,
+     2841.610595703125
+    ],
+    "lib": "data03_stg2_real_geo"
+   },
+   "real_span": {
+    "phone": "ong",
+    "t0": 1.689,
+    "t1": 2.568,
+    "nucleus_window": [
+     1.90875,
+     2.3043
+    ]
+   },
+   "real_wav": "real_o.wav",
+   "real_wav_seconds": 0.396,
+   "source_real_wav": "data_pipeline\\data02_out\\real\\acesinger_10_2093003450.wav",
+   "renders": [
+    "render_o_f0120.wav",
+    "render_o_f0385.wav"
+   ]
+  }
+ ],
+ "n_ok": 5
+}
