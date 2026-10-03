@@ -1,0 +1,107 @@
+{
+ "gate": "Syllable Memory Body v0 (experimental composition)",
+ "date": "2026-10-03T11:44:56Z",
+ "status": "EXPERIMENTAL_PASS",
+ "abi_frozen": false,
+ "question": "Can independent phoneme bodies compose into an executable trajectory without mutating Identity/Acoustic invariants?",
+ "answer": "YES (S0–S6 + identity non-mutation)",
+ "v0_additions": [
+  "Header",
+  "Phoneme refs/offsets",
+  "Timing/duration",
+  "Transition trajectory",
+  "Runtime schedule"
+ ],
+ "not_in_v0": [
+  "word semantics",
+  "sentence prosody",
+  "singing control",
+  "corpus state",
+  "final ABI"
+ ],
+ "layering": "Syllable = timing/trajectory/schedule; Phoneme = identity/geometry/acoustic/source/realization",
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "Syllable Memory Body v0 (experimental composition)",
+  "abi_frozen": false,
+  "checks": [
+   {
+    "id": "SYL_S0_magic",
+    "ok": true,
+    "detail": "SYLB"
+   },
+   {
+    "id": "SYL_S0_version",
+    "ok": true,
+    "detail": "v1"
+   },
+   {
+    "id": "SYL_S0_byte_size",
+    "ok": true,
+    "detail": "size"
+   },
+   {
+    "id": "SYL_S0_n_phonemes",
+    "ok": true,
+    "detail": "1..8 phonemes"
+   },
+   {
+    "id": "SYL_S0_offsets",
+    "ok": true,
+    "detail": "contiguous"
+   },
+   {
+    "id": "SYL_COMPOSE_refs_independent",
+    "ok": true,
+    "detail": "syllable refs two distinct arena phonemes"
+   },
+   {
+    "id": "SYL_S2_execute",
+    "ok": true,
+    "detail": "syllable execute finite"
+   },
+   {
+    "id": "SYL_S2_nonzero",
+    "ok": true,
+    "detail": "energy present"
+   },
+   {
+    "id": "SYL_ID_a_not_mutated",
+    "ok": true,
+    "detail": "phoneme /a/ identity+acoustic unchanged"
+   },
+   {
+    "id": "SYL_ID_i_not_mutated",
+    "ok": true,
+    "detail": "phoneme /i/ identity+acoustic unchanged"
+   },
+   {
+    "id": "SYL_ID_layers_separate",
+    "ok": true,
+    "detail": "syllable stores timing/schedule only; identity stays on phonemes"
+   },
+   {
+    "id": "SYL_no_identity_dup",
+    "ok": true,
+    "detail": "SyllableBody has no F1/geometry identity fields"
+   },
+   {
+    "id": "SYL_S6_relocate_compose",
+    "ok": true,
+    "detail": "relocated syllable+phonemes compose; identity preserved"
+   },
+   {
+    "id": "SYL_churn",
+    "ok": true,
+    "detail": "16 create/execute/destroy cycles"
+   }
+  ],
+  "PASS": true
+ },
+ "parallel_product_threads": {
+  "C++_production_RTF": "OPEN",
+  "G1-C_human_listening": "OPEN"
+ },
+ "next": "Word Memory Body only after syllable stays valid; do not drop C++ RTF / G1-C product closure.",
+ "PASS": true
+}
