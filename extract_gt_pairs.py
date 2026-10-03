@@ -175,8 +175,12 @@ def main() -> int:
 
         t0, t1, ph = span
         # mid-nucleus window: 25%–70% of final span (skip onglide/coda)
+        # if too short, use full span or expand to >= 0.25 s
         w0 = t0 + 0.25 * (t1 - t0)
         w1 = t0 + 0.70 * (t1 - t0)
+        if w1 - w0 < 0.25:
+            w0 = t0
+            w1 = max(t1, t0 + 0.30)
         x, sr = load_wav(wav_path)
         i0 = int(w0 * sr); i1 = int(w1 * sr)
         seg = x[max(0, i0):max(i1, i0 + sr // 20)]
