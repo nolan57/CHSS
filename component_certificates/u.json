@@ -106,8 +106,8 @@
    },
    {
     "regime": "F0=385",
-    "status": "PASS",
-    "detail": "D0 F1_a_max=True"
+    "status": "PASS_G1C",
+    "detail": "D0 F1_a_max=True + G1-C v2 identity 6/6"
    },
    {
     "regime": "α=0.2",
@@ -245,8 +245,32 @@
  "status": {
   "component_valid": "VALID",
   "renderer_certified": "CONDITIONAL / NOT PRODUCTION-CERTIFIED",
-  "production_ready": "False",
-  "never_collapse_note": "Component Validity != Renderer Certification != Observable Identifiability; renderer FAIL must not mark component FAIL"
+  "production_ready": "PARTIAL:F0=385",
+  "never_collapse_note": "Component Validity != Renderer Certification != Observable Identifiability; renderer FAIL must not mark component FAIL",
+  "production_ready_detail": {
+   "F0=385": true,
+   "F0=120": false,
+   "evidence": "rq_g1c_v2_out.json",
+   "scores": {
+    "id385": {
+     "n": 6,
+     "ok": 6,
+     "rate": 1.0
+    },
+    "real385": {
+     "n": 5,
+     "ok": 4,
+     "rate": 0.8
+    },
+    "id120": {
+     "n": 6,
+     "ok": 3,
+     "rate": 0.5
+    }
+   },
+   "note": "G1-C v2 smooth 44.1 kHz; supersedes contaminated G1-C v1",
+   "updated_at": "2026-10-03T01:23:53Z"
+  }
  },
  "d3_binding": {
   "D3-R0": "NON-EMPTY",
