@@ -154,5 +154,14 @@
  "component_valid": true,
  "invariant": "perceptual identity fail = realization quality, not Component FAIL",
  "D3-R2": "HOLD",
- "next": "do not flip production_ready; if identity at 385 is required, run longer-stimulus / known-template ABX (historical protocol) rather than which-is-target on 0.6 s clips"
+ "next": "do not flip production_ready; if identity at 385 is required, run longer-stimulus / known-template ABX (historical protocol) rather than which-is-target on 0.6 s clips",
+ "INVALIDATION": {
+  "status": "INVALID / CONTAMINATED",
+  "reason": "renders used 10ms frame-concat pulse/stutter (rq_render_smooth root cause); principal: phonemes nearly unidentifiable",
+  "invalidated_at": "2026-10-03T01:10:07Z",
+  "superseded_by": "rq_g1c_v2 (smooth 44.1 kHz continuous waveguide)",
+  "do_not_use_for": "production_ready, identity claims, D3-R2"
+ },
+ "production_ready_120_385": false,
+ "G1C_PILOT_PASS": null
 }

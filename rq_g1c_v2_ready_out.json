@@ -1,0 +1,26 @@
+{
+ "gate": "G1-C v2 readiness (smooth 44.1 kHz)",
+ "date": "2026-10-03T01:10:07Z",
+ "invalidates": {
+  "rq_g1c_out.json": "CONTAMINATED — 10ms frame-concat pulse renders",
+  "rq_g1c_followup_out.json": "CONTAMINATED — same pulse artifact",
+  "reason": "principal listening: real smooth, render 脉冲/突突; identity scores uninterpretable"
+ },
+ "checks": [
+  {
+   "check": "assets_44k_smooth",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "renders_44100",
+   "ok": true,
+   "detail": "{'a': 44100, 'i': 44100, 'u': 44100, 'e': 44100, 'o': 44100}"
+  }
+ ],
+ "n_trials": 25,
+ "html": "rq_gt_pair/g1c_v2.html",
+ "keys": "rq_gt_pair/g1c_v2_keys.json",
+ "production_ready": false,
+ "note": "Human score after answering; 385 register is primary."
+}

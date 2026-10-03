@@ -1,0 +1,255 @@
+{
+ "seed": 20261004,
+ "trials": [
+  {
+   "trial_id": "which_real_a_385",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /a/ ? (one is render @385Hz)",
+   "A": "real_a.wav",
+   "B": "render_a_f0385.wav",
+   "answer_key": "A",
+   "phoneme": "a",
+   "f0": 385
+  },
+  {
+   "trial_id": "which_real_a_120",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /a/ ? (one is render @120Hz)",
+   "A": "render_a_f0120.wav",
+   "B": "real_a.wav",
+   "answer_key": "B",
+   "phoneme": "a",
+   "f0": 120
+  },
+  {
+   "trial_id": "which_real_i_385",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /i/ ? (one is render @385Hz)",
+   "A": "real_i.wav",
+   "B": "render_i_f0385.wav",
+   "answer_key": "A",
+   "phoneme": "i",
+   "f0": 385
+  },
+  {
+   "trial_id": "which_real_i_120",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /i/ ? (one is render @120Hz)",
+   "A": "render_i_f0120.wav",
+   "B": "real_i.wav",
+   "answer_key": "B",
+   "phoneme": "i",
+   "f0": 120
+  },
+  {
+   "trial_id": "which_real_u_385",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /u/ ? (one is render @385Hz)",
+   "A": "render_u_f0385.wav",
+   "B": "real_u.wav",
+   "answer_key": "B",
+   "phoneme": "u",
+   "f0": 385
+  },
+  {
+   "trial_id": "which_real_u_120",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /u/ ? (one is render @120Hz)",
+   "A": "render_u_f0120.wav",
+   "B": "real_u.wav",
+   "answer_key": "B",
+   "phoneme": "u",
+   "f0": 120
+  },
+  {
+   "trial_id": "which_real_e_385",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /e/ ? (one is render @385Hz)",
+   "A": "real_e.wav",
+   "B": "render_e_f0385.wav",
+   "answer_key": "A",
+   "phoneme": "e",
+   "f0": 385
+  },
+  {
+   "trial_id": "which_real_e_120",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /e/ ? (one is render @120Hz)",
+   "A": "real_e.wav",
+   "B": "render_e_f0120.wav",
+   "answer_key": "A",
+   "phoneme": "e",
+   "f0": 120
+  },
+  {
+   "trial_id": "which_real_o_385",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /o/ ? (one is render @385Hz)",
+   "A": "real_o.wav",
+   "B": "render_o_f0385.wav",
+   "answer_key": "A",
+   "phoneme": "o",
+   "f0": 385
+  },
+  {
+   "trial_id": "which_real_o_120",
+   "type": "which_is_real",
+   "question": "Which is the real singer vowel /o/ ? (one is render @120Hz)",
+   "A": "real_o.wav",
+   "B": "render_o_f0120.wav",
+   "answer_key": "A",
+   "phoneme": "o",
+   "f0": 120
+  },
+  {
+   "trial_id": "which_is_a_385",
+   "type": "vowel_identity",
+   "question": "Which file is /a/ @ 385 Hz?",
+   "A": "render_i_f0385.wav",
+   "B": "render_a_f0385.wav",
+   "answer_key": "B",
+   "f0": 385,
+   "target": "/a/"
+  },
+  {
+   "trial_id": "which_is_i_385",
+   "type": "vowel_identity",
+   "question": "Which file is /i/ @ 385 Hz?",
+   "A": "render_u_f0385.wav",
+   "B": "render_i_f0385.wav",
+   "answer_key": "B",
+   "f0": 385,
+   "target": "/i/"
+  },
+  {
+   "trial_id": "which_is_u_385",
+   "type": "vowel_identity",
+   "question": "Which file is /u/ @ 385 Hz?",
+   "A": "render_a_f0385.wav",
+   "B": "render_u_f0385.wav",
+   "answer_key": "B",
+   "f0": 385,
+   "target": "/u/"
+  },
+  {
+   "trial_id": "which_is_e_385",
+   "type": "vowel_identity",
+   "question": "Which file is /e/ @ 385 Hz?",
+   "A": "render_o_f0385.wav",
+   "B": "render_e_f0385.wav",
+   "answer_key": "B",
+   "f0": 385,
+   "target": "/e/"
+  },
+  {
+   "trial_id": "which_is_o_385",
+   "type": "vowel_identity",
+   "question": "Which file is /o/ @ 385 Hz?",
+   "A": "render_o_f0385.wav",
+   "B": "render_e_f0385.wav",
+   "answer_key": "A",
+   "f0": 385,
+   "target": "/o/"
+  },
+  {
+   "trial_id": "which_is_a_385",
+   "type": "vowel_identity",
+   "question": "Which file is /a/ @ 385 Hz?",
+   "A": "render_a_f0385.wav",
+   "B": "render_u_f0385.wav",
+   "answer_key": "A",
+   "f0": 385,
+   "target": "/a/"
+  },
+  {
+   "trial_id": "which_is_a_120",
+   "type": "vowel_identity",
+   "question": "Which file is /a/ @ 120 Hz?",
+   "A": "render_a_f0120.wav",
+   "B": "render_i_f0120.wav",
+   "answer_key": "A",
+   "f0": 120,
+   "target": "/a/"
+  },
+  {
+   "trial_id": "which_is_i_120",
+   "type": "vowel_identity",
+   "question": "Which file is /i/ @ 120 Hz?",
+   "A": "render_u_f0120.wav",
+   "B": "render_i_f0120.wav",
+   "answer_key": "B",
+   "f0": 120,
+   "target": "/i/"
+  },
+  {
+   "trial_id": "which_is_u_120",
+   "type": "vowel_identity",
+   "question": "Which file is /u/ @ 120 Hz?",
+   "A": "render_a_f0120.wav",
+   "B": "render_u_f0120.wav",
+   "answer_key": "B",
+   "f0": 120,
+   "target": "/u/"
+  },
+  {
+   "trial_id": "which_is_e_120",
+   "type": "vowel_identity",
+   "question": "Which file is /e/ @ 120 Hz?",
+   "A": "render_o_f0120.wav",
+   "B": "render_e_f0120.wav",
+   "answer_key": "B",
+   "f0": 120,
+   "target": "/e/"
+  },
+  {
+   "trial_id": "which_is_o_120",
+   "type": "vowel_identity",
+   "question": "Which file is /o/ @ 120 Hz?",
+   "A": "render_e_f0120.wav",
+   "B": "render_o_f0120.wav",
+   "answer_key": "B",
+   "f0": 120,
+   "target": "/o/"
+  },
+  {
+   "trial_id": "which_is_a_120",
+   "type": "vowel_identity",
+   "question": "Which file is /a/ @ 120 Hz?",
+   "A": "render_u_f0120.wav",
+   "B": "render_a_f0120.wav",
+   "answer_key": "B",
+   "f0": 120,
+   "target": "/a/"
+  },
+  {
+   "trial_id": "same_vowel_a_385",
+   "type": "same_vowel",
+   "question": "A=render /a/ @385, B=real /a/. Same vowel identity? (A=yes, B=no)",
+   "A": "render_a_f0385.wav",
+   "B": "real_a.wav",
+   "answer_key": "A",
+   "f0": 385,
+   "target": "a"
+  },
+  {
+   "trial_id": "same_vowel_i_385",
+   "type": "same_vowel",
+   "question": "A=render /i/ @385, B=real /i/. Same vowel identity? (A=yes, B=no)",
+   "A": "render_i_f0385.wav",
+   "B": "real_i.wav",
+   "answer_key": "A",
+   "f0": 385,
+   "target": "i"
+  },
+  {
+   "trial_id": "same_vowel_u_385",
+   "type": "same_vowel",
+   "question": "A=render /u/ @385, B=real /u/. Same vowel identity? (A=yes, B=no)",
+   "A": "render_u_f0385.wav",
+   "B": "real_u.wav",
+   "answer_key": "A",
+   "f0": 385,
+   "target": "u"
+  }
+ ]
+}
