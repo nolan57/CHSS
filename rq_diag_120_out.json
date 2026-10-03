@@ -1,0 +1,230 @@
+{
+ "gate": "G1-C@120 diagnostic (NOT repair)",
+ "date": "2026-10-03T01:40:28Z",
+ "frozen_context": {
+  "renderer": "continuous 44.1 kHz waveguide (pulse artifact excluded)",
+  "component": "geo-lib identity frozen",
+  "G1C_v2_385": 1.0,
+  "G1C_v2_120": 0.5,
+  "G1C_v2_note": "both scores from same renderer/component/protocol"
+ },
+ "implementation_params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "identity_frozen": true,
+ "no_training": true,
+ "cells": {
+  "120": {
+   "P1.3": {
+    "F1_soft": {
+     "a": 361.5819089584917,
+     "i": 360.01342857505136,
+     "u": 360.0045058663802
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": false,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "per_vowel": {
+    "a": {
+     "soft_F1": 361.5819089584917,
+     "soft_F2": 1552.6798595588814,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 282.9969484633833,
+     "e_soft_F2": 58.90239373856889,
+     "gt_F1F2": [
+      644.578857421875,
+      1493.7774658203125
+     ],
+     "band_energy": {
+      "250_800": 39.75577821337058,
+      "800_1500": 4.1848906915369914,
+      "1500_2500": 2.8595921953980117
+     }
+    },
+    "i": {
+     "soft_F1": 360.01342857505136,
+     "soft_F2": 1559.9545419405695,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 130.0095816788549,
+     "e_soft_F2": 33.06901762974303,
+     "gt_F1F2": [
+      490.02301025390625,
+      1593.0235595703125
+     ],
+     "band_energy": {
+      "250_800": 43.59250084163106,
+      "800_1500": 2.203730548012151,
+      "1500_2500": 2.766143090607224
+     }
+    },
+    "u": {
+     "soft_F1": 360.0045058663802,
+     "soft_F2": 1440.011314175254,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 102.04838109651041,
+     "e_soft_F2": 134.54927804244153,
+     "gt_F1F2": [
+      462.0528869628906,
+      1305.4620361328125
+     ],
+     "band_energy": {
+      "250_800": 43.92435610238416,
+      "800_1500": 4.767887537683011,
+      "1500_2500": 0.6126827065328007
+     }
+    }
+   },
+   "identity_margins": {
+    "a-i": {
+     "d_soft_F1": 1.568480383440317,
+     "d_soft_F2": 7.274682381688081,
+     "band_dist": 0.1569726458890988,
+     "margin": 36.60035075210412
+    },
+    "a-u": {
+     "d_soft_F1": 1.5774030921114672,
+     "d_soft_F2": 112.66854538362736,
+     "band_dist": 0.3261367244466081,
+     "margin": 123.13902067324676
+    },
+    "i-u": {
+     "d_soft_F1": 0.008922708671150303,
+     "d_soft_F2": 119.94322776531544,
+     "band_dist": 0.36793100150841135,
+     "margin": 133.56673689301113
+    }
+   },
+   "min_identity_margin": 36.60035075210412,
+   "f1_soft_spread_hz": 1.5774030921114672,
+   "non_harmonic_peak_count": 0,
+   "harmonic_dominated": true,
+   "spectrum_identity_separated": true,
+   "f1_collapsed": true
+  },
+  "385": {
+   "P1.3": {
+    "F1_soft": {
+     "a": 700.7984812391767,
+     "i": 384.9756989011798,
+     "u": 384.9756497395476
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": true
+   },
+   "per_vowel": {
+    "a": {
+     "soft_F1": 700.7984812391767,
+     "soft_F2": 1498.1871606206619,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 56.21962381730168,
+     "e_soft_F2": 4.409694800349371,
+     "gt_F1F2": [
+      644.578857421875,
+      1493.7774658203125
+     ],
+     "band_energy": {
+      "250_800": 193.93140661506035,
+      "800_1500": 19.531581257876425,
+      "1500_2500": 19.481307373501615
+     }
+    },
+    "i": {
+     "soft_F1": 384.9756989011798,
+     "soft_F2": 1537.231095773489,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 105.04731135272647,
+     "e_soft_F2": 55.79246379682354,
+     "gt_F1F2": [
+      490.02301025390625,
+      1593.0235595703125
+     ],
+     "band_energy": {
+      "250_800": 197.5919918405864,
+      "800_1500": 12.969539263230258,
+      "1500_2500": 15.901254793989505
+     }
+    },
+    "u": {
+     "soft_F1": 384.9756497395476,
+     "soft_F2": 1154.9842492038374,
+     "env_peaks_hz": [],
+     "env_peaks_harmonic_locked": [],
+     "non_harmonic_peaks_hz": [],
+     "e_soft_F1": 77.07723722334305,
+     "e_soft_F2": 150.4777869289751,
+     "gt_F1F2": [
+      462.0528869628906,
+      1305.4620361328125
+     ],
+     "band_energy": {
+      "250_800": 197.27104839481424,
+      "800_1500": 15.88787681859124,
+      "1500_2500": 4.1423630820399175
+     }
+    }
+   },
+   "identity_margins": {
+    "a-i": {
+     "d_soft_F1": 315.8227823379969,
+     "d_soft_F2": 39.04393515282709,
+     "band_dist": 0.1130149231109059,
+     "margin": 357.9477345365916
+    },
+    "a-u": {
+     "d_soft_F1": 315.8228314996291,
+     "d_soft_F2": 343.20291141682446,
+     "band_dist": 0.3287291587924043,
+     "margin": 553.1701189665222
+    },
+    "i-u": {
+     "d_soft_F1": 4.916163220514136e-05,
+     "d_soft_F2": 382.24684656965155,
+     "band_dist": 0.29765912681958073,
+     "margin": 250.65529781037412
+    }
+   },
+   "min_identity_margin": 250.65529781037412,
+   "f1_soft_spread_hz": 315.8228314996291,
+   "non_harmonic_peak_count": 0,
+   "harmonic_dominated": true,
+   "spectrum_identity_separated": true,
+   "f1_collapsed": false
+  }
+ },
+ "classification": {
+  "verdict": "RENDERER_REALIZATION_FAILURE_CANDIDATE",
+  "reading": "F1 soft spread only 1.6 Hz at 120 (a/i/u all ~360 Hz) + P1.3 basin FAIL + G1-C FAIL → low-F0 F1 identity collapse in realization (candidate). Residual F2/band margin 36.6 is weak. NOT a pulse artifact (continuous 44.1 kHz).",
+  "decision_table": {
+   "P1.3 PASS + spectrum OK + G1C FAIL": "PERCEPTUAL_BOTTLENECK_CANDIDATE",
+   "P1.3 FAIL + spectrum collapse + G1C FAIL": "RENDERER_REALIZATION_FAILURE_CANDIDATE",
+   "observables disagree": "OBSERVABLE_LIMITED",
+   "all machine PASS + listener FAIL": "PERCEPTUAL_DISCRIMINATION_BOUNDARY_CANDIDATE"
+  }
+ },
+ "control_385_ok": true,
+ "production_ready_385": true,
+ "production_ready_120": false,
+ "next": "DIAGNOSTIC only — do not open PCA-3 or train. If verdict=RENDERER_REALIZATION_FAILURE_CANDIDATE → RQ track decision. If PERCEPTUAL_* → exclude F0=120 from production scope (architecture-legal)."
+}
