@@ -105,10 +105,12 @@ def main() -> int:
         check(f"RULE_{v}_has_FAIL_row",
               "FAIL" in statuses,
               f"regimes={statuses}")
+        prod = str(st.get("production_ready"))
+        prod_not_full = prod in ("False", "false", "False") or prod.startswith("PARTIAL")
         check(f"RULE_{v}_not_collapse",
               st.get("component_valid") == "VALID" and "FAIL" in statuses
               and st.get("renderer_certified") not in ("PASS",)
-              and str(st.get("production_ready")) in ("False", "false", False),
+              and prod_not_full,
               f"valid={st.get('component_valid')} "
               f"renderer={st.get('renderer_certified')} "
               f"prod={st.get('production_ready')}")

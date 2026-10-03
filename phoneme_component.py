@@ -104,7 +104,11 @@ class ArticulationSpec:
     """Constraints the physical realization must satisfy."""
     min_area_cm2: float = MIN_AREA_CM2
     passivity: bool = True
-    valid_f0_range: Tuple[float, float] = (80.0, 500.0)
+    # Singing production coverage (2026-10-03 freeze): 80–700 Hz
+    valid_f0_range: Tuple[float, float] = (80.0, 700.0)
+    f0_phase1_grid: Tuple[float, ...] = (
+        100.0, 120.0, 160.0, 200.0, 250.0, 300.0, 385.0, 500.0, 600.0, 700.0,
+    )
     a12_alpha_max: float = A12_ALPHA_MAX
     identity_safe_alpha_obs: float = IDENTITY_SAFE_ALPHA_OBS
     context_may_change: Tuple[str, ...] = (

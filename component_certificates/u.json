@@ -45,10 +45,22 @@
    "passivity": true,
    "valid_f0_range": [
     80.0,
-    500.0
+    700.0
    ],
    "a12_alpha_max": 0.3,
-   "identity_safe_alpha_obs": 0.1
+   "identity_safe_alpha_obs": 0.1,
+   "f0_phase1_grid": [
+    100,
+    120,
+    160,
+    200,
+    250,
+    300,
+    385,
+    500,
+    600,
+    700
+   ]
   },
   "status": "PASS",
   "evidence": [
@@ -297,5 +309,41 @@
   "script": "certify_components.py",
   "phase": "PCA-2",
   "principle": "D3 evidence -> certificates; NOT D3 -> train another model"
+ },
+ "f0_coverage": {
+  "production_target_hz": [
+   80,
+   700
+  ],
+  "phase1_grid_hz": [
+   100,
+   120,
+   160,
+   200,
+   250,
+   300,
+   385,
+   500,
+   600,
+   700
+  ],
+  "certified_now": {
+   "385": "PASS_G1C_v2"
+  },
+  "required_open": {
+   "120": "FAIL priority diagnostic RENDERER_REALIZATION_FAILURE_CANDIDATE",
+   "others": "NOT_YET_CERTIFIED"
+  },
+  "out_of_core": [
+   "lt_80",
+   "gt_700"
+  ],
+  "rules": [
+   "120 in scope",
+   "385 != full singing pass",
+   "identity stable vs F0",
+   "continuous [80,700] bar"
+  ],
+  "spec": "Phoneme_Component_Architecture_C0_Completion.md#11"
  }
 }
