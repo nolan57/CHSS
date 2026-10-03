@@ -1,21 +1,21 @@
 {
  "gate": "Real-Singing Benchmark v0 (SING-1→SING-2 baseline)",
- "date": "2026-10-03T14:24:42Z",
+ "date": "2026-10-03T14:57:51Z",
  "role": "baseline evaluation — NOT production gate",
  "returncode": 0,
- "n_clips": 6,
+ "n_clips": 7,
  "summary": {
   "RS_C1_F0_trajectory": {
-   "mean_corr": 0.7248333333333333,
+   "mean_corr": 0.5942857142857143,
    "bar": "report-only v0 (corr > 0.3 = weak-consistent)",
    "PASS_REPORT": true
   },
   "RS_C2_timing": {
-   "mean_dur_ratio": 1.0083333333333333,
+   "mean_dur_ratio": 1.0071428571428571,
    "note": "DSS traj capped 1.5–5 s; ratio is consistency, not gold match"
   },
   "RS_C3_lyric_identity": {
-   "n_clips": 6,
+   "n_clips": 7,
    "mapped_vowels_only": true,
    "note": "v0 maps vowels; consonants not yet in singing stack"
   },
@@ -25,7 +25,7 @@
    "PASS": true
   },
   "RS_C5_dynamics": {
-   "mean_corr": 0.45166666666666666,
+   "mean_corr": 0.5155714285714286,
    "bar": "report-only v0"
   },
   "RS_C6_human_listening": "OPEN — package below"

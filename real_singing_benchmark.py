@@ -56,6 +56,7 @@ from kl_renderer import KLRenderer, DEFAULT_PARAMS
 PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
 GEO_LIB = os.path.join(BASE, "data_pipeline", "dA9_vowel_geo_lib.npz")
 OS_ROOT = Path(BASE) / "data_pipeline" / "opensinger_extracted" / "OpenSinger"
+PROMPT_DIR = Path(r"D:\Docs\output\prompt")
 OUT_DIR = Path(BASE) / "real_singing_bench"
 TARGET_SR = 44100
 VOWELS = ("a", "i", "u", "e", "o")
@@ -126,6 +127,58 @@ def rms_track(y, sr, hop_s=0.02):
         float(np.sqrt((y[i:i + hop] ** 2).mean() + 1e-12))
         for i in range(0, max(1, y.size - hop), hop)
     ])
+
+
+def parse_textgrid_phones(tg_path):
+    """Minimal IntervalTier parse for name = phones."""
+    text = Path(tg_path).read_text(encoding="utf-8", errors="replace")
+    idx = text.find('name = "phones"')
+    if idx < 0:
+        return []
+    chunk = text[idx:]
+    # intervals with xmin/xmax/text
+    import re
+    blocks = re.findall(
+        r"intervals \[\d+\]:\s*\n\s*xmin = ([0-9.]+)\s*\n\s*xmax = ([0-9.]+)\s*\n\s*text = \"([^\"]*)\"",
+        chunk,
+    )
+    out = []
+    for a, b, lab in blocks:
+        out.append((float(a), float(b), lab))
+    return out
+
+
+# IPA-ish vowels in the prompt TextGrid → inventory
+IPA_VOWEL = {
+    "a": "a", "ɐ": "a", "ɑ": "a", "ɒ": "o",
+    "e": "e", "ɛ": "e", "æ": "e",
+    "i": "i", "ɪ": "i", "y": "u", "ɨ": "i",
+    "o": "o", "ɔ": "o", "ʊ": "u", "u": "u", "ʉ": "u",
+    "ɵ": "u", "œ": "e", "ø": "e",
+}
+
+
+def load_prompt_clip():
+    if not PROMPT_DIR.is_dir():
+        return None
+    wav = PROMPT_DIR / "1988-2-04_000.wav"
+    f0p = PROMPT_DIR / "1988-2-04_000.f0.npy"
+    tg = PROMPT_DIR / "TextGrid" / "1988-2-04_000.TextGrid"
+    if not wav.exists():
+        return None
+    y, sr = read_wav(wav)
+    f0_arr = np.load(f0p) if f0p.exists() else None
+    phones = parse_textgrid_phones(tg) if tg.exists() else []
+    vowels = []
+    for a, b, lab in phones:
+        v = IPA_VOWEL.get(lab) or IPA_VOWEL.get(lab[:1])
+        if v in VOWELS and (b - a) >= 0.04:
+            vowels.append(v)
+    return {
+        "path": wav, "y": y, "sr": sr, "f0_arr": f0_arr,
+        "phones": phones, "vowels": vowels or ["a"],
+        "lyric_file": PROMPT_DIR / "1988-2-04_000.txt",
+    }
 
 
 def pick_clips(k=6):
@@ -236,16 +289,51 @@ def main() -> int:
     a44_lib = lib["a44"].item()
 
     picks = pick_clips(6)
+    # real singing sample from D:\Docs\output\prompt (user-provided)
+    prompt = load_prompt_clip()
+    if prompt is not None:
+        picks.append({
+            "path": prompt["path"],
+            "lab": [],  # filled from IPA vowels
+            "dur": prompt["y"].size / prompt["sr"],
+            "sr": prompt["sr"],
+            "txt": prompt["lyric_file"],
+            "_prompt": prompt,
+        })
     rows = []
     for i, c in enumerate(picks):
-        y_real, sr = read_wav(c["path"])
+        if c.get("_prompt"):
+            pr = c["_prompt"]
+            y_real, sr = pr["y"], pr["sr"]
+            vowels = pr["vowels"]
+            if pr["f0_arr"] is not None and pr["f0_arr"].size > 4:
+                f0_raw = pr["f0_arr"].astype(np.float64)
+                # keep full timeline (0=unvoiced → hold last voiced) for fair F0(t)
+                voiced_mask = f0_raw > 1
+                if voiced_mask.any():
+                    last = f0_raw[voiced_mask][0]
+                    f0_filled = []
+                    for x in f0_raw:
+                        if x > 1:
+                            last = x
+                        f0_filled.append(last)
+                    f0s = np.asarray(f0_filled, dtype=np.float64)
+                else:
+                    f0s = np.full(max(8, f0_raw.size), 150.0)
+                ts = np.linspace(0, y_real.size / sr, f0s.size)
+            else:
+                ts, f0s = est_f0_track(y_real, TARGET_SR)
+            lab_txt = [p[2] for p in pr["phones"]]
+        else:
+            y_real, sr = read_wav(c["path"])
+            vowels = map_phones(c["lab"])
+            lab_txt = c["lab"]
+            ts, f0s = est_f0_track(y_real, TARGET_SR)
         if sr != TARGET_SR:
             # simple linear resample
             n2 = int(round(y_real.size * TARGET_SR / sr))
             y_real = np.interp(np.linspace(0, 1, n2),
                                np.linspace(0, 1, y_real.size), y_real)
-        vowels = map_phones(c["lab"])
-        ts, f0s = est_f0_track(y_real, TARGET_SR)
         if f0s.size < 3:
             f0s = np.array([150.0, 150.0, 150.0])
             ts = np.array([0.0, 0.5, 1.0])
@@ -253,7 +341,8 @@ def main() -> int:
         dur = y_real.size / TARGET_SR
 
         traj = build_singing_traj(
-            vowels, ts, f0s, min(5.0, max(1.5, dur)))
+            vowels, ts, f0s,
+            min(12.5 if c.get("_prompt") else 5.0, max(1.5, dur)))
         y_dss, buf = render_dss(traj)
         # RS-C5: apply real dynamics as Realization gain (not Acoustic)
         if rms_r.size >= 4 and y_dss.size > 16:
@@ -266,12 +355,20 @@ def main() -> int:
 
         # RS-C1 F0 trajectory: correlation of tracks (loose resample)
         f0_corr = None
+        f0_cents = None
         if f0s.size > 4 and f0_d.size > 4:
             n = min(f0s.size, f0_d.size)
             a = f0s[:n] - f0s[:n].mean()
             b = f0_d[:n] - f0_d[:n].mean()
             denom = (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12)
             f0_corr = float((a * b).sum() / denom)
+            # robust: median |cents| on finite pairs
+            pairs = []
+            for k in range(n):
+                if f0s[k] > 1 and f0_d[k] > 1:
+                    pairs.append(abs(1200.0 * math.log(f0_d[k] / f0s[k]) / math.log(2)))
+            if pairs:
+                f0_cents = float(np.median(pairs))
 
         # RS-C2 timing: duration ratio
         dur_ratio = float(dur / max(1e-6, y_dss.size / TARGET_SR))
@@ -300,14 +397,16 @@ def main() -> int:
 
         rows.append({
             "id": name,
-            "source": str(c["path"].relative_to(BASE)),
+            "source": str(c["path"]) if not str(c["path"]).startswith(BASE)
+            else str(Path(c["path"]).relative_to(BASE)),
             "lyric": c["txt"].read_text(encoding="utf-8").strip()
             if c["txt"].exists() else "",
-            "lab": c["lab"],
+            "lab": lab_txt,
             "vowels_mapped": vowels,
             "real_dur_s": round(dur, 3),
             "dss_dur_s": round(y_dss.size / TARGET_SR, 3),
             "RS_C1_F0_corr": round(f0_corr, 3) if f0_corr is not None else None,
+            "RS_C1_F0_median_cents": round(f0_cents, 1) if f0_cents is not None else None,
             "RS_C2_dur_ratio": round(dur_ratio, 3),
             "RS_C3_vowel_count_real": n_v_real,
             "RS_C3_vowel_count_dss": n_v_dss,
