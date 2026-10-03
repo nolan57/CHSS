@@ -1,0 +1,169 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<title>G1-C v2 — smooth 44.1 kHz</title>
+<style>body{font-family:sans-serif;margin:24px;background:#0f1115;color:#eee}
+.t{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:12px;margin:10px 0}
+audio{width:100%;display:block;margin:4px 0}
+select{margin:8px 2px}</style></head><body>
+<h1>G1-C v2 — Smooth 44.1 kHz Renders</h1>
+<p>Prior G1-C is <b>INVALID</b> (10 ms pulse artifact). This sheet uses continuous waveguide @ 44.1 kHz. 385 Hz is the clearer register — take your time.</p>
+<div class='t'>
+<b>1.</b> Which is the real singer vowel /a/ ? (one is render @385Hz)<br/>
+A: <audio controls preload="metadata" src="real_a.wav"></audio>
+B: <audio controls preload="metadata" src="render_a_f0385.wav"></audio>
+<select id='a0'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>2.</b> Which is the real singer vowel /a/ ? (one is render @120Hz)<br/>
+A: <audio controls preload="metadata" src="render_a_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="real_a.wav"></audio>
+<select id='a1'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>3.</b> Which is the real singer vowel /i/ ? (one is render @385Hz)<br/>
+A: <audio controls preload="metadata" src="real_i.wav"></audio>
+B: <audio controls preload="metadata" src="render_i_f0385.wav"></audio>
+<select id='a2'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>4.</b> Which is the real singer vowel /i/ ? (one is render @120Hz)<br/>
+A: <audio controls preload="metadata" src="render_i_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="real_i.wav"></audio>
+<select id='a3'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>5.</b> Which is the real singer vowel /u/ ? (one is render @385Hz)<br/>
+A: <audio controls preload="metadata" src="render_u_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="real_u.wav"></audio>
+<select id='a4'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>6.</b> Which is the real singer vowel /u/ ? (one is render @120Hz)<br/>
+A: <audio controls preload="metadata" src="render_u_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="real_u.wav"></audio>
+<select id='a5'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>7.</b> Which is the real singer vowel /e/ ? (one is render @385Hz)<br/>
+A: <audio controls preload="metadata" src="real_e.wav"></audio>
+B: <audio controls preload="metadata" src="render_e_f0385.wav"></audio>
+<select id='a6'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>8.</b> Which is the real singer vowel /e/ ? (one is render @120Hz)<br/>
+A: <audio controls preload="metadata" src="real_e.wav"></audio>
+B: <audio controls preload="metadata" src="render_e_f0120.wav"></audio>
+<select id='a7'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>9.</b> Which is the real singer vowel /o/ ? (one is render @385Hz)<br/>
+A: <audio controls preload="metadata" src="real_o.wav"></audio>
+B: <audio controls preload="metadata" src="render_o_f0385.wav"></audio>
+<select id='a8'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>10.</b> Which is the real singer vowel /o/ ? (one is render @120Hz)<br/>
+A: <audio controls preload="metadata" src="real_o.wav"></audio>
+B: <audio controls preload="metadata" src="render_o_f0120.wav"></audio>
+<select id='a9'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>11.</b> Which file is /a/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_i_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_a_f0385.wav"></audio>
+<select id='a10'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>12.</b> Which file is /i/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_u_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_i_f0385.wav"></audio>
+<select id='a11'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>13.</b> Which file is /u/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_a_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_u_f0385.wav"></audio>
+<select id='a12'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>14.</b> Which file is /e/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_o_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_e_f0385.wav"></audio>
+<select id='a13'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>15.</b> Which file is /o/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_o_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_e_f0385.wav"></audio>
+<select id='a14'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>16.</b> Which file is /a/ @ 385 Hz?<br/>
+A: <audio controls preload="metadata" src="render_a_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="render_u_f0385.wav"></audio>
+<select id='a15'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>17.</b> Which file is /a/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_a_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_i_f0120.wav"></audio>
+<select id='a16'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>18.</b> Which file is /i/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_u_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_i_f0120.wav"></audio>
+<select id='a17'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>19.</b> Which file is /u/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_a_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_u_f0120.wav"></audio>
+<select id='a18'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>20.</b> Which file is /e/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_o_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_e_f0120.wav"></audio>
+<select id='a19'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>21.</b> Which file is /o/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_e_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_o_f0120.wav"></audio>
+<select id='a20'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>22.</b> Which file is /a/ @ 120 Hz?<br/>
+A: <audio controls preload="metadata" src="render_u_f0120.wav"></audio>
+B: <audio controls preload="metadata" src="render_a_f0120.wav"></audio>
+<select id='a21'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>23.</b> A=render /a/ @385, B=real /a/. Same vowel identity? (A=yes, B=no)<br/>
+A: <audio controls preload="metadata" src="render_a_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="real_a.wav"></audio>
+<select id='a22'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>24.</b> A=render /i/ @385, B=real /i/. Same vowel identity? (A=yes, B=no)<br/>
+A: <audio controls preload="metadata" src="render_i_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="real_i.wav"></audio>
+<select id='a23'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+<div class='t'>
+<b>25.</b> A=render /u/ @385, B=real /u/. Same vowel identity? (A=yes, B=no)<br/>
+A: <audio controls preload="metadata" src="render_u_f0385.wav"></audio>
+B: <audio controls preload="metadata" src="real_u.wav"></audio>
+<select id='a24'><option value=''>—</option><option>A</option><option>B</option><option value='unsure'>unsure</option></select>
+</div>
+
+<button onclick="save()">Export answers</button>
+<script>
+function save(){
+  const n=25;
+  const rows=[];
+  for(let i=0;i<n;i++) rows.push({trial_index:i, answer:(document.getElementById('a'+i)||{}).value||''});
+  const blob=new Blob([JSON.stringify({answers:rows,ts:new Date().toISOString()},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='g1c_v2_answers.json';a.click();
+}
+</script></body></html>

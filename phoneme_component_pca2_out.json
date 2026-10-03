@@ -1,6 +1,6 @@
 {
  "gate": "PCA-2 Component Certification",
- "date": "2026-10-02T15:40:23Z",
+ "date": "2026-10-03T01:57:01Z",
  "objective": "D3 evidence -> per-component certificates -> renderer matrix",
  "mainline": "D3-R2 HOLD || PCA-2 GO",
  "checks": [
@@ -57,12 +57,12 @@
   {
    "check": "RULE_a_has_FAIL_row",
    "ok": true,
-   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS_G1C', 'FAIL', 'FAIL']"
   },
   {
    "check": "RULE_a_not_collapse",
    "ok": true,
-   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=PARTIAL:F0=385"
   },
   {
    "check": "OBS_a_220_flag",
@@ -87,12 +87,12 @@
   {
    "check": "RULE_i_has_FAIL_row",
    "ok": true,
-   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS_G1C', 'FAIL', 'FAIL']"
   },
   {
    "check": "RULE_i_not_collapse",
    "ok": true,
-   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=PARTIAL:F0=385"
   },
   {
    "check": "OBS_i_220_flag",
@@ -117,12 +117,12 @@
   {
    "check": "RULE_u_has_FAIL_row",
    "ok": true,
-   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS', 'FAIL', 'FAIL']"
+   "detail": "regimes=['PASS', 'OBSERVABLE-LIMITED', 'FAIL', 'PASS', 'PASS_G1C', 'FAIL', 'FAIL']"
   },
   {
    "check": "RULE_u_not_collapse",
    "ok": true,
-   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=False"
+   "detail": "valid=VALID renderer=CONDITIONAL / NOT PRODUCTION-CERTIFIED prod=PARTIAL:F0=385"
   },
   {
    "check": "OBS_u_220_flag",

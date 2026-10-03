@@ -1,0 +1,173 @@
+{
+ "gate": "PCA-3 Executable Phoneme Component",
+ "date": "2026-10-03T02:45:41Z",
+ "principle": "Component = executable articulation unit (state/trajectory); NOT mini-renderer; execute() → PhonemeTrajectory → Renderer → wav",
+ "objects": [
+  "PhonemeComponent",
+  "ExecutionContext",
+  "PhonemeState",
+  "PhonemeTrajectory",
+  "Renderer"
+ ],
+ "state_machine": [
+  "onset",
+  "stable",
+  "transition",
+  "offset"
+ ],
+ "api": [
+  "initialize",
+  "plan",
+  "step",
+  "transition",
+  "validate",
+  "execute"
+ ],
+ "checks": [
+  {
+   "check": "C1_executable_api",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "C2_trajectory_not_wav",
+   "ok": true,
+   "detail": "PhonemeTrajectory"
+  },
+  {
+   "check": "C3_identity_stable_vs_F0",
+   "ok": true,
+   "detail": "{'canon::a::pcf1-geo-lib-2026-10-02'}"
+  },
+  {
+   "check": "C4_state_machine",
+   "ok": true,
+   "detail": "{<Phase.STABLE: 'stable'>, <Phase.ONSET: 'onset'>, <Phase.OFFSET: 'offset'>}"
+  },
+  {
+   "check": "C5_transition_continuous",
+   "ok": true,
+   "detail": "max_jump=6.26e-05 kind=transition"
+  },
+  {
+   "check": "C7_identity_385_on_new_path",
+   "ok": true,
+   "detail": "{'a': 702.6568998096124, 'i': 384.97288088671104, 'u': 384.9728312041058}"
+  },
+  {
+   "check": "C8_no_identity_rewrite",
+   "ok": true,
+   "detail": "component_id matches phoneme"
+  },
+  {
+   "check": "C5b_sequence_render",
+   "ok": true,
+   "detail": "samples=21168"
+  }
+ ],
+ "static_rows": [
+  {
+   "vowel": "a",
+   "f0": 120.0,
+   "soft_F1F2": [
+    361.67418053687993,
+    1555.197913617629
+   ],
+   "gt_F1F2": [
+    644.578857421875,
+    1493.7774658203125
+   ],
+   "eF1": 282.90467688499507,
+   "eF2": 61.420447797316456,
+   "component_id": "canon::a::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "vowel": "a",
+   "f0": 385.0,
+   "soft_F1F2": [
+    702.6568998096124,
+    1499.8935247654654
+   ],
+   "gt_F1F2": [
+    644.578857421875,
+    1493.7774658203125
+   ],
+   "eF1": 58.078042387737355,
+   "eF2": 6.116058945152872,
+   "component_id": "canon::a::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "vowel": "i",
+   "f0": 120.0,
+   "soft_F1F2": [
+    360.14236149626686,
+    1560.052265494261
+   ],
+   "gt_F1F2": [
+    490.02301025390625,
+    1593.0235595703125
+   ],
+   "eF1": 129.8806487576394,
+   "eF2": 32.971294076051436,
+   "component_id": "canon::i::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "vowel": "i",
+   "f0": 385.0,
+   "soft_F1F2": [
+    384.97288088671104,
+    1537.279949083245
+   ],
+   "gt_F1F2": [
+    490.02301025390625,
+    1593.0235595703125
+   ],
+   "eF1": 105.05012936719521,
+   "eF2": 55.7436104870676,
+   "component_id": "canon::i::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "vowel": "u",
+   "f0": 120.0,
+   "soft_F1F2": [
+    360.1326516526825,
+    1440.0418443564377
+   ],
+   "gt_F1F2": [
+    462.0528869628906,
+    1305.4620361328125
+   ],
+   "eF1": 101.92023531020811,
+   "eF2": 134.57980822362515,
+   "component_id": "canon::u::pcf1-geo-lib-2026-10-02"
+  },
+  {
+   "vowel": "u",
+   "f0": 385.0,
+   "soft_F1F2": [
+    384.9728312041058,
+    1154.9226161611666
+   ],
+   "gt_F1F2": [
+    462.0528869628906,
+    1305.4620361328125
+   ],
+   "eF1": 77.08005575878485,
+   "eF2": 150.53941997164588,
+   "component_id": "canon::u::pcf1-geo-lib-2026-10-02"
+  }
+ ],
+ "f1_spread_120_hz": 1.5415288841974188,
+ "f1_385": {
+  "a": 702.6568998096124,
+  "i": 384.97288088671104,
+  "u": 384.9728312041058
+ },
+ "audio_dir": "pca3_audio/",
+ "identity_frozen": true,
+ "no_training": true,
+ "PASS": true,
+ "n_pass": 8,
+ "n_total": 8,
+ "note": "PCA-3 first version: no NN. 120 Hz realization status unchanged until Track-A regime work; this gate proves the executable abstraction."
+}
