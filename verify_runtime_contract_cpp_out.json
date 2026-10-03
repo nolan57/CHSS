@@ -1,0 +1,53 @@
+{
+ "gate": "C++ Runtime object model freeze (mirror of runtime_contract.py)",
+ "date": "2026-10-03T10:47:17Z",
+ "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+ "build": "build_runtime_object.bat",
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "C++ Runtime object model freeze smoke",
+  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+  "contract_schema": 1,
+  "checks": [
+   {
+    "id": "I1_acoustic_no_f0",
+    "ok": true,
+    "detail": "AcousticStateRef has no f0 member"
+   },
+   {
+    "id": "I2_realization_may_have_f0",
+    "ok": true,
+    "detail": "f0 present (legal)"
+   },
+   {
+    "id": "I3_geometry_not_identity",
+    "ok": true,
+    "detail": "GeometryState fields are geometry only"
+   },
+   {
+    "id": "I4_identity_not_harmonic_peaks",
+    "ok": true,
+    "detail": "IdentityState has no harmonic-peak fields"
+   },
+   {
+    "id": "I5_no_phoneme_wav",
+    "ok": true,
+    "detail": "parameters only; render → AudioBuffer"
+   },
+   {
+    "id": "I6_p1_not_1944",
+    "ok": true,
+    "detail": "P1 retarget CLOSED != 19->44 approved"
+   },
+   {
+    "id": "I0_geometry_length",
+    "ok": true,
+    "detail": "a44 length ok"
+   }
+  ],
+  "PASS": true
+ },
+ "python_mirror": "runtime_contract.py",
+ "PASS": true,
+ "note": "Header-only object graph; no DSP/NN. ABI freeze is a later step."
+}

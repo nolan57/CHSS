@@ -98,11 +98,32 @@ class KLRenderer(Renderer):
         duration_s = max(0.02, float(trajectory.duration_ms) / 1000.0)
         n_src = int(round(duration_s * int(ctx.sample_rate)))
         ctrl = self.lf_controls
-        u_g, _ = lf_flow(
-            f0, ctrl["tension"], ctrl["airflow"], ctrl["omega"],
-            ctrl["larynx_r"], ctrl["attack"], n_src,
-            sample_rate=int(ctx.sample_rate), noise_bias=-6.0,
+        # Continuous F0(t): if trajectory f0 varies, use phase-continuous source
+        use_f0t = (
+            f0s.size >= 2
+            and float(np.max(f0s) - np.min(f0s)) > 1e-3
+            or bool(getattr(trajectory, "meta", None) and
+                    (trajectory.meta or {}).get("f0_t_hz"))
         )
+        if use_f0t:
+            from tract.source_interface import lf_flow_f0t
+            if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
+                f0_traj = np.asarray(trajectory.meta["f0_t_hz"], dtype=np.float64)
+            else:
+                # expand frame f0 series to sample rate (linear)
+                f0_traj = f0s.astype(np.float64)
+            u_g = lf_flow_f0t(
+                f0_traj, n_src, sample_rate=int(ctx.sample_rate),
+                tension=ctrl["tension"], airflow=ctrl["airflow"],
+                omega=ctrl["omega"], larynx_r=ctrl["larynx_r"],
+                attack=ctrl["attack"],
+            )
+        else:
+            u_g, _ = lf_flow(
+                f0, ctrl["tension"], ctrl["airflow"], ctrl["omega"],
+                ctrl["larynx_r"], ctrl["attack"], n_src,
+                sample_rate=int(ctx.sample_rate), noise_bias=-6.0,
+            )
         n_lat = int(round(duration_s * wg.sample_rate))
         u_lat = F.interpolate(
             u_g.unsqueeze(1), size=n_lat, mode="linear", align_corners=False

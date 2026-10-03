@@ -1,0 +1,193 @@
+{
+ "gate": "G1-C perceptual package readiness (Thread B)",
+ "date": "2026-10-03T10:55:22Z",
+ "independent_of_P0_P1": true,
+ "purpose": "Validate AcousticState → Realization → 44.1 kHz is ready for human G1-C. Does NOT replace listening.",
+ "assets": {
+  "n_rows": 15,
+  "n_ok": 15,
+  "missing": [],
+  "rows": [
+   {
+    "kind": "real",
+    "id": "real_a",
+    "info": {
+     "sr": 48000,
+     "n": 20640,
+     "sec": 0.43,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_a_f0120.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_a_f0385.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "real",
+    "id": "real_i",
+    "info": {
+     "sr": 48000,
+     "n": 22656,
+     "sec": 0.472,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_i_f0120.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_i_f0385.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "real",
+    "id": "real_u",
+    "info": {
+     "sr": 48000,
+     "n": 14400,
+     "sec": 0.3,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_u_f0120.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_u_f0385.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "real",
+    "id": "real_e",
+    "info": {
+     "sr": 48000,
+     "n": 14400,
+     "sec": 0.3,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_e_f0120.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_e_f0385.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "real",
+    "id": "real_o",
+    "info": {
+     "sr": 48000,
+     "n": 18986,
+     "sec": 0.396,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_o_f0120.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   },
+   {
+    "kind": "render",
+    "id": "render_o_f0385.wav",
+    "info": {
+     "sr": 44100,
+     "n": 35280,
+     "sec": 0.8,
+     "ch": 1,
+     "ok": true
+    }
+   }
+  ],
+  "html": true,
+  "keys": true
+ },
+ "runtime_audition": {
+  "manifest": true,
+  "n_files": 22,
+  "path": "audition_runtime/ (Primitive→Trajectory→KLRenderer)"
+ },
+ "anchors": {
+  "a_at_120": "key anchor (not the whole G1-C set)",
+  "set": "a/i/u/e/o × 120/385 + real references"
+ },
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "human_listening": "OPEN",
+ "PASS": true,
+ "note": "Serve via local HTTP (e.g. python -m http.server) so audio tags work; file:// greys some players."
+}

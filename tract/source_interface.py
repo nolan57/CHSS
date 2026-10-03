@@ -17,6 +17,7 @@ Acceptance (WBS V4.0-A5, see verify_v40_a5_interface.py):
     G3   engine-timeline round trip (16k) is finite and near-identical to the
          lattice signal (relative LSD < 1% over [80, 7000] Hz).
 """
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -62,6 +63,42 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
             float(harmonic_bias), device=dev, dtype=torch.float32))
     u_g = gl(**controls, n_samples=n_16k)          # (B, 16k) normalized
     return u_g, gl
+
+
+def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
+                tension=0.5, airflow=0.4, omega=0.5, larynx_r=0.5, attack=0.3):
+    """Phase-continuous glottal flow from F0(t) — no period reset.
+
+    Used for continuous glide (Engineering F0(t) gate). Rosenberg-like pulse
+    keyed by integrated phase; F0(t) linearly resampled to n_out samples.
+
+    Returns (B=1, n_out) tensor at `sample_rate`.
+    """
+    f0 = np.asarray(f0_t_hz, dtype=np.float64).reshape(-1)
+    if f0.size == 0:
+        return torch.zeros(1, max(1, int(n_out)))
+    if f0.size == 1:
+        f0 = np.full(max(2, int(n_out)), float(f0[0]))
+    # resample f0 trajectory to n_out
+    x_src = np.linspace(0.0, 1.0, f0.size)
+    x_dst = np.linspace(0.0, 1.0, int(n_out))
+    f0_n = np.interp(x_dst, x_src, f0)
+    f0_n = np.clip(f0_n, 40.0, 2000.0)
+    # integrated phase (continuous — no reset)
+    phase = np.cumsum(2.0 * np.pi * f0_n / float(sample_rate))
+    phase = np.mod(phase, 2.0 * np.pi)
+    # Rosenberg-like pulse in phase domain (oq ~ 0.4)
+    peak = 0.4
+    oq = 0.4
+    t = phase / (2.0 * np.pi)
+    u = np.zeros_like(t)
+    open_m = t < peak
+    close_m = (~open_m) & (t < peak + oq)
+    u[open_m] = 0.5 * (1.0 - np.cos(np.pi * t[open_m] / peak))
+    u[close_m] = 0.5 * (1.0 + np.cos(np.pi * (t[close_m] - peak) / oq))
+    # light amplitude from controls (keep scale similar to lf_flow output)
+    u = u * float(0.5 + 0.5 * airflow)
+    return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 
 
 def resample_linear(x_chw, dst_len):
