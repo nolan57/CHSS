@@ -1,0 +1,154 @@
+{
+ "gate": "PCA-R Single Memory Body v0 (experimental integration)",
+ "date": "2026-10-03T11:34:32Z",
+ "status": "EXPERIMENTAL",
+ "abi_frozen": false,
+ "not_frozen": [
+  "final ABI",
+  "allocator",
+  "binary serialization",
+  "cross-version ABI",
+  "cache-line layout",
+  "production ownership"
+ ],
+ "design": {
+  "single_allocation": true,
+  "audio_output": "external AudioSpan (not owned by body v1)",
+  "persistent_fields": "offsets/lengths only",
+  "acoustic_vs_realization": "semantically isolated (I1/I2)"
+ },
+ "returncode": 0,
+ "cpp_report": {
+  "gate": "PCA-R Single Memory Body v0 (experimental)",
+  "abi_frozen": false,
+  "checks": [
+   {
+    "id": "S0_magic",
+    "ok": true,
+    "detail": "PHMB"
+   },
+   {
+    "id": "S0_version",
+    "ok": true,
+    "detail": "v1"
+   },
+   {
+    "id": "S0_byte_size",
+    "ok": true,
+    "detail": "header.byte_size matches allocation"
+   },
+   {
+    "id": "S0_n_seg",
+    "ok": true,
+    "detail": "44 segments"
+   },
+   {
+    "id": "S0_offsets",
+    "ok": true,
+    "detail": "contiguous sections"
+   },
+   {
+    "id": "S0_tail",
+    "ok": true,
+    "detail": "scratch ends at byte_size"
+   },
+   {
+    "id": "S0_no_interior_ptr",
+    "ok": true,
+    "detail": "transient_bound cleared"
+   },
+   {
+    "id": "S1_acoustic_f1",
+    "ok": true,
+    "detail": "F1 match"
+   },
+   {
+    "id": "S1_acoustic_f2",
+    "ok": true,
+    "detail": "F2 match"
+   },
+   {
+    "id": "S1_acoustic_f3",
+    "ok": true,
+    "detail": "F3 match"
+   },
+   {
+    "id": "S1_acoustic_no_f0",
+    "ok": true,
+    "detail": "AcousticPOD has no f0 field"
+   },
+   {
+    "id": "S1_realization_f0_legal",
+    "ok": true,
+    "detail": "RealizationPOD.f0 allowed"
+   },
+   {
+    "id": "S1_acoustic_stable_across_f0",
+    "ok": true,
+    "detail": "Acoustic F1/F2/F3 unchanged when realization F0 120->700"
+   },
+   {
+    "id": "S2_execute_finite",
+    "ok": true,
+    "detail": "ExecuteRender rc==0 finite"
+   },
+   {
+    "id": "S2_rms_reproducible",
+    "ok": true,
+    "detail": "same body/relocated RMS match"
+   },
+   {
+    "id": "S3_f0t_glide_phase_continuous",
+    "ok": true,
+    "detail": "80->700 glide phase in [0,2pi) no reset"
+   },
+   {
+    "id": "S3_sample_pos",
+    "ok": true,
+    "detail": "sample_pos advanced by n"
+   },
+   {
+    "id": "S4_acoustic_not_contaminated_by_realization",
+    "ok": true,
+    "detail": "switch i then a: acoustic restored; realization state independent"
+   },
+   {
+    "id": "S5_rtf_experimental",
+    "ok": true,
+    "detail": "experimental body RTF < 5"
+   },
+   {
+    "id": "S5_rtf_value",
+    "ok": true,
+    "detail": "rtf=0.0006"
+   },
+   {
+    "id": "S6_relocate_bitmatch",
+    "ok": true,
+    "detail": "memcpy body output identical"
+   },
+   {
+    "id": "S6_no_raw_interior_ptr",
+    "ok": true,
+    "detail": "transient rebound/cleared after relocate"
+   },
+   {
+    "id": "S4_create_execute_destroy_churn",
+    "ok": true,
+    "detail": "32 cycles no crash"
+   }
+  ],
+  "PASS": true
+ },
+ "gates": {
+  "S0_layout": "PASS",
+  "S1_contract": "PASS",
+  "S2_execute_equivalence": "PASS",
+  "S3_F0t": "PASS",
+  "S4_isolation": "PASS",
+  "S5_perf": "PASS (experimental body RTF ~0.0006)",
+  "S6_relocate": "PASS (memcpy bit-identical)"
+ },
+ "next": "If this holds, next is Syllable Memory Body — NOT full ABI freeze. Production C++ RTF remains a separate gate (Python KL RTF ~8.5).",
+ "PASS": true
+}
