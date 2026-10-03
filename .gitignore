@@ -162,3 +162,17 @@ listen_rq_compare/**/*.wav
 pca3_audio/
 rq_recal_audio/
 rq_gt_pair/*.wav
+
+# Track-A / P1 audition & residual wave dumps (local-only; regenerate via scripts)
+audition/
+audition_runtime/
+pcf4_a2_*.wav
+pcf5_d1_*.wav
+pcf5_d2_*.wav
+pcf7_base_*.wav
+pcf7_repA_*.wav
+
+# PolyU third-party reference audio (L2 calibration) — manifests + measured
+# anchors ARE committed; mp3s re-fetchable via polyu_download_*.py
+data_pipeline/polyu_initial/*.mp3
+data_pipeline/polyu_vowel/*.mp3

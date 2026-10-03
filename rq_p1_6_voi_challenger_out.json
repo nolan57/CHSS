@@ -1,0 +1,298 @@
+{
+ "gate": "P1-6 19→44 Full Inversion Challenger (VOI — not a migration)",
+ "date": "2026-10-03T09:04:45Z",
+ "objective": "Does full 19→44 inversion deliver material net benefit over the already-passing 5-D retarget to justify complexity/regression risk?",
+ "frozen": [
+  "formants_meas",
+  "target vowels",
+  "tube length",
+  "acoustic objective",
+  "geometry constraints",
+  "evaluation metrics"
+ ],
+ "variable": "19 area nodes → 44 segs (cubic/linear log-area interp)",
+ "arms": {
+  "A": {
+   "arm": "A_5D_baseline",
+   "mean_e1": 4.098480224609375,
+   "mean_e2": 6.1197265625,
+   "max_e1": 15.718994140625,
+   "max_e2": 23.2626953125,
+   "mid_F1_spread_hz": 132.0,
+   "mean_e3": 56.04375,
+   "mean_smoothness": 0.0049508219316418125,
+   "mean_CSA": 0.00021436092368649334,
+   "positivity": true,
+   "per_vowel": {
+    "a": {
+     "F1": 644.0,
+     "F2": 1496.0,
+     "F3": 2576.0,
+     "e1": 0.578857421875,
+     "e2": 2.2225341796875,
+     "e3": 74.5087890625,
+     "CSA": 0.00023513261505083148,
+     "smoothness": 0.0033842335031052883,
+     "rel_L2": 0.12120313488620535,
+     "area_min": 0.00011534658879517481
+    },
+    "i": {
+     "F1": 488.0,
+     "F2": 1592.0,
+     "F3": 2672.0,
+     "e1": 2.02301025390625,
+     "e2": 1.0235595703125,
+     "e3": 72.82421875,
+     "CSA": 0.00019167963893944646,
+     "smoothness": 0.0032917184076745225,
+     "rel_L2": 0.20349696503598752,
+     "area_min": 0.0001456341589635591
+    },
+    "u": {
+     "F1": 464.0,
+     "F2": 1304.0,
+     "F3": 2720.0,
+     "e1": 1.947113037109375,
+     "e2": 1.4620361328125,
+     "e3": 49.309814453125,
+     "CSA": 0.00017803319279394305,
+     "smoothness": 0.005173640271766395,
+     "rel_L2": 0.2770528811033123,
+     "area_min": 9.39821396458895e-05
+    },
+    "e": {
+     "F1": 548.0,
+     "F2": 1484.0,
+     "F3": 2684.0,
+     "e1": 0.22442626953125,
+     "e2": 2.6278076171875,
+     "e3": 82.249755859375,
+     "CSA": 0.00021296012575333368,
+     "smoothness": 0.004609259532755458,
+     "rel_L2": 0.1532038975086118,
+     "area_min": 9.988781670171431e-05
+    },
+    "o": {
+     "F1": 596.0,
+     "F2": 1352.0,
+     "F3": 2708.0,
+     "e1": 15.718994140625,
+     "e2": 23.2626953125,
+     "e3": 1.326171875,
+     "CSA": 0.00025399904589491187,
+     "smoothness": 0.008295257942907398,
+     "rel_L2": 0.29545073070635747,
+     "area_min": 8.222969243991037e-05
+    }
+   },
+   "DOF": 5,
+   "n_starts": 1,
+   "n_fevals": null,
+   "runtime_s": 0.0,
+   "note": "already PASS; frozen baseline"
+  },
+  "B": {
+   "arm": "B_19to44_warm",
+   "mean_e1": 4.098480224609375,
+   "mean_e2": 5.534912109375,
+   "max_e1": 15.718994140625,
+   "max_e2": 11.2626953125,
+   "mid_F1_spread_hz": 132.0,
+   "mean_e3": 68.04375,
+   "mean_smoothness": 0.004334171752191536,
+   "mean_CSA": 0.00021308617603620273,
+   "positivity": true,
+   "per_vowel": {
+    "a": {
+     "F1": 644.0,
+     "F2": 1496.0,
+     "F3": 2564.0,
+     "e1": 0.578857421875,
+     "e2": 2.2225341796875,
+     "e3": 86.5087890625,
+     "CSA": 0.0002337768004469278,
+     "smoothness": 0.0027083868943654334,
+     "rel_L2": 0.12073666203704989,
+     "area_min": 0.00011627617924738095
+    },
+    "i": {
+     "F1": 488.0,
+     "F2": 1592.0,
+     "F3": 2660.0,
+     "e1": 2.02301025390625,
+     "e2": 1.0235595703125,
+     "e3": 84.82421875,
+     "CSA": 0.0001907402677700199,
+     "smoothness": 0.003183631180390253,
+     "rel_L2": 0.19930733911890877,
+     "area_min": 0.0001459133085692335
+    },
+    "u": {
+     "F1": 464.0,
+     "F2": 1316.0,
+     "F3": 2708.0,
+     "e1": 1.947113037109375,
+     "e2": 10.5379638671875,
+     "e3": 61.309814453125,
+     "CSA": 0.00017763509075048814,
+     "smoothness": 0.004644180967032919,
+     "rel_L2": 0.27228837028549674,
+     "area_min": 9.610638637196084e-05
+    },
+    "e": {
+     "F1": 548.0,
+     "F2": 1484.0,
+     "F3": 2672.0,
+     "e1": 0.22442626953125,
+     "e2": 2.6278076171875,
+     "e3": 94.249755859375,
+     "CSA": 0.00021145009391703936,
+     "smoothness": 0.00416960709841155,
+     "rel_L2": 0.15019608053668554,
+     "area_min": 0.00010121699279699604
+    },
+    "o": {
+     "F1": 596.0,
+     "F2": 1340.0,
+     "F3": 2696.0,
+     "e1": 15.718994140625,
+     "e2": 11.2626953125,
+     "e3": 13.326171875,
+     "CSA": 0.00025182862729653823,
+     "smoothness": 0.006965052620757522,
+     "rel_L2": 0.28189463463304837,
+     "area_min": 8.431107383685362e-05
+    }
+   },
+   "DOF": 19,
+   "n_starts": 1,
+   "n_fevals": 1107,
+   "iters_sum": 29,
+   "runtime_s": 36.9
+  },
+  "C": {
+   "arm": "C_19to44_cold_multistart",
+   "mean_e1": 55.76796264648438,
+   "mean_e2": 53.534912109375,
+   "max_e1": 85.94711303710938,
+   "max_e2": 106.5379638671875,
+   "mid_F1_spread_hz": 84.0,
+   "mean_e3": 180.84375,
+   "mean_smoothness": 0.0022480096915547757,
+   "mean_CSA": 0.00020363763399077256,
+   "positivity": true,
+   "per_vowel": {
+    "a": {
+     "F1": 656.0,
+     "F2": 1508.0,
+     "F3": 2468.0,
+     "e1": 11.421142578125,
+     "e2": 14.2225341796875,
+     "e3": 182.5087890625,
+     "CSA": 0.00021605381705362724,
+     "smoothness": 0.0026404882607732466,
+     "rel_L2": 0.05725543656389784,
+     "area_min": 0.00010545217011699251
+    },
+    "i": {
+     "F1": 560.0,
+     "F2": 1568.0,
+     "F3": 2576.0,
+     "e1": 69.97698974609375,
+     "e2": 25.0235595703125,
+     "e3": 168.82421875,
+     "CSA": 0.0001888773252933289,
+     "smoothness": 0.0013608153852040336,
+     "rel_L2": 0.023655387585273566,
+     "area_min": 0.00012320683101229457
+    },
+    "u": {
+     "F1": 548.0,
+     "F2": 1412.0,
+     "F3": 2600.0,
+     "e1": 85.94711303710938,
+     "e2": 106.5379638671875,
+     "e3": 169.309814453125,
+     "CSA": 0.0001980747595262682,
+     "smoothness": 0.002719928168062089,
+     "rel_L2": 0.07023704791879548,
+     "area_min": 0.00012854640703795247
+    },
+    "e": {
+     "F1": 608.0,
+     "F2": 1508.0,
+     "F3": 2552.0,
+     "e1": 59.77557373046875,
+     "e2": 26.6278076171875,
+     "e3": 214.249755859375,
+     "CSA": 0.00020459752350802856,
+     "smoothness": 0.001258006401732107,
+     "rel_L2": 0.02950724548406069,
+     "area_min": 0.00012666979455389088
+    },
+    "o": {
+     "F1": 632.0,
+     "F2": 1424.0,
+     "F3": 2540.0,
+     "e1": 51.718994140625,
+     "e2": 95.2626953125,
+     "e3": 169.326171875,
+     "CSA": 0.00021058474457261002,
+     "smoothness": 0.003260810242002404,
+     "rel_L2": 0.07844233360207684,
+     "area_min": 0.00010265983632448462
+    }
+   },
+   "DOF": 19,
+   "n_starts": 3,
+   "n_fevals": 2561,
+   "iters_sum": 67,
+   "runtime_s": 122.9
+  }
+ },
+ "delta_vs_A": {
+  "B": {
+   "d_mean_e1": 0.0,
+   "d_mean_e2": -0.58,
+   "d_max_e1": 0.0,
+   "d_max_e2": -12.0,
+   "d_spread": 0.0,
+   "d_smooth": -0.000617,
+   "d_CSA": -1.27e-06
+  },
+  "C": {
+   "d_mean_e1": 51.67,
+   "d_mean_e2": 47.42,
+   "d_max_e1": 70.23,
+   "d_max_e2": 83.28,
+   "d_spread": -48.0,
+   "d_smooth": -0.002703,
+   "d_CSA": -1.072e-05
+  }
+ },
+ "decision_rule": {
+  "WIN": "material acoustic gain (mean e1 or e2 better by >0.5 Hz) AND max_e1 not worse by >2 Hz AND F3/CSA/smoothness within budget AND positivity",
+  "ELSE": "retain 5-D; defer 19→44 (insufficient VOI)",
+  "material_gain_Hz": 2.0
+ },
+ "verdict": {
+  "B_warm_technical_WIN_by_0p5_rule": true,
+  "B_warm_material_gain": false,
+  "B_d_mean_e1": 0.0,
+  "B_d_mean_e2": -0.58,
+  "C_cold_WIN": false,
+  "C_cold_unstable": true,
+  "challenger_material_WIN": false,
+  "recommendation": "RETAIN_5D_DEFER_19to44",
+  "reason": "Warm 19→44 gain is marginal (e1 identical 4.1; e2 -0.58 Hz; max_e2 -12). Cold multi-start is unstable (e1 55.8). DOF 19 vs 5 and 1107-2561 fevals do not justify complexity/regression risk. Pre-registered 0.5 Hz bar is technical only; review material bar 2 Hz is NOT met. Retain 5-D; one VOI round complete; do not auto-upgrade to 19→44 migration."
+ },
+ "complexity": {
+  "A_DOF": 5,
+  "BC_DOF": 19,
+  "B_fevals": 1107,
+  "C_fevals": 2561,
+  "B_runtime_s": 36.9,
+  "C_runtime_s": 122.9
+ },
+ "note": "One VOI round only. Even a WIN does not auto-upgrade to a 19→44 architectural migration — that is a separate decision."
+}

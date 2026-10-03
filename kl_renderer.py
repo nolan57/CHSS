@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""kl_renderer: PCA-R Renderer implementation (Kelly–Lochbaum continuous path).
+
+Implements `dss_runtime.Renderer` exactly:
+
+    prepare(ctx, state)
+    render(trajectory, ctx, state) -> AudioBuffer   # continuous only
+    finalize()
+
+Hard rules (C++ Runtime object model):
+  * Input is PhonemeTrajectory (never a phoneme WAV).
+  * Output is a single continuous AudioBuffer (never per-phoneme wav concat).
+  * Component identity is NOT defined here — Renderer realizes, does not
+    redefine identity.
+  * DSP backends (LF source, waveguide) stay behind this plugin boundary;
+    Core object graph is only what C++ can express.
+
+Run smoke:  python -X utf8 kl_renderer.py
+"""
+from __future__ import annotations
+
+import os
+import sys
+from typing import Any, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE)
+
+from dss_runtime import (
+    AudioBuffer,
+    Renderer,
+    RuntimeContext,
+    RuntimeState,
+)
+
+from tract.waveguide import TractWaveguide
+from tract.source_interface import lf_flow, GLOTTAL_FLOW_GAIN
+
+
+# Calibrated realization params (rq_recal_loop; identity FROZEN).
+# Track-A: implementation-only knobs — never geo-lib a44 / formants_meas.
+DEFAULT_PARAMS = {
+    "loss_alpha": 0.15,
+    "r_lip": -0.95,
+    "a_glottis": 8e-6,
+}
+
+
+class KLRenderer(Renderer):
+    """Continuous KL waveguide renderer (44.1 kHz default).
+
+    Realization path (Runtime object model):
+        PhonemeTrajectory → geometry series + f0 series
+            → one continuous LF source
+            → TractWaveguide (lattice rate)
+            → resample to ctx.sample_rate
+            → AudioBuffer
+    """
+    renderer_id = "kl44"
+
+    def __init__(self, params: Optional[Mapping[str, float]] = None,
+                 lf_controls: Optional[Mapping[str, float]] = None):
+        self.params = dict(DEFAULT_PARAMS)
+        if params:
+            self.params.update({k: float(v) for k, v in params.items()})
+        self.lf_controls = {
+            "tension": 0.5, "airflow": 0.4, "omega": 0.5,
+            "larynx_r": 0.5, "attack": 0.3,
+        }
+        if lf_controls:
+            self.lf_controls.update({k: float(v) for k, v in lf_controls.items()})
+        self._wg: Optional[TractWaveguide] = None
+
+    def prepare(self, ctx: RuntimeContext, state: RuntimeState) -> None:
+        self._wg = TractWaveguide(
+            loss_alpha=float(self.params["loss_alpha"]),
+            r_lip=float(self.params["r_lip"]),
+            a_glottis=float(self.params["a_glottis"]),
+        )
+
+    def render(self, trajectory, ctx: RuntimeContext,
+               state: RuntimeState) -> AudioBuffer:
+        if self._wg is None:
+            self.prepare(ctx, state)
+        wg = self._wg
+        assert wg is not None
+
+        geoms = trajectory.geometry_series()          # (T, N_SEG) m^2
+        f0s = trajectory.f0_series()
+        if geoms.size == 0:
+            return AudioBuffer(sample_rate=ctx.sample_rate)
+
+        f0 = float(np.median(f0s)) if f0s.size else 120.0
+        duration_s = max(0.02, float(trajectory.duration_ms) / 1000.0)
+        n_src = int(round(duration_s * int(ctx.sample_rate)))
+        ctrl = self.lf_controls
+        u_g, _ = lf_flow(
+            f0, ctrl["tension"], ctrl["airflow"], ctrl["omega"],
+            ctrl["larynx_r"], ctrl["attack"], n_src,
+            sample_rate=int(ctx.sample_rate), noise_bias=-6.0,
+        )
+        n_lat = int(round(duration_s * wg.sample_rate))
+        u_lat = F.interpolate(
+            u_g.unsqueeze(1), size=n_lat, mode="linear", align_corners=False
+        ).squeeze(1) * GLOTTAL_FLOW_GAIN
+
+        # Trajectory-faithful: expand frame geometries to lattice length
+        # and run time-varying WG (no phoneme wav concat).
+        T = geoms.shape[0]
+        if T == 1:
+            areas_lat = np.repeat(geoms, n_lat, axis=0)
+        else:
+            idx = np.linspace(0, T - 1, n_lat)
+            i0 = np.floor(idx).astype(int)
+            i1 = np.minimum(i0 + 1, T - 1)
+            w = (idx - i0)[:, None]
+            areas_lat = geoms[i0] * (1.0 - w) + geoms[i1] * w
+        areas_lat = np.clip(areas_lat.astype(np.float32), 0.3e-4, None)
+
+        # optional event source from trajectory meta (consonant bursts)
+        ev_lat = trajectory.meta.get("event_source") if getattr(trajectory, "meta", None) else None
+        ev_node = trajectory.meta.get("event_node") if getattr(trajectory, "meta", None) else None
+        ev_t = None
+        if ev_lat is not None:
+            ev = np.asarray(ev_lat, dtype=np.float32).reshape(-1)
+            if ev.size != n_lat:
+                ev = np.interp(np.linspace(0, 1, n_lat),
+                               np.linspace(0, 1, max(ev.size, 1)), ev).astype(np.float32)
+            ev_t = torch.from_numpy(ev)[None, :]
+
+        with torch.no_grad():
+            p_lat = wg.forward_varying(
+                torch.from_numpy(areas_lat),
+                u_lat,
+                update_every=64,
+                event_source=ev_t,
+                event_node=int(ev_node) if ev_node is not None else None,
+            )
+            p_out = F.interpolate(
+                p_lat.unsqueeze(1), size=n_src, mode="linear",
+                align_corners=False,
+            ).squeeze(1)
+        y = p_out.squeeze(0).cpu().numpy().astype(np.float64)
+        peak = float(np.abs(y).max()) if y.size else 0.0
+        if peak > 1e-9:
+            y = y / peak * 0.8
+
+        buf = AudioBuffer(sample_rate=int(ctx.sample_rate))
+        buf.append(y.astype(np.float32))
+        # continuity bookkeeping (RuntimeState, not configuration)
+        state.continuity.f0 = f0
+        state.continuity.energy = float(np.sqrt(np.mean(y * y) + 1e-18)) if y.size else 0.0
+        state.continuity.last_component_id = str(getattr(trajectory, "component_id", ""))
+        state.global_f0 = f0
+        return buf
+
+    def finalize(self) -> None:
+        self._wg = None
+
+
+def smoke() -> int:
+    """Minimal Runtime-object-model smoke (PCA-3 path)."""
+    import json
+    from phoneme_executable import ExecutionContext, ExecutablePhoneme
+    from phoneme_component import component_from_pcf1, P13IdentityContract
+
+    pkg = json.load(open(os.path.join(BASE, "pcf1_canonical_phonemes.json"),
+                         encoding="utf-8"))
+    comp = component_from_pcf1(pkg["components"]["a"],
+                               identity_contract=P13IdentityContract())
+    exe = ExecutablePhoneme(comp)
+    traj = exe.execute(ExecutionContext(f0=120.0, duration_ms=200.0))
+
+    rctx = RuntimeContext(sample_rate=44100, renderer_id="kl44")
+    rstate = RuntimeState()
+    renderer = KLRenderer()
+    renderer.prepare(rctx, rstate)
+    buf = renderer.render(traj, rctx, rstate)
+    renderer.finalize()
+
+    ok = (
+        isinstance(buf, AudioBuffer)
+        and buf.data.size > 1000
+        and np.isfinite(buf.data).all()
+        and buf.duration_s() > 0.05
+    )
+    print("KLRenderer smoke", "PASS" if ok else "FAIL",
+          "samples", int(buf.data.size), "dur_s", round(buf.duration_s(), 3),
+          "sha16", buf.sha16())
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(smoke())

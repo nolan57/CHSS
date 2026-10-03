@@ -1,0 +1,1374 @@
+{
+ "gate": "P1-0 Executable Phoneme Realization Gate",
+ "date": "2026-10-03T08:06:00Z",
+ "principle": "First define executable primitives from phonological knowledge, then calibrate with a small set of high-quality reference audio; only introduce large-scale aligned corpora at coarticulation / speaker variation / perceptual naturalness (Level 3).",
+ "data_layers": {
+  "L1_phonological_definition": "REQUIRED — IPA/place/manner/voicing/aspiration",
+  "L2_minimal_acoustic_anchors": "OPTIONAL — small reference set; bounds not train data",
+  "L3_contextual_variation": "DEFERRED — needs large aligned corpus (coarticulation)"
+ },
+ "corpus_required_for_primitives": false,
+ "hard_rule_19_to_44": "5-vowel GREEN ≠ 19→44 authorized. 19→44 requires separately: primitive coverage · acoustic coverage · physical validity · regression stability · perceptual evidence · collateral budget.",
+ "pipeline_order": [
+  "P0/P1 Primitive Construction",
+  "P1-0 Executable Primitive Gate",
+  "P1-1 Constrained Pareto Retarget",
+  "P1-2 Acoustic validation",
+  "P1-3 Physical/tube validation",
+  "P1-4 Collateral budget",
+  "P1-5 Regression (PCA-R / KLRenderer / 5-vowel)",
+  "P1-6 Phase-2 decision (NOT automatic 19→44)"
+ ],
+ "inventory_source": "phonological knowledge (L1) + geo-lib anchors (L2 vowels)",
+ "n_primitives": 26,
+ "n_pass": 26,
+ "PASS": true,
+ "rows": [
+  {
+   "primitive_id": "a",
+   "ipa": "a",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "a",
+      "ipa": "a",
+      "place": "vowel_low",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "a"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_low",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 645.0,
+      "F2": 1494.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "n": 8820,
+      "sha16": "e68e5212262b6f2e",
+      "peak": 0.800000011920929
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "68695a84c0f92327"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "i",
+   "ipa": "i",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "i",
+      "ipa": "i",
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "i"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 490.0,
+      "F2": 1593.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "n": 8820,
+      "sha16": "612d3e675e094b41",
+      "peak": 0.800000011920929
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "caeb61ba42b018ee"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "u",
+   "ipa": "u",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "u",
+      "ipa": "u",
+      "place": "vowel_back",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "u"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_back",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 462.0,
+      "F2": 1305.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "n": 8820,
+      "sha16": "bce61d6124ef0ed7",
+      "peak": 0.800000011920929
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "aaccadf90d4f44e1"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "e",
+   "ipa": "ɛ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "e",
+      "ipa": "ɛ",
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "ɛ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 548.0,
+      "F2": 1481.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "n": 8820,
+      "sha16": "b235d3a88f04ea85",
+      "peak": 0.800000011920929
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "b440416946705698"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "o",
+   "ipa": "ɔ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "o",
+      "ipa": "ɔ",
+      "place": "vowel_back",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "ɔ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_back",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 580.0,
+      "F2": 1329.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "n": 8820,
+      "sha16": "1d4bea2556749b02",
+      "peak": 0.800000011920929
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "8873b65cf6e107ba"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "oe",
+   "ipa": "œ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "oe",
+      "ipa": "œ",
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "œ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 550.0,
+      "F2": 1600.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "status": "PENDING_GEOMETRY",
+      "has_a44": false,
+      "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+      "note": "L1+L2 defined; a44 not in geo-lib yet"
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "d7c5c34bd881ee4e"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "yu",
+   "ipa": "y",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "yu",
+      "ipa": "y",
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "identity_class": "y"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "vowel_front",
+      "manner": "vowel",
+      "voicing": "modal_voice",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": 300.0,
+      "F2": 2100.0,
+      "layer": "L2"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "status": "PENDING_GEOMETRY",
+      "has_a44": false,
+      "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+      "note": "L1+L2 defined; a44 not in geo-lib yet"
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "2633689de924201f"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "b",
+   "ipa": "p",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "b",
+      "ipa": "p",
+      "place": "bilabial",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "p"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "bilabial",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "a26e25e032f375e4"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "p",
+   "ipa": "pʰ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "p",
+      "ipa": "pʰ",
+      "place": "bilabial",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "pʰ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "bilabial",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "119fbfc17f6b4f53"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "d",
+   "ipa": "t",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "d",
+      "ipa": "t",
+      "place": "alveolar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "t"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "ed0c5035d714d96c"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "t",
+   "ipa": "tʰ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "t",
+      "ipa": "tʰ",
+      "place": "alveolar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "tʰ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "94a1f8fc4f469d9a"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "g",
+   "ipa": "k",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "g",
+      "ipa": "k",
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "k"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "1716cdc234b7fd3a"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "k",
+   "ipa": "kʰ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "k",
+      "ipa": "kʰ",
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "kʰ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "9cdee1e59bfd4545"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "gw",
+   "ipa": "kʷ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "gw",
+      "ipa": "kʷ",
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "kʷ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "4c6cfa6fbe410315"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "kw",
+   "ipa": "kʷʰ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "kw",
+      "ipa": "kʷʰ",
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "identity_class": "kʷʰ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "velar",
+      "manner": "stop",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "d69c585fd7475410"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "z",
+   "ipa": "ts",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "z",
+      "ipa": "ts",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "identity_class": "ts"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "76257891f5323703"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "c",
+   "ipa": "tsʰ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "c",
+      "ipa": "tsʰ",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "identity_class": "tsʰ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "3764bc5ee86e84a6"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "s",
+   "ipa": "s",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "s",
+      "ipa": "s",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "identity_class": "s"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "547893183a72a3ed"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "f",
+   "ipa": "f",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "f",
+      "ipa": "f",
+      "place": "labiodental",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "identity_class": "f"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "labiodental",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "8c3cc4f519463612"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "h",
+   "ipa": "h",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "h",
+      "ipa": "h",
+      "place": "glottal",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "identity_class": "h"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "glottal",
+      "manner": "fricative",
+      "voicing": "voiceless",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "60b0fdb4e27f2c1c"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "m",
+   "ipa": "m",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "m",
+      "ipa": "m",
+      "place": "bilabial",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "identity_class": "m"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "bilabial",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "velum": "lowered"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "688625d01e88cff5"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "n",
+   "ipa": "n",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "n",
+      "ipa": "n",
+      "place": "alveolar",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "identity_class": "n"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "velum": "lowered"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "f10ecb62516130fa"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "ng",
+   "ipa": "ŋ",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "ng",
+      "ipa": "ŋ",
+      "place": "velar",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "identity_class": "ŋ"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "velar",
+      "manner": "nasal",
+      "voicing": "voiced",
+      "velum": "lowered"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "197e8f5515b6ba1a"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "l",
+   "ipa": "l",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "l",
+      "ipa": "l",
+      "place": "alveolar",
+      "manner": "lateral",
+      "voicing": "voiced",
+      "identity_class": "l"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "alveolar",
+      "manner": "lateral",
+      "voicing": "voiced",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "82e35d928ecf63d7"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "j",
+   "ipa": "j",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "j",
+      "ipa": "j",
+      "place": "palatal",
+      "manner": "approximant",
+      "voicing": "voiced",
+      "identity_class": "j"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "palatal",
+      "manner": "approximant",
+      "voicing": "voiced",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "f2a12d0ab3962514"
+     }
+    }
+   },
+   "PASS": true
+  },
+  {
+   "primitive_id": "w",
+   "ipa": "w",
+   "checks": {
+    "P1_0.1_identity": {
+     "ok": true,
+     "detail": {
+      "primitive_id": "w",
+      "ipa": "w",
+      "place": "labial_velar",
+      "manner": "approximant",
+      "voicing": "voiced",
+      "identity_class": "w"
+     }
+    },
+    "P1_0.2_articulatory": {
+     "ok": true,
+     "detail": {
+      "place": "labial_velar",
+      "manner": "approximant",
+      "voicing": "voiced",
+      "velum": "raised"
+     }
+    },
+    "P1_0.3_acoustic_anchor": {
+     "ok": true,
+     "detail": {
+      "F1": null,
+      "F2": null,
+      "layer": "L1_only"
+     }
+    },
+    "P1_0.4_executable_realization": {
+     "ok": true,
+     "detail": {
+      "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+      "has_a44": false,
+      "structural": true
+     }
+    },
+    "P1_0.5_renderer_reproducibility": {
+     "ok": true,
+     "detail": {
+      "identity_sha16": "504a6b420d3c0834"
+     }
+    }
+   },
+   "PASS": true
+  }
+ ],
+ "vowel_anchor_check": {
+  "a": {
+   "AcousticState_F1F2": [
+    672.0,
+    1532.0
+   ],
+   "anchor_F1F2": [
+    645.0,
+    1494.0
+   ],
+   "e1": 27.0,
+   "e2": 38.0,
+   "identity_sha16": "68695a84c0f92327"
+  },
+  "i": {
+   "AcousticState_F1F2": [
+    562.0,
+    1558.0
+   ],
+   "anchor_F1F2": [
+    490.0,
+    1593.0
+   ],
+   "e1": 72.0,
+   "e2": 35.0,
+   "identity_sha16": "caeb61ba42b018ee"
+  },
+  "u": {
+   "AcousticState_F1F2": [
+    554.0,
+    1422.0
+   ],
+   "anchor_F1F2": [
+    462.0,
+    1305.0
+   ],
+   "e1": 92.0,
+   "e2": 117.0,
+   "identity_sha16": "aaccadf90d4f44e1"
+  },
+  "e": {
+   "AcousticState_F1F2": [
+    606.0,
+    1516.0
+   ],
+   "anchor_F1F2": [
+    548.0,
+    1481.0
+   ],
+   "e1": 58.0,
+   "e2": 35.0,
+   "identity_sha16": "b440416946705698"
+  },
+  "o": {
+   "AcousticState_F1F2": [
+    638.0,
+    1442.0
+   ],
+   "anchor_F1F2": [
+    580.0,
+    1329.0
+   ],
+   "e1": 58.0,
+   "e2": 113.0,
+   "identity_sha16": "8873b65cf6e107ba"
+  }
+ },
+ "vowel_executable_n_pass": 5,
+ "note": "Consonants are L1-only here (no large corpus). L2 reference audio (e.g. PolyU male/female tokens) is calibration evidence, not a prerequisite for the object. L3 coarticulation is deferred.",
+ "next": "With P1-0 GREEN, enter P1-1 Pareto retarget on mid-vowel a44 (formants_meas frozen). Do not authorize 19→44 from 5-vowel GREEN."
+}

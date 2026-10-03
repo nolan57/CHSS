@@ -1,0 +1,442 @@
+{
+ "gate": "Track-A residual /i/-/u/ contrast @120 (KLRenderer knobs only)",
+ "date": "2026-10-03T04:13:19Z",
+ "identity_frozen": true,
+ "no_training": true,
+ "runtime_object_model": "Component→ExecutionContext→PhonemeTrajectory→KLRenderer→AudioBuffer",
+ "objective": {
+  "B1_P1.3": "R1 F1(a)max + R2 basin 200 on harm-env",
+  "B2_iu_F2": "i-u F2 gap ≥ 120.0 Hz",
+  "B3_pair_F2": "a-i and a-u F2 gaps ≥ 80.0 Hz",
+  "note": "GT i-u F1 gap is 28 Hz << F0=120 spacing; F1 cannot resolve the close pair — contrast target is F2/tilt (B2/B3)."
+ },
+ "baseline": {
+  "params": {
+   "loss_alpha": 0.15,
+   "r_lip": -0.95,
+   "a_glottis": 8e-06
+  },
+  "lf": {
+   "tension": 0.5,
+   "airflow": 0.4,
+   "omega": 0.5,
+   "larynx_r": 0.5,
+   "attack": 0.3
+  },
+  "score": {
+   "B1_P1.3": true,
+   "B2_iu_F2": true,
+   "B3_pair_F2": false,
+   "F1": {
+    "a": 714.0,
+    "i": 598.0,
+    "u": 596.0
+   },
+   "F2": {
+    "a": 1554.1,
+    "i": 1560.0,
+    "u": 1440.0
+   },
+   "iu_F1_gap": 2.0,
+   "iu_F2_gap": 120.0,
+   "ai_F2_gap": 5.9,
+   "au_F2_gap": 114.1,
+   "score": 1150.02
+  }
+ },
+ "best": {
+  "params": {
+   "loss_alpha": 0.05,
+   "r_lip": -0.99,
+   "a_glottis": 8e-06
+  },
+  "lf": {
+   "tension": 0.5,
+   "airflow": 0.4,
+   "omega": 0.5,
+   "larynx_r": 0.5,
+   "attack": 0.3
+  },
+  "score": {
+   "B1_P1.3": true,
+   "B2_iu_F2": true,
+   "B3_pair_F2": false,
+   "F1": {
+    "a": 714.0,
+    "i": 598.0,
+    "u": 596.0
+   },
+   "F2": {
+    "a": 1559.5,
+    "i": 1560.0,
+    "u": 1440.0
+   },
+   "iu_F1_gap": 2.0,
+   "iu_F2_gap": 120.0,
+   "ai_F2_gap": 0.5,
+   "au_F2_gap": 119.5,
+   "score": 1150.02
+  }
+ },
+ "summary": {
+  "n_cells_ok": 16,
+  "n_B1_pass": 8,
+  "n_B2_pass": 9,
+  "baseline_iu_F2_gap": 120.0,
+  "best_iu_F2_gap": 120.0,
+  "improved": false
+ },
+ "bars": {
+  "F1_BASIN_TOL_HZ": 200.0,
+  "IU_F2_BAR_HZ": 120.0,
+  "AI_F2_BAR_HZ": 80.0
+ },
+ "n_rows": 16,
+ "top": [
+  {
+   "params": {
+    "loss_alpha": 0.05,
+    "r_lip": -0.99,
+    "a_glottis": 8e-06
+   },
+   "lf": {
+    "tension": 0.5,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3
+   },
+   "meas": {
+    "a": {
+     "harm_F1": 714.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 365.16608922255176,
+     "soft_F2": 1559.486148166544,
+     "band_250_800": 26.032739907671317,
+     "band_800_1500": 2.6894903744631757,
+     "band_1500_2500": 2.2539439726651636,
+     "n_harmonics": 30
+    },
+    "i": {
+     "harm_F1": 598.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.04398458132647,
+     "soft_F2": 1560.020801431004,
+     "band_250_800": 28.229099427673823,
+     "band_800_1500": 1.396287765142904,
+     "band_1500_2500": 2.5836840699356944,
+     "n_harmonics": 30
+    },
+    "u": {
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.00683664630014,
+     "soft_F2": 1440.0034551444703,
+     "band_250_800": 28.363350620050362,
+     "band_800_1500": 4.054619014447537,
+     "band_1500_2500": 0.392566055634612,
+     "n_harmonics": 30
+    }
+   },
+   "score": {
+    "B1_P1.3": true,
+    "B2_iu_F2": true,
+    "B3_pair_F2": false,
+    "F1": {
+     "a": 714.0,
+     "i": 598.0,
+     "u": 596.0
+    },
+    "F2": {
+     "a": 1559.5,
+     "i": 1560.0,
+     "u": 1440.0
+    },
+    "iu_F1_gap": 2.0,
+    "iu_F2_gap": 120.0,
+    "ai_F2_gap": 0.5,
+    "au_F2_gap": 119.5,
+    "score": 1150.02
+   }
+  },
+  {
+   "params": {
+    "loss_alpha": 0.05,
+    "r_lip": -0.95,
+    "a_glottis": 8e-06
+   },
+   "lf": {
+    "tension": 0.5,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3
+   },
+   "meas": {
+    "a": {
+     "harm_F1": 714.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 363.2027000788673,
+     "soft_F2": 1557.822427605065,
+     "band_250_800": 25.650892743218357,
+     "band_800_1500": 2.6553857682946327,
+     "band_1500_2500": 1.992687589736708,
+     "n_harmonics": 30
+    },
+    "i": {
+     "harm_F1": 598.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0260024613839,
+     "soft_F2": 1560.019922310332,
+     "band_250_800": 27.961590349047576,
+     "band_800_1500": 1.391851187111708,
+     "band_1500_2500": 2.0942554686669452,
+     "n_harmonics": 30
+    },
+    "u": {
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0042593969528,
+     "soft_F2": 1440.0044103345138,
+     "band_250_800": 28.09551043156939,
+     "band_800_1500": 3.3958559075514083,
+     "band_1500_2500": 0.3910285206802098,
+     "n_harmonics": 30
+    }
+   },
+   "score": {
+    "B1_P1.3": true,
+    "B2_iu_F2": true,
+    "B3_pair_F2": false,
+    "F1": {
+     "a": 714.0,
+     "i": 598.0,
+     "u": 596.0
+    },
+    "F2": {
+     "a": 1557.8,
+     "i": 1560.0,
+     "u": 1440.0
+    },
+    "iu_F1_gap": 2.0,
+    "iu_F2_gap": 120.0,
+    "ai_F2_gap": 2.2,
+    "au_F2_gap": 117.8,
+    "score": 1150.02
+   }
+  },
+  {
+   "params": {
+    "loss_alpha": 0.1,
+    "r_lip": -0.99,
+    "a_glottis": 8e-06
+   },
+   "lf": {
+    "tension": 0.5,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3
+   },
+   "meas": {
+    "a": {
+     "harm_F1": 714.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 363.77541999865275,
+     "soft_F2": 1559.0870833209065,
+     "band_250_800": 25.768946393956437,
+     "band_800_1500": 2.675279625095096,
+     "band_1500_2500": 2.1476876476539317,
+     "n_harmonics": 30
+    },
+    "i": {
+     "harm_F1": 598.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0299919520947,
+     "soft_F2": 1560.0203335716483,
+     "band_250_800": 28.030387400322727,
+     "band_800_1500": 1.3942281152674338,
+     "band_1500_2500": 2.296638837025936,
+     "n_harmonics": 30
+    },
+    "u": {
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0052563252111,
+     "soft_F2": 1440.0038935131465,
+     "band_250_800": 28.212210675928617,
+     "band_800_1500": 3.7778517819068376,
+     "band_1500_2500": 0.39204323890577014,
+     "n_harmonics": 30
+    }
+   },
+   "score": {
+    "B1_P1.3": true,
+    "B2_iu_F2": true,
+    "B3_pair_F2": false,
+    "F1": {
+     "a": 714.0,
+     "i": 598.0,
+     "u": 596.0
+    },
+    "F2": {
+     "a": 1559.1,
+     "i": 1560.0,
+     "u": 1440.0
+    },
+    "iu_F1_gap": 2.0,
+    "iu_F2_gap": 120.0,
+    "ai_F2_gap": 0.9,
+    "au_F2_gap": 119.1,
+    "score": 1150.02
+   }
+  },
+  {
+   "params": {
+    "loss_alpha": 0.1,
+    "r_lip": -0.95,
+    "a_glottis": 8e-06
+   },
+   "lf": {
+    "tension": 0.5,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3
+   },
+   "meas": {
+    "a": {
+     "harm_F1": 714.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 362.3015751416123,
+     "soft_F2": 1556.361363939907,
+     "band_250_800": 25.396606986020956,
+     "band_800_1500": 2.6406687540717306,
+     "band_1500_2500": 1.9045542629502838,
+     "n_harmonics": 30
+    },
+    "i": {
+     "harm_F1": 598.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.01731736575783,
+     "soft_F2": 1560.0192308581056,
+     "band_250_800": 27.756701764680972,
+     "band_800_1500": 1.3892649550818728,
+     "band_1500_2500": 1.9053869628296374,
+     "n_harmonics": 30
+    },
+    "u": {
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0031988043358,
+     "soft_F2": 1440.0046644067988,
+     "band_250_800": 27.933691123102182,
+     "band_800_1500": 3.18537752819688,
+     "band_1500_2500": 0.39026882038478317,
+     "n_harmonics": 30
+    }
+   },
+   "score": {
+    "B1_P1.3": true,
+    "B2_iu_F2": true,
+    "B3_pair_F2": false,
+    "F1": {
+     "a": 714.0,
+     "i": 598.0,
+     "u": 596.0
+    },
+    "F2": {
+     "a": 1556.4,
+     "i": 1560.0,
+     "u": 1440.0
+    },
+    "iu_F1_gap": 2.0,
+    "iu_F2_gap": 120.0,
+    "ai_F2_gap": 3.7,
+    "au_F2_gap": 116.4,
+    "score": 1150.02
+   }
+  },
+  {
+   "params": {
+    "loss_alpha": 0.15,
+    "r_lip": -0.99,
+    "a_glottis": 8e-06
+   },
+   "lf": {
+    "tension": 0.5,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3
+   },
+   "meas": {
+    "a": {
+     "harm_F1": 714.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 362.723973107788,
+     "soft_F2": 1558.4125706706207,
+     "band_250_800": 25.510802634969533,
+     "band_800_1500": 2.6611043234551457,
+     "band_1500_2500": 2.048721328148657,
+     "n_harmonics": 30
+    },
+    "i": {
+     "harm_F1": 598.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0200744105319,
+     "soft_F2": 1560.0198512972288,
+     "band_250_800": 27.828731777698994,
+     "band_800_1500": 1.3919873837680685,
+     "band_1500_2500": 2.06946779407132,
+     "n_harmonics": 30
+    },
+    "u": {
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_F3": NaN,
+     "soft_F1": 360.0039805863526,
+     "soft_F2": 1440.004236864826,
+     "band_250_800": 28.05536220536076,
+     "band_800_1500": 3.526528780334984,
+     "band_1500_2500": 0.3914500668486301,
+     "n_harmonics": 30
+    }
+   },
+   "score": {
+    "B1_P1.3": true,
+    "B2_iu_F2": true,
+    "B3_pair_F2": false,
+    "F1": {
+     "a": 714.0,
+     "i": 598.0,
+     "u": 596.0
+    },
+    "F2": {
+     "a": 1558.4,
+     "i": 1560.0,
+     "u": 1440.0
+    },
+    "iu_F1_gap": 2.0,
+    "iu_F2_gap": 120.0,
+    "ai_F2_gap": 1.6,
+    "au_F2_gap": 118.4,
+    "score": 1150.02
+   }
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+# -*- coding: utf-8 -*-
+"""render_audition_runtime: audition set on the executable-object path.
+
+Strict Runtime object model:
+
+  PhonemePrimitive / PhonemeComponent
+      → ArticulatoryState → AreaFunction (a44 / frame series)
+      → AcousticState (identity, F0-free)
+      → PhonemeTrajectory
+      → KLRenderer (time-varying WG)
+      → continuous AudioBuffer
+
+Finals:  ExecutablePhoneme.execute → Trajectory → KLRenderer
+Initials: hand-built PhonemeTrajectory (closure → release → vowel frames)
+          + event_source meta → same KLRenderer (no wav concat)
+
+Writes audition_runtime/ + manifest.json
+
+Run:  python -X utf8 render_audition_runtime.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import wave
+from datetime import datetime, timezone
+
+import numpy as np
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE)
+
+from acoustic_state import acoustic_state_from_geometry
+from dss_runtime import RuntimeContext, RuntimeState, AudioBuffer
+from phoneme_component import component_from_pcf1, P13IdentityContract
+from phoneme_executable import (
+    ExecutionContext, ExecutablePhoneme, Phase, PhonemeState, PhonemeTrajectory,
+)
+from phoneme_primitive import load_inventory, p1_0_gates
+from kl_renderer import KLRenderer, DEFAULT_PARAMS
+from tract.source_interface import GLOTTAL_FLOW_GAIN
+
+PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
+GEO_LIB = os.path.join(BASE, "data_pipeline", "dA9_vowel_geo_lib.npz")
+REG_PATH = os.path.join(BASE, "dA9_registry.json")
+OUT_DIR = os.path.join(BASE, "audition_runtime")
+MANIFEST = os.path.join(OUT_DIR, "manifest.json")
+TARGET_SR = 44100
+EVENT_GAIN = 3e-4
+LF = {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3}
+V0 = ["a", "i", "u", "e", "o"]
+F0S = (120.0, 385.0)
+
+
+def write_wav(path, y, sr):
+    y = np.asarray(y, dtype=np.float64)
+    peak = np.abs(y).max() if y.size else 0.0
+    if peak > 1e-9:
+        y = y / peak * 0.85
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(int(sr))
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def render_traj(traj, f0_regime="120"):
+    rctx = RuntimeContext(sample_rate=TARGET_SR, renderer_id="kl44",
+                          f0_regime=str(f0_regime))
+    rstate = RuntimeState()
+    r = KLRenderer(params=dict(DEFAULT_PARAMS), lf_controls=dict(LF))
+    r.prepare(rctx, rstate)
+    buf = r.render(traj, rctx, rstate)
+    r.finalize()
+    return np.asarray(buf.data, dtype=np.float64), buf, rstate
+
+
+def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
+                        clo_ms=55.0, rel_ms=40.0, vot_ms=20.0, vow_ms=260.0):
+    """PhonemeTrajectory for C+V (closure → release → vowel).
+
+    AreaFunction frames: constriction at place_band, then vowel a44.
+    event_source in meta drives the burst through KLRenderer.
+    """
+    place = ini_spec.get("place", "labial")
+    cls = ini_spec.get("class", "stop")
+    aspirated = bool(ini_spec.get("aspirated", False))
+    band = ini_spec.get("place_band") or {
+        "labial": [39, 43], "alveolar": [31, 36], "velar": [16, 22],
+    }.get(place, [33, 38])
+    lo, hi = int(band[0]), int(band[1])
+    a_v = np.clip(np.asarray(a44_vowel, dtype=np.float64), 0.3e-4, None)
+    a_c = a_v.copy()
+    a_c[lo:hi + 1] = 0.3e-4 if cls == "stop" else 0.5e-4
+
+    frame_ms = 5.0
+    def nfr(ms):
+        return max(1, int(round(ms / frame_ms)))
+
+    frames = []
+    t = 0.0
+    def add(geom, phase, ms, energy=0.2):
+        nonlocal t
+        for _ in range(nfr(ms)):
+            frames.append(PhonemeState(
+                component_id=f"{ini_spec.get('id','C')}+V",
+                phase=phase, t_ms=t,
+                geometry=tuple(float(x) for x in geom),
+                f0=float(f0), energy=float(energy),
+                source="voiced" if phase != Phase.ONSET else "mixed",
+            ))
+            t += frame_ms
+
+    add(a_c, Phase.ONSET, clo_ms, 0.15)
+    add(a_v, Phase.TRANSITION, rel_ms, 0.5)
+    add(a_v, Phase.STABLE, vot_ms + vow_ms, 0.85)
+
+    # event_source at lattice rate inside KLRenderer
+    duration_s = t / 1000.0
+    n_lat = int(round(duration_s * (44 * 344.0 / 0.175)))
+    ev = np.zeros(max(n_lat, 8), dtype=np.float64)
+    # burst at release start
+    clo_s = clo_ms / 1000.0
+    b0 = int(round(clo_s * (44 * 344.0 / 0.175)))
+    b1 = min(ev.size, b0 + max(1, int(0.012 * 86500)))
+    ev[b0:b1] = EVENT_GAIN
+    if aspirated:
+        b2 = min(ev.size, b1 + int(0.03 * 86500))
+        ev[b1:b2] = EVENT_GAIN * 0.35
+    elif cls == "fricative":
+        ev[:b0] = EVENT_GAIN * 0.8
+
+    node = int(max(1, min(42, (lo + hi) // 2)))
+    ctx = ExecutionContext(f0=float(f0), duration_ms=t, energy=0.8)
+    traj = PhonemeTrajectory(
+        component_id=f"C+V:{ini_spec.get('id','?')}",
+        duration_ms=t,
+        frames=frames,
+        context=ctx,
+        kind="transition",
+        meta={
+            "event_source": ev.tolist(),
+            "event_node": node,
+            "onset_class": cls,
+            "aspirated": aspirated,
+        },
+    )
+    return traj
+
+
+def main() -> int:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    lib = np.load(GEO_LIB, allow_pickle=True)
+    a44_lib = lib["a44"].item()
+    pkg = json.load(open(PCF1, encoding="utf-8"))
+    reg = json.load(open(REG_PATH, encoding="utf-8"))
+    onsets = reg.get("onsets", {})
+    inv = load_inventory()
+
+    files = []
+
+    # ---- Finals: Primitive → ExecutablePhoneme → Trajectory → KLRenderer ----
+    for f0 in F0S:
+        for v in V0:
+            comp = component_from_pcf1(pkg["components"][v],
+                                       identity_contract=P13IdentityContract())
+            exe = ExecutablePhoneme(comp)
+            traj = exe.execute(ExecutionContext(f0=f0, duration_ms=450.0))
+            y, buf, rstate = render_traj(traj, f0_regime=str(int(f0)))
+            st = acoustic_state_from_geometry(v, a44_lib[v])
+            name = f"final_{v}_f0{int(f0)}.wav"
+            write_wav(os.path.join(OUT_DIR, name), y, TARGET_SR)
+            files.append({
+                "kind": "final", "phone": v, "f0": f0, "file": name,
+                "path": "Primitive→ExecutablePhoneme→Trajectory→KLRenderer→AudioBuffer",
+                "identity_sha16": st.sha16(),
+                "buf_sha16": buf.sha16(),
+                "n": int(y.size),
+            })
+
+    # ---- Initials + /aa/: Primitive articulation → Trajectory → KLRenderer ----
+    aa = a44_lib["a"]
+    for ini in ["b", "p", "d", "t", "g", "k", "m", "n", "s", "f", "h"]:
+        spec = onsets.get(ini)
+        if not spec:
+            continue
+        spec = {**spec, "id": ini}
+        if spec.get("class") == "nasal":
+            spec = {**spec, "class": "stop", "aspirated": False}
+        traj = build_cv_trajectory(spec, aa, f0=120.0)
+        y, buf, rstate = render_traj(traj, f0_regime="120")
+        name = f"initial_{ini}aa.wav"
+        write_wav(os.path.join(OUT_DIR, name), y, TARGET_SR)
+        prim = inv.get(ini)
+        files.append({
+            "kind": "initial_cv", "phone": f"{ini}+aa", "f0": 120.0, "file": name,
+            "path": "Primitive articulation → AreaFunction frames → Trajectory → KLRenderer",
+            "identity_sha16": prim.sha16() if prim else None,
+            "buf_sha16": buf.sha16(),
+            "n": int(y.size),
+            "class": spec.get("class"),
+        })
+
+    # zero-initial
+    comp = component_from_pcf1(pkg["components"]["a"],
+                               identity_contract=P13IdentityContract())
+    traj = ExecutablePhoneme(comp).execute(ExecutionContext(f0=120.0, duration_ms=350.0))
+    y, buf, _ = render_traj(traj)
+    write_wav(os.path.join(OUT_DIR, "initial_zero_aa.wav"), y, TARGET_SR)
+    files.append({
+        "kind": "initial_cv", "phone": "zero+aa", "f0": 120.0,
+        "file": "initial_zero_aa.wav",
+        "path": "same as final_a_f0120 (zero initial = vowel only)",
+        "buf_sha16": buf.sha16(), "n": int(y.size),
+    })
+
+    # P1-0 snapshot on this inventory
+    p10 = {
+        "n": inv and len(inv),
+        "n_pass": sum(1 for p in inv.values() if p1_0_gates(p)["PASS"]),
+    }
+
+    manifest = {
+        "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "role": "audition on executable-object path (Runtime model)",
+        "path_chain": (
+            "PhonemePrimitive → ArticulatoryState → AreaFunction → "
+            "AcousticState → PhonemeTrajectory → KLRenderer → AudioBuffer"
+        ),
+        "renderer": {
+            "id": "kl44",
+            "time_varying_geometry": True,
+            "update_every_lat_samples": 64,
+            "frame_concat": False,
+            "EVENT_GAIN": EVENT_GAIN,
+        },
+        "P1_0_inventory": p10,
+        "n_files": len(files),
+        "files": files,
+        "note": (
+            "Finals use ExecutablePhoneme.execute(). Initials use a CV "
+            "PhonemeTrajectory (closure/release/vowel frames + event_source) "
+            "through the SAME KLRenderer — not wav concat of isolated phones."
+        ),
+    }
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=1, ensure_ascii=False)
+    print("wrote", len(files), "->", OUT_DIR)
+    for row in files[:6]:
+        print(" ", row["file"], row.get("buf_sha16", "")[:8], row.get("n"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

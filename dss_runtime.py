@@ -140,6 +140,23 @@ class Timeline:
 # ---------------------------------------------------------------------------
 
 @dataclass
+class AcousticStateRef:
+    """Domain-A identity handle on the instance (F0-independent).
+
+    Full FormantState lives in `acoustic_state.AcousticState`. This ref is
+    what the Runtime object graph carries so C++ can own the same fields:
+        component_id, F1/F2/F3, geometry_sha16, identity_sha16.
+    Norm: F0 SHALL NOT determine identity representational resolution.
+    """
+    component_id: str
+    f1_hz: float = 0.0
+    f2_hz: float = 0.0
+    f3_hz: float = 0.0
+    geometry_sha16: str = ""
+    identity_sha16: str = ""
+
+
+@dataclass
 class PhonemeInstance:
     """Registry component + instance identity on the timeline."""
     instance_id: str
@@ -148,6 +165,7 @@ class PhonemeInstance:
     start_ms: float
     duration_ms: float
     execution: Mapping[str, Any] = field(default_factory=dict)
+    acoustic: Optional[AcousticStateRef] = None
 
 
 @dataclass

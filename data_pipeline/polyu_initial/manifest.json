@@ -1,0 +1,449 @@
+{
+ "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+ "role": "L2 minimal acoustic anchors / calibration evidence — NOT ground truth and NOT the primitive object. Token = C+vowel+tone; extract onset region only. No large corpus.",
+ "date": "2026-10-03T07:51:58Z",
+ "n_items": 20,
+ "n_files_ok": 39,
+ "items": [
+  {
+   "letter": "b",
+   "ipa": "p",
+   "token": "爸",
+   "jyutping": "baa1",
+   "gloss": "father",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%88%B8M.mp3",
+     "file": "b_p_爸M.mp3",
+     "bytes": 10535
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%88%B8F.mp3",
+     "file": "b_p_爸F.mp3",
+     "bytes": 10119
+    }
+   }
+  },
+  {
+   "letter": "p",
+   "ipa": "pʰ",
+   "token": "爬",
+   "jyutping": "paa4",
+   "gloss": "crawl",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%88%ACM.mp3",
+     "file": "p_ph_爬M.mp3",
+     "bytes": 13146
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%88%ACF.mp3",
+     "file": "p_ph_爬F.mp3",
+     "bytes": 13094
+    }
+   }
+  },
+  {
+   "letter": "m",
+   "ipa": "m",
+   "token": "媽",
+   "jyutping": "maa1",
+   "gloss": "mother",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%AA%BDM.mp3",
+     "file": "m_m_媽M.mp3",
+     "bytes": 10040
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%AA%BDF.mp3",
+     "file": "m_m_媽F.mp3",
+     "bytes": 11267
+    }
+   }
+  },
+  {
+   "letter": "f",
+   "ipa": "f",
+   "token": "花",
+   "jyutping": "faa1",
+   "gloss": "flower",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%8A%B1M.mp3",
+     "file": "f_f_花M.mp3",
+     "bytes": 13725
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%8A%B1F.mp3",
+     "file": "f_f_花F.mp3",
+     "bytes": 13415
+    }
+   }
+  },
+  {
+   "letter": "d",
+   "ipa": "t",
+   "token": "打",
+   "jyutping": "daa2",
+   "gloss": "hit",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%89%93M.mp3",
+     "file": "d_t_打M.mp3",
+     "bytes": 10931
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%89%93F.mp3",
+     "file": "d_t_打F.mp3",
+     "bytes": 15365
+    }
+   }
+  },
+  {
+   "letter": "t",
+   "ipa": "tʰ",
+   "token": "他",
+   "jyutping": "taa1",
+   "gloss": "he",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%BB%96M.mp3",
+     "file": "t_th_他M.mp3",
+     "bytes": 11808
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%BB%96F.mp3",
+     "file": "t_th_他F.mp3",
+     "bytes": 11336
+    }
+   }
+  },
+  {
+   "letter": "n",
+   "ipa": "n",
+   "token": "拿",
+   "jyutping": "naa4",
+   "gloss": "take",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%8B%BFM.mp3",
+     "file": "n_n_拿M.mp3",
+     "bytes": 13403
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%8B%BFF.mp3",
+     "file": "n_n_拿F.mp3",
+     "bytes": 16567
+    }
+   }
+  },
+  {
+   "letter": "l",
+   "ipa": "l",
+   "token": "啦",
+   "jyutping": "laa1",
+   "gloss": "particle",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%95%A6M.mp3",
+     "file": "l_l_啦M.mp3",
+     "bytes": 11492
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%95%A6F.mp3",
+     "file": "l_l_啦F.mp3",
+     "bytes": 11830
+    }
+   }
+  },
+  {
+   "letter": "z",
+   "ipa": "ts",
+   "token": "渣",
+   "jyutping": "zaa1",
+   "gloss": "dregs",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%B8%A3M.mp3",
+     "file": "z_ts_渣M.mp3",
+     "bytes": 10642
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%B8%A3F.mp3",
+     "file": "z_ts_渣F.mp3",
+     "bytes": 13015
+    }
+   }
+  },
+  {
+   "letter": "c",
+   "ipa": "tsʰ",
+   "token": "叉",
+   "jyutping": "caa1",
+   "gloss": "fork",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%8F%89M.mp3",
+     "file": "c_tsh_叉M.mp3",
+     "bytes": 12042
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%8F%89F.mp3",
+     "file": "c_tsh_叉F.mp3",
+     "bytes": 12406
+    }
+   }
+  },
+  {
+   "letter": "s",
+   "ipa": "s",
+   "token": "沙",
+   "jyutping": "saa1",
+   "gloss": "sand",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%B2%99M.mp3",
+     "file": "s_s_沙M.mp3",
+     "bytes": 15626
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E6%B2%99F.mp3",
+     "file": "s_s_沙F.mp3",
+     "bytes": 14137
+    }
+   }
+  },
+  {
+   "letter": "j",
+   "ipa": "j",
+   "token": "也",
+   "jyutping": "jaa5",
+   "gloss": "also",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%B9%9FM.mp3",
+     "file": "j_j_也M.mp3",
+     "bytes": 12247
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%B9%9FF.mp3",
+     "file": "j_j_也F.mp3",
+     "bytes": 13262
+    }
+   }
+  },
+  {
+   "letter": "g",
+   "ipa": "k",
+   "token": "家",
+   "jyutping": "gaa1",
+   "gloss": "home",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": false,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%AE%B6M.mp3",
+     "file": null,
+     "bytes": 0
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%AE%B6F.mp3",
+     "file": "g_k_家F.mp3",
+     "bytes": 11475
+    }
+   }
+  },
+  {
+   "letter": "k",
+   "ipa": "kʰ",
+   "token": "卡",
+   "jyutping": "kaa1",
+   "gloss": "card",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%8D%A1M.mp3",
+     "file": "k_kh_卡M.mp3",
+     "bytes": 11517
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%8D%A1F.mp3",
+     "file": "k_kh_卡F.mp3",
+     "bytes": 11337
+    }
+   }
+  },
+  {
+   "letter": "ng",
+   "ipa": "ŋ",
+   "token": "牙",
+   "jyutping": "ngaa4",
+   "gloss": "tooth",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%89%99M.mp3",
+     "file": "ng_ng_牙M.mp3",
+     "bytes": 15048
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%89%99F.mp3",
+     "file": "ng_ng_牙F.mp3",
+     "bytes": 16094
+    }
+   }
+  },
+  {
+   "letter": "h",
+   "ipa": "h",
+   "token": "哈",
+   "jyutping": "haa1",
+   "gloss": "ha",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%93%88M.mp3",
+     "file": "h_h_哈M.mp3",
+     "bytes": 11881
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E5%93%88F.mp3",
+     "file": "h_h_哈F.mp3",
+     "bytes": 11283
+    }
+   }
+  },
+  {
+   "letter": "gw",
+   "ipa": "kʷ",
+   "token": "瓜",
+   "jyutping": "gwaa1",
+   "gloss": "melon",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%93%9CM.mp3",
+     "file": "gw_kw_瓜M.mp3",
+     "bytes": 11319
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E7%93%9CF.mp3",
+     "file": "gw_kw_瓜F.mp3",
+     "bytes": 9912
+    }
+   }
+  },
+  {
+   "letter": "kw",
+   "ipa": "kʷʰ",
+   "token": "誇",
+   "jyutping": "kwaa1",
+   "gloss": "boast",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%AA%87M.mp3",
+     "file": "kw_kwh_誇M.mp3",
+     "bytes": 14876
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%AA%87F.mp3",
+     "file": "kw_kwh_誇F.mp3",
+     "bytes": 11066
+    }
+   }
+  },
+  {
+   "letter": "w",
+   "ipa": "w",
+   "token": "蛙",
+   "jyutping": "waa1",
+   "gloss": "frog",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%9B%99M.mp3",
+     "file": "w_w_蛙M.mp3",
+     "bytes": 13152
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E8%9B%99F.mp3",
+     "file": "w_w_蛙F.mp3",
+     "bytes": 11485
+    }
+   }
+  },
+  {
+   "letter": "zero",
+   "ipa": "∅",
+   "token": "丫",
+   "jyutping": "aa1",
+   "gloss": "zero-initial",
+   "note": "example is C+vowel+tone; use onset region only for calibration",
+   "files": {
+    "male": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%B8%ABM.mp3",
+     "file": "zero_zero_丫M.mp3",
+     "bytes": 12483
+    },
+    "female": {
+     "ok": true,
+     "url": "https://www.polyu.edu.hk/clc/cantonese/static/sound-mp3/%E4%B8%ABF.mp3",
+     "file": "zero_zero_丫F.mp3",
+     "bytes": 9667
+    }
+   }
+  }
+ ]
+}

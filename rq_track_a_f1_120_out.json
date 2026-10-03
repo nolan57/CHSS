@@ -1,0 +1,385 @@
+{
+ "gate": "Track-A F1@120 collapse — multi-layer localization",
+ "date": "2026-10-03T03:31:10Z",
+ "identity_frozen": true,
+ "no_training": true,
+ "runtime_object_model": "diagnostic only; any realization fix must go through dss_runtime Component→Instance→State→Trajectory→Renderer→AudioBuffer (PCA-R C++ Runtime object model)",
+ "implementation_params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "frozen_context": {
+  "G1C_v2_385_identity": 1.0,
+  "G1C_v2_120_identity": 0.5,
+  "prior_diag_soft_spread_120": 1.58,
+  "prior_verdict": "RENDERER_REALIZATION_FAILURE_CANDIDATE"
+ },
+ "layers": {
+  "GT": {
+   "a": {
+    "F1": 644.578857421875,
+    "F2": 1493.7774658203125
+   },
+   "i": {
+    "F1": 490.02301025390625,
+    "F2": 1593.0235595703125
+   },
+   "u": {
+    "F1": 462.0528869628906,
+    "F2": 1305.4620361328125
+   }
+  },
+  "FD_transfer": {
+   "a": {
+    "F1": 672.0,
+    "F2": 1532.0,
+    "peaks": [
+     [
+      672.0,
+      107.99754827386602
+     ],
+     [
+      1532.0,
+      109.72454677417124
+     ],
+     [
+      2502.0,
+      109.9239280155548
+     ],
+     [
+      3452.0,
+      110.0120177678454
+     ]
+    ]
+   },
+   "i": {
+    "F1": 562.0,
+    "F2": 1558.0,
+    "peaks": [
+     [
+      562.0,
+      108.28095385029286
+     ],
+     [
+      1558.0,
+      109.2713010869035
+     ],
+     [
+      2562.0,
+      110.1680085576043
+     ],
+     [
+      3488.0,
+      110.63501771376642
+     ]
+    ]
+   },
+   "u": {
+    "F1": 554.0,
+    "F2": 1422.0,
+    "peaks": [
+     [
+      554.0,
+      109.90213952588931
+     ],
+     [
+      1422.0,
+      109.88006777395411
+     ],
+     [
+      2604.0,
+      110.2923757069015
+     ],
+     [
+      3470.0,
+      111.1358085627606
+     ]
+    ]
+   }
+  },
+  "waveguide_IR": {
+   "a": {
+    "F1": 673.0747767857143,
+    "F2": 1533.5546875000002
+   },
+   "i": {
+    "F1": 562.2154017857143,
+    "F2": 1559.9497767857144
+   },
+   "u": {
+    "F1": 554.296875,
+    "F2": 1422.6953125000002
+   }
+  },
+  "fd_f1_spread_hz": 118.0,
+  "ir_f1_spread_hz": 118.77790178571433
+ },
+ "cells": {
+  "120": {
+   "per_vowel": {
+    "a": {
+     "soft_F1": 361.58190895849174,
+     "soft_F2": 1552.6798595588814,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": NaN,
+     "lpc_F2": NaN,
+     "harm_F1": 716.0,
+     "harm_F2": NaN,
+     "harm_peaks_hz": [
+      716.0,
+      NaN,
+      NaN
+     ],
+     "n_harmonics": 30,
+     "gt_F1F2": [
+      644.578857421875,
+      1493.7774658203125
+     ]
+    },
+    "i": {
+     "soft_F1": 360.01342857505136,
+     "soft_F2": 1559.9545419405697,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": NaN,
+     "lpc_F2": NaN,
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_peaks_hz": [
+      596.0,
+      NaN,
+      NaN
+     ],
+     "n_harmonics": 30,
+     "gt_F1F2": [
+      490.02301025390625,
+      1593.0235595703125
+     ]
+    },
+    "u": {
+     "soft_F1": 360.0045058663801,
+     "soft_F2": 1440.011314175254,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": NaN,
+     "lpc_F2": NaN,
+     "harm_F1": 596.0,
+     "harm_F2": NaN,
+     "harm_peaks_hz": [
+      596.0,
+      NaN,
+      NaN
+     ],
+     "n_harmonics": 30,
+     "gt_F1F2": [
+      462.0528869628906,
+      1305.4620361328125
+     ]
+    }
+   },
+   "f1_spreads": {
+    "soft_F1": 1.5774030921116378,
+    "env_F1": 0.0,
+    "lpc_F1": 0.0,
+    "harm_F1": 120.0
+   },
+   "P1.3_soft": {
+    "F1": {
+     "a": 361.6,
+     "i": 360.0,
+     "u": 360.0
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": false,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "P1.3_harm": {
+    "F1": {
+     "a": 716.0,
+     "i": 596.0,
+     "u": 596.0
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": true
+   },
+   "P1.3_lpc": {
+    "F1": {
+     "a": null,
+     "i": null,
+     "u": null
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": false,
+     "i": false,
+     "u": false
+    },
+    "PASS": false
+   },
+   "f1_collapsed_soft": true,
+   "f1_collapsed_harm": false,
+   "f1_collapsed_lpc": true
+  },
+  "385": {
+   "per_vowel": {
+    "a": {
+     "soft_F1": 700.7984812391762,
+     "soft_F2": 1498.1871606206619,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": 837.3366119426429,
+     "lpc_F2": NaN,
+     "harm_F1": 202.0,
+     "harm_F2": 282.0,
+     "harm_peaks_hz": [
+      202.0,
+      282.0,
+      362.0
+     ],
+     "n_harmonics": 9,
+     "gt_F1F2": [
+      644.578857421875,
+      1493.7774658203125
+     ]
+    },
+    "i": {
+     "soft_F1": 384.9756989011798,
+     "soft_F2": 1537.231095773489,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": NaN,
+     "lpc_F2": NaN,
+     "harm_F1": 202.0,
+     "harm_F2": 282.0,
+     "harm_peaks_hz": [
+      202.0,
+      282.0,
+      362.0
+     ],
+     "n_harmonics": 9,
+     "gt_F1F2": [
+      490.02301025390625,
+      1593.0235595703125
+     ]
+    },
+    "u": {
+     "soft_F1": 384.9756497395476,
+     "soft_F2": 1154.9842492038374,
+     "env_F1": NaN,
+     "env_F2": NaN,
+     "lpc_F1": 528.1757720240114,
+     "lpc_F2": 3488.7486885280528,
+     "harm_F1": 202.0,
+     "harm_F2": 282.0,
+     "harm_peaks_hz": [
+      202.0,
+      282.0,
+      362.0
+     ],
+     "n_harmonics": 9,
+     "gt_F1F2": [
+      462.0528869628906,
+      1305.4620361328125
+     ]
+    }
+   },
+   "f1_spreads": {
+    "soft_F1": 315.82283149962865,
+    "env_F1": 0.0,
+    "lpc_F1": 309.1608399186315,
+    "harm_F1": 0.0
+   },
+   "P1.3_soft": {
+    "F1": {
+     "a": 700.8,
+     "i": 385.0,
+     "u": 385.0
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": true
+   },
+   "P1.3_harm": {
+    "F1": {
+     "a": 202.0,
+     "i": 202.0,
+     "u": 202.0
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": false,
+     "i": false,
+     "u": false
+    },
+    "PASS": false
+   },
+   "P1.3_lpc": {
+    "F1": {
+     "a": 837.3,
+     "i": null,
+     "u": 528.2
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": true,
+     "i": false,
+     "u": true
+    },
+    "PASS": false
+   },
+   "f1_collapsed_soft": false,
+   "f1_collapsed_harm": true,
+   "f1_collapsed_lpc": false
+  }
+ },
+ "pair_gaps_harm_F1": {
+  "f0_120": {
+   "a-i": 120.0,
+   "a-u": 120.0,
+   "i-u": 0.0
+  },
+  "f0_385": {
+   "a-i": 0.0,
+   "a-u": 0.0,
+   "i-u": 0.0
+  },
+  "gt": {
+   "a-i": 154.55584716796875,
+   "a-u": 182.52597045898438,
+   "i-u": 27.970123291015625
+  }
+ },
+ "control_385": {
+  "fd_spread": 118.0,
+  "ir_spread": 118.77790178571433,
+  "soft_spread_385": 315.82283149962865,
+  "harm_spread_385": 0.0,
+  "lpc_spread_385": 309.1608399186315,
+  "P1.3_harm_385": false,
+  "P1.3_soft_385": true
+ },
+ "classification": {
+  "verdict": "INSTRUMENT_COLLAPSE_PLUS_RESIDUAL_IU_MERGE",
+  "reading": "Soft-centroid F1@120 collapse (1.6 Hz) is an INSTRUMENT artifact (harmonic lock to n·F0). Harmonic-envelope F1 is differentiated (spread 120.0 Hz, P1.3_harm PASS). Residual: /i/-/u/ harm-F1 gap only 0.0 Hz (GT gap 28.0 Hz) — close-pair merge is real and matches G1-C@120 identity misses on front/mid vowels. NOT a wholesale renderer F1 death.",
+  "bars": {
+   "F1_SPREAD_BAR_HZ": 30.0,
+   "F1_BASIN_TOL_HZ": 200.0
+  }
+ },
+ "next": "INSTRUMENT_COLLAPSE_PLUS_RESIDUAL_IU_MERGE: (1) adopt harm_env as low-F0 P1.3 observable (soft_centroid harmonic-locks at 120). (2) Residual /i/-/u/ F1 gap is compressed in geometry transfer (FD ~8 Hz vs GT 28 Hz) and fully merged in render @120 — Track-A realization work should raise close-pair contrast (F2/tilt/harmonic sampling) without touching identity. (3) Any fix MUST run through dss_runtime Component→Trajectory→KLRenderer→AudioBuffer. (4) G1-C@120 human re-listen after residual contrast is raised."
+}

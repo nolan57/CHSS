@@ -1,0 +1,2673 @@
+{
+ "date": "2026-10-03T08:03:54Z",
+ "layers": "L1 phonological + L2 PolyU vowel nucleus anchors",
+ "corpus_required": false,
+ "identity_authority": "geo-lib formants_meas",
+ "n": 24,
+ "primitives": {
+  "a": {
+   "primitive": {
+    "primitive_id": "a",
+    "ipa": "a",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_low",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "low",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 645.0,
+     "f2_anchor_hz": 1494.0,
+     "f3_anchor_hz": 2651.0,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "a"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "68695a84c0f92327",
+   "P1_0": {
+    "primitive_id": "a",
+    "ipa": "a",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "a",
+       "ipa": "a",
+       "place": "vowel_low",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "a"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_low",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 645.0,
+       "F2": 1494.0,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": false,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "68695a84c0f92327"
+      }
+     }
+    },
+    "PASS": false
+   }
+  },
+  "i": {
+   "primitive": {
+    "primitive_id": "i",
+    "ipa": "i",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_front",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "spread",
+     "tongue": "front",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 490.0,
+     "f2_anchor_hz": 1593.0,
+     "f3_anchor_hz": 2745.0,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "i"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "caeb61ba42b018ee",
+   "P1_0": {
+    "primitive_id": "i",
+    "ipa": "i",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "i",
+       "ipa": "i",
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "i"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 490.0,
+       "F2": 1593.0,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": false,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "caeb61ba42b018ee"
+      }
+     }
+    },
+    "PASS": false
+   }
+  },
+  "u": {
+   "primitive": {
+    "primitive_id": "u",
+    "ipa": "u",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_back",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "rounded",
+     "tongue": "back",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 462.0,
+     "f2_anchor_hz": 1305.0,
+     "f3_anchor_hz": 2769.0,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "u"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "aaccadf90d4f44e1",
+   "P1_0": {
+    "primitive_id": "u",
+    "ipa": "u",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "u",
+       "ipa": "u",
+       "place": "vowel_back",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "u"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_back",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 462.0,
+       "F2": 1305.0,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": false,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "aaccadf90d4f44e1"
+      }
+     }
+    },
+    "PASS": false
+   }
+  },
+  "e": {
+   "primitive": {
+    "primitive_id": "e",
+    "ipa": "ɛ",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_front",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "spread",
+     "tongue": "front",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 548.0,
+     "f2_anchor_hz": 1481.0,
+     "f3_anchor_hz": 2766.0,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "ɛ"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "b440416946705698",
+   "P1_0": {
+    "primitive_id": "e",
+    "ipa": "ɛ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "e",
+       "ipa": "ɛ",
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "ɛ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 548.0,
+       "F2": 1481.0,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": false,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "b440416946705698"
+      }
+     }
+    },
+    "PASS": false
+   }
+  },
+  "o": {
+   "primitive": {
+    "primitive_id": "o",
+    "ipa": "ɔ",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_back",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "rounded",
+     "tongue": "back",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 580.0,
+     "f2_anchor_hz": 1329.0,
+     "f3_anchor_hz": 2709.0,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "ɔ"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "8873b65cf6e107ba",
+   "P1_0": {
+    "primitive_id": "o",
+    "ipa": "ɔ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "o",
+       "ipa": "ɔ",
+       "place": "vowel_back",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "ɔ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_back",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 580.0,
+       "F2": 1329.0,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": false,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "8873b65cf6e107ba"
+      }
+     }
+    },
+    "PASS": false
+   }
+  },
+  "b": {
+   "primitive": {
+    "primitive_id": "b",
+    "ipa": "p",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "bilabial",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "closure",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "burst",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 0.0,
+     "h1h2_db_typ": null,
+     "identity_class": "p"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "a26e25e032f375e4",
+   "P1_0": {
+    "primitive_id": "b",
+    "ipa": "p",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "b",
+       "ipa": "p",
+       "place": "bilabial",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "p"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "bilabial",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "a26e25e032f375e4"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "p": {
+   "primitive": {
+    "primitive_id": "p",
+    "ipa": "pʰ",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "bilabial",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "aspirated",
+     "lips": "closure",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "aspirated",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 60.0,
+     "h1h2_db_typ": null,
+     "identity_class": "pʰ"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "119fbfc17f6b4f53",
+   "P1_0": {
+    "primitive_id": "p",
+    "ipa": "pʰ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "p",
+       "ipa": "pʰ",
+       "place": "bilabial",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "pʰ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "bilabial",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "119fbfc17f6b4f53"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "d": {
+   "primitive": {
+    "primitive_id": "d",
+    "ipa": "t",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "burst",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 0.0,
+     "h1h2_db_typ": null,
+     "identity_class": "t"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "ed0c5035d714d96c",
+   "P1_0": {
+    "primitive_id": "d",
+    "ipa": "t",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "d",
+       "ipa": "t",
+       "place": "alveolar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "t"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "ed0c5035d714d96c"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "t": {
+   "primitive": {
+    "primitive_id": "t",
+    "ipa": "tʰ",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "aspirated",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "aspirated",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 60.0,
+     "h1h2_db_typ": null,
+     "identity_class": "tʰ"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "94a1f8fc4f469d9a",
+   "P1_0": {
+    "primitive_id": "t",
+    "ipa": "tʰ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "t",
+       "ipa": "tʰ",
+       "place": "alveolar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "tʰ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "94a1f8fc4f469d9a"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "g": {
+   "primitive": {
+    "primitive_id": "g",
+    "ipa": "k",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "velar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "burst",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 0.0,
+     "h1h2_db_typ": null,
+     "identity_class": "k"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "1716cdc234b7fd3a",
+   "P1_0": {
+    "primitive_id": "g",
+    "ipa": "k",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "g",
+       "ipa": "k",
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "k"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "1716cdc234b7fd3a"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "k": {
+   "primitive": {
+    "primitive_id": "k",
+    "ipa": "kʰ",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "velar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "aspirated",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "aspirated",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 60.0,
+     "h1h2_db_typ": null,
+     "identity_class": "kʰ"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "9cdee1e59bfd4545",
+   "P1_0": {
+    "primitive_id": "k",
+    "ipa": "kʰ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "k",
+       "ipa": "kʰ",
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "kʰ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "9cdee1e59bfd4545"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "gw": {
+   "primitive": {
+    "primitive_id": "gw",
+    "ipa": "kʷ",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "velar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "burst",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 0.0,
+     "h1h2_db_typ": null,
+     "identity_class": "kʷ"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "4c6cfa6fbe410315",
+   "P1_0": {
+    "primitive_id": "gw",
+    "ipa": "kʷ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "gw",
+       "ipa": "kʷ",
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "kʷ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "4c6cfa6fbe410315"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "kw": {
+   "primitive": {
+    "primitive_id": "kw",
+    "ipa": "kʷʰ",
+    "phoneme_class": "stop",
+    "articulation": {
+     "place": "velar",
+     "manner": "stop",
+     "voicing": "voiceless",
+     "larynx": "aspirated",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "aspirated",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": 60.0,
+     "h1h2_db_typ": null,
+     "identity_class": "kʷʰ"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "d69c585fd7475410",
+   "P1_0": {
+    "primitive_id": "kw",
+    "ipa": "kʷʰ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "kw",
+       "ipa": "kʷʰ",
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "identity_class": "kʷʰ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "velar",
+       "manner": "stop",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "d69c585fd7475410"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "z": {
+   "primitive": {
+    "primitive_id": "z",
+    "ipa": "ts",
+    "phoneme_class": "fricative",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "fricative",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "ts"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "76257891f5323703",
+   "P1_0": {
+    "primitive_id": "z",
+    "ipa": "ts",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "z",
+       "ipa": "ts",
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "identity_class": "ts"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "76257891f5323703"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "c": {
+   "primitive": {
+    "primitive_id": "c",
+    "ipa": "tsʰ",
+    "phoneme_class": "fricative",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "fricative",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "tsʰ"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "3764bc5ee86e84a6",
+   "P1_0": {
+    "primitive_id": "c",
+    "ipa": "tsʰ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "c",
+       "ipa": "tsʰ",
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "identity_class": "tsʰ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "3764bc5ee86e84a6"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "s": {
+   "primitive": {
+    "primitive_id": "s",
+    "ipa": "s",
+    "phoneme_class": "fricative",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "fricative",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "s"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "547893183a72a3ed",
+   "P1_0": {
+    "primitive_id": "s",
+    "ipa": "s",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "s",
+       "ipa": "s",
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "identity_class": "s"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "547893183a72a3ed"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "f": {
+   "primitive": {
+    "primitive_id": "f",
+    "ipa": "f",
+    "phoneme_class": "fricative",
+    "articulation": {
+     "place": "labiodental",
+     "manner": "fricative",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "f"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "8c3cc4f519463612",
+   "P1_0": {
+    "primitive_id": "f",
+    "ipa": "f",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "f",
+       "ipa": "f",
+       "place": "labiodental",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "identity_class": "f"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "labiodental",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "8c3cc4f519463612"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "h": {
+   "primitive": {
+    "primitive_id": "h",
+    "ipa": "h",
+    "phoneme_class": "fricative",
+    "articulation": {
+     "place": "glottal",
+     "manner": "fricative",
+     "voicing": "voiceless",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "h"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "60b0fdb4e27f2c1c",
+   "P1_0": {
+    "primitive_id": "h",
+    "ipa": "h",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "h",
+       "ipa": "h",
+       "place": "glottal",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "identity_class": "h"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "glottal",
+       "manner": "fricative",
+       "voicing": "voiceless",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "60b0fdb4e27f2c1c"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "m": {
+   "primitive": {
+    "primitive_id": "m",
+    "ipa": "m",
+    "phoneme_class": "nasal",
+    "articulation": {
+     "place": "bilabial",
+     "manner": "nasal",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "closure",
+     "tongue": "neutral",
+     "velum": "lowered",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "m"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "688625d01e88cff5",
+   "P1_0": {
+    "primitive_id": "m",
+    "ipa": "m",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "m",
+       "ipa": "m",
+       "place": "bilabial",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "identity_class": "m"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "bilabial",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "velum": "lowered"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "688625d01e88cff5"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "n": {
+   "primitive": {
+    "primitive_id": "n",
+    "ipa": "n",
+    "phoneme_class": "nasal",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "nasal",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "lowered",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "n"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "f10ecb62516130fa",
+   "P1_0": {
+    "primitive_id": "n",
+    "ipa": "n",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "n",
+       "ipa": "n",
+       "place": "alveolar",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "identity_class": "n"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "velum": "lowered"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "f10ecb62516130fa"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "ng": {
+   "primitive": {
+    "primitive_id": "ng",
+    "ipa": "ŋ",
+    "phoneme_class": "nasal",
+    "articulation": {
+     "place": "velar",
+     "manner": "nasal",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "lowered",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "ŋ"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 90.0,
+     "max_ms": 250.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "197e8f5515b6ba1a",
+   "P1_0": {
+    "primitive_id": "ng",
+    "ipa": "ŋ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "ng",
+       "ipa": "ŋ",
+       "place": "velar",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "identity_class": "ŋ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "velar",
+       "manner": "nasal",
+       "voicing": "voiced",
+       "velum": "lowered"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "197e8f5515b6ba1a"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "l": {
+   "primitive": {
+    "primitive_id": "l",
+    "ipa": "l",
+    "phoneme_class": "lateral",
+    "articulation": {
+     "place": "alveolar",
+     "manner": "lateral",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "neutral",
+     "tongue": "neutral",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "l"
+    },
+    "duration": {
+     "min_ms": 40.0,
+     "typ_ms": 70.0,
+     "max_ms": 200.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "82e35d928ecf63d7",
+   "P1_0": {
+    "primitive_id": "l",
+    "ipa": "l",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "l",
+       "ipa": "l",
+       "place": "alveolar",
+       "manner": "lateral",
+       "voicing": "voiced",
+       "identity_class": "l"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "alveolar",
+       "manner": "lateral",
+       "voicing": "voiced",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "82e35d928ecf63d7"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "j": {
+   "primitive": {
+    "primitive_id": "j",
+    "ipa": "j",
+    "phoneme_class": "approximant",
+    "articulation": {
+     "place": "palatal",
+     "manner": "approximant",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "spread",
+     "tongue": "front",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "j"
+    },
+    "duration": {
+     "min_ms": 30.0,
+     "typ_ms": 60.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "f2a12d0ab3962514",
+   "P1_0": {
+    "primitive_id": "j",
+    "ipa": "j",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "j",
+       "ipa": "j",
+       "place": "palatal",
+       "manner": "approximant",
+       "voicing": "voiced",
+       "identity_class": "j"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "palatal",
+       "manner": "approximant",
+       "voicing": "voiced",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "f2a12d0ab3962514"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "w": {
+   "primitive": {
+    "primitive_id": "w",
+    "ipa": "w",
+    "phoneme_class": "approximant",
+    "articulation": {
+     "place": "labial_velar",
+     "manner": "approximant",
+     "voicing": "voiced",
+     "larynx": "modal",
+     "lips": "rounded",
+     "tongue": "back",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": null,
+     "f2_anchor_hz": null,
+     "f3_anchor_hz": null,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "w"
+    },
+    "duration": {
+     "min_ms": 30.0,
+     "typ_ms": 60.0,
+     "max_ms": 180.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "phonological_knowledge",
+     "speaker": "",
+     "token": "",
+     "note": "reference realization only"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "504a6b420d3c0834",
+   "P1_0": {
+    "primitive_id": "w",
+    "ipa": "w",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "w",
+       "ipa": "w",
+       "place": "labial_velar",
+       "manner": "approximant",
+       "voicing": "voiced",
+       "identity_class": "w"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "labial_velar",
+       "manner": "approximant",
+       "voicing": "voiced",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": null,
+       "F2": null,
+       "layer": "L1_only"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "has_a44": false,
+       "structural": true
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "504a6b420d3c0834"
+      }
+     }
+    },
+    "PASS": true
+   }
+  }
+ }
+}

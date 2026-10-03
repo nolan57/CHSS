@@ -48,6 +48,7 @@ import math
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 C = 344.0                 # speed of sound, m/s
 RHO = 1.21                # air density, kg/m^3
@@ -239,6 +240,70 @@ class TractWaveguide(nn.Module):
                 rad = rad + (1.0 + self.r_nostril) * fn[:, -1]
             out[:, t] = rad
 
+        return out
+
+    def forward_varying(self, areas_t, source, update_every=64,
+                        event_source=None, event_node=None):
+        """Time-varying geometry: areas_t is (S, N_SEG) or (1, S, N_SEG).
+
+        Scattering coefficients are refreshed every `update_every` lattice
+        samples from the instantaneous area row (piecewise-constant areas).
+        This is the trajectory-faithful path used by KLRenderer — not a
+        phoneme wav concat.
+        """
+        if areas_t.dim() == 3:
+            areas_t = areas_t[0]
+        if areas_t.dim() != 2:
+            raise ValueError("areas_t must be (S, N) or (1, S, N)")
+        S, N = areas_t.shape
+        src = source.unsqueeze(0) if source.dim() == 1 else source
+        if src.shape[-1] != S:
+            # resample source to S
+            src = F.interpolate(src.unsqueeze(1), size=S, mode="linear",
+                                align_corners=False).squeeze(1)
+        B = src.shape[0]
+        if B != 1:
+            raise ValueError("forward_varying supports batch=1")
+        eps = self.eps
+        update_every = max(1, int(update_every))
+        r_lip = self.r_lip
+        loss = self._loss
+
+        f = torch.zeros(1, N, dtype=areas_t.dtype, device=areas_t.device)
+        b = torch.zeros(1, N, dtype=areas_t.dtype, device=areas_t.device)
+        out = torch.empty(1, S, dtype=areas_t.dtype, device=areas_t.device)
+
+        # cached coefficients
+        r_j = t_f = t_b = rg = k = None
+
+        def refresh(a_row):
+            a = a_row.clamp(min=1e-9).view(1, -1)
+            r = (a[:, :-1] - a[:, 1:]) / (a[:, :-1] + a[:, 1:] + eps)
+            rg, k = self._glottal_params(a)
+            return r, 1.0 + r, 1.0 - r, rg, k
+
+        r_j, t_f, t_b, rg, k = refresh(areas_t[0])
+
+        for t in range(S):
+            if t % update_every == 0:
+                r_j, t_f, t_b, rg, k = refresh(areas_t[t])
+            fj = f[:, :-1]
+            bj = b[:, 1:]
+            f_right = t_f * fj - r_j * bj
+            b_left = r_j * fj + t_b * bj
+
+            if event_source is not None and event_node is not None:
+                A_k = areas_t[t, event_node]
+                A_k1 = areas_t[t, event_node + 1]
+                delta = (RHO * C * event_source[0, t]) / (A_k + A_k1 + eps)
+                f_right[:, event_node] += delta
+                b_left[:, event_node] += delta
+
+            f_in0 = rg[:, 0] * b[:, 0] + k[:, 0] * src[0, t]
+            b_last = r_lip * f[:, -1]
+            f = torch.cat([f_in0.unsqueeze(1), f_right], dim=1) * loss
+            b = torch.cat([b_left, b_last.unsqueeze(1)], dim=1) * loss
+            out[0, t] = (1.0 + r_lip) * f[:, -1]
         return out
 
     def impulse_response(self, areas, n_samples=None, damping=None, nasal_areas=None, velum_idx=22):

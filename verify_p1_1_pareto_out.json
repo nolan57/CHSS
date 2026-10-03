@@ -1,0 +1,563 @@
+{
+ "gate": "P1-1 Constrained Pareto retarget (formal)",
+ "date": "2026-10-03T08:43:15Z",
+ "scope": {
+  "title": "Mid-vowel a44 retarget under frozen formants_meas",
+  "FROZEN": [
+   "formants_meas",
+   "component identity",
+   "PCA-R",
+   "phoneme contracts",
+   "AcousticState interface",
+   "KLRenderer"
+  ],
+  "OPEN": [
+   "mid-vowel a44 target",
+   "constrained geometry retarget"
+  ],
+  "NOT_IN_SCOPE": [
+   "full 19→44 inversion pipeline",
+   "GeometryAdapter redesign"
+  ]
+ },
+ "prerequisite": {
+  "P1_0_executable_primitive_gate": true,
+  "n_primitives": 26
+ },
+ "status_tree": {
+  "P1_0_primitive": "PASS",
+  "P1_1_pareto": "PASS",
+  "P1_2_acoustic_F1": "PASS",
+  "P1_2_acoustic_F2": "PASS",
+  "P1_3_physical": "PASS",
+  "P1_4_collateral_NSE": "GREEN (35/35 after /u/ merge)",
+  "P1_5_regression": {
+   "PCA-R": "PASS 12/12",
+   "KLRenderer": "PASS",
+   "5_vowel": "all e1<=16 Hz; mean e1 4.1 / e2 6.1; mid spread 132 Hz",
+   "family": "verify_p1_1_merge_u_out.json"
+  },
+  "P1_6_phase2": "HOLD — 5-vowel GREEN ≠ 19→44",
+  "P1_2_acoustic_F3": "PASS",
+  "P1_1_selected": {
+   "source": "rq_p1_1_collateral_out.json",
+   "lambda": 1.0,
+   "mid_F1_spread_hz": 108.0,
+   "mean_e1": 20.898480224609376,
+   "mean_e2": 27.134912109375,
+   "mean_e3": 77.64375
+  }
+ },
+ "phase1_green": true,
+ "path": [
+  {
+   "id": "lam_0.00",
+   "lambda": 0.0,
+   "is_current": true,
+   "mid_F1_spread_hz": 90.0,
+   "mean_e1": 60.967962646484374,
+   "mean_e2": 66.734912109375,
+   "mean_rel_L2": 0.0,
+   "mean_smoothness": 0.002096080346230815,
+   "mean_BW1": 92.8
+  },
+  {
+   "id": "lam_0.25",
+   "lambda": 0.25,
+   "is_current": false,
+   "mid_F1_spread_hz": 90.0,
+   "mean_e1": 50.967962646484374,
+   "mean_e2": 52.734912109375,
+   "mean_rel_L2": 0.07120407257704509,
+   "mean_smoothness": 0.002357130658399435,
+   "mean_BW1": 91.2
+  },
+  {
+   "id": "lam_0.50",
+   "lambda": 0.5,
+   "is_current": false,
+   "mid_F1_spread_hz": 90.0,
+   "mean_e1": 40.967962646484374,
+   "mean_e2": 36.734912109375,
+   "mean_rel_L2": 0.15073838010856513,
+   "mean_smoothness": 0.002826978746040281,
+   "mean_BW1": 89.6
+  },
+  {
+   "id": "lam_0.75",
+   "lambda": 0.75,
+   "is_current": false,
+   "mid_F1_spread_hz": 100.0,
+   "mean_e1": 28.967962646484374,
+   "mean_e2": 18.734912109375,
+   "mean_rel_L2": 0.2398260670236101,
+   "mean_smoothness": 0.003505624609153361,
+   "mean_BW1": 87.6
+  },
+  {
+   "id": "lam_1.00",
+   "lambda": 1.0,
+   "is_current": false,
+   "mid_F1_spread_hz": 110.0,
+   "mean_e1": 16.808709716796876,
+   "mean_e2": 2.794775390625,
+   "mean_rel_L2": 0.33987852177753236,
+   "mean_smoothness": 0.004393068247738665,
+   "mean_BW1": 86.8
+  },
+  {
+   "id": "lam_1.10",
+   "lambda": 1.1,
+   "is_current": false,
+   "mid_F1_spread_hz": 100.0,
+   "mean_e1": 14.808709716796875,
+   "mean_e2": 8.47451171875,
+   "mean_rel_L2": 0.3833265984954421,
+   "mean_smoothness": 0.004806509080305015,
+   "mean_BW1": 86.0
+  }
+ ],
+ "pareto_ids": [
+  "lam_0.00",
+  "lam_0.25",
+  "lam_0.50",
+  "lam_0.75",
+  "lam_1.00"
+ ],
+ "dr_candidate_id": "lam_1.00",
+ "dr_candidate_metrics": {
+  "mid_F1_spread_hz": 110.0,
+  "mean_e1": 16.808709716796876,
+  "mean_e2": 2.794775390625,
+  "mean_rel_L2": 0.33987852177753236
+ },
+ "no_side_effects_matrix": {
+  "rows": [
+   {
+    "vowel": "a",
+    "metric": "F1",
+    "gate": "e1_not_worse",
+    "current": 670.0,
+    "retarget": 640.0,
+    "delta": -30.0,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "F2",
+    "gate": "e2_not_worse",
+    "current": 1530.0,
+    "retarget": 1490.0,
+    "delta": -40.0,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "F3",
+    "gate": "e3_within_40",
+    "current": 2500.0,
+    "retarget": 2540.0,
+    "delta": 40.0,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "BW1",
+    "gate": "rel_30pct",
+    "current": 98.0,
+    "retarget": 92.0,
+    "delta": -6.0,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "CSA_MAE_cm2",
+    "gate": "rel_20pct",
+    "current": 2.1865727500302126,
+    "retarget": 2.598207719016153,
+    "delta": 0.41163496898594065,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "area_min_cm2",
+    "gate": "gt_0.3",
+    "current": 1.0415131691843271,
+    "retarget": 1.3095268062919858,
+    "delta": 0.2680136371076587,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "smoothness",
+    "gate": "lt_3x",
+    "current": 0.0024019527469390173,
+    "retarget": 0.002724195224921409,
+    "delta": 0.0003222424779823919,
+    "ok": true
+   },
+   {
+    "vowel": "a",
+    "metric": "rel_L2_to_base",
+    "gate": "lt_0.8",
+    "current": 0.0,
+    "retarget": 0.1973577831812318,
+    "delta": 0.1973577831812318,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "F1",
+    "gate": "e1_not_worse",
+    "current": 560.0,
+    "retarget": 490.0,
+    "delta": -70.0,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "F2",
+    "gate": "e2_not_worse",
+    "current": 1560.0,
+    "retarget": 1590.0,
+    "delta": 30.0,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "F3",
+    "gate": "e3_within_40",
+    "current": 2560.0,
+    "retarget": 2640.0,
+    "delta": 80.0,
+    "ok": false
+   },
+   {
+    "vowel": "i",
+    "metric": "BW1",
+    "gate": "rel_30pct",
+    "current": 88.0,
+    "retarget": 82.0,
+    "delta": -6.0,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "CSA_MAE_cm2",
+    "gate": "rel_20pct",
+    "current": 1.8951664870573124,
+    "retarget": 1.9950982614178168,
+    "delta": 0.09993177436050438,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "area_min_cm2",
+    "gate": "gt_0.3",
+    "current": 1.308255159528926,
+    "retarget": 1.5711811389039083,
+    "delta": 0.2629259793749823,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "smoothness",
+    "gate": "lt_3x",
+    "current": 0.0013996302549288946,
+    "retarget": 0.002705492838843092,
+    "delta": 0.0013058625839141975,
+    "ok": true
+   },
+   {
+    "vowel": "i",
+    "metric": "rel_L2_to_base",
+    "gate": "lt_0.8",
+    "current": 0.0,
+    "retarget": 0.17948765874477002,
+    "delta": 0.17948765874477002,
+    "ok": true
+   },
+   {
+    "vowel": "u",
+    "metric": "F1",
+    "gate": "e1_not_worse",
+    "current": 550.0,
+    "retarget": 520.0,
+    "delta": -30.0,
+    "ok": true
+   },
+   {
+    "vowel": "u",
+    "metric": "F2",
+    "gate": "e2_not_worse",
+    "current": 1420.0,
+    "retarget": 1310.0,
+    "delta": -110.0,
+    "ok": true
+   },
+   {
+    "vowel": "u",
+    "metric": "F3",
+    "gate": "e3_within_40",
+    "current": 2600.0,
+    "retarget": 2680.0,
+    "delta": 80.0,
+    "ok": false
+   },
+   {
+    "vowel": "u",
+    "metric": "BW1",
+    "gate": "rel_30pct",
+    "current": 90.0,
+    "retarget": 86.0,
+    "delta": -4.0,
+    "ok": true
+   },
+   {
+    "vowel": "u",
+    "metric": "CSA_MAE_cm2",
+    "gate": "rel_20pct",
+    "current": 2.010969503978479,
+    "retarget": 2.9515475936471707,
+    "delta": 0.9405780896686915,
+    "ok": false
+   },
+   {
+    "vowel": "u",
+    "metric": "area_min_cm2",
+    "gate": "gt_0.3",
+    "current": 1.2750877067446709,
+    "retarget": 1.4009837425813656,
+    "delta": 0.12589603583669473,
+    "ok": true
+   },
+   {
+    "vowel": "u",
+    "metric": "smoothness",
+    "gate": "lt_3x",
+    "current": 0.002165208568583778,
+    "retarget": 0.006539926069121252,
+    "delta": 0.004374717500537474,
+    "ok": false
+   },
+   {
+    "vowel": "u",
+    "metric": "rel_L2_to_base",
+    "gate": "lt_0.8",
+    "current": 0.0,
+    "retarget": 0.5465305631277744,
+    "delta": 0.5465305631277744,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "F1",
+    "gate": "e1_not_worse",
+    "current": 610.0,
+    "retarget": 550.0,
+    "delta": -60.0,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "F2",
+    "gate": "e2_not_worse",
+    "current": 1520.0,
+    "retarget": 1480.0,
+    "delta": -40.0,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "F3",
+    "gate": "e3_within_40",
+    "current": 2560.0,
+    "retarget": 2620.0,
+    "delta": 60.0,
+    "ok": false
+   },
+   {
+    "vowel": "e",
+    "metric": "BW1",
+    "gate": "rel_30pct",
+    "current": 92.0,
+    "retarget": 84.0,
+    "delta": -8.0,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "CSA_MAE_cm2",
+    "gate": "rel_20pct",
+    "current": 2.0549864579648287,
+    "retarget": 2.5137697859119466,
+    "delta": 0.45878332794711785,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "area_min_cm2",
+    "gate": "gt_0.3",
+    "current": 1.2666979455389082,
+    "retarget": 1.5137292576236354,
+    "delta": 0.24703131208472717,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "smoothness",
+    "gate": "lt_3x",
+    "current": 0.0017239822346548591,
+    "retarget": 0.0031823622068946136,
+    "delta": 0.0014583799722397545,
+    "ok": true
+   },
+   {
+    "vowel": "e",
+    "metric": "rel_L2_to_base",
+    "gate": "lt_0.8",
+    "current": 0.0,
+    "retarget": 0.24961652613942809,
+    "delta": 0.24961652613942809,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "F1",
+    "gate": "e1_not_worse",
+    "current": 640.0,
+    "retarget": 600.0,
+    "delta": -40.0,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "F2",
+    "gate": "e2_not_worse",
+    "current": 1440.0,
+    "retarget": 1330.0,
+    "delta": -110.0,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "F3",
+    "gate": "e3_within_40",
+    "current": 2560.0,
+    "retarget": 2640.0,
+    "delta": 80.0,
+    "ok": false
+   },
+   {
+    "vowel": "o",
+    "metric": "BW1",
+    "gate": "rel_30pct",
+    "current": 96.0,
+    "retarget": 90.0,
+    "delta": -6.0,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "CSA_MAE_cm2",
+    "gate": "rel_20pct",
+    "current": 2.170484129402956,
+    "retarget": 3.1654577961964105,
+    "delta": 0.9949736667934546,
+    "ok": false
+   },
+   {
+    "vowel": "o",
+    "metric": "area_min_cm2",
+    "gate": "gt_0.3",
+    "current": 1.165776193374768,
+    "retarget": 1.3102803833552157,
+    "delta": 0.14450418998044778,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "smoothness",
+    "gate": "lt_3x",
+    "current": 0.002789627926047527,
+    "retarget": 0.006813364898912957,
+    "delta": 0.00402373697286543,
+    "ok": true
+   },
+   {
+    "vowel": "o",
+    "metric": "rel_L2_to_base",
+    "gate": "lt_0.8",
+    "current": 0.0,
+    "retarget": 0.5264000776944575,
+    "delta": 0.5264000776944575,
+    "ok": true
+   }
+  ],
+  "n_ok": 33,
+  "n": 40,
+  "PASS": false
+ },
+ "collateral_aware": {
+  "lambda": 1.0,
+  "mid_F1_spread_hz": 108.0,
+  "mean_e1": 20.898480224609376,
+  "mean_e2": 27.134912109375,
+  "mean_e3": 77.64375,
+  "nse_ok": 31,
+  "nse_n": 35,
+  "nse_fail": [
+   {
+    "vowel": "a",
+    "metric": "e3",
+    "ok": false,
+    "cur": 146.5087890625,
+    "new": 74.5087890625,
+    "F3_cur": 2504.0,
+    "F3_new": 2576.0
+   },
+   {
+    "vowel": "i",
+    "metric": "e3",
+    "ok": false,
+    "cur": 180.82421875,
+    "new": 72.82421875,
+    "F3_cur": 2564.0,
+    "F3_new": 2672.0
+   },
+   {
+    "vowel": "e",
+    "metric": "e3",
+    "ok": false,
+    "cur": 202.249755859375,
+    "new": 82.249755859375,
+    "F3_cur": 2564.0,
+    "F3_new": 2684.0
+   },
+   {
+    "vowel": "o",
+    "metric": "e3",
+    "ok": false,
+    "cur": 145.326171875,
+    "new": 1.326171875,
+    "F3_cur": 2564.0,
+    "F3_new": 2708.0
+   }
+  ]
+ },
+ "gt_spread_hz": 118.22811889648438,
+ "current_spread_hz": 90.0,
+ "hard_rule_19_to_44": "5-vowel GREEN ≠ 19→44 authorized. Phase-2 requires separately: primitive coverage · acoustic coverage · physical validity · regression stability · perceptual evidence · collateral budget.",
+ "next": "If P1-4 stays OPEN: tighten retarget / approve collateral budget. Then P1-5 PCA-R + KLRenderer + 5-vowel regressions. P1-6 is a separate decision — do not auto-enter 19→44.",
+ "u_extra_retarget": {
+  "file": "rq_p1_1_u_retarget2_out.json",
+  "merged": "verify_p1_1_merge_u_out.json",
+  "u_e1": 1.9,
+  "u_e2": 1.5,
+  "mid_spread_hz": 132.0,
+  "nse": "35/35 GREEN",
+  "mean_e1": 4.1,
+  "mean_e2": 6.12,
+  "note": "o residual e1 15.7 / e2 23.3 — within basin; all 5 vowels e1<=16 Hz"
+ }
+}

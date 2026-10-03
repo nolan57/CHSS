@@ -1,0 +1,229 @@
+{
+ "gate": "P1 global-recovery probe (decision dataset, not full re-invert)",
+ "date": "2026-10-03T06:53:58Z",
+ "identity_frozen": true,
+ "overwrites_geo_lib": false,
+ "parameterization": "log-a = a44 + c0·scale + c1·pharynx + c2·front (3-D)",
+ "Q1_recoverable_spread": {
+  "gt_hz": 118.22811889648438,
+  "current_fd_hz": 88.0,
+  "best_case_fd_hz": 120.0,
+  "gain_hz": 32.0
+ },
+ "Q2_collateral": {
+  "mean_abs_e2_baseline": 67.134912109375,
+  "mean_abs_e2_best": 1.363525390625,
+  "d_e2": -65.77138671875,
+  "reading": "Report F1 gain together with F2/F3/CSA damage; positive d_e2 means F2 worsened."
+ },
+ "Q3_per_vowel": {
+  "a": {
+   "e1_base": 27.421142578125,
+   "e1_best": 3.421142578125,
+   "recovered_e1": 24.0
+  },
+  "i": {
+   "e1_base": 69.97698974609375,
+   "e1_best": 2.02301025390625,
+   "recovered_e1": 67.9539794921875
+  },
+  "u": {
+   "e1_base": 89.94711303710938,
+   "e1_best": 1.947113037109375,
+   "recovered_e1": 88.0
+  },
+  "e": {
+   "e1_base": 59.77557373046875,
+   "e1_best": 3.77557373046875,
+   "recovered_e1": 56.0
+  },
+  "o": {
+   "e1_base": 59.718994140625,
+   "e1_best": 3.718994140625,
+   "recovered_e1": 56.0
+  }
+ },
+ "n_vowels_with_e1_recovery_gt5hz": 5,
+ "rows": {
+  "a": {
+   "gt_F1F2": [
+    644.578857421875,
+    1493.7774658203125
+   ],
+   "baseline_fd": [
+    672.0,
+    1536.0,
+    2504.0
+   ],
+   "baseline_e1_e2": [
+    27.421142578125,
+    42.2225341796875
+   ],
+   "best_fd": [
+    648.0,
+    1496.0,
+    2528.0
+   ],
+   "best_e1_e2": [
+    3.421142578125,
+    2.2225341796875
+   ],
+   "best_AcousticState_F1F2": [
+    652.0,
+    1498.0
+   ],
+   "d_F1_hz": -24.0,
+   "d_F2_hz": -40.0,
+   "area_rel_L2": 0.16313906829411656,
+   "smoothness_base": 0.0024019527469390173,
+   "smoothness_best": 0.002562062345518626,
+   "min_area": 0.00012509054007236314,
+   "max_area": 0.000539764059144041
+  },
+  "i": {
+   "gt_F1F2": [
+    490.02301025390625,
+    1593.0235595703125
+   ],
+   "baseline_fd": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "baseline_e1_e2": [
+    69.97698974609375,
+    33.0235595703125
+   ],
+   "best_fd": [
+    488.0,
+    1592.0,
+    2648.0
+   ],
+   "best_e1_e2": [
+    2.02301025390625,
+    1.0235595703125
+   ],
+   "best_AcousticState_F1F2": [
+    484.0,
+    1592.0
+   ],
+   "d_F1_hz": -72.0,
+   "d_F2_hz": 32.0,
+   "area_rel_L2": 0.21725641976338358,
+   "smoothness_base": 0.0013996302549288946,
+   "smoothness_best": 0.002994760045399676,
+   "min_area": 0.00015863012990556018,
+   "max_area": 0.0003584782289234316
+  },
+  "u": {
+   "gt_F1F2": [
+    462.0528869628906,
+    1305.4620361328125
+   ],
+   "baseline_fd": [
+    552.0,
+    1424.0,
+    2600.0
+   ],
+   "baseline_e1_e2": [
+    89.94711303710938,
+    118.5379638671875
+   ],
+   "best_fd": [
+    464.0,
+    1304.0,
+    2744.0
+   ],
+   "best_e1_e2": [
+    1.947113037109375,
+    1.4620361328125
+   ],
+   "best_AcousticState_F1F2": [
+    466.0,
+    1306.0
+   ],
+   "d_F1_hz": -88.0,
+   "d_F2_hz": -120.0,
+   "area_rel_L2": 0.7774089462297243,
+   "smoothness_base": 0.002165208568583778,
+   "smoothness_best": 0.009453842665424504,
+   "min_area": 0.0001466623404559316,
+   "max_area": 0.0005195858068919449
+  },
+  "e": {
+   "gt_F1F2": [
+    548.2244262695312,
+    1481.3721923828125
+   ],
+   "baseline_fd": [
+    608.0,
+    1512.0,
+    2560.0
+   ],
+   "baseline_e1_e2": [
+    59.77557373046875,
+    30.6278076171875
+   ],
+   "best_fd": [
+    552.0,
+    1480.0,
+    2616.0
+   ],
+   "best_e1_e2": [
+    3.77557373046875,
+    1.3721923828125
+   ],
+   "best_AcousticState_F1F2": [
+    552.0,
+    1482.0
+   ],
+   "d_F1_hz": -56.0,
+   "d_F2_hz": -32.0,
+   "area_rel_L2": 0.24961652613942809,
+   "smoothness_base": 0.0017239822346548591,
+   "smoothness_best": 0.0031823622068946136,
+   "min_area": 0.00015137292576236354,
+   "max_area": 0.0004498079376638238
+  },
+  "o": {
+   "gt_F1F2": [
+    580.281005859375,
+    1328.7373046875
+   ],
+   "baseline_fd": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "baseline_e1_e2": [
+    59.718994140625,
+    111.2626953125
+   ],
+   "best_fd": [
+    584.0,
+    1328.0,
+    2656.0
+   ],
+   "best_e1_e2": [
+    3.718994140625,
+    0.7373046875
+   ],
+   "best_AcousticState_F1F2": [
+    586.0,
+    1328.0
+   ],
+   "d_F1_hz": -56.0,
+   "d_F2_hz": -112.0,
+   "area_rel_L2": 0.5417973019908855,
+   "smoothness_base": 0.002789627926047527,
+   "smoothness_best": 0.007195052892929247,
+   "min_area": 0.00013233080846378602,
+   "max_area": 0.0005732044500609911
+  }
+ },
+ "decision_rule": {
+  "open_DR_reinvert": "gain_hz >= 20 AND d_e2 <= 15 AND n_recovered >= 3",
+  "close_P1_evidence_based": "gain_hz < 15 OR collateral high → document residual as model-family bound; no DR"
+ },
+ "interpretation_hint": "Local polish recovered 0 Hz. This 3-D global probe estimates best-achievable under a restricted family. Full 19-node re-inversion is a larger search — only justified if this probe shows material recoverable gain without collateral damage."
+}

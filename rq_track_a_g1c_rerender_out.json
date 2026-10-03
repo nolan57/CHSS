@@ -1,0 +1,106 @@
+{
+ "gate": "Track-A G1-C stimulus re-render via KLRenderer",
+ "date": "2026-10-03T04:20:48Z",
+ "identity_frozen": true,
+ "runtime_object_model": "Component→ExecutionContext→PhonemeTrajectory→KLRenderer→AudioBuffer",
+ "params": {
+  "loss_alpha": 0.15,
+  "r_lip": -0.95,
+  "a_glottis": 8e-06
+ },
+ "lf_controls": {
+  "tension": 0.5,
+  "airflow": 0.4,
+  "omega": 0.5,
+  "larynx_r": 0.5,
+  "attack": 0.3
+ },
+ "duration_ms": 800.0,
+ "sample_rate": 44100,
+ "continuous": true,
+ "frame_concat": false,
+ "files": [
+  {
+   "file": "render_a_f0120.wav",
+   "vowel": "a",
+   "f0": 120.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "762e57d585b5963b"
+  },
+  {
+   "file": "render_i_f0120.wav",
+   "vowel": "i",
+   "f0": 120.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "11202bde1b069fd0"
+  },
+  {
+   "file": "render_u_f0120.wav",
+   "vowel": "u",
+   "f0": 120.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "f42f940904f07814"
+  },
+  {
+   "file": "render_e_f0120.wav",
+   "vowel": "e",
+   "f0": 120.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "3a21d798cdc65bfa"
+  },
+  {
+   "file": "render_o_f0120.wav",
+   "vowel": "o",
+   "f0": 120.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "a9e59d517ce3c073"
+  },
+  {
+   "file": "render_a_f0385.wav",
+   "vowel": "a",
+   "f0": 385.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "6e738e384e63e1cd"
+  },
+  {
+   "file": "render_i_f0385.wav",
+   "vowel": "i",
+   "f0": 385.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "286198020245718e"
+  },
+  {
+   "file": "render_u_f0385.wav",
+   "vowel": "u",
+   "f0": 385.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "cce46a7d0d6cc276"
+  },
+  {
+   "file": "render_e_f0385.wav",
+   "vowel": "e",
+   "f0": 385.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "07c519edf2d9c0d7"
+  },
+  {
+   "file": "render_o_f0385.wav",
+   "vowel": "o",
+   "f0": 385.0,
+   "n_samples": 35280,
+   "duration_s": 0.8,
+   "sha16": "b30504db83a9f420"
+  }
+ ],
+ "next": "python -X utf8 rq_g1c_v2.py  # rebuild listen HTML; human G1-C",
+ "note": "Same calibrated realization as G1-C v2 (knobs cannot fix mid-vowel F1 compression). Package is for human re-listen / multi-cue scoring, not a machine identity claim."
+}

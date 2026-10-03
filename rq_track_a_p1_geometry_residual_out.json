@@ -1,0 +1,181 @@
+{
+ "gate": "P1 geometry residual probe (mid-vowel F1 118→84)",
+ "date": "2026-10-03T06:21:50Z",
+ "identity_frozen": true,
+ "overwrites_geo_lib": false,
+ "note": "Diagnostic only. formants_meas remain identity authority. Any production a44 replacement requires a decision record.",
+ "baseline": {
+  "a": {
+   "gt_F1F2": [
+    644.578857421875,
+    1493.7774658203125
+   ],
+   "fd_F1F2": [
+    672.0,
+    1536.0
+   ],
+   "e1": 27.421142578125,
+   "e2": 42.2225341796875,
+   "AcousticState_F1F2": [
+    672.0,
+    1532.0
+   ]
+  },
+  "i": {
+   "gt_F1F2": [
+    490.02301025390625,
+    1593.0235595703125
+   ],
+   "fd_F1F2": [
+    560.0,
+    1560.0
+   ],
+   "e1": 69.97698974609375,
+   "e2": 33.0235595703125,
+   "AcousticState_F1F2": [
+    562.0,
+    1558.0
+   ]
+  },
+  "u": {
+   "gt_F1F2": [
+    462.0528869628906,
+    1305.4620361328125
+   ],
+   "fd_F1F2": [
+    552.0,
+    1424.0
+   ],
+   "e1": 89.94711303710938,
+   "e2": 118.5379638671875,
+   "AcousticState_F1F2": [
+    554.0,
+    1422.0
+   ]
+  },
+  "e": {
+   "gt_F1F2": [
+    548.2244262695312,
+    1481.3721923828125
+   ],
+   "fd_F1F2": [
+    608.0,
+    1512.0
+   ],
+   "e1": 59.77557373046875,
+   "e2": 30.6278076171875,
+   "AcousticState_F1F2": [
+    606.0,
+    1516.0
+   ]
+  },
+  "o": {
+   "gt_F1F2": [
+    580.281005859375,
+    1328.7373046875
+   ],
+   "fd_F1F2": [
+    640.0,
+    1440.0
+   ],
+   "e1": 59.718994140625,
+   "e2": 111.2626953125,
+   "AcousticState_F1F2": [
+    638.0,
+    1442.0
+   ]
+  }
+ },
+ "refined_local_search": {
+  "a": {
+   "fd_F1F2": [
+    672.0,
+    1528.0,
+    2496.0
+   ],
+   "e1": 27.421142578125,
+   "e2": 34.2225341796875,
+   "AcousticState_F1F2": [
+    672.0,
+    1530.0
+   ],
+   "area_rel_L2": 0.003582164580449492,
+   "geometry_sha16": "83b7ae6a58719fb4"
+  },
+  "i": {
+   "fd_F1F2": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "e1": 69.97698974609375,
+   "e2": 33.0235595703125,
+   "AcousticState_F1F2": [
+    562.0,
+    1558.0
+   ],
+   "area_rel_L2": 0.0,
+   "geometry_sha16": "c394f19e65b5b668"
+  },
+  "u": {
+   "fd_F1F2": [
+    552.0,
+    1424.0,
+    2600.0
+   ],
+   "e1": 89.94711303710938,
+   "e2": 118.5379638671875,
+   "AcousticState_F1F2": [
+    554.0,
+    1422.0
+   ],
+   "area_rel_L2": 0.0,
+   "geometry_sha16": "4b00dedb58d9e679"
+  },
+  "e": {
+   "fd_F1F2": [
+    608.0,
+    1512.0,
+    2560.0
+   ],
+   "e1": 59.77557373046875,
+   "e2": 30.6278076171875,
+   "AcousticState_F1F2": [
+    606.0,
+    1516.0
+   ],
+   "area_rel_L2": 0.0,
+   "geometry_sha16": "cc0c15a731b53514"
+  },
+  "o": {
+   "fd_F1F2": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "e1": 59.718994140625,
+   "e2": 111.2626953125,
+   "AcousticState_F1F2": [
+    638.0,
+    1442.0
+   ],
+   "area_rel_L2": 0.0,
+   "geometry_sha16": "281c86316d2a5011"
+  }
+ },
+ "midvowel_F1_spread_hz": {
+  "gt": 118.22811889648438,
+  "fd_baseline": 88.0,
+  "fd_refined": 88.0
+ },
+ "mean_abs_e1": {
+  "baseline": 61.36796264648437,
+  "refined": 61.36796264648437
+ },
+ "recovered": {
+  "spread_hz": 0.0,
+  "enough_for_F0_120_harmonic": false,
+  "reading": "Even a perfect inversion cannot make mid-vowel F1 gaps visible as separate harmonic peaks when spread < F0. P1 improves Domain-A identity; Domain-B perception at low F0 still needs multi-cue (F2/tilt) or high-F0 carriers."
+ },
+ "next": "If recovered spread is material, open a decision record to retarget a44 (formants_meas unchanged). Else keep dual-domain identity + multi-cue realization; do not retune instruments."
+}

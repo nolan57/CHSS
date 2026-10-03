@@ -1,0 +1,118 @@
+{
+ "gate": "Track-A instrument revision — F1@120 double harmonic-lock",
+ "date": "2026-10-03T04:19:08Z",
+ "identity_frozen": true,
+ "no_training": true,
+ "f0": 120.0,
+ "instrument_locks": {
+  "soft_centroid": "locks to ~3*F0=360 Hz (rq_diag_120)",
+  "harm_env_peak": "locks to ~5*F0=600 Hz for mid vowels and ~6*F0=720 Hz for /a/ (rq_track_a_contrast / F1 596-602 & 714)",
+  "lpc_roots": "empty / unstable on pure harmonic KL output @120",
+  "FD_transfer": "F0-independent; reliable formant layer",
+  "waveguide_IR": "agrees with FD within ~1 Hz"
+ },
+ "per_vowel": {
+  "a": {
+   "gt_F1F2": [
+    644.578857421875,
+    1493.7774658203125
+   ],
+   "fd_F1F2": [
+    672.0,
+    1532.0
+   ],
+   "ir_F1F2": [
+    673.0747767857143,
+    1533.5546875000002
+   ],
+   "e_fd_F1": 27.421142578125,
+   "e_fd_F2": 38.2225341796875
+  },
+  "i": {
+   "gt_F1F2": [
+    490.02301025390625,
+    1593.0235595703125
+   ],
+   "fd_F1F2": [
+    562.0,
+    1558.0
+   ],
+   "ir_F1F2": [
+    562.2154017857143,
+    1559.9497767857144
+   ],
+   "e_fd_F1": 71.97698974609375,
+   "e_fd_F2": -35.0235595703125
+  },
+  "u": {
+   "gt_F1F2": [
+    462.0528869628906,
+    1305.4620361328125
+   ],
+   "fd_F1F2": [
+    554.0,
+    1422.0
+   ],
+   "ir_F1F2": [
+    554.296875,
+    1422.6953125000002
+   ],
+   "e_fd_F1": 91.94711303710938,
+   "e_fd_F2": 116.5379638671875
+  },
+  "e": {
+   "gt_F1F2": [
+    548.2244262695312,
+    1481.3721923828125
+   ],
+   "fd_F1F2": [
+    606.0,
+    1516.0
+   ],
+   "ir_F1F2": [
+    607.0870535714287,
+    1515.0781250000002
+   ],
+   "e_fd_F1": 57.77557373046875,
+   "e_fd_F2": 34.6278076171875
+  },
+  "o": {
+   "gt_F1F2": [
+    580.281005859375,
+    1328.7373046875
+   ],
+   "fd_F1F2": [
+    638.0,
+    1442.0
+   ],
+   "ir_F1F2": [
+    638.7611607142858,
+    1441.1718750000002
+   ],
+   "e_fd_F1": 57.718994140625,
+   "e_fd_F2": 113.2626953125
+  }
+ },
+ "midvowel_F1": {
+  "gt_spread_hz": 118.22811889648438,
+  "fd_spread_hz": 84.0,
+  "mean_fd_bias_hz": 69.85466766357422,
+  "f0_spacing_hz": 120.0,
+  "note": "FD mid-vowel F1 spread 84 Hz < F0 spacing 120 Hz → any harmonic-grid instrument merges i/u/e/o at 120"
+ },
+ "knob_sweep": {
+  "file": "rq_track_a_contrast_out.json",
+  "result": "loss_alpha/r_lip/a_glottis/LF do not move formants",
+  "best_equals_baseline": true
+ },
+ "classification": {
+  "verdict": "GEOMETRY_TRANSFER_MIDVOWEL_COMPRESSION + DOUBLE_INSTRUMENT_LOCK",
+  "reading": "Soft-F1@120 collapse (1.6 Hz) = instrument H3 lock. Harm-env i/u merge (0 Hz) = instrument H5 lock (both ≈600). True residual: geo-lib a44 → transfer compresses mid-vowel F1 (GT spread 118 Hz → FD 84 Hz; mean bias +70 Hz) so at F0=120 the physical formants sit inside one harmonic spacing. Realization knobs cannot invent a gap the transfer does not have. Identity authority remains geo-lib formants_meas.",
+  "supersedes": [
+   "rq_diag_120 RENDERER_REALIZATION_FAILURE_CANDIDATE",
+   "rq_track_a_f1_120 INSTRUMENT_COLLAPSE_PLUS_RESIDUAL_IU_MERGE"
+  ]
+ },
+ "next": "1) P1.3 / G1-B identity instrument = FD/transfer formants (F0-independent) + multi-cue (F1 for /a/, F2/tilt for mid). 2) Decision point (principal): mid-vowel geometry inversion bias is outside renderer knobs — re-invert a44 for i/u/e/o (requires decision record; identity formants_meas unchanged) OR accept 120 as multi-cue / partial certification. 3) Re-render G1-C@120 via KLRenderer and human re-listen. 4) Do NOT retune soft_centroid/harm_env to force a pass.",
+ "invariant": "Renderer FAIL does not collapse to Component FAIL"
+}

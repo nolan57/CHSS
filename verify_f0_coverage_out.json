@@ -1,0 +1,1038 @@
+{
+ "gate": "F0 coverage dual-domain (Gate A identity + Gate B realization)",
+ "date": "2026-10-03T06:14:32Z",
+ "principle": "F0 SHALL NOT determine the representational resolution of phoneme identity. Phoneme identity SHALL be represented in a continuous acoustic/transfer-function domain independent of instantaneous F0. F0-dependent harmonic realization SHALL be treated as a downstream rendering process.",
+ "f0_coverage_hz": [
+  80.0,
+  700.0
+ ],
+ "f0_sweep_grid": [
+  80.0,
+  100.0,
+  120.0,
+  150.0,
+  200.0,
+  300.0,
+  400.0,
+  500.0,
+  600.0,
+  700.0
+ ],
+ "runtime_object_model": "Component(+AcousticState)→Trajectory→KLRenderer→AudioBuffer",
+ "identity_frozen": true,
+ "no_training": true,
+ "Gate_A": {
+  "definition": "F0-independent continuous H(f) formant state",
+  "per_vowel": {
+   "a": {
+    "formant": {
+     "F1": 672.0,
+     "F2": 1534.0,
+     "F3": 2502.0,
+     "BW1": 98.0,
+     "Q1": 6.857142857142857,
+     "spacing_F2F1": 862.0
+    },
+    "gt_F1F2": [
+     644.578857421875,
+     1493.7774658203125
+    ],
+    "e_F1": 27.421142578125,
+    "e_F2": 40.2225341796875,
+    "checks": {
+     "A1_F1_finite": true,
+     "A2_F2_finite": true,
+     "A3_F1_basin": true,
+     "A4_F2_basin": true,
+     "A5_invariants_stable": true
+    },
+    "PASS": true,
+    "identity_sha16": "1ba6ecc5450b6293"
+   },
+   "i": {
+    "formant": {
+     "F1": 562.0,
+     "F2": 1558.0,
+     "F3": 2562.0,
+     "BW1": 88.0,
+     "Q1": 6.386363636363637,
+     "spacing_F2F1": 996.0
+    },
+    "gt_F1F2": [
+     490.02301025390625,
+     1593.0235595703125
+    ],
+    "e_F1": 71.97698974609375,
+    "e_F2": 35.0235595703125,
+    "checks": {
+     "A1_F1_finite": true,
+     "A2_F2_finite": true,
+     "A3_F1_basin": true,
+     "A4_F2_basin": true,
+     "A5_invariants_stable": true
+    },
+    "PASS": true,
+    "identity_sha16": "fe5616429b68a59f"
+   },
+   "u": {
+    "formant": {
+     "F1": 554.0,
+     "F2": 1422.0,
+     "F3": 2602.0,
+     "BW1": 90.0,
+     "Q1": 6.155555555555556,
+     "spacing_F2F1": 868.0
+    },
+    "gt_F1F2": [
+     462.0528869628906,
+     1305.4620361328125
+    ],
+    "e_F1": 91.94711303710938,
+    "e_F2": 116.5379638671875,
+    "checks": {
+     "A1_F1_finite": true,
+     "A2_F2_finite": true,
+     "A3_F1_basin": true,
+     "A4_F2_basin": true,
+     "A5_invariants_stable": true
+    },
+    "PASS": true,
+    "identity_sha16": "879ecd7fcbdba170"
+   },
+   "e": {
+    "formant": {
+     "F1": 606.0,
+     "F2": 1516.0,
+     "F3": 2560.0,
+     "BW1": 92.0,
+     "Q1": 6.586956521739131,
+     "spacing_F2F1": 910.0
+    },
+    "gt_F1F2": [
+     548.2244262695312,
+     1481.3721923828125
+    ],
+    "e_F1": 57.77557373046875,
+    "e_F2": 34.6278076171875,
+    "checks": {
+     "A1_F1_finite": true,
+     "A2_F2_finite": true,
+     "A3_F1_basin": true,
+     "A4_F2_basin": true,
+     "A5_invariants_stable": true
+    },
+    "PASS": true,
+    "identity_sha16": "c54e48989be6392e"
+   },
+   "o": {
+    "formant": {
+     "F1": 638.0,
+     "F2": 1444.0,
+     "F3": 2564.0,
+     "BW1": 96.0,
+     "Q1": 6.645833333333333,
+     "spacing_F2F1": 806.0
+    },
+    "gt_F1F2": [
+     580.281005859375,
+     1328.7373046875
+    ],
+    "e_F1": 57.718994140625,
+    "e_F2": 115.2626953125,
+    "checks": {
+     "A1_F1_finite": true,
+     "A2_F2_finite": true,
+     "A3_F1_basin": true,
+     "A4_F2_basin": true,
+     "A5_invariants_stable": true
+    },
+    "PASS": true,
+    "identity_sha16": "e8dc538baaccc1e4"
+   }
+  },
+  "identity_constant_across_f0": {
+   "a": {
+    "sha_unique": true,
+    "sha16": "1ba6ecc5450b6293",
+    "n_f0": 10
+   },
+   "i": {
+    "sha_unique": true,
+    "sha16": "fe5616429b68a59f",
+    "n_f0": 10
+   },
+   "u": {
+    "sha_unique": true,
+    "sha16": "879ecd7fcbdba170",
+    "n_f0": 10
+   },
+   "e": {
+    "sha_unique": true,
+    "sha16": "c54e48989be6392e",
+    "n_f0": 10
+   },
+   "o": {
+    "sha_unique": true,
+    "sha16": "e8dc538baaccc1e4",
+    "n_f0": 10
+   }
+  },
+  "pairwise_F1_hz": {
+   "a-i": 110.0,
+   "a-u": 118.0,
+   "a-e": 66.0,
+   "a-o": 34.0,
+   "i-u": 8.0,
+   "i-e": 44.0,
+   "i-o": 76.0,
+   "u-e": 52.0,
+   "u-o": 84.0,
+   "e-o": 32.0
+  },
+  "midvowel_F1_spread_hz": 84.0,
+  "F1": {
+   "a": 672.0,
+   "i": 562.0,
+   "u": 554.0,
+   "e": 606.0,
+   "o": 638.0
+  },
+  "F2": {
+   "a": 1534.0,
+   "i": 1558.0,
+   "u": 1422.0,
+   "e": 1516.0,
+   "o": 1444.0
+  },
+  "PASS": true
+ },
+ "Gate_B": {
+  "definition": "F0 realization sweep; identity invariants unchanged",
+  "n_cells": 50,
+  "n_pass": 50,
+  "rows": [
+   {
+    "vowel": "a",
+    "f0": 80.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 79.86,
+    "f0_err_cents": -3.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 704.6797800716964
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 80.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 79.86,
+    "f0_err_cents": -3.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 690.8582467889019
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 80.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 79.86,
+    "f0_err_cents": -3.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 688.3640180398718
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 80.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 79.86,
+    "f0_err_cents": -3.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 700.5451972717427
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 80.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 79.86,
+    "f0_err_cents": -3.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 708.4596471368488
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 100.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 99.84,
+    "f0_err_cents": -2.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 690.9587287540908
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 100.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 99.84,
+    "f0_err_cents": -2.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 701.4108129004736
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 100.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 99.84,
+    "f0_err_cents": -2.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 703.7771994718042
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 100.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 99.84,
+    "f0_err_cents": -2.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 674.3534847907121
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 100.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 99.84,
+    "f0_err_cents": -2.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 680.4130307893836
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 120.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 119.91,
+    "f0_err_cents": -1.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 676.6359196964778
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 120.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 119.91,
+    "f0_err_cents": -1.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 696.588911444772
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 120.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 119.91,
+    "f0_err_cents": -1.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 693.6808178020203
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 120.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 119.91,
+    "f0_err_cents": -1.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 680.7070656684847
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 120.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 119.91,
+    "f0_err_cents": -1.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 685.0648879790883
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 150.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 149.92,
+    "f0_err_cents": -1.0,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 689.9935091510367
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 150.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 149.92,
+    "f0_err_cents": -1.0,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 625.1525125076054
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 150.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 149.92,
+    "f0_err_cents": -1.0,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 617.4001188445762
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 150.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 149.92,
+    "f0_err_cents": -1.0,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 642.6305186171803
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 150.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 149.92,
+    "f0_err_cents": -1.0,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 664.0069110192787
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 200.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 200.42,
+    "f0_err_cents": 3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 567.5167867973566
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 200.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 200.42,
+    "f0_err_cents": 3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 520.0278293162149
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 200.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 200.42,
+    "f0_err_cents": 3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 522.9606988603484
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 200.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 200.42,
+    "f0_err_cents": 3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 446.72978718763824
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 200.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 200.42,
+    "f0_err_cents": 3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 509.21732960593215
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 300.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 299.6,
+    "f0_err_cents": -2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 451.3264039541216
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 300.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 299.6,
+    "f0_err_cents": -2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 432.05730936413556
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 300.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 299.6,
+    "f0_err_cents": -2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 464.2783449776374
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 300.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 299.6,
+    "f0_err_cents": -2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 322.7695129802475
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 300.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 299.6,
+    "f0_err_cents": -2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 388.2961448191424
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 400.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 400.53,
+    "f0_err_cents": 2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 585.1274421887832
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 400.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 400.53,
+    "f0_err_cents": 2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 839.881450149976
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 400.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 400.53,
+    "f0_err_cents": 2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 840.6417616395103
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 400.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 400.53,
+    "f0_err_cents": 2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 699.7243584998879
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 400.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 400.53,
+    "f0_err_cents": 2.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 619.1586630408885
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 500.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 500.77,
+    "f0_err_cents": 2.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 802.9856611587034
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 500.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 500.77,
+    "f0_err_cents": 2.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1091.7093191452157
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 500.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 500.77,
+    "f0_err_cents": 2.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1162.49852731441
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 500.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 500.77,
+    "f0_err_cents": 2.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 901.143691209217
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 500.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 500.77,
+    "f0_err_cents": 2.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 833.6142457827895
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 600.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 598.73,
+    "f0_err_cents": -3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1148.9991985278232
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 600.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 598.73,
+    "f0_err_cents": -3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1456.1244665863994
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 600.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 598.73,
+    "f0_err_cents": -3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1400.5567008439393
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 600.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 598.73,
+    "f0_err_cents": -3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1540.5771082740132
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 600.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 598.73,
+    "f0_err_cents": -3.7,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 1359.7063819392993
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   },
+   {
+    "vowel": "a",
+    "f0": 700.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 700.05,
+    "f0_err_cents": 0.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 0.24450629486560407
+    },
+    "identity_sha16": "1ba6ecc5450b6293",
+    "PASS": true
+   },
+   {
+    "vowel": "i",
+    "f0": 700.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 706.33,
+    "f0_err_cents": 15.6,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 0.1350202004976664
+    },
+    "identity_sha16": "fe5616429b68a59f",
+    "PASS": true
+   },
+   {
+    "vowel": "u",
+    "f0": 700.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 693.82,
+    "f0_err_cents": -15.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 0.09086874318840733
+    },
+    "identity_sha16": "879ecd7fcbdba170",
+    "PASS": true
+   },
+   {
+    "vowel": "e",
+    "f0": 700.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 693.82,
+    "f0_err_cents": -15.3,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 0.10983890297711674
+    },
+    "identity_sha16": "c54e48989be6392e",
+    "PASS": true
+   },
+   {
+    "vowel": "o",
+    "f0": 700.0,
+    "finite": true,
+    "peak": 0.8,
+    "f0_est": 700.05,
+    "f0_err_cents": 0.1,
+    "harmonic": {
+     "ok": true,
+     "n_found": 8,
+     "n_checked": 8,
+     "h1_amp": 0.15357172903430957
+    },
+    "identity_sha16": "e8dc538baaccc1e4",
+    "PASS": true
+   }
+  ],
+  "PASS": true,
+  "note": "Waveform is NOT required to re-measure F1. Harmonic peaks at n·F0 are a realization check only."
+ },
+ "summary": {
+  "Gate_A_PASS": true,
+  "Gate_B_PASS": true,
+  "F0_COVERAGE_80_700": "PROVISIONAL_PASS",
+  "midvowel_F1_spread_hz": 84.0,
+  "harmonic_spacing_at_120_hz": 120.0,
+  "F0_COVERAGE_80_700_ARCHITECTURE": true,
+  "F0_COVERAGE_80_700_ENGINEERING": "PASS_STAR",
+  "F0_COVERAGE_80_700_PERCEPTUAL": "OPEN",
+  "F0_COVERAGE_80_700_GEOMETRY": "OPEN",
+  "claim_note": "Third-party review 2026-10-03: replace boolean true with layered status. See verify_f0_evidence_pack_out.json + DSS_F0_Coverage_ThirdParty_Review_Disposition_2026-10-03.md"
+ },
+ "invariant": "Identity lives on AcousticState / H(f). F0 only realizes. Renderer FAIL does not collapse to Component FAIL.",
+ "next": "P1 optional: recover mid-vowel F1 spread toward GT 118 Hz via geometry inversion (decision record; formants_meas unchanged). Human G1-C remains perceptual acceptance on Domain B audio.",
+ "claim_status": {
+  "architecture": "PASS",
+  "engineering": "PROVISIONAL_PASS (stress+track done; RTF and F0(t) glide open)",
+  "perceptual": "OPEN",
+  "geometry": "OPEN (P1 global probe shows 32 Hz recoverable spread — DR candidate)"
+ }
+}

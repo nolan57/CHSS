@@ -1,0 +1,1256 @@
+{
+ "gate": "F0 Coverage Evidence Pack (third-party review items 1–5)",
+ "date": "2026-10-03T06:51:15Z",
+ "principle": "F0 SHALL NOT determine the representational resolution of phoneme identity. Phoneme identity SHALL be represented in a continuous acoustic/transfer-function domain independent of instantaneous F0. F0-dependent harmonic realization SHALL be treated as a downstream rendering process.",
+ "review_demand": [
+  "AcousticState F0 invariance max-Δ table",
+  "stress anchors 80/120/300/500/700",
+  "F0 commanded vs tracked + octave errors",
+  "realization stability NaN/clip/RMS/centroid",
+  "old vs new identity A/B"
+ ],
+ "1_acousticstate_f0_invariance": {
+  "per_vowel": {
+   "a": {
+    "max_d_F1_hz": 0.0,
+    "max_d_F2_hz": 0.0,
+    "max_d_F3_hz": 0.0,
+    "max_d_BW1_hz": 0.0,
+    "max_d_Q1": 0.0,
+    "max_env_LSD_db": 0.0,
+    "env_RMS_db": 98.55064538191041,
+    "sha_unique": true,
+    "sha16": "7f50e08faa554aea",
+    "F1": 672.0,
+    "F2": 1534.0,
+    "F3": 2502.0,
+    "BW1": 98.0,
+    "Q1": 6.857142857142857
+   },
+   "i": {
+    "max_d_F1_hz": 0.0,
+    "max_d_F2_hz": 0.0,
+    "max_d_F3_hz": 0.0,
+    "max_d_BW1_hz": 0.0,
+    "max_d_Q1": 0.0,
+    "max_env_LSD_db": 0.0,
+    "env_RMS_db": 98.47134261868577,
+    "sha_unique": true,
+    "sha16": "de0ab0336e120883",
+    "F1": 562.0,
+    "F2": 1558.0,
+    "F3": 2562.0,
+    "BW1": 88.0,
+    "Q1": 6.386363636363637
+   },
+   "u": {
+    "max_d_F1_hz": 0.0,
+    "max_d_F2_hz": 0.0,
+    "max_d_F3_hz": 0.0,
+    "max_d_BW1_hz": 0.0,
+    "max_d_Q1": 0.0,
+    "max_env_LSD_db": 0.0,
+    "env_RMS_db": 98.73341933420214,
+    "sha_unique": true,
+    "sha16": "82e37a5a593cc4c0",
+    "F1": 554.0,
+    "F2": 1422.0,
+    "F3": 2602.0,
+    "BW1": 90.0,
+    "Q1": 6.155555555555556
+   },
+   "e": {
+    "max_d_F1_hz": 0.0,
+    "max_d_F2_hz": 0.0,
+    "max_d_F3_hz": 0.0,
+    "max_d_BW1_hz": 0.0,
+    "max_d_Q1": 0.0,
+    "max_env_LSD_db": 0.0,
+    "env_RMS_db": 98.51894885923532,
+    "sha_unique": true,
+    "sha16": "2cdde6da73ebae7f",
+    "F1": 606.0,
+    "F2": 1516.0,
+    "F3": 2560.0,
+    "BW1": 92.0,
+    "Q1": 6.586956521739131
+   },
+   "o": {
+    "max_d_F1_hz": 0.0,
+    "max_d_F2_hz": 0.0,
+    "max_d_F3_hz": 0.0,
+    "max_d_BW1_hz": 0.0,
+    "max_d_Q1": 0.0,
+    "max_env_LSD_db": 0.0,
+    "env_RMS_db": 98.82792456726509,
+    "sha_unique": true,
+    "sha16": "6e77ce8873cdb275",
+    "F1": 638.0,
+    "F2": 1444.0,
+    "F3": 2564.0,
+    "BW1": 96.0,
+    "Q1": 6.645833333333333
+   }
+  },
+  "dependency_test_pass": true,
+  "method": "Rebuild AcousticState from the same a44 at every F0 label; compare F1/F2/F3/BW/Q/envelope. AcousticState API has no F0."
+ },
+ "2_stress_anchors": {
+  "80": {
+   "f0": 80.0,
+   "vowels": {
+    "a": {
+     "f0_cmd": 80.0,
+     "f0_est": 79.86,
+     "f0_err_cents": -3.06,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 704.6797800716964
+     },
+     "soft_F1_old": 697.86,
+     "AcousticState_F1": 672.0,
+     "AcousticState_sha16": "1ba6ecc5450b6293",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.44281,
+     "spec_centroid_hz": 535.4
+    },
+    "i": {
+     "f0_cmd": 80.0,
+     "f0_est": 79.86,
+     "f0_err_cents": -3.06,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 690.8582467889019
+     },
+     "soft_F1_old": 491.26,
+     "AcousticState_F1": 562.0,
+     "AcousticState_sha16": "fe5616429b68a59f",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43294,
+     "spec_centroid_hz": 466.0
+    },
+    "u": {
+     "f0_cmd": 80.0,
+     "f0_est": 79.86,
+     "f0_err_cents": -3.06,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 688.3640180398718
+     },
+     "soft_F1_old": 482.56,
+     "AcousticState_F1": 554.0,
+     "AcousticState_sha16": "879ecd7fcbdba170",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43119,
+     "spec_centroid_hz": 403.8
+    },
+    "e": {
+     "f0_cmd": 80.0,
+     "f0_est": 79.86,
+     "f0_err_cents": -3.06,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 700.5451972717427
+     },
+     "soft_F1_old": 484.02,
+     "AcousticState_F1": 606.0,
+     "AcousticState_sha16": "c54e48989be6392e",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43945,
+     "spec_centroid_hz": 487.3
+    },
+    "o": {
+     "f0_cmd": 80.0,
+     "f0_est": 79.86,
+     "f0_err_cents": -3.06,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 708.4596471368488
+     },
+     "soft_F1_old": 634.28,
+     "AcousticState_F1": 638.0,
+     "AcousticState_sha16": "e8dc538baaccc1e4",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.44478,
+     "spec_centroid_hz": 477.5
+    }
+   },
+   "old_P1.3_soft": {
+    "F1": {
+     "a": 697.86,
+     "i": 491.26,
+     "u": 482.56,
+     "e": 484.02,
+     "o": 634.28
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": true
+   },
+   "new_Gate_A_AcousticState": {
+    "F1": {
+     "a": 672.0,
+     "i": 562.0,
+     "u": 554.0,
+     "e": 606.0,
+     "o": 638.0
+    },
+    "PASS": true,
+    "note": "H(f) identity; no F0 input"
+   }
+  },
+  "120": {
+   "f0": 120.0,
+   "vowels": {
+    "a": {
+     "f0_cmd": 120.0,
+     "f0_est": 119.91,
+     "f0_err_cents": -1.3,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 676.6359196964778
+     },
+     "soft_F1_old": 361.71,
+     "AcousticState_F1": 672.0,
+     "AcousticState_sha16": "1ba6ecc5450b6293",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.42894,
+     "spec_centroid_hz": 588.1
+    },
+    "i": {
+     "f0_cmd": 120.0,
+     "f0_est": 119.91,
+     "f0_err_cents": -1.3,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 696.588911444772
+     },
+     "soft_F1_old": 360.32,
+     "AcousticState_F1": 562.0,
+     "AcousticState_sha16": "fe5616429b68a59f",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43907,
+     "spec_centroid_hz": 513.2
+    },
+    "u": {
+     "f0_cmd": 120.0,
+     "f0_est": 119.91,
+     "f0_err_cents": -1.3,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 693.6808178020203
+     },
+     "soft_F1_old": 360.31,
+     "AcousticState_F1": 554.0,
+     "AcousticState_sha16": "879ecd7fcbdba170",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43686,
+     "spec_centroid_hz": 453.4
+    },
+    "e": {
+     "f0_cmd": 120.0,
+     "f0_est": 119.91,
+     "f0_err_cents": -1.3,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 680.7070656684847
+     },
+     "soft_F1_old": 396.01,
+     "AcousticState_F1": 606.0,
+     "AcousticState_sha16": "c54e48989be6392e",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43098,
+     "spec_centroid_hz": 535.8
+    },
+    "o": {
+     "f0_cmd": 120.0,
+     "f0_est": 119.91,
+     "f0_err_cents": -1.3,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 685.0648879790883
+     },
+     "soft_F1_old": 361.1,
+     "AcousticState_F1": 638.0,
+     "AcousticState_sha16": "e8dc538baaccc1e4",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.43361,
+     "spec_centroid_hz": 530.9
+    }
+   },
+   "old_P1.3_soft": {
+    "F1": {
+     "a": 361.71,
+     "i": 360.32,
+     "u": 360.31,
+     "e": 396.01,
+     "o": 361.1
+    },
+    "R1_F1_a_max": true,
+    "R2_basin_200": {
+     "a": false,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "new_Gate_A_AcousticState": {
+    "F1": {
+     "a": 672.0,
+     "i": 562.0,
+     "u": 554.0,
+     "e": 606.0,
+     "o": 638.0
+    },
+    "PASS": true,
+    "note": "H(f) identity; no F0 input"
+   }
+  },
+  "300": {
+   "f0": 300.0,
+   "vowels": {
+    "a": {
+     "f0_cmd": 300.0,
+     "f0_est": 299.6,
+     "f0_err_cents": -2.31,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 451.3264039541216
+     },
+     "soft_F1_old": 599.86,
+     "AcousticState_F1": 672.0,
+     "AcousticState_sha16": "1ba6ecc5450b6293",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.34602,
+     "spec_centroid_hz": 767.8
+    },
+    "i": {
+     "f0_cmd": 300.0,
+     "f0_est": 299.6,
+     "f0_err_cents": -2.31,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 432.05730936413556
+     },
+     "soft_F1_old": 600.07,
+     "AcousticState_F1": 562.0,
+     "AcousticState_sha16": "fe5616429b68a59f",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.33826,
+     "spec_centroid_hz": 682.5
+    },
+    "u": {
+     "f0_cmd": 300.0,
+     "f0_est": 299.6,
+     "f0_err_cents": -2.31,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 464.2783449776374
+     },
+     "soft_F1_old": 599.74,
+     "AcousticState_F1": 554.0,
+     "AcousticState_sha16": "879ecd7fcbdba170",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.33726,
+     "spec_centroid_hz": 633.4
+    },
+    "e": {
+     "f0_cmd": 300.0,
+     "f0_est": 299.6,
+     "f0_err_cents": -2.31,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 322.7695129802475
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 606.0,
+     "AcousticState_sha16": "c54e48989be6392e",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.38158,
+     "spec_centroid_hz": 688.7
+    },
+    "o": {
+     "f0_cmd": 300.0,
+     "f0_est": 299.6,
+     "f0_err_cents": -2.31,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 388.2961448191424
+     },
+     "soft_F1_old": 600.14,
+     "AcousticState_F1": 638.0,
+     "AcousticState_sha16": "e8dc538baaccc1e4",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.36472,
+     "spec_centroid_hz": 692.0
+    }
+   },
+   "old_P1.3_soft": {
+    "F1": {
+     "a": 599.86,
+     "i": 600.07,
+     "u": 599.74,
+     "e": 600.15,
+     "o": 600.14
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "new_Gate_A_AcousticState": {
+    "F1": {
+     "a": 672.0,
+     "i": 562.0,
+     "u": 554.0,
+     "e": 606.0,
+     "o": 638.0
+    },
+    "PASS": true,
+    "note": "H(f) identity; no F0 input"
+   }
+  },
+  "500": {
+   "f0": 500.0,
+   "vowels": {
+    "a": {
+     "f0_cmd": 500.0,
+     "f0_est": 500.77,
+     "f0_err_cents": 2.65,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 802.9856611587034
+     },
+     "soft_F1_old": 500.31,
+     "AcousticState_F1": 672.0,
+     "AcousticState_sha16": "1ba6ecc5450b6293",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.34667,
+     "spec_centroid_hz": 1064.5
+    },
+    "i": {
+     "f0_cmd": 500.0,
+     "f0_est": 500.77,
+     "f0_err_cents": 2.65,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 1091.7093191452157
+     },
+     "soft_F1_old": 500.31,
+     "AcousticState_F1": 562.0,
+     "AcousticState_sha16": "fe5616429b68a59f",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.37422,
+     "spec_centroid_hz": 803.6
+    },
+    "u": {
+     "f0_cmd": 500.0,
+     "f0_est": 500.77,
+     "f0_err_cents": 2.65,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 1162.49852731441
+     },
+     "soft_F1_old": 500.31,
+     "AcousticState_F1": 554.0,
+     "AcousticState_sha16": "879ecd7fcbdba170",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.39297,
+     "spec_centroid_hz": 712.7
+    },
+    "e": {
+     "f0_cmd": 500.0,
+     "f0_est": 500.77,
+     "f0_err_cents": 2.65,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 901.143691209217
+     },
+     "soft_F1_old": 500.31,
+     "AcousticState_F1": 606.0,
+     "AcousticState_sha16": "c54e48989be6392e",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.34583,
+     "spec_centroid_hz": 953.9
+    },
+    "o": {
+     "f0_cmd": 500.0,
+     "f0_est": 500.77,
+     "f0_err_cents": 2.65,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 833.6142457827895
+     },
+     "soft_F1_old": 500.31,
+     "AcousticState_F1": 638.0,
+     "AcousticState_sha16": "e8dc538baaccc1e4",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.32059,
+     "spec_centroid_hz": 920.9
+    }
+   },
+   "old_P1.3_soft": {
+    "F1": {
+     "a": 500.31,
+     "i": 500.31,
+     "u": 500.31,
+     "e": 500.31,
+     "o": 500.31
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "new_Gate_A_AcousticState": {
+    "F1": {
+     "a": 672.0,
+     "i": 562.0,
+     "u": 554.0,
+     "e": 606.0,
+     "o": 638.0
+    },
+    "PASS": true,
+    "note": "H(f) identity; no F0 input"
+   }
+  },
+  "700": {
+   "f0": 700.0,
+   "vowels": {
+    "a": {
+     "f0_cmd": 700.0,
+     "f0_est": 700.05,
+     "f0_err_cents": 0.12,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 0.24450629486560407
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 672.0,
+     "AcousticState_sha16": "1ba6ecc5450b6293",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.38577,
+     "spec_centroid_hz": 925.9
+    },
+    "i": {
+     "f0_cmd": 700.0,
+     "f0_est": 706.33,
+     "f0_err_cents": 15.59,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 0.1350202004976664
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 562.0,
+     "AcousticState_sha16": "fe5616429b68a59f",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.47929,
+     "spec_centroid_hz": 815.3
+    },
+    "u": {
+     "f0_cmd": 700.0,
+     "f0_est": 693.82,
+     "f0_err_cents": -15.34,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 0.09086874318840733
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 554.0,
+     "AcousticState_sha16": "879ecd7fcbdba170",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.465,
+     "spec_centroid_hz": 785.4
+    },
+    "e": {
+     "f0_cmd": 700.0,
+     "f0_est": 693.82,
+     "f0_err_cents": -15.34,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 0.10983890297711674
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 606.0,
+     "AcousticState_sha16": "c54e48989be6392e",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.49395,
+     "spec_centroid_hz": 757.3
+    },
+    "o": {
+     "f0_cmd": 700.0,
+     "f0_est": 700.05,
+     "f0_err_cents": 0.12,
+     "octave_error": false,
+     "harmonic": {
+      "ok": true,
+      "n_found": 8,
+      "n_checked": 8,
+      "h1_amp": 0.15357172903430957
+     },
+     "soft_F1_old": 600.15,
+     "AcousticState_F1": 638.0,
+     "AcousticState_sha16": "e8dc538baaccc1e4",
+     "finite": true,
+     "clip": false,
+     "peak": 0.8,
+     "rms": 0.44453,
+     "spec_centroid_hz": 805.1
+    }
+   },
+   "old_P1.3_soft": {
+    "F1": {
+     "a": 600.15,
+     "i": 600.15,
+     "u": 600.15,
+     "e": 600.15,
+     "o": 600.15
+    },
+    "R1_F1_a_max": false,
+    "R2_basin_200": {
+     "a": true,
+     "i": true,
+     "u": true
+    },
+    "PASS": false
+   },
+   "new_Gate_A_AcousticState": {
+    "F1": {
+     "a": 672.0,
+     "i": 562.0,
+     "u": 554.0,
+     "e": 606.0,
+     "o": 638.0
+    },
+    "PASS": true,
+    "note": "H(f) identity; no F0 input"
+   }
+  }
+ },
+ "3_f0_tracking": {
+  "n_cells": 25,
+  "n_within_50_cents": 25,
+  "n_octave_errors": 0,
+  "rows": [
+   {
+    "vowel": "a",
+    "f0_cmd": 80.0,
+    "f0_est": 79.86,
+    "err_cents": -3.06,
+    "octave_error": false
+   },
+   {
+    "vowel": "i",
+    "f0_cmd": 80.0,
+    "f0_est": 79.86,
+    "err_cents": -3.06,
+    "octave_error": false
+   },
+   {
+    "vowel": "u",
+    "f0_cmd": 80.0,
+    "f0_est": 79.86,
+    "err_cents": -3.06,
+    "octave_error": false
+   },
+   {
+    "vowel": "e",
+    "f0_cmd": 80.0,
+    "f0_est": 79.86,
+    "err_cents": -3.06,
+    "octave_error": false
+   },
+   {
+    "vowel": "o",
+    "f0_cmd": 80.0,
+    "f0_est": 79.86,
+    "err_cents": -3.06,
+    "octave_error": false
+   },
+   {
+    "vowel": "a",
+    "f0_cmd": 120.0,
+    "f0_est": 119.91,
+    "err_cents": -1.3,
+    "octave_error": false
+   },
+   {
+    "vowel": "i",
+    "f0_cmd": 120.0,
+    "f0_est": 119.91,
+    "err_cents": -1.3,
+    "octave_error": false
+   },
+   {
+    "vowel": "u",
+    "f0_cmd": 120.0,
+    "f0_est": 119.91,
+    "err_cents": -1.3,
+    "octave_error": false
+   },
+   {
+    "vowel": "e",
+    "f0_cmd": 120.0,
+    "f0_est": 119.91,
+    "err_cents": -1.3,
+    "octave_error": false
+   },
+   {
+    "vowel": "o",
+    "f0_cmd": 120.0,
+    "f0_est": 119.91,
+    "err_cents": -1.3,
+    "octave_error": false
+   },
+   {
+    "vowel": "a",
+    "f0_cmd": 300.0,
+    "f0_est": 299.6,
+    "err_cents": -2.31,
+    "octave_error": false
+   },
+   {
+    "vowel": "i",
+    "f0_cmd": 300.0,
+    "f0_est": 299.6,
+    "err_cents": -2.31,
+    "octave_error": false
+   },
+   {
+    "vowel": "u",
+    "f0_cmd": 300.0,
+    "f0_est": 299.6,
+    "err_cents": -2.31,
+    "octave_error": false
+   },
+   {
+    "vowel": "e",
+    "f0_cmd": 300.0,
+    "f0_est": 299.6,
+    "err_cents": -2.31,
+    "octave_error": false
+   },
+   {
+    "vowel": "o",
+    "f0_cmd": 300.0,
+    "f0_est": 299.6,
+    "err_cents": -2.31,
+    "octave_error": false
+   },
+   {
+    "vowel": "a",
+    "f0_cmd": 500.0,
+    "f0_est": 500.77,
+    "err_cents": 2.65,
+    "octave_error": false
+   },
+   {
+    "vowel": "i",
+    "f0_cmd": 500.0,
+    "f0_est": 500.77,
+    "err_cents": 2.65,
+    "octave_error": false
+   },
+   {
+    "vowel": "u",
+    "f0_cmd": 500.0,
+    "f0_est": 500.77,
+    "err_cents": 2.65,
+    "octave_error": false
+   },
+   {
+    "vowel": "e",
+    "f0_cmd": 500.0,
+    "f0_est": 500.77,
+    "err_cents": 2.65,
+    "octave_error": false
+   },
+   {
+    "vowel": "o",
+    "f0_cmd": 500.0,
+    "f0_est": 500.77,
+    "err_cents": 2.65,
+    "octave_error": false
+   },
+   {
+    "vowel": "a",
+    "f0_cmd": 700.0,
+    "f0_est": 700.05,
+    "err_cents": 0.12,
+    "octave_error": false
+   },
+   {
+    "vowel": "i",
+    "f0_cmd": 700.0,
+    "f0_est": 706.33,
+    "err_cents": 15.59,
+    "octave_error": false
+   },
+   {
+    "vowel": "u",
+    "f0_cmd": 700.0,
+    "f0_est": 693.82,
+    "err_cents": -15.34,
+    "octave_error": false
+   },
+   {
+    "vowel": "e",
+    "f0_cmd": 700.0,
+    "f0_est": 693.82,
+    "err_cents": -15.34,
+    "octave_error": false
+   },
+   {
+    "vowel": "o",
+    "f0_cmd": 700.0,
+    "f0_est": 700.05,
+    "err_cents": 0.12,
+    "octave_error": false
+   }
+  ],
+  "note": "Static F0 cells. Continuous F0(t) glide is NOT in KLRenderer yet (median f0 of trajectory) — registered engineering gap."
+ },
+ "4_realization_stability": {
+  "n_cells": 25,
+  "n_unstable": 0,
+  "rows": [
+   {
+    "vowel": "a",
+    "f0": 80.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.44281,
+    "centroid_hz": 535.4
+   },
+   {
+    "vowel": "i",
+    "f0": 80.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43294,
+    "centroid_hz": 466.0
+   },
+   {
+    "vowel": "u",
+    "f0": 80.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43119,
+    "centroid_hz": 403.8
+   },
+   {
+    "vowel": "e",
+    "f0": 80.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43945,
+    "centroid_hz": 487.3
+   },
+   {
+    "vowel": "o",
+    "f0": 80.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.44478,
+    "centroid_hz": 477.5
+   },
+   {
+    "vowel": "a",
+    "f0": 120.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.42894,
+    "centroid_hz": 588.1
+   },
+   {
+    "vowel": "i",
+    "f0": 120.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43907,
+    "centroid_hz": 513.2
+   },
+   {
+    "vowel": "u",
+    "f0": 120.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43686,
+    "centroid_hz": 453.4
+   },
+   {
+    "vowel": "e",
+    "f0": 120.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43098,
+    "centroid_hz": 535.8
+   },
+   {
+    "vowel": "o",
+    "f0": 120.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.43361,
+    "centroid_hz": 530.9
+   },
+   {
+    "vowel": "a",
+    "f0": 300.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.34602,
+    "centroid_hz": 767.8
+   },
+   {
+    "vowel": "i",
+    "f0": 300.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.33826,
+    "centroid_hz": 682.5
+   },
+   {
+    "vowel": "u",
+    "f0": 300.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.33726,
+    "centroid_hz": 633.4
+   },
+   {
+    "vowel": "e",
+    "f0": 300.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.38158,
+    "centroid_hz": 688.7
+   },
+   {
+    "vowel": "o",
+    "f0": 300.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.36472,
+    "centroid_hz": 692.0
+   },
+   {
+    "vowel": "a",
+    "f0": 500.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.34667,
+    "centroid_hz": 1064.5
+   },
+   {
+    "vowel": "i",
+    "f0": 500.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.37422,
+    "centroid_hz": 803.6
+   },
+   {
+    "vowel": "u",
+    "f0": 500.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.39297,
+    "centroid_hz": 712.7
+   },
+   {
+    "vowel": "e",
+    "f0": 500.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.34583,
+    "centroid_hz": 953.9
+   },
+   {
+    "vowel": "o",
+    "f0": 500.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.32059,
+    "centroid_hz": 920.9
+   },
+   {
+    "vowel": "a",
+    "f0": 700.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.38577,
+    "centroid_hz": 925.9
+   },
+   {
+    "vowel": "i",
+    "f0": 700.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.47929,
+    "centroid_hz": 815.3
+   },
+   {
+    "vowel": "u",
+    "f0": 700.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.465,
+    "centroid_hz": 785.4
+   },
+   {
+    "vowel": "e",
+    "f0": 700.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.49395,
+    "centroid_hz": 757.3
+   },
+   {
+    "vowel": "o",
+    "f0": 700.0,
+    "finite": true,
+    "clip": false,
+    "peak": 0.8,
+    "rms": 0.44453,
+    "centroid_hz": 805.1
+   }
+  ],
+  "bars": {
+   "clip_peak_ge": 0.999,
+   "finite_required": true
+  }
+ },
+ "5_old_vs_new_AB": {
+  "definition": {
+   "old": "waveform → soft_centroid F1 → P1.3 R1/R2",
+   "new": "geometry → H(f) → AcousticState (no F0)"
+  },
+  "by_f0": {
+   "80": {
+    "old_harmonic_peak_identity": "PASS",
+    "new_dual_domain_identity": "PASS",
+    "old_soft_F1": {
+     "a": 697.86,
+     "i": 491.26,
+     "u": 482.56,
+     "e": 484.02,
+     "o": 634.28
+    }
+   },
+   "120": {
+    "old_harmonic_peak_identity": "FAIL",
+    "new_dual_domain_identity": "PASS",
+    "old_soft_F1": {
+     "a": 361.71,
+     "i": 360.32,
+     "u": 360.31,
+     "e": 396.01,
+     "o": 361.1
+    }
+   },
+   "300": {
+    "old_harmonic_peak_identity": "FAIL",
+    "new_dual_domain_identity": "PASS",
+    "old_soft_F1": {
+     "a": 599.86,
+     "i": 600.07,
+     "u": 599.74,
+     "e": 600.15,
+     "o": 600.14
+    }
+   },
+   "500": {
+    "old_harmonic_peak_identity": "FAIL",
+    "new_dual_domain_identity": "PASS",
+    "old_soft_F1": {
+     "a": 500.31,
+     "i": 500.31,
+     "u": 500.31,
+     "e": 500.31,
+     "o": 500.31
+    }
+   },
+   "700": {
+    "old_harmonic_peak_identity": "FAIL",
+    "new_dual_domain_identity": "PASS",
+    "old_soft_F1": {
+     "a": 600.15,
+     "i": 600.15,
+     "u": 600.15,
+     "e": 600.15,
+     "o": 600.15
+    }
+   }
+  },
+  "old_pass_count": 1,
+  "new_pass_count": 5,
+  "causal_reading": "If old FAILs where new PASSes at the same F0/vowels, P0 is a causal architectural fix, not a test-rule change."
+ },
+ "summary": {
+  "AcousticState_F0_invariance": true,
+  "stress_report_complete": true,
+  "F0_track_static_ok": true,
+  "realization_stable": true,
+  "old_vs_new_separated": true,
+  "F0_COVERAGE_80_700_ARCHITECTURE": true,
+  "F0_COVERAGE_80_700_ENGINEERING": true,
+  "F0_COVERAGE_80_700_PERCEPTUAL": "OPEN",
+  "F0_COVERAGE_80_700_GEOMETRY": "OPEN"
+ },
+ "claim_downgrade": "Replace F0_COVERAGE_80_700=true with layered status: ARCHITECTURE PASS · ENGINEERING PROVISIONAL · PERCEPTUAL OPEN · GEOMETRY OPEN (non-blocking to dual-domain)."
+}

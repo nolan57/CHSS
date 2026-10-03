@@ -1,0 +1,857 @@
+{
+ "role": "OPTIONAL — small reference set; bounds not train data",
+ "principle": "First define executable primitives from phonological knowledge, then calibrate with a small set of high-quality reference audio; only introduce large-scale aligned corpora at coarticulation / speaker variation / perceptual naturalness (Level 3).",
+ "date": "2026-10-03T07:54:49Z",
+ "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+ "n": 20,
+ "anchors": {
+  "b": {
+   "letter": "b",
+   "ipa": "p",
+   "token": "爸",
+   "jyutping": "baa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 349.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 813.3,
+     "rms": 0.06069082394242287,
+     "peak": 0.44312387704849243,
+     "spec_centroid_hz": 1290.9,
+     "high_band_ratio": 0.1106,
+     "low_band_ratio": 0.4327,
+     "voicing_ac_peak": 0.888,
+     "file": "b_p_爸M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 921.3,
+     "rms": 0.07494593411684036,
+     "peak": 0.3662516474723816,
+     "spec_centroid_hz": 1947.7,
+     "high_band_ratio": 0.1662,
+     "low_band_ratio": 0.3292,
+     "voicing_ac_peak": 0.933,
+     "file": "b_p_爸F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 867.3,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1619.3000000000002,
+    "centroid_hz_range": [
+     1290.9,
+     1947.7
+    ],
+    "high_band_ratio_typ": 0.1384,
+    "voicing_ac_typ": 0.9105000000000001
+   }
+  },
+  "p": {
+   "letter": "p",
+   "ipa": "pʰ",
+   "token": "爬",
+   "jyutping": "paa4",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 983.9,
+     "rms": 0.04425951465964317,
+     "peak": 0.3996106684207916,
+     "spec_centroid_hz": 3867.0,
+     "high_band_ratio": 0.6162,
+     "low_band_ratio": 0.1207,
+     "voicing_ac_peak": 0.087,
+     "file": "p_ph_爬M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 379.1,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 988.3,
+     "rms": 0.05941447243094444,
+     "peak": 0.3952213227748871,
+     "spec_centroid_hz": 2001.6,
+     "high_band_ratio": 0.2104,
+     "low_band_ratio": 0.2866,
+     "voicing_ac_peak": 0.213,
+     "file": "p_ph_爬F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 986.0999999999999,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 2934.3,
+    "centroid_hz_range": [
+     2001.6,
+     3867.0
+    ],
+    "high_band_ratio_typ": 0.4133,
+    "voicing_ac_typ": 0.15
+   }
+  },
+  "m": {
+   "letter": "m",
+   "ipa": "m",
+   "token": "媽",
+   "jyutping": "maa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 897.0,
+     "rms": 0.07288447767496109,
+     "peak": 0.3770473003387451,
+     "spec_centroid_hz": 558.3,
+     "high_band_ratio": 0.069,
+     "low_band_ratio": 0.8596,
+     "voicing_ac_peak": 0.912,
+     "file": "m_m_媽M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 349.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1009.4,
+     "rms": 0.09360415488481522,
+     "peak": 0.3779553472995758,
+     "spec_centroid_hz": 534.9,
+     "high_band_ratio": 0.0239,
+     "low_band_ratio": 0.9111,
+     "voicing_ac_peak": 0.946,
+     "file": "m_m_媽F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 953.2,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 546.5999999999999,
+    "centroid_hz_range": [
+     534.9,
+     558.3
+    ],
+    "high_band_ratio_typ": 0.046450000000000005,
+    "voicing_ac_typ": 0.929
+   }
+  },
+  "f": {
+   "letter": "f",
+   "ipa": "f",
+   "token": "花",
+   "jyutping": "faa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 528.8,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1087.8,
+     "rms": 0.06642365455627441,
+     "peak": 0.453091561794281,
+     "spec_centroid_hz": 1279.0,
+     "high_band_ratio": 0.1295,
+     "low_band_ratio": 0.4467,
+     "voicing_ac_peak": 0.93,
+     "file": "f_f_花M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 558.7,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1099.0,
+     "rms": 0.07143255323171616,
+     "peak": 0.3682233989238739,
+     "spec_centroid_hz": 1954.4,
+     "high_band_ratio": 0.1544,
+     "low_band_ratio": 0.3686,
+     "voicing_ac_peak": 0.918,
+     "file": "f_f_花F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1093.4,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1616.7,
+    "centroid_hz_range": [
+     1279.0,
+     1954.4
+    ],
+    "high_band_ratio_typ": 0.14195000000000002,
+    "voicing_ac_typ": 0.924
+   }
+  },
+  "d": {
+   "letter": "d",
+   "ipa": "t",
+   "token": "打",
+   "jyutping": "daa2",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 793.9,
+     "rms": 0.050621189177036285,
+     "peak": 0.42519980669021606,
+     "spec_centroid_hz": 1254.7,
+     "high_band_ratio": 0.0941,
+     "low_band_ratio": 0.3846,
+     "voicing_ac_peak": 0.259,
+     "file": "d_t_打M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 876.3,
+     "rms": 0.05912895128130913,
+     "peak": 0.3690069317817688,
+     "spec_centroid_hz": 1771.3,
+     "high_band_ratio": 0.1781,
+     "low_band_ratio": 0.2569,
+     "voicing_ac_peak": 0.897,
+     "file": "d_t_打F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 835.0999999999999,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1513.0,
+    "centroid_hz_range": [
+     1254.7,
+     1771.3
+    ],
+    "high_band_ratio_typ": 0.1361,
+    "voicing_ac_typ": 0.5780000000000001
+   }
+  },
+  "t": {
+   "letter": "t",
+   "ipa": "tʰ",
+   "token": "他",
+   "jyutping": "taa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 349.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 896.7,
+     "rms": 0.07888888567686081,
+     "peak": 0.38421308994293213,
+     "spec_centroid_hz": 3845.3,
+     "high_band_ratio": 0.6101,
+     "low_band_ratio": 0.0907,
+     "voicing_ac_peak": 0.806,
+     "file": "t_th_他M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 439.0,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1020.5,
+     "rms": 0.07332813739776611,
+     "peak": 0.37222039699554443,
+     "spec_centroid_hz": 1743.2,
+     "high_band_ratio": 0.1566,
+     "low_band_ratio": 0.3195,
+     "voicing_ac_peak": 0.932,
+     "file": "t_th_他F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 958.6,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 2794.25,
+    "centroid_hz_range": [
+     1743.2,
+     3845.3
+    ],
+    "high_band_ratio_typ": 0.38334999999999997,
+    "voicing_ac_typ": 0.869
+   }
+  },
+  "n": {
+   "letter": "n",
+   "ipa": "n",
+   "token": "拿",
+   "jyutping": "naa4",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1054.9,
+     "rms": 0.054598692804574966,
+     "peak": 0.39684319496154785,
+     "spec_centroid_hz": 678.6,
+     "high_band_ratio": 0.1052,
+     "low_band_ratio": 0.8528,
+     "voicing_ac_peak": 0.846,
+     "file": "n_n_拿M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1031.1,
+     "rms": 0.0770014226436615,
+     "peak": 0.35256582498550415,
+     "spec_centroid_hz": 498.0,
+     "high_band_ratio": 0.0255,
+     "low_band_ratio": 0.9409,
+     "voicing_ac_peak": 0.611,
+     "file": "n_n_拿F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1043.0,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 588.3,
+    "centroid_hz_range": [
+     498.0,
+     678.6
+    ],
+    "high_band_ratio_typ": 0.06535,
+    "voicing_ac_typ": 0.7284999999999999
+   }
+  },
+  "l": {
+   "letter": "l",
+   "ipa": "l",
+   "token": "啦",
+   "jyutping": "laa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 896.7,
+     "rms": 0.07051905244588852,
+     "peak": 0.35268649458885193,
+     "spec_centroid_hz": 1053.0,
+     "high_band_ratio": 0.1668,
+     "low_band_ratio": 0.6636,
+     "voicing_ac_peak": 0.928,
+     "file": "l_l_啦M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 349.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1049.7,
+     "rms": 0.07504143565893173,
+     "peak": 0.3786735236644745,
+     "spec_centroid_hz": 1117.2,
+     "high_band_ratio": 0.0576,
+     "low_band_ratio": 0.8444,
+     "voicing_ac_peak": 0.905,
+     "file": "l_l_啦F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 973.2,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1085.1,
+    "centroid_hz_range": [
+     1053.0,
+     1117.2
+    ],
+    "high_band_ratio_typ": 0.1122,
+    "voicing_ac_typ": 0.9165000000000001
+   }
+  },
+  "z": {
+   "letter": "z",
+   "ipa": "ts",
+   "token": "渣",
+   "jyutping": "zaa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 855.7,
+     "rms": 0.055605679750442505,
+     "peak": 0.360371857881546,
+     "spec_centroid_hz": 5342.2,
+     "high_band_ratio": 0.5557,
+     "low_band_ratio": 0.1749,
+     "voicing_ac_peak": 0.685,
+     "file": "z_ts_渣M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1028.6,
+     "rms": 0.07534588128328323,
+     "peak": 0.38781774044036865,
+     "spec_centroid_hz": 8771.8,
+     "high_band_ratio": 0.1457,
+     "low_band_ratio": 0.012,
+     "voicing_ac_peak": 0.881,
+     "file": "z_ts_渣F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 942.15,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 7057.0,
+    "centroid_hz_range": [
+     5342.2,
+     8771.8
+    ],
+    "high_band_ratio_typ": 0.3507,
+    "voicing_ac_typ": 0.783
+   }
+  },
+  "c": {
+   "letter": "c",
+   "ipa": "tsʰ",
+   "token": "叉",
+   "jyutping": "caa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 339.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 902.8,
+     "rms": 0.04475428909063339,
+     "peak": 0.38632774353027344,
+     "spec_centroid_hz": 5414.1,
+     "high_band_ratio": 0.6979,
+     "low_band_ratio": 0.0523,
+     "voicing_ac_peak": 0.672,
+     "file": "c_tsh_叉M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1028.6,
+     "rms": 0.07887466251850128,
+     "peak": 0.39916032552719116,
+     "spec_centroid_hz": 6596.6,
+     "high_band_ratio": 0.3678,
+     "low_band_ratio": 0.0453,
+     "voicing_ac_peak": 0.881,
+     "file": "c_tsh_叉F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 965.6999999999999,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 6005.35,
+    "centroid_hz_range": [
+     5414.1,
+     6596.6
+    ],
+    "high_band_ratio_typ": 0.53285,
+    "voicing_ac_typ": 0.7765
+   }
+  },
+  "s": {
+   "letter": "s",
+   "ipa": "s",
+   "token": "沙",
+   "jyutping": "saa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 399.1,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 998.1,
+     "rms": 0.049014732241630554,
+     "peak": 0.3993564248085022,
+     "spec_centroid_hz": 7485.1,
+     "high_band_ratio": 0.584,
+     "low_band_ratio": 0.0039,
+     "voicing_ac_peak": 0.268,
+     "file": "s_s_沙M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1048.8,
+     "rms": 0.0734335407614708,
+     "peak": 0.3898438811302185,
+     "spec_centroid_hz": 8671.5,
+     "high_band_ratio": 0.2198,
+     "low_band_ratio": 0.001,
+     "voicing_ac_peak": 0.247,
+     "file": "s_s_沙F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1023.45,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 8078.3,
+    "centroid_hz_range": [
+     7485.1,
+     8671.5
+    ],
+    "high_band_ratio_typ": 0.4019,
+    "voicing_ac_typ": 0.2575
+   }
+  },
+  "j": {
+   "letter": "j",
+   "ipa": "j",
+   "token": "也",
+   "jyutping": "jaa5",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 909.4,
+     "rms": 0.048542462289333344,
+     "peak": 0.4257437586784363,
+     "spec_centroid_hz": 880.1,
+     "high_band_ratio": 0.1162,
+     "low_band_ratio": 0.8446,
+     "voicing_ac_peak": 0.362,
+     "file": "j_j_也M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 946.8,
+     "rms": 0.07870565354824066,
+     "peak": 0.37416183948516846,
+     "spec_centroid_hz": 1764.8,
+     "high_band_ratio": 0.1837,
+     "low_band_ratio": 0.723,
+     "voicing_ac_peak": 0.763,
+     "file": "j_j_也F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 928.0999999999999,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1322.45,
+    "centroid_hz_range": [
+     880.1,
+     1764.8
+    ],
+    "high_band_ratio_typ": 0.14995,
+    "voicing_ac_typ": 0.5625
+   }
+  },
+  "g": {
+   "letter": "g",
+   "ipa": "k",
+   "token": "家",
+   "jyutping": "gaa1",
+   "speakers": {
+    "female": {
+     "onset_t_ms": 379.1,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 973.1,
+     "rms": 0.08925721049308777,
+     "peak": 0.36410844326019287,
+     "spec_centroid_hz": 2065.0,
+     "high_band_ratio": 0.263,
+     "low_band_ratio": 0.497,
+     "voicing_ac_peak": 0.943,
+     "file": "g_k_家F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 973.1,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 2065.0,
+    "centroid_hz_range": [
+     2065.0,
+     2065.0
+    ],
+    "high_band_ratio_typ": 0.263,
+    "voicing_ac_typ": 0.943
+   }
+  },
+  "k": {
+   "letter": "k",
+   "ipa": "kʰ",
+   "token": "卡",
+   "jyutping": "kaa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 399.1,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 970.2,
+     "rms": 0.0703851655125618,
+     "peak": 0.41430923342704773,
+     "spec_centroid_hz": 2244.8,
+     "high_band_ratio": 0.3726,
+     "low_band_ratio": 0.2506,
+     "voicing_ac_peak": 0.776,
+     "file": "k_kh_卡M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 409.1,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1033.6,
+     "rms": 0.06550708413124084,
+     "peak": 0.380177766084671,
+     "spec_centroid_hz": 2483.0,
+     "high_band_ratio": 0.2583,
+     "low_band_ratio": 0.2094,
+     "voicing_ac_peak": 0.686,
+     "file": "k_kh_卡F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1001.9,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 2363.9,
+    "centroid_hz_range": [
+     2244.8,
+     2483.0
+    ],
+    "high_band_ratio_typ": 0.31545,
+    "voicing_ac_typ": 0.7310000000000001
+   }
+  },
+  "ng": {
+   "letter": "ng",
+   "ipa": "ŋ",
+   "token": "牙",
+   "jyutping": "ngaa4",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1085.5,
+     "rms": 0.052816107869148254,
+     "peak": 0.40879255533218384,
+     "spec_centroid_hz": 797.2,
+     "high_band_ratio": 0.0977,
+     "low_band_ratio": 0.817,
+     "voicing_ac_peak": 0.803,
+     "file": "ng_ng_牙M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 349.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1179.8,
+     "rms": 0.09665630012750626,
+     "peak": 0.3731114864349365,
+     "spec_centroid_hz": 923.8,
+     "high_band_ratio": 0.0851,
+     "low_band_ratio": 0.8431,
+     "voicing_ac_peak": 0.963,
+     "file": "ng_ng_牙F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1132.65,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 860.5,
+    "centroid_hz_range": [
+     797.2,
+     923.8
+    ],
+    "high_band_ratio_typ": 0.0914,
+    "voicing_ac_typ": 0.883
+   }
+  },
+  "h": {
+   "letter": "h",
+   "ipa": "h",
+   "token": "哈",
+   "jyutping": "haa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 468.9,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1021.4,
+     "rms": 0.05133950710296631,
+     "peak": 0.4173041582107544,
+     "spec_centroid_hz": 1271.4,
+     "high_band_ratio": 0.0806,
+     "low_band_ratio": 0.452,
+     "voicing_ac_peak": 0.804,
+     "file": "h_h_哈M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 478.9,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1036.9,
+     "rms": 0.06904444843530655,
+     "peak": 0.3774375915527344,
+     "spec_centroid_hz": 2262.0,
+     "high_band_ratio": 0.2442,
+     "low_band_ratio": 0.1776,
+     "voicing_ac_peak": 0.91,
+     "file": "h_h_哈F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1029.15,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1766.7,
+    "centroid_hz_range": [
+     1271.4,
+     2262.0
+    ],
+    "high_band_ratio_typ": 0.1624,
+    "voicing_ac_typ": 0.857
+   }
+  },
+  "gw": {
+   "letter": "gw",
+   "ipa": "kʷ",
+   "token": "瓜",
+   "jyutping": "gwaa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 980.0,
+     "rms": 0.0749058648943901,
+     "peak": 0.4137478172779083,
+     "spec_centroid_hz": 641.0,
+     "high_band_ratio": 0.0521,
+     "low_band_ratio": 0.9243,
+     "voicing_ac_peak": 0.909,
+     "file": "gw_kw_瓜M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 897.5,
+     "rms": 0.07032062858343124,
+     "peak": 0.3853798806667328,
+     "spec_centroid_hz": 700.9,
+     "high_band_ratio": 0.032,
+     "low_band_ratio": 0.908,
+     "voicing_ac_peak": 0.87,
+     "file": "gw_kw_瓜F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 938.75,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 670.95,
+    "centroid_hz_range": [
+     641.0,
+     700.9
+    ],
+    "high_band_ratio_typ": 0.042050000000000004,
+    "voicing_ac_typ": 0.8895
+   }
+  },
+  "kw": {
+   "letter": "kw",
+   "ipa": "kʷʰ",
+   "token": "誇",
+   "jyutping": "kwaa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1142.9,
+     "rms": 0.07240279018878937,
+     "peak": 0.34145164489746094,
+     "spec_centroid_hz": 3647.0,
+     "high_band_ratio": 0.3537,
+     "low_band_ratio": 0.3876,
+     "voicing_ac_peak": 0.833,
+     "file": "kw_kwh_誇M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 468.9,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1013.5,
+     "rms": 0.08390341699123383,
+     "peak": 0.403872013092041,
+     "spec_centroid_hz": 1489.5,
+     "high_band_ratio": 0.12,
+     "low_band_ratio": 0.5792,
+     "voicing_ac_peak": 0.883,
+     "file": "kw_kwh_誇F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1078.2,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 2568.25,
+    "centroid_hz_range": [
+     1489.5,
+     3647.0
+    ],
+    "high_band_ratio_typ": 0.23685,
+    "voicing_ac_typ": 0.858
+   }
+  },
+  "w": {
+   "letter": "w",
+   "ipa": "w",
+   "token": "蛙",
+   "jyutping": "waa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 369.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 1042.9,
+     "rms": 0.07228513062000275,
+     "peak": 0.40735772252082825,
+     "spec_centroid_hz": 362.0,
+     "high_band_ratio": 0.0231,
+     "low_band_ratio": 0.9708,
+     "voicing_ac_peak": 0.872,
+     "file": "w_w_蛙M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 993.3,
+     "rms": 0.08891867846250534,
+     "peak": 0.38798755407333374,
+     "spec_centroid_hz": 491.0,
+     "high_band_ratio": 0.0108,
+     "low_band_ratio": 0.9515,
+     "voicing_ac_peak": 0.959,
+     "file": "w_w_蛙F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 1018.1,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 426.5,
+    "centroid_hz_range": [
+     362.0,
+     491.0
+    ],
+    "high_band_ratio_typ": 0.01695,
+    "voicing_ac_typ": 0.9155
+   }
+  },
+  "zero": {
+   "letter": "zero",
+   "ipa": "∅",
+   "token": "丫",
+   "jyutping": "aa1",
+   "speakers": {
+    "male": {
+     "onset_t_ms": 359.2,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 896.6,
+     "rms": 0.07272415608167648,
+     "peak": 0.4438987970352173,
+     "spec_centroid_hz": 1307.8,
+     "high_band_ratio": 0.1615,
+     "low_band_ratio": 0.4545,
+     "voicing_ac_peak": 0.884,
+     "file": "zero_zero_丫M.mp3"
+    },
+    "female": {
+     "onset_t_ms": 319.3,
+     "onset_dur_ms": 80.0,
+     "dur_ms": 811.8,
+     "rms": 0.07433981448411942,
+     "peak": 0.37404897809028625,
+     "spec_centroid_hz": 2057.0,
+     "high_band_ratio": 0.1756,
+     "low_band_ratio": 0.2004,
+     "voicing_ac_peak": 0.92,
+     "file": "zero_zero_丫F.mp3"
+    }
+   },
+   "calibration": {
+    "syllable_dur_ms_typ": 854.2,
+    "onset_window_ms": 80.0,
+    "centroid_hz_typ": 1682.4,
+    "centroid_hz_range": [
+     1307.8,
+     2057.0
+    ],
+    "high_band_ratio_typ": 0.16855,
+    "voicing_ac_typ": 0.902
+   }
+  }
+ }
+}

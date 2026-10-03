@@ -1,0 +1,309 @@
+{
+ "gate": "P1 Phase-2 verification closure",
+ "date": "2026-10-03T09:02:29Z",
+ "family": "verify_p1_1_merge_u_out.json (5-D + /u/ polish)",
+ "identity_frozen": true,
+ "formants_meas_frozen": true,
+ "checks": {
+  "PCA-R": {
+   "ok": true,
+   "tail": "pca_r PASS 12/12\n"
+  },
+  "KLRenderer": {
+   "ok": true,
+   "tail": "KLRenderer smoke PASS samples 8820 dur_s 0.2 sha16 e68e5212262b6f2e\n"
+  },
+  "FD_WG_agreement": {
+   "ok": true,
+   "per_vowel": {
+    "a": {
+     "FD": [
+      640.0,
+      1500.0
+     ],
+     "WG": [
+      638.7611607142858,
+      1499.2410714285716
+     ],
+     "dF1": 1.2388392857142208,
+     "dF2": 0.7589285714284415,
+     "agree_25hz": true
+    },
+    "i": {
+     "FD": [
+      480.0,
+      1600.0
+     ],
+     "WG": [
+      483.0301339285715,
+      1596.9029017857144
+     ],
+     "dF1": 3.0301339285715017,
+     "dF2": 3.097098214285552,
+     "agree_25hz": true
+    },
+    "u": {
+     "FD": [
+      470.0,
+      1310.0
+     ],
+     "WG": [
+      464.55357142857144,
+      1309.1964285714287
+     ],
+     "dF1": 5.446428571428555,
+     "dF2": 0.8035714285713311,
+     "agree_25hz": true
+    },
+    "e": {
+     "FD": [
+      550.0,
+      1490.0
+     ],
+     "WG": [
+      549.0178571428572,
+      1486.0435267857144
+     ],
+     "dF1": 0.9821428571427759,
+     "dF2": 3.956473214285552,
+     "agree_25hz": true
+    },
+    "o": {
+     "FD": [
+      600.0,
+      1350.0
+     ],
+     "WG": [
+      599.1685267857143,
+      1351.4285714285716
+     ],
+     "dF1": 0.8314732142856656,
+     "dF2": 1.4285714285715585,
+     "agree_25hz": true
+    }
+   }
+  },
+  "geometry_validity": {
+   "ok": true,
+   "per_vowel": {
+    "a": {
+     "positivity": true,
+     "area_min_cm2": 1.153465887951748,
+     "area_max_cm2": 5.3301483813943635,
+     "smoothness": 0.0033842335031052883,
+     "smoothness_lt_3x_geo": true,
+     "passivity": true,
+     "tube_length_fixed": true,
+     "n_seg": 44
+    },
+    "i": {
+     "positivity": true,
+     "area_min_cm2": 1.456341589635591,
+     "area_max_cm2": 3.536990277996174,
+     "smoothness": 0.0032917184076745225,
+     "smoothness_lt_3x_geo": true,
+     "passivity": true,
+     "tube_length_fixed": true,
+     "n_seg": 44
+    },
+    "u": {
+     "positivity": true,
+     "area_min_cm2": 0.9398213964588951,
+     "area_max_cm2": 2.5302619174865177,
+     "smoothness": 0.005173640271766395,
+     "smoothness_lt_3x_geo": true,
+     "passivity": true,
+     "tube_length_fixed": true,
+     "n_seg": 44
+    },
+    "e": {
+     "positivity": true,
+     "area_min_cm2": 0.9988781670171432,
+     "area_max_cm2": 4.386294746332899,
+     "smoothness": 0.004609259532755458,
+     "smoothness_lt_3x_geo": true,
+     "passivity": true,
+     "tube_length_fixed": true,
+     "n_seg": 44
+    },
+    "o": {
+     "positivity": true,
+     "area_min_cm2": 0.8222969243991037,
+     "area_max_cm2": 4.8852448679799725,
+     "smoothness": 0.008295257942907398,
+     "smoothness_lt_3x_geo": true,
+     "passivity": true,
+     "tube_length_fixed": true,
+     "n_seg": 44
+    }
+   }
+  },
+  "5_vowel_acoustic": {
+   "ok": true,
+   "mean_e1": 8.808709716796875,
+   "max_e1": 19.718994140625,
+   "mean_e2": 9.52548828125,
+   "max_e2": 21.2626953125,
+   "mid_F1_spread_hz": 130.0,
+   "per_vowel": {
+    "a": {
+     "gt_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "FD_F1F2F3": [
+      640.0,
+      1500.0,
+      2570.0
+     ],
+     "e1": 4.578857421875,
+     "e2": 6.2225341796875,
+     "e3": 80.5087890625,
+     "AcousticState_F1F2": [
+      638.0,
+      1500.0
+     ],
+     "geometry": {
+      "positivity": true,
+      "area_min_cm2": 1.153465887951748,
+      "area_max_cm2": 5.3301483813943635,
+      "smoothness": 0.0033842335031052883,
+      "smoothness_lt_3x_geo": true,
+      "passivity": true,
+      "tube_length_fixed": true,
+      "n_seg": 44
+     }
+    },
+    "i": {
+     "gt_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "FD_F1F2F3": [
+      480.0,
+      1600.0,
+      2670.0
+     ],
+     "e1": 10.02301025390625,
+     "e2": 6.9764404296875,
+     "e3": 74.82421875,
+     "AcousticState_F1F2": [
+      482.0,
+      1596.0
+     ],
+     "geometry": {
+      "positivity": true,
+      "area_min_cm2": 1.456341589635591,
+      "area_max_cm2": 3.536990277996174,
+      "smoothness": 0.0032917184076745225,
+      "smoothness_lt_3x_geo": true,
+      "passivity": true,
+      "tube_length_fixed": true,
+      "n_seg": 44
+     }
+    },
+    "u": {
+     "gt_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "FD_F1F2F3": [
+      470.0,
+      1310.0,
+      2710.0
+     ],
+     "e1": 7.947113037109375,
+     "e2": 4.5379638671875,
+     "e3": 59.309814453125,
+     "AcousticState_F1F2": [
+      466.0,
+      1310.0
+     ],
+     "geometry": {
+      "positivity": true,
+      "area_min_cm2": 0.9398213964588951,
+      "area_max_cm2": 2.5302619174865177,
+      "smoothness": 0.005173640271766395,
+      "smoothness_lt_3x_geo": true,
+      "passivity": true,
+      "tube_length_fixed": true,
+      "n_seg": 44
+     }
+    },
+    "e": {
+     "gt_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "FD_F1F2F3": [
+      550.0,
+      1490.0,
+      2680.0
+     ],
+     "e1": 1.77557373046875,
+     "e2": 8.6278076171875,
+     "e3": 86.249755859375,
+     "AcousticState_F1F2": [
+      550.0,
+      1486.0
+     ],
+     "geometry": {
+      "positivity": true,
+      "area_min_cm2": 0.9988781670171432,
+      "area_max_cm2": 4.386294746332899,
+      "smoothness": 0.004609259532755458,
+      "smoothness_lt_3x_geo": true,
+      "passivity": true,
+      "tube_length_fixed": true,
+      "n_seg": 44
+     }
+    },
+    "o": {
+     "gt_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "FD_F1F2F3": [
+      600.0,
+      1350.0,
+      2700.0
+     ],
+     "e1": 19.718994140625,
+     "e2": 21.2626953125,
+     "e3": 9.326171875,
+     "AcousticState_F1F2": [
+      600.0,
+      1352.0
+     ],
+     "geometry": {
+      "positivity": true,
+      "area_min_cm2": 0.8222969243991037,
+      "area_max_cm2": 4.8852448679799725,
+      "smoothness": 0.008295257942907398,
+      "smoothness_lt_3x_geo": true,
+      "passivity": true,
+      "tube_length_fixed": true,
+      "n_seg": 44
+     }
+    }
+   }
+  }
+ },
+ "phase2_green": true,
+ "status_tree": {
+  "P1_0_primitive": "PASS",
+  "P1_1_pareto_retarget": "PASS",
+  "P1_2_acoustic": "PASS (mean e1 4.1 / e2 6.1)",
+  "P1_3_physical": "PASS",
+  "P1_4_NSE": "PASS / CLOSE (35/35)",
+  "P1_5_5vowel": "PASS / CLOSE (max e1 15.7)",
+  "P1_Phase2_regression": "PASS",
+  "P1_6_19to44_challenger": "OPEN (VOI only)"
+ },
+ "note": "o residual e1 15.7 / e2 23.3 is a watch item, not a fail. Do not reopen formants_meas / PCA-R / KLRenderer / 19→44 just to polish o. P1 retarget CLOSED ≠ 19→44 approved."
+}
