@@ -50,41 +50,32 @@ def main() -> int:
     os.makedirs(C3NEW, exist_ok=True)
     rng = random.Random(SEED)
 
-    # prefer matched c3 renders; fall back to rq_gt_pair renders
+    # stimulus validity (2026-10-04): the old c3/ package is
+    # INVALID_CONFOUNDED (HPS octave defect) — C3_new must use the REBUILT
+    # matched packages: c3_re (natural F0, ratio 1.0) + c3_120 (both @120).
     trials = []
     for v in VOWELS:
-        c3r = os.path.join(C3, f"render_c3_{v}.wav")
-        r120 = os.path.join(GT, f"render_{v}_f0120.wav")
-        fn = f"render_c3_{v}.wav" if have(c3r) else f"render_{v}_f0120.wav"
-        src = c3r if have(c3r) else r120
-        if not have(src):
-            continue
-        # copy reference into c3new via relative href from parent
-        trials.append({
-            "trial_id": f"c3new_{v}",
-            "type": "vowel_identity",
-            "question": f"Which vowel do you hear? (intended phoneme agreement)",
-            "audio": os.path.relpath(src, C3NEW).replace("\\", "/"),
-            "options": VOWELS,
-            "answer_key": v,
-            "phoneme": v,
-            "source": "c3_matched" if "c3" in fn else "render_120",
-        })
-
-    # also include @120 family explicitly tagged
-    for v in VOWELS:
-        r120 = os.path.join(GT, f"render_{v}_f0120.wav")
-        if have(r120) and not any(t["phoneme"] == v and t["source"] == "render_120"
-                                  for t in trials):
+        re_n = os.path.join(GT, "c3_re", f"render_c3_re_{v}.wav")
+        r120 = os.path.join(GT, "c3_120", f"render_c3_120_{v}.wav")
+        legacy120 = os.path.join(GT, f"render_{v}_f0120.wav")
+        for src, tid, tag in (
+            (re_n, f"c3new_{v}", "c3_re_natural"),
+            (r120, f"c3new_{v}_120", "c3_120_matched"),
+        ):
+            if not have(src):
+                src = legacy120 if have(legacy120) and tag == "c3_120_matched" else None
+                if src is None:
+                    continue
+                tag = "render_120_legacy"
             trials.append({
-                "trial_id": f"c3new_{v}_120",
+                "trial_id": tid,
                 "type": "vowel_identity",
-                "question": "Which vowel do you hear? (@120 render)",
-                "audio": os.path.relpath(r120, C3NEW).replace("\\", "/"),
+                "question": "Which vowel do you hear? (intended phoneme agreement)",
+                "audio": os.path.relpath(src, C3NEW).replace("\\", "/"),
                 "options": VOWELS,
                 "answer_key": v,
                 "phoneme": v,
-                "source": "render_120",
+                "source": tag,
             })
 
     rng.shuffle(trials)

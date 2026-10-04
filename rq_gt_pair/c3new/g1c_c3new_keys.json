@@ -4,10 +4,10 @@
  "bar": 0.8,
  "trials": [
   {
-   "trial_id": "c3new_e",
+   "trial_id": "c3new_i_120",
    "type": "vowel_identity",
    "question": "Which vowel do you hear? (intended phoneme agreement)",
-   "audio": "../c3/render_c3_e.wav",
+   "audio": "../c3_120/render_c3_120_i.wav",
    "options": [
     "a",
     "i",
@@ -15,15 +15,15 @@
     "e",
     "o"
    ],
-   "answer_key": "e",
-   "phoneme": "e",
-   "source": "c3_matched"
+   "answer_key": "i",
+   "phoneme": "i",
+   "source": "c3_120_matched"
   },
   {
    "trial_id": "c3new_a",
    "type": "vowel_identity",
    "question": "Which vowel do you hear? (intended phoneme agreement)",
-   "audio": "../c3/render_c3_a.wav",
+   "audio": "../c3_re/render_c3_re_a.wav",
    "options": [
     "a",
     "i",
@@ -33,45 +33,13 @@
    ],
    "answer_key": "a",
    "phoneme": "a",
-   "source": "c3_matched"
+   "source": "c3_re_natural"
   },
   {
-   "trial_id": "c3new_i_120",
+   "trial_id": "c3new_e",
    "type": "vowel_identity",
-   "question": "Which vowel do you hear? (@120 render)",
-   "audio": "../render_i_f0120.wav",
-   "options": [
-    "a",
-    "i",
-    "u",
-    "e",
-    "o"
-   ],
-   "answer_key": "i",
-   "phoneme": "i",
-   "source": "render_120"
-  },
-  {
-   "trial_id": "c3new_a_120",
-   "type": "vowel_identity",
-   "question": "Which vowel do you hear? (@120 render)",
-   "audio": "../render_a_f0120.wav",
-   "options": [
-    "a",
-    "i",
-    "u",
-    "e",
-    "o"
-   ],
-   "answer_key": "a",
-   "phoneme": "a",
-   "source": "render_120"
-  },
-  {
-   "trial_id": "c3new_e_120",
-   "type": "vowel_identity",
-   "question": "Which vowel do you hear? (@120 render)",
-   "audio": "../render_e_f0120.wav",
+   "question": "Which vowel do you hear? (intended phoneme agreement)",
+   "audio": "../c3_re/render_c3_re_e.wav",
    "options": [
     "a",
     "i",
@@ -81,29 +49,13 @@
    ],
    "answer_key": "e",
    "phoneme": "e",
-   "source": "render_120"
+   "source": "c3_re_natural"
   },
   {
-   "trial_id": "c3new_o_120",
-   "type": "vowel_identity",
-   "question": "Which vowel do you hear? (@120 render)",
-   "audio": "../render_o_f0120.wav",
-   "options": [
-    "a",
-    "i",
-    "u",
-    "e",
-    "o"
-   ],
-   "answer_key": "o",
-   "phoneme": "o",
-   "source": "render_120"
-  },
-  {
-   "trial_id": "c3new_u",
+   "trial_id": "c3new_u_120",
    "type": "vowel_identity",
    "question": "Which vowel do you hear? (intended phoneme agreement)",
-   "audio": "../c3/render_c3_u.wav",
+   "audio": "../c3_120/render_c3_120_u.wav",
    "options": [
     "a",
     "i",
@@ -113,13 +65,13 @@
    ],
    "answer_key": "u",
    "phoneme": "u",
-   "source": "c3_matched"
+   "source": "c3_120_matched"
   },
   {
    "trial_id": "c3new_o",
    "type": "vowel_identity",
    "question": "Which vowel do you hear? (intended phoneme agreement)",
-   "audio": "../c3/render_c3_o.wav",
+   "audio": "../c3_re/render_c3_re_o.wav",
    "options": [
     "a",
     "i",
@@ -129,13 +81,29 @@
    ],
    "answer_key": "o",
    "phoneme": "o",
-   "source": "c3_matched"
+   "source": "c3_re_natural"
+  },
+  {
+   "trial_id": "c3new_o_120",
+   "type": "vowel_identity",
+   "question": "Which vowel do you hear? (intended phoneme agreement)",
+   "audio": "../c3_120/render_c3_120_o.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "source": "c3_120_matched"
   },
   {
    "trial_id": "c3new_i",
    "type": "vowel_identity",
    "question": "Which vowel do you hear? (intended phoneme agreement)",
-   "audio": "../c3/render_c3_i.wav",
+   "audio": "../c3_re/render_c3_re_i.wav",
    "options": [
     "a",
     "i",
@@ -145,13 +113,13 @@
    ],
    "answer_key": "i",
    "phoneme": "i",
-   "source": "c3_matched"
+   "source": "c3_re_natural"
   },
   {
-   "trial_id": "c3new_u_120",
+   "trial_id": "c3new_u",
    "type": "vowel_identity",
-   "question": "Which vowel do you hear? (@120 render)",
-   "audio": "../render_u_f0120.wav",
+   "question": "Which vowel do you hear? (intended phoneme agreement)",
+   "audio": "../c3_re/render_c3_re_u.wav",
    "options": [
     "a",
     "i",
@@ -161,7 +129,39 @@
    ],
    "answer_key": "u",
    "phoneme": "u",
-   "source": "render_120"
+   "source": "c3_re_natural"
+  },
+  {
+   "trial_id": "c3new_a_120",
+   "type": "vowel_identity",
+   "question": "Which vowel do you hear? (intended phoneme agreement)",
+   "audio": "../c3_120/render_c3_120_a.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "source": "c3_120_matched"
+  },
+  {
+   "trial_id": "c3new_e_120",
+   "type": "vowel_identity",
+   "question": "Which vowel do you hear? (intended phoneme agreement)",
+   "audio": "../c3_120/render_c3_120_e.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "source": "c3_120_matched"
   }
  ]
 }
