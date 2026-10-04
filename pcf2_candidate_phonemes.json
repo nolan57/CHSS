@@ -1,0 +1,89 @@
+{
+ "schema": "pcf2-candidate-v0",
+ "status": "PCF-2-CANDIDATE",
+ "pcf1_authority": "FROZEN incumbent",
+ "adoption": "DEFERRED until adoption gate (IS gates + identity regression)",
+ "components": {
+  "a": {
+   "phoneme_id": "a",
+   "canonical": {
+    "F1": 644.578857421875,
+    "F2": 1493.7774658203125,
+    "F3": 2650.5087890625,
+    "source_reference": "dA9_vowel_geo_lib.npz formants_meas (geo-lib)",
+    "pcf1_binding": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz",
+    "role": "registered canonical reference (NOT replaced by cluster centroid)"
+   },
+   "identity_set_id": "onset::a::ep2-2026-10-04",
+   "chosen_k": 1,
+   "n_exemplars": 5,
+   "package_sha16": "5bbdd83933d97a5e"
+  },
+  "i": {
+   "phoneme_id": "i",
+   "canonical": {
+    "F1": 490.02301025390625,
+    "F2": 1593.0235595703125,
+    "F3": 2744.82421875,
+    "source_reference": "dA9_vowel_geo_lib.npz formants_meas (geo-lib)",
+    "pcf1_binding": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz",
+    "role": "registered canonical reference (NOT replaced by cluster centroid)"
+   },
+   "identity_set_id": "onset::i::ep2-2026-10-04",
+   "chosen_k": 1,
+   "n_exemplars": 5,
+   "package_sha16": "6ed3be90fe15b4c5"
+  },
+  "u": {
+   "phoneme_id": "u",
+   "canonical": {
+    "F1": 462.0528869628906,
+    "F2": 1305.4620361328125,
+    "F3": 2769.309814453125,
+    "source_reference": "dA9_vowel_geo_lib.npz formants_meas (geo-lib)",
+    "pcf1_binding": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz",
+    "role": "registered canonical reference (NOT replaced by cluster centroid)"
+   },
+   "identity_set_id": "onset::u::ep2-2026-10-04",
+   "chosen_k": 1,
+   "n_exemplars": 5,
+   "package_sha16": "954b754d8127b665"
+  },
+  "e": {
+   "phoneme_id": "e",
+   "canonical": {
+    "F1": 548.2244262695312,
+    "F2": 1481.3721923828125,
+    "F3": 2766.249755859375,
+    "source_reference": "dA9_vowel_geo_lib.npz formants_meas (geo-lib)",
+    "pcf1_binding": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz",
+    "role": "registered canonical reference (NOT replaced by cluster centroid)"
+   },
+   "identity_set_id": "onset::e::ep2-2026-10-04",
+   "chosen_k": 1,
+   "n_exemplars": 5,
+   "package_sha16": "0e047286a5c8af24"
+  },
+  "o": {
+   "phoneme_id": "o",
+   "canonical": {
+    "F1": 580.281005859375,
+    "F2": 1328.7373046875,
+    "F3": 2709.326171875,
+    "source_reference": "dA9_vowel_geo_lib.npz formants_meas (geo-lib)",
+    "pcf1_binding": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz",
+    "role": "registered canonical reference (NOT replaced by cluster centroid)"
+   },
+   "identity_set_id": "onset::o::ep2-2026-10-04",
+   "chosen_k": 1,
+   "n_exemplars": 5,
+   "package_sha16": "6d821631a2df7c8c"
+  }
+ },
+ "forbidden_auto_actions": [
+  "replace canonical with cluster centroid",
+  "rewrite formants_meas",
+  "modify PCF-1",
+  "runtime identity rewrite"
+ ]
+}

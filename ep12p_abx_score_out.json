@@ -1,0 +1,162 @@
+{
+ "phase": "EP-12-P",
+ "gate": "EP-12-P ABX score (SOFT)",
+ "verdict": "EVIDENCE_SCORED",
+ "claim": "NOT production perception acceptance",
+ "n_trials": 20,
+ "n_scored": 20,
+ "n_unsure_or_missing": 0,
+ "n_correct": 20,
+ "rate_same_source": 1.0,
+ "soft_bar": 0.7,
+ "meets_soft_bar": true,
+ "listener": "unspecified",
+ "pre_registered": true,
+ "n_limit_note": "single-listener unless panel declared (credibility audit)",
+ "trials": [
+  {
+   "trial_id": "abx_c3_re_p1_a",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_p1_i",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_p1_u",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_p1_e",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_p1_o",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_p1_a",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_p1_i",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_p1_u",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_p1_e",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_p1_o",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_a",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_i",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_u",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_e",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_re_o",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_a",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_i",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_u",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_e",
+   "got": "B",
+   "expected": "B",
+   "scored": true,
+   "ok": true
+  },
+  {
+   "trial_id": "abx_c3_120_o",
+   "got": "A",
+   "expected": "A",
+   "scored": true,
+   "ok": true
+  }
+ ],
+ "next": [
+  "If soft bar met: keep as evidence; solidify only in EP-14 DR",
+  "Add panel / more listeners before any hard claim"
+ ]
+}

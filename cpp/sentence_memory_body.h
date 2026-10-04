@@ -1,6 +1,11 @@
 // sentence_memory_body.h — PCA-R Sentence Memory Body v0 (MINIMAL experiment)
 // NOT a full sentence/singing system. Only SENT-C1..C8 semantics.
 //
+// EP-12 Runtime Contract Compliance:
+//   READ:    WordMemoryBody refs, Syllable/Phoneme components (via chain)
+//   EXECUTE: Inter-word timing, Prosody (F0(t), prominence — realization only), Schedule
+//   FORBIDDEN: SentenceIdentity, SentenceFormants, SentenceGeometry, any Acoustic mutation
+//
 // SentenceMemoryBody v0:
 //   ├── Header
 //   ├── Word refs / offsets      → external word arena

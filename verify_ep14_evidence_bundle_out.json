@@ -1,0 +1,133 @@
+{
+ "gate": "EP-14 Evidence Bundle Contract",
+ "date": "2026-10-04T22:11:36Z",
+ "schema_version": 1,
+ "bundle_version": "1.0",
+ "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+ "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle_demo",
+ "bundle_loaded": true,
+ "required_files": [
+  "manifest.json",
+  "identity.json",
+  "geometry.json",
+  "acoustic_reference.json",
+  "measurement_provenance.json",
+  "inversion_provenance.json",
+  "solver_provenance.json",
+  "validation.json",
+  "hashes.json"
+ ],
+ "validation_errors": [],
+ "overall_PASS": true,
+ "status": "EP-14 COMPLETED",
+ "bundle_details": {
+  "manifest": {
+   "bundle_id": "dss-ep14-demo-20261004",
+   "schema_version": 1,
+   "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+   "component_ids": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "phoneme_ids": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "corpus_ids": [
+    "opencpop",
+    "opensinger",
+    "avid"
+   ],
+   "declared_files": []
+  },
+  "identity": {
+   "schema_version": 1,
+   "phonemes": [
+    "a"
+   ],
+   "has_identity_metric": false
+  },
+  "geometry": {
+   "schema_version": 1,
+   "phonemes": [
+    "a"
+   ],
+   "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg"
+  },
+  "acoustic_reference": {
+   "schema_version": 1,
+   "references": [
+    "a"
+   ]
+  },
+  "measurement_provenance": {
+   "count": 1,
+   "corpora": [
+    "opencpop"
+   ]
+  },
+  "inversion_provenance": {
+   "count": 1,
+   "phonemes": [
+    "a"
+   ]
+  },
+  "solver_provenance": {
+   "count": 2,
+   "solvers": [
+    "FD",
+    "KL"
+   ]
+  },
+  "validation": {
+   "count": 1,
+   "phonemes": [
+    "a"
+   ],
+   "ep_gates_sample": {
+    "EP-G01_positivity": true,
+    "EP-G02_smoothness": true,
+    "EP-G03_passivity": true,
+    "EP-G04_tube_validity": true,
+    "EP-G05_F1F2F3": true,
+    "EP-G06_BW_Q": true,
+    "EP-G07_Hf": true,
+    "EP-G08_FD_WG_agreement": true,
+    "EP-G09_cross_vowel": true,
+    "EP-G10_reproducibility": true
+   }
+  },
+  "hashes": {
+   "schema_version": 1,
+   "file_count": 8,
+   "bundle_sha256": "60b48128ab5f0e2f..."
+  }
+ },
+ "traceability_chain": {
+  "component_id": "a",
+  "corpus": "opencpop",
+  "measurement_tool": "LPC-parselmouth-v4",
+  "inversion_solver": "GeometryInversionEngine.v1",
+  "geometry_candidate": "a_cand_001",
+  "acoustic_solver": "FD",
+  "renderer": "kl44",
+  "validation_result": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G08_FD_WG_agreement": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true
+  }
+ }
+}

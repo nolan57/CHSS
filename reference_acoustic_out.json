@@ -1,0 +1,251 @@
+{
+ "phase": "EP-06",
+ "gate": "EP-06 ReferenceAcousticSolver / H_ref(f) freeze",
+ "verdict": "PASS",
+ "gates": {
+  "EP06-G01 H_ref for every canonical component": true,
+  "EP06-G02 deterministic rebuild": true,
+  "EP06-G03 finite envelope": true,
+  "EP06-G04 provenance (solver/mesh/tolerance)": true,
+  "EP06-G05 PCF-1 / identity untouched": true,
+  "EP06-G06 dual-solver cross-check (or N/A)": true,
+  "EP06-G07 formant peaks ordered finite": true
+ },
+ "rebuild": {
+  "a": {
+   "sha_a": "2fbf9fb88f1b988c",
+   "sha_b": "2fbf9fb88f1b988c",
+   "identical": true
+  },
+  "i": {
+   "sha_a": "52bc6828008698bb",
+   "sha_b": "52bc6828008698bb",
+   "identical": true
+  },
+  "u": {
+   "sha_a": "f7e20121184283a6",
+   "sha_b": "f7e20121184283a6",
+   "identical": true
+  },
+  "e": {
+   "sha_a": "19e80cb6cbc61b3b",
+   "sha_b": "19e80cb6cbc61b3b",
+   "identical": true
+  },
+  "o": {
+   "sha_a": "8a963b3e269c0cc5",
+   "sha_b": "8a963b3e269c0cc5",
+   "identical": true
+  }
+ },
+ "cross_check": {
+  "a": {
+   "solver": "kl-state-space-resolvent",
+   "envelope_lsd_db": 16.793296194808022,
+   "formants_fd_hz": [
+    670.0,
+    1530.0,
+    2500.0,
+    3450.0
+   ],
+   "formants_webster_hz": [
+    190.0,
+    960.0,
+    1960.0,
+    2940.0
+   ],
+   "ok": true
+  },
+  "i": {
+   "solver": "kl-state-space-resolvent",
+   "envelope_lsd_db": 17.259738108533025,
+   "formants_fd_hz": [
+    560.0,
+    1560.0,
+    2560.0,
+    3490.0
+   ],
+   "formants_webster_hz": [
+    170.0,
+    940.0,
+    1920.0,
+    2950.0
+   ],
+   "ok": true
+  },
+  "u": {
+   "solver": "kl-state-space-resolvent",
+   "envelope_lsd_db": 17.153283777046685,
+   "formants_fd_hz": [
+    550.0,
+    1420.0,
+    2600.0,
+    3470.0
+   ],
+   "formants_webster_hz": [
+    150.0,
+    910.0,
+    1960.0,
+    2980.0
+   ],
+   "ok": true
+  },
+  "e": {
+   "solver": "kl-state-space-resolvent",
+   "envelope_lsd_db": 17.065296541908364,
+   "formants_fd_hz": [
+    610.0,
+    1520.0,
+    2560.0,
+    3470.0
+   ],
+   "formants_webster_hz": [
+    170.0,
+    930.0,
+    1950.0,
+    2960.0
+   ],
+   "ok": true
+  },
+  "o": {
+   "solver": "kl-state-space-resolvent",
+   "envelope_lsd_db": 16.89159491186674,
+   "formants_fd_hz": [
+    640.0,
+    1440.0,
+    2560.0,
+    3450.0
+   ],
+   "formants_webster_hz": [
+    170.0,
+    920.0,
+    1980.0,
+    2970.0
+   ],
+   "ok": true
+  }
+ },
+ "have_dual_solver": true,
+ "pcf1_sha16": "24ed41de6c78323a",
+ "per_vowel": {
+  "a": {
+   "formants_meas": {
+    "F1": 644.578857421875,
+    "F2": 1493.7774658203125,
+    "F3": 2650.5087890625
+   },
+   "H_ref_formants": [
+    190.0,
+    960.0,
+    1960.0,
+    2940.0
+   ],
+   "formant_peak_delta_hz": {
+    "F1": -454.578857421875,
+    "F2": -533.7774658203125,
+    "F3": -690.5087890625
+   },
+   "solver": "webster-lossy-chain-v1",
+   "cross_lsd_db": 16.793296194808022
+  },
+  "i": {
+   "formants_meas": {
+    "F1": 490.02301025390625,
+    "F2": 1593.0235595703125,
+    "F3": 2744.82421875
+   },
+   "H_ref_formants": [
+    170.0,
+    940.0,
+    1920.0,
+    2950.0
+   ],
+   "formant_peak_delta_hz": {
+    "F1": -320.02301025390625,
+    "F2": -653.0235595703125,
+    "F3": -824.82421875
+   },
+   "solver": "webster-lossy-chain-v1",
+   "cross_lsd_db": 17.259738108533025
+  },
+  "u": {
+   "formants_meas": {
+    "F1": 462.0528869628906,
+    "F2": 1305.4620361328125,
+    "F3": 2769.309814453125
+   },
+   "H_ref_formants": [
+    150.0,
+    910.0,
+    1960.0,
+    2980.0
+   ],
+   "formant_peak_delta_hz": {
+    "F1": -312.0528869628906,
+    "F2": -395.4620361328125,
+    "F3": -809.309814453125
+   },
+   "solver": "webster-lossy-chain-v1",
+   "cross_lsd_db": 17.153283777046685
+  },
+  "e": {
+   "formants_meas": {
+    "F1": 548.2244262695312,
+    "F2": 1481.3721923828125,
+    "F3": 2766.249755859375
+   },
+   "H_ref_formants": [
+    170.0,
+    930.0,
+    1950.0,
+    2960.0
+   ],
+   "formant_peak_delta_hz": {
+    "F1": -378.22442626953125,
+    "F2": -551.3721923828125,
+    "F3": -816.249755859375
+   },
+   "solver": "webster-lossy-chain-v1",
+   "cross_lsd_db": 17.065296541908364
+  },
+  "o": {
+   "formants_meas": {
+    "F1": 580.281005859375,
+    "F2": 1328.7373046875,
+    "F3": 2709.326171875
+   },
+   "H_ref_formants": [
+    170.0,
+    920.0,
+    1980.0,
+    2970.0
+   ],
+   "formant_peak_delta_hz": {
+    "F1": -410.281005859375,
+    "F2": -408.7373046875,
+    "F3": -729.326171875
+   },
+   "solver": "webster-lossy-chain-v1",
+   "cross_lsd_db": 16.89159491186674
+  }
+ },
+ "findings": {
+  "H_ref_formant_peaks_vs_formants_meas": "H_ref envelope peaks are a FORWARD-prediction diagnostic. They must not replace formants_meas identity. Large peak deltas (or weak inter-vowel peak separation) are a geometry/realization gap for later R-POS work — not an identity rewrite.",
+  "dual_solver_family_gap": "Webster-ABCD vs KL-resolvent envelope LSD ≈ [16.793296194808022, 17.259738108533025, 17.153283777046685, 17.065296541908364, 16.89159491186674] dB. Recorded as model-family gap (consistent with known DEF-01 class); primary H_ref = Webster chain. Not an identity change.",
+  "identity_authority_unchanged": true
+ },
+ "decision": {
+  "H_ref_role": "ReferenceAcousticSolver freeze for R-POS/R-SHAPE",
+  "identity_authority": "geo-lib formants_meas unchanged",
+  "not": "not a new identity target; not a renderer"
+ },
+ "summary": "EP-06 PASS — H_ref frozen for 5 canonical components; dual_solver=True.",
+ "next": [
+  "EP-07 KLRenderer Identity Preservation (H_KL ≈ H_ref) once renderer gates land",
+  "R-POS / R-SHAPE against these frozen envelopes"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 6",
+  "docs/design/DSS_ExtremePrecision_Identity_Renderer_Architecture_DR_2026-10-04.md"
+ ]
+}

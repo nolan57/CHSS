@@ -1,0 +1,57 @@
+{
+ "references": {
+  "a": {
+   "phoneme_id": "a",
+   "geometry_candidate_id": "a_cand_001",
+   "solver": "FD",
+   "freq_hz": [
+    0.0,
+    100.0,
+    200.0,
+    500.0,
+    1000.0,
+    2000.0,
+    4000.0,
+    8000.0
+   ],
+   "H_real": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "H_imag": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_hz": 645.0,
+   "f2_hz": 1494.0,
+   "f3_hz": 2651.0,
+   "bw1_hz": 80.0,
+   "bw2_hz": 120.0,
+   "bw3_hz": 180.0,
+   "solver_version": "FD-solver.v1",
+   "mesh_params": {
+    "N_seg": 44,
+    "dx": 0.001,
+    "dt": 1e-06
+   },
+   "numerical_tolerance": {
+    "rel": 1e-06,
+    "abs": 1e-09
+   },
+   "reference_sha16": "fedcba9876543210"
+  }
+ },
+ "schema_version": 1
+}

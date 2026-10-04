@@ -1,0 +1,816 @@
+{
+ "phase": "EP-11",
+ "gate": "EP-11 Identity Conservation (P → … → Sentence)",
+ "verdict": "PASS",
+ "gates": {
+  "EP-11-1 authority conservation (identity never rewritten)": true,
+  "EP-11-2 KL-family observation within d_id bar": true,
+  "EP-11-3 composition endpoints within d_id bar": true,
+  "EP-11-4 full chain recorded P→…→Sentence": true,
+  "EP-11-5 Webster cross-family recorded (not identity bar)": true,
+  "EP-11-G01 PCF-1 unchanged": true,
+  "EP-11-G02 d_id interface used (not byte equality)": true
+ },
+ "bars": {
+  "authority": "bit-exact formants_meas",
+  "d_id_observation_max": 0.8,
+  "d_id_composition_max": 0.35,
+  "d_id_scales_hz": [
+   200.0,
+   300.0,
+   400.0
+  ],
+  "note": "identity distance, not byte equality of waveforms"
+ },
+ "per_vowel": {
+  "a": {
+   "registered": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "geometry_sha16": "2fe4d7ae11e10e33",
+   "stages": [
+    {
+     "stage": "P_registered",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Geometry_carrier",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_webster",
+     "kind": "cross_family",
+     "observed_F1F2F3": [
+      190.0,
+      960.0,
+      1960.0
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 1.350484083477447,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_KL",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      670.0,
+      1530.0,
+      2500.0
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.14572346408179693,
+     "ok": true
+    },
+    {
+     "stage": "H_wg_live",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      670.0,
+      1530.0,
+      2500.0
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.14572346408179693,
+     "ok": true
+    },
+    {
+     "stage": "Source_F0",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Syllable_CVC_nucleus",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Word_CV_end",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Sentence_last_V",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "registered_F1F2F3": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "d_id": 0.0,
+     "ok": true
+    }
+   ],
+   "d_id_final_vs_initial": 0.0,
+   "final_ok": true
+  },
+  "i": {
+   "registered": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "geometry_sha16": "5078e16466f2df80",
+   "stages": [
+    {
+     "stage": "P_registered",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Geometry_carrier",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_webster",
+     "kind": "cross_family",
+     "observed_F1F2F3": [
+      170.0,
+      940.0,
+      1920.0
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 1.3642834871087268,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_KL",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      560.0,
+      1560.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.21552884209345707,
+     "ok": true
+    },
+    {
+     "stage": "H_wg_live",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      560.0,
+      1560.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.21552884209345707,
+     "ok": true
+    },
+    {
+     "stage": "Source_F0",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Syllable_CVC_nucleus",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Word_CV_end",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Sentence_last_V",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "registered_F1F2F3": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    }
+   ],
+   "d_id_final_vs_initial": 0.0,
+   "final_ok": true
+  },
+  "u": {
+   "registered": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "geometry_sha16": "8ac2c212df200d84",
+   "stages": [
+    {
+     "stage": "P_registered",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Geometry_carrier",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_webster",
+     "kind": "cross_family",
+     "observed_F1F2F3": [
+      150.0,
+      910.0,
+      1960.0
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 1.1461879232617995,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_KL",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      550.0,
+      1420.0,
+      2600.0
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.29078192674965914,
+     "ok": true
+    },
+    {
+     "stage": "H_wg_live",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      550.0,
+      1420.0,
+      2600.0
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.29078192674965914,
+     "ok": true
+    },
+    {
+     "stage": "Source_F0",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Syllable_CVC_nucleus",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Word_CV_end",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Sentence_last_V",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "registered_F1F2F3": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "d_id": 0.0,
+     "ok": true
+    }
+   ],
+   "d_id_final_vs_initial": 0.0,
+   "final_ok": true
+  },
+  "e": {
+   "registered": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "geometry_sha16": "e25371903e9b96a2",
+   "stages": [
+    {
+     "stage": "P_registered",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Geometry_carrier",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_webster",
+     "kind": "cross_family",
+     "observed_F1F2F3": [
+      170.0,
+      930.0,
+      1950.0
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 1.3484436147088215,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_KL",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      610.0,
+      1520.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.2226770265670752,
+     "ok": true
+    },
+    {
+     "stage": "H_wg_live",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      610.0,
+      1520.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.2226770265670752,
+     "ok": true
+    },
+    {
+     "stage": "Source_F0",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Syllable_CVC_nucleus",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Word_CV_end",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Sentence_last_V",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "registered_F1F2F3": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "d_id": 0.0,
+     "ok": true
+    }
+   ],
+   "d_id_final_vs_initial": 0.0,
+   "final_ok": true
+  },
+  "o": {
+   "registered": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "geometry_sha16": "e1667b38ded081ae",
+   "stages": [
+    {
+     "stage": "P_registered",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Geometry_carrier",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_webster",
+     "kind": "cross_family",
+     "observed_F1F2F3": [
+      170.0,
+      930.0,
+      1980.0
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 1.216661038158761,
+     "ok": true
+    },
+    {
+     "stage": "H_ref_KL",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      640.0,
+      1440.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.24347723077868627,
+     "ok": true
+    },
+    {
+     "stage": "H_wg_live",
+     "kind": "observation",
+     "observed_F1F2F3": [
+      640.0,
+      1440.0,
+      2560.0
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.24347723077868627,
+     "ok": true
+    },
+    {
+     "stage": "Source_F0",
+     "kind": "authority",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Syllable_CVC_nucleus",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Word_CV_end",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    },
+    {
+     "stage": "Sentence_last_V",
+     "kind": "composition",
+     "observed_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "registered_F1F2F3": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "d_id": 0.0,
+     "ok": true
+    }
+   ],
+   "d_id_final_vs_initial": 0.0,
+   "final_ok": true
+  }
+ },
+ "summary": "EP-11 PASS — a:d_final=0.0, i:d_final=0.0, u:d_final=0.0, e:d_final=0.0, o:d_final=0.0",
+ "next": [
+  "EP-12 Runtime contract (READ-only identity; EXECUTE realization)",
+  "EP-13 C++ alignment after Python schema freeze"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 11",
+  "identity_factory.identity_set.d_id"
+ ]
+}

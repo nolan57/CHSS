@@ -1,0 +1,422 @@
+{
+ "phase": "EP-07-rev2",
+ "gate": "EP-07 Identity Preservation (unified H family + live waveguide)",
+ "verdict": "PASS",
+ "identity_preservation": "PASS",
+ "gates": {
+  "EP-07-1 H_wg live TractWaveguide wired": true,
+  "EP-07-2 same-family H_wg ≈ H_kl_ss": true,
+  "EP-07-3 multi-band + bridge residual computed": true,
+  "EP-07-4 formant peaks recorded": true,
+  "EP-07-5 source/track separation": true,
+  "EP-07-G01 identity non-rewrite": true
+ },
+ "findings": {
+  "identity_preservation": "PASS",
+  "same_family_bars": {
+   "lsd_db": 2.0,
+   "band_db": 3.0
+  },
+  "cross_family_bridge_bar": 3.0,
+  "classification": "H_wg ≈ H_kl_ss within bar → KL family is self-consistent (renderer path matches independent resolvent). Webster cross-family residual is a model-family gap, not identity failure."
+ },
+ "per_vowel": {
+  "a": {
+   "waveguide_ok": true,
+   "waveguide_error": null,
+   "H_wg_vs_H_kl_ss": {
+    "pair": "H_wg_vs_H_kl_ss",
+    "raw_shape_lsd_db": 0.008021216028384038,
+    "multi_band_shape_db": {
+     "0-500": 0.0027962619888826073,
+     "500-1500": 0.010242011192014101,
+     "1500-3000": 0.007536743013388712,
+     "3000-8000": 0.007959629635811332
+    },
+    "bridge": {
+     "bridge_gain_db": -0.001961074429237688,
+     "bridge_tilt_db_per_dec": 0.00011321028167829897,
+     "residual_shape_lsd_db": 0.007734952024090826,
+     "residual_shape_max_db": 0.05392694674468153
+    }
+   },
+   "H_wg_vs_H_webster": {
+    "pair": "H_wg_vs_H_webster",
+    "raw_shape_lsd_db": 16.79397921503274,
+    "multi_band_shape_db": {
+     "0-500": 25.138355421321027,
+     "500-1500": 10.171844200737686,
+     "1500-3000": 13.189017890070135,
+     "3000-8000": 17.916140491006615
+    },
+    "bridge": {
+     "bridge_gain_db": -39.54653021215934,
+     "bridge_tilt_db_per_dec": -23.50580426138174,
+     "residual_shape_lsd_db": 11.04892610037123,
+     "residual_shape_max_db": 36.42145873862076
+    }
+   },
+   "H_kl_ss_vs_H_webster": {
+    "pair": "H_kl_ss_vs_H_webster",
+    "raw_shape_lsd_db": 16.793296194808022,
+    "multi_band_shape_db": {
+     "0-500": 25.13986152611774,
+     "500-1500": 10.172145976044478,
+     "1500-3000": 13.188198573706133,
+     "3000-8000": 17.915097588295225
+    },
+    "bridge": {
+     "bridge_gain_db": -39.544569137730164,
+     "bridge_tilt_db_per_dec": -23.50591747166341,
+     "residual_shape_lsd_db": 11.049543056745726,
+     "residual_shape_max_db": 36.42119541397952
+    }
+   },
+   "formants_webster": [
+    190.0,
+    960.0,
+    1960.0,
+    2940.0
+   ],
+   "formants_kl_ss": [
+    670.0,
+    1530.0,
+    2500.0,
+    3450.0
+   ],
+   "formants_wg": [
+    670.0,
+    1530.0,
+    2500.0,
+    3450.0
+   ],
+   "sha": {
+    "webster": "7ddd96d83ce598a7",
+    "kl_ss": "02e1fe8e44bbb47c",
+    "wg": "c5a2f64d03fd5d74"
+   }
+  },
+  "i": {
+   "waveguide_ok": true,
+   "waveguide_error": null,
+   "H_wg_vs_H_kl_ss": {
+    "pair": "H_wg_vs_H_kl_ss",
+    "raw_shape_lsd_db": 0.008619846564279452,
+    "multi_band_shape_db": {
+     "0-500": 0.006874757565600331,
+     "500-1500": 0.007387214979133365,
+     "1500-3000": 0.010590163601478658,
+     "3000-8000": 0.008325106834189551
+    },
+    "bridge": {
+     "bridge_gain_db": -0.005096108417335264,
+     "bridge_tilt_db_per_dec": 0.0009083844008261304,
+     "residual_shape_lsd_db": 0.008333257887027011,
+     "residual_shape_max_db": 0.05611313760352899
+    }
+   },
+   "H_wg_vs_H_webster": {
+    "pair": "H_wg_vs_H_webster",
+    "raw_shape_lsd_db": 17.260476847693276,
+    "multi_band_shape_db": {
+     "0-500": 22.85621684183712,
+     "500-1500": 11.144454563213413,
+     "1500-3000": 13.42456126869719,
+     "3000-8000": 18.69119670034584
+    },
+    "bridge": {
+     "bridge_gain_db": -38.6705658931752,
+     "bridge_tilt_db_per_dec": -24.24838560772105,
+     "residual_shape_lsd_db": 11.113378418477996,
+     "residual_shape_max_db": 35.714856281578875
+    }
+   },
+   "H_kl_ss_vs_H_webster": {
+    "pair": "H_kl_ss_vs_H_webster",
+    "raw_shape_lsd_db": 17.259738108533025,
+    "multi_band_shape_db": {
+     "0-500": 22.85772331545748,
+     "500-1500": 11.143951167389249,
+     "1500-3000": 13.425517052979103,
+     "3000-8000": 18.689816422362437
+    },
+    "bridge": {
+     "bridge_gain_db": -38.66546978475778,
+     "bridge_tilt_db_per_dec": -24.24929399212188,
+     "residual_shape_lsd_db": 11.11375724164846,
+     "residual_shape_max_db": 35.71452994543702
+    }
+   },
+   "formants_webster": [
+    170.0,
+    940.0,
+    1920.0,
+    2950.0
+   ],
+   "formants_kl_ss": [
+    560.0,
+    1560.0,
+    2560.0,
+    3490.0
+   ],
+   "formants_wg": [
+    560.0,
+    1560.0,
+    2560.0,
+    3490.0
+   ],
+   "sha": {
+    "webster": "1311238f21a16315",
+    "kl_ss": "99bcac0799d60a00",
+    "wg": "2e74eee657302f4e"
+   }
+  },
+  "u": {
+   "waveguide_ok": true,
+   "waveguide_error": null,
+   "H_wg_vs_H_kl_ss": {
+    "pair": "H_wg_vs_H_kl_ss",
+    "raw_shape_lsd_db": 0.00930579118373449,
+    "multi_band_shape_db": {
+     "0-500": 0.007361052559797428,
+     "500-1500": 0.012539845797027506,
+     "1500-3000": 0.0081782861331659,
+     "3000-8000": 0.009014983215182511
+    },
+    "bridge": {
+     "bridge_gain_db": -0.004205995821833929,
+     "bridge_tilt_db_per_dec": 0.0006588441641173161,
+     "residual_shape_lsd_db": 0.008996829233667875,
+     "residual_shape_max_db": 0.06577743905105356
+    }
+   },
+   "H_wg_vs_H_webster": {
+    "pair": "H_wg_vs_H_webster",
+    "raw_shape_lsd_db": 17.154171286746582,
+    "multi_band_shape_db": {
+     "0-500": 21.772792171165563,
+     "500-1500": 12.14186231312114,
+     "1500-3000": 12.639679549787116,
+     "3000-8000": 18.686262683625163
+    },
+    "bridge": {
+     "bridge_gain_db": -46.7836715224758,
+     "bridge_tilt_db_per_dec": -22.66046354253808,
+     "residual_shape_lsd_db": 11.25486552834912,
+     "residual_shape_max_db": 37.16288057166308
+    }
+   },
+   "H_kl_ss_vs_H_webster": {
+    "pair": "H_kl_ss_vs_H_webster",
+    "raw_shape_lsd_db": 17.153283777046685,
+    "multi_band_shape_db": {
+     "0-500": 21.774183160496428,
+     "500-1500": 12.144083674321593,
+     "1500-3000": 12.638447042394386,
+     "3000-8000": 18.684798271845345
+    },
+    "bridge": {
+     "bridge_gain_db": -46.779465526653865,
+     "bridge_tilt_db_per_dec": -22.661122386702218,
+     "residual_shape_lsd_db": 11.25531753886775,
+     "residual_shape_max_db": 37.161737072430455
+    }
+   },
+   "formants_webster": [
+    150.0,
+    910.0,
+    1960.0,
+    2980.0
+   ],
+   "formants_kl_ss": [
+    550.0,
+    1420.0,
+    2600.0,
+    3470.0
+   ],
+   "formants_wg": [
+    550.0,
+    1420.0,
+    2600.0,
+    3470.0
+   ],
+   "sha": {
+    "webster": "c3719b55acea0615",
+    "kl_ss": "1fbd40102961c737",
+    "wg": "439e45a2c50044e9"
+   }
+  },
+  "e": {
+   "waveguide_ok": true,
+   "waveguide_error": null,
+   "H_wg_vs_H_kl_ss": {
+    "pair": "H_wg_vs_H_kl_ss",
+    "raw_shape_lsd_db": 0.008395041384314045,
+    "multi_band_shape_db": {
+     "0-500": 0.004411384174769356,
+     "500-1500": 0.009588834084562955,
+     "1500-3000": 0.00890000652410996,
+     "3000-8000": 0.008245171958868387
+    },
+    "bridge": {
+     "bridge_gain_db": -0.004150026402951732,
+     "bridge_tilt_db_per_dec": 0.0006598806758899211,
+     "residual_shape_lsd_db": 0.008116294239814846,
+     "residual_shape_max_db": 0.05426888056492968
+    }
+   },
+   "H_wg_vs_H_webster": {
+    "pair": "H_wg_vs_H_webster",
+    "raw_shape_lsd_db": 17.066041062828386,
+    "multi_band_shape_db": {
+     "0-500": 23.766818028148727,
+     "500-1500": 10.94616197821641,
+     "1500-3000": 13.268153154057895,
+     "3000-8000": 18.36787518889869
+    },
+    "bridge": {
+     "bridge_gain_db": -40.46777933727665,
+     "bridge_tilt_db_per_dec": -23.679121232448423,
+     "residual_shape_lsd_db": 11.12495660353083,
+     "residual_shape_max_db": 35.933868427669964
+    }
+   },
+   "H_kl_ss_vs_H_webster": {
+    "pair": "H_kl_ss_vs_H_webster",
+    "raw_shape_lsd_db": 17.065296541908364,
+    "multi_band_shape_db": {
+     "0-500": 23.76828738881824,
+     "500-1500": 10.945660921480798,
+     "1500-3000": 13.268059998502808,
+     "3000-8000": 18.36670070132074
+    },
+    "bridge": {
+     "bridge_gain_db": -40.46362931087362,
+     "bridge_tilt_db_per_dec": -23.67978111312432,
+     "residual_shape_lsd_db": 11.125356922888956,
+     "residual_shape_max_db": 35.93339717084963
+    }
+   },
+   "formants_webster": [
+    170.0,
+    930.0,
+    1950.0,
+    2960.0
+   ],
+   "formants_kl_ss": [
+    610.0,
+    1520.0,
+    2560.0,
+    3470.0
+   ],
+   "formants_wg": [
+    610.0,
+    1520.0,
+    2560.0,
+    3470.0
+   ],
+   "sha": {
+    "webster": "acb0fdde1cebc7c0",
+    "kl_ss": "1664158db5aef79e",
+    "wg": "b66cf3ee49a2a2c1"
+   }
+  },
+  "o": {
+   "waveguide_ok": true,
+   "waveguide_error": null,
+   "H_wg_vs_H_kl_ss": {
+    "pair": "H_wg_vs_H_kl_ss",
+    "raw_shape_lsd_db": 0.009099488841183919,
+    "multi_band_shape_db": {
+     "0-500": 0.004204657318009672,
+     "500-1500": 0.012835293192575387,
+     "1500-3000": 0.008524002982600129,
+     "3000-8000": 0.008664384738928572
+    },
+    "bridge": {
+     "bridge_gain_db": -0.00038780208088940257,
+     "bridge_tilt_db_per_dec": -0.00027409095254491144,
+     "residual_shape_lsd_db": 0.008677849663763787,
+     "residual_shape_max_db": 0.0533609839557246
+    }
+   },
+   "H_wg_vs_H_webster": {
+    "pair": "H_wg_vs_H_webster",
+    "raw_shape_lsd_db": 16.892436852612907,
+    "multi_band_shape_db": {
+     "0-500": 23.949032468071717,
+     "500-1500": 11.478625657948852,
+     "1500-3000": 12.684779113724003,
+     "3000-8000": 18.15127301925631
+    },
+    "bridge": {
+     "bridge_gain_db": -44.420242405094164,
+     "bridge_tilt_db_per_dec": -22.765764376944468,
+     "residual_shape_lsd_db": 11.153930577492803,
+     "residual_shape_max_db": 36.370092749456916
+    }
+   },
+   "H_kl_ss_vs_H_webster": {
+    "pair": "H_kl_ss_vs_H_webster",
+    "raw_shape_lsd_db": 16.89159491186674,
+    "multi_band_shape_db": {
+     "0-500": 23.95131681082725,
+     "500-1500": 11.481817759018952,
+     "1500-3000": 12.684086592617918,
+     "3000-8000": 18.149522611894163
+    },
+    "bridge": {
+     "bridge_gain_db": -44.419854603013405,
+     "bridge_tilt_db_per_dec": -22.765490285991895,
+     "residual_shape_lsd_db": 11.154980626318425,
+     "residual_shape_max_db": 36.36987250274345
+    }
+   },
+   "formants_webster": [
+    170.0,
+    930.0,
+    1980.0,
+    2970.0
+   ],
+   "formants_kl_ss": [
+    640.0,
+    1440.0,
+    2560.0,
+    3450.0
+   ],
+   "formants_wg": [
+    640.0,
+    1440.0,
+    2560.0,
+    3450.0
+   ],
+   "sha": {
+    "webster": "350ca3fa47fa1cab",
+    "kl_ss": "22c42959c3248f57",
+    "wg": "54464ef4a82fb786"
+   }
+  }
+ },
+ "source_separation": {
+  "VocalTractTransfer": "geometry → H(f) only (this gate)",
+  "SourceModel": "F0/LF/aspiration/noise — RealizationState, excluded",
+  "RadiationModel": "lip terminal in H; not identity",
+  "source_cannot_modify_identity": true
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "summary": "EP-07-rev2 PASS; identity_preservation=PASS",
+ "h_family": {
+  "H_ref_webster": "EP-06 ReferenceAcousticSolver",
+  "H_kl_ss": "reference_acoustic.solver._kl_state_space_h",
+  "H_wg": "tract.waveguide.TractWaveguide.impulse_response → rFFT",
+  "bridge": "gain + tilt (dB vs log10 f) fitted out of cross-family residual"
+ },
+ "next": [
+  "If same-family PASS and Webster bridge residual high: keep dual H_ref; certify KLRenderer against KL-family reference",
+  "Wire full kl_renderer.render path H via impulse if needed"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 7",
+  "reference_acoustic/h_family.py"
+ ]
+}

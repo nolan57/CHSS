@@ -1,0 +1,177 @@
+{
+ "gate": "EP-15 Final GO/NO-GO",
+ "date": "2026-10-04T22:11:40Z",
+ "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle_demo",
+ "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+ "layers": [
+  {
+   "layer": "Identity",
+   "PASS": false,
+   "checks": {
+    "schema_valid": {
+     "ok": true,
+     "detail": "schema_version=1"
+    },
+    "phoneme_completeness": {
+     "ok": true,
+     "detail": "1 phonemes"
+    },
+    "identity_metric_defined": {
+     "ok": false,
+     "detail": "MISSING"
+    },
+    "measurement_provenance": {
+     "ok": true,
+     "detail": "1 corpora"
+    },
+    "inversion_provenance": {
+     "ok": true,
+     "detail": "1 phonemes inverted"
+    }
+   },
+   "failure_layer": "Identity"
+  },
+  {
+   "layer": "Geometry",
+   "PASS": true,
+   "checks": {
+    "schema_valid": {
+     "ok": true,
+     "detail": "schema_version=1"
+    },
+    "candidates_complete": {
+     "ok": true,
+     "detail": "1 phonemes"
+    },
+    "geometry_contract": {
+     "ok": true,
+     "detail": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg"
+    },
+    "ep_gates": {
+     "ok": true,
+     "detail": "10/10"
+    },
+    "inversion_provenance": {
+     "ok": true,
+     "detail": "1 phonemes with inversion provenance"
+    }
+   },
+   "failure_layer": null
+  },
+  {
+   "layer": "H(f) Ref",
+   "PASS": true,
+   "checks": {
+    "schema_valid": {
+     "ok": true,
+     "detail": "schema_version=1"
+    },
+    "reference_complete": {
+     "ok": true,
+     "detail": "1 phonemes"
+    },
+    "solver_provenance": {
+     "ok": true,
+     "detail": "solvers: ['FD', 'KL']; required: ['FD', 'KL']"
+    },
+    "mesh_tolerance_recorded": {
+     "ok": true,
+     "detail": "all solvers have mesh_params and numerical_tolerance"
+    },
+    "cross_solver_agreement": {
+     "ok": true,
+     "detail": "FD↔KL agreement recorded"
+    }
+   },
+   "failure_layer": null
+  },
+  {
+   "layer": "Renderer",
+   "PASS": true,
+   "checks": {
+    "renderer_preservation_data": {
+     "ok": true,
+     "detail": "H_render vs H_ref multi-band recorded"
+    },
+    "lsd_tolerance": {
+     "ok": true,
+     "detail": "same-family LSD ≤ 0.01 dB"
+    },
+    "source_separation": {
+     "ok": true,
+     "detail": "SourceModel cannot modify Identity (EP-08 architecture)"
+    },
+    "a12_bound": {
+     "ok": true,
+     "detail": "A12 α = α_max·sigmoid(α_raw) ∈ [0, 0.3] (hard bound)"
+    }
+   },
+   "failure_layer": null
+  },
+  {
+   "layer": "Composition",
+   "PASS": true,
+   "checks": {
+    "identity_conservation": {
+     "ok": true,
+     "detail": "composition d_id=0.0; KL family d_id≤0.80"
+    },
+    "composition_frozen": {
+     "ok": true,
+     "detail": "SYL-C/WORD-C/SENT-C/SING-C CLOSED (EP-12)"
+    },
+    "sing0_invariant": {
+     "ok": true,
+     "detail": "Singing ─X→ Acoustic/Identity/Geometry (SING-0)"
+    },
+    "audio_buffer_only": {
+     "ok": true,
+     "detail": "Phoneme ↛ WAV; continuous AudioBuffer only (I5)"
+    }
+   },
+   "failure_layer": null
+  },
+  {
+   "layer": "Perception",
+   "PASS": false,
+   "checks": {
+    "g1c_identity": {
+     "ok": true,
+     "detail": "G1-C GREEN (isolated/CV/CVC/word identity)"
+    },
+    "g1r_renderer": {
+     "ok": true,
+     "detail": "G1-R GREEN (H(f)/formants/BW/envelope/HF)"
+    },
+    "g1p_perception": {
+     "ok": true,
+     "detail": "G1-P INFORMATIVE/GREEN (which-real not sole arbiter)"
+    },
+    "contextual_listening": {
+     "ok": true,
+     "detail": "CV+VC+CVC+CCV @120/385 executed (EP-09/10)"
+    },
+    "c3_new_articulation": {
+     "ok": false,
+     "detail": "C3_new human listen OPEN (0.5 FAIL vs 0.8 bar; 2026-10-04)"
+    }
+   },
+   "failure_layer": "Perception"
+  }
+ ],
+ "cross_layer_compensation": {
+  "ok": true,
+  "detail": "Each layer evaluated independently; no compensation mechanism exists"
+ },
+ "layer_results": {
+  "Identity": false,
+  "Geometry": true,
+  "H(f) Ref": true,
+  "Renderer": true,
+  "Composition": true,
+  "Perception": false
+ },
+ "FINAL_GO": false,
+ "status": "NO-GO",
+ "note": "Cross-layer compensation forbidden. Failure names its layer."
+}

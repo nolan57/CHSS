@@ -1,0 +1,3475 @@
+{
+ "phase": "EP-09",
+ "gate": "EP-09 TransitionModel v1 + CV coarticulation",
+ "verdict": "PASS",
+ "gates": {
+  "EP-09-1 CV suite @120 and @385": true,
+  "EP-09-2 VC implemented": true,
+  "EP-09-2 CVC implemented": true,
+  "EP-09-2 CCV implemented": true,
+  "EP-09-3 endpoint identity == formants_meas": true,
+  "EP-09-3 continuity (no formant cliff)": true,
+  "EP-09-G01 F0 does not change identity targets": true,
+  "EP-09-G02 PCF-1 / identity non-rewrite": true,
+  "EP-09-G03 TransitionModel deterministic": true
+ },
+ "model": "TransitionModel-v1-smoothstep",
+ "bars": {
+  "endpoint_match_hz": 1.0,
+  "max_frame_jump_hz": 80.0,
+  "note": "contextual identity gate — not isolated-vowel 5-AFC"
+ },
+ "suite": [
+  {
+   "label": "ba@120",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.148246415480116,
+     "F2": 20.313577859765246,
+     "F3": 18.02186667243859
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0494cba8fb79d132"
+  },
+  {
+   "label": "ab@120",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     644.578857421875,
+     547.8920288085938
+    ],
+    "endpoint_F2": [
+     1493.7774658203125,
+     1643.155212402344
+    ],
+    "endpoint_F3": [
+     2650.5087890625,
+     2783.0342285156253
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.148246415480116,
+     "F2": 20.313577859765473,
+     "F3": 18.02186667243859
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "46bd3cfd54fe7ec8"
+  },
+  {
+   "label": "bab@120-onset",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 16.04815673828125,
+     "F2": 24.793837224178333,
+     "F3": 21.996677879051276
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "32aa29f1e980a5fd"
+  },
+  {
+   "label": "bab@120-offset",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     644.578857421875,
+     547.8920288085938
+    ],
+    "endpoint_F2": [
+     1493.7774658203125,
+     1643.155212402344
+    ],
+    "endpoint_F3": [
+     2650.5087890625,
+     2783.0342285156253
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.654358886718683,
+     "F2": 14.915644621672527,
+     "F3": 13.232910546875246
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0769e9d6dc59b257"
+  },
+  {
+   "label": "bda@120-cluster",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     580.1209716796875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1867.2218322753906
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2915.55966796875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.917032480239868,
+     "F2": 41.1372309923172,
+     "F3": 24.33084239959726
+    },
+    "geometry_endpoint_delta_l2": 0.000353929371485329,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      580.1209716796875,
+      1867.2218322753906,
+      2915.55966796875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "3ded42b655261915"
+  },
+  {
+   "label": "bda@120-nucleus",
+   "vowel": "a",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     580.1209716796875,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1867.2218322753906,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2915.55966796875,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.834064960479736,
+     "F2": 68.562051653862,
+     "F3": 48.66168479919452
+    },
+    "geometry_endpoint_delta_l2": 7.900000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      580.1209716796875,
+      1867.2218322753906,
+      2915.55966796875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "5b29baa6c17f93aa"
+  },
+  {
+   "label": "be@120",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.182789761996844,
+     "F2": 20.14488105344026,
+     "F3": 18.80883568033596
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "50415d541fff4429"
+  },
+  {
+   "label": "eb@120",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     548.2244262695312,
+     465.9907623291015
+    ],
+    "endpoint_F2": [
+     1481.3721923828125,
+     1629.509411621094
+    ],
+    "endpoint_F3": [
+     2766.249755859375,
+     2904.562243652344
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.182789761996844,
+     "F2": 20.14488105344026,
+     "F3": 18.808835680336415
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "1f63e42d6c9c6145"
+  },
+  {
+   "label": "beb@120-onset",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.649208966792798,
+     "F2": 24.587933508685865,
+     "F3": 22.95721676673429
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "fca55c010474edca"
+  },
+  {
+   "label": "beb@120-offset",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     548.2244262695312,
+     465.9907623291015
+    ],
+    "endpoint_F2": [
+     1481.3721923828125,
+     1629.509411621094
+    ],
+    "endpoint_F3": [
+     2766.249755859375,
+     2904.562243652344
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.211183629014727,
+     "F2": 14.79177566912631,
+     "F3": 13.810758040364362
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4a9627f259890d52"
+  },
+  {
+   "label": "bde@120-cluster",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     493.40198364257816
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1851.7152404785156
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     3042.8747314453126
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.03252891302111,
+     "F2": 40.79560139179239,
+     "F3": 25.393308305740447
+    },
+    "geometry_endpoint_delta_l2": 0.00027868620346188655,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      493.40198364257816,
+      1851.7152404785156,
+      3042.8747314453126
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "fc30ba6cc17c6204"
+  },
+  {
+   "label": "bde@120-nucleus",
+   "vowel": "e",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     493.40198364257816,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1851.7152404785156,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     3042.8747314453126,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 10.06505782604222,
+     "F2": 67.9926689863205,
+     "F3": 50.786616611480895
+    },
+    "geometry_endpoint_delta_l2": 6.500000000000001e-05,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      493.40198364257816,
+      1851.7152404785156,
+      3042.8747314453126
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "971c2e1c52c2cd17"
+  },
+  {
+   "label": "bi@120",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.995585821482791,
+     "F2": 21.663205430670587,
+     "F3": 18.663154905851115
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "c5885b90ae41655f"
+  },
+  {
+   "label": "ib@120",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     490.02301025390625,
+     416.5195587158203
+    ],
+    "endpoint_F2": [
+     1593.0235595703125,
+     1752.3259155273438
+    ],
+    "endpoint_F3": [
+     2744.82421875,
+     2882.0654296875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.995585821482791,
+     "F2": 21.663205430670814,
+     "F3": 18.663154905851115
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "ef4b4fff633ba721"
+  },
+  {
+   "label": "bib@120-onset",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 12.20016136640379,
+     "F2": 26.441131784363506,
+     "F3": 22.779405381944798
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "1bef7af42a4a1d69"
+  },
+  {
+   "label": "bib@120-offset",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     490.02301025390625,
+     416.5195587158203
+    ],
+    "endpoint_F2": [
+     1593.0235595703125,
+     1752.3259155273438
+    ],
+    "endpoint_F3": [
+     2744.82421875,
+     2882.0654296875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 7.339455753580694,
+     "F2": 15.906635246672522,
+     "F3": 13.703789062499709
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "2147547c784d683e"
+  },
+  {
+   "label": "bdi@120-cluster",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     441.0207092285156
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1991.2794494628906
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     3019.3066406250005
+    ],
+    "max_frame_jump_hz": {
+     "F1": 4.498258101940166,
+     "F2": 43.870375370979446,
+     "F3": 25.196628570557095
+    },
+    "geometry_endpoint_delta_l2": 0.00024199380157351142,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      441.0207092285156,
+      1991.2794494628906,
+      3019.3066406250005
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "78a75bd33a33f66f"
+  },
+  {
+   "label": "bdi@120-nucleus",
+   "vowel": "i",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     441.0207092285156,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1991.2794494628906,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     3019.3066406250005,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.996516203880333,
+     "F2": 73.11729228496552,
+     "F3": 50.393257141113736
+    },
+    "geometry_endpoint_delta_l2": 3.100000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      441.0207092285156,
+      1991.2794494628906,
+      3019.3066406250005
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4ca881133d4ddb3a"
+  },
+  {
+   "label": "bo@120",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.836686182631183,
+     "F2": 18.06923006374427,
+     "F3": 18.421789523266852
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "43c9d677b04e9480"
+  },
+  {
+   "label": "ob@120",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     580.281005859375,
+     493.2388549804687
+    ],
+    "endpoint_F2": [
+     1328.7373046875,
+     1461.6110351562502
+    ],
+    "endpoint_F3": [
+     2709.326171875,
+     2844.79248046875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.836686182631183,
+     "F2": 18.06923006374427,
+     "F3": 18.421789523266852
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "eddd8a9dfda92f67"
+  },
+  {
+   "label": "bob@120-onset",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 14.447325454523593,
+     "F2": 22.05448749892821,
+     "F3": 22.484805678797784
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "6d05c5d6bd82a213"
+  },
+  {
+   "label": "bob@120-offset",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     580.281005859375,
+     493.2388549804687
+    ],
+    "endpoint_F2": [
+     1328.7373046875,
+     1461.6110351562502
+    ],
+    "endpoint_F3": [
+     2709.326171875,
+     2844.79248046875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.691319954427058,
+     "F2": 13.267688049768367,
+     "F3": 13.526561776619928
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "025e5292260510a2"
+  },
+  {
+   "label": "bdo@120-cluster",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     522.2529052734375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1660.921630859375
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2980.2587890625005
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.326798295974754,
+     "F2": 36.592179679870696,
+     "F3": 24.87076759338379
+    },
+    "geometry_endpoint_delta_l2": 0.00028170374509402604,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      522.2529052734375,
+      1660.921630859375,
+      2980.2587890625005
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "429c192bf6f6fe96"
+  },
+  {
+   "label": "bdo@120-nucleus",
+   "vowel": "o",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     522.2529052734375,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1660.921630859375,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2980.2587890625005,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 10.653596591949508,
+     "F2": 60.986966133117676,
+     "F3": 49.74153518676758
+    },
+    "geometry_endpoint_delta_l2": 0.000106,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      522.2529052734375,
+      1660.921630859375,
+      2980.2587890625005
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "dc85b5510ac38599"
+  },
+  {
+   "label": "bu@120",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.425045740828295,
+     "F2": 17.752714390686606,
+     "F3": 18.82964223951967
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "325add95edca59de"
+  },
+  {
+   "label": "ub@120",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     462.0528869628906,
+     392.74495391845704
+    ],
+    "endpoint_F2": [
+     1305.4620361328125,
+     1436.008239746094
+    ],
+    "endpoint_F3": [
+     2769.309814453125,
+     2907.7753051757813
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.425045740828295,
+     "F2": 17.752714390686606,
+     "F3": 18.82964223951967
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0976eb4f8fe7e48b"
+  },
+  {
+   "label": "bub@120-onset",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.50378586882914,
+     "F2": 21.668162739653326,
+     "F3": 22.98261231473498
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4b4131fcf6eb9669"
+  },
+  {
+   "label": "bub@120-offset",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     462.0528869628906,
+     392.74495391845704
+    ],
+    "endpoint_F2": [
+     1305.4620361328125,
+     1436.008239746094
+    ],
+    "endpoint_F3": [
+     2769.309814453125,
+     2907.7753051757813
+    ],
+    "max_frame_jump_hz": {
+     "F1": 6.920525462510852,
+     "F2": 13.035280183015175,
+     "F3": 13.826035666232656
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "d689f4cf3fa3cf09"
+  },
+  {
+   "label": "bdu@120-cluster",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     415.84759826660155
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1631.8275451660156
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     3046.2407958984377
+    ],
+    "max_frame_jump_hz": {
+     "F1": 4.241501110792171,
+     "F2": 35.95120060443878,
+     "F3": 25.421398687362853
+    },
+    "geometry_endpoint_delta_l2": 0.00019109421759959145,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      415.84759826660155,
+      1631.8275451660156,
+      3046.2407958984377
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "72235cab83656090"
+  },
+  {
+   "label": "bdu@120-nucleus",
+   "vowel": "u",
+   "f0_hz": 120.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     415.84759826660155,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1631.8275451660156,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     3046.2407958984377,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.483002221584343,
+     "F2": 59.918667674064636,
+     "F3": 50.84279737472525
+    },
+    "geometry_endpoint_delta_l2": 7.900000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 120.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      415.84759826660155,
+      1631.8275451660156,
+      3046.2407958984377
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "774d269c15631750"
+  },
+  {
+   "label": "ba@385",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.148246415480116,
+     "F2": 20.313577859765246,
+     "F3": 18.02186667243859
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0494cba8fb79d132"
+  },
+  {
+   "label": "ab@385",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     644.578857421875,
+     547.8920288085938
+    ],
+    "endpoint_F2": [
+     1493.7774658203125,
+     1643.155212402344
+    ],
+    "endpoint_F3": [
+     2650.5087890625,
+     2783.0342285156253
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.148246415480116,
+     "F2": 20.313577859765473,
+     "F3": 18.02186667243859
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "46bd3cfd54fe7ec8"
+  },
+  {
+   "label": "bab@385-onset",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 16.04815673828125,
+     "F2": 24.793837224178333,
+     "F3": 21.996677879051276
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "32aa29f1e980a5fd"
+  },
+  {
+   "label": "bab@385-offset",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     644.578857421875,
+     547.8920288085938
+    ],
+    "endpoint_F2": [
+     1493.7774658203125,
+     1643.155212402344
+    ],
+    "endpoint_F3": [
+     2650.5087890625,
+     2783.0342285156253
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.654358886718683,
+     "F2": 14.915644621672527,
+     "F3": 13.232910546875246
+    },
+    "geometry_endpoint_delta_l2": 0.00034500000000000004,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0769e9d6dc59b257"
+  },
+  {
+   "label": "bda@385-cluster",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     547.8920288085938,
+     580.1209716796875
+    ],
+    "endpoint_F2": [
+     1643.155212402344,
+     1867.2218322753906
+    ],
+    "endpoint_F3": [
+     2783.0342285156253,
+     2915.55966796875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.917032480239868,
+     "F2": 41.1372309923172,
+     "F3": 24.33084239959726
+    },
+    "geometry_endpoint_delta_l2": 0.000353929371485329,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      547.8920288085938,
+      1643.155212402344,
+      2783.0342285156253
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      580.1209716796875,
+      1867.2218322753906,
+      2915.55966796875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "3ded42b655261915"
+  },
+  {
+   "label": "bda@385-nucleus",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     580.1209716796875,
+     644.578857421875
+    ],
+    "endpoint_F2": [
+     1867.2218322753906,
+     1493.7774658203125
+    ],
+    "endpoint_F3": [
+     2915.55966796875,
+     2650.5087890625
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.834064960479736,
+     "F2": 68.562051653862,
+     "F3": 48.66168479919452
+    },
+    "geometry_endpoint_delta_l2": 7.900000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      580.1209716796875,
+      1867.2218322753906,
+      2915.55966796875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "a",
+     "formants_meas": [
+      644.578857421875,
+      1493.7774658203125,
+      2650.5087890625
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "5b29baa6c17f93aa"
+  },
+  {
+   "label": "be@385",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.182789761996844,
+     "F2": 20.14488105344026,
+     "F3": 18.80883568033596
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "50415d541fff4429"
+  },
+  {
+   "label": "eb@385",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     548.2244262695312,
+     465.9907623291015
+    ],
+    "endpoint_F2": [
+     1481.3721923828125,
+     1629.509411621094
+    ],
+    "endpoint_F3": [
+     2766.249755859375,
+     2904.562243652344
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.182789761996844,
+     "F2": 20.14488105344026,
+     "F3": 18.808835680336415
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "1f63e42d6c9c6145"
+  },
+  {
+   "label": "beb@385-onset",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 13.649208966792798,
+     "F2": 24.587933508685865,
+     "F3": 22.95721676673429
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "fca55c010474edca"
+  },
+  {
+   "label": "beb@385-offset",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     548.2244262695312,
+     465.9907623291015
+    ],
+    "endpoint_F2": [
+     1481.3721923828125,
+     1629.509411621094
+    ],
+    "endpoint_F3": [
+     2766.249755859375,
+     2904.562243652344
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.211183629014727,
+     "F2": 14.79177566912631,
+     "F3": 13.810758040364362
+    },
+    "geometry_endpoint_delta_l2": 0.00027100000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4a9627f259890d52"
+  },
+  {
+   "label": "bde@385-cluster",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     465.9907623291015,
+     493.40198364257816
+    ],
+    "endpoint_F2": [
+     1629.509411621094,
+     1851.7152404785156
+    ],
+    "endpoint_F3": [
+     2904.562243652344,
+     3042.8747314453126
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.03252891302111,
+     "F2": 40.79560139179239,
+     "F3": 25.393308305740447
+    },
+    "geometry_endpoint_delta_l2": 0.00027868620346188655,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      465.9907623291015,
+      1629.509411621094,
+      2904.562243652344
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      493.40198364257816,
+      1851.7152404785156,
+      3042.8747314453126
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "fc30ba6cc17c6204"
+  },
+  {
+   "label": "bde@385-nucleus",
+   "vowel": "e",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     493.40198364257816,
+     548.2244262695312
+    ],
+    "endpoint_F2": [
+     1851.7152404785156,
+     1481.3721923828125
+    ],
+    "endpoint_F3": [
+     3042.8747314453126,
+     2766.249755859375
+    ],
+    "max_frame_jump_hz": {
+     "F1": 10.06505782604222,
+     "F2": 67.9926689863205,
+     "F3": 50.786616611480895
+    },
+    "geometry_endpoint_delta_l2": 6.500000000000001e-05,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      493.40198364257816,
+      1851.7152404785156,
+      3042.8747314453126
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "e",
+     "formants_meas": [
+      548.2244262695312,
+      1481.3721923828125,
+      2766.249755859375
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "971c2e1c52c2cd17"
+  },
+  {
+   "label": "bi@385",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.995585821482791,
+     "F2": 21.663205430670587,
+     "F3": 18.663154905851115
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "c5885b90ae41655f"
+  },
+  {
+   "label": "ib@385",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     490.02301025390625,
+     416.5195587158203
+    ],
+    "endpoint_F2": [
+     1593.0235595703125,
+     1752.3259155273438
+    ],
+    "endpoint_F3": [
+     2744.82421875,
+     2882.0654296875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.995585821482791,
+     "F2": 21.663205430670814,
+     "F3": 18.663154905851115
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "ef4b4fff633ba721"
+  },
+  {
+   "label": "bib@385-onset",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 12.20016136640379,
+     "F2": 26.441131784363506,
+     "F3": 22.779405381944798
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "1bef7af42a4a1d69"
+  },
+  {
+   "label": "bib@385-offset",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     490.02301025390625,
+     416.5195587158203
+    ],
+    "endpoint_F2": [
+     1593.0235595703125,
+     1752.3259155273438
+    ],
+    "endpoint_F3": [
+     2744.82421875,
+     2882.0654296875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 7.339455753580694,
+     "F2": 15.906635246672522,
+     "F3": 13.703789062499709
+    },
+    "geometry_endpoint_delta_l2": 0.00024000000000000003,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "2147547c784d683e"
+  },
+  {
+   "label": "bdi@385-cluster",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     416.5195587158203,
+     441.0207092285156
+    ],
+    "endpoint_F2": [
+     1752.3259155273438,
+     1991.2794494628906
+    ],
+    "endpoint_F3": [
+     2882.0654296875,
+     3019.3066406250005
+    ],
+    "max_frame_jump_hz": {
+     "F1": 4.498258101940166,
+     "F2": 43.870375370979446,
+     "F3": 25.196628570557095
+    },
+    "geometry_endpoint_delta_l2": 0.00024199380157351142,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      416.5195587158203,
+      1752.3259155273438,
+      2882.0654296875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      441.0207092285156,
+      1991.2794494628906,
+      3019.3066406250005
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "78a75bd33a33f66f"
+  },
+  {
+   "label": "bdi@385-nucleus",
+   "vowel": "i",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     441.0207092285156,
+     490.02301025390625
+    ],
+    "endpoint_F2": [
+     1991.2794494628906,
+     1593.0235595703125
+    ],
+    "endpoint_F3": [
+     3019.3066406250005,
+     2744.82421875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.996516203880333,
+     "F2": 73.11729228496552,
+     "F3": 50.393257141113736
+    },
+    "geometry_endpoint_delta_l2": 3.100000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      441.0207092285156,
+      1991.2794494628906,
+      3019.3066406250005
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "i",
+     "formants_meas": [
+      490.02301025390625,
+      1593.0235595703125,
+      2744.82421875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4ca881133d4ddb3a"
+  },
+  {
+   "label": "bo@385",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.836686182631183,
+     "F2": 18.06923006374427,
+     "F3": 18.421789523266852
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "43c9d677b04e9480"
+  },
+  {
+   "label": "ob@385",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     580.281005859375,
+     493.2388549804687
+    ],
+    "endpoint_F2": [
+     1328.7373046875,
+     1461.6110351562502
+    ],
+    "endpoint_F3": [
+     2709.326171875,
+     2844.79248046875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.836686182631183,
+     "F2": 18.06923006374427,
+     "F3": 18.421789523266852
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "eddd8a9dfda92f67"
+  },
+  {
+   "label": "bob@385-onset",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 14.447325454523593,
+     "F2": 22.05448749892821,
+     "F3": 22.484805678797784
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "6d05c5d6bd82a213"
+  },
+  {
+   "label": "bob@385-offset",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     580.281005859375,
+     493.2388549804687
+    ],
+    "endpoint_F2": [
+     1328.7373046875,
+     1461.6110351562502
+    ],
+    "endpoint_F3": [
+     2709.326171875,
+     2844.79248046875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.691319954427058,
+     "F2": 13.267688049768367,
+     "F3": 13.526561776619928
+    },
+    "geometry_endpoint_delta_l2": 0.000261,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "025e5292260510a2"
+  },
+  {
+   "label": "bdo@385-cluster",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     493.2388549804687,
+     522.2529052734375
+    ],
+    "endpoint_F2": [
+     1461.6110351562502,
+     1660.921630859375
+    ],
+    "endpoint_F3": [
+     2844.79248046875,
+     2980.2587890625005
+    ],
+    "max_frame_jump_hz": {
+     "F1": 5.326798295974754,
+     "F2": 36.592179679870696,
+     "F3": 24.87076759338379
+    },
+    "geometry_endpoint_delta_l2": 0.00028170374509402604,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      493.2388549804687,
+      1461.6110351562502,
+      2844.79248046875
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      522.2529052734375,
+      1660.921630859375,
+      2980.2587890625005
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "429c192bf6f6fe96"
+  },
+  {
+   "label": "bdo@385-nucleus",
+   "vowel": "o",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     522.2529052734375,
+     580.281005859375
+    ],
+    "endpoint_F2": [
+     1660.921630859375,
+     1328.7373046875
+    ],
+    "endpoint_F3": [
+     2980.2587890625005,
+     2709.326171875
+    ],
+    "max_frame_jump_hz": {
+     "F1": 10.653596591949508,
+     "F2": 60.986966133117676,
+     "F3": 49.74153518676758
+    },
+    "geometry_endpoint_delta_l2": 0.000106,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      522.2529052734375,
+      1660.921630859375,
+      2980.2587890625005
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "o",
+     "formants_meas": [
+      580.281005859375,
+      1328.7373046875,
+      2709.326171875
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "dc85b5510ac38599"
+  },
+  {
+   "label": "bu@385",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "CV",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.425045740828295,
+     "F2": 17.752714390686606,
+     "F3": 18.82964223951967
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "325add95edca59de"
+  },
+  {
+   "label": "ub@385",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "VC",
+   "metrics": {
+    "endpoint_F1": [
+     462.0528869628906,
+     392.74495391845704
+    ],
+    "endpoint_F2": [
+     1305.4620361328125,
+     1436.008239746094
+    ],
+    "endpoint_F3": [
+     2769.309814453125,
+     2907.7753051757813
+    ],
+    "max_frame_jump_hz": {
+     "F1": 9.425045740828295,
+     "F2": 17.752714390686606,
+     "F3": 18.82964223951967
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "0976eb4f8fe7e48b"
+  },
+  {
+   "label": "bub@385-onset",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 11.50378586882914,
+     "F2": 21.668162739653326,
+     "F3": 22.98261231473498
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "4b4131fcf6eb9669"
+  },
+  {
+   "label": "bub@385-offset",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "CVC",
+   "metrics": {
+    "endpoint_F1": [
+     462.0528869628906,
+     392.74495391845704
+    ],
+    "endpoint_F2": [
+     1305.4620361328125,
+     1436.008239746094
+    ],
+    "endpoint_F3": [
+     2769.309814453125,
+     2907.7753051757813
+    ],
+    "max_frame_jump_hz": {
+     "F1": 6.920525462510852,
+     "F2": 13.035280183015175,
+     "F3": 13.826035666232656
+    },
+    "geometry_endpoint_delta_l2": 0.000174,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "d689f4cf3fa3cf09"
+  },
+  {
+   "label": "bdu@385-cluster",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     392.74495391845704,
+     415.84759826660155
+    ],
+    "endpoint_F2": [
+     1436.008239746094,
+     1631.8275451660156
+    ],
+    "endpoint_F3": [
+     2907.7753051757813,
+     3046.2407958984377
+    ],
+    "max_frame_jump_hz": {
+     "F1": 4.241501110792171,
+     "F2": 35.95120060443878,
+     "F3": 25.421398687362853
+    },
+    "geometry_endpoint_delta_l2": 0.00019109421759959145,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "b",
+     "formants_meas": [
+      392.74495391845704,
+      1436.008239746094,
+      2907.7753051757813
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      415.84759826660155,
+      1631.8275451660156,
+      3046.2407958984377
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "note": "no vowel endpoint (cluster segment)",
+   "traj_sha16": "72235cab83656090"
+  },
+  {
+   "label": "bdu@385-nucleus",
+   "vowel": "u",
+   "f0_hz": 385.0,
+   "context": "CCV",
+   "metrics": {
+    "endpoint_F1": [
+     415.84759826660155,
+     462.0528869628906
+    ],
+    "endpoint_F2": [
+     1631.8275451660156,
+     1305.4620361328125
+    ],
+    "endpoint_F3": [
+     3046.2407958984377,
+     2769.309814453125
+    ],
+    "max_frame_jump_hz": {
+     "F1": 8.483002221584343,
+     "F2": 59.918667674064636,
+     "F3": 50.84279737472525
+    },
+    "geometry_endpoint_delta_l2": 7.900000000000002e-05,
+    "monotonic_s": true,
+    "f0_hz": 385.0
+   },
+   "endpoint_vs_formants_meas_err_hz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "endpoint_ok": true,
+   "continuity_ok": true,
+   "identity_endpoints": {
+    "A": {
+     "phoneme_id": "d",
+     "formants_meas": [
+      415.84759826660155,
+      1631.8275451660156,
+      3046.2407958984377
+     ],
+     "component_id_unchanged": true
+    },
+    "B": {
+     "phoneme_id": "u",
+     "formants_meas": [
+      462.0528869628906,
+      1305.4620361328125,
+      2769.309814453125
+     ],
+     "component_id_unchanged": true
+    },
+    "rule": "context may move trajectory; MUST NOT redefine identity"
+   },
+   "traj_sha16": "774d269c15631750"
+  }
+ ],
+ "f0_invariance": {
+  "a": {
+   "120_ok": true,
+   "385_ok": true,
+   "identity_targets_F0_invariant": true
+  },
+  "e": {
+   "120_ok": true,
+   "385_ok": true,
+   "identity_targets_F0_invariant": true
+  },
+  "i": {
+   "120_ok": true,
+   "385_ok": true,
+   "identity_targets_F0_invariant": true
+  },
+  "o": {
+   "120_ok": true,
+   "385_ok": true,
+   "identity_targets_F0_invariant": true
+  },
+  "u": {
+   "120_ok": true,
+   "385_ok": true,
+   "identity_targets_F0_invariant": true
+  }
+ },
+ "contexts": {
+  "CV": {
+   "implemented": true,
+   "n": 10
+  },
+  "VC": {
+   "implemented": true,
+   "n": 10
+  },
+  "CVC": {
+   "implemented": true,
+   "n": 20
+  },
+  "CCV": {
+   "implemented": true,
+   "n": 20
+  }
+ },
+ "decision": {
+  "identity": "endpoint formants_meas preserved; trajectory is context",
+  "F0": "realization/observation only (120 vs 385)",
+  "isolated_vowel_120": "retained as diagnostic only (REGISTER_TASK_SIDE)"
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "summary": "EP-09 PASS — 60 CV trajectories; endpoint/continuity/F0-invariance gated.",
+ "next": [
+  "Expand VC / CVC / CCV with the same TransitionModelV1",
+  "Optional real-geometry transitions from corpus coarticulated frames (Phase III master plan)",
+  "Syllable-level G1-C uses these trajectories (not isolated @120 5-AFC)"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 9",
+  "phoneme_primitive.TransitionModel (skeleton) → this v1"
+ ]
+}

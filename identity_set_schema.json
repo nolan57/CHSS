@@ -1,0 +1,27 @@
+{
+ "phase": "EP-02",
+ "fields": [
+  "canonical",
+  "exemplars",
+  "clusters",
+  "distribution",
+  "uncertainty",
+  "regime_index",
+  "provenance"
+ ],
+ "identity_set_id_pattern": "onset::<phoneme>::ep2-<date>",
+ "canonical_policy": "geo-lib formants_meas; not auto-replaced",
+ "k_policy": "deterministic comparison K=1,2,3 only; K=1 valid",
+ "d_id_interface": {
+  "w_p": 0.7,
+  "w_s": 0.3,
+  "status": "INTERFACE_ONLY_not_production"
+ },
+ "not_in_v1": [
+  "full H(f)",
+  "BW/Q production",
+  "F4 production",
+  "zeros",
+  "dynamic trajectories"
+ ]
+}

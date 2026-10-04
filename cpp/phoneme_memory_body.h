@@ -4,13 +4,21 @@
 // Goal: prove a phoneme can live as ONE addressable, verifiable, relocatable
 // memory body and execute Identity → Geometry → Acoustic → Source → Realization.
 //
-// Design rules (hard, from Foundation Freeze I1–I6):
-//   * AcousticState remains F0-free (semantic isolation from Realization).
-//   * Realization MAY carry F0 / F0(t) / phase / sample position.
-//   * Geometry does not redefine identity targets.
-//   * Audio output is an EXTERNAL span (render(AudioSpan)) — not owned by v1 body.
-//   * Persistent body uses offsets/lengths/handles — no raw interior pointers.
-//   * Runtime scratch may hold transient pointers AFTER rebind on relocate.
+// EP-12 Runtime Contract Compliance (verified by verify_ep13_cpp_runtime.py):
+//   READ:    PhonemeComponent (Identity, Geometry, Acoustic, SourcePolicy, Realization template)
+//   EXECUTE: RealizationState (F0, F0(t), phase, sample_pos), Scratch (WG runtime)
+//   FORBIDDEN: Identity mutation, Geometry target rewrite, PCF/Registry modification
+//
+// Design rules (hard, from Foundation Freeze I1–I6 + EP-12):
+//   * AcousticState remains F0-free (semantic isolation from Realization) — I1
+//   * Realization MAY carry F0 / F0(t) / phase / sample position — I2
+//   * Geometry does not redefine identity targets — I3
+//   * Identity does not depend on harmonic-peak observability — I4
+//   * Audio output is an EXTERNAL span (render(AudioSpan)) — not owned — I5
+//   * P1 retarget CLOSED ≠ 19→44 — I6
+//   * Persistent body uses offsets/lengths/handles — no raw interior pointers
+//   * Runtime scratch may hold transient pointers AFTER rebind on relocate
+//   * Runtime READ/EXECUTE/FORBIDDEN sets enforced by object graph structure
 //
 // NOT frozen here: final ABI, allocator, binary serialization, cache-line
 // layout, cross-version ABI, production ownership ABI.

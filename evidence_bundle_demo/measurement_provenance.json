@@ -1,0 +1,44 @@
+[
+ {
+  "corpus_id": "opencpop",
+  "corpus_version": "1.0",
+  "speaker_ids": [
+   "spk01",
+   "spk02",
+   "spk03",
+   "spk04",
+   "spk05",
+   "spk06",
+   "spk07",
+   "spk08",
+   "spk09",
+   "spk10",
+   "spk11",
+   "spk12",
+   "spk13",
+   "spk14",
+   "spk15",
+   "spk16",
+   "spk17",
+   "spk18"
+  ],
+  "window_selection": {
+   "method": "median_LPC18",
+   "n_windows": 2829,
+   "finals": 24
+  },
+  "measurement_tool": "LPC-parselmouth-v4",
+  "measurement_params": {
+   "order": 18,
+   "pre_emphasis": 0.97
+  },
+  "rejected_windows": [],
+  "rejection_reasons": {},
+  "q_g_stats": {
+   "mean": 0.89,
+   "std": 0.07
+  },
+  "date_utc": "2026-10-04T22:11:36.185142+00:00",
+  "schema_version": 1
+ }
+]

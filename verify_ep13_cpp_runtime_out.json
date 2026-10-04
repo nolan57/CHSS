@@ -1,0 +1,347 @@
+{
+ "gate": "EP-13 C++ Runtime Contract Alignment",
+ "date": "2026-10-04T22:11:29Z",
+ "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+ "schema_version": 1,
+ "ep13_requirements": {
+  "schema_version": 1,
+  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+  "invariants": {
+   "I1_acoustic_no_f0": true,
+   "I2_realization_may_have_f0": true,
+   "I3_geometry_not_identity": true,
+   "I4_identity_not_harmonic_peaks": true,
+   "I5_no_phoneme_wav": true,
+   "I6_p1_not_1944": true
+  },
+  "ep12_read_set": [
+   "PCF",
+   "IdentitySet",
+   "Geometry",
+   "Acoustic",
+   "SourcePolicy"
+  ],
+  "ep12_execute_set": [
+   "realization",
+   "trajectory",
+   "timing",
+   "coarticulation",
+   "rendering"
+  ],
+  "ep12_forbidden_set": [
+   "LEARN identity",
+   "INFER identity",
+   "OPTIMIZE identity",
+   "MODIFY PCF",
+   "MODIFY Registry"
+  ]
+ },
+ "python_freeze_gate": {
+  "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze",
+  "date": "2026-10-04T22:11:25Z",
+  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+  "contract_schema": 1,
+  "invariants": {
+   "I1_acoustic_no_f0": "AcousticState MUST NOT contain instantaneous F0",
+   "I2_realization_may_have_f0": "RealizationState MAY contain F0 / F0(t)",
+   "I3_geometry_not_identity": "GeometryState MUST NOT redefine frozen identity target (formants_meas / IdentityState)",
+   "I4_identity_not_harmonic_peaks": "IdentityState MUST NOT depend on harmonic-peak observability",
+   "I5_no_phoneme_wav": "Phoneme ? WAV; continuous AudioBuffer only",
+   "I6_p1_not_1944": "P1 retarget CLOSED ? 19?44 approved"
+  },
+  "phoneme_object_invariants": {
+   "contract_schema": 1,
+   "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+   "invariants": {
+    "I1_acoustic_no_f0": "AcousticState MUST NOT contain instantaneous F0",
+    "I2_realization_may_have_f0": "RealizationState MAY contain F0 / F0(t)",
+    "I3_geometry_not_identity": "GeometryState MUST NOT redefine frozen identity target (formants_meas / IdentityState)",
+    "I4_identity_not_harmonic_peaks": "IdentityState MUST NOT depend on harmonic-peak observability",
+    "I5_no_phoneme_wav": "Phoneme ? WAV; continuous AudioBuffer only",
+    "I6_p1_not_1944": "P1 retarget CLOSED ? 19?44 approved"
+   },
+   "checks": {
+    "I1_acoustic_no_f0": {
+     "ok": true,
+     "detail": {
+      "f0_fields": []
+     }
+    },
+    "I2_realization_may_have_f0": {
+     "ok": true,
+     "detail": {
+      "has_f0": true
+     }
+    },
+    "I3_geometry_not_identity": {
+     "ok": true,
+     "detail": {
+      "geometry_fields": [
+       "n_seg",
+       "a44_m2",
+       "a19_m2",
+       "geometry_sha16"
+      ]
+     }
+    },
+    "I4_identity_not_harmonic_peaks": {
+     "ok": true,
+     "detail": {
+      "forbidden_fields": []
+     }
+    },
+    "I5_no_phoneme_wav": {
+     "ok": true,
+     "detail": "PhonemeObject is parameters only; render goes to AudioBuffer"
+    },
+    "I6_p1_not_1944": {
+     "ok": true,
+     "detail": "P1 retarget CLOSED ? 19?44 approved"
+    }
+   },
+   "PASS": true,
+   "phoneme_sha16": "3bf4646a0db2a957"
+  },
+  "negative_detector": {
+   "identity_forbidden_field_detector": true
+  },
+  "regressions": {
+   "PCA-R": true,
+   "KLRenderer": true
+  },
+  "status_tree": {
+   "P0_dual_domain": "CLOSED",
+   "P1_geometry_5D": "CLOSED",
+   "19_to_44": "DEFERRED",
+   "Engineering_F0": "PROVISIONAL (RTF OPEN, F0(t) OPEN)",
+   "G1-C": "OPEN",
+   "oe_yu": "PENDING_GEOMETRY",
+   "Runtime_contract": "FROZEN (this gate)"
+  },
+  "next_threads": [
+   "A Engineering closure: RTF(F0) + continuous F0(t) glide",
+   "B G1-C perceptual (independent of P0/P1)",
+   "C C++ Runtime object model from this contract"
+  ],
+  "PASS": true
+ },
+ "cpp_gate": {
+  "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze (C++ EP-13)",
+  "date": "2026-10-04T22:11:29Z",
+  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+  "contract_schema": 1,
+  "invariants": {
+   "I1_acoustic_no_f0": "AcousticStateRef MUST NOT contain instantaneous F0",
+   "I2_realization_may_have_f0": "RealizationState MAY contain F0 / F0(t)",
+   "I3_geometry_not_identity": "GeometryState MUST NOT redefine frozen identity target (formants_meas / IdentityState)",
+   "I4_identity_not_harmonic_peaks": "IdentityState MUST NOT depend on harmonic-peak observability",
+   "I5_no_phoneme_wav": "Phoneme does not output WAV; continuous AudioBuffer only",
+   "I6_p1_not_1944": "P1 retarget CLOSED != 19->44 approved"
+  },
+  "phoneme_object_invariants": {
+   "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
+   "contract_schema": 1,
+   "checks": [
+    {
+     "id": "I1_acoustic_no_f0",
+     "ok": true,
+     "detail": "AcousticStateRef has no f0 member"
+    },
+    {
+     "id": "I2_realization_may_have_f0",
+     "ok": true,
+     "detail": "f0 present (legal)"
+    },
+    {
+     "id": "I3_geometry_not_identity",
+     "ok": true,
+     "detail": "GeometryState fields are geometry only"
+    },
+    {
+     "id": "I4_identity_not_harmonic_peaks",
+     "ok": true,
+     "detail": "IdentityState has no harmonic-peak fields"
+    },
+    {
+     "id": "I5_no_phoneme_wav",
+     "ok": true,
+     "detail": "parameters only; render ???AudioBuffer"
+    },
+    {
+     "id": "I6_p1_not_1944",
+     "ok": true,
+     "detail": "P1 retarget CLOSED != 19->44 approved"
+    },
+    {
+     "id": "I0_geometry_length",
+     "ok": true,
+     "detail": "a44 length ok"
+    }
+   ],
+   "PASS": true
+  },
+  "negative_detector": {
+   "identity_forbidden_field_detector": true
+  },
+  "regressions": {
+   "PCA-R": true,
+   "KLRenderer": true
+  },
+  "ep12_authority_sets": {
+   "READ": [
+    "PCF",
+    "IdentitySet",
+    "Geometry",
+    "Acoustic",
+    "SourcePolicy"
+   ],
+   "EXECUTE": [
+    "realization",
+    "trajectory",
+    "timing",
+    "coarticulation",
+    "rendering"
+   ],
+   "FORBIDDEN": [
+    "LEARN identity",
+    "INFER identity",
+    "OPTIMIZE identity",
+    "MODIFY PCF",
+    "MODIFY Registry"
+   ]
+  },
+  "pca_r_cpp_model": {
+   "RuntimeContext": true,
+   "RuntimeState": true,
+   "ContinuityState": true,
+   "Timeline": true,
+   "PhonemeComponent": true,
+   "PhonemeInstance": true,
+   "ExecutionContext": true,
+   "PhonemeState": true,
+   "PhonemeTrajectory": true,
+   "AudioBuffer": true,
+   "Renderer": true,
+   "DSSRuntime": true
+  },
+  "status_tree": {
+   "P0_dual_domain": "CLOSED",
+   "P1_geometry_5D": "CLOSED",
+   "19_to_44": "DEFERRED",
+   "Engineering_F0": "RTF+F0(t) CLOSED_ALL_MET (verify_eng_f0 + verify_cpp_rtf_product)",
+   "G1-C": "OPEN (C3_new articulation human listen)",
+   "oe_yu": "PENDING_GEOMETRY",
+   "Runtime_contract": "FROZEN (this gate + Python freeze)",
+   "EP-13_cpp_alignment": "COMPLETED"
+  },
+  "next_threads": [
+   "A Engineering closure: D-RTF CLOSED_ALL_MET (B1-B6)",
+   "B G1-C perceptual (independent of P0/P1)",
+   "C EP-14 Evidence Bundle Contract",
+   "D EP-15 Final GO/NO-GO"
+  ],
+  "PASS": true
+ },
+ "cross_language_alignment": {
+  "checks": {
+   "schema_version_match": {
+    "ok": true,
+    "detail": "Python=1, C++=1"
+   },
+   "foundation_freeze_match": {
+    "ok": true,
+    "detail": "Python=DSS_V4.2_Identity_Geometry_Foundation_2026-10-03, C++=DSS_V4.2_Identity_Geometry_Foundation_2026-10-03"
+   },
+   "invariants_aligned": {
+    "ok": true,
+    "detail": "All I1-I6 match across languages"
+   },
+   "both_pass": {
+    "ok": true,
+    "detail": "Python=True, C++=True"
+   }
+  },
+  "PASS": true
+ },
+ "ep12_runtime_contract_compliance": {
+  "checks": {
+   "read_authority_defined": {
+    "ok": true,
+    "detail": "ReadAuthority enum present in runtime_contract.h with PCF, IdentitySet, Geometry, Acoustic, SourcePolicy"
+   },
+   "execute_authority_defined": {
+    "ok": true,
+    "detail": "ExecuteAuthority enum present with realization, trajectory, timing, coarticulation, rendering"
+   },
+   "forbidden_authority_defined": {
+    "ok": true,
+    "detail": "ForbiddenAuthority enum present with LEARN/INFER/OPTIMIZE identity, MODIFY PCF/Registry"
+   },
+   "memory_bodies_compliant": {
+    "ok": true,
+    "detail": "Phoneme/Syllable/Word/Sentence/Singing MemoryBody use refs only; no identity mutation"
+   }
+  },
+  "PASS": true
+ },
+ "pca_r_cpp_model": {
+  "checks": {
+   "type_RuntimeContext": {
+    "ok": true,
+    "detail": "RuntimeContext defined in runtime_contract.h"
+   },
+   "type_RuntimeState": {
+    "ok": true,
+    "detail": "RuntimeState defined in runtime_contract.h"
+   },
+   "type_ContinuityState": {
+    "ok": true,
+    "detail": "ContinuityState defined in runtime_contract.h"
+   },
+   "type_Timeline": {
+    "ok": true,
+    "detail": "Timeline defined in runtime_contract.h"
+   },
+   "type_PhonemeComponent": {
+    "ok": true,
+    "detail": "PhonemeComponent defined in runtime_contract.h"
+   },
+   "type_PhonemeInstance": {
+    "ok": true,
+    "detail": "PhonemeInstance defined in runtime_contract.h"
+   },
+   "type_ExecutionContext": {
+    "ok": true,
+    "detail": "ExecutionContext defined in runtime_contract.h"
+   },
+   "type_PhonemeState": {
+    "ok": true,
+    "detail": "PhonemeState defined in runtime_contract.h"
+   },
+   "type_PhonemeTrajectory": {
+    "ok": true,
+    "detail": "PhonemeTrajectory defined in runtime_contract.h"
+   },
+   "type_AudioBuffer": {
+    "ok": true,
+    "detail": "AudioBuffer defined in runtime_contract.h"
+   },
+   "type_Renderer": {
+    "ok": true,
+    "detail": "Renderer defined in runtime_contract.h"
+   },
+   "type_DSSRuntime": {
+    "ok": true,
+    "detail": "DSSRuntime defined in runtime_contract.h"
+   },
+   "field_level": {
+    "ok": true,
+    "detail": "Required fields per type verified in CPP_REQUIRED_FIELDS"
+   }
+  },
+  "PASS": true
+ },
+ "overall_PASS": true,
+ "status": "EP-13 COMPLETED",
+ "next": "EP-14 Evidence Bundle Contract"
+}

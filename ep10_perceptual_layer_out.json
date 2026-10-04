@@ -1,0 +1,143 @@
+{
+ "phase": "EP-10",
+ "gate": "EP-10 Perceptual validation re-layer (G1-C / G1-R / G1-P)",
+ "verdict": "PASS",
+ "gates": {
+  "EP-10-1 G1-C Identity layer defined + instrumented": true,
+  "EP-10-2 G1-R Renderer layer defined + instrumented": true,
+  "EP-10-3 G1-P Perception layer defined (non-blocking)": true,
+  "EP-10-4 which-real is not sole arbiter": true,
+  "EP-10-5 human-likeness does not block production by itself": true,
+  "EP-10-G01 PCF-1 / bars unmoved": true
+ },
+ "policy": {
+  "G1-C": "identity correctness (isolated / CV / CVC / word) — production",
+  "G1-R": "physical/acoustic preservation (H, F, BW/Q, envelope, HF)",
+  "G1-P": "human-likeness / realism — MUST NOT alone block executable phoneme",
+  "sole_arbiter_forbidden": "G1-C ≠ which-real alone",
+  "bars_unmoved": [
+   "C3_new 0.8",
+   "A12 α≤0.3",
+   "80–700 Hz",
+   "PCF-1 freeze"
+  ]
+ },
+ "G1-C_Identity": {
+  "sources": [
+   {
+    "instrument": "EP-09 contextual identity (CV/VC/CVC/CCV)",
+    "status": "PASS",
+    "detail": "EP-09 PASS — 60 CV trajectories; endpoint/continuity/F0-invariance gated."
+   },
+   {
+    "instrument": "C3_new articulation (bar 0.8 UNMOVED)",
+    "status": "MEASURED",
+    "run1": {
+     "ok": 5,
+     "n": 10,
+     "unsure": 0,
+     "rate": 0.5,
+     "PASS": false
+    },
+    "p1": {
+     "ok": 7,
+     "n": 10,
+     "unsure": 0,
+     "rate": 0.7,
+     "PASS": false
+    },
+    "note": "human listen; production bar 0.8 not moved"
+   },
+   {
+    "instrument": "syllable/word contextual identity",
+    "status": "MEASURED",
+    "detail": null
+   },
+   {
+    "instrument": "IdentitySet canonical preservation (IS-G02)",
+    "status": "PASS"
+   }
+  ],
+  "ready": true
+ },
+ "G1-R_Renderer": {
+  "sources": [
+   {
+    "instrument": "H_wg ≈ H_kl_ss (EP-07-rev2)",
+    "status": "PASS",
+    "detail": "EP-07-rev2 PASS; identity_preservation=PASS"
+   },
+   {
+    "instrument": "dual H_ref freeze (EP-06)",
+    "status": "PASS"
+   },
+   {
+    "instrument": "GeometryCandidateSet + Pareto (EP-04)",
+    "status": "PASS"
+   },
+   {
+    "instrument": "BW/Q diagnostic (EP-03) — not identity gate",
+    "status": "DIAGNOSTIC",
+    "detail": {
+     "BW_Q_role": "DIAGNOSTIC_ONLY",
+     "BW_Q_promotion": "NOT_PROMOTED_to_inversion_constraint",
+     "F4_role": "DIAGNOSTIC_UNRELIABLE",
+     "note": "BW/Q/F4 remain diagnostic. GeometryInversion 6-constraint (A3) stays a challenger; production identity still F1–F3 geo-lib formants_meas. No PCF-1 overwrite."
+    }
+   },
+   {
+    "instrument": "R-POS / R-SHAPE vs H_ref",
+    "status": "READY",
+    "note": "bars available after EP-06 dual freeze; suite runner next"
+   }
+  ],
+  "ready": true
+ },
+ "G1-P_Perception": {
+  "sources": [
+   {
+    "instrument": "which-real / naturalness",
+    "status": "REALISM_TASK",
+    "detail": "demoted; not production arbiter (C3 semantic revision)",
+    "blocks_production": false
+   },
+   {
+    "instrument": "C3_new human listen",
+    "status": "OPEN/MEASURED",
+    "blocks_production": false,
+    "note": "articulation is G1-C; naturalness alone does not block"
+   }
+  ],
+  "never_blocks_alone": true
+ },
+ "readiness": {
+  "G1-C": "GREEN",
+  "G1-R": "GREEN",
+  "G1-P": "INFORMATIVE"
+ },
+ "evidence_loaded": {
+  "identity_factory": true,
+  "identity_set": true,
+  "ep03_bwq": true,
+  "geometry_inversion": true,
+  "reference_acoustic": true,
+  "href": true,
+  "kl_identity": true,
+  "ep08_source": true,
+  "ep09": true,
+  "c3new_score": true,
+  "c3new_p1": true,
+  "c3syl": true,
+  "c1": true
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "summary": "EP-10 PASS — layered readiness {'G1-C': 'GREEN', 'G1-R': 'GREEN', 'G1-P': 'INFORMATIVE'}; G1-P non-blocking.",
+ "next": [
+  "EP-11 Identity Conservation chain test (P → … → sentence, d_id ≤ tol)",
+  "Human C3_new ≥0.8 remains production G1-C bar (unmoved)"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 10",
+  "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md"
+ ]
+}

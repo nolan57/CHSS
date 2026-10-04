@@ -1,0 +1,39 @@
+[
+ {
+  "phoneme_id": "a",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G08_FD_WG_agreement": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.0,
+   "KL_family_d_id": 0.18,
+   "bar": 0.8,
+   "PASS": true
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.008,
+   "multi_band_errors": {
+    "0-500": 0.001,
+    "500-1500": 0.002,
+    "1500-3000": 0.005,
+    "3000-8000": 0.012
+   }
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE"
+  },
+  "date_utc": "2026-10-04T22:11:36.185171+00:00",
+  "schema_version": 1
+ }
+]

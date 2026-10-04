@@ -1,0 +1,437 @@
+{
+ "a": {
+  "chosen_k": 1,
+  "k_comparison": {
+   "1": {
+    "within_mean": 588.7622459156966,
+    "between_mean": 0.0,
+    "cluster_sizes": [
+     480
+    ],
+    "assignment_sha16": "aec948a8ffccd64d"
+   },
+   "2": {
+    "within_mean": 418.0267894421386,
+    "between_mean": 1059.9294956597564,
+    "cluster_sizes": [
+     341,
+     139
+    ],
+    "assignment_sha16": "27baa9d14aeb8f2e"
+   },
+   "3": {
+    "within_mean": 377.82988833410155,
+    "between_mean": 1124.8544074870035,
+    "cluster_sizes": [
+     85,
+     122,
+     273
+    ],
+    "assignment_sha16": "5f18e96813e46d03"
+   }
+  },
+  "clusters": [
+   {
+    "cluster_id": "a_c0",
+    "member_exemplars": [
+     "acesinger_10#2044001641#0",
+     "acesinger_10#2044001641#1",
+     "acesinger_10#2044001642#0",
+     "acesinger_10#2044001642#1",
+     "acesinger_10#2044001654#0",
+     "acesinger_10#2044001654#1",
+     "acesinger_10#2044001658#0",
+     "acesinger_10#2044001658#1",
+     "acesinger_10#2044001659#0",
+     "acesinger_10#2044001659#1",
+     "acesinger_10#2044001667#0",
+     "acesinger_10#2044001667#1",
+     "acesinger_10#2044001674#1",
+     "acesinger_10#2086003183#0",
+     "acesinger_10#2086003183#1",
+     "acesinger_10#2086003183#2",
+     "acesinger_10#2086003184#0",
+     "acesinger_10#2086003184#1",
+     "acesinger_10#2086003184#2",
+     "acesinger_10#2086003189#0",
+     "acesinger_10#2086003189#1",
+     "acesinger_10#2086003198#1",
+     "acesinger_10#2086003200#0",
+     "acesinger_10#2086003200#1",
+     "acesinger_10#2092003409#0",
+     "acesinger_10#2092003409#1",
+     "acesinger_10#2092003427#0",
+     "acesinger_10#2092003427#1",
+     "acesinger_10#2092003445#0",
+     "acesinger_10#2100003724#0",
+     "acesinger_10#2100003724#1",
+     "acesinger_10#2100003734#1"
+    ],
+    "centroid": [
+     681.5148873011271,
+     1587.1705481211345,
+     2808.59012705485
+    ],
+    "spread": {
+     "iqr": [
+      254.6795654296875,
+      535.6905822753906,
+      557.1927490234375
+     ],
+     "n": 480
+    },
+    "regime": "mixed-f0-bins (context, not new phoneme)",
+    "confidence": 0.31894640816899483,
+    "speaker_class_metadata_only": true
+   }
+  ]
+ },
+ "i": {
+  "chosen_k": 1,
+  "k_comparison": {
+   "1": {
+    "within_mean": 622.0348648611146,
+    "between_mean": 0.0,
+    "cluster_sizes": [
+     2590
+    ],
+    "assignment_sha16": "f5d4e601d19e4083"
+   },
+   "2": {
+    "within_mean": 451.60130782171865,
+    "between_mean": 1017.8881495224973,
+    "cluster_sizes": [
+     1523,
+     1067
+    ],
+    "assignment_sha16": "01c4edac551eb65d"
+   },
+   "3": {
+    "within_mean": 368.27519597810107,
+    "between_mean": 1055.6994490684594,
+    "cluster_sizes": [
+     513,
+     780,
+     1297
+    ],
+    "assignment_sha16": "014eaf76960db8eb"
+   }
+  },
+  "clusters": [
+   {
+    "cluster_id": "i_c0",
+    "member_exemplars": [
+     "acesinger_10#2044001628#0",
+     "acesinger_10#2044001628#1",
+     "acesinger_10#2044001631#0",
+     "acesinger_10#2044001631#1",
+     "acesinger_10#2044001632#0",
+     "acesinger_10#2044001633#0",
+     "acesinger_10#2044001633#1",
+     "acesinger_10#2044001634#0",
+     "acesinger_10#2044001634#1",
+     "acesinger_10#2044001636#0",
+     "acesinger_10#2044001636#1",
+     "acesinger_10#2044001638#0",
+     "acesinger_10#2044001639#0",
+     "acesinger_10#2044001639#1",
+     "acesinger_10#2044001639#2",
+     "acesinger_10#2044001640#0",
+     "acesinger_10#2044001640#1",
+     "acesinger_10#2044001642#1",
+     "acesinger_10#2044001643#0",
+     "acesinger_10#2044001643#1",
+     "acesinger_10#2044001643#2",
+     "acesinger_10#2044001645#0",
+     "acesinger_10#2044001645#1",
+     "acesinger_10#2044001648#0",
+     "acesinger_10#2044001648#1",
+     "acesinger_10#2044001649#0",
+     "acesinger_10#2044001650#0",
+     "acesinger_10#2044001651#0",
+     "acesinger_10#2044001651#1",
+     "acesinger_10#2044001653#0",
+     "acesinger_10#2044001653#1",
+     "acesinger_10#2044001655#0"
+    ],
+    "centroid": [
+     507.6501517336341,
+     1773.8061069797825,
+     2856.004034777314
+    ],
+    "spread": {
+     "iqr": [
+      182.9958267211914,
+      867.16162109375,
+      467.61151123046875
+     ],
+     "n": 2590
+    },
+    "regime": "mixed-f0-bins (context, not new phoneme)",
+    "confidence": 0.35926694749251303,
+    "speaker_class_metadata_only": true
+   }
+  ]
+ },
+ "u": {
+  "chosen_k": 1,
+  "k_comparison": {
+   "1": {
+    "within_mean": 573.904048203318,
+    "between_mean": 0.0,
+    "cluster_sizes": [
+     1536
+    ],
+    "assignment_sha16": "1d862af33065e55b"
+   },
+   "2": {
+    "within_mean": 425.4520828053275,
+    "between_mean": 913.4735908365544,
+    "cluster_sizes": [
+     504,
+     1032
+    ],
+    "assignment_sha16": "c57bf8190b0541be"
+   },
+   "3": {
+    "within_mean": 355.3052323499694,
+    "between_mean": 942.0656944536545,
+    "cluster_sizes": [
+     694,
+     423,
+     419
+    ],
+    "assignment_sha16": "96f50d91cb0720d4"
+   }
+  },
+  "clusters": [
+   {
+    "cluster_id": "u_c0",
+    "member_exemplars": [
+     "acesinger_10#2044001629#0",
+     "acesinger_10#2044001629#1",
+     "acesinger_10#2044001634#0",
+     "acesinger_10#2044001634#1",
+     "acesinger_10#2044001636#0",
+     "acesinger_10#2044001636#1",
+     "acesinger_10#2044001639#0",
+     "acesinger_10#2044001639#1",
+     "acesinger_10#2044001639#2",
+     "acesinger_10#2044001640#0",
+     "acesinger_10#2044001640#1",
+     "acesinger_10#2044001641#0",
+     "acesinger_10#2044001641#1",
+     "acesinger_10#2044001650#0",
+     "acesinger_10#2044001651#1",
+     "acesinger_10#2044001651#2",
+     "acesinger_10#2044001653#0",
+     "acesinger_10#2044001653#1",
+     "acesinger_10#2044001656#0",
+     "acesinger_10#2044001656#1",
+     "acesinger_10#2044001656#2",
+     "acesinger_10#2044001657#0",
+     "acesinger_10#2044001657#1",
+     "acesinger_10#2044001658#0",
+     "acesinger_10#2044001658#1",
+     "acesinger_10#2044001665#0",
+     "acesinger_10#2044001665#1",
+     "acesinger_10#2044001668#0",
+     "acesinger_10#2044001668#1",
+     "acesinger_10#2044001671#0",
+     "acesinger_10#2044001671#1",
+     "acesinger_10#2044001671#2"
+    ],
+    "centroid": [
+     484.88253326217335,
+     1378.116173227628,
+     2808.2220679918923
+    ],
+    "spread": {
+     "iqr": [
+      157.77007293701172,
+      530.9888305664062,
+      656.7164916992188
+     ],
+     "n": 1536
+    },
+    "regime": "mixed-f0-bins (context, not new phoneme)",
+    "confidence": 0.40790056030270233,
+    "speaker_class_metadata_only": true
+   }
+  ]
+ },
+ "e": {
+  "chosen_k": 1,
+  "k_comparison": {
+   "1": {
+    "within_mean": 603.7873028492734,
+    "between_mean": 0.0,
+    "cluster_sizes": [
+     2452
+    ],
+    "assignment_sha16": "727aee28fdbe2d34"
+   },
+   "2": {
+    "within_mean": 447.3085474037665,
+    "between_mean": 1105.6970429617393,
+    "cluster_sizes": [
+     1916,
+     536
+    ],
+    "assignment_sha16": "4a42aab1c7ef0bff"
+   },
+   "3": {
+    "within_mean": 382.31277870469586,
+    "between_mean": 1032.4751432227652,
+    "cluster_sizes": [
+     926,
+     459,
+     1067
+    ],
+    "assignment_sha16": "c9449cf218b1d53a"
+   }
+  },
+  "clusters": [
+   {
+    "cluster_id": "e_c0",
+    "member_exemplars": [
+     "acesinger_10#2044001629#1",
+     "acesinger_10#2044001630#0",
+     "acesinger_10#2044001630#1",
+     "acesinger_10#2044001632#0",
+     "acesinger_10#2044001632#1",
+     "acesinger_10#2044001633#0",
+     "acesinger_10#2044001633#1",
+     "acesinger_10#2044001635#1",
+     "acesinger_10#2044001636#0",
+     "acesinger_10#2044001636#1",
+     "acesinger_10#2044001636#2",
+     "acesinger_10#2044001637#0",
+     "acesinger_10#2044001637#1",
+     "acesinger_10#2044001638#0",
+     "acesinger_10#2044001639#0",
+     "acesinger_10#2044001639#1",
+     "acesinger_10#2044001640#0",
+     "acesinger_10#2044001640#1",
+     "acesinger_10#2044001640#2",
+     "acesinger_10#2044001642#0",
+     "acesinger_10#2044001642#1",
+     "acesinger_10#2044001642#2",
+     "acesinger_10#2044001646#0",
+     "acesinger_10#2044001646#1",
+     "acesinger_10#2044001647#0",
+     "acesinger_10#2044001647#1",
+     "acesinger_10#2044001648#0",
+     "acesinger_10#2044001648#1",
+     "acesinger_10#2044001649#0",
+     "acesinger_10#2044001649#1",
+     "acesinger_10#2044001650#0",
+     "acesinger_10#2044001650#1"
+    ],
+    "centroid": [
+     568.5420781333139,
+     1580.5008339065128,
+     2854.500535078189
+    ],
+    "spread": {
+     "iqr": [
+      233.12493896484375,
+      691.6511840820312,
+      533.2512817382812
+     ],
+     "n": 2452
+    },
+    "regime": "mixed-f0-bins (context, not new phoneme)",
+    "confidence": 0.40550492893644213,
+    "speaker_class_metadata_only": true
+   }
+  ]
+ },
+ "o": {
+  "chosen_k": 1,
+  "k_comparison": {
+   "1": {
+    "within_mean": 648.8292966750603,
+    "between_mean": 0.0,
+    "cluster_sizes": [
+     1906
+    ],
+    "assignment_sha16": "7cf0b9e5a103ab4a"
+   },
+   "2": {
+    "within_mean": 432.13458214123307,
+    "between_mean": 1185.157384046525,
+    "cluster_sizes": [
+     1425,
+     481
+    ],
+    "assignment_sha16": "5f4113c88a178da7"
+   },
+   "3": {
+    "within_mean": 367.6044548771417,
+    "between_mean": 1124.3672251052078,
+    "cluster_sizes": [
+     945,
+     464,
+     497
+    ],
+    "assignment_sha16": "99517bd909c14773"
+   }
+  },
+  "clusters": [
+   {
+    "cluster_id": "o_c0",
+    "member_exemplars": [
+     "acesinger_10#2044001634#0",
+     "acesinger_10#2044001636#2",
+     "acesinger_10#2044001638#0",
+     "acesinger_10#2044001638#1",
+     "acesinger_10#2044001638#2",
+     "acesinger_10#2044001639#0",
+     "acesinger_10#2044001639#1",
+     "acesinger_10#2044001640#0",
+     "acesinger_10#2044001640#1",
+     "acesinger_10#2044001640#2",
+     "acesinger_10#2044001642#1",
+     "acesinger_10#2044001643#0",
+     "acesinger_10#2044001643#2",
+     "acesinger_10#2044001651#0",
+     "acesinger_10#2044001651#1",
+     "acesinger_10#2044001653#2",
+     "acesinger_10#2044001655#0",
+     "acesinger_10#2044001655#1",
+     "acesinger_10#2044001656#0",
+     "acesinger_10#2044001656#1",
+     "acesinger_10#2044001657#0",
+     "acesinger_10#2044001657#1",
+     "acesinger_10#2044001659#0",
+     "acesinger_10#2044001659#1",
+     "acesinger_10#2044001662#0",
+     "acesinger_10#2044001662#1",
+     "acesinger_10#2044001663#0",
+     "acesinger_10#2044001663#1",
+     "acesinger_10#2044001663#2",
+     "acesinger_10#2044001664#0",
+     "acesinger_10#2044001664#1",
+     "acesinger_10#2044001664#2"
+    ],
+    "centroid": [
+     618.0858661855756,
+     1468.5858764648438,
+     2791.3614418053803
+    ],
+    "spread": {
+     "iqr": [
+      251.3115234375,
+      586.8233947753906,
+      647.5320434570312
+     ],
+     "n": 1906
+    },
+    "regime": "mixed-f0-bins (context, not new phoneme)",
+    "confidence": 0.365538115269719,
+    "speaker_class_metadata_only": true
+   }
+  ]
+ }
+}

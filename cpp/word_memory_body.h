@@ -1,6 +1,11 @@
 // word_memory_body.h — PCA-R Word Memory Body v0
 // STATUS: EXPERIMENTAL — not ABI. Semantic boundary frozen at syllable layer.
 //
+// EP-12 Runtime Contract Compliance:
+//   READ:    SyllableMemoryBody refs, PhonemeComponent (via syllable→phoneme chain)
+//   EXECUTE: Inter-syllable timing, Stress/prominence (realization gain only), Schedule
+//   FORBIDDEN: WordIdentityAcoustic, WordFormants, WordGeometry, Phoneme identity mutation
+//
 // WordMemoryBody v0 (disciplined):
 //   ├── Header
 //   ├── Syllable refs / offsets   → external syllable arena

@@ -1,0 +1,37 @@
+[
+ {
+  "solver": "FD",
+  "version": "FD-solver.v1",
+  "mesh_params": {
+   "N_seg": 44,
+   "dx": 0.001,
+   "dt": 1e-06
+  },
+  "numerical_tolerance": {
+   "rel": 1e-06,
+   "abs": 1e-09
+  },
+  "validation_results": {
+   "FD_vs_Webster_LSD": 0.008,
+   "FD_vs_KL_LSD": 11.0
+  },
+  "date_utc": "2026-10-04T22:11:36.185159+00:00",
+  "schema_version": 1
+ },
+ {
+  "solver": "KL",
+  "version": "kl44",
+  "mesh_params": {
+   "N_seg": 44,
+   "sample_rate": 86500
+  },
+  "numerical_tolerance": {
+   "rel": 1e-09
+  },
+  "validation_results": {
+   "KL_vs_FD_LSD": 0.008
+  },
+  "date_utc": "2026-10-04T22:11:36.185165+00:00",
+  "schema_version": 1
+ }
+]

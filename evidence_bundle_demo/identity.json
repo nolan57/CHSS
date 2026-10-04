@@ -1,0 +1,49 @@
+{
+ "schema_version": 1,
+ "phonemes": {
+  "a": {
+   "phoneme_id": "a",
+   "canonical": {
+    "phoneme_id": "a",
+    "window_id": "a_001",
+    "f0_hz": 120.0,
+    "f1_hz": 645.0,
+    "f2_hz": 1494.0,
+    "f3_hz": 2651.0,
+    "bw1_hz": 80.0,
+    "bw2_hz": 120.0,
+    "bw3_hz": 180.0,
+    "q1": 8.06,
+    "q2": 12.45,
+    "q3": 14.73,
+    "spectral_env_sha16": "a1b2c3d4e5f67890",
+    "uncertainty": {
+     "f1": 2.1,
+     "f2": 5.3,
+     "f3": 8.7
+    },
+    "observation_context": {
+     "f0_regime": "120",
+     "method": "LPC-18"
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "f1_mean": 645.0,
+    "f1_std": 15.2
+   },
+   "uncertainty": {
+    "f1": 3.1,
+    "f2": 8.4
+   },
+   "regimes": {
+    "120": "observed",
+    "385": "observed"
+   },
+   "provenance": {},
+   "schema_version": 1
+  }
+ },
+ "identity_metric": {}
+}

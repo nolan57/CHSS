@@ -1,0 +1,757 @@
+{
+ "a": {
+  "provenance": {
+   "corpus": "OpenCPOP via data03_stg2_real_geo geo_library.npz",
+   "IdentityFactory": "identity_factory v1 (EP-01)",
+   "geometry_source": "geo-lib a19/a44 (not used as identity)",
+   "source_hash": {
+    "geo_library.npz": "67b9dc1a20ddd439",
+    "dA9_vowel_geo_lib.npz": "4894cf06c5401cac"
+   },
+   "package_sha16": "8de31a49d0199857",
+   "obs": {
+    "f0_regime": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "window_ms": [
+     24.0,
+     24.0
+    ],
+    "snr_db": null,
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "recording_condition": "OpenCPOP studio singing",
+    "sample_rate_hz": 16000,
+    "extra": {
+     "f0_bins": [
+      "<55",
+      "55-67",
+      ">=67"
+     ],
+     "note": "F0 is context, not identity"
+    },
+    "invariant": "F0 != identity; F0 = observation/realization context"
+   }
+  },
+  "exemplars": [
+   {
+    "exemplar_id": "a_ex000",
+    "observation_ref": "acesinger_17#2086003200#1",
+    "sample_id": "acesinger_17#2086003200",
+    "F1": 1321.05322265625,
+    "F2": 1837.8875732421875,
+    "F3": 3071.08935546875,
+    "q_g": 0.021246537566184998,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_17",
+    "score_key": "f1",
+    "score_mode": "max",
+    "score": 1321.05322265625,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.2393767237663269,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "a_ex001",
+    "observation_ref": "acesinger_15#2100003741#1",
+    "sample_id": "acesinger_15#2100003741",
+    "F1": 1183.337890625,
+    "F2": 1864.360107421875,
+    "F3": 2961.883544921875,
+    "q_g": 0.14929357171058655,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_15",
+    "score_key": "f1",
+    "score_mode": "max",
+    "score": 1183.337890625,
+    "provenance": {
+     "n_frames": 7,
+     "rel_err": 0.19668085873126984,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "a_ex002",
+    "observation_ref": "acesinger_15#2086003184#0",
+    "sample_id": "acesinger_15#2086003184",
+    "F1": 1171.9725341796875,
+    "F2": 2003.019287109375,
+    "F3": 3304.19873046875,
+    "q_g": 0.0029006917029619217,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_15",
+    "score_key": "f1",
+    "score_mode": "max",
+    "score": 1171.9725341796875,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.2485496550798416,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "a_ex003",
+    "observation_ref": "acesinger_15#2044001641#0",
+    "sample_id": "acesinger_15#2044001641",
+    "F1": 1154.109375,
+    "F2": 1932.7490234375,
+    "F3": 3285.01611328125,
+    "q_g": 0.02799559012055397,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_15",
+    "score_key": "f1",
+    "score_mode": "max",
+    "score": 1154.109375,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.22667033970355988,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "a_ex004",
+    "observation_ref": "acesinger_17#2086003183#0",
+    "sample_id": "acesinger_17#2086003183",
+    "F1": 1146.015380859375,
+    "F2": 1754.005859375,
+    "F3": 2878.06298828125,
+    "q_g": 0.07231191545724869,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_17",
+    "score_key": "f1",
+    "score_mode": "max",
+    "score": 1146.015380859375,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.18974007666110992,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   }
+  ],
+  "regime_index": {
+   "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+   "f0_bins": [
+    "<55",
+    "55-67",
+    ">=67"
+   ],
+   "rule": "regime is observation context; phoneme_id unchanged (EP2-I05)"
+  }
+ },
+ "i": {
+  "provenance": {
+   "corpus": "OpenCPOP via data03_stg2_real_geo geo_library.npz",
+   "IdentityFactory": "identity_factory v1 (EP-01)",
+   "geometry_source": "geo-lib a19/a44 (not used as identity)",
+   "source_hash": {
+    "geo_library.npz": "67b9dc1a20ddd439",
+    "dA9_vowel_geo_lib.npz": "4894cf06c5401cac"
+   },
+   "package_sha16": "451e05f0aa22e536",
+   "obs": {
+    "f0_regime": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "window_ms": [
+     24.0,
+     24.0
+    ],
+    "snr_db": null,
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "recording_condition": "OpenCPOP studio singing",
+    "sample_rate_hz": 16000,
+    "extra": {
+     "f0_bins": [
+      "<55",
+      "55-67",
+      ">=67"
+     ],
+     "note": "F0 is context, not identity"
+    },
+    "invariant": "F0 != identity; F0 = observation/realization context"
+   }
+  },
+  "exemplars": [
+   {
+    "exemplar_id": "i_ex000",
+    "observation_ref": "acesinger_11#2044001670#0",
+    "sample_id": "acesinger_11#2044001670",
+    "F1": 415.2171936035156,
+    "F2": 3112.1953125,
+    "F3": 3427.55224609375,
+    "q_g": 0.1325528472661972,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_11",
+    "score_key": "f2",
+    "score_mode": "max",
+    "score": 3112.1953125,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.183723583817482,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "i_ex001",
+    "observation_ref": "acesinger_13#2086003213#0",
+    "sample_id": "acesinger_13#2086003213",
+    "F1": 651.4735107421875,
+    "F2": 3087.09130859375,
+    "F3": 3475.055419921875,
+    "q_g": 0.015165586024522781,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_13",
+    "score_key": "f2",
+    "score_mode": "max",
+    "score": 3087.09130859375,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.23736201226711273,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "i_ex002",
+    "observation_ref": "acesinger_22#2044001639#0",
+    "sample_id": "acesinger_22#2044001639",
+    "F1": 484.4872741699219,
+    "F2": 3072.70947265625,
+    "F3": 3155.503173828125,
+    "q_g": 0.10902009159326553,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_22",
+    "score_key": "f2",
+    "score_mode": "max",
+    "score": 3072.70947265625,
+    "provenance": {
+     "n_frames": 4,
+     "rel_err": 0.18186244368553162,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "i_ex003",
+    "observation_ref": "acesinger_19#2092003409#2",
+    "sample_id": "acesinger_19#2092003409",
+    "F1": 329.9145202636719,
+    "F2": 3072.492919921875,
+    "F3": 3283.712158203125,
+    "q_g": 0.11155784875154495,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_19",
+    "score_key": "f2",
+    "score_mode": "max",
+    "score": 3072.492919921875,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.15703512728214264,
+     "nasal": false,
+     "slot": 2,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "i_ex004",
+    "observation_ref": "acesinger_22#2100003735#0",
+    "sample_id": "acesinger_22#2100003735",
+    "F1": 392.702392578125,
+    "F2": 3034.010009765625,
+    "F3": 3465.6826171875,
+    "q_g": 0.04408913105726242,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_22",
+    "score_key": "f2",
+    "score_mode": "max",
+    "score": 3034.010009765625,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.21325905621051788,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   }
+  ],
+  "regime_index": {
+   "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+   "f0_bins": [
+    "<55",
+    "55-67",
+    ">=67"
+   ],
+   "rule": "regime is observation context; phoneme_id unchanged (EP2-I05)"
+  }
+ },
+ "u": {
+  "provenance": {
+   "corpus": "OpenCPOP via data03_stg2_real_geo geo_library.npz",
+   "IdentityFactory": "identity_factory v1 (EP-01)",
+   "geometry_source": "geo-lib a19/a44 (not used as identity)",
+   "source_hash": {
+    "geo_library.npz": "67b9dc1a20ddd439",
+    "dA9_vowel_geo_lib.npz": "4894cf06c5401cac"
+   },
+   "package_sha16": "7e20b56d7d5430ba",
+   "obs": {
+    "f0_regime": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "window_ms": [
+     24.0,
+     24.0
+    ],
+    "snr_db": null,
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "recording_condition": "OpenCPOP studio singing",
+    "sample_rate_hz": 16000,
+    "extra": {
+     "f0_bins": [
+      "<55",
+      "55-67",
+      ">=67"
+     ],
+     "note": "F0 is context, not identity"
+    },
+    "invariant": "F0 != identity; F0 = observation/realization context"
+   }
+  },
+  "exemplars": [
+   {
+    "exemplar_id": "u_ex000",
+    "observation_ref": "acesinger_18#2044001656#2",
+    "sample_id": "acesinger_18#2044001656",
+    "F1": 227.87747192382812,
+    "F2": 792.9810180664062,
+    "F3": 3076.4755859375,
+    "q_g": 0.21355202794075012,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_18",
+    "score_key": "f1f2",
+    "score_mode": "min",
+    "score": 1020.8584899902344,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.07203997671604156,
+     "nasal": false,
+     "slot": 2,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "u_ex001",
+    "observation_ref": "acesinger_11#2044001639#2",
+    "sample_id": "acesinger_11#2044001639",
+    "F1": 221.58140563964844,
+    "F2": 812.9847412109375,
+    "F3": 2152.6435546875,
+    "q_g": 0.15496551990509033,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_11",
+    "score_key": "f1f2",
+    "score_mode": "min",
+    "score": 1034.566146850586,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.12086206674575806,
+     "nasal": false,
+     "slot": 2,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "u_ex002",
+    "observation_ref": "acesinger_18#2044001671#2",
+    "sample_id": "acesinger_18#2044001671",
+    "F1": 241.12843322753906,
+    "F2": 801.5116577148438,
+    "F3": 3163.674072265625,
+    "q_g": 0.2830968499183655,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_18",
+    "score_key": "f1f2",
+    "score_mode": "min",
+    "score": 1042.6400909423828,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.01408595871180296,
+     "nasal": false,
+     "slot": 2,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "u_ex003",
+    "observation_ref": "acesinger_15#2044001629#0",
+    "sample_id": "acesinger_15#2044001629",
+    "F1": 405.4949035644531,
+    "F2": 641.5320434570312,
+    "F3": 3102.069091796875,
+    "q_g": 0.29085758328437805,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_15",
+    "score_key": "f1f2",
+    "score_mode": "min",
+    "score": 1047.0269470214844,
+    "provenance": {
+     "n_frames": 7,
+     "rel_err": 0.1461222916841507,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "u_ex004",
+    "observation_ref": "acesinger_11#2044001671#1",
+    "sample_id": "acesinger_11#2044001671",
+    "F1": 291.2618713378906,
+    "F2": 759.18115234375,
+    "F3": 2270.508056640625,
+    "q_g": 0.4706180989742279,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_11",
+    "score_key": "f1f2",
+    "score_mode": "min",
+    "score": 1050.4430236816406,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.014690946787595749,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   }
+  ],
+  "regime_index": {
+   "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+   "f0_bins": [
+    "<55",
+    "55-67",
+    ">=67"
+   ],
+   "rule": "regime is observation context; phoneme_id unchanged (EP2-I05)"
+  }
+ },
+ "e": {
+  "provenance": {
+   "corpus": "OpenCPOP via data03_stg2_real_geo geo_library.npz",
+   "IdentityFactory": "identity_factory v1 (EP-01)",
+   "geometry_source": "geo-lib a19/a44 (not used as identity)",
+   "source_hash": {
+    "geo_library.npz": "67b9dc1a20ddd439",
+    "dA9_vowel_geo_lib.npz": "4894cf06c5401cac"
+   },
+   "package_sha16": "51fb944926e41b13",
+   "obs": {
+    "f0_regime": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "window_ms": [
+     24.0,
+     24.0
+    ],
+    "snr_db": null,
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "recording_condition": "OpenCPOP studio singing",
+    "sample_rate_hz": 16000,
+    "extra": {
+     "f0_bins": [
+      "<55",
+      "55-67",
+      ">=67"
+     ],
+     "note": "F0 is context, not identity"
+    },
+    "invariant": "F0 != identity; F0 = observation/realization context"
+   }
+  },
+  "exemplars": [
+   {
+    "exemplar_id": "e_ex000",
+    "observation_ref": "acesinger_12#2086003184#1",
+    "sample_id": "acesinger_12#2086003184",
+    "F1": 635.3226318359375,
+    "F2": 1570.7645263671875,
+    "F3": 2965.734375,
+    "q_g": 0.45011505484580994,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_12",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1570.7645263671875,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.024942472577095032,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "e_ex001",
+    "observation_ref": "acesinger_23#2044001635#1",
+    "sample_id": "acesinger_23#2044001635",
+    "F1": 614.4208374023438,
+    "F2": 1570.889892578125,
+    "F3": 2826.483642578125,
+    "q_g": 0.2599899470806122,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_23",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1570.889892578125,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.03334171697497368,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "e_ex002",
+    "observation_ref": "acesinger_10#2044001642#1",
+    "sample_id": "acesinger_10#2044001642",
+    "F1": 764.958740234375,
+    "F2": 1570.923583984375,
+    "F3": 2809.05712890625,
+    "q_g": 0.3894502818584442,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_10",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1570.923583984375,
+    "provenance": {
+     "n_frames": 5,
+     "rel_err": 0.05527485907077789,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "e_ex003",
+    "observation_ref": "acesinger_21#2100003723#0",
+    "sample_id": "acesinger_21#2100003723",
+    "F1": 1002.0391845703125,
+    "F2": 1571.47412109375,
+    "F3": 3550.9482421875,
+    "q_g": 0.3518208861351013,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_21",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1571.47412109375,
+    "provenance": {
+     "n_frames": 27,
+     "rel_err": 0.16204477846622467,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "e_ex004",
+    "observation_ref": "acesinger_14#2086003178#0",
+    "sample_id": "acesinger_14#2086003178",
+    "F1": 422.9629821777344,
+    "F2": 1569.9327392578125,
+    "F3": 2700.29833984375,
+    "q_g": 0.771551251411438,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_14",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1569.9327392578125,
+    "provenance": {
+     "n_frames": 8,
+     "rel_err": 0.008890237659215927,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   }
+  ],
+  "regime_index": {
+   "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+   "f0_bins": [
+    "<55",
+    "55-67",
+    ">=67"
+   ],
+   "rule": "regime is observation context; phoneme_id unchanged (EP2-I05)"
+  }
+ },
+ "o": {
+  "provenance": {
+   "corpus": "OpenCPOP via data03_stg2_real_geo geo_library.npz",
+   "IdentityFactory": "identity_factory v1 (EP-01)",
+   "geometry_source": "geo-lib a19/a44 (not used as identity)",
+   "source_hash": {
+    "geo_library.npz": "67b9dc1a20ddd439",
+    "dA9_vowel_geo_lib.npz": "4894cf06c5401cac"
+   },
+   "package_sha16": "04d0e0d8d1afbfc5",
+   "obs": {
+    "f0_regime": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "window_ms": [
+     24.0,
+     24.0
+    ],
+    "snr_db": null,
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "recording_condition": "OpenCPOP studio singing",
+    "sample_rate_hz": 16000,
+    "extra": {
+     "f0_bins": [
+      "<55",
+      "55-67",
+      ">=67"
+     ],
+     "note": "F0 is context, not identity"
+    },
+    "invariant": "F0 != identity; F0 = observation/realization context"
+   }
+  },
+  "exemplars": [
+   {
+    "exemplar_id": "o_ex000",
+    "observation_ref": "acesinger_23#2092003446#1",
+    "sample_id": "acesinger_23#2092003446",
+    "F1": 813.2191772460938,
+    "F2": 1329.850341796875,
+    "F3": 3115.93310546875,
+    "q_g": 0.5380110144615173,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_23",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1329.850341796875,
+    "provenance": {
+     "n_frames": 8,
+     "rel_err": 0.08187154680490494,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "o_ex001",
+    "observation_ref": "acesinger_13#2092003444#1",
+    "sample_id": "acesinger_13#2092003444",
+    "F1": 823.1275634765625,
+    "F2": 1328.0498046875,
+    "F3": 3505.38134765625,
+    "q_g": 0.39295461773872375,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_13",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1328.0498046875,
+    "provenance": {
+     "n_frames": 8,
+     "rel_err": 0.12720167636871338,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "o_ex002",
+    "observation_ref": "acesinger_14#2086003208#0",
+    "sample_id": "acesinger_14#2086003208",
+    "F1": 625.2462158203125,
+    "F2": 1327.8525390625,
+    "F3": 2891.657958984375,
+    "q_g": 0.3555452823638916,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_14",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1327.8525390625,
+    "provenance": {
+     "n_frames": 4,
+     "rel_err": 0.02778419479727745,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "o_ex003",
+    "observation_ref": "acesinger_21#2086003179#0",
+    "sample_id": "acesinger_21#2086003179",
+    "F1": 608.8233032226562,
+    "F2": 1327.806884765625,
+    "F3": 3248.076171875,
+    "q_g": 0.26189568638801575,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_21",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1327.806884765625,
+    "provenance": {
+     "n_frames": 4,
+     "rel_err": 0.08631519228219986,
+     "nasal": false,
+     "slot": 0,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   },
+   {
+    "exemplar_id": "o_ex004",
+    "observation_ref": "acesinger_16#2086003191#1",
+    "sample_id": "acesinger_16#2086003191",
+    "F1": 274.3182678222656,
+    "F2": 1327.492919921875,
+    "F3": 2671.313720703125,
+    "q_g": 0.21884125471115112,
+    "regime": "f0_bin=2",
+    "speaker_class": "singer_16",
+    "score_key": "f2",
+    "score_mode": "mid",
+    "score": 1327.492919921875,
+    "provenance": {
+     "n_frames": 3,
+     "rel_err": 0.0676322877407074,
+     "nasal": false,
+     "slot": 1,
+     "chain": "window → IdentityFactory package → corpus"
+    }
+   }
+  ],
+  "regime_index": {
+   "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+   "f0_bins": [
+    "<55",
+    "55-67",
+    ">=67"
+   ],
+   "rule": "regime is observation context; phoneme_id unchanged (EP2-I05)"
+  }
+ }
+}

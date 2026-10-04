@@ -1,0 +1,31 @@
+[
+ {
+  "phoneme_id": "a",
+  "solver": "GeometryInversionEngine.v1",
+  "solver_version": "1.0",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "formants": 1.0,
+   "smoothness": 0.1,
+   "CSA": 0.05,
+   "F3": 0.05,
+   "passivity": 10.0,
+   "tube": 10.0
+  },
+  "q_g_contribution": {
+   "mean": 0.92
+  },
+  "residuals": {
+   "formants": 0.02,
+   "smoothness": 0.08
+  },
+  "pareto_method": "NSGA-II",
+  "date_utc": "2026-10-04T22:11:36.185151+00:00",
+  "schema_version": 1
+ }
+]

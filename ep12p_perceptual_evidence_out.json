@@ -1,0 +1,721 @@
+{
+ "phase": "EP-12-P",
+ "gate": "EP-12-P parallel perceptual EVIDENCE track (SOFT)",
+ "verdict": "PASS",
+ "claim": "EVIDENCE_ONLY — NOT production perception acceptance",
+ "gates": {
+  "EP12P-1 objective metrics computed on real/render pairs": true,
+  "EP12P-2 ABX/SIM protocols registered (results pending)": true,
+  "EP12P-3 which-real informative only": true,
+  "EP12P-4 coarticulation machine continuity available": true,
+  "EP12P-5 soft-gates only (not production acceptance)": true,
+  "EP12P-G01 EP-12 contract not relaxed": true,
+  "EP12P-G02 PCF-1 unchanged": true
+ },
+ "soft_gates": {
+  "ABX_same_identity_rate_min": 0.7,
+  "SIM_min": 0.75,
+  "MCD_track_only": true,
+  "F0_RMSE_track_only": true,
+  "formant_jump_hz_warn": 80.0
+ },
+ "packages": {
+  "c3": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_c3_a.wav",
+     "render": "render_c3_a.wav",
+     "mcd_db": 189.9290550085384,
+     "f0_rmse_hz": 198.00858724956896,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_c3_i.wav",
+     "render": "render_c3_i.wav",
+     "mcd_db": 157.8850392432004,
+     "f0_rmse_hz": 190.68027941806497,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_c3_u.wav",
+     "render": "render_c3_u.wav",
+     "mcd_db": 143.61422533403706,
+     "f0_rmse_hz": 181.16284928721947,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_c3_e.wav",
+     "render": "render_c3_e.wav",
+     "mcd_db": 134.88237955994532,
+     "f0_rmse_hz": 174.1642775052001,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_c3_o.wav",
+     "render": "render_c3_o.wav",
+     "mcd_db": 151.26062569001022,
+     "f0_rmse_hz": 114.47270887143783,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 155.5142649671463,
+   "f0_rmse_mean_hz": 171.69774046629826
+  },
+  "c3_120": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_c3_120_a.wav",
+     "render": "render_c3_120_a.wav",
+     "mcd_db": 96.96861264857725,
+     "f0_rmse_hz": 5.71790255367269,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_c3_120_i.wav",
+     "render": "render_c3_120_i.wav",
+     "mcd_db": 72.07307003069313,
+     "f0_rmse_hz": 1.379535095321674,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_c3_120_u.wav",
+     "render": "render_c3_120_u.wav",
+     "mcd_db": 78.10042586296512,
+     "f0_rmse_hz": 3.8679781590408555,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_c3_120_e.wav",
+     "render": "render_c3_120_e.wav",
+     "mcd_db": 74.83093372795373,
+     "f0_rmse_hz": 2.447923946978063,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_c3_120_o.wav",
+     "render": "render_c3_120_o.wav",
+     "mcd_db": 89.2447609925363,
+     "f0_rmse_hz": 1.7353069024561736,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 82.2435606525451,
+   "f0_rmse_mean_hz": 3.029729331493891
+  },
+  "c3_120_p1": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_c3_120_p1_a.wav",
+     "render": "render_c3_120_p1_a.wav",
+     "mcd_db": 112.5058133780193,
+     "f0_rmse_hz": 5.71790255367269,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_c3_120_p1_i.wav",
+     "render": "render_c3_120_p1_i.wav",
+     "mcd_db": 81.73670617494943,
+     "f0_rmse_hz": 1.379535095321674,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_c3_120_p1_u.wav",
+     "render": "render_c3_120_p1_u.wav",
+     "mcd_db": 79.36079940806769,
+     "f0_rmse_hz": 3.8679781590408555,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_c3_120_p1_e.wav",
+     "render": "render_c3_120_p1_e.wav",
+     "mcd_db": 78.14660638165407,
+     "f0_rmse_hz": 2.447923946978063,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_c3_120_p1_o.wav",
+     "render": "render_c3_120_p1_o.wav",
+     "mcd_db": 90.93196195382073,
+     "f0_rmse_hz": 1.7353069024561736,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 88.53637745930224,
+   "f0_rmse_mean_hz": 3.029729331493891
+  },
+  "c3_f0strat": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_410_a.wav",
+     "render": "render_410_a.wav",
+     "mcd_db": 130.1566051437031,
+     "f0_rmse_hz": 23.11292088234282,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_410_i.wav",
+     "render": "render_410_i.wav",
+     "mcd_db": 105.15276652668726,
+     "f0_rmse_hz": 7.416426471074126,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_410_u.wav",
+     "render": "render_410_u.wav",
+     "mcd_db": 109.3491047909419,
+     "f0_rmse_hz": 25.481943153903245,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_410_e.wav",
+     "render": "render_410_e.wav",
+     "mcd_db": 100.3805068454155,
+     "f0_rmse_hz": 5.767395593242263,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_410_o.wav",
+     "render": "render_410_o.wav",
+     "mcd_db": 145.87435235173342,
+     "f0_rmse_hz": 0.0,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 118.18266713169623,
+   "f0_rmse_mean_hz": 12.355737220112491
+  },
+  "c3_re": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_c3_re_a.wav",
+     "render": "render_c3_re_a.wav",
+     "mcd_db": 138.05776191183404,
+     "f0_rmse_hz": 22.90591834025509,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_c3_re_i.wav",
+     "render": "render_c3_re_i.wav",
+     "mcd_db": 104.02940565425125,
+     "f0_rmse_hz": 7.339877040423963,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_c3_re_u.wav",
+     "render": "render_c3_re_u.wav",
+     "mcd_db": 95.36111438563242,
+     "f0_rmse_hz": 23.454388908365377,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_c3_re_e.wav",
+     "render": "render_c3_re_e.wav",
+     "mcd_db": 114.82902253162274,
+     "f0_rmse_hz": 6.5641339762339985,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_c3_re_o.wav",
+     "render": "render_c3_re_o.wav",
+     "mcd_db": 122.9129577850528,
+     "f0_rmse_hz": 2.8090519046817035,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 115.03805245367865,
+   "f0_rmse_mean_hz": 12.614674033992026
+  },
+  "c3_re_p1": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_c3_re_p1_a.wav",
+     "render": "render_c3_re_p1_a.wav",
+     "mcd_db": 101.62122672639508,
+     "f0_rmse_hz": 22.90591834025509,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_c3_re_p1_i.wav",
+     "render": "render_c3_re_p1_i.wav",
+     "mcd_db": 69.72007826631364,
+     "f0_rmse_hz": 7.339877040423963,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_c3_re_p1_u.wav",
+     "render": "render_c3_re_p1_u.wav",
+     "mcd_db": 75.4054276814375,
+     "f0_rmse_hz": 23.454388908365377,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_c3_re_p1_e.wav",
+     "render": "render_c3_re_p1_e.wav",
+     "mcd_db": 79.52245802390608,
+     "f0_rmse_hz": 6.5641339762339985,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_c3_re_p1_o.wav",
+     "render": "render_c3_re_p1_o.wav",
+     "mcd_db": 101.9624321590278,
+     "f0_rmse_hz": 2.8090519046817035,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 85.64632457141603,
+   "f0_rmse_mean_hz": 12.614674033992026
+  },
+  "c3_rrc1_120": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_rrc1_120_a.wav",
+     "render": "render_rrc1_120_a.wav",
+     "mcd_db": 175.41908866745823,
+     "f0_rmse_hz": 6.231364901719696,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_rrc1_120_i.wav",
+     "render": "render_rrc1_120_i.wav",
+     "mcd_db": 150.7594385104906,
+     "f0_rmse_hz": 2.1656223139255624,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_rrc1_120_u.wav",
+     "render": "render_rrc1_120_u.wav",
+     "mcd_db": 138.52728865173577,
+     "f0_rmse_hz": 3.612447616410963,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_rrc1_120_e.wav",
+     "render": "render_rrc1_120_e.wav",
+     "mcd_db": 135.5569814549318,
+     "f0_rmse_hz": 4.053344134922416,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_rrc1_120_o.wav",
+     "render": "render_rrc1_120_o.wav",
+     "mcd_db": 133.18640317835104,
+     "f0_rmse_hz": 2.026702195815905,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 146.68984009259347,
+   "f0_rmse_mean_hz": 3.617896232558908
+  },
+  "c3_rrc1_nat": {
+   "pairs": [
+    {
+     "vowel": "a",
+     "real": "real_rrc1_nat_a.wav",
+     "render": "render_rrc1_nat_a.wav",
+     "mcd_db": 91.37836925593012,
+     "f0_rmse_hz": 23.14270824365187,
+     "n_samples_real": 6880,
+     "n_samples_render": 6880
+    },
+    {
+     "vowel": "i",
+     "real": "real_rrc1_nat_i.wav",
+     "render": "render_rrc1_nat_i.wav",
+     "mcd_db": 71.98278092667655,
+     "f0_rmse_hz": 7.339877040423963,
+     "n_samples_real": 7552,
+     "n_samples_render": 7552
+    },
+    {
+     "vowel": "u",
+     "real": "real_rrc1_nat_u.wav",
+     "render": "render_rrc1_nat_u.wav",
+     "mcd_db": 97.24080563700987,
+     "f0_rmse_hz": 23.727036149160206,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "e",
+     "real": "real_rrc1_nat_e.wav",
+     "render": "render_rrc1_nat_e.wav",
+     "mcd_db": 66.50041019954877,
+     "f0_rmse_hz": 7.907930159505929,
+     "n_samples_real": 4800,
+     "n_samples_render": 4800
+    },
+    {
+     "vowel": "o",
+     "real": "real_rrc1_nat_o.wav",
+     "render": "render_rrc1_nat_o.wav",
+     "mcd_db": 122.32036110363747,
+     "f0_rmse_hz": 3.063857446700328,
+     "n_samples_real": 6329,
+     "n_samples_render": 6329
+    }
+   ],
+   "mcd_mean_db": 89.88454542456056,
+   "f0_rmse_mean_hz": 13.03628180788846
+  }
+ },
+ "protocols": {
+  "L1_identity": {
+   "ABX": {
+    "status": "PROTOCOL_READY",
+    "design": "A=real reference, B=synthesis, X=random; same-identity judgment",
+    "soft_gate": "same-identity ≥ 0.7",
+    "result": {
+     "status": "PENDING_HUMAN",
+     "n_trials": 20,
+     "rate_same_identity": null,
+     "soft_bar": 0.7,
+     "sheet": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx.html",
+     "keys": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx_keys.json",
+     "fill_via": "score_ep12p_abx.py after listen (answers file)"
+    }
+   },
+   "SIM": {
+    "status": "PROTOCOL_READY",
+    "design": "speaker encoder / voiceprint cosine(real, syn)",
+    "soft_gate": "SIM ≥ 0.75",
+    "result": {
+     "status": "COMPUTED",
+     "instrument": "log-mel cosine → [0,1] (NOT speaker-encoder SIM)",
+     "soft_bar": 0.75,
+     "mean": 0.8246445046094756,
+     "n": 20,
+     "rows": [
+      {
+       "package": "c3_re_p1",
+       "vowel": "a",
+       "real": "real_c3_re_p1_a.wav",
+       "render": "render_c3_re_p1_a.wav",
+       "SIM_proxy": 0.9264343409042402,
+       "logmel_cosine": 0.8528686818084802,
+       "centroid_ratio": 0.9923325050780933,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re_p1",
+       "vowel": "i",
+       "real": "real_c3_re_p1_i.wav",
+       "render": "render_c3_re_p1_i.wav",
+       "SIM_proxy": 0.9676792796436696,
+       "logmel_cosine": 0.9353585592873392,
+       "centroid_ratio": 0.8571033145819978,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re_p1",
+       "vowel": "u",
+       "real": "real_c3_re_p1_u.wav",
+       "render": "render_c3_re_p1_u.wav",
+       "SIM_proxy": 0.9058787337669778,
+       "logmel_cosine": 0.8117574675339557,
+       "centroid_ratio": 0.9541655965624058,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re_p1",
+       "vowel": "e",
+       "real": "real_c3_re_p1_e.wav",
+       "render": "render_c3_re_p1_e.wav",
+       "SIM_proxy": 0.9346111755994562,
+       "logmel_cosine": 0.8692223511989122,
+       "centroid_ratio": 0.9482621196503702,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re_p1",
+       "vowel": "o",
+       "real": "real_c3_re_p1_o.wav",
+       "render": "render_c3_re_p1_o.wav",
+       "SIM_proxy": 0.8551426797414848,
+       "logmel_cosine": 0.7102853594829697,
+       "centroid_ratio": 0.6528605502178682,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120_p1",
+       "vowel": "a",
+       "real": "real_c3_120_p1_a.wav",
+       "render": "render_c3_120_p1_a.wav",
+       "SIM_proxy": 0.8280081630344648,
+       "logmel_cosine": 0.6560163260689296,
+       "centroid_ratio": 0.8505992574828726,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120_p1",
+       "vowel": "i",
+       "real": "real_c3_120_p1_i.wav",
+       "render": "render_c3_120_p1_i.wav",
+       "SIM_proxy": 0.8010274741539551,
+       "logmel_cosine": 0.6020549483079102,
+       "centroid_ratio": 0.7495694104963112,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120_p1",
+       "vowel": "u",
+       "real": "real_c3_120_p1_u.wav",
+       "render": "render_c3_120_p1_u.wav",
+       "SIM_proxy": 0.8733839424509166,
+       "logmel_cosine": 0.7467678849018331,
+       "centroid_ratio": 0.7523956647687,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120_p1",
+       "vowel": "e",
+       "real": "real_c3_120_p1_e.wav",
+       "render": "render_c3_120_p1_e.wav",
+       "SIM_proxy": 0.8235337542928275,
+       "logmel_cosine": 0.647067508585655,
+       "centroid_ratio": 0.7749870307867176,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120_p1",
+       "vowel": "o",
+       "real": "real_c3_120_p1_o.wav",
+       "render": "render_c3_120_p1_o.wav",
+       "SIM_proxy": 0.7570660514350034,
+       "logmel_cosine": 0.5141321028700068,
+       "centroid_ratio": 0.6424491831167628,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re",
+       "vowel": "a",
+       "real": "real_c3_re_a.wav",
+       "render": "render_c3_re_a.wav",
+       "SIM_proxy": 0.769886196397351,
+       "logmel_cosine": 0.539772392794702,
+       "centroid_ratio": 0.3482611992407674,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re",
+       "vowel": "i",
+       "real": "real_c3_re_i.wav",
+       "render": "render_c3_re_i.wav",
+       "SIM_proxy": 0.7230754253027107,
+       "logmel_cosine": 0.4461508506054216,
+       "centroid_ratio": 0.27038501357076433,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re",
+       "vowel": "u",
+       "real": "real_c3_re_u.wav",
+       "render": "render_c3_re_u.wav",
+       "SIM_proxy": 0.8210381157220066,
+       "logmel_cosine": 0.6420762314440132,
+       "centroid_ratio": 0.29536235103978514,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re",
+       "vowel": "e",
+       "real": "real_c3_re_e.wav",
+       "render": "render_c3_re_e.wav",
+       "SIM_proxy": 0.6628615639879929,
+       "logmel_cosine": 0.32572312797598574,
+       "centroid_ratio": 0.2856774828096888,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_re",
+       "vowel": "o",
+       "real": "real_c3_re_o.wav",
+       "render": "render_c3_re_o.wav",
+       "SIM_proxy": 0.6677925997023452,
+       "logmel_cosine": 0.3355851994046903,
+       "centroid_ratio": 0.27589646070171225,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120",
+       "vowel": "a",
+       "real": "real_c3_120_a.wav",
+       "render": "render_c3_120_a.wav",
+       "SIM_proxy": 0.8907147653288949,
+       "logmel_cosine": 0.7814295306577899,
+       "centroid_ratio": 0.5489577045045763,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120",
+       "vowel": "i",
+       "real": "real_c3_120_i.wav",
+       "render": "render_c3_120_i.wav",
+       "SIM_proxy": 0.8502978855085515,
+       "logmel_cosine": 0.7005957710171028,
+       "centroid_ratio": 0.3561506143621162,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120",
+       "vowel": "u",
+       "real": "real_c3_120_u.wav",
+       "render": "render_c3_120_u.wav",
+       "SIM_proxy": 0.8921031583367286,
+       "logmel_cosine": 0.7842063166734572,
+       "centroid_ratio": 0.3734550801137791,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120",
+       "vowel": "e",
+       "real": "real_c3_120_e.wav",
+       "render": "render_c3_120_e.wav",
+       "SIM_proxy": 0.8222881659118894,
+       "logmel_cosine": 0.6445763318237787,
+       "centroid_ratio": 0.3713334016296077,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      },
+      {
+       "package": "c3_120",
+       "vowel": "o",
+       "real": "real_c3_120_o.wav",
+       "render": "render_c3_120_o.wav",
+       "SIM_proxy": 0.720066620968043,
+       "logmel_cosine": 0.440133241936086,
+       "centroid_ratio": 0.3106304931088941,
+       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
+      }
+     ],
+     "pass_soft_bar_mean": true
+    }
+   },
+   "which_real": {
+    "status": "INFORMATIVE_ONLY",
+    "note": "reference signal; not a standalone gate"
+   }
+  },
+  "L2_fidelity": {
+   "MCD": {
+    "status": "TRACKED",
+    "note": "relative tracking first; no absolute bar yet"
+   },
+   "F0_RMSE": {
+    "status": "TRACKED",
+    "note": "stability across realizations"
+   },
+   "SSIM_spectral": {
+    "status": "PENDING"
+   },
+   "WER_CER": {
+    "status": "PENDING",
+    "note": "word/sentence intelligibility; not identity"
+   }
+  },
+  "L3_coarticulation": {
+   "machine": "EP-09 formant continuity (already gated)",
+   "listening": {
+    "status": "PENDING",
+    "soft": "no cliffs / energy breaks"
+   }
+  },
+  "L4_G1P": {
+   "role": "informative only; must not block production alone"
+  }
+ },
+ "instrumentation_notes": {
+  "MCD": "PROVISIONAL scale (raw mel-cepstral L2 on Hanning frames). Classic MCD is typically 3–8 dB for SVS; these absolute values are NOT comparable to literature until the estimator is calibrated. Use for RELATIVE package ranking only (EP-12-P).",
+  "F0_RMSE": "autocorrelation diagnostic; zero bands excluded",
+  "ABX_SIM": "protocol only — results pending human/encoder sessions"
+ },
+ "does_not_replace": [
+  "EP-12 runtime contract",
+  "EP-13 C++ ABI"
+ ],
+ "summary": "EP-12-P evidence track PASS (8 packages measured). ABX/SIM pending human/encoder. Not a perception PASS claim.",
+ "next": [
+  "Run ABX / SIM human-or-encoder sessions (fill protocols.L1 results)",
+  "EP-13 C++ ABI alignment in parallel",
+  "EP-14 formal perception-gate DR after evidence is collected"
+ ],
+ "refs": [
+  "docs/design/DSS_EP14_Perception_Gate_DR_Template_2026-10-04.md",
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md"
+ ],
+ "ABX_SIM_artifacts": {
+  "html": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx.html",
+  "keys": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx_keys.json",
+  "scorer": "score_ep12p_abx.py",
+  "out": "ep12p_abx_sim_out.json"
+ }
+}

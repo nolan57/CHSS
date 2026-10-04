@@ -1,6 +1,11 @@
 // syllable_memory_body.h — PCA-R Syllable Memory Body v0
 // STATUS: EXPERIMENTAL COMPOSITION LAYER — not ABI freeze, not word/sentence.
 //
+// EP-12 Runtime Contract Compliance:
+//   READ:    PhonemeMemoryBody refs (arena_index), PhonemeComponent (via phoneme refs)
+//   EXECUTE: Timing, Transition trajectory, Schedule (phoneme selection/blending)
+//   FORBIDDEN: Identity mutation, PhonemeComponent modification, Geometry/Acoustic rewrite
+//
 // Core question:
 //   Can multiple independent executable phoneme bodies be composed into an
 //   executable trajectory object WITHOUT mutating their Identity/Acoustic
@@ -18,7 +23,7 @@
 // final ABI.
 //
 // Identity/geometry/acoustic live ONLY on phoneme bodies (lower layer).
-// Syllable stores timing / trajectory / relationships / scheduling.
+// Syllable stores timing / trajectory / relationships / scheduling — no identity.
 
 #pragma once
 

@@ -1,0 +1,825 @@
+{
+ "phase": "EP-08",
+ "gate": "EP-08 Source/Realization precision + identity neutrality",
+ "verdict": "PASS",
+ "gates": {
+  "EP-08-1 aspiration = realization only": true,
+  "EP-08-2 identity neutrality across F0/LF/asp/α": true,
+  "EP-08-3 H1H2/tilt/CPP recorded as RealizationState": true,
+  "EP-08-4 H1H2 responds to source (not identity)": true,
+  "EP-08-G01 PCF-1 / formants_meas unchanged": true,
+  "EP-08-G02 geometry / H_ref hashes stable across variants": true
+ },
+ "RealizationParameterSet": {
+  "F0": "RealizationState (not identity)",
+  "F0(t)": "RealizationState",
+  "LF": "go/ph/k/open quotient — RealizationState",
+  "aspiration": "noise_bias — spectral realization only (EP-08-1)",
+  "noise": "aspiration mix",
+  "phase": "RealizationState",
+  "amplitude": "RealizationState",
+  "alpha_A12": "residual engineering budget (not identity)",
+  "forbidden": [
+   "rewrite formants_meas",
+   "rewrite geometry",
+   "rewrite H_ref"
+  ]
+ },
+ "aspiration_policy": {
+  "noise_bias_role": "spectral realization only",
+  "may_optimize": [
+   "spectral envelope shape (realization)",
+   "HF darkness (realization)"
+  ],
+  "must_not": [
+   "change formants_meas",
+   "change geometry",
+   "change H_ref",
+   "change phoneme_id"
+  ],
+  "production_map": "F0-regime β(120)=−4.4 / β(350)=−2.3 (existing DR; realization only)"
+ },
+ "per_vowel": {
+  "a": {
+   "neutrality_ok": true,
+   "identity": {
+    "formants_meas": {
+     "F1": 644.578857421875,
+     "F2": 1493.7774658203125,
+     "F3": 2650.5087890625
+    },
+    "geometry_sha16": "2fe4d7ae11e10e33",
+    "href_kl_sha16": "fd1efd3e8dff562e",
+    "href_webster_sha16": "9cfff1a0b3dbf8f2"
+   },
+   "variants": [
+    {
+     "variant": {
+      "name": "base",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 644.578857421875,
+       "F2": 1493.7774658203125,
+       "F3": 2650.5087890625
+      },
+      "geometry_sha16": "2fe4d7ae11e10e33",
+      "href_kl_sha16": "fd1efd3e8dff562e",
+      "href_webster_sha16": "9cfff1a0b3dbf8f2"
+     },
+     "h1h2_db": 11.813393032355634,
+     "tilt_db_dec": -17.676290250316526,
+     "cpp": 0.04236598205194032
+    },
+    {
+     "variant": {
+      "name": "f0_hi",
+      "f0": 385.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 644.578857421875,
+       "F2": 1493.7774658203125,
+       "F3": 2650.5087890625
+      },
+      "geometry_sha16": "2fe4d7ae11e10e33",
+      "href_kl_sha16": "fd1efd3e8dff562e",
+      "href_webster_sha16": "9cfff1a0b3dbf8f2"
+     },
+     "h1h2_db": 3.8124664097077527,
+     "tilt_db_dec": -17.98164244317434,
+     "cpp": 0.059280629991777786
+    },
+    {
+     "variant": {
+      "name": "asp",
+      "f0": 120.0,
+      "noise_bias": -2.3,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 644.578857421875,
+       "F2": 1493.7774658203125,
+       "F3": 2650.5087890625
+      },
+      "geometry_sha16": "2fe4d7ae11e10e33",
+      "href_kl_sha16": "fd1efd3e8dff562e",
+      "href_webster_sha16": "9cfff1a0b3dbf8f2"
+     },
+     "h1h2_db": 11.91274916348172,
+     "tilt_db_dec": -14.36892191748399,
+     "cpp": 0.0519364615406385
+    },
+    {
+     "variant": {
+      "name": "alpha01",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.1,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 644.578857421875,
+       "F2": 1493.7774658203125,
+       "F3": 2650.5087890625
+      },
+      "geometry_sha16": "2fe4d7ae11e10e33",
+      "href_kl_sha16": "fd1efd3e8dff562e",
+      "href_webster_sha16": "9cfff1a0b3dbf8f2"
+     },
+     "h1h2_db": 11.827305815460988,
+     "tilt_db_dec": -16.20634686556377,
+     "cpp": 0.05021637403554073
+    },
+    {
+     "variant": {
+      "name": "oq",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.35
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 644.578857421875,
+       "F2": 1493.7774658203125,
+       "F3": 2650.5087890625
+      },
+      "geometry_sha16": "2fe4d7ae11e10e33",
+      "href_kl_sha16": "fd1efd3e8dff562e",
+      "href_webster_sha16": "9cfff1a0b3dbf8f2"
+     },
+     "h1h2_db": 1.4767589902049565,
+     "tilt_db_dec": -17.976966379817704,
+     "cpp": 0.186339313579021
+    }
+   ],
+   "h1h2_by_variant": {
+    "base": {
+     "h1h2": 11.813393032355634,
+     "tilt": -17.676290250316526,
+     "cpp": 0.04236598205194032
+    },
+    "f0_hi": {
+     "h1h2": 3.8124664097077527,
+     "tilt": -17.98164244317434,
+     "cpp": 0.059280629991777786
+    },
+    "asp": {
+     "h1h2": 11.91274916348172,
+     "tilt": -14.36892191748399,
+     "cpp": 0.0519364615406385
+    },
+    "alpha01": {
+     "h1h2": 11.827305815460988,
+     "tilt": -16.20634686556377,
+     "cpp": 0.05021637403554073
+    },
+    "oq": {
+     "h1h2": 1.4767589902049565,
+     "tilt": -17.976966379817704,
+     "cpp": 0.186339313579021
+    }
+   },
+   "h1h2_moves_with_source": true
+  },
+  "i": {
+   "neutrality_ok": true,
+   "identity": {
+    "formants_meas": {
+     "F1": 490.02301025390625,
+     "F2": 1593.0235595703125,
+     "F3": 2744.82421875
+    },
+    "geometry_sha16": "5078e16466f2df80",
+    "href_kl_sha16": "f7b5f4aa897a05c0",
+    "href_webster_sha16": "95d993f28e66d979"
+   },
+   "variants": [
+    {
+     "variant": {
+      "name": "base",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 490.02301025390625,
+       "F2": 1593.0235595703125,
+       "F3": 2744.82421875
+      },
+      "geometry_sha16": "5078e16466f2df80",
+      "href_kl_sha16": "f7b5f4aa897a05c0",
+      "href_webster_sha16": "95d993f28e66d979"
+     },
+     "h1h2_db": 11.455202492040968,
+     "tilt_db_dec": -17.784849199553754,
+     "cpp": 0.041058603221935865
+    },
+    {
+     "variant": {
+      "name": "f0_hi",
+      "f0": 385.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 490.02301025390625,
+       "F2": 1593.0235595703125,
+       "F3": 2744.82421875
+      },
+      "geometry_sha16": "5078e16466f2df80",
+      "href_kl_sha16": "f7b5f4aa897a05c0",
+      "href_webster_sha16": "95d993f28e66d979"
+     },
+     "h1h2_db": 13.354293573600046,
+     "tilt_db_dec": -19.751456510495654,
+     "cpp": 0.04464089623108193
+    },
+    {
+     "variant": {
+      "name": "asp",
+      "f0": 120.0,
+      "noise_bias": -2.3,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 490.02301025390625,
+       "F2": 1593.0235595703125,
+       "F3": 2744.82421875
+      },
+      "geometry_sha16": "5078e16466f2df80",
+      "href_kl_sha16": "f7b5f4aa897a05c0",
+      "href_webster_sha16": "95d993f28e66d979"
+     },
+     "h1h2_db": 11.570597882850961,
+     "tilt_db_dec": -14.673281486626292,
+     "cpp": 0.06099714967340175
+    },
+    {
+     "variant": {
+      "name": "alpha01",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.1,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 490.02301025390625,
+       "F2": 1593.0235595703125,
+       "F3": 2744.82421875
+      },
+      "geometry_sha16": "5078e16466f2df80",
+      "href_kl_sha16": "f7b5f4aa897a05c0",
+      "href_webster_sha16": "95d993f28e66d979"
+     },
+     "h1h2_db": 11.472166552545957,
+     "tilt_db_dec": -16.074025510877345,
+     "cpp": 0.052129467417358674
+    },
+    {
+     "variant": {
+      "name": "oq",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.35
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 490.02301025390625,
+       "F2": 1593.0235595703125,
+       "F3": 2744.82421875
+      },
+      "geometry_sha16": "5078e16466f2df80",
+      "href_kl_sha16": "f7b5f4aa897a05c0",
+      "href_webster_sha16": "95d993f28e66d979"
+     },
+     "h1h2_db": 1.114779581661935,
+     "tilt_db_dec": -18.407523095192353,
+     "cpp": 0.16818012283666992
+    }
+   ],
+   "h1h2_by_variant": {
+    "base": {
+     "h1h2": 11.455202492040968,
+     "tilt": -17.784849199553754,
+     "cpp": 0.041058603221935865
+    },
+    "f0_hi": {
+     "h1h2": 13.354293573600046,
+     "tilt": -19.751456510495654,
+     "cpp": 0.04464089623108193
+    },
+    "asp": {
+     "h1h2": 11.570597882850961,
+     "tilt": -14.673281486626292,
+     "cpp": 0.06099714967340175
+    },
+    "alpha01": {
+     "h1h2": 11.472166552545957,
+     "tilt": -16.074025510877345,
+     "cpp": 0.052129467417358674
+    },
+    "oq": {
+     "h1h2": 1.114779581661935,
+     "tilt": -18.407523095192353,
+     "cpp": 0.16818012283666992
+    }
+   },
+   "h1h2_moves_with_source": true
+  },
+  "u": {
+   "neutrality_ok": true,
+   "identity": {
+    "formants_meas": {
+     "F1": 462.0528869628906,
+     "F2": 1305.4620361328125,
+     "F3": 2769.309814453125
+    },
+    "geometry_sha16": "8ac2c212df200d84",
+    "href_kl_sha16": "499d1f7cc6a2dfc7",
+    "href_webster_sha16": "83f2f30878748139"
+   },
+   "variants": [
+    {
+     "variant": {
+      "name": "base",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 462.0528869628906,
+       "F2": 1305.4620361328125,
+       "F3": 2769.309814453125
+      },
+      "geometry_sha16": "8ac2c212df200d84",
+      "href_kl_sha16": "499d1f7cc6a2dfc7",
+      "href_webster_sha16": "83f2f30878748139"
+     },
+     "h1h2_db": 11.38995497644703,
+     "tilt_db_dec": -19.925763857822417,
+     "cpp": 0.041564944483683544
+    },
+    {
+     "variant": {
+      "name": "f0_hi",
+      "f0": 385.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 462.0528869628906,
+       "F2": 1305.4620361328125,
+       "F3": 2769.309814453125
+      },
+      "geometry_sha16": "8ac2c212df200d84",
+      "href_kl_sha16": "499d1f7cc6a2dfc7",
+      "href_webster_sha16": "83f2f30878748139"
+     },
+     "h1h2_db": 13.561280463063099,
+     "tilt_db_dec": -20.694145576158483,
+     "cpp": 0.04198962136712834
+    },
+    {
+     "variant": {
+      "name": "asp",
+      "f0": 120.0,
+      "noise_bias": -2.3,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 462.0528869628906,
+       "F2": 1305.4620361328125,
+       "F3": 2769.309814453125
+      },
+      "geometry_sha16": "8ac2c212df200d84",
+      "href_kl_sha16": "499d1f7cc6a2dfc7",
+      "href_webster_sha16": "83f2f30878748139"
+     },
+     "h1h2_db": 11.506434316547,
+     "tilt_db_dec": -16.591099888793757,
+     "cpp": 0.05932773103789076
+    },
+    {
+     "variant": {
+      "name": "alpha01",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.1,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 462.0528869628906,
+       "F2": 1305.4620361328125,
+       "F3": 2769.309814453125
+      },
+      "geometry_sha16": "8ac2c212df200d84",
+      "href_kl_sha16": "499d1f7cc6a2dfc7",
+      "href_webster_sha16": "83f2f30878748139"
+     },
+     "h1h2_db": 11.405764426007835,
+     "tilt_db_dec": -18.249851038959843,
+     "cpp": 0.050284398633813863
+    },
+    {
+     "variant": {
+      "name": "oq",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.35
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 462.0528869628906,
+       "F2": 1305.4620361328125,
+       "F3": 2769.309814453125
+      },
+      "geometry_sha16": "8ac2c212df200d84",
+      "href_kl_sha16": "499d1f7cc6a2dfc7",
+      "href_webster_sha16": "83f2f30878748139"
+     },
+     "h1h2_db": 1.0464742395801068,
+     "tilt_db_dec": -20.10196169110685,
+     "cpp": 0.1570138264217416
+    }
+   ],
+   "h1h2_by_variant": {
+    "base": {
+     "h1h2": 11.38995497644703,
+     "tilt": -19.925763857822417,
+     "cpp": 0.041564944483683544
+    },
+    "f0_hi": {
+     "h1h2": 13.561280463063099,
+     "tilt": -20.694145576158483,
+     "cpp": 0.04198962136712834
+    },
+    "asp": {
+     "h1h2": 11.506434316547,
+     "tilt": -16.591099888793757,
+     "cpp": 0.05932773103789076
+    },
+    "alpha01": {
+     "h1h2": 11.405764426007835,
+     "tilt": -18.249851038959843,
+     "cpp": 0.050284398633813863
+    },
+    "oq": {
+     "h1h2": 1.0464742395801068,
+     "tilt": -20.10196169110685,
+     "cpp": 0.1570138264217416
+    }
+   },
+   "h1h2_moves_with_source": true
+  },
+  "e": {
+   "neutrality_ok": true,
+   "identity": {
+    "formants_meas": {
+     "F1": 548.2244262695312,
+     "F2": 1481.3721923828125,
+     "F3": 2766.249755859375
+    },
+    "geometry_sha16": "e25371903e9b96a2",
+    "href_kl_sha16": "f447606e51a3f473",
+    "href_webster_sha16": "622f827ffbeac1e2"
+   },
+   "variants": [
+    {
+     "variant": {
+      "name": "base",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 548.2244262695312,
+       "F2": 1481.3721923828125,
+       "F3": 2766.249755859375
+      },
+      "geometry_sha16": "e25371903e9b96a2",
+      "href_kl_sha16": "f447606e51a3f473",
+      "href_webster_sha16": "622f827ffbeac1e2"
+     },
+     "h1h2_db": 11.641413692687479,
+     "tilt_db_dec": -17.899110700598374,
+     "cpp": 0.04200808017597271
+    },
+    {
+     "variant": {
+      "name": "f0_hi",
+      "f0": 385.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 548.2244262695312,
+       "F2": 1481.3721923828125,
+       "F3": 2766.249755859375
+      },
+      "geometry_sha16": "e25371903e9b96a2",
+      "href_kl_sha16": "f447606e51a3f473",
+      "href_webster_sha16": "622f827ffbeac1e2"
+     },
+     "h1h2_db": 9.64884184465609,
+     "tilt_db_dec": -19.05685572765448,
+     "cpp": 0.051153845699394726
+    },
+    {
+     "variant": {
+      "name": "asp",
+      "f0": 120.0,
+      "noise_bias": -2.3,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 548.2244262695312,
+       "F2": 1481.3721923828125,
+       "F3": 2766.249755859375
+      },
+      "geometry_sha16": "e25371903e9b96a2",
+      "href_kl_sha16": "f447606e51a3f473",
+      "href_webster_sha16": "622f827ffbeac1e2"
+     },
+     "h1h2_db": 11.74789662874673,
+     "tilt_db_dec": -14.60299676126505,
+     "cpp": 0.05880475544505678
+    },
+    {
+     "variant": {
+      "name": "alpha01",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.1,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 548.2244262695312,
+       "F2": 1481.3721923828125,
+       "F3": 2766.249755859375
+      },
+      "geometry_sha16": "e25371903e9b96a2",
+      "href_kl_sha16": "f447606e51a3f473",
+      "href_webster_sha16": "622f827ffbeac1e2"
+     },
+     "h1h2_db": 11.649749208834635,
+     "tilt_db_dec": -16.33877371717189,
+     "cpp": 0.05176743210376213
+    },
+    {
+     "variant": {
+      "name": "oq",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.35
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 548.2244262695312,
+       "F2": 1481.3721923828125,
+       "F3": 2766.249755859375
+      },
+      "geometry_sha16": "e25371903e9b96a2",
+      "href_kl_sha16": "f447606e51a3f473",
+      "href_webster_sha16": "622f827ffbeac1e2"
+     },
+     "h1h2_db": 1.330177078234982,
+     "tilt_db_dec": -18.04550580907165,
+     "cpp": 0.1718567451109411
+    }
+   ],
+   "h1h2_by_variant": {
+    "base": {
+     "h1h2": 11.641413692687479,
+     "tilt": -17.899110700598374,
+     "cpp": 0.04200808017597271
+    },
+    "f0_hi": {
+     "h1h2": 9.64884184465609,
+     "tilt": -19.05685572765448,
+     "cpp": 0.051153845699394726
+    },
+    "asp": {
+     "h1h2": 11.74789662874673,
+     "tilt": -14.60299676126505,
+     "cpp": 0.05880475544505678
+    },
+    "alpha01": {
+     "h1h2": 11.649749208834635,
+     "tilt": -16.33877371717189,
+     "cpp": 0.05176743210376213
+    },
+    "oq": {
+     "h1h2": 1.330177078234982,
+     "tilt": -18.04550580907165,
+     "cpp": 0.1718567451109411
+    }
+   },
+   "h1h2_moves_with_source": true
+  },
+  "o": {
+   "neutrality_ok": true,
+   "identity": {
+    "formants_meas": {
+     "F1": 580.281005859375,
+     "F2": 1328.7373046875,
+     "F3": 2709.326171875
+    },
+    "geometry_sha16": "e1667b38ded081ae",
+    "href_kl_sha16": "e4ca71eddf55e4ca",
+    "href_webster_sha16": "7d7c47925aa4491e"
+   },
+   "variants": [
+    {
+     "variant": {
+      "name": "base",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 580.281005859375,
+       "F2": 1328.7373046875,
+       "F3": 2709.326171875
+      },
+      "geometry_sha16": "e1667b38ded081ae",
+      "href_kl_sha16": "e4ca71eddf55e4ca",
+      "href_webster_sha16": "7d7c47925aa4491e"
+     },
+     "h1h2_db": 11.721595300215597,
+     "tilt_db_dec": -18.863065613155733,
+     "cpp": 0.04165911846059208
+    },
+    {
+     "variant": {
+      "name": "f0_hi",
+      "f0": 385.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 580.281005859375,
+       "F2": 1328.7373046875,
+       "F3": 2709.326171875
+      },
+      "geometry_sha16": "e1667b38ded081ae",
+      "href_kl_sha16": "e4ca71eddf55e4ca",
+      "href_webster_sha16": "7d7c47925aa4491e"
+     },
+     "h1h2_db": 6.690541868611831,
+     "tilt_db_dec": -19.119278664271107,
+     "cpp": 0.05522212787486544
+    },
+    {
+     "variant": {
+      "name": "asp",
+      "f0": 120.0,
+      "noise_bias": -2.3,
+      "alpha": 0.0,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 580.281005859375,
+       "F2": 1328.7373046875,
+       "F3": 2709.326171875
+      },
+      "geometry_sha16": "e1667b38ded081ae",
+      "href_kl_sha16": "e4ca71eddf55e4ca",
+      "href_webster_sha16": "7d7c47925aa4491e"
+     },
+     "h1h2_db": 11.826394578027731,
+     "tilt_db_dec": -15.364294910551783,
+     "cpp": 0.053112491054206144
+    },
+    {
+     "variant": {
+      "name": "alpha01",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.1,
+      "open_q": 0.5
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 580.281005859375,
+       "F2": 1328.7373046875,
+       "F3": 2709.326171875
+      },
+      "geometry_sha16": "e1667b38ded081ae",
+      "href_kl_sha16": "e4ca71eddf55e4ca",
+      "href_webster_sha16": "7d7c47925aa4491e"
+     },
+     "h1h2_db": 11.730206745218908,
+     "tilt_db_dec": -17.36500657632975,
+     "cpp": 0.04756052191501262
+    },
+    {
+     "variant": {
+      "name": "oq",
+      "f0": 120.0,
+      "noise_bias": -6.0,
+      "alpha": 0.0,
+      "open_q": 0.35
+     },
+     "identity_frozen": {
+      "formants_meas": {
+       "F1": 580.281005859375,
+       "F2": 1328.7373046875,
+       "F3": 2709.326171875
+      },
+      "geometry_sha16": "e1667b38ded081ae",
+      "href_kl_sha16": "e4ca71eddf55e4ca",
+      "href_webster_sha16": "7d7c47925aa4491e"
+     },
+     "h1h2_db": 1.3910023272873673,
+     "tilt_db_dec": -18.810740691867238,
+     "cpp": 0.1766551940333881
+    }
+   ],
+   "h1h2_by_variant": {
+    "base": {
+     "h1h2": 11.721595300215597,
+     "tilt": -18.863065613155733,
+     "cpp": 0.04165911846059208
+    },
+    "f0_hi": {
+     "h1h2": 6.690541868611831,
+     "tilt": -19.119278664271107,
+     "cpp": 0.05522212787486544
+    },
+    "asp": {
+     "h1h2": 11.826394578027731,
+     "tilt": -15.364294910551783,
+     "cpp": 0.053112491054206144
+    },
+    "alpha01": {
+     "h1h2": 11.730206745218908,
+     "tilt": -17.36500657632975,
+     "cpp": 0.04756052191501262
+    },
+    "oq": {
+     "h1h2": 1.3910023272873673,
+     "tilt": -18.810740691867238,
+     "cpp": 0.1766551940333881
+    }
+   },
+   "h1h2_moves_with_source": true
+  }
+ },
+ "decision": {
+  "H1H2_role": "RealizationState / source measure — NOT identity",
+  "identity_authority": "formants_meas + geometry + H_ref",
+  "source_cannot_modify_identity": true
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "summary": "EP-08 PASS — neutrality=True; H1H2 is realization-only.",
+ "next": [
+  "Optional: map measured h1h2_db_typ → LF open_q/tension (B4) once anchors land",
+  "EP-09 dynamic/coarticulation after source policy stays green"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 8",
+  "can_tone.spectrum_features",
+  "reference_acoustic_href.json (dual H_ref)"
+ ]
+}

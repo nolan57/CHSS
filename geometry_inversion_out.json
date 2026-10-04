@@ -1,0 +1,262 @@
+{
+ "phase": "EP-04",
+ "gate": "EP-04 GeometryInversionEngine (candidate set + Pareto)",
+ "verdict": "PASS",
+ "gates": {
+  "EP-04-1 GeometryInversionEngine packaged": true,
+  "EP-04-2 GeometryCandidateSet (not single-best)": true,
+  "EP-04-3 objective layer-1 only (no BW/Q mix)": true,
+  "EP-04-4 Pareto front present": true,
+  "EP-04-5 P1/19→44 not reopened": true,
+  "EP-G01 positivity": true,
+  "EP-G02 smoothness": true,
+  "EP-G03 passivity": true,
+  "EP-G04 tube validity": true,
+  "EP-G05 F1/F2/F3 objective present": true,
+  "EP-G06 BW/Q NOT in production objective": true,
+  "EP-G07 H(f) produced": true,
+  "EP-G08 chain self-consistency (packaging)": true,
+  "EP-G09 cross-vowel collateral (suite)": true,
+  "EP-G10 reproducibility (suite)": true
+ },
+ "decision": {
+  "output": "GeometryCandidateSet (single-best forbidden)",
+  "objective": "layer1 F1/F2/F3 only",
+  "BW_Q": "EP-03 DIAGNOSTIC_ONLY — not in objective",
+  "P1_5D_official": "unchanged; 19-D/10-D is packaging family only, not P1 reopen",
+  "identity_authority": "geo-lib formants_meas (geometry does not redefine)"
+ },
+ "per_vowel": {
+  "a": {
+   "n_candidates": 5,
+   "n_rejected": 3,
+   "pareto_ids": [
+    "a_cand_002",
+    "a_cand_006",
+    "a_cand_007"
+   ],
+   "objective_layers": {
+    "layer1_F1F2F3": true,
+    "layer2_BWQ": false,
+    "layer3_Hf": false,
+    "layer4_dynamic": false
+   },
+   "best_rel_err": 0.1296969809715758,
+   "validation": {
+    "gates": {
+     "EP-G01 positivity": true,
+     "EP-G02 smoothness": true,
+     "EP-G03 passivity": true,
+     "EP-G04 tube validity": true,
+     "EP-G05 F1/F2/F3 objective present": true,
+     "EP-G06 BW/Q NOT in production objective": true,
+     "EP-G07 H(f) produced": true,
+     "EP-G08 chain self-consistency (packaging)": true,
+     "EP-G09 cross-vowel collateral (suite)": true,
+     "EP-G10 reproducibility (suite)": true
+    },
+    "uniform_tube_rel_err": 0.5238095238095237,
+    "uniform_tube_note": "diagnostic only — lossy Robin chain ≠ ideal open-closed tube",
+    "hf_env_std": [
+     13.307289208016106,
+     11.850930403515168,
+     10.46567477518494,
+     11.976490809698245,
+     13.051265733636004
+    ],
+    "n_candidates": 5,
+    "pareto_ids": [
+     "a_cand_002",
+     "a_cand_006",
+     "a_cand_007"
+    ],
+    "rebuild_identical": true
+   }
+  },
+  "i": {
+   "n_candidates": 4,
+   "n_rejected": 4,
+   "pareto_ids": [
+    "i_cand_001",
+    "i_cand_002",
+    "i_cand_004",
+    "i_cand_006"
+   ],
+   "objective_layers": {
+    "layer1_F1F2F3": true,
+    "layer2_BWQ": false,
+    "layer3_Hf": false,
+    "layer4_dynamic": false
+   },
+   "best_rel_err": 0.1326574131236506,
+   "validation": {
+    "gates": {
+     "EP-G01 positivity": true,
+     "EP-G02 smoothness": true,
+     "EP-G03 passivity": true,
+     "EP-G04 tube validity": true,
+     "EP-G05 F1/F2/F3 objective present": true,
+     "EP-G06 BW/Q NOT in production objective": true,
+     "EP-G07 H(f) produced": true,
+     "EP-G08 chain self-consistency (packaging)": true,
+     "EP-G09 cross-vowel collateral (suite)": true,
+     "EP-G10 reproducibility (suite)": true
+    },
+    "uniform_tube_rel_err": 0.5238095238095237,
+    "uniform_tube_note": "diagnostic only — lossy Robin chain ≠ ideal open-closed tube",
+    "hf_env_std": [
+     14.378255649455616,
+     13.44769347600067,
+     14.648899990919467,
+     11.269937743010477
+    ],
+    "n_candidates": 4,
+    "pareto_ids": [
+     "i_cand_001",
+     "i_cand_002",
+     "i_cand_004",
+     "i_cand_006"
+    ],
+    "rebuild_identical": true
+   }
+  },
+  "u": {
+   "n_candidates": 3,
+   "n_rejected": 5,
+   "pareto_ids": [
+    "u_cand_004",
+    "u_cand_005"
+   ],
+   "objective_layers": {
+    "layer1_F1F2F3": true,
+    "layer2_BWQ": false,
+    "layer3_Hf": false,
+    "layer4_dynamic": false
+   },
+   "best_rel_err": 0.16428151008337216,
+   "validation": {
+    "gates": {
+     "EP-G01 positivity": true,
+     "EP-G02 smoothness": true,
+     "EP-G03 passivity": true,
+     "EP-G04 tube validity": true,
+     "EP-G05 F1/F2/F3 objective present": true,
+     "EP-G06 BW/Q NOT in production objective": true,
+     "EP-G07 H(f) produced": true,
+     "EP-G08 chain self-consistency (packaging)": true,
+     "EP-G09 cross-vowel collateral (suite)": true,
+     "EP-G10 reproducibility (suite)": true
+    },
+    "uniform_tube_rel_err": 0.5238095238095237,
+    "uniform_tube_note": "diagnostic only — lossy Robin chain ≠ ideal open-closed tube",
+    "hf_env_std": [
+     16.197614167023644,
+     16.010830077158463,
+     14.614357025771287
+    ],
+    "n_candidates": 3,
+    "pareto_ids": [
+     "u_cand_004",
+     "u_cand_005"
+    ],
+    "rebuild_identical": true
+   }
+  },
+  "e": {
+   "n_candidates": 4,
+   "n_rejected": 4,
+   "pareto_ids": [
+    "e_cand_001",
+    "e_cand_004",
+    "e_cand_005"
+   ],
+   "objective_layers": {
+    "layer1_F1F2F3": true,
+    "layer2_BWQ": false,
+    "layer3_Hf": false,
+    "layer4_dynamic": false
+   },
+   "best_rel_err": 0.018480083429784598,
+   "validation": {
+    "gates": {
+     "EP-G01 positivity": true,
+     "EP-G02 smoothness": true,
+     "EP-G03 passivity": true,
+     "EP-G04 tube validity": true,
+     "EP-G05 F1/F2/F3 objective present": true,
+     "EP-G06 BW/Q NOT in production objective": true,
+     "EP-G07 H(f) produced": true,
+     "EP-G08 chain self-consistency (packaging)": true,
+     "EP-G09 cross-vowel collateral (suite)": true,
+     "EP-G10 reproducibility (suite)": true
+    },
+    "uniform_tube_rel_err": 0.5238095238095237,
+    "uniform_tube_note": "diagnostic only — lossy Robin chain ≠ ideal open-closed tube",
+    "hf_env_std": [
+     13.73487481599889,
+     12.853457735503717,
+     12.093000919506036,
+     16.955093456047614
+    ],
+    "n_candidates": 4,
+    "pareto_ids": [
+     "e_cand_001",
+     "e_cand_004",
+     "e_cand_005"
+    ],
+    "rebuild_identical": true
+   }
+  },
+  "o": {
+   "n_candidates": 1,
+   "n_rejected": 7,
+   "pareto_ids": [
+    "o_cand_006"
+   ],
+   "objective_layers": {
+    "layer1_F1F2F3": true,
+    "layer2_BWQ": false,
+    "layer3_Hf": false,
+    "layer4_dynamic": false
+   },
+   "best_rel_err": 0.17146418051537574,
+   "validation": {
+    "gates": {
+     "EP-G01 positivity": true,
+     "EP-G02 smoothness": true,
+     "EP-G03 passivity": true,
+     "EP-G04 tube validity": true,
+     "EP-G05 F1/F2/F3 objective present": true,
+     "EP-G06 BW/Q NOT in production objective": true,
+     "EP-G07 H(f) produced": true,
+     "EP-G08 chain self-consistency (packaging)": true,
+     "EP-G09 cross-vowel collateral (suite)": true,
+     "EP-G10 reproducibility (suite)": true
+    },
+    "uniform_tube_rel_err": 0.5238095238095237,
+    "uniform_tube_note": "diagnostic only — lossy Robin chain ≠ ideal open-closed tube",
+    "hf_env_std": [
+     14.262420629520442
+    ],
+    "n_candidates": 1,
+    "pareto_ids": [
+     "o_cand_006"
+    ],
+    "rebuild_identical": true
+   }
+  }
+ },
+ "collateral_ok": true,
+ "pcf1_sha16": "24ed41de6c78323a",
+ "pcf1_unchanged": true,
+ "summary": "EP-04 PASS — a:5cand, i:4cand, u:3cand, e:4cand, o:1cand",
+ "next": [
+  "EP-05 full geometry extreme-precision validation matrix if needed",
+  "EP-06 H_ref(f) ReferenceAcousticSolver freeze",
+  "Do not promote BW/Q into objective without EP-03 reliability pass + A3 DR"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 4–5",
+  "docs/design/DSS_EP02_IdentitySet_Architecture_and_Adoption_DR_2026-10-04.md"
+ ]
+}

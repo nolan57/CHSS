@@ -1,0 +1,49 @@
+{
+ "schema": "runtime-contract-ep12-v1",
+ "status": "FROZEN",
+ "motto": "executing an already-certified identity, rather than guessing identity while executing",
+ "READ": [
+  "PCF",
+  "IdentitySet",
+  "Geometry",
+  "Acoustic",
+  "SourcePolicy",
+  "IdentityState",
+  "formants_meas (frozen)"
+ ],
+ "EXECUTE": [
+  "realization",
+  "trajectory",
+  "timing",
+  "coarticulation",
+  "rendering",
+  "F0(t) application",
+  "source mix (aspiration/LF)"
+ ],
+ "FORBIDDEN": [
+  "LEARN identity",
+  "INFER identity",
+  "OPTIMIZE identity",
+  "MODIFY PCF",
+  "MODIFY Registry",
+  "CALL IdentityFactory at runtime",
+  "REWRITE formants_meas",
+  "REWRITE geometry as identity"
+ ],
+ "reverse_write_ban": [
+  "Renderer → Identity",
+  "Geometry → Identity",
+  "Source → Identity",
+  "Realization → Identity",
+  "Perception → Identity",
+  "Runtime → IdentityFactory"
+ ],
+ "invariants_I1_I6": {
+  "I1": "AcousticState MUST NOT contain instantaneous F0",
+  "I2": "RealizationState MAY contain F0/F0(t)",
+  "I3": "Geometry MUST NOT redefine identity target",
+  "I4": "Identity MUST NOT depend on harmonic-peak observability",
+  "I5": "Phoneme ↛ WAV; continuous AudioBuffer only",
+  "I6": "P1 retarget CLOSED ≠ 19→44 approved"
+ }
+}

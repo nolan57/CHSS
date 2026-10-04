@@ -1,0 +1,587 @@
+{
+ "gate": "EP-01 IdentityFactory v1 (IF-G01…G06)",
+ "ep": "EP-01",
+ "offline_only": true,
+ "sources": {
+  "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+  "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+ },
+ "phonemes": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
+ "per_package": {
+  "a": {
+   "package_sha16": "8de31a49d0199857",
+   "measured": {
+    "phoneme_id": "a",
+    "f1": 644.578857421875,
+    "f2": 1493.7774658203125,
+    "f3": 2650.5087890625,
+    "f1_unc": 315.29229736328125,
+    "f2_unc": 410.3330078125,
+    "f3_unc": 627.800048828125,
+    "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "sample_id": "aggregate:a",
+    "window_id": "canonical",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "quality": 0.31894640816899483,
+    "n_windows": 480,
+    "bw1": null,
+    "bw2": null,
+    "bw3": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "f4": null,
+    "role": "canonical",
+    "extras": {
+     "identity_authority": "geo-lib formants_meas",
+     "window_aggregate_hz": {
+      "F1": 699.703857421875,
+      "F2": 1450.8955078125,
+      "F3": 2825.14599609375
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": 55.125,
+      "F2": -42.8819580078125,
+      "F3": 174.63720703125
+     },
+     "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+     "f4": "diagnostic/conditional (not primary)"
+    },
+    "field_roles": {
+     "primary": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "secondary_primary": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "q1",
+      "q2",
+      "q3"
+     ],
+     "diagnostic_conditional": [
+      "f4"
+     ],
+     "class_specific": [
+      "zeros / anti-formants (deferred)"
+     ]
+    }
+   },
+   "qg_roles": {
+    "aggregation_weight": 0.31894640816899483,
+    "inversion_confidence_mean": 0.31894640816899483,
+    "geometry_uncertainty_contribution": 0.6810535918310052,
+    "n_records": 480,
+    "role_aggregation_weight": true,
+    "role_inversion_confidence": true,
+    "role_geometry_uncertainty_contribution": true
+   },
+   "n_windows": 480,
+   "gates": {
+    "IF-G01 Measurement provenance": true,
+    "IF-G02 ObservationContext complete": true,
+    "IF-G03 deterministic aggregation": true,
+    "IF-G04 uncertainty present": true,
+    "IF-G05 geometry provenance complete": true,
+    "IF-G06 reproducible rebuild": true
+   },
+   "identity_authority": "geo-lib formants_meas",
+   "window_aggregate_hz": {
+    "F1": 699.703857421875,
+    "F2": 1450.8955078125,
+    "F3": 2825.14599609375
+   },
+   "anchor_vs_window_delta_hz": {
+    "F1": 55.125,
+    "F2": -42.8819580078125,
+    "F3": 174.63720703125
+   }
+  },
+  "i": {
+   "package_sha16": "451e05f0aa22e536",
+   "measured": {
+    "phoneme_id": "i",
+    "f1": 490.02301025390625,
+    "f2": 1593.0235595703125,
+    "f3": 2744.82421875,
+    "f1_unc": 154.57516479492188,
+    "f2_unc": 875.8719482421875,
+    "f3_unc": 515.819091796875,
+    "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "sample_id": "aggregate:i",
+    "window_id": "canonical",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "quality": 0.35926694749251303,
+    "n_windows": 2590,
+    "bw1": null,
+    "bw2": null,
+    "bw3": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "f4": null,
+    "role": "canonical",
+    "extras": {
+     "identity_authority": "geo-lib formants_meas",
+     "window_aggregate_hz": {
+      "F1": 475.3061828613281,
+      "F2": 1690.0328369140625,
+      "F3": 2825.34326171875
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -14.716827392578125,
+      "F2": 97.00927734375,
+      "F3": 80.51904296875
+     },
+     "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+     "f4": "diagnostic/conditional (not primary)"
+    },
+    "field_roles": {
+     "primary": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "secondary_primary": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "q1",
+      "q2",
+      "q3"
+     ],
+     "diagnostic_conditional": [
+      "f4"
+     ],
+     "class_specific": [
+      "zeros / anti-formants (deferred)"
+     ]
+    }
+   },
+   "qg_roles": {
+    "aggregation_weight": 0.35926694749251303,
+    "inversion_confidence_mean": 0.35926694749251303,
+    "geometry_uncertainty_contribution": 0.640733052507487,
+    "n_records": 2590,
+    "role_aggregation_weight": true,
+    "role_inversion_confidence": true,
+    "role_geometry_uncertainty_contribution": true
+   },
+   "n_windows": 2590,
+   "gates": {
+    "IF-G01 Measurement provenance": true,
+    "IF-G02 ObservationContext complete": true,
+    "IF-G03 deterministic aggregation": true,
+    "IF-G04 uncertainty present": true,
+    "IF-G05 geometry provenance complete": true,
+    "IF-G06 reproducible rebuild": true
+   },
+   "identity_authority": "geo-lib formants_meas",
+   "window_aggregate_hz": {
+    "F1": 475.3061828613281,
+    "F2": 1690.0328369140625,
+    "F3": 2825.34326171875
+   },
+   "anchor_vs_window_delta_hz": {
+    "F1": -14.716827392578125,
+    "F2": 97.00927734375,
+    "F3": 80.51904296875
+   }
+  },
+  "u": {
+   "package_sha16": "7e20b56d7d5430ba",
+   "measured": {
+    "phoneme_id": "u",
+    "f1": 462.0528869628906,
+    "f2": 1305.4620361328125,
+    "f3": 2769.309814453125,
+    "f1_unc": 141.11795043945312,
+    "f2_unc": 449.16259765625,
+    "f3_unc": 646.123779296875,
+    "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "sample_id": "aggregate:u",
+    "window_id": "canonical",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "quality": 0.40790056030270233,
+    "n_windows": 1536,
+    "bw1": null,
+    "bw2": null,
+    "bw3": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "f4": null,
+    "role": "canonical",
+    "extras": {
+     "identity_authority": "geo-lib formants_meas",
+     "window_aggregate_hz": {
+      "F1": 461.1722106933594,
+      "F2": 1227.182373046875,
+      "F3": 2862.343994140625
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -0.88067626953125,
+      "F2": -78.2796630859375,
+      "F3": 93.0341796875
+     },
+     "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+     "f4": "diagnostic/conditional (not primary)"
+    },
+    "field_roles": {
+     "primary": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "secondary_primary": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "q1",
+      "q2",
+      "q3"
+     ],
+     "diagnostic_conditional": [
+      "f4"
+     ],
+     "class_specific": [
+      "zeros / anti-formants (deferred)"
+     ]
+    }
+   },
+   "qg_roles": {
+    "aggregation_weight": 0.40790056030270233,
+    "inversion_confidence_mean": 0.40790056030270233,
+    "geometry_uncertainty_contribution": 0.5920994396972976,
+    "n_records": 1536,
+    "role_aggregation_weight": true,
+    "role_inversion_confidence": true,
+    "role_geometry_uncertainty_contribution": true
+   },
+   "n_windows": 1536,
+   "gates": {
+    "IF-G01 Measurement provenance": true,
+    "IF-G02 ObservationContext complete": true,
+    "IF-G03 deterministic aggregation": true,
+    "IF-G04 uncertainty present": true,
+    "IF-G05 geometry provenance complete": true,
+    "IF-G06 reproducible rebuild": true
+   },
+   "identity_authority": "geo-lib formants_meas",
+   "window_aggregate_hz": {
+    "F1": 461.1722106933594,
+    "F2": 1227.182373046875,
+    "F3": 2862.343994140625
+   },
+   "anchor_vs_window_delta_hz": {
+    "F1": -0.88067626953125,
+    "F2": -78.2796630859375,
+    "F3": 93.0341796875
+   }
+  },
+  "e": {
+   "package_sha16": "51fb944926e41b13",
+   "measured": {
+    "phoneme_id": "e",
+    "f1": 548.2244262695312,
+    "f2": 1481.3721923828125,
+    "f3": 2766.249755859375,
+    "f1_unc": 213.69766235351562,
+    "f2_unc": 640.1011962890625,
+    "f3_unc": 594.334716796875,
+    "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "sample_id": "aggregate:e",
+    "window_id": "canonical",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "quality": 0.40550492893644213,
+    "n_windows": 2452,
+    "bw1": null,
+    "bw2": null,
+    "bw3": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "f4": null,
+    "role": "canonical",
+    "extras": {
+     "identity_authority": "geo-lib formants_meas",
+     "window_aggregate_hz": {
+      "F1": 544.5569458007812,
+      "F2": 1479.617919921875,
+      "F3": 2896.26611328125
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -3.66748046875,
+      "F2": -1.7542724609375,
+      "F3": 130.016357421875
+     },
+     "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+     "f4": "diagnostic/conditional (not primary)"
+    },
+    "field_roles": {
+     "primary": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "secondary_primary": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "q1",
+      "q2",
+      "q3"
+     ],
+     "diagnostic_conditional": [
+      "f4"
+     ],
+     "class_specific": [
+      "zeros / anti-formants (deferred)"
+     ]
+    }
+   },
+   "qg_roles": {
+    "aggregation_weight": 0.40550492893644213,
+    "inversion_confidence_mean": 0.40550492893644213,
+    "geometry_uncertainty_contribution": 0.5944950710635579,
+    "n_records": 2452,
+    "role_aggregation_weight": true,
+    "role_inversion_confidence": true,
+    "role_geometry_uncertainty_contribution": true
+   },
+   "n_windows": 2452,
+   "gates": {
+    "IF-G01 Measurement provenance": true,
+    "IF-G02 ObservationContext complete": true,
+    "IF-G03 deterministic aggregation": true,
+    "IF-G04 uncertainty present": true,
+    "IF-G05 geometry provenance complete": true,
+    "IF-G06 reproducible rebuild": true
+   },
+   "identity_authority": "geo-lib formants_meas",
+   "window_aggregate_hz": {
+    "F1": 544.5569458007812,
+    "F2": 1479.617919921875,
+    "F3": 2896.26611328125
+   },
+   "anchor_vs_window_delta_hz": {
+    "F1": -3.66748046875,
+    "F2": -1.7542724609375,
+    "F3": 130.016357421875
+   }
+  },
+  "o": {
+   "package_sha16": "04d0e0d8d1afbfc5",
+   "measured": {
+    "phoneme_id": "o",
+    "f1": 580.281005859375,
+    "f2": 1328.7373046875,
+    "f3": 2709.326171875,
+    "f1_unc": 220.57254028320312,
+    "f2_unc": 443.3623046875,
+    "f3_unc": 717.705810546875,
+    "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+    "speaker_id": "multi-opencpop",
+    "speaker_class": "singer-mixed",
+    "register": "modal-sung",
+    "sample_id": "aggregate:o",
+    "window_id": "canonical",
+    "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+    "quality": 0.365538115269719,
+    "n_windows": 1906,
+    "bw1": null,
+    "bw2": null,
+    "bw3": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "f4": null,
+    "role": "canonical",
+    "extras": {
+     "identity_authority": "geo-lib formants_meas",
+     "window_aggregate_hz": {
+      "F1": 578.98876953125,
+      "F2": 1268.1033935546875,
+      "F3": 2903.774658203125
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -1.292236328125,
+      "F2": -60.6339111328125,
+      "F3": 194.448486328125
+     },
+     "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+     "f4": "diagnostic/conditional (not primary)"
+    },
+    "field_roles": {
+     "primary": [
+      "f1",
+      "f2",
+      "f3"
+     ],
+     "secondary_primary": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "q1",
+      "q2",
+      "q3"
+     ],
+     "diagnostic_conditional": [
+      "f4"
+     ],
+     "class_specific": [
+      "zeros / anti-formants (deferred)"
+     ]
+    }
+   },
+   "qg_roles": {
+    "aggregation_weight": 0.365538115269719,
+    "inversion_confidence_mean": 0.365538115269719,
+    "geometry_uncertainty_contribution": 0.634461884730281,
+    "n_records": 1906,
+    "role_aggregation_weight": true,
+    "role_inversion_confidence": true,
+    "role_geometry_uncertainty_contribution": true
+   },
+   "n_windows": 1906,
+   "gates": {
+    "IF-G01 Measurement provenance": true,
+    "IF-G02 ObservationContext complete": true,
+    "IF-G03 deterministic aggregation": true,
+    "IF-G04 uncertainty present": true,
+    "IF-G05 geometry provenance complete": true,
+    "IF-G06 reproducible rebuild": true
+   },
+   "identity_authority": "geo-lib formants_meas",
+   "window_aggregate_hz": {
+    "F1": 578.98876953125,
+    "F2": 1268.1033935546875,
+    "F3": 2903.774658203125
+   },
+   "anchor_vs_window_delta_hz": {
+    "F1": -1.292236328125,
+    "F2": -60.6339111328125,
+    "F3": 194.448486328125
+   }
+  }
+ },
+ "if_gates": {
+  "IF-G01 Measurement provenance": true,
+  "IF-G02 ObservationContext complete": true,
+  "IF-G03 deterministic aggregation": true,
+  "IF-G04 uncertainty present": true,
+  "IF-G05 geometry provenance complete": true,
+  "IF-G06 reproducible rebuild": true
+ },
+ "IF_G03_agg_detail": {
+  "a": {
+   "sha16": "12af9ac73d600cfe",
+   "stable": true
+  },
+  "i": {
+   "sha16": "1ba99a6f736d6c21",
+   "stable": true
+  },
+  "u": {
+   "sha16": "41ff60dcf7077a89",
+   "stable": true
+  },
+  "e": {
+   "sha16": "e11563d6fa7c4915",
+   "stable": true
+  },
+  "o": {
+   "sha16": "33abc46e6df9eaa5",
+   "stable": true
+  }
+ },
+ "IF_G06_reproducible": {
+  "a": true,
+  "i": true,
+  "u": true,
+  "e": true,
+  "o": true
+ },
+ "adoption": {
+  "pc_f_generation_permitted": true,
+  "failed_or_missing": [],
+  "if_gates": [
+   "IF-G01 Measurement provenance",
+   "IF-G02 ObservationContext complete",
+   "IF-G03 deterministic aggregation",
+   "IF-G04 uncertainty present",
+   "IF-G05 geometry provenance complete",
+   "IF-G06 reproducible rebuild"
+  ],
+  "note": "adoption also requires identity regression + DR citation before Registry"
+ },
+ "authorities": [
+  {
+   "authority": "Measurement",
+   "sole": "real-corpus measurement"
+  },
+  {
+   "authority": "Identity",
+   "sole": "phoneme identity (geo-lib formants_meas)"
+  },
+  {
+   "authority": "Geometry",
+   "sole": "physical geometry carrier (D6/D7)"
+  },
+  {
+   "authority": "Renderer",
+   "sole": "geometry+source -> audio (kl44)"
+  },
+  {
+   "authority": "Perceptual",
+   "sole": "human/contextual validation"
+  }
+ ],
+ "reverse_write_forbidden": [
+  "Renderer -> Identity",
+  "Geometry -> Identity",
+  "Source -> Identity",
+  "Realization -> Identity",
+  "Perception -> Identity",
+  "Runtime -> IdentityFactory"
+ ],
+ "protected_surface": {
+  "PCF1_untouched": true,
+  "PCF1_sha16": "24ed41de6c78323a",
+  "formants_meas_untouched": true,
+  "P0_P1_untouched": true,
+  "Runtime_not_called": true
+ },
+ "verdict": "PASS",
+ "summary": "IdentityFactory v1 packages OpenCPOP window records + geo-lib anchors with q_g provenance; all IF gates PASS; PCF-1 frozen; Runtime offline.",
+ "next": [
+  "EP-02 IdentitySet schema (exemplars/clusters; PCF-2 new version)",
+  "EP-03 measurement precision (BW/Q diagnostic, F4 conditional)",
+  "WP-A1/A2/A4 first phase per master plan rev3"
+ ],
+ "refs": [
+  "docs/design/DSS_ExtremePrecision_Identity_Renderer_Architecture_DR_2026-10-04.md",
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md",
+  "docs/design/DSS_Identity_Factory_and_Renderer_Fidelity_Master_Plan_2026-10-04.md"
+ ]
+}

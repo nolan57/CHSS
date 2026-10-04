@@ -1,0 +1,354 @@
+{
+ "phase": "EP-02",
+ "gate": "EP-02 IdentitySet (IS-G01…G08)",
+ "status": "PASS",
+ "pcf1_unchanged": true,
+ "pcf1_sha16": "24ed41de6c78323a",
+ "canonical_preserved": true,
+ "exemplar_provenance": true,
+ "cluster_reproducible": true,
+ "distribution_preserved": true,
+ "identity_non_rewrite": true,
+ "pcf2_adopted": false,
+ "is_gates": {
+  "IS-G01 IdentitySet schema": true,
+  "IS-G02 Canonical preservation": true,
+  "IS-G03 Exemplar provenance": true,
+  "IS-G04 Cluster reproducibility": true,
+  "IS-G05 No artificial separation": true,
+  "IS-G06 Identity non-rewrite": true,
+  "IS-G07 Distribution preservation": true,
+  "IS-G08 Deterministic rebuild": true
+ },
+ "canonical_rows": {
+  "a": {
+   "pcf1": {
+    "F1": 644.578857421875,
+    "F2": 1493.7774658203125,
+    "F3": 2650.5087890625
+   },
+   "identity_set": {
+    "F1": 644.578857421875,
+    "F2": 1493.7774658203125,
+    "F3": 2650.5087890625
+   },
+   "match": true
+  },
+  "i": {
+   "pcf1": {
+    "F1": 490.02301025390625,
+    "F2": 1593.0235595703125,
+    "F3": 2744.82421875
+   },
+   "identity_set": {
+    "F1": 490.02301025390625,
+    "F2": 1593.0235595703125,
+    "F3": 2744.82421875
+   },
+   "match": true
+  },
+  "u": {
+   "pcf1": {
+    "F1": 462.0528869628906,
+    "F2": 1305.4620361328125,
+    "F3": 2769.309814453125
+   },
+   "identity_set": {
+    "F1": 462.0528869628906,
+    "F2": 1305.4620361328125,
+    "F3": 2769.309814453125
+   },
+   "match": true
+  },
+  "e": {
+   "pcf1": {
+    "F1": 548.2244262695312,
+    "F2": 1481.3721923828125,
+    "F3": 2766.249755859375
+   },
+   "identity_set": {
+    "F1": 548.2244262695312,
+    "F2": 1481.3721923828125,
+    "F3": 2766.249755859375
+   },
+   "match": true
+  },
+  "o": {
+   "pcf1": {
+    "F1": 580.281005859375,
+    "F2": 1328.7373046875,
+    "F3": 2709.326171875
+   },
+   "identity_set": {
+    "F1": 580.281005859375,
+    "F2": 1328.7373046875,
+    "F3": 2709.326171875
+   },
+   "match": true
+  }
+ },
+ "k_summary": {
+  "a": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 588.7622459156966,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      480
+     ],
+     "assignment_sha16": "aec948a8ffccd64d"
+    },
+    "2": {
+     "within_mean": 418.0267894421386,
+     "between_mean": 1059.9294956597564,
+     "cluster_sizes": [
+      341,
+      139
+     ],
+     "assignment_sha16": "27baa9d14aeb8f2e"
+    },
+    "3": {
+     "within_mean": 377.82988833410155,
+     "between_mean": 1124.8544074870035,
+     "cluster_sizes": [
+      85,
+      122,
+      273
+     ],
+     "assignment_sha16": "5f18e96813e46d03"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 588.7622459156966,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "i": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 622.0348648611146,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      2590
+     ],
+     "assignment_sha16": "f5d4e601d19e4083"
+    },
+    "2": {
+     "within_mean": 451.60130782171865,
+     "between_mean": 1017.8881495224973,
+     "cluster_sizes": [
+      1523,
+      1067
+     ],
+     "assignment_sha16": "01c4edac551eb65d"
+    },
+    "3": {
+     "within_mean": 368.27519597810107,
+     "between_mean": 1055.6994490684594,
+     "cluster_sizes": [
+      513,
+      780,
+      1297
+     ],
+     "assignment_sha16": "014eaf76960db8eb"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 622.0348648611146,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "u": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 573.904048203318,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      1536
+     ],
+     "assignment_sha16": "1d862af33065e55b"
+    },
+    "2": {
+     "within_mean": 425.4520828053275,
+     "between_mean": 913.4735908365544,
+     "cluster_sizes": [
+      504,
+      1032
+     ],
+     "assignment_sha16": "c57bf8190b0541be"
+    },
+    "3": {
+     "within_mean": 355.3052323499694,
+     "between_mean": 942.0656944536545,
+     "cluster_sizes": [
+      694,
+      423,
+      419
+     ],
+     "assignment_sha16": "96f50d91cb0720d4"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 573.904048203318,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "e": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 603.7873028492734,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      2452
+     ],
+     "assignment_sha16": "727aee28fdbe2d34"
+    },
+    "2": {
+     "within_mean": 447.3085474037665,
+     "between_mean": 1105.6970429617393,
+     "cluster_sizes": [
+      1916,
+      536
+     ],
+     "assignment_sha16": "4a42aab1c7ef0bff"
+    },
+    "3": {
+     "within_mean": 382.31277870469586,
+     "between_mean": 1032.4751432227652,
+     "cluster_sizes": [
+      926,
+      459,
+      1067
+     ],
+     "assignment_sha16": "c9449cf218b1d53a"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 603.7873028492734,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "o": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 648.8292966750603,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      1906
+     ],
+     "assignment_sha16": "7cf0b9e5a103ab4a"
+    },
+    "2": {
+     "within_mean": 432.13458214123307,
+     "between_mean": 1185.157384046525,
+     "cluster_sizes": [
+      1425,
+      481
+     ],
+     "assignment_sha16": "5f4113c88a178da7"
+    },
+    "3": {
+     "within_mean": 367.6044548771417,
+     "between_mean": 1124.3672251052078,
+     "cluster_sizes": [
+      945,
+      464,
+      497
+     ],
+     "assignment_sha16": "99517bd909c14773"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 648.8292966750603,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  }
+ },
+ "rebuild": {
+  "a": {
+   "sha_a": "5bbdd83933d97a5e",
+   "sha_b": "5bbdd83933d97a5e",
+   "same": true
+  },
+  "i": {
+   "sha_a": "6ed3be90fe15b4c5",
+   "sha_b": "6ed3be90fe15b4c5",
+   "same": true
+  },
+  "u": {
+   "sha_a": "954b754d8127b665",
+   "sha_b": "954b754d8127b665",
+   "same": true
+  },
+  "e": {
+   "sha_a": "0e047286a5c8af24",
+   "sha_b": "0e047286a5c8af24",
+   "same": true
+  },
+  "o": {
+   "sha_a": "6d821631a2df7c8c",
+   "sha_b": "6d821631a2df7c8c",
+   "same": true
+  }
+ },
+ "phonemes": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
+ "artifacts": {
+  "schema": "identity_set_schema.json",
+  "candidate": "identity_set_candidate.json",
+  "clusters": "identity_set_clusters.json",
+  "metrics": "identity_set_metrics.json",
+  "provenance": "identity_set_provenance.json",
+  "pcf2_candidate": "pcf2_candidate_phonemes.json"
+ },
+ "summary": "EP-02 IdentitySet CLOSED — IS-G01…G08 PASS; PCF-1 unchanged; PCF-2-CANDIDATE only; adoption DEFERRED.",
+ "refs": [
+  "docs/design/DSS_EP02_IdentitySet_Architecture_and_Adoption_DR_2026-10-04.md",
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md"
+ ]
+}

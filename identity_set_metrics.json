@@ -1,0 +1,313 @@
+{
+ "d_id_interface": {
+  "w_p": 0.7,
+  "w_s": 0.3,
+  "status": "INTERFACE_ONLY_not_production"
+ },
+ "demo": {
+  "a": {
+   "pair": [
+    "canonical",
+    "a_ex000"
+   ],
+   "d_id": 1.3029463037429523,
+   "weights": {
+    "w_p": 0.7,
+    "w_s": 0.3,
+    "status": "INTERFACE_ONLY_not_production"
+   }
+  },
+  "i": {
+   "pair": [
+    "canonical",
+    "i_ex000"
+   ],
+   "d_id": 1.6706036684928014,
+   "weights": {
+    "w_p": 0.7,
+    "w_s": 0.3,
+    "status": "INTERFACE_ONLY_not_production"
+   }
+  },
+  "u": {
+   "pair": [
+    "canonical",
+    "u_ex000"
+   ],
+   "d_id": 0.8523510643560318,
+   "weights": {
+    "w_p": 0.7,
+    "w_s": 0.3,
+    "status": "INTERFACE_ONLY_not_production"
+   }
+  },
+  "e": {
+   "pair": [
+    "canonical",
+    "e_ex000"
+   ],
+   "d_id": 0.2876906393015681,
+   "weights": {
+    "w_p": 0.7,
+    "w_s": 0.3,
+    "status": "INTERFACE_ONLY_not_production"
+   }
+  },
+  "o": {
+   "pair": [
+    "canonical",
+    "o_ex000"
+   ],
+   "d_id": 0.5104571912444134,
+   "weights": {
+    "w_p": 0.7,
+    "w_s": 0.3,
+    "status": "INTERFACE_ONLY_not_production"
+   }
+  }
+ },
+ "k_notes": {
+  "a": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 588.7622459156966,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      480
+     ],
+     "assignment_sha16": "aec948a8ffccd64d"
+    },
+    "2": {
+     "within_mean": 418.0267894421386,
+     "between_mean": 1059.9294956597564,
+     "cluster_sizes": [
+      341,
+      139
+     ],
+     "assignment_sha16": "27baa9d14aeb8f2e"
+    },
+    "3": {
+     "within_mean": 377.82988833410155,
+     "between_mean": 1124.8544074870035,
+     "cluster_sizes": [
+      85,
+      122,
+      273
+     ],
+     "assignment_sha16": "5f18e96813e46d03"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 588.7622459156966,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "i": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 622.0348648611146,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      2590
+     ],
+     "assignment_sha16": "f5d4e601d19e4083"
+    },
+    "2": {
+     "within_mean": 451.60130782171865,
+     "between_mean": 1017.8881495224973,
+     "cluster_sizes": [
+      1523,
+      1067
+     ],
+     "assignment_sha16": "01c4edac551eb65d"
+    },
+    "3": {
+     "within_mean": 368.27519597810107,
+     "between_mean": 1055.6994490684594,
+     "cluster_sizes": [
+      513,
+      780,
+      1297
+     ],
+     "assignment_sha16": "014eaf76960db8eb"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 622.0348648611146,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "u": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 573.904048203318,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      1536
+     ],
+     "assignment_sha16": "1d862af33065e55b"
+    },
+    "2": {
+     "within_mean": 425.4520828053275,
+     "between_mean": 913.4735908365544,
+     "cluster_sizes": [
+      504,
+      1032
+     ],
+     "assignment_sha16": "c57bf8190b0541be"
+    },
+    "3": {
+     "within_mean": 355.3052323499694,
+     "between_mean": 942.0656944536545,
+     "cluster_sizes": [
+      694,
+      423,
+      419
+     ],
+     "assignment_sha16": "96f50d91cb0720d4"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 573.904048203318,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "e": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 603.7873028492734,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      2452
+     ],
+     "assignment_sha16": "727aee28fdbe2d34"
+    },
+    "2": {
+     "within_mean": 447.3085474037665,
+     "between_mean": 1105.6970429617393,
+     "cluster_sizes": [
+      1916,
+      536
+     ],
+     "assignment_sha16": "4a42aab1c7ef0bff"
+    },
+    "3": {
+     "within_mean": 382.31277870469586,
+     "between_mean": 1032.4751432227652,
+     "cluster_sizes": [
+      926,
+      459,
+      1067
+     ],
+     "assignment_sha16": "c9449cf218b1d53a"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 603.7873028492734,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  },
+  "o": {
+   "chosen_K": 1,
+   "k_comparison": {
+    "1": {
+     "within_mean": 648.8292966750603,
+     "between_mean": 0.0,
+     "cluster_sizes": [
+      1906
+     ],
+     "assignment_sha16": "7cf0b9e5a103ab4a"
+    },
+    "2": {
+     "within_mean": 432.13458214123307,
+     "between_mean": 1185.157384046525,
+     "cluster_sizes": [
+      1425,
+      481
+     ],
+     "assignment_sha16": "5f4113c88a178da7"
+    },
+    "3": {
+     "within_mean": 367.6044548771417,
+     "between_mean": 1124.3672251052078,
+     "cluster_sizes": [
+      945,
+      464,
+      497
+     ],
+     "assignment_sha16": "99517bd909c14773"
+    }
+   },
+   "k_choice": {
+    "chosen_K": 1,
+    "reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)",
+    "k1_within": 648.8292966750603,
+    "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+    "K2_ok": false,
+    "K3_ok": true,
+    "policy": "K=1/2/3 deterministic comparison; K=1 valid; no forced separation"
+   },
+   "multi_cluster_evidence": "PARTIAL_DIAGNOSTIC",
+   "rule": "K=1 valid; K=2/3 experimental; no forced multi-cluster"
+  }
+ },
+ "distribution": {
+  "a": {
+   "N": 480,
+   "ok": true,
+   "cluster_member_sum": 480
+  },
+  "i": {
+   "N": 2590,
+   "ok": true,
+   "cluster_member_sum": 2590
+  },
+  "u": {
+   "N": 1536,
+   "ok": true,
+   "cluster_member_sum": 1536
+  },
+  "e": {
+   "N": 2452,
+   "ok": true,
+   "cluster_member_sum": 2452
+  },
+  "o": {
+   "N": 1906,
+   "ok": true,
+   "cluster_member_sum": 1906
+  }
+ }
+}

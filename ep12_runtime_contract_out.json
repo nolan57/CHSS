@@ -1,0 +1,108 @@
+{
+ "phase": "EP-12",
+ "gate": "EP-12 Final Runtime Contract",
+ "verdict": "PASS",
+ "gates": {
+  "EP-12-1 READ set frozen": true,
+  "EP-12-2 EXECUTE set frozen": true,
+  "EP-12-3 FORBIDDEN set frozen": true,
+  "EP-12-4 runtime modules free of identity writes": true,
+  "EP-12-5 I1/I3/I4 invariants present": true,
+  "EP-12-G01 PCF-1 unchanged": true,
+  "EP-12-G02 contract artifact written": true
+ },
+ "contract": {
+  "schema": "runtime-contract-ep12-v1",
+  "status": "FROZEN",
+  "motto": "executing an already-certified identity, rather than guessing identity while executing",
+  "READ": [
+   "PCF",
+   "IdentitySet",
+   "Geometry",
+   "Acoustic",
+   "SourcePolicy",
+   "IdentityState",
+   "formants_meas (frozen)"
+  ],
+  "EXECUTE": [
+   "realization",
+   "trajectory",
+   "timing",
+   "coarticulation",
+   "rendering",
+   "F0(t) application",
+   "source mix (aspiration/LF)"
+  ],
+  "FORBIDDEN": [
+   "LEARN identity",
+   "INFER identity",
+   "OPTIMIZE identity",
+   "MODIFY PCF",
+   "MODIFY Registry",
+   "CALL IdentityFactory at runtime",
+   "REWRITE formants_meas",
+   "REWRITE geometry as identity"
+  ],
+  "reverse_write_ban": [
+   "Renderer → Identity",
+   "Geometry → Identity",
+   "Source → Identity",
+   "Realization → Identity",
+   "Perception → Identity",
+   "Runtime → IdentityFactory"
+  ],
+  "invariants_I1_I6": {
+   "I1": "AcousticState MUST NOT contain instantaneous F0",
+   "I2": "RealizationState MAY contain F0/F0(t)",
+   "I3": "Geometry MUST NOT redefine identity target",
+   "I4": "Identity MUST NOT depend on harmonic-peak observability",
+   "I5": "Phoneme ↛ WAV; continuous AudioBuffer only",
+   "I6": "P1 retarget CLOSED ≠ 19→44 approved"
+  }
+ },
+ "static_scan": {
+  "modules": {
+   "phoneme_executable.py": {
+    "exists": true,
+    "n_hits": 0
+   },
+   "kl_renderer.py": {
+    "exists": true,
+    "n_hits": 0
+   },
+   "dss_runtime.py": {
+    "exists": true,
+    "n_hits": 0
+   },
+   "runtime_contract.py": {
+    "exists": true,
+    "n_hits": 0
+   },
+   "phoneme_component.py": {
+    "exists": true,
+    "n_hits": 0
+   },
+   "dynamic_coarticulation/transition_model.py": {
+    "exists": true,
+    "n_hits": 0
+   }
+  },
+  "hits": []
+ },
+ "invariants": {
+  "I1_AcousticState_no_F0": true,
+  "I3_geometry_not_identity": true,
+  "I4_identity_no_harmonic_peaks": true
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "summary": "EP-12 PASS — static identity-write hits=0.",
+ "next": [
+  "EP-13 C++ Runtime alignment (identity schema → PCF → Python → C++ → ABI)",
+  "Do NOT freeze ABI until after EP-13 mapping"
+ ],
+ "refs": [
+  "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 12",
+  "runtime_contract.py",
+  "runtime_contract_ep12.json"
+ ]
+}

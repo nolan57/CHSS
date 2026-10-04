@@ -1,6 +1,11 @@
 // singing_memory_body.h — PCA-R SingingMemoryBody v0 (SING-0 / SING-1)
 // STATUS: EXPERIMENTAL musical-trajectory layer on top of Sentence.
 //
+// EP-12 Runtime Contract Compliance:
+//   READ:    SentenceMemoryBody refs, Word/Syllable/Phoneme (via chain)
+//   EXECUTE: Note schedule, Pitch trajectory F0(t), Duration, Dynamics, Vibrato, Phrasing
+//   FORBIDDEN: SingingIdentity, SingingFormants, SingingGeometry, Acoustic mutation
+//
 // Singing extends SENTENCE prosody into a MUSICAL trajectory.
 // It does NOT redefine phoneme identity.
 //
