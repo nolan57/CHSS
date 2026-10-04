@@ -1,0 +1,108 @@
+{
+ "gate": "C3-syllable context identification scoring (diagnostic only)",
+ "date": "2026-10-04T05:44:35Z",
+ "answers_ts": "2026-10-04T05:40:42.528Z",
+ "rows": [
+  {
+   "i": 0,
+   "trial_id": "c3syl_bu_120",
+   "register": "120",
+   "phoneme": "u",
+   "answer": "u",
+   "correct": true
+  },
+  {
+   "i": 1,
+   "trial_id": "c3syl_be_120",
+   "register": "120",
+   "phoneme": "e",
+   "answer": "e",
+   "correct": true
+  },
+  {
+   "i": 2,
+   "trial_id": "c3syl_bu_385",
+   "register": "385",
+   "phoneme": "u",
+   "answer": "u",
+   "correct": true
+  },
+  {
+   "i": 3,
+   "trial_id": "c3syl_bo_385",
+   "register": "385",
+   "phoneme": "o",
+   "answer": "o",
+   "correct": true
+  },
+  {
+   "i": 4,
+   "trial_id": "c3syl_ba_385",
+   "register": "385",
+   "phoneme": "a",
+   "answer": "a",
+   "correct": true
+  },
+  {
+   "i": 5,
+   "trial_id": "c3syl_ba_120",
+   "register": "120",
+   "phoneme": "a",
+   "answer": "a",
+   "correct": true
+  },
+  {
+   "i": 6,
+   "trial_id": "c3syl_bo_120",
+   "register": "120",
+   "phoneme": "o",
+   "answer": "o",
+   "correct": true
+  },
+  {
+   "i": 7,
+   "trial_id": "c3syl_bi_120",
+   "register": "120",
+   "phoneme": "i",
+   "answer": "i",
+   "correct": true
+  },
+  {
+   "i": 8,
+   "trial_id": "c3syl_be_385",
+   "register": "385",
+   "phoneme": "e",
+   "answer": "a",
+   "correct": false
+  },
+  {
+   "i": 9,
+   "trial_id": "c3syl_bi_385",
+   "register": "385",
+   "phoneme": "i",
+   "answer": "i",
+   "correct": true
+  }
+ ],
+ "syl_120": {
+  "ok": 5,
+  "n": 5,
+  "rate": 1.0
+ },
+ "syl_385": {
+  "ok": 4,
+  "n": 5,
+  "rate": 0.8
+ },
+ "per_vowel_120": {
+  "a": "CORRECT",
+  "i": "CORRECT",
+  "u": "CORRECT",
+  "e": "CORRECT",
+  "o": "CORRECT"
+ },
+ "reading": "CHAIN_ISSUE_REGISTER_INDEPENDENT",
+ "meaning": "385 Hz syllables not perfect — diagnose the syllable render path before interpreting the 120 column",
+ "note": "no gate verdict; C3_new bar 0.8 unmoved; single listener pre-registered; renders only (no real-syllable anchors in v1)",
+ "PASS": true
+}
