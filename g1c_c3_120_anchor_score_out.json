@@ -1,0 +1,110 @@
+{
+ "gate": "C3_120 anchor diagnostic scoring (option C, diagnostic only)",
+ "date": "2026-10-04T04:42:43Z",
+ "answers_ts": "2026-10-04T04:40:55.675Z",
+ "rows": [
+  {
+   "i": 0,
+   "trial_id": "anchor_real_a",
+   "kind": "real",
+   "phoneme": "a",
+   "answer": "a",
+   "result": "CORRECT"
+  },
+  {
+   "i": 1,
+   "trial_id": "anchor_render_e",
+   "kind": "render",
+   "phoneme": "e",
+   "answer": "e",
+   "result": "CORRECT"
+  },
+  {
+   "i": 2,
+   "trial_id": "anchor_real_o",
+   "kind": "real",
+   "phoneme": "o",
+   "answer": "e",
+   "result": "WRONG"
+  },
+  {
+   "i": 3,
+   "trial_id": "anchor_real_e",
+   "kind": "real",
+   "phoneme": "e",
+   "answer": "a",
+   "result": "WRONG"
+  },
+  {
+   "i": 4,
+   "trial_id": "anchor_render_u",
+   "kind": "render",
+   "phoneme": "u",
+   "answer": "u",
+   "result": "CORRECT"
+  },
+  {
+   "i": 5,
+   "trial_id": "anchor_real_i",
+   "kind": "real",
+   "phoneme": "i",
+   "answer": "i",
+   "result": "CORRECT"
+  },
+  {
+   "i": 6,
+   "trial_id": "anchor_render_i",
+   "kind": "render",
+   "phoneme": "i",
+   "answer": "e",
+   "result": "WRONG"
+  },
+  {
+   "i": 7,
+   "trial_id": "anchor_real_u",
+   "kind": "real",
+   "phoneme": "u",
+   "answer": "e",
+   "result": "WRONG"
+  },
+  {
+   "i": 8,
+   "trial_id": "anchor_render_a",
+   "kind": "render",
+   "phoneme": "a",
+   "answer": "a",
+   "result": "CORRECT"
+  },
+  {
+   "i": 9,
+   "trial_id": "anchor_render_o",
+   "kind": "render",
+   "phoneme": "o",
+   "answer": "e",
+   "result": "WRONG"
+  }
+ ],
+ "real_120": {
+  "ok": 2,
+  "n": 5,
+  "rate": 0.4,
+  "answered_e": 2
+ },
+ "render_120": {
+  "ok": 3,
+  "n": 5,
+  "rate": 0.6,
+  "answered_e": 3
+ },
+ "reading": "REGISTER_TASK_SIDE",
+ "meaning": "120 Hz vowel identity near chance even on REAL speech — the @120 sub-gate task/bar needs re-examination via DR (register semantics), NOT a renderer fix",
+ "response_bias_check": {
+  "real_correct_option_letters": [
+   "a",
+   "i"
+  ],
+  "note": "different letters on correct real anchors exclude button/positional bias"
+ },
+ "note": "no gate verdict; C3_new bar 0.8 unmoved; single listener pre-registered, directional",
+ "PASS": true
+}
