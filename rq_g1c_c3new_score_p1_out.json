@@ -1,0 +1,127 @@
+{
+ "gate": "G1-C C3_new articulation / phoneme-agreement",
+ "date": "2026-10-04T04:23:00Z",
+ "semantic_label": "ARTICULATION_IDENTITY",
+ "bar": 0.8,
+ "bar_unchanged": true,
+ "rows": [
+  {
+   "i": 0,
+   "trial_id": "c3new_i_120",
+   "phoneme": "i",
+   "source": "c3_120_matched",
+   "answer": "e",
+   "key": "i",
+   "result": "WRONG"
+  },
+  {
+   "i": 1,
+   "trial_id": "c3new_a",
+   "phoneme": "a",
+   "source": "c3_re_natural",
+   "answer": "a",
+   "key": "a",
+   "result": "CORRECT"
+  },
+  {
+   "i": 2,
+   "trial_id": "c3new_e",
+   "phoneme": "e",
+   "source": "c3_re_natural",
+   "answer": "e",
+   "key": "e",
+   "result": "CORRECT"
+  },
+  {
+   "i": 3,
+   "trial_id": "c3new_u_120",
+   "phoneme": "u",
+   "source": "c3_120_matched",
+   "answer": "e",
+   "key": "u",
+   "result": "WRONG"
+  },
+  {
+   "i": 4,
+   "trial_id": "c3new_o",
+   "phoneme": "o",
+   "source": "c3_re_natural",
+   "answer": "o",
+   "key": "o",
+   "result": "CORRECT"
+  },
+  {
+   "i": 5,
+   "trial_id": "c3new_o_120",
+   "phoneme": "o",
+   "source": "c3_120_matched",
+   "answer": "e",
+   "key": "o",
+   "result": "WRONG"
+  },
+  {
+   "i": 6,
+   "trial_id": "c3new_i",
+   "phoneme": "i",
+   "source": "c3_re_natural",
+   "answer": "i",
+   "key": "i",
+   "result": "CORRECT"
+  },
+  {
+   "i": 7,
+   "trial_id": "c3new_u",
+   "phoneme": "u",
+   "source": "c3_re_natural",
+   "answer": "u",
+   "key": "u",
+   "result": "CORRECT"
+  },
+  {
+   "i": 8,
+   "trial_id": "c3new_a_120",
+   "phoneme": "a",
+   "source": "c3_120_matched",
+   "answer": "a",
+   "key": "a",
+   "result": "CORRECT"
+  },
+  {
+   "i": 9,
+   "trial_id": "c3new_e_120",
+   "phoneme": "e",
+   "source": "c3_120_matched",
+   "answer": "e",
+   "key": "e",
+   "result": "CORRECT"
+  }
+ ],
+ "score": {
+  "ok": 7,
+  "n": 10,
+  "unsure": 0,
+  "rate": 0.7,
+  "PASS": false
+ },
+ "by_source": {
+  "c3_120_matched": {
+   "ok": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "c3_re_natural": {
+   "ok": 5,
+   "n": 5,
+   "rate": 1.0
+  }
+ },
+ "perceptual_power": {
+  "listeners": 1,
+  "listener": "principal",
+  "pre_registered": true,
+  "status": "SINGLE_LISTENER_PRE_REGISTERED",
+  "claim_bound": "directional result; add listeners before any production claim"
+ },
+ "historical_which_real": "REALISM_TASK — not re-graded here",
+ "PASS": false
+}

@@ -30,8 +30,6 @@ def main() -> int:
     ANS = os.path.join(C3NEW, f"g1c_c3new{sfx}_answers.json")
     OUT = os.path.join(BASE, f"rq_g1c_c3new_score{sfx}_out.json")
 
-
-def main() -> int:
     keys = json.load(open(KEYS, encoding="utf-8"))
     if not os.path.exists(ANS):
         print("no answers yet", ANS)
