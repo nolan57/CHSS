@@ -4,10 +4,11 @@
 Bar 0.8 UNCHANGED. semantic_label = ARTICULATION_IDENTITY.
 Does not re-grade historical which-real (REALISM_TASK).
 
-Run:  python -X utf8 rq_g1c_c3new_score.py
+Run:  python -X utf8 rq_g1c_c3new_score.py [--suffix _p1]
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -16,10 +17,18 @@ from datetime import datetime, timezone
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
-C3NEW = os.path.join(BASE, "rq_gt_pair", "c3new")
-KEYS = os.path.join(C3NEW, "g1c_c3new_keys.json")
-ANS = os.path.join(C3NEW, "g1c_c3new_answers.json")
-OUT = os.path.join(BASE, "rq_g1c_c3new_score_out.json")
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suffix", default="",
+                    help="package/sheet suffix, e.g. _p1 (re-run on "
+                    "production-aspiration stimuli)")
+    args = ap.parse_args()
+    sfx = args.suffix
+    C3NEW = os.path.join(BASE, "rq_gt_pair", f"c3new{sfx}")
+    KEYS = os.path.join(C3NEW, f"g1c_c3new{sfx}_keys.json")
+    ANS = os.path.join(C3NEW, f"g1c_c3new{sfx}_answers.json")
+    OUT = os.path.join(BASE, f"rq_g1c_c3new_score{sfx}_out.json")
 
 
 def main() -> int:

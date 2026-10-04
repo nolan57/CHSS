@@ -23,6 +23,7 @@ Run:  python -X utf8 rq_g1c_c3new_build.py
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import random
@@ -34,8 +35,6 @@ sys.path.insert(0, BASE)
 
 GT = os.path.join(BASE, "rq_gt_pair")
 C3 = os.path.join(GT, "c3")
-C3NEW = os.path.join(GT, "c3new")
-OUT = os.path.join(BASE, "rq_g1c_c3new_ready_out.json")
 VOWELS = ["a", "i", "u", "e", "o"]
 BAR = 0.8
 SEED = 20261006
@@ -47,16 +46,26 @@ def have(path):
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suffix", default="",
+                    help="package/sheet suffix, e.g. _p1 (re-run on "
+                    "production-aspiration stimuli)")
+    args = ap.parse_args()
+    sfx = args.suffix
+    C3NEW = os.path.join(GT, f"c3new{sfx}")
+    OUT = os.path.join(BASE, f"rq_g1c_c3new_ready{sfx}_out.json")
     os.makedirs(C3NEW, exist_ok=True)
     rng = random.Random(SEED)
 
     # stimulus validity (2026-10-04): the old c3/ package is
     # INVALID_CONFOUNDED (HPS octave defect) — C3_new must use the REBUILT
-    # matched packages: c3_re (natural F0, ratio 1.0) + c3_120 (both @120).
+    # matched packages: c3_re{suffix} (natural F0, ratio 1.0) +
+    # c3_120{suffix} (both @120). Suffix selects the stimulus generation
+    # (e.g. _p1 = production-aspiration re-render).
     trials = []
     for v in VOWELS:
-        re_n = os.path.join(GT, "c3_re", f"render_c3_re_{v}.wav")
-        r120 = os.path.join(GT, "c3_120", f"render_c3_120_{v}.wav")
+        re_n = os.path.join(GT, f"c3_re{sfx}", f"render_c3_re{sfx}_{v}.wav")
+        r120 = os.path.join(GT, f"c3_120{sfx}", f"render_c3_120{sfx}_{v}.wav")
         legacy120 = os.path.join(GT, f"render_{v}_f0120.wav")
         for src, tid, tag in (
             (re_n, f"c3new_{v}", "c3_re_natural"),
@@ -119,15 +128,15 @@ function exportJSON(){{
     answers, ts:new Date().toISOString(), semantic:'{SEMANTIC}'
   }},null,2)],{{type:'application/json'}});
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='g1c_c3new_answers.json'; a.click();
+  a.href=URL.createObjectURL(blob); a.download='g1c_c3new{sfx}_answers.json'; a.click();
 }}
 </script>
 </body></html>
 """
-    with open(os.path.join(C3NEW, "g1c_c3new.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(C3NEW, f"g1c_c3new{sfx}.html"), "w", encoding="utf-8") as f:
         f.write(html)
     keys = {"seed": SEED, "semantic_label": SEMANTIC, "bar": BAR, "trials": trials}
-    with open(os.path.join(C3NEW, "g1c_c3new_keys.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(C3NEW, f"g1c_c3new{sfx}_keys.json"), "w", encoding="utf-8") as f:
         json.dump(keys, f, indent=1, ensure_ascii=False)
 
     payload = {
@@ -138,8 +147,8 @@ function exportJSON(){{
         "bar_unchanged": True,
         "task": "intended-phoneme agreement (vowel identity), NOT which-is-human",
         "n_trials": len(trials),
-        "html": "rq_gt_pair/c3new/g1c_c3new.html",
-        "keys": "rq_gt_pair/c3new/g1c_c3new_keys.json",
+        "html": f"rq_gt_pair/c3new{sfx}/g1c_c3new{sfx}.html",
+        "keys": f"rq_gt_pair/c3new{sfx}/g1c_c3new{sfx}_keys.json",
         "historical_which_real": {
             "label": "REALISM_TASK",
             "scores_preserved": True,

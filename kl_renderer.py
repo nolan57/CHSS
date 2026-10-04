@@ -43,10 +43,19 @@ from tract.source_interface import lf_flow, GLOTTAL_FLOW_GAIN
 
 # Calibrated realization params (rq_recal_loop; identity FROZEN).
 # Track-A: implementation-only knobs — never geo-lib a44 / formants_meas.
+# F0-regime aspiration map (DR DSS_Renderer_Production_Aspiration_DR_2026-10-04
+# §5 rev 2): pass 1 (flat beta=-1.0) overshot at 120 Hz (HF +25.9 dB, L1
+# worse) — the required aspiration is F0-dependent (RQD F0-strat: deficit
+# worsens with F0). Anchors calibrated from the measured beta->HF slopes at
+# both regimes (pass-1 evidence rq_g1c_c3new_prod_rerender_out.json);
+# linear interpolation, clamped to [120, 500] Hz. Realization-only —
+# identity (AcousticState/geometry/formants_meas) untouched by construction.
 DEFAULT_PARAMS = {
     "loss_alpha": 0.15,
     "r_lip": -0.95,
     "a_glottis": 8e-6,
+    "noise_beta_120": -4.4,
+    "noise_beta_350": -2.3,
 }
 
 
@@ -81,6 +90,24 @@ class KLRenderer(Renderer):
             r_lip=float(self.params["r_lip"]),
             a_glottis=float(self.params["a_glottis"]),
         )
+
+    def _noise_bias(self, f0_hz: float) -> float:
+        """F0-regime aspiration level (DR §5 rev 2): linear between the two
+        calibrated anchors, clamped to [120, 500] Hz. Optional flat override
+        via params["noise_bias"] (diagnostic sweeps)."""
+        flat = self.params.get("noise_bias")
+        if flat is not None:
+            return float(flat)
+        f0 = min(max(float(f0_hz), 120.0), 500.0)
+        f_lo = 120.0
+        f_hi = 350.0
+        b_lo = float(self.params["noise_beta_120"])
+        b_hi = float(self.params["noise_beta_350"])
+        if f0 <= f_lo:
+            return b_lo
+        if f0 >= f_hi:
+            return b_hi
+        return b_lo + (b_hi - b_lo) * (f0 - f_lo) / (f_hi - f_lo)
 
     def render(self, trajectory, ctx: RuntimeContext,
                state: RuntimeState) -> AudioBuffer:
@@ -122,7 +149,8 @@ class KLRenderer(Renderer):
             u_g, _ = lf_flow(
                 f0, ctrl["tension"], ctrl["airflow"], ctrl["omega"],
                 ctrl["larynx_r"], ctrl["attack"], n_src,
-                sample_rate=int(ctx.sample_rate), noise_bias=-6.0,
+                sample_rate=int(ctx.sample_rate),
+                noise_bias=self._noise_bias(f0),
             )
         n_lat = int(round(duration_s * wg.sample_rate))
         u_lat = F.interpolate(
