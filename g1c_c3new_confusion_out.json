@@ -1,0 +1,221 @@
+{
+ "gate": "C3_new confusion-direction corroboration (diagnostic only)",
+ "date": "2026-10-04T03:44:01Z",
+ "source_score": "rq_g1c_c3new_score_out.json (0.5 FAIL, bar unmoved)",
+ "note": "n=5 per family, single listener — directional evidence, not a gate; no bar/verdict change",
+ "rows": [
+  {
+   "i": 0,
+   "trial_id": "c3new_i_120",
+   "package": "c3_120_matched",
+   "phoneme": "i",
+   "answer": "o",
+   "correct": false,
+   "hf_3_8k_delta_db": -14.42,
+   "delta_centroid_hz": -161.8,
+   "env_l1_db": 19.07,
+   "dF1_hz": 0.0,
+   "dF2_hz": 721.3
+  },
+  {
+   "i": 1,
+   "trial_id": "c3new_a",
+   "package": "c3_re_natural",
+   "phoneme": "a",
+   "answer": "a",
+   "correct": true,
+   "hf_3_8k_delta_db": -23.1,
+   "delta_centroid_hz": -806.4,
+   "env_l1_db": 28.0,
+   "dF1_hz": -409.1,
+   "dF2_hz": 0.0
+  },
+  {
+   "i": 2,
+   "trial_id": "c3new_e",
+   "package": "c3_re_natural",
+   "phoneme": "e",
+   "answer": "o",
+   "correct": false,
+   "hf_3_8k_delta_db": -16.69,
+   "delta_centroid_hz": -303.9,
+   "env_l1_db": 28.9,
+   "dF1_hz": 0.0,
+   "dF2_hz": -689.1
+  },
+  {
+   "i": 3,
+   "trial_id": "c3new_u_120",
+   "package": "c3_120_matched",
+   "phoneme": "u",
+   "answer": "e",
+   "correct": false,
+   "hf_3_8k_delta_db": -16.77,
+   "delta_centroid_hz": -184.9,
+   "env_l1_db": 19.45,
+   "dF1_hz": -118.5,
+   "dF2_hz": -21.6
+  },
+  {
+   "i": 4,
+   "trial_id": "c3new_o",
+   "package": "c3_re_natural",
+   "phoneme": "o",
+   "answer": "e",
+   "correct": false,
+   "hf_3_8k_delta_db": -22.2,
+   "delta_centroid_hz": -501.8,
+   "env_l1_db": 19.62,
+   "dF1_hz": -236.8,
+   "dF2_hz": 473.7
+  },
+  {
+   "i": 5,
+   "trial_id": "c3new_o_120",
+   "package": "c3_120_matched",
+   "phoneme": "o",
+   "answer": "e",
+   "correct": false,
+   "hf_3_8k_delta_db": -16.69,
+   "delta_centroid_hz": -305.0,
+   "env_l1_db": 14.54,
+   "dF1_hz": 0.0,
+   "dF2_hz": -118.5
+  },
+  {
+   "i": 6,
+   "trial_id": "c3new_i",
+   "package": "c3_re_natural",
+   "phoneme": "i",
+   "answer": "i",
+   "correct": true,
+   "hf_3_8k_delta_db": -12.15,
+   "delta_centroid_hz": -460.4,
+   "env_l1_db": 30.88,
+   "dF1_hz": 10.8,
+   "dF2_hz": 0.0
+  },
+  {
+   "i": 7,
+   "trial_id": "c3new_u",
+   "package": "c3_re_natural",
+   "phoneme": "u",
+   "answer": "u",
+   "correct": true,
+   "hf_3_8k_delta_db": -13.98,
+   "delta_centroid_hz": -401.7,
+   "env_l1_db": 27.23,
+   "dF1_hz": 0.0,
+   "dF2_hz": -10.8
+  },
+  {
+   "i": 8,
+   "trial_id": "c3new_a_120",
+   "package": "c3_120_matched",
+   "phoneme": "a",
+   "answer": "a",
+   "correct": true,
+   "hf_3_8k_delta_db": 1.85,
+   "delta_centroid_hz": -280.7,
+   "env_l1_db": 16.03,
+   "dF1_hz": -118.5,
+   "dF2_hz": 602.9
+  },
+  {
+   "i": 9,
+   "trial_id": "c3new_e_120",
+   "package": "c3_120_matched",
+   "phoneme": "e",
+   "answer": "e",
+   "correct": true,
+   "hf_3_8k_delta_db": -12.97,
+   "delta_centroid_hz": -130.2,
+   "env_l1_db": 18.7,
+   "dF1_hz": 0.0,
+   "dF2_hz": 484.5
+  }
+ ],
+ "confusion_matrix_wrong": {
+  "i->o": 1,
+  "e->o": 1,
+  "u->e": 1,
+  "o->e": 2
+ },
+ "Q1_wrong_vs_correct": {
+  "mean_abs_centroid_delta_wrong": 291.48,
+  "mean_abs_centroid_delta_correct": 415.88,
+  "mean_hf_delta_wrong": -17.35,
+  "mean_hf_delta_correct": -12.07,
+  "mean_abs_dF2_wrong": 404.84,
+  "mean_abs_dF2_correct": 219.64
+ },
+ "Q1_findings": {
+  "masking_wrong_deltas_larger": false,
+  "dark_wrong_hf_lower": true
+ },
+ "Q2_eo_pair_separation": [
+  {
+   "package": "c3_re_natural",
+   "pair": "e-o",
+   "formant": "F1",
+   "gap_real_hz": 118.39999999999998,
+   "gap_render_hz": 118.4,
+   "compressed": false,
+   "ratio": 1.0
+  },
+  {
+   "package": "c3_re_natural",
+   "pair": "e-o",
+   "formant": "F2",
+   "gap_real_hz": 807.5,
+   "gap_render_hz": 355.3000000000002,
+   "compressed": true,
+   "ratio": 0.44
+  },
+  {
+   "package": "c3_re_natural",
+   "pair": "e-o",
+   "formant": "F3",
+   "gap_real_hz": 947.5,
+   "gap_render_hz": 915.2000000000003,
+   "compressed": true,
+   "ratio": 0.966
+  },
+  {
+   "package": "c3_120_matched",
+   "pair": "e-o",
+   "formant": "F1",
+   "gap_real_hz": 0.0,
+   "gap_render_hz": 0.0,
+   "compressed": false,
+   "ratio": null
+  },
+  {
+   "package": "c3_120_matched",
+   "pair": "e-o",
+   "formant": "F2",
+   "gap_real_hz": 603.0,
+   "gap_render_hz": 0.0,
+   "compressed": true,
+   "ratio": 0.0
+  },
+  {
+   "package": "c3_120_matched",
+   "pair": "e-o",
+   "formant": "F3",
+   "gap_real_hz": 839.7999999999997,
+   "gap_render_hz": 947.4000000000001,
+   "compressed": false,
+   "ratio": 1.128
+  }
+ ],
+ "Q2_findings": {
+  "eo_F2_compressed_both_packages": true
+ },
+ "finding": {
+  "summary": "corroborated",
+  "criterion": "any of: wrong-trial deltas larger (masking) / wrong-trial HF lower (dark) / e-o render separation compressed (ambiguity)",
+  "note": "diagnostic only; PASS below = execution validity, not a quality verdict"
+ },
+ "PASS": true
+}
