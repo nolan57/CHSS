@@ -1,0 +1,345 @@
+{
+ "gate": "real CV-syllable natural-register control — row-3 diagnosis control for the batch-2 verdict CHAIN_ISSUE_REGISTER_INDEPENDENT (the SAME 20 cuts, NO pitch shift)",
+ "status": "SCORED",
+ "execution_validity": {
+  "answered": 20,
+  "total": 20,
+  "PASS": true
+ },
+ "provenance": {
+  "listener": "001",
+  "ts": "2026-10-05T05:05:36.570Z",
+  "human_provenance": "ATTESTED",
+  "keys_separated_from_sheet": true,
+  "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+  "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+  "claim_bound": "single_listener_directional (DR §5); row-3 diagnosis control for the batch-2 verdict CHAIN_ISSUE_REGISTER_INDEPENDENT; the SAME 20 manifest-v2 cuts at natural register, no shift"
+ },
+ "summary": {
+  "real_cut_natural": {
+   "n": 20,
+   "correct": 15,
+   "rate": 0.75,
+   "chance": 0.2,
+   "given_distribution": {
+    "a": 2,
+    "u": 7,
+    "i": 4,
+    "o": 1,
+    "e": 6
+   },
+   "e_attraction_signature": {
+    "modal_given": "u",
+    "modal_share": 0.35,
+    "e_is_modal": false
+   },
+   "per_vowel": {
+    "a": [
+     {
+      "given": "a",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     }
+    ],
+    "i": [
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "i",
+      "correct": true
+     }
+    ],
+    "o": [
+     {
+      "given": "o",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": false
+     },
+     {
+      "given": "u",
+      "correct": false
+     },
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "e": [
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": true
+     }
+    ]
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5
+    },
+    "e": {
+     "n": 4,
+     "correct": 4,
+     "rate": 1.0
+    },
+    "i": {
+     "n": 4,
+     "correct": 4,
+     "rate": 1.0
+    },
+    "o": {
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25
+    },
+    "u": {
+     "n": 4,
+     "correct": 4,
+     "rate": 1.0
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rsx_stim_03",
+     "group": "real_cut_natural",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_12",
+     "group": "real_cut_natural",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_08",
+     "group": "real_cut_natural",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_05",
+     "group": "real_cut_natural",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_06",
+     "group": "real_cut_natural",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_10",
+     "group": "real_cut_natural",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_17",
+     "group": "real_cut_natural",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "o",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_07",
+     "group": "real_cut_natural",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_04",
+     "group": "real_cut_natural",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_16",
+     "group": "real_cut_natural",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_11",
+     "group": "real_cut_natural",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_15",
+     "group": "real_cut_natural",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_13",
+     "group": "real_cut_natural",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_20",
+     "group": "real_cut_natural",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_09",
+     "group": "real_cut_natural",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_18",
+     "group": "real_cut_natural",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_19",
+     "group": "real_cut_natural",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_02",
+     "group": "real_cut_natural",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_01",
+     "group": "real_cut_natural",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_14",
+     "group": "real_cut_natural",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    }
+   ]
+  }
+ },
+ "pre_registered_matrix": {
+  "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+  "registered_in": "rq_g1c_real_syl_natural_ready_out.json + rq_gt_pair/real_syl_natural_keys/g1c_real_syl_natural_keys.json (pinned BEFORE any scoring); mirrored verbatim in this scorer",
+  "reading_group": "real_cut_natural (20 manifest-v2 cuts, natural register, no shift)",
+  "natural_n": 20,
+  "natural_rate": 0.75,
+  "bar": 0.8,
+  "batch2_floor": 0.55,
+  "batch2_reference_rates": {
+   "120": 0.3,
+   "385": 0.55,
+   "register_effect_delta": 0.25
+  },
+  "chance": 0.2,
+  "verdict": "PARTIAL",
+  "basis": {
+   "rule": "0.55 <= natural < 0.8: both shift and task/cut contribute; report the split honestly"
+  },
+  "note": "chance = 0.2 (5-AFC); all rates directional n=20 single listener (DR §5 claim bound)"
+ },
+ "computed_observations": [
+  "per-vowel recovery reported for the natural group (e/o watch item, DR §3)",
+  "e-attraction signature checked (modal response 'e' flagged, per the registered REGISTER_LEVEL_E_ATTRACTION watch item); batch-1 modal was 'e', batch-2 render modal was 'u' — modal letter moved between sessions, response-bias re-check is a registered batch-2 follow-up",
+  "the SAME manifest-v2 cuts as batch 2 (sha16 in keys provenance) — any rate difference vs the batch-2 @385 column is attributable to register/shift, not to the cut set"
+ ],
+ "verdict_note": "verdict computed by this scorer; any citation additionally requires ATTESTED provenance and execution validity PASS"
+}
