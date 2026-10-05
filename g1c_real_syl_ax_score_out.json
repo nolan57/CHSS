@@ -1,0 +1,733 @@
+{
+ "gate": "syllable AX (same-different) joint-unit listen -- redesigned instrument (DR: docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md)",
+ "status": "SCORED",
+ "execution_validity": {
+  "answered": 54,
+  "total": 54,
+  "catch_compliance": "4/4",
+  "catch_ok": true,
+  "PASS": true
+ },
+ "provenance": {
+  "listener": "001",
+  "ts": "2026-10-05T05:50:31.008Z",
+  "human_provenance": "ATTESTED",
+  "keys_separated_from_sheet": true,
+  "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+  "governing_dr": "docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md",
+  "claim_bound": "single_listener_directional (DR section 5); same-different AX joint-unit instrument, n=10 per real cell + 4 catches, chance = 0.5"
+ },
+ "summary": {
+  "catch": {
+   "n": 4,
+   "correct": 4,
+   "rate": 1.0,
+   "chance": 0.5,
+   "given_distribution": {
+    "same": 4
+   },
+   "modal_response": {
+    "modal_given": "same",
+    "modal_share": 1.0,
+    "different_is_modal": false
+   },
+   "rate_per_register": {},
+   "per_vowel_recovery": {},
+   "per_trial": [
+    {
+     "trial_id": "rax_07",
+     "group": "catch",
+     "register": null,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_27",
+     "group": "catch",
+     "register": null,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_28",
+     "group": "catch",
+     "register": null,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_34",
+     "group": "catch",
+     "register": null,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    }
+   ]
+  },
+  "diff_real": {
+   "n": 20,
+   "correct": 13,
+   "rate": 0.65,
+   "chance": 0.5,
+   "given_distribution": {
+    "different": 13,
+    "same": 7
+   },
+   "modal_response": {
+    "modal_given": "different",
+    "modal_share": 0.65,
+    "different_is_modal": true
+   },
+   "rate_per_register": {
+    "120": {
+     "n": 10,
+     "accepted": 5,
+     "rate": 0.5
+    },
+    "385": {
+     "n": 10,
+     "accepted": 8,
+     "rate": 0.8
+    }
+   },
+   "per_vowel_recovery": {},
+   "per_trial": [
+    {
+     "trial_id": "rax_04",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "a",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_08",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "o",
+     "vowel_x": "u",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_13",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "u",
+     "vowel_x": "o",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_15",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_18",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "i",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_19",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "i",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_20",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "o",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_21",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "u",
+     "vowel_x": "o",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_23",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_26",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "i",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_29",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "o",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_36",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "u",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_37",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "i",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_41",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_42",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_43",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "o",
+     "vowel_x": "u",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_46",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "e",
+     "vowel_x": "i",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_47",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "a",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_48",
+     "group": "diff_real",
+     "register": 385.0,
+     "vowel_a": "e",
+     "vowel_x": "i",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_54",
+     "group": "diff_real",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "u",
+     "expected": "different",
+     "given": "different",
+     "correct": true
+    }
+   ]
+  },
+  "diff_render": {
+   "n": 5,
+   "correct": 0,
+   "rate": 0.0,
+   "chance": 0.5,
+   "given_distribution": {
+    "same": 5
+   },
+   "modal_response": {
+    "modal_given": "same",
+    "modal_share": 1.0,
+    "different_is_modal": false
+   },
+   "rate_per_register": {},
+   "per_vowel_recovery": {},
+   "per_trial": [
+    {
+     "trial_id": "rax_05",
+     "group": "diff_render",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "o",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_14",
+     "group": "diff_render",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_32",
+     "group": "diff_render",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "i",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_45",
+     "group": "diff_render",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "u",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_50",
+     "group": "diff_render",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "e",
+     "expected": "different",
+     "given": "same",
+     "correct": false
+    }
+   ]
+  },
+  "same_real": {
+   "n": 20,
+   "correct": 17,
+   "rate": 0.85,
+   "chance": 0.5,
+   "given_distribution": {
+    "same": 17,
+    "different": 3
+   },
+   "modal_response": {
+    "modal_given": "same",
+    "modal_share": 0.85,
+    "different_is_modal": false
+   },
+   "rate_per_register": {
+    "120": {
+     "n": 10,
+     "accepted": 7,
+     "rate": 0.7
+    },
+    "385": {
+     "n": 10,
+     "accepted": 10,
+     "rate": 1.0
+    }
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 4,
+     "accepted": 3,
+     "rate": 0.75
+    },
+    "e": {
+     "n": 4,
+     "accepted": 4,
+     "rate": 1.0
+    },
+    "i": {
+     "n": 4,
+     "accepted": 2,
+     "rate": 0.5
+    },
+    "o": {
+     "n": 4,
+     "accepted": 4,
+     "rate": 1.0
+    },
+    "u": {
+     "n": 4,
+     "accepted": 4,
+     "rate": 1.0
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rax_01",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_02",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_03",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_09",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_10",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_11",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_12",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "i",
+     "expected": "same",
+     "given": "different",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_17",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "i",
+     "expected": "same",
+     "given": "different",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_22",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "different",
+     "correct": false
+    },
+    {
+     "trial_id": "rax_24",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_25",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_30",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_33",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "i",
+     "vowel_x": "i",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_38",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_39",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_40",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_49",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_51",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_52",
+     "group": "same_real",
+     "register": 385.0,
+     "vowel_a": "i",
+     "vowel_x": "i",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_53",
+     "group": "same_real",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    }
+   ]
+  },
+  "same_render": {
+   "n": 5,
+   "correct": 5,
+   "rate": 1.0,
+   "chance": 0.5,
+   "given_distribution": {
+    "same": 5
+   },
+   "modal_response": {
+    "modal_given": "same",
+    "modal_share": 1.0,
+    "different_is_modal": false
+   },
+   "rate_per_register": {},
+   "per_vowel_recovery": {},
+   "per_trial": [
+    {
+     "trial_id": "rax_06",
+     "group": "same_render",
+     "register": 120.0,
+     "vowel_a": "o",
+     "vowel_x": "o",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_16",
+     "group": "same_render",
+     "register": 120.0,
+     "vowel_a": "u",
+     "vowel_x": "u",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_31",
+     "group": "same_render",
+     "register": 120.0,
+     "vowel_a": "e",
+     "vowel_x": "e",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_35",
+     "group": "same_render",
+     "register": 120.0,
+     "vowel_a": "i",
+     "vowel_x": "i",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    },
+    {
+     "trial_id": "rax_44",
+     "group": "same_render",
+     "register": 120.0,
+     "vowel_a": "a",
+     "vowel_x": "a",
+     "expected": "same",
+     "given": "same",
+     "correct": true
+    }
+   ]
+  }
+ },
+ "pre_registered_bands": {
+  "governing_dr": "docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md",
+  "registered_in": "rq_g1c_real_syl_ax_ready_out.json + rq_gt_pair/real_syl_ax_keys/g1c_real_syl_ax_keys.json (pinned BEFORE any scoring); mirrored verbatim in this scorer",
+  "primary_endpoint": "real same-pair acceptance rate per register; renders reported separately, NOT in the verdict",
+  "bar_same_accept": 0.8,
+  "gradient_tolerance": 0.15,
+  "residual_ceiling": 0.5,
+  "discrimination_gate": 0.6,
+  "chance": 0.5,
+  "acc_nat_to_385": 1.0,
+  "acc_nat_to_120": 0.7,
+  "gradient_120_minus_385": -0.3,
+  "different_pair_rejection": 0.65,
+  "verdict": "DIRECTIONAL_NO_VERDICT",
+  "basis": {
+   "rule": "otherwise: report the gradient acc(nat->385) vs acc(nat->120) honestly; no register claim either way"
+  },
+  "downgraded_by_discrimination_gate": false,
+  "render_rates_separate": {
+   "same_render_accept": 1.0,
+   "diff_render_reject": 0.0
+  },
+  "note": "chance = 0.5 (balanced same/different); all rates directional, single listener, n=10 per real cell + 4 catches (DR section 5 claim bound)"
+ },
+ "computed_observations": [
+  "per-vowel same-acceptance recovery reported for the real same-pair group (vowel_a keying; e/o formant-adjacent watch item carried from the 5-AFC packages)",
+  "modal-response check per group (different_is_modal flagged -- response-bias analog of the registered e-attraction watch item; batch-1 modal was 'e', batch-2 render modal was 'u')",
+  "catch trials (identical token, answer SAME) measure basic task compliance; 4/4 required for execution validity",
+  "renders use the SAME 字辨 files as batches 1-2 (syl_{v}_{reg}) -- reported separately and never in the verdict"
+ ],
+ "verdict_note": "verdict computed by this scorer; any citation additionally requires ATTESTED provenance and execution validity PASS"
+}
