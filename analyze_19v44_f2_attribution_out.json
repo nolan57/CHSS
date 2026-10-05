@@ -1,0 +1,816 @@
+{
+ "experiment": "19v44 F2 compression attribution (diagnostic, offline)",
+ "dr": "docs/design/DSS_19to44_F2_Compression_Attribution_Experiment_DR_2026-10-05.md",
+ "date": "2026-10-05T02:46:06Z",
+ "head_note": "run at commit 0e9ce1e (no git operations performed); DR Amendment 1 operative (chain refit not valid)",
+ "guardrails": {
+  "contract_change": false,
+  "production_code_modified": false,
+  "arm_b_wired_into_production": false,
+  "gate_or_bar_change": false
+ },
+ "adapter_identity_check_max_m2": 9.236271923873722e-07,
+ "pc_a19_vs_geolib_a19_max_m2": 4.951786496676516e-07,
+ "geo_lib_n_windows": {
+  "a": 254,
+  "i": 1494,
+  "u": 1095,
+  "e": 1579,
+  "o": 1113
+ },
+ "formants_meas_hz": {
+  "a": [
+   644.6,
+   1493.8,
+   2650.5
+  ],
+  "i": [
+   490.0,
+   1593.0,
+   2744.8
+  ],
+  "u": [
+   462.1,
+   1305.5,
+   2769.3
+  ],
+  "e": [
+   548.2,
+   1481.4,
+   2766.2
+  ],
+  "o": [
+   580.3,
+   1328.7,
+   2709.3
+  ]
+ },
+ "pre_registered_chain_refit_attempt": {
+  "status": "NOT OPERATIVE (DR Amendment 1): flat objective (piecewise-constant picks -> zero gradient) + packaging chain disagrees with the waveguide instrument by 250-400 Hz on F1; recorded for the evidence chain",
+  "per_vowel": {
+   "a": {
+    "obj_init": 0.11018721989004257,
+    "obj_final": 0.11018721989004257,
+    "nit": 0,
+    "nfev": 45,
+    "success": true,
+    "max_area_move_m2": 2.168404344971009e-19,
+    "gradient_flat_at_init": true,
+    "waveguide_picks_of_fitted_areas": [
+     670.0,
+     1530.0,
+     2500.0
+    ]
+   },
+   "i": {
+    "obj_init": 0.31004805717194844,
+    "obj_final": 0.31004805717194844,
+    "nit": 0,
+    "nfev": 45,
+    "success": true,
+    "max_area_move_m2": 2.168404344971009e-19,
+    "gradient_flat_at_init": true,
+    "waveguide_picks_of_fitted_areas": [
+     560.0,
+     1560.0,
+     2560.0
+    ]
+   },
+   "u": {
+    "obj_init": 0.38255333973607664,
+    "obj_final": 0.38255333973607664,
+    "nit": 0,
+    "nfev": 45,
+    "success": true,
+    "max_area_move_m2": 2.168404344971009e-19,
+    "gradient_flat_at_init": true,
+    "waveguide_picks_of_fitted_areas": [
+     550.0,
+     1420.0,
+     2600.0
+    ]
+   },
+   "e": {
+    "obj_init": 0.1922738163989592,
+    "obj_final": 0.1922738163989592,
+    "nit": 0,
+    "nfev": 45,
+    "success": true,
+    "max_area_move_m2": 2.168404344971009e-19,
+    "gradient_flat_at_init": true,
+    "waveguide_picks_of_fitted_areas": [
+     610.0,
+     1520.0,
+     2560.0
+    ]
+   },
+   "o": {
+    "obj_init": 0.19969223189177368,
+    "obj_final": 0.19969223189177368,
+    "nit": 0,
+    "nfev": 45,
+    "success": true,
+    "max_area_move_m2": 2.168404344971009e-19,
+    "gradient_flat_at_init": true,
+    "waveguide_picks_of_fitted_areas": [
+     640.0,
+     1440.0,
+     2560.0
+    ]
+   }
+  }
+ },
+ "instrument_agreement_armA": {
+  "a": {
+   "chain_picks_hz": [
+    950.0,
+    1950.0,
+    2950.0
+   ],
+   "waveguide_picks_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ]
+  },
+  "i": {
+   "chain_picks_hz": [
+    950.0,
+    1925.0,
+    2950.0
+   ],
+   "waveguide_picks_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ]
+  },
+  "u": {
+   "chain_picks_hz": [
+    900.0,
+    1950.0,
+    2975.0
+   ],
+   "waveguide_picks_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ]
+  },
+  "e": {
+   "chain_picks_hz": [
+    925.0,
+    1950.0,
+    2950.0
+   ],
+   "waveguide_picks_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ]
+  },
+  "o": {
+   "chain_picks_hz": [
+    925.0,
+    1975.0,
+    2975.0
+   ],
+   "waveguide_picks_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ]
+  }
+ },
+ "refit_protocol": {
+  "amendment": "DR Amendment 1 (2026-10-05): refit on the PRIMARY instrument (pre-registered chain refit recorded as failed); elitist population ES, batched waveguide evaluation, seed base 20261005",
+  "objective": "rel-squared formant error vs formants_meas (3 picks) + W_SMOOTH=0.0001 2nd-diff + closed-floor",
+  "population": 12,
+  "generations": 45,
+  "bounds_m2": [
+   5e-06,
+   0.002
+  ],
+  "parametrization": {
+   "B": "44 log-areas, init = Arm A",
+   "A2": "19 log-controls via B-spline matrix B, init = registered a19"
+  }
+ },
+ "refit_stats": {
+  "B_a": {
+   "obj_init": 0.001789,
+   "obj_final": 2.2e-05,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.0017893570419210555,
+    0.001404,
+    0.00101,
+    0.000795,
+    0.000342
+   ],
+   "obj_history_last5": [
+    2.3e-05,
+    2.3e-05,
+    2.3e-05,
+    2.3e-05,
+    2.2e-05
+   ],
+   "area_min_m2": 7.673985965104298e-05,
+   "area_max_m2": 0.0007309090580705937,
+   "mean_abs_d2": 8.185999693303083e-05
+  },
+  "A2_a": {
+   "obj_init": 0.001789,
+   "obj_final": 1.9e-05,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.0017893570419210555,
+    0.001417,
+    0.000919,
+    0.000501,
+    0.00023
+   ],
+   "obj_history_last5": [
+    1.9e-05,
+    1.9e-05,
+    1.9e-05,
+    1.9e-05,
+    1.9e-05
+   ],
+   "area_min_m2": 0.00010912069959549526,
+   "area_max_m2": 0.000620065221318491,
+   "mean_abs_d2": 1.126667472403551e-05
+  },
+  "B_i": {
+   "obj_init": 0.008452,
+   "obj_final": 5e-06,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.008452226865581695,
+    0.008143,
+    0.006749,
+    0.006566,
+    0.00464
+   ],
+   "obj_history_last5": [
+    6e-06,
+    6e-06,
+    6e-06,
+    5e-06,
+    5e-06
+   ],
+   "area_min_m2": 5.8816422304117864e-05,
+   "area_max_m2": 0.0004744868533021536,
+   "mean_abs_d2": 7.27467584226331e-05
+  },
+  "A2_i": {
+   "obj_init": 0.008452,
+   "obj_final": 2e-06,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.008452226865581695,
+    0.008001,
+    0.005826,
+    0.00442,
+    0.002006
+   ],
+   "obj_history_last5": [
+    2e-06,
+    2e-06,
+    2e-06,
+    2e-06,
+    2e-06
+   ],
+   "area_min_m2": 0.00010377477727333944,
+   "area_max_m2": 0.0003697571828589379,
+   "mean_abs_d2": 6.634803161932846e-06
+  },
+  "B_u": {
+   "obj_init": 0.015888,
+   "obj_final": 2.9e-05,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.0158883635914097,
+    0.015888,
+    0.015611,
+    0.015058,
+    0.014444
+   ],
+   "obj_history_last5": [
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    2.9e-05
+   ],
+   "area_min_m2": 5.435932262978831e-05,
+   "area_max_m2": 0.0005853458744338099,
+   "mean_abs_d2": 0.0001920617589543054
+  },
+  "A2_u": {
+   "obj_init": 0.015888,
+   "obj_final": 1.1e-05,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.0158883635914097,
+    0.014928,
+    0.01248,
+    0.009693,
+    0.006794
+   ],
+   "obj_history_last5": [
+    1.1e-05,
+    1.1e-05,
+    1.1e-05,
+    1.1e-05,
+    1.1e-05
+   ],
+   "area_min_m2": 7.590928656419838e-05,
+   "area_max_m2": 0.0002445844480326921,
+   "mean_abs_d2": 5.739374899502013e-06
+  },
+  "B_e": {
+   "obj_init": 0.006312,
+   "obj_final": 1e-05,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.006312202174548364,
+    0.004379,
+    0.003266,
+    0.002197,
+    0.000933
+   ],
+   "obj_history_last5": [
+    1e-05,
+    1e-05,
+    1e-05,
+    1e-05,
+    1e-05
+   ],
+   "area_min_m2": 7.578400444390151e-05,
+   "area_max_m2": 0.0005516264947953198,
+   "mean_abs_d2": 0.00010346446287328748
+  },
+  "A2_e": {
+   "obj_init": 0.006312,
+   "obj_final": 4e-06,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.006312202174548364,
+    0.004537,
+    0.003648,
+    0.002053,
+    0.000969
+   ],
+   "obj_history_last5": [
+    4e-06,
+    4e-06,
+    4e-06,
+    4e-06,
+    4e-06
+   ],
+   "area_min_m2": 0.00011178811503029881,
+   "area_max_m2": 0.0004537680361725361,
+   "mean_abs_d2": 5.07059136749304e-06
+  },
+  "B_o": {
+   "obj_init": 0.00688,
+   "obj_final": 7e-06,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.006880293200190045,
+    0.005797,
+    0.004801,
+    0.004439,
+    0.00319
+   ],
+   "obj_history_last5": [
+    8e-06,
+    7e-06,
+    7e-06,
+    7e-06,
+    7e-06
+   ],
+   "area_min_m2": 6.041895861152258e-05,
+   "area_max_m2": 0.0005698484498182739,
+   "mean_abs_d2": 0.00010919913982597724
+  },
+  "A2_o": {
+   "obj_init": 0.00688,
+   "obj_final": 0.0,
+   "generations": 45,
+   "population": 12,
+   "waveguide_evals": 541,
+   "obj_history_first5": [
+    0.006880293200190045,
+    0.005551,
+    0.003455,
+    0.002506,
+    0.001271
+   ],
+   "obj_history_last5": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "area_min_m2": 0.00010243377256145127,
+   "area_max_m2": 0.0003708730163829315,
+   "mean_abs_d2": 7.376329395581282e-06
+  }
+ },
+ "solver_evals": {
+  "n_frames_evaluated": 4965,
+  "n_cache_hits": 20
+ },
+ "rows": [
+  {
+   "arm": "A",
+   "vowel": "a",
+   "F1_hz": 670.0,
+   "F2_hz": 1530.0,
+   "F3_hz": 2500.0,
+   "dF1_hz": 25.4,
+   "dF2_hz": 36.2,
+   "dF3_hz": -150.5,
+   "d_id": 0.1457,
+   "nondetection": false
+  },
+  {
+   "arm": "A",
+   "vowel": "i",
+   "F1_hz": 560.0,
+   "F2_hz": 1560.0,
+   "F3_hz": 2560.0,
+   "dF1_hz": 70.0,
+   "dF2_hz": -33.0,
+   "dF3_hz": -184.8,
+   "d_id": 0.2155,
+   "nondetection": false
+  },
+  {
+   "arm": "A",
+   "vowel": "u",
+   "F1_hz": 550.0,
+   "F2_hz": 1420.0,
+   "F3_hz": 2600.0,
+   "dF1_hz": 87.9,
+   "dF2_hz": 114.5,
+   "dF3_hz": -169.3,
+   "d_id": 0.2908,
+   "nondetection": false
+  },
+  {
+   "arm": "A",
+   "vowel": "e",
+   "F1_hz": 610.0,
+   "F2_hz": 1520.0,
+   "F3_hz": 2560.0,
+   "dF1_hz": 61.8,
+   "dF2_hz": 38.6,
+   "dF3_hz": -206.2,
+   "d_id": 0.2227,
+   "nondetection": false
+  },
+  {
+   "arm": "A",
+   "vowel": "o",
+   "F1_hz": 640.0,
+   "F2_hz": 1440.0,
+   "F3_hz": 2560.0,
+   "dF1_hz": 59.7,
+   "dF2_hz": 111.3,
+   "dF3_hz": -149.3,
+   "d_id": 0.2435,
+   "nondetection": false
+  },
+  {
+   "arm": "B",
+   "vowel": "a",
+   "F1_hz": 640.0,
+   "F2_hz": 1490.0,
+   "F3_hz": 2650.0,
+   "dF1_hz": -4.6,
+   "dF2_hz": -3.8,
+   "dF3_hz": -0.5,
+   "d_id": 0.0086,
+   "nondetection": false
+  },
+  {
+   "arm": "B",
+   "vowel": "i",
+   "F1_hz": 490.0,
+   "F2_hz": 1590.0,
+   "F3_hz": 2740.0,
+   "dF1_hz": -0.0,
+   "dF2_hz": -3.0,
+   "dF3_hz": -4.8,
+   "d_id": 0.0052,
+   "nondetection": false
+  },
+  {
+   "arm": "B",
+   "vowel": "u",
+   "F1_hz": 460.0,
+   "F2_hz": 1310.0,
+   "F3_hz": 2770.0,
+   "dF1_hz": -2.1,
+   "dF2_hz": 4.5,
+   "dF3_hz": 0.7,
+   "d_id": 0.0063,
+   "nondetection": false
+  },
+  {
+   "arm": "B",
+   "vowel": "e",
+   "F1_hz": 550.0,
+   "F2_hz": 1480.0,
+   "F3_hz": 2770.0,
+   "dF1_hz": 1.8,
+   "dF2_hz": -1.4,
+   "dF3_hz": 3.8,
+   "d_id": 0.0053,
+   "nondetection": false
+  },
+  {
+   "arm": "B",
+   "vowel": "o",
+   "F1_hz": 580.0,
+   "F2_hz": 1330.0,
+   "F3_hz": 2710.0,
+   "dF1_hz": -0.3,
+   "dF2_hz": 1.3,
+   "dF3_hz": 0.7,
+   "d_id": 0.0017,
+   "nondetection": false
+  },
+  {
+   "arm": "A2",
+   "vowel": "a",
+   "F1_hz": 640.0,
+   "F2_hz": 1490.0,
+   "F3_hz": 2650.0,
+   "dF1_hz": -4.6,
+   "dF2_hz": -3.8,
+   "dF3_hz": -0.5,
+   "d_id": 0.0086,
+   "nondetection": false
+  },
+  {
+   "arm": "A2",
+   "vowel": "i",
+   "F1_hz": 490.0,
+   "F2_hz": 1590.0,
+   "F3_hz": 2740.0,
+   "dF1_hz": -0.0,
+   "dF2_hz": -3.0,
+   "dF3_hz": -4.8,
+   "d_id": 0.0052,
+   "nondetection": false
+  },
+  {
+   "arm": "A2",
+   "vowel": "u",
+   "F1_hz": 460.0,
+   "F2_hz": 1310.0,
+   "F3_hz": 2770.0,
+   "dF1_hz": -2.1,
+   "dF2_hz": 4.5,
+   "dF3_hz": 0.7,
+   "d_id": 0.0063,
+   "nondetection": false
+  },
+  {
+   "arm": "A2",
+   "vowel": "e",
+   "F1_hz": 550.0,
+   "F2_hz": 1480.0,
+   "F3_hz": 2770.0,
+   "dF1_hz": 1.8,
+   "dF2_hz": -1.4,
+   "dF3_hz": 3.8,
+   "d_id": 0.0053,
+   "nondetection": false
+  },
+  {
+   "arm": "A2",
+   "vowel": "o",
+   "F1_hz": 580.0,
+   "F2_hz": 1330.0,
+   "F3_hz": 2710.0,
+   "dF1_hz": -0.3,
+   "dF2_hz": 1.3,
+   "dF3_hz": 0.7,
+   "d_id": 0.0017,
+   "nondetection": false
+  }
+ ],
+ "eo_F2_separation": {
+  "authority": "geo-lib formants_meas (dA9_vowel_geo_lib.npz)",
+  "separation_hz": {
+   "real_formants_meas_hz": 152.6,
+   "A": 80.0,
+   "B": 150.0,
+   "A2": 150.0
+  },
+  "ratio_vs_authority": {
+   "A": 0.524,
+   "B": 0.983,
+   "A2": 0.983
+  },
+  "context_c3re_measured": {
+   "note": "g1c_c3new_confusion_out.json, c3_re_natural package: real-audio e-o F2 gap 807.5 Hz, render 355.3 Hz (ratio 0.44, RQD-2 picker on 44.1 kHz audio); different register/recording than the geo-lib aggregate authority — context, not the gated reference",
+   "gap_real_hz": 807.5,
+   "gap_render_hz": 355.3,
+   "ratio": 0.44
+  }
+ },
+ "reading": "PARTIAL",
+ "interpretation_matrix": {
+  "ATTRIBUTION_SUPPORTED": "rB >= 0.8 and rA <= 0.5",
+  "ATTRIBUTION_REJECTED": "|rB - rA| < 0.1",
+  "else": "PARTIAL",
+  "note": "Arm A2 is diagnostic only, never enters the matrix"
+ },
+ "full_render_crosscheck": {
+  "f0_hz": [
+   385.0,
+   120.0
+  ],
+  "120_hz_caveat": "HARMONIC_LOCKED_LIMITATION: RQD-2 picker unreliable at 120 Hz — reported, never gated",
+  "renders": [
+   {
+    "arm": "A",
+    "vowel": "e",
+    "f0_hz": 385.0,
+    "duration_s": 0.8,
+    "sha16": "d86c8312db8e41fe",
+    "picked_formants_hz": {
+     "F1": 387.6,
+     "F2": 1539.6,
+     "F3": 3477.6
+    }
+   },
+   {
+    "arm": "A",
+    "vowel": "o",
+    "f0_hz": 385.0,
+    "duration_s": 0.8,
+    "sha16": "28387d76feb58354",
+    "picked_formants_hz": {
+     "F1": 387.6,
+     "F2": 1162.8,
+     "F3": 3466.8
+    }
+   },
+   {
+    "arm": "B",
+    "vowel": "e",
+    "f0_hz": 385.0,
+    "duration_s": 0.8,
+    "sha16": "c4ad45f5f806d594",
+    "picked_formants_hz": {
+     "F1": 387.6,
+     "F2": 1539.6,
+     "F3": 2777.8
+    }
+   },
+   {
+    "arm": "B",
+    "vowel": "o",
+    "f0_hz": 385.0,
+    "duration_s": 0.8,
+    "sha16": "6d1b1a94a300bc1d",
+    "picked_formants_hz": {
+     "F1": 387.6,
+     "F2": 1162.8,
+     "F3": 3359.2
+    }
+   },
+   {
+    "arm": "A",
+    "vowel": "e",
+    "f0_hz": 120.0,
+    "duration_s": 0.8,
+    "sha16": "5d11cc3980ecbbf8",
+    "picked_formants_hz": {
+     "F1": 247.6,
+     "F2": 1561.2,
+     "F3": 2540.9
+    }
+   },
+   {
+    "arm": "A",
+    "vowel": "o",
+    "f0_hz": 120.0,
+    "duration_s": 0.8,
+    "sha16": "ad3b8f1670499e53",
+    "picked_formants_hz": {
+     "F1": 247.6,
+     "F2": 1442.7,
+     "F3": 2540.9
+    }
+   },
+   {
+    "arm": "B",
+    "vowel": "e",
+    "f0_hz": 120.0,
+    "duration_s": 0.8,
+    "sha16": "206bdf505b470345",
+    "picked_formants_hz": {
+     "F1": 247.6,
+     "F2": 1453.5,
+     "F3": 2777.8
+    }
+   },
+   {
+    "arm": "B",
+    "vowel": "o",
+    "f0_hz": 120.0,
+    "duration_s": 0.8,
+    "sha16": "e4821e4f6e851f45",
+    "picked_formants_hz": {
+     "F1": 247.6,
+     "F2": 1324.3,
+     "F3": 3359.2
+    }
+   }
+  ],
+  "c3re_anchor_picks": {
+   "real_e": {
+    "F1": 355.3,
+    "F2": 1744.2,
+    "F3": 2088.7
+   },
+   "render_e": {
+    "F1": 355.3,
+    "F2": 1055.1,
+    "F3": 3488.4
+   },
+   "real_o": {
+    "F1": 473.7,
+    "F2": 936.7,
+    "F3": 3036.2
+   },
+   "render_o": {
+    "F1": 236.9,
+    "F2": 1410.4,
+    "F3": 2573.2
+   }
+  },
+  "c3re_anchor_eo_F2_gap": {
+   "real_hz": 807.5,
+   "render_hz": 355.3000000000002,
+   "ratio": 0.44
+  },
+  "status": "ran",
+  "derived_eo_F2_gaps": [
+   {
+    "f0_hz": 385.0,
+    "render_gap_hz": {
+     "A": 376.8,
+     "B": 376.8
+    },
+    "ratio_vs_c3re_real_807": {
+     "A": 0.467,
+     "B": 0.467
+    }
+   },
+   {
+    "f0_hz": 120.0,
+    "render_gap_hz": {
+     "A": 118.5,
+     "B": 129.2
+    },
+    "note": "HARMONIC_LOCKED_LIMITATION (never gated)"
+   }
+  ]
+ },
+ "execution": {
+  "rows_total": 15,
+  "rows_with_3_formants": 15,
+  "nondetections": [],
+  "all_primary_rows_finite": true
+ },
+ "PASS": true,
+ "runtime_s": 356.2
+}

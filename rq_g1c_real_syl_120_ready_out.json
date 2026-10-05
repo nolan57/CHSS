@@ -1,0 +1,30 @@
+{
+ "gate": "real CV-syllable @120 floor package readiness",
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "date": "2026-10-05T02:36:58Z",
+ "head": "0e9ce1e",
+ "n_trials": 10,
+ "groups": {
+  "real_cut_120": 5,
+  "render_120": 5
+ },
+ "sheet": "rq_gt_pair/real_syl_120/g1c_real_syl_120.html",
+ "keys": "rq_gt_pair/real_syl_120_keys/g1c_real_syl_120_keys.json",
+ "keys_separated_from_sheet": true,
+ "seed": 20261010,
+ "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest.json",
+ "machine_comparison": "analyze_real_syl_v2_df2_out.json",
+ "provenance_rule": "listener + ts required at scoring (score_ep12p-style); not scored here — the principal listens LATER; no gate verdict",
+ "construction": {
+  "real_shift": "librosa.effects.pitch_shift to 120 Hz, duration preserved (anchor-build method; F0 source = pyin vowel-span median — the anchor build's HPS estimator octave-halves on these sung cuts and was verified to land 4/5 anchors at ~240 Hz; shift clip widened ±12→±24 st — corpus cuts at 205-415 Hz), RMS matched 0.10 both groups",
+  "renders": "字辨 package rq_gt_pair/c3syl/syl_{v}_120.wav, RMS-matched 0.10, neutral filenames"
+ },
+ "shift_residual_ok": true,
+ "caveats": [
+  "real anchors are pitch-SHIFTED real speech — shift artifacts possible (registered DR caveat)",
+  "e and i cuts use d onset (no clean b+final boundary in the corpus); renders use b onset",
+  "n=5/group, single listener expected, forced choice 5-AFC"
+ ],
+ "claim_bound": "floor measurement for the syllable-level gate semantics DR; directional; no gate verdict"
+}

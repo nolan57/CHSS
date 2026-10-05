@@ -1,0 +1,1370 @@
+{
+ "phase": "G1-C",
+ "gate": "G1-C C1-C8 articulation suite at SYLLABLE (字) level — b+V CV syllables, vowels a/i/u/e/o, registers 120/385 Hz",
+ "verdict": "PASS",
+ "gates": {
+  "C1 syllable identity: v2 solver endpoint d_id <= 0.8 (5 vowels x 2 registers)": true,
+  "C2 F0 realization: pyin |ratio-1| <= 0.08 on 10 renders + planned f0 == target": true,
+  "C3 timing: planned closure/release/vowel ms within frame grid (5 ms) of spec, grid exact": true,
+  "C5 spectral envelope: same-family LSD(H_wg_syl, H_kl_ss_ref) <= 2.0 dB": true,
+  "C6 transitions: max frame jump <= 80 Hz (detected frames), coverage > 0, monotonic s": true,
+  "C7 cross-F0 identity invariance: d_id(endpoint@385, endpoint@120) <= 0.8": true,
+  "C8 physical validity: area floor + finite solver/render + passivity (|r| <= 0 dB, H finite)": true,
+  "execution validity (10 renders + evidence files)": true,
+  "PCF-1 / identity non-rewrite": true,
+  "EP-09 cross-check consistency (C6)": true
+ },
+ "semantics_authority": [
+  "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+  "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md §2.1"
+ ],
+ "model": "TransitionModel-v2-geometry-derived",
+ "bars": {
+  "endpoint_d_id_max": 0.8,
+  "d_id_scales_hz": [
+   200.0,
+   300.0,
+   400.0
+  ],
+  "max_frame_jump_hz": 80.0,
+  "same_family_lsd_db": 2.0,
+  "pyin_f0_tol": 0.08,
+  "timing_tolerance": "frame grid 5 ms",
+  "area_floor_cm2": 3e-05,
+  "note": "all bars carried over from their registering gates (EP-09/EP-11/EP-07/c3_rebuild); none invented here"
+ },
+ "stimulus_build": {
+  "path": "build_cv_trajectory + render_traj (render_audition_runtime) — identical to the 字辨 build (g1c_c3syl_build.py)",
+  "spec_ms": {
+   "closure": 55.0,
+   "release": 40.0,
+   "vot": 20.0,
+   "vowel": 150.0
+  },
+  "aspiration": "production f0_regime map via RuntimeContext(f0_regime='120'/'385'); b onset: stop/labial, non-aspirated, event-source burst",
+  "outdir": "rq_gt_pair/g1c_c1c8_syl/"
+ },
+ "C1_identity_matrix": [
+  {
+   "vowel": "a",
+   "register": "120",
+   "f0_hz": 120.0,
+   "registered_formants_meas_hz": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "solver_endpoint_measured_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ],
+   "err_hz": [
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
+   ],
+   "d_id": 0.14572346408179693,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ],
+   "d_id_syl_nucleus": 0.14572346408179693,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 20.0,
+    "F3": 30.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.14572346408179693,
+   "ep09_replan_d_id": 0.14572346408179693
+  },
+  {
+   "vowel": "a",
+   "register": "385",
+   "f0_hz": 385.0,
+   "registered_formants_meas_hz": [
+    644.578857421875,
+    1493.7774658203125,
+    2650.5087890625
+   ],
+   "solver_endpoint_measured_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ],
+   "err_hz": [
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
+   ],
+   "d_id": 0.14572346408179693,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ],
+   "d_id_syl_nucleus": 0.14572346408179693,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 20.0,
+    "F3": 30.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.14572346408179693,
+   "ep09_replan_d_id": 0.14572346408179693
+  },
+  {
+   "vowel": "i",
+   "register": "120",
+   "f0_hz": 120.0,
+   "registered_formants_meas_hz": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "solver_endpoint_measured_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "err_hz": [
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
+   ],
+   "d_id": 0.21552884209345707,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.21552884209345707,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.21552884209345707,
+   "ep09_replan_d_id": 0.21552884209345707
+  },
+  {
+   "vowel": "i",
+   "register": "385",
+   "f0_hz": 385.0,
+   "registered_formants_meas_hz": [
+    490.02301025390625,
+    1593.0235595703125,
+    2744.82421875
+   ],
+   "solver_endpoint_measured_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "err_hz": [
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
+   ],
+   "d_id": 0.21552884209345707,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.21552884209345707,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.21552884209345707,
+   "ep09_replan_d_id": 0.21552884209345707
+  },
+  {
+   "vowel": "u",
+   "register": "120",
+   "f0_hz": 120.0,
+   "registered_formants_meas_hz": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "solver_endpoint_measured_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ],
+   "err_hz": [
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
+   ],
+   "d_id": 0.29078192674965914,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ],
+   "d_id_syl_nucleus": 0.29078192674965914,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.29078192674965914,
+   "ep09_replan_d_id": 0.29078192674965914
+  },
+  {
+   "vowel": "u",
+   "register": "385",
+   "f0_hz": 385.0,
+   "registered_formants_meas_hz": [
+    462.0528869628906,
+    1305.4620361328125,
+    2769.309814453125
+   ],
+   "solver_endpoint_measured_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ],
+   "err_hz": [
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
+   ],
+   "d_id": 0.29078192674965914,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ],
+   "d_id_syl_nucleus": 0.29078192674965914,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.29078192674965914,
+   "ep09_replan_d_id": 0.29078192674965914
+  },
+  {
+   "vowel": "e",
+   "register": "120",
+   "f0_hz": 120.0,
+   "registered_formants_meas_hz": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "solver_endpoint_measured_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ],
+   "err_hz": [
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
+   ],
+   "d_id": 0.2226770265670752,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.2226770265670752,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 30.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.2226770265670752,
+   "ep09_replan_d_id": 0.2226770265670752
+  },
+  {
+   "vowel": "e",
+   "register": "385",
+   "f0_hz": 385.0,
+   "registered_formants_meas_hz": [
+    548.2244262695312,
+    1481.3721923828125,
+    2766.249755859375
+   ],
+   "solver_endpoint_measured_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ],
+   "err_hz": [
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
+   ],
+   "d_id": 0.2226770265670752,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.2226770265670752,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 10.0,
+    "F3": 30.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.2226770265670752,
+   "ep09_replan_d_id": 0.2226770265670752
+  },
+  {
+   "vowel": "o",
+   "register": "120",
+   "f0_hz": 120.0,
+   "registered_formants_meas_hz": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "solver_endpoint_measured_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "err_hz": [
+    59.718994140625,
+    111.2626953125,
+    149.326171875
+   ],
+   "d_id": 0.24347723077868627,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.24347723077868627,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 20.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.24347723077868627,
+   "ep09_replan_d_id": 0.24347723077868627
+  },
+  {
+   "vowel": "o",
+   "register": "385",
+   "f0_hz": 385.0,
+   "registered_formants_meas_hz": [
+    580.281005859375,
+    1328.7373046875,
+    2709.326171875
+   ],
+   "solver_endpoint_measured_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "err_hz": [
+    59.718994140625,
+    111.2626953125,
+    149.326171875
+   ],
+   "d_id": 0.24347723077868627,
+   "d_id_ok": true,
+   "syl_nucleus_solver_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "d_id_syl_nucleus": 0.24347723077868627,
+   "max_frame_jump_hz": {
+    "F1": 10.0,
+    "F2": 20.0,
+    "F3": 20.0
+   },
+   "formant_coverage": 1.0,
+   "monotonic_s": true,
+   "continuity_ok": true,
+   "ep09_crosscheck_ok": true,
+   "ep09_row_d_id": 0.24347723077868627,
+   "ep09_replan_d_id": 0.24347723077868627
+  }
+ ],
+ "C2_f0_realization": {
+  "method": "librosa.pyin median over voiced frames (fmin=70, fmax=800) — verify_c3syl_stimulus_f0.py / rq_g1c_taskb_c3_rebuild.py pattern",
+  "planned_f0_ok": true,
+  "rows": [
+   {
+    "trial_id": "g1c_c1c8_ba_120",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_a_120.wav",
+    "register": "120",
+    "f0_target_hz": 120.0,
+    "f0_planned_hz": [
+     120.0
+    ],
+    "f0_measured_hz": 120.48,
+    "ratio_measured_over_target": 1.004,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_ba_385",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_a_385.wav",
+    "register": "385",
+    "f0_target_hz": 385.0,
+    "f0_planned_hz": [
+     385.0
+    ],
+    "f0_measured_hz": 384.71,
+    "ratio_measured_over_target": 0.9992,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bi_120",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_i_120.wav",
+    "register": "120",
+    "f0_target_hz": 120.0,
+    "f0_planned_hz": [
+     120.0
+    ],
+    "f0_measured_hz": 120.48,
+    "ratio_measured_over_target": 1.004,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bi_385",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_i_385.wav",
+    "register": "385",
+    "f0_target_hz": 385.0,
+    "f0_planned_hz": [
+     385.0
+    ],
+    "f0_measured_hz": 384.71,
+    "ratio_measured_over_target": 0.9992,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bu_120",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_u_120.wav",
+    "register": "120",
+    "f0_target_hz": 120.0,
+    "f0_planned_hz": [
+     120.0
+    ],
+    "f0_measured_hz": 120.48,
+    "ratio_measured_over_target": 1.004,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bu_385",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_u_385.wav",
+    "register": "385",
+    "f0_target_hz": 385.0,
+    "f0_planned_hz": [
+     385.0
+    ],
+    "f0_measured_hz": 384.71,
+    "ratio_measured_over_target": 0.9992,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_be_120",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_e_120.wav",
+    "register": "120",
+    "f0_target_hz": 120.0,
+    "f0_planned_hz": [
+     120.0
+    ],
+    "f0_measured_hz": 120.48,
+    "ratio_measured_over_target": 1.004,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_be_385",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_e_385.wav",
+    "register": "385",
+    "f0_target_hz": 385.0,
+    "f0_planned_hz": [
+     385.0
+    ],
+    "f0_measured_hz": 384.71,
+    "ratio_measured_over_target": 0.9992,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bo_120",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_o_120.wav",
+    "register": "120",
+    "f0_target_hz": 120.0,
+    "f0_planned_hz": [
+     120.0
+    ],
+    "f0_measured_hz": 120.48,
+    "ratio_measured_over_target": 1.004,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
+   },
+   {
+    "trial_id": "g1c_c1c8_bo_385",
+    "file": "rq_gt_pair/g1c_c1c8_syl/g1c_c1c8_syl_o_385.wav",
+    "register": "385",
+    "f0_target_hz": 385.0,
+    "f0_planned_hz": [
+     385.0
+    ],
+    "f0_measured_hz": 384.71,
+    "ratio_measured_over_target": 0.9992,
+    "in_tolerance": true,
+    "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
+   }
+  ]
+ },
+ "C3_timing": [
+  {
+   "vowel": "a",
+   "register": "120",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "a",
+   "register": "385",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "i",
+   "register": "120",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "i",
+   "register": "385",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "u",
+   "register": "120",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "u",
+   "register": "385",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "e",
+   "register": "120",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "e",
+   "register": "385",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "o",
+   "register": "120",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  },
+  {
+   "vowel": "o",
+   "register": "385",
+   "frame_grid_exact": true,
+   "planned_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "spec_ms": {
+    "closure": 55.0,
+    "release": 40.0,
+    "vowel_stable": 170.0
+   },
+   "segment_delta_ms": {
+    "closure": 0.0,
+    "release": 0.0,
+    "vowel_stable": 0.0
+   },
+   "within_frame_grid": true,
+   "total_planned_ms": 265.0,
+   "render_duration_ms": 264.99,
+   "release_fade_ms": 35.0
+  }
+ ],
+ "C4_formant_realization": {
+  "role": "REPORT ONLY (informational) — gate stays d_id-based (C1)",
+  "rows": [
+   {
+    "vowel": "a",
+    "registered_hz": [
+     644.578857421875,
+     1493.7774658203125,
+     2650.5087890625
+    ],
+    "solver_hz": [
+     670.0,
+     1530.0,
+     2500.0
+    ],
+    "dF_hz": [
+     25.421142578125,
+     36.2225341796875,
+     150.5087890625
+    ],
+    "within_registered_scale_band": [
+     true,
+     true,
+     true
+    ],
+    "note": "REPORT ONLY — recorded against the registered d_id scales band 200-400 Hz (identity-metric DR); the C1 GATE stays d_id-based (0.8), no new bar invented"
+   },
+   {
+    "vowel": "i",
+    "registered_hz": [
+     490.02301025390625,
+     1593.0235595703125,
+     2744.82421875
+    ],
+    "solver_hz": [
+     560.0,
+     1560.0,
+     2560.0
+    ],
+    "dF_hz": [
+     69.97698974609375,
+     33.0235595703125,
+     184.82421875
+    ],
+    "within_registered_scale_band": [
+     true,
+     true,
+     true
+    ],
+    "note": "REPORT ONLY — recorded against the registered d_id scales band 200-400 Hz (identity-metric DR); the C1 GATE stays d_id-based (0.8), no new bar invented"
+   },
+   {
+    "vowel": "u",
+    "registered_hz": [
+     462.0528869628906,
+     1305.4620361328125,
+     2769.309814453125
+    ],
+    "solver_hz": [
+     550.0,
+     1420.0,
+     2600.0
+    ],
+    "dF_hz": [
+     87.94711303710938,
+     114.5379638671875,
+     169.309814453125
+    ],
+    "within_registered_scale_band": [
+     true,
+     true,
+     true
+    ],
+    "note": "REPORT ONLY — recorded against the registered d_id scales band 200-400 Hz (identity-metric DR); the C1 GATE stays d_id-based (0.8), no new bar invented"
+   },
+   {
+    "vowel": "e",
+    "registered_hz": [
+     548.2244262695312,
+     1481.3721923828125,
+     2766.249755859375
+    ],
+    "solver_hz": [
+     610.0,
+     1520.0,
+     2560.0
+    ],
+    "dF_hz": [
+     61.77557373046875,
+     38.6278076171875,
+     206.249755859375
+    ],
+    "within_registered_scale_band": [
+     true,
+     true,
+     true
+    ],
+    "note": "REPORT ONLY — recorded against the registered d_id scales band 200-400 Hz (identity-metric DR); the C1 GATE stays d_id-based (0.8), no new bar invented"
+   },
+   {
+    "vowel": "o",
+    "registered_hz": [
+     580.281005859375,
+     1328.7373046875,
+     2709.326171875
+    ],
+    "solver_hz": [
+     640.0,
+     1440.0,
+     2560.0
+    ],
+    "dF_hz": [
+     59.718994140625,
+     111.2626953125,
+     149.326171875
+    ],
+    "within_registered_scale_band": [
+     true,
+     true,
+     true
+    ],
+    "note": "REPORT ONLY — recorded against the registered d_id scales band 200-400 Hz (identity-metric DR); the C1 GATE stays d_id-based (0.8), no new bar invented"
+   }
+  ],
+  "eo_f2_separation_context": {
+   "registered_gap_hz": 152.6348876953125,
+   "solver_syl_gap_hz": 80.0,
+   "solver_ratio": 0.5241265690167428,
+   "c3re_real_gap_hz": 807.5,
+   "c3re_render_gap_hz": 355.3,
+   "c3re_ratio": 0.44,
+   "note": "the 44% e-o compression was measured on the c3_re NATURAL package; the solver/nucleus ratio here is context only"
+  }
+ },
+ "C5_spectral_envelope": {
+  "reference_pair": "H_wg (live TractWaveguide impulse on the syllable-context nucleus geometry) vs H_kl_ss (KL-family H_ref_KL recomputed from the registered PCF-1 geometry) — the EP-07 same-family definition",
+  "rows": [
+   {
+    "vowel": "a",
+    "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) vs H_kl_ss (KL-family H_ref_KL recomputed from registered PCF-1 a44 — reference_acoustic_href.json stores hashes only; arrays recomputable per EP-06-G02 convention)",
+    "raw_shape_lsd_db": 0.05171276168330538,
+    "multi_band_shape_db": {
+     "0-500": 0.0025678654874303534,
+     "500-1500": 0.016226611348342683,
+     "1500-3000": 0.024608106449905694,
+     "3000-8000": 0.06329598768196369
+    },
+    "lsd_ok": true
+   },
+   {
+    "vowel": "i",
+    "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) vs H_kl_ss (KL-family H_ref_KL recomputed from registered PCF-1 a44 — reference_acoustic_href.json stores hashes only; arrays recomputable per EP-06-G02 convention)",
+    "raw_shape_lsd_db": 0.04983868260691692,
+    "multi_band_shape_db": {
+     "0-500": 0.005189999104515868,
+     "500-1500": 0.00886365811522807,
+     "1500-3000": 0.02124028563249815,
+     "3000-8000": 0.06153117119076362
+    },
+    "lsd_ok": true
+   },
+   {
+    "vowel": "u",
+    "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) vs H_kl_ss (KL-family H_ref_KL recomputed from registered PCF-1 a44 — reference_acoustic_href.json stores hashes only; arrays recomputable per EP-06-G02 convention)",
+    "raw_shape_lsd_db": 0.026027147592611672,
+    "multi_band_shape_db": {
+     "0-500": 0.00592390111190521,
+     "500-1500": 0.012316883579016794,
+     "1500-3000": 0.02031444883317044,
+     "3000-8000": 0.030285778660665046
+    },
+    "lsd_ok": true
+   },
+   {
+    "vowel": "e",
+    "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) vs H_kl_ss (KL-family H_ref_KL recomputed from registered PCF-1 a44 — reference_acoustic_href.json stores hashes only; arrays recomputable per EP-06-G02 convention)",
+    "raw_shape_lsd_db": 0.02897288450513899,
+    "multi_band_shape_db": {
+     "0-500": 0.007564380579949297,
+     "500-1500": 0.010513712735709457,
+     "1500-3000": 0.015469495503503482,
+     "3000-8000": 0.03507954441556095
+    },
+    "lsd_ok": true
+   },
+   {
+    "vowel": "o",
+    "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) vs H_kl_ss (KL-family H_ref_KL recomputed from registered PCF-1 a44 — reference_acoustic_href.json stores hashes only; arrays recomputable per EP-06-G02 convention)",
+    "raw_shape_lsd_db": 0.037090416023360065,
+    "multi_band_shape_db": {
+     "0-500": 0.00426165575254329,
+     "500-1500": 0.014510892146388156,
+     "1500-3000": 0.008492259146610896,
+     "3000-8000": 0.04599830048360518
+    },
+    "lsd_ok": true
+   }
+  ]
+ },
+ "C6_transitions": {
+  "rows": [
+   {
+    "label": "ba@120",
+    "vowel": "a",
+    "register": "120",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "ba@385",
+    "vowel": "a",
+    "register": "385",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bi@120",
+    "vowel": "i",
+    "register": "120",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bi@385",
+    "vowel": "i",
+    "register": "385",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bu@120",
+    "vowel": "u",
+    "register": "120",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bu@385",
+    "vowel": "u",
+    "register": "385",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "be@120",
+    "vowel": "e",
+    "register": "120",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "be@385",
+    "vowel": "e",
+    "register": "385",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bo@120",
+    "vowel": "o",
+    "register": "120",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   },
+   {
+    "label": "bo@385",
+    "vowel": "o",
+    "register": "385",
+    "max_frame_jump_hz": {
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
+    },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
+    "monotonic_s": true,
+    "continuity_ok": true
+   }
+  ],
+  "ep09_crosscheck": {
+   "file": "ep09_coarticulation_out.json (CV rows)",
+   "ok": true,
+   "note": "same TransitionModel v2 + params -> d_id and frame jumps must match the EP-09 CV rows bit-exactly"
+  }
+ },
+ "C7_cross_f0_invariance": {
+  "rows": [
+   {
+    "vowel": "a",
+    "endpoint_120_hz": [
+     670.0,
+     1530.0,
+     2500.0
+    ],
+    "endpoint_385_hz": [
+     670.0,
+     1530.0,
+     2500.0
+    ],
+    "bit_identical": true,
+    "d_id_cross_register": 0.0,
+    "ok": true,
+    "note": "geometry plan is F0-free; solver output is register-invariant by construction — verified here, reported honestly; the meaningful content is that C2 renders BOTH registers from the SAME identity geometry"
+   },
+   {
+    "vowel": "i",
+    "endpoint_120_hz": [
+     560.0,
+     1560.0,
+     2560.0
+    ],
+    "endpoint_385_hz": [
+     560.0,
+     1560.0,
+     2560.0
+    ],
+    "bit_identical": true,
+    "d_id_cross_register": 0.0,
+    "ok": true,
+    "note": "geometry plan is F0-free; solver output is register-invariant by construction — verified here, reported honestly; the meaningful content is that C2 renders BOTH registers from the SAME identity geometry"
+   },
+   {
+    "vowel": "u",
+    "endpoint_120_hz": [
+     550.0,
+     1420.0,
+     2600.0
+    ],
+    "endpoint_385_hz": [
+     550.0,
+     1420.0,
+     2600.0
+    ],
+    "bit_identical": true,
+    "d_id_cross_register": 0.0,
+    "ok": true,
+    "note": "geometry plan is F0-free; solver output is register-invariant by construction — verified here, reported honestly; the meaningful content is that C2 renders BOTH registers from the SAME identity geometry"
+   },
+   {
+    "vowel": "e",
+    "endpoint_120_hz": [
+     610.0,
+     1520.0,
+     2560.0
+    ],
+    "endpoint_385_hz": [
+     610.0,
+     1520.0,
+     2560.0
+    ],
+    "bit_identical": true,
+    "d_id_cross_register": 0.0,
+    "ok": true,
+    "note": "geometry plan is F0-free; solver output is register-invariant by construction — verified here, reported honestly; the meaningful content is that C2 renders BOTH registers from the SAME identity geometry"
+   },
+   {
+    "vowel": "o",
+    "endpoint_120_hz": [
+     640.0,
+     1440.0,
+     2560.0
+    ],
+    "endpoint_385_hz": [
+     640.0,
+     1440.0,
+     2560.0
+    ],
+    "bit_identical": true,
+    "d_id_cross_register": 0.0,
+    "ok": true,
+    "note": "geometry plan is F0-free; solver output is register-invariant by construction — verified here, reported honestly; the meaningful content is that C2 renders BOTH registers from the SAME identity geometry"
+   }
+  ],
+  "honest_note": "the geometry plan is F0-free, so the solver endpoints are register-invariant by construction; this gate VERIFIES that construction and reports it as trivially passing — the meaningful content is C2 (both registers rendered from the same identity geometry, pyin-verified)"
+ },
+ "C8_physical_validity": {
+  "area_floor_rows_summary": {
+   "n_geoms_evaluated": 60,
+   "all_floor_ok": true,
+   "min_area_cm2": 0.00010415131691843271
+  },
+  "solver_detected_nan_count": 0,
+  "render_rows": [
+   {
+    "vowel": "a",
+    "register": "120",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "a",
+    "register": "385",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "i",
+    "register": "120",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "i",
+    "register": "385",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "u",
+    "register": "120",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "u",
+    "register": "385",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "e",
+    "register": "120",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "e",
+    "register": "385",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "o",
+    "register": "120",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   },
+   {
+    "vowel": "o",
+    "register": "385",
+    "render_finite": true,
+    "peak_pre_clip": 0.8,
+    "clipped": false
+   }
+  ],
+  "passivity_proxy": {
+   "max_junction_reflection_db": -4.094959,
+   "bar_db": 0.0,
+   "ok": true,
+   "definition": "|r| <= 1 at every KL junction of every evaluated frame (20log10|r| <= 0 dB) — the KL passivity condition; H(f) finite on the reference grid per frame",
+   "h_db_range_all_frames": [
+    87.34,
+    117.68
+   ],
+   "h_scale_note": "the raw KL-family H carries the model's glottal-coupling scale (~+110 dB, shared by H_wg and H_kl_ss; the Webster family is the unit-normalized one), so the literal '|H| <= 0 dB' is evaluated on the junction reflection coefficients — the physically meaningful passivity condition — and the raw H range is recorded here"
+  }
+ },
+ "pcf1_sha16": "24ed41de6c78323a",
+ "runtime_s": 90.07,
+ "solver": {
+  "unique_frames_evaluated": 120,
+  "cache_hits": 245
+ },
+ "summary": "G1-C C1-C8 syllable suite PASS — C1 worst d_id=0.29078192674965914 (bar 0.8); C2 pyin in-tolerance 10/10; C5 worst LSD=0.0517 dB (bar 2.0); C6 max jump=30.0 Hz (bar 80); C8 passivity max|r|=-4.0950 dB; 90.1s",
+ "refs": [
+  "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md §4",
+  "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md §2.1",
+  "docs/design/DSS_TransitionModel_Geometry_Derived_Formants_DR_2026-10-05.md",
+  "g1c_c3syl_build.py (字辨 stimulus path, reused)",
+  "verify_ep09_coarticulation.py / verify_kl_identity_preservation.py / verify_c3syl_stimulus_f0.py (bars reused)"
+ ]
+}

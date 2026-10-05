@@ -1,0 +1,155 @@
+{
+ "gate": "real CV-syllable cut set readiness (measurement only; directional, no human verdict)",
+ "date": "2026-10-05T02:27:17Z",
+ "n_cuts": 5,
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest.json",
+ "cuts": [
+  {
+   "cut_id": "real_ba",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 38.27,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "wav_sha16": "a7448cd1e3f46bd9",
+   "cut_dur_s": 0.303
+  },
+  {
+   "cut_id": "real_di",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 413.06,
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 56.24,
+     "bw_hz": 32.3,
+     "Q": 12.67
+    },
+    "F2": {
+     "f_hz": 2067.2,
+     "level_db": 48.62,
+     "bw_hz": 75.4,
+     "Q": 27.43
+    },
+    "F3": {
+     "f_hz": 2067.2,
+     "level_db": 48.62,
+     "bw_hz": 75.4,
+     "Q": 27.43
+    }
+   },
+   "wav": "rq_gt_pair/real_syl/real_syl_di.wav",
+   "wav_sha16": "f0bbbf1b6c8114fc",
+   "cut_dur_s": 0.7095
+  },
+  {
+   "cut_id": "real_bu",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 260.21,
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 51.71,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 41.25,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 2347.1,
+     "level_db": 24.27,
+     "bw_hz": 32.3,
+     "Q": 72.67
+    }
+   },
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66",
+   "cut_dur_s": 0.325
+  },
+  {
+   "cut_id": "real_de",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 263.24,
+   "formants": {
+    "F1": {
+     "f_hz": 549.1,
+     "level_db": 55.25,
+     "bw_hz": 32.3,
+     "Q": 17.0
+    },
+    "F2": {
+     "f_hz": 1356.6,
+     "level_db": 47.77,
+     "bw_hz": 53.8,
+     "Q": 25.2
+    },
+    "F3": {
+     "f_hz": 2950.0,
+     "level_db": 32.25,
+     "bw_hz": 64.6,
+     "Q": 45.67
+    }
+   },
+   "wav": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "wav_sha16": "1deb5fbaa20aaeb1",
+   "cut_dur_s": 0.5412
+  },
+  {
+   "cut_id": "real_bo",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 205.34,
+   "formants": {
+    "F1": {
+     "f_hz": 635.2,
+     "level_db": 50.36,
+     "bw_hz": 32.3,
+     "Q": 19.67
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 52.89,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2928.5,
+     "level_db": 34.15,
+     "bw_hz": 21.5,
+     "Q": 136.0
+    }
+   },
+   "wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "wav_sha16": "5a32d379f87a68a5",
+   "cut_dur_s": 0.326
+  }
+ ],
+ "claim_bound": "directional machine comparison; n = 5",
+ "PASS": true
+}

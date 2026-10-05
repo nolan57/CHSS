@@ -1,0 +1,249 @@
+{
+ "seed": 20261010,
+ "semantic_label": "REAL_SYL_120_FLOOR",
+ "keys_separated_from_sheet": true,
+ "sheet": "rq_gt_pair/real_syl_120/g1c_real_syl_120.html",
+ "provenance_rule": "answers must declare BOTH ts and listener (score_ep12p-style); UNATTESTED / colocated evidence must not be cited as human evidence",
+ "trials": [
+  {
+   "trial_id": "rs120_stim_08",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_08.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "stimulus_kind": "render_120",
+   "onset": "b",
+   "source": "rq_gt_pair/c3syl/syl_u_120.wav",
+   "provenance": {
+    "source_sha16": null,
+    "dur_s": 0.265
+   }
+  },
+  {
+   "trial_id": "rs120_stim_05",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_05.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "stimulus_kind": "real_cut_120",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "provenance": {
+    "source_sha16": "5a32d379f87a68a5",
+    "f0_src_pyin_hz": 205.34,
+    "shift_n_semitones": -9.3,
+    "f0_post_shift_pyin_hz": 117.94,
+    "f0_shift_residual_ok": true,
+    "dur_s": 0.326
+   }
+  },
+  {
+   "trial_id": "rs120_stim_02",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_02.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "stimulus_kind": "real_cut_120",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_di.wav",
+   "provenance": {
+    "source_sha16": "f0bbbf1b6c8114fc",
+    "f0_src_pyin_hz": 413.06,
+    "shift_n_semitones": -21.4,
+    "f0_post_shift_pyin_hz": 120.0,
+    "f0_shift_residual_ok": true,
+    "dur_s": 0.71
+   }
+  },
+  {
+   "trial_id": "rs120_stim_09",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_09.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "stimulus_kind": "render_120",
+   "onset": "b",
+   "source": "rq_gt_pair/c3syl/syl_e_120.wav",
+   "provenance": {
+    "source_sha16": null,
+    "dur_s": 0.265
+   }
+  },
+  {
+   "trial_id": "rs120_stim_07",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_07.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "stimulus_kind": "render_120",
+   "onset": "b",
+   "source": "rq_gt_pair/c3syl/syl_i_120.wav",
+   "provenance": {
+    "source_sha16": null,
+    "dur_s": 0.265
+   }
+  },
+  {
+   "trial_id": "rs120_stim_03",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_03.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "stimulus_kind": "real_cut_120",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "provenance": {
+    "source_sha16": "2a4299d6544d7a66",
+    "f0_src_pyin_hz": 260.21,
+    "shift_n_semitones": -13.4,
+    "f0_post_shift_pyin_hz": 120.0,
+    "f0_shift_residual_ok": true,
+    "dur_s": 0.325
+   }
+  },
+  {
+   "trial_id": "rs120_stim_10",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_10.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "stimulus_kind": "render_120",
+   "onset": "b",
+   "source": "rq_gt_pair/c3syl/syl_o_120.wav",
+   "provenance": {
+    "source_sha16": null,
+    "dur_s": 0.265
+   }
+  },
+  {
+   "trial_id": "rs120_stim_01",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_01.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "stimulus_kind": "real_cut_120",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "provenance": {
+    "source_sha16": "a7448cd1e3f46bd9",
+    "f0_src_pyin_hz": 415.46,
+    "shift_n_semitones": -21.5,
+    "f0_post_shift_pyin_hz": 120.0,
+    "f0_shift_residual_ok": true,
+    "dur_s": 0.303
+   }
+  },
+  {
+   "trial_id": "rs120_stim_04",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_04.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "stimulus_kind": "real_cut_120",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "provenance": {
+    "source_sha16": "1deb5fbaa20aaeb1",
+    "f0_src_pyin_hz": 263.24,
+    "shift_n_semitones": -13.6,
+    "f0_post_shift_pyin_hz": 119.31,
+    "f0_shift_residual_ok": true,
+    "dur_s": 0.541
+   }
+  },
+  {
+   "trial_id": "rs120_stim_06",
+   "type": "vowel_identity_real_floor_120",
+   "question": "Which vowel do you hear in the syllable? (all stimuli @120 Hz)",
+   "audio": "stim_06.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "stimulus_kind": "render_120",
+   "onset": "b",
+   "source": "rq_gt_pair/c3syl/syl_a_120.wav",
+   "provenance": {
+    "source_sha16": null,
+    "dur_s": 0.265
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "gate": "real CV-syllable formants vs TransitionModel-v2 vs render package (directional machine comparison — NO gate verdict, no human-listening claim)",
+ "date": "2026-10-05T02:32:04Z",
+ "head": "0e9ce1e",
+ "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md (§2 real-syllable anchors; README 2026-10-05 roadmap item 3)",
+ "instrument": {
+  "real_and_render_formants": "RQD envelope-maxima picker (rq_rqd_v0), primary smooth 50 Hz + pre-declared smooth-200 sensitivity for harmonic-locked tokens",
+  "v2_prediction": "TransitionModel-v2 geometry_derived plan_cv vowel endpoint (solver = runtime KL waveguide impulse, EP-11 instrument)",
+  "d_id": "identity_factory.identity_set.d_id, scales (200,300,400)"
+ },
+ "caveats": [
+  "n=5 cuts, single corpus family (acesinger); directional only",
+  "e and i cuts use d onset (no clean b+final boundary in corpus); renders use b onset — onset mismatch recorded per cut",
+  "high-F0 cuts (ba 415 Hz, di 413 Hz) are harmonic-lock risk on the primary picker; sensitivity variant reported alongside",
+  "render comparison uses the 字辨 c3syl package nucleus (last 150 ms vowel), measured with the same picker"
+ ],
+ "rows": [
+  {
+   "cut_id": "real_ba",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "harmonic_lock_risk": true,
+   "real_formants_hz": [
+    839.8,
+    839.8,
+    2917.7
+   ],
+   "real_formants_smooth200_hz": [
+    893.6,
+    1636.5,
+    2907.0
+   ],
+   "registered_formants_meas_hz": [
+    644.6,
+    1493.8,
+    2650.5
+   ],
+   "v2_endpoint_prediction_hz": [
+    670.0,
+    1530.0,
+    2500.0
+   ],
+   "render_nucleus_385_hz": [
+    775.2,
+    1539.6,
+    3456.1
+   ],
+   "render_nucleus_120_hz": [
+    247.6,
+    1550.4,
+    2497.9
+   ],
+   "d_id_v2_vs_real": 0.9805,
+   "d_id_v2_vs_real_smooth200": 0.5815,
+   "d_id_v2_vs_registered": 0.1457,
+   "d_id_render385_vs_real": 0.9351,
+   "d_id_render120_vs_real": 1.4934
+  },
+  {
+   "cut_id": "real_di",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 413.06,
+   "harmonic_lock_risk": true,
+   "real_formants_hz": [
+    409.1,
+    2067.2,
+    2067.2
+   ],
+   "real_formants_smooth200_hz": [
+    376.8,
+    2045.7,
+    2045.7
+   ],
+   "registered_formants_meas_hz": [
+    490.0,
+    1593.0,
+    2744.8
+   ],
+   "v2_endpoint_prediction_hz": [
+    560.0,
+    1560.0,
+    2560.0
+   ],
+   "render_nucleus_385_hz": [
+    387.6,
+    1539.6,
+    3477.6
+   ],
+   "render_nucleus_120_hz": [
+    247.6,
+    1571.9,
+    2637.8
+   ],
+   "d_id_v2_vs_real": 0.86,
+   "d_id_v2_vs_real_smooth200": 0.8938,
+   "d_id_v2_vs_registered": 0.2155,
+   "d_id_render385_vs_real": 1.2596,
+   "d_id_render120_vs_real": 0.9078
+  },
+  {
+   "cut_id": "real_bu",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 260.21,
+   "harmonic_lock_risk": false,
+   "real_formants_hz": [
+    269.2,
+    1044.4,
+    2347.1
+   ],
+   "real_formants_smooth200_hz": [
+    484.5,
+    1098.2,
+    2304.1
+   ],
+   "registered_formants_meas_hz": [
+    462.1,
+    1305.5,
+    2769.3
+   ],
+   "v2_endpoint_prediction_hz": [
+    550.0,
+    1420.0,
+    2600.0
+   ],
+   "render_nucleus_385_hz": [
+    387.6,
+    1162.8,
+    3477.6
+   ],
+   "render_nucleus_120_hz": [
+    247.6,
+    1453.5,
+    2637.8
+   ],
+   "d_id_v2_vs_real": 0.7684,
+   "d_id_v2_vs_real_smooth200": 0.4997,
+   "d_id_v2_vs_registered": 0.2908,
+   "d_id_render385_vs_real": 0.8907,
+   "d_id_render120_vs_real": 0.5147
+  },
+  {
+   "cut_id": "real_de",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 263.24,
+   "harmonic_lock_risk": false,
+   "real_formants_hz": [
+    549.1,
+    1356.6,
+    2950.0
+   ],
+   "real_formants_smooth200_hz": [
+    538.3,
+    1367.4,
+    2960.8
+   ],
+   "registered_formants_meas_hz": [
+    548.2,
+    1481.4,
+    2766.2
+   ],
+   "v2_endpoint_prediction_hz": [
+    610.0,
+    1520.0,
+    2560.0
+   ],
+   "render_nucleus_385_hz": [
+    387.6,
+    1539.6,
+    3477.6
+   ],
+   "render_nucleus_120_hz": [
+    247.6,
+    1550.4,
+    2540.9
+   ],
+   "d_id_v2_vs_real": 0.4259,
+   "d_id_v2_vs_real_smooth200": 0.4364,
+   "d_id_v2_vs_registered": 0.2227,
+   "d_id_render385_vs_real": 0.6397,
+   "d_id_render120_vs_real": 0.7442
+  },
+  {
+   "cut_id": "real_bo",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 205.34,
+   "harmonic_lock_risk": false,
+   "real_formants_hz": [
+    635.2,
+    1055.1,
+    2928.5
+   ],
+   "real_formants_smooth200_hz": [
+    990.5,
+    1076.7,
+    2896.2
+   ],
+   "registered_formants_meas_hz": [
+    580.3,
+    1328.7,
+    2709.3
+   ],
+   "v2_endpoint_prediction_hz": [
+    640.0,
+    1440.0,
+    2560.0
+   ],
+   "render_nucleus_385_hz": [
+    387.6,
+    1162.8,
+    3456.1
+   ],
+   "render_nucleus_120_hz": [
+    247.6,
+    1453.5,
+    2637.8
+   ],
+   "d_id_v2_vs_real": 0.5209,
+   "d_id_v2_vs_real_smooth200": 0.8889,
+   "d_id_v2_vs_registered": 0.2435,
+   "d_id_render385_vs_real": 0.6815,
+   "d_id_render120_vs_real": 0.9353
+  }
+ ],
+ "eo_f2_separation": {
+  "real_cuts_primary_hz": 301.5,
+  "real_cuts_smooth200_hz": 290.7,
+  "v2_endpoint_prediction_hz": 80.0,
+  "render_package_385_hz": 376.8,
+  "render_package_120_hz": 96.9,
+  "committed_c3_re_baseline": {
+   "gap_real_hz": 807.5,
+   "gap_render_hz": 355.3,
+   "ratio": 0.44
+  },
+  "render_vs_real_ratio_385": 1.25,
+  "v2_vs_real_ratio": 0.265,
+  "v2_gap_err_hz": 221.5,
+  "render_gap_err_hz": 75.3
+ },
+ "summary": {
+  "n_cuts": 5,
+  "mean_d_id_v2_vs_real": 0.7111,
+  "mean_d_id_render385_vs_real": 0.8813,
+  "mean_d_id_render120_vs_real": 0.9191,
+  "mean_d_id_v2_vs_real_smooth200": 0.6601,
+  "mean_d_id_render385_vs_real_smooth200": 0.6441,
+  "v2_prediction_closer_to_real": true,
+  "v2_prediction_closer_to_real_smooth200": false,
+  "v2_eo_gap_closer_to_real": false
+ },
+ "claim_bound": "directional, n=5; no gate verdict; human floor measured later via the listening package"
+}
