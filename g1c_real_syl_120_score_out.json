@@ -1,0 +1,194 @@
+{
+ "gate": "real CV-syllable @120 floor — batch 1 (directional, no gate verdict)",
+ "status": "SCORED",
+ "execution_validity": {
+  "answered": 10,
+  "total": 10,
+  "PASS": true
+ },
+ "provenance": {
+  "listener": "001",
+  "ts": "2026-10-05T03:38:59.495Z",
+  "human_provenance": "ATTESTED",
+  "keys_separated_from_sheet": true,
+  "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+  "governing_dr": "answers must declare BOTH ts and listener (score_ep12p-style); UNATTESTED / colocated evidence must not be cited as human evidence",
+  "claim_bound": "directional, batch 1 n=5/group; n>=20 per register required for any SYLLABLE_LEVEL_PASS claim"
+ },
+ "summary": {
+  "real_cut_120": {
+   "n": 5,
+   "correct": 0,
+   "rate": 0.0,
+   "chance": 0.2,
+   "given_distribution": {
+    "e": 2,
+    "a": 2,
+    "o": 1
+   },
+   "per_vowel": {
+    "o": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "i": [
+     {
+      "given": "a",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "o",
+      "correct": false
+     }
+    ],
+    "a": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "e": [
+     {
+      "given": "a",
+      "correct": false
+     }
+    ]
+   },
+   "per_trial": [
+    {
+     "trial_id": "rs120_stim_05",
+     "group": "real_cut_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_02",
+     "group": "real_cut_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_03",
+     "group": "real_cut_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "o",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_01",
+     "group": "real_cut_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_04",
+     "group": "real_cut_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "a",
+     "correct": false
+    }
+   ]
+  },
+  "render_120": {
+   "n": 5,
+   "correct": 1,
+   "rate": 0.2,
+   "chance": 0.2,
+   "given_distribution": {
+    "e": 5
+   },
+   "per_vowel": {
+    "u": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "e": [
+     {
+      "given": "e",
+      "correct": true
+     }
+    ],
+    "i": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "o": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "a": [
+     {
+      "given": "e",
+      "correct": false
+     }
+    ]
+   },
+   "per_trial": [
+    {
+     "trial_id": "rs120_stim_08",
+     "group": "render_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_09",
+     "group": "render_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rs120_stim_07",
+     "group": "render_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_10",
+     "group": "render_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rs120_stim_06",
+     "group": "render_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    }
+   ]
+  }
+ },
+ "computed_observations": [
+  "real_cut_120 floor and render_120 both at/below 5-AFC chance in this mixed-anchor package",
+  "e-attraction signature: majority of responses converge on 'e' (consistent with the registered REGISTER_LEVEL_E_ATTRACTION watch item)",
+  "render_120 stimuli are the SAME files that scored 5/5 in the renders-only 字辨 sheet (2e7b1cd) — the 字辨 registered caveat 'measured against own 385 ceiling' is the reconciling frame, now measured: with real anchors present the @120 identification collapses toward chance"
+ ],
+ "verdict": "NO GATE VERDICT — directional batch 1; expansion to n>=20 with @385 control column required per the DR matrix"
+}
