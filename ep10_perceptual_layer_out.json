@@ -27,7 +27,7 @@
    {
     "instrument": "EP-09 contextual identity (CV/VC/CVC/CCV)",
     "status": "PASS",
-    "detail": "EP-09 PASS — 60 CV trajectories; real gates = continuity/no-cliff + F0-invariance + determinism (endpoint identity by construction)."
+    "detail": "EP-09 PASS — 60 trajectories, model TransitionModel-v2-geometry-derived; worst vowel endpoint d_id=0.008586909732647478 (bar 0.8); formant coverage min=1.0; real gates = endpoint d_id + continuity/no-cliff + F0-invariance + determinism."
    },
    {
     "instrument": "C3_new articulation (bar 0.8 UNMOVED)",
@@ -130,7 +130,7 @@
   "c3syl": true,
   "c1": true
  },
- "pcf1_sha16": "24ed41de6c78323a",
+ "pcf1_sha16": "28542a8b3fdf6eac",
  "summary": "EP-10 PASS — layered readiness {'G1-C': 'GREEN', 'G1-R': 'GREEN', 'G1-P': 'INFORMATIVE'}; G1-P non-blocking.",
  "next": [
   "EP-11 Identity Conservation chain test (P → … → sentence, d_id ≤ tol)",

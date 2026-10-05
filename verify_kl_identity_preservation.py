@@ -44,7 +44,11 @@ BAR_BRIDGE_RESID = 3.0
 # Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
 # pcf1_canonical_phonemes.json (commit a85fc67). Identity-freeze gates
 # compare against this constant; re-hashing the same live file was vacuous.
-PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+# Stage-2 ADOPTION (DR docs/design/DSS_Normative_Closed_Loop_Certification_
+# DR_2026-10-05.md, 2026-10-05): geometry carrier updated to the
+# CertifiedRealizationSet selected members; prior freeze anchor was
+# "24ed41de6c78323a" (commit a85fc67 era) — kept here for traceability.
+PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
 
 
 def main() -> int:

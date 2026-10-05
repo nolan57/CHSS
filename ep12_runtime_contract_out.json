@@ -8,7 +8,7 @@
   "EP-12-3 FORBIDDEN enforced (no identity_factory/geometry_inversion/reference_acoustic imports or calls in runtime)": true,
   "EP-12-4 runtime modules free of identity writes (AST scan, no comment whitelist)": true,
   "EP-12-5 I1/I2 structural (AcousticStateRef F0-free; RealizationState F0-bearing) + I3/I4 declared": true,
-  "EP-12-G01 PCF-1 unchanged (pinned sha256_16, commit a85fc67)": true,
+  "EP-12-G01 PCF-1 pinned sha256_16 (Stage-2 adopted carrier, NCLS DR 2026-10-05; prior a85fc67)": true,
   "EP-12-G03 runtime contract core frozen (pinned sha256_16)": true,
   "EP-12-G02 contract artifact written": true
  },
@@ -390,7 +390,7 @@
    ]
   }
  },
- "pcf1_sha16": "24ed41de6c78323a",
+ "pcf1_sha16": "28542a8b3fdf6eac",
  "core_sha16": "19309962caf7c208",
  "summary": "EP-12 PASS — static identity hits=0; read-set hits=0; core_sha16=19309962caf7c208.",
  "next": [

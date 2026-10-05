@@ -1,0 +1,291 @@
+{
+ "phase": "CertifiedRealizationSet gate — Stage-2 adoption semantics (G5: PCF-1 live a19 == selected members)",
+ "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+ "date": "2026-10-05T09:22:49Z",
+ "artifact": "D:\\Docs\\SS\\DSS_project\\certified_realization_set.json",
+ "pcf1_sha16_stage1_freeze": "24ed41de6c78323a",
+ "checks": {
+  "G1_artifact_loadable": {
+   "ok": true,
+   "computed": true,
+   "detail": "D:\\Docs\\SS\\DSS_project\\certified_realization_set.json"
+  },
+  "G1_schema_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": "missing_top=[] missing_vowel_fields=[] dr_match=True"
+  },
+  "G2_selected_members_certified": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "a": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "a_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.008587,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.004607571591134288,
+       "f3f2_rel": 0.0023427662858422986,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "note": "not_applicable (DR §3)"
+      },
+      "C4": {
+       "min_area": 7.732545e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.2285394e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    },
+    "i": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "i_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.005197,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0018511299639330505,
+       "f3f2_rel": 0.00014069829288935548,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "note": "not_applicable (DR §3)"
+      },
+      "C4": {
+       "min_area": 5.2074386e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.4108734e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    },
+    "u": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "u_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.006347,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.007954447257954618,
+       "f3f2_rel": 0.003215731343704771,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "note": "not_applicable (DR §3)"
+      },
+      "C4": {
+       "min_area": 7.6578041e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.0555888e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    },
+    "e": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "e_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.005337,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.004151623681971229,
+       "f3f2_rel": 0.002284128199175736,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.982737,
+       "pair_with": "o_cand_02",
+       "min": 0.9,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 0.000118231198,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.060625e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    },
+    "o": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "o_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.001706,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0014352504523586663,
+       "f3f2_rel": 0.000700924188568921,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.982737,
+       "pair_with": "e_cand_02",
+       "min": 0.9,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 7.5615622e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.0452176e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    }
+   }
+  },
+  "G3_counts_consistent": {
+   "ok": true,
+   "computed": true,
+   "detail": "candidates>=1, certified>=1, member ids consistent, rationale present per vowel"
+  },
+  "G4_eo_improvement": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "selected_pair": {
+     "candidate_e": "e_cand_00",
+     "candidate_o": "o_cand_00",
+     "ratio": 0.982737
+    },
+    "registered_ratio_recomputed_live": 0.524,
+    "registered_ratio_expected": 0.524,
+    "authority_hz": 152.6,
+    "min": 0.9
+   }
+  },
+  "G5_pcf1_live_a19_equals_selected_members": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "live_sha16": "28542a8b3fdf6eac",
+    "stage1_freeze_sha16": "24ed41de6c78323a",
+    "artifact_at_build": "28542a8b3fdf6eac",
+    "artifact_stage1_freeze": "24ed41de6c78323a",
+    "per_vowel": {
+     "a": {
+      "selected": "a_cand_00",
+      "match": true
+     },
+     "i": {
+      "selected": "i_cand_00",
+      "match": true
+     },
+     "u": {
+      "selected": "u_cand_00",
+      "match": true
+     },
+     "e": {
+      "selected": "e_cand_00",
+      "match": true
+     },
+     "o": {
+      "selected": "o_cand_00",
+      "match": true
+     }
+    }
+   }
+  },
+  "G6_provenance_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "a": {
+     "missing": []
+    },
+    "i": {
+     "missing": []
+    },
+    "u": {
+     "missing": []
+    },
+    "e": {
+     "missing": []
+    },
+    "o": {
+     "missing": []
+    }
+   }
+  },
+  "G7_determinism_rebuild_identical": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "strip_fields": [
+     "built_at_utc",
+     "pcf1_sha16_at_build",
+     "runtime_s"
+    ],
+    "identical": true,
+    "rebuild_sha16_inputs": null,
+    "note": "compared canonical JSON of the stripped artifact (sort_keys); bit-identical modulo wall-clock fields = C5 PASS"
+   }
+  }
+ },
+ "n_checks": 8,
+ "n_pass": 8,
+ "verdict": "PASS",
+ "scope_note": "post-adoption: the production PCF-1 geometry carrier must equal the certified set's selected members (DR-sanctioned Stage-2 adoption, 2026-10-05; prior Stage-1 freeze anchor 24ed41de6c78323a)",
+ "runtime_s": 449.2
+}

@@ -13,120 +13,120 @@
  },
  "rebuild": {
   "a": {
-   "sha_a": "2fbf9fb88f1b988c",
-   "sha_b": "2fbf9fb88f1b988c",
+   "sha_a": "c2c66799b51c6cb0",
+   "sha_b": "c2c66799b51c6cb0",
    "identical": true
   },
   "i": {
-   "sha_a": "52bc6828008698bb",
-   "sha_b": "52bc6828008698bb",
+   "sha_a": "7e2df9ea4d5ff077",
+   "sha_b": "7e2df9ea4d5ff077",
    "identical": true
   },
   "u": {
-   "sha_a": "f7e20121184283a6",
-   "sha_b": "f7e20121184283a6",
+   "sha_a": "05469c9255008781",
+   "sha_b": "05469c9255008781",
    "identical": true
   },
   "e": {
-   "sha_a": "19e80cb6cbc61b3b",
-   "sha_b": "19e80cb6cbc61b3b",
+   "sha_a": "3233ffa18ce519fd",
+   "sha_b": "3233ffa18ce519fd",
    "identical": true
   },
   "o": {
-   "sha_a": "8a963b3e269c0cc5",
-   "sha_b": "8a963b3e269c0cc5",
+   "sha_a": "f5eb93f88c25082f",
+   "sha_b": "f5eb93f88c25082f",
    "identical": true
   }
  },
  "cross_check": {
   "a": {
    "solver": "kl-state-space-resolvent",
-   "envelope_lsd_db": 16.793296194808022,
+   "envelope_lsd_db": 16.35212725428624,
    "formants_fd_hz": [
-    670.0,
-    1530.0,
-    2500.0,
-    3450.0
+    640.0,
+    1490.0,
+    2650.0,
+    3490.0
    ],
    "formants_webster_hz": [
-    190.0,
-    960.0,
-    1960.0,
-    2940.0
+    210.0,
+    930.0,
+    1970.0,
+    2960.0
    ],
    "ok": true
   },
   "i": {
    "solver": "kl-state-space-resolvent",
-   "envelope_lsd_db": 17.259738108533025,
+   "envelope_lsd_db": 15.812941370570543,
    "formants_fd_hz": [
-    560.0,
-    1560.0,
-    2560.0,
-    3490.0
+    490.0,
+    1590.0,
+    2740.0,
+    3590.0
    ],
    "formants_webster_hz": [
-    170.0,
-    940.0,
-    1920.0,
-    2950.0
+    160.0,
+    980.0,
+    1790.0,
+    3190.0
    ],
    "ok": true
   },
   "u": {
    "solver": "kl-state-space-resolvent",
-   "envelope_lsd_db": 17.153283777046685,
+   "envelope_lsd_db": 16.729633469967826,
    "formants_fd_hz": [
-    550.0,
-    1420.0,
-    2600.0,
-    3470.0
+    460.0,
+    1310.0,
+    2770.0,
+    3290.0
    ],
    "formants_webster_hz": [
-    150.0,
-    910.0,
-    1960.0,
-    2980.0
+    140.0,
+    860.0,
+    1840.0,
+    3070.0
    ],
    "ok": true
   },
   "e": {
    "solver": "kl-state-space-resolvent",
-   "envelope_lsd_db": 17.065296541908364,
+   "envelope_lsd_db": 17.137115966727862,
    "formants_fd_hz": [
-    610.0,
-    1520.0,
-    2560.0,
-    3470.0
+    550.0,
+    1480.0,
+    2770.0,
+    3560.0
    ],
    "formants_webster_hz": [
     170.0,
-    930.0,
-    1950.0,
-    2960.0
+    900.0,
+    1850.0,
+    3110.0
    ],
    "ok": true
   },
   "o": {
    "solver": "kl-state-space-resolvent",
-   "envelope_lsd_db": 16.89159491186674,
+   "envelope_lsd_db": 17.26408319918375,
    "formants_fd_hz": [
-    640.0,
-    1440.0,
-    2560.0,
-    3450.0
+    580.0,
+    1330.0,
+    2710.0,
+    3400.0
    ],
    "formants_webster_hz": [
     170.0,
-    920.0,
-    1980.0,
-    2970.0
+    1000.0,
+    1900.0,
+    2870.0
    ],
    "ok": true
   }
  },
  "have_dual_solver": true,
- "pcf1_sha16": "24ed41de6c78323a",
+ "pcf1_sha16": "28542a8b3fdf6eac",
  "per_vowel": {
   "a": {
    "formants_meas": {
@@ -135,18 +135,18 @@
     "F3": 2650.5087890625
    },
    "H_ref_formants": [
-    190.0,
-    960.0,
-    1960.0,
-    2940.0
+    210.0,
+    930.0,
+    1970.0,
+    2960.0
    ],
    "formant_peak_delta_hz": {
-    "F1": -454.578857421875,
-    "F2": -533.7774658203125,
-    "F3": -690.5087890625
+    "F1": -434.578857421875,
+    "F2": -563.7774658203125,
+    "F3": -680.5087890625
    },
    "solver": "webster-lossy-chain-v1",
-   "cross_lsd_db": 16.793296194808022
+   "cross_lsd_db": 16.35212725428624
   },
   "i": {
    "formants_meas": {
@@ -155,18 +155,18 @@
     "F3": 2744.82421875
    },
    "H_ref_formants": [
-    170.0,
-    940.0,
-    1920.0,
-    2950.0
+    160.0,
+    980.0,
+    1790.0,
+    3190.0
    ],
    "formant_peak_delta_hz": {
-    "F1": -320.02301025390625,
-    "F2": -653.0235595703125,
-    "F3": -824.82421875
+    "F1": -330.02301025390625,
+    "F2": -613.0235595703125,
+    "F3": -954.82421875
    },
    "solver": "webster-lossy-chain-v1",
-   "cross_lsd_db": 17.259738108533025
+   "cross_lsd_db": 15.812941370570543
   },
   "u": {
    "formants_meas": {
@@ -175,18 +175,18 @@
     "F3": 2769.309814453125
    },
    "H_ref_formants": [
-    150.0,
-    910.0,
-    1960.0,
-    2980.0
+    140.0,
+    860.0,
+    1840.0,
+    3070.0
    ],
    "formant_peak_delta_hz": {
-    "F1": -312.0528869628906,
-    "F2": -395.4620361328125,
-    "F3": -809.309814453125
+    "F1": -322.0528869628906,
+    "F2": -445.4620361328125,
+    "F3": -929.309814453125
    },
    "solver": "webster-lossy-chain-v1",
-   "cross_lsd_db": 17.153283777046685
+   "cross_lsd_db": 16.729633469967826
   },
   "e": {
    "formants_meas": {
@@ -196,17 +196,17 @@
    },
    "H_ref_formants": [
     170.0,
-    930.0,
-    1950.0,
-    2960.0
+    900.0,
+    1850.0,
+    3110.0
    ],
    "formant_peak_delta_hz": {
     "F1": -378.22442626953125,
-    "F2": -551.3721923828125,
-    "F3": -816.249755859375
+    "F2": -581.3721923828125,
+    "F3": -916.249755859375
    },
    "solver": "webster-lossy-chain-v1",
-   "cross_lsd_db": 17.065296541908364
+   "cross_lsd_db": 17.137115966727862
   },
   "o": {
    "formants_meas": {
@@ -216,22 +216,22 @@
    },
    "H_ref_formants": [
     170.0,
-    920.0,
-    1980.0,
-    2970.0
+    1000.0,
+    1900.0,
+    2870.0
    ],
    "formant_peak_delta_hz": {
     "F1": -410.281005859375,
-    "F2": -408.7373046875,
-    "F3": -729.326171875
+    "F2": -328.7373046875,
+    "F3": -809.326171875
    },
    "solver": "webster-lossy-chain-v1",
-   "cross_lsd_db": 16.89159491186674
+   "cross_lsd_db": 17.26408319918375
   }
  },
  "findings": {
   "H_ref_formant_peaks_vs_formants_meas": "H_ref envelope peaks are a FORWARD-prediction diagnostic. They must not replace formants_meas identity. Large peak deltas (or weak inter-vowel peak separation) are a geometry/realization gap for later R-POS work — not an identity rewrite.",
-  "dual_solver_family_gap": "Webster-ABCD vs KL-resolvent envelope LSD ≈ [16.793296194808022, 17.259738108533025, 17.153283777046685, 17.065296541908364, 16.89159491186674] dB. Recorded as model-family gap (consistent with known DEF-01 class); primary H_ref = Webster chain. Not an identity change.",
+  "dual_solver_family_gap": "Webster-ABCD vs KL-resolvent envelope LSD ≈ [16.35212725428624, 15.812941370570543, 16.729633469967826, 17.137115966727862, 17.26408319918375] dB. Recorded as model-family gap (consistent with known DEF-01 class); primary H_ref = Webster chain. Not an identity change.",
   "identity_authority_unchanged": true
  },
  "decision": {

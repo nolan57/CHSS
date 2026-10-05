@@ -1,6 +1,6 @@
 {
  "gate": "EP-14 Evidence Bundle Contract",
- "date": "2026-10-05T01:56:43Z",
+ "date": "2026-10-05T09:25:35Z",
  "schema_version": 1,
  "bundle_version": "1.1.0",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
@@ -122,11 +122,11 @@
     "Webster": {
      "role": "primary H_ref (cross-family diagnostic per dual_policy)",
      "cross_family_envelope_lsd_db": {
-      "a": 16.793296194808022,
-      "i": 17.259738108533025,
-      "u": 17.153283777046685,
-      "e": 17.065296541908364,
-      "o": 16.89159491186674
+      "a": 16.35212725428624,
+      "i": 15.812941370570543,
+      "u": 16.729633469967826,
+      "e": 17.137115966727862,
+      "o": 17.26408319918375
      },
      "classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
      "deterministic_rebuild_identical": {
@@ -141,11 +141,11 @@
     "KL": {
      "role": "certification reference for KLRenderer (H_wg ≈ H_kl_ss dual)",
      "same_family_H_wg_vs_H_kl_ss_shape_lsd_db": {
-      "a": 0.008021216028384038,
-      "i": 0.008619846564279452,
-      "u": 0.00930579118373449,
-      "e": 0.008395041384314045,
-      "o": 0.009099488841183919
+      "a": 0.00813752198309026,
+      "i": 0.008385147645253182,
+      "u": 0.011253687703674032,
+      "e": 0.008836322106121546,
+      "o": 0.007406579518347018
      },
      "same_family_bar_lsd_db_ep07": 2.0,
      "ep15_renderer_tolerance_lsd_db": 0.01,
@@ -178,7 +178,7 @@
   "hashes": {
    "schema_version": 1,
    "file_count": 8,
-   "bundle_sha256": "f80d3fd3e29afc2a..."
+   "bundle_sha256": "4178201b50449130..."
   }
  },
  "traceability_chain": {

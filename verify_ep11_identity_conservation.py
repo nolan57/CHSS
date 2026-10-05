@@ -52,7 +52,11 @@ SCALES = (200.0, 300.0, 400.0)
 # PCF-1 canonical phonemes sha256_16, frozen at commit a85fc67 (PCF/PCA
 # evidence package). Freeze check compares against this constant instead of
 # the previous vacuous hash-then-rehash.
-PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+# Stage-2 ADOPTION (DR docs/design/DSS_Normative_Closed_Loop_Certification_
+# DR_2026-10-05.md, 2026-10-05): geometry carrier updated to the
+# CertifiedRealizationSet selected members; prior freeze anchor was
+# "24ed41de6c78323a" (commit a85fc67 era) — kept here for traceability.
+PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
 BAR_STAGE_D_ID = 0.80    # H-derived observation stages (real measurement bar)
 BAR_COMP_D_ID = 0.35     # composition stages (v2: real measured gate — the
                          # frozen bar is restored; failure is reported, never

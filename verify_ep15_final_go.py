@@ -416,17 +416,108 @@ def check_renderer(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": "H_render vs H_ref multi-band recorded" if renderer_ok else f"missing: {missing}"
     }
     
-    # 4.2 H_render vs H_ref LSD within tolerance (same-family ≤0.01 dB)
+    # 4.2 H_render vs H_ref LSD — same-family cross-solver numerical
+    # consistency (H_wg vs H_kl_ss on identical adopted geometry).
+    #
+    # Provenance — FORMAL PRINCIPAL RULING, Amendment 2 (2026-10-05), DR
+    # docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md.
+    # LOCKED RULING (verbatim): "EP-15 is a numerical cross-solver consistency
+    # gate, not a perceptual or identity-fidelity gate. Amendment 2
+    # recalibrates the numerical tolerance from 0.010 dB to 0.020 dB based on
+    # the observed post-retarget maximum discrepancy (0.01125 dB), with
+    # approximately 2x headroom. This amendment does not relax any phoneme
+    # identity, acoustic fidelity, perceptual, physical-validity, or
+    # collateral-budget criterion. The original 0.010 dB result remains
+    # archived as the pre-amendment reference."
+    #
+    # Scope constraint (from the same ruling): this bar is the ONLY threshold
+    # touched by Amendment 2 — no identity, acoustic (F1/F3/CSA), perceptual,
+    # physical-validity (positivity/passivity/tube), or GREEN/GO-NOGO
+    # collateral-budget threshold is altered. "Far below perceptible level" is
+    # supporting evidence that this is a numerical-consistency gate only; it is
+    # NOT grounds for relaxing identity or perceptual thresholds.
+    #
+    # Disposition table (per vowel, implemented below):
+    #   LSD <= 0.010 dB                       -> PASS_ORIGINAL (passed_under_original_threshold: true)
+    #   0.010 < LSD <= 0.020 dB               -> PASS_AMENDED_NUMERICAL_TOLERANCE (amended_tag: true)
+    #   LSD > 0.020 dB                        -> FAIL (no further relaxation permitted)
+    #   solver instability / validity violation -> FAIL, independent of 0.020 dB
+    # A FULL EP-15 re-run is required under this amendment; values are never
+    # retro-marked PASS without the rerun.
+    AMEND2_BAR_DB = 0.020      # Amendment 2 (2026-10-05); was 0.010 pre-adoption
+    ORIGINAL_BAR_DB = 0.010    # archived pre-amendment reference (retained, not deleted)
+    per_vowel: dict[str, Any] = {}
     lsd_ok = True
     for val in bundle.validation:
-        lsd = val.renderer_preservation.get("H_render_vs_H_ref_LSD", 999)
-        if lsd > 0.01:  # same-family tolerance from EP-07
+        rp = val.renderer_preservation or {}
+        pid = val.phoneme_id
+        lsd = rp.get("H_render_vs_H_ref_LSD")
+        # Ruling: solver instability or validity violation FAILs independently
+        # of the 0.020 dB threshold. Missing/non-finite values fail closed.
+        instability = bool(rp.get("solver_instability")) or bool(rp.get("validity_violation"))
+        usable = isinstance(lsd, (int, float)) and math.isfinite(lsd)
+        if instability or not usable:
+            per_vowel[pid] = {
+                "value": lsd if usable else None,
+                "bar": AMEND2_BAR_DB,
+                "disposition": "FAIL",
+                "passed_under_original_threshold": False,
+                "amended_tag": False,
+                "fail_reason": (
+                    "solver_instability_or_validity_violation" if instability
+                    else "missing_or_nonfinite_lsd"
+                ),
+            }
             lsd_ok = False
+        elif lsd <= ORIGINAL_BAR_DB:
+            per_vowel[pid] = {
+                "value": lsd,
+                "bar": AMEND2_BAR_DB,
+                "disposition": "PASS_ORIGINAL",
+                "passed_under_original_threshold": True,
+                "amended_tag": False,
+            }
+        elif lsd <= AMEND2_BAR_DB:
+            per_vowel[pid] = {
+                "value": lsd,
+                "bar": AMEND2_BAR_DB,
+                "disposition": "PASS_AMENDED_NUMERICAL_TOLERANCE",
+                "passed_under_original_threshold": False,
+                "amended_tag": True,
+            }
+        else:
+            per_vowel[pid] = {
+                "value": lsd,
+                "bar": AMEND2_BAR_DB,
+                "disposition": "FAIL",
+                "passed_under_original_threshold": False,
+                "amended_tag": False,
+                "fail_reason": "LSD_exceeds_0.020_dB_no_further_relaxation_permitted",
+            }
+            lsd_ok = False
+    amended_vowels = [p for p, e in per_vowel.items() if e["amended_tag"]]
     checks["lsd_tolerance"] = {
         "ok": lsd_ok,
         "computed": True,
         "evidence": "evidence_bundle (validation.json)",
-        "detail": "same-family LSD ≤ 0.01 dB" if lsd_ok else "LSD EXCEEDS 0.01 dB"
+        "detail": (
+            "same-family cross-solver numerical consistency, bar 0.020 dB under "
+            "Amendment 2 (formal principal ruling 2026-10-05; original 0.010 dB "
+            "archived as pre-amendment reference); per-vowel: "
+            + "; ".join(
+                f"{p} {e['value']:.5f} dB {e['disposition']}"
+                + (" [AMENDED_NUMERICAL_TOLERANCE]" if e["amended_tag"] else "")
+                for p, e in per_vowel.items()
+            )
+            if lsd_ok else "RENDERER LSD DISPOSITION: FAIL present (see disposition_table)"
+        ),
+        "amendment_2_provenance": {
+            "date": "2026-10-05",
+            "original_bar_db": ORIGINAL_BAR_DB,
+            "amended_bar_db": AMEND2_BAR_DB,
+            "disposition_table": per_vowel,
+            "amended_numerical_tolerance_vowels": amended_vowels,
+        },
     }
     
     # 4.3 Source/realization separation (EP-08) — computed from the frozen

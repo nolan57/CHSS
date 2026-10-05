@@ -8,13 +8,13 @@
  },
  "components": {
   "a": {
-   "component_id": "canon::a::pcf1-geo-lib-2026-10-02",
+   "component_id": "canon::a::pcf1-geo-lib-ncls-adopt-2026-10-05",
    "formants_meas_hz": {
     "F1": 644.578857421875,
     "F2": 1493.7774658203125,
     "F3": 2650.5087890625
    },
-   "geometry_sha16": "2fe4d7ae11e10e33",
+   "geometry_sha16": "ac33a08ac380fa1a",
    "H_ref": {
     "solver_id": "webster-lossy-chain-v1",
     "solver_version": "1.0.0-ep06",
@@ -32,29 +32,29 @@
      "formant_prominence_db": 1.0
     },
     "formants_hz": [
-     190.0,
-     960.0,
-     1960.0,
-     2940.0
+     210.0,
+     930.0,
+     1970.0,
+     2960.0
     ],
     "n_freq": 793,
-    "mag_db_sha16": "9eddaceb2042bc9c",
-    "env_sha16": "38db18f3b5a88636"
+    "mag_db_sha16": "da2ae40897bc3629",
+    "env_sha16": "c775086ba23e15b4"
    },
    "cross_check": {
     "solver": "kl-state-space-resolvent",
-    "envelope_lsd_db": 16.793296194808022,
+    "envelope_lsd_db": 16.35212725428624,
     "formants_fd_hz": [
-     670.0,
-     1530.0,
-     2500.0,
-     3450.0
+     640.0,
+     1490.0,
+     2650.0,
+     3490.0
     ],
     "formants_webster_hz": [
-     190.0,
-     960.0,
-     1960.0,
-     2940.0
+     210.0,
+     930.0,
+     1970.0,
+     2960.0
     ],
     "ok": true
    },
@@ -62,26 +62,26 @@
     "role": "KL-family companion reference (H_kl_ss)",
     "solver_id": "kl-state-space-resolvent-v1",
     "formants_hz": [
-     670.0,
-     1530.0,
-     2500.0,
-     3450.0
+     640.0,
+     1490.0,
+     2650.0,
+     3490.0
     ],
-    "mag_db_sha16": "fd1efd3e8dff562e",
-    "env_sha16": "09ee7e65e3f7afde",
-    "webster_vs_kl_shape_lsd_db": 16.793296194808022,
+    "mag_db_sha16": "989813116e50e659",
+    "env_sha16": "41a74072f166f4e5",
+    "webster_vs_kl_shape_lsd_db": 16.35212725428624,
     "certification_rule": "KLRenderer identity preservation is certified against H_kl_ss (dual); Webster H_ref remains the independent cross-family diagnostic."
    },
    "certification_rule": "KLRenderer identity preservation certifies against H_ref_dual (KL family). Webster H_ref is the independent cross-family diagnostic (DEF-01 class gap expected)."
   },
   "i": {
-   "component_id": "canon::i::pcf1-geo-lib-2026-10-02",
+   "component_id": "canon::i::pcf1-geo-lib-ncls-adopt-2026-10-05",
    "formants_meas_hz": {
     "F1": 490.02301025390625,
     "F2": 1593.0235595703125,
     "F3": 2744.82421875
    },
-   "geometry_sha16": "5078e16466f2df80",
+   "geometry_sha16": "576d018c611d071d",
    "H_ref": {
     "solver_id": "webster-lossy-chain-v1",
     "solver_version": "1.0.0-ep06",
@@ -99,29 +99,29 @@
      "formant_prominence_db": 1.0
     },
     "formants_hz": [
-     170.0,
-     940.0,
-     1920.0,
-     2950.0
+     160.0,
+     980.0,
+     1790.0,
+     3190.0
     ],
     "n_freq": 793,
-    "mag_db_sha16": "6485016356d95728",
-    "env_sha16": "85d1e2531b94b83f"
+    "mag_db_sha16": "08c31627e147d82e",
+    "env_sha16": "7fdd70a40b5adf59"
    },
    "cross_check": {
     "solver": "kl-state-space-resolvent",
-    "envelope_lsd_db": 17.259738108533025,
+    "envelope_lsd_db": 15.812941370570543,
     "formants_fd_hz": [
-     560.0,
-     1560.0,
-     2560.0,
-     3490.0
+     490.0,
+     1590.0,
+     2740.0,
+     3590.0
     ],
     "formants_webster_hz": [
-     170.0,
-     940.0,
-     1920.0,
-     2950.0
+     160.0,
+     980.0,
+     1790.0,
+     3190.0
     ],
     "ok": true
    },
@@ -129,26 +129,26 @@
     "role": "KL-family companion reference (H_kl_ss)",
     "solver_id": "kl-state-space-resolvent-v1",
     "formants_hz": [
-     560.0,
-     1560.0,
-     2560.0,
-     3490.0
+     490.0,
+     1590.0,
+     2740.0,
+     3590.0
     ],
-    "mag_db_sha16": "f7b5f4aa897a05c0",
-    "env_sha16": "a326467320463e63",
-    "webster_vs_kl_shape_lsd_db": 17.259738108533025,
+    "mag_db_sha16": "2d83a815bd172628",
+    "env_sha16": "8b10050fa8d57841",
+    "webster_vs_kl_shape_lsd_db": 15.812941370570543,
     "certification_rule": "KLRenderer identity preservation is certified against H_kl_ss (dual); Webster H_ref remains the independent cross-family diagnostic."
    },
    "certification_rule": "KLRenderer identity preservation certifies against H_ref_dual (KL family). Webster H_ref is the independent cross-family diagnostic (DEF-01 class gap expected)."
   },
   "u": {
-   "component_id": "canon::u::pcf1-geo-lib-2026-10-02",
+   "component_id": "canon::u::pcf1-geo-lib-ncls-adopt-2026-10-05",
    "formants_meas_hz": {
     "F1": 462.0528869628906,
     "F2": 1305.4620361328125,
     "F3": 2769.309814453125
    },
-   "geometry_sha16": "8ac2c212df200d84",
+   "geometry_sha16": "101df32a2eed1717",
    "H_ref": {
     "solver_id": "webster-lossy-chain-v1",
     "solver_version": "1.0.0-ep06",
@@ -166,29 +166,29 @@
      "formant_prominence_db": 1.0
     },
     "formants_hz": [
-     150.0,
-     910.0,
-     1960.0,
-     2980.0
+     140.0,
+     860.0,
+     1840.0,
+     3070.0
     ],
     "n_freq": 793,
-    "mag_db_sha16": "70f25d56772ad90c",
-    "env_sha16": "ea4ff83587b86d41"
+    "mag_db_sha16": "7081148a938c8272",
+    "env_sha16": "a2712b4d6f5a24cc"
    },
    "cross_check": {
     "solver": "kl-state-space-resolvent",
-    "envelope_lsd_db": 17.153283777046685,
+    "envelope_lsd_db": 16.729633469967826,
     "formants_fd_hz": [
-     550.0,
-     1420.0,
-     2600.0,
-     3470.0
+     460.0,
+     1310.0,
+     2770.0,
+     3290.0
     ],
     "formants_webster_hz": [
-     150.0,
-     910.0,
-     1960.0,
-     2980.0
+     140.0,
+     860.0,
+     1840.0,
+     3070.0
     ],
     "ok": true
    },
@@ -196,26 +196,26 @@
     "role": "KL-family companion reference (H_kl_ss)",
     "solver_id": "kl-state-space-resolvent-v1",
     "formants_hz": [
-     550.0,
-     1420.0,
-     2600.0,
-     3470.0
+     460.0,
+     1310.0,
+     2770.0,
+     3290.0
     ],
-    "mag_db_sha16": "499d1f7cc6a2dfc7",
-    "env_sha16": "4484a7f5e8768593",
-    "webster_vs_kl_shape_lsd_db": 17.153283777046685,
+    "mag_db_sha16": "42f1b2b9848d14cf",
+    "env_sha16": "ec2ad84529b408fa",
+    "webster_vs_kl_shape_lsd_db": 16.729633469967826,
     "certification_rule": "KLRenderer identity preservation is certified against H_kl_ss (dual); Webster H_ref remains the independent cross-family diagnostic."
    },
    "certification_rule": "KLRenderer identity preservation certifies against H_ref_dual (KL family). Webster H_ref is the independent cross-family diagnostic (DEF-01 class gap expected)."
   },
   "e": {
-   "component_id": "canon::e::pcf1-geo-lib-2026-10-02",
+   "component_id": "canon::e::pcf1-geo-lib-ncls-adopt-2026-10-05",
    "formants_meas_hz": {
     "F1": 548.2244262695312,
     "F2": 1481.3721923828125,
     "F3": 2766.249755859375
    },
-   "geometry_sha16": "e25371903e9b96a2",
+   "geometry_sha16": "c661212836dbc91b",
    "H_ref": {
     "solver_id": "webster-lossy-chain-v1",
     "solver_version": "1.0.0-ep06",
@@ -234,28 +234,28 @@
     },
     "formants_hz": [
      170.0,
-     930.0,
-     1950.0,
-     2960.0
+     900.0,
+     1850.0,
+     3110.0
     ],
     "n_freq": 793,
-    "mag_db_sha16": "6a7d44999ee162e8",
-    "env_sha16": "2e33544d72c50c6d"
+    "mag_db_sha16": "431c048847fcce59",
+    "env_sha16": "37bc6a23a8a19841"
    },
    "cross_check": {
     "solver": "kl-state-space-resolvent",
-    "envelope_lsd_db": 17.065296541908364,
+    "envelope_lsd_db": 17.137115966727862,
     "formants_fd_hz": [
-     610.0,
-     1520.0,
-     2560.0,
-     3470.0
+     550.0,
+     1480.0,
+     2770.0,
+     3560.0
     ],
     "formants_webster_hz": [
      170.0,
-     930.0,
-     1950.0,
-     2960.0
+     900.0,
+     1850.0,
+     3110.0
     ],
     "ok": true
    },
@@ -263,26 +263,26 @@
     "role": "KL-family companion reference (H_kl_ss)",
     "solver_id": "kl-state-space-resolvent-v1",
     "formants_hz": [
-     610.0,
-     1520.0,
-     2560.0,
-     3470.0
+     550.0,
+     1480.0,
+     2770.0,
+     3560.0
     ],
-    "mag_db_sha16": "f447606e51a3f473",
-    "env_sha16": "bb2de2c35bda5d7e",
-    "webster_vs_kl_shape_lsd_db": 17.065296541908364,
+    "mag_db_sha16": "f7c5d1c97b53c4a0",
+    "env_sha16": "68b3bb9ba7caf1b8",
+    "webster_vs_kl_shape_lsd_db": 17.137115966727862,
     "certification_rule": "KLRenderer identity preservation is certified against H_kl_ss (dual); Webster H_ref remains the independent cross-family diagnostic."
    },
    "certification_rule": "KLRenderer identity preservation certifies against H_ref_dual (KL family). Webster H_ref is the independent cross-family diagnostic (DEF-01 class gap expected)."
   },
   "o": {
-   "component_id": "canon::o::pcf1-geo-lib-2026-10-02",
+   "component_id": "canon::o::pcf1-geo-lib-ncls-adopt-2026-10-05",
    "formants_meas_hz": {
     "F1": 580.281005859375,
     "F2": 1328.7373046875,
     "F3": 2709.326171875
    },
-   "geometry_sha16": "e1667b38ded081ae",
+   "geometry_sha16": "66b1fccc11a0b1f5",
    "H_ref": {
     "solver_id": "webster-lossy-chain-v1",
     "solver_version": "1.0.0-ep06",
@@ -301,28 +301,28 @@
     },
     "formants_hz": [
      170.0,
-     920.0,
-     1980.0,
-     2970.0
+     1000.0,
+     1900.0,
+     2870.0
     ],
     "n_freq": 793,
-    "mag_db_sha16": "f7da56065c886a6b",
-    "env_sha16": "da7cd2b65ff9d3ca"
+    "mag_db_sha16": "c1eacd0809151b9c",
+    "env_sha16": "0d633105aa9358c0"
    },
    "cross_check": {
     "solver": "kl-state-space-resolvent",
-    "envelope_lsd_db": 16.89159491186674,
+    "envelope_lsd_db": 17.26408319918375,
     "formants_fd_hz": [
-     640.0,
-     1440.0,
-     2560.0,
-     3450.0
+     580.0,
+     1330.0,
+     2710.0,
+     3400.0
     ],
     "formants_webster_hz": [
      170.0,
-     920.0,
-     1980.0,
-     2970.0
+     1000.0,
+     1900.0,
+     2870.0
     ],
     "ok": true
    },
@@ -330,14 +330,14 @@
     "role": "KL-family companion reference (H_kl_ss)",
     "solver_id": "kl-state-space-resolvent-v1",
     "formants_hz": [
-     640.0,
-     1440.0,
-     2560.0,
-     3450.0
+     580.0,
+     1330.0,
+     2710.0,
+     3400.0
     ],
-    "mag_db_sha16": "e4ca71eddf55e4ca",
-    "env_sha16": "0109b62837a571e6",
-    "webster_vs_kl_shape_lsd_db": 16.89159491186674,
+    "mag_db_sha16": "860f82c3adf66db3",
+    "env_sha16": "1ff0eeef4f4513a0",
+    "webster_vs_kl_shape_lsd_db": 17.26408319918375,
     "certification_rule": "KLRenderer identity preservation is certified against H_kl_ss (dual); Webster H_ref remains the independent cross-family diagnostic."
    },
    "certification_rule": "KLRenderer identity preservation certifies against H_ref_dual (KL family). Webster H_ref is the independent cross-family diagnostic (DEF-01 class gap expected)."

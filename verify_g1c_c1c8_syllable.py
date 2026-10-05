@@ -15,7 +15,9 @@ Coverage (b+V CV syllables, vowels a/i/u/e/o, registers 120/385 Hz):
   C1 identity (syllable): TransitionModel-v2 waveguide-derived vowel endpoint
      (plan_cv: closure->release->vowel) vs registered PCF-1 formants_meas,
      d_id <= 0.8 per vowel per register. Corroborated by the solver on the
-     syllable-build nucleus geometry (dA9 geo lib, the 字辨 build a44).
+     syllable-build nucleus geometry (PCF-1 adopted a44 — Amendment 1
+     unified carrier; see docs/design/DSS_Normative_Closed_Loop_
+     Certification_DR_2026-10-05.md Amendment 1).
   C2 F0 realization: the 10 syllables are rendered through the exact 字辨
      build path (build_cv_trajectory + render_traj, production aspiration
      regime map active) and verified with pyin (median over voiced frames),
@@ -30,9 +32,11 @@ Coverage (b+V CV syllables, vowels a/i/u/e/o, registers 120/385 Hz):
      807.5 Hz gap / render 355.3 Hz = 44%).
   C5 spectral envelope: vowel-endpoint H(f) of the live TractWaveguide
      (H_wg, syllable-context nucleus geometry) vs the KL-family reference
-     H_kl_ss recomputed from the registered PCF-1 geometry (the H_ref_KL
+     H_kl_ss recomputed from the SAME PCF-1 adopted geometry (the H_ref_KL
      certification reference of reference_acoustic_href.json; the JSON itself
      stores hashes only — arrays are recomputable, EP-06-G02 convention).
+     Same-carrier since Amendment 1 (both sides = PCF-1 adopted a44); the
+     residual is the waveguide-vs-KL-state-space same-family gap only.
      Same-family bar LSD <= 2.0 dB (EP-07 convention, compare_pair).
   C6 transitions: v2 continuity gates on the plan_cv trajectories (max frame
      jump <= 80 Hz over DETECTED consecutive frames, formant coverage,
@@ -79,6 +83,11 @@ from reference_acoustic.h_family import (  # noqa: E402
 )
 
 PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
+# dA9 geo-lib npz = measured-data archive ONLY (formants_meas authority
+# reference). Since Amendment 1 it is NOT a geometry carrier for the render
+# path — the pre-adoption a44_lib copy that created the dual carrier is
+# eliminated (DR docs/design/DSS_Normative_Closed_Loop_Certification_
+# DR_2026-10-05.md Amendment 1).
 GEO_LIB = os.path.join(BASE, "data_pipeline", "dA9_vowel_geo_lib.npz")
 REG_PATH = os.path.join(BASE, "dA9_registry.json")
 EP09_OUT = os.path.join(BASE, "ep09_coarticulation_out.json")
@@ -102,7 +111,11 @@ AREA_FLOOR_CM2 = 0.3e-4          # C8 — repo convention (build_cv_trajectory)
 SPEC_MS = {"closure": 55.0, "release": 40.0, "vot": 20.0, "vowel": 150.0}
 
 # Freeze anchor (audit R10 convention, same constant as EP-07/EP-09)
-PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+# Stage-2 ADOPTION (DR docs/design/DSS_Normative_Closed_Loop_Certification_
+# DR_2026-10-05.md, 2026-10-05): geometry carrier updated to the
+# CertifiedRealizationSet selected members; prior freeze anchor was
+# "24ed41de6c78323a" (commit a85fc67 era) — kept here for traceability.
+PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
 
 # c3_re historical e-o F2 context (DSS_19to44_F2_Compression DR §4)
 EO_CONTEXT = {"real_gap_hz": 807.5, "c3re_render_gap_hz": 355.3,
@@ -148,13 +161,38 @@ def main() -> int:
     pcf1_sha = sha16_file(PCF1) if os.path.isfile(PCF1) else None
     raw = json.load(open(PCF1, encoding="utf-8"))
     reg = json.load(open(REG_PATH, encoding="utf-8"))
-    lib = np.load(GEO_LIB, allow_pickle=True)
-    a44_lib = lib["a44"].item()
     spec_b = {**reg["onsets"]["b"], "id": "b"}
 
     solver = ReferenceAcousticSolver()
     freqs = solver.freqs
     model = TransitionModel()  # v2 geometry-derived (default)
+
+    # ------------------------------------------------------------------
+    # Nucleus carrier — Amendment 1 (unified carrier): the per-vowel
+    # nucleus a44 comes from PCF-1's adopted a19 via the SAME
+    # GeometryAdapter projection as the certified-set build path
+    # (clip(B @ a19, 5e-6, 2e-3)), cross-checked against PCF-1's stored
+    # a44_cm2 (fail-fast on mismatch). The stale dA9 geo-lib a44_lib copy
+    # is no longer sourced (DR Amendment 1, dual-carrier root cause).
+    # ------------------------------------------------------------------
+    from dss_kan.model import GeometryAdapter
+
+    B44 = GeometryAdapter().B.detach().cpu().numpy().astype(np.float64)
+    nucleus_a44: dict = {}
+    carrier_check: dict = {}
+    for v in VOWELS:
+        g = raw["components"][v]["geometry"]
+        a19 = np.asarray(g["a19_cm2"], dtype=np.float64)
+        a44_proj = np.clip(B44 @ a19, 5.0e-6, 2.0e-3)
+        a44_stored = np.asarray(g["a44_cm2"], dtype=np.float64)
+        carrier_check[v] = float(np.abs(a44_proj - a44_stored).max())
+        if not (carrier_check[v] <= 1e-12):
+            raise SystemExit(
+                f"Amendment-1 carrier check FAILED for '{v}': "
+                f"clip(B @ a19, 5e-6, 2e-3) differs from stored PCF-1 "
+                f"a44_cm2 by {carrier_check[v]} (fail-fast, dual-carrier "
+                f"guard)")
+        nucleus_a44[v] = tuple(float(x) for x in a44_stored)
 
     ep09 = json.load(open(EP09_OUT, encoding="utf-8"))
     ep09_cv = {(r["vowel"], r["f0_hz"]): r for r in ep09["suite"]
@@ -173,10 +211,9 @@ def main() -> int:
         geom_reg = tuple(float(x) for x in comp["geometry"]["a44_cm2"])
         fm = comp["acoustic_signature"]["formants_meas_hz"]
         formants = (float(fm["F1"]), float(fm["F2"]), float(fm["F3"]))
-        # syllable-build nucleus geometry (the a44 the renderer actually holds)
-        geom_syl = tuple(float(x) for x in
-                         np.clip(np.asarray(a44_lib[v], dtype=np.float64),
-                                 AREA_FLOOR_CM2, None))
+        # syllable-build nucleus geometry (Amendment 1: the adopted PCF-1
+        # a44 the renderer holds — unified carrier, not the geo-lib copy)
+        geom_syl = nucleus_a44[v]
         meas_syl = model._solver.formants(geom_syl)
         syl_nucleus[v] = meas_syl
 
@@ -294,7 +331,7 @@ def main() -> int:
     for v in VOWELS:
         for reg_name, f0 in REGS:
             traj = build_cv_trajectory(
-                spec_b, a44_lib[v], f0=f0,
+                spec_b, list(nucleus_a44[v]), f0=f0,
                 clo_ms=SPEC_MS["closure"], rel_ms=SPEC_MS["release"],
                 vot_ms=SPEC_MS["vot"], vow_ms=SPEC_MS["vowel"])
             y, buf, rstate = render_traj(traj, f0_regime=reg_name)
@@ -411,9 +448,7 @@ def main() -> int:
     c5_rows = []
     c5_ok = True
     for v in VOWELS:
-        geom_syl = [float(x) for x in
-                    np.clip(np.asarray(a44_lib[v], dtype=np.float64),
-                            AREA_FLOOR_CM2, None)]
+        geom_syl = list(nucleus_a44[v])
         geom_reg = [float(x) for x in raw["components"][v]["geometry"]["a44_cm2"]]
         h_wg = np.abs(waveguide_H(geom_syl, freqs))
         h_ref = np.abs(kl_statespace_H(geom_reg, freqs))
@@ -423,10 +458,12 @@ def main() -> int:
         c5_ok = c5_ok and ok
         c5_rows.append({
             "vowel": v,
-            "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44) "
-                    "vs H_kl_ss (KL-family H_ref_KL recomputed from registered "
-                    "PCF-1 a44 — reference_acoustic_href.json stores hashes "
-                    "only; arrays recomputable per EP-06-G02 convention)",
+            "pair": "H_wg (live TractWaveguide, syllable-context nucleus a44 "
+                    "= adopted PCF-1 a44) vs H_kl_ss (KL-family H_ref_KL "
+                    "recomputed from the SAME adopted PCF-1 a44 — "
+                    "reference_acoustic_href.json stores hashes "
+                    "only; arrays recomputable per EP-06-G02 convention; "
+                    "same-carrier since Amendment 1)",
             "raw_shape_lsd_db": cmp["raw_shape_lsd_db"],
             "multi_band_shape_db": cmp["multi_band_shape_db"],
             "lsd_ok": ok,
@@ -443,9 +480,7 @@ def main() -> int:
         comp = raw["components"][v]
         fm = comp["acoustic_signature"]["formants_meas_hz"]
         formants = (float(fm["F1"]), float(fm["F2"]), float(fm["F3"]))
-        geom_syl = tuple(float(x) for x in
-                         np.clip(np.asarray(a44_lib[v], dtype=np.float64),
-                                 AREA_FLOOR_CM2, None))
+        geom_syl = nucleus_a44[v]
         tr = model.plan_cv(v, geom_syl, formants, f0_hz=120.0,
                            consonant=CONSONANT, transition_ms=60.0)
         geoms = [tuple(g) for g in tr.geometry] + [geom_syl]
@@ -574,8 +609,9 @@ def main() -> int:
             "reference_pair": "H_wg (live TractWaveguide impulse on the "
                               "syllable-context nucleus geometry) vs H_kl_ss "
                               "(KL-family H_ref_KL recomputed from the "
-                              "registered PCF-1 geometry) — the EP-07 "
-                              "same-family definition",
+                              "adopted PCF-1 geometry) — the EP-07 "
+                              "same-family definition; SAME-CARRIER since "
+                              "Amendment 1 (both sides = adopted PCF-1 a44)",
             "rows": c5_rows,
         },
         "C6_transitions": {
@@ -626,6 +662,18 @@ def main() -> int:
             },
         },
         "pcf1_sha16": pcf1_sha,
+        "nucleus_carrier": {
+            "amendment": "Amendment 1 (DR docs/design/"
+                         "DSS_Normative_Closed_Loop_Certification_DR_2026-"
+                         "10-05.md) — unified carrier: syllable render path "
+                         "sources nucleus a44 from PCF-1 (the registry); "
+                         "stale dA9 geo-lib a44_lib copy eliminated; "
+                         "geo-lib npz untouched (measured archive)",
+            "source": "PCF-1 components[v].geometry.a19_cm2 -> clip(B @ a19, "
+                      "5e-6, 2e-3) via GeometryAdapter (certified-set build "
+                      "path), cross-checked against stored a44_cm2",
+            "projection_vs_stored_max_abs_diff": carrier_check,
+        },
         "runtime_s": round(runtime_s, 2),
         "solver": {
             "unique_frames_evaluated": model._solver.n_frames_evaluated,

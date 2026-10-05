@@ -42,7 +42,11 @@ RC = os.path.join(BASE, "runtime_contract.py")
 # pcf1_canonical_phonemes.json (commit a85fc67) — same constant as
 # verify_ep08_source.PCF1_SHA16_FREEZE. Re-hashing the same live file
 # was vacuous.
-PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+# Stage-2 ADOPTION (DR docs/design/DSS_Normative_Closed_Loop_Certification_
+# DR_2026-10-05.md, 2026-10-05): geometry carrier updated to the
+# CertifiedRealizationSet selected members; prior freeze anchor was
+# "24ed41de6c78323a" (commit a85fc67 era) — kept here for traceability.
+PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
 
 # Freeze anchor (audit R8, 2026-10-05): sha256_16 over the canonical JSON of
 # the contract's semantic core {schema, invariants, read_set, execute_set,
@@ -360,7 +364,7 @@ def main() -> int:
         "EP-12-3 FORBIDDEN enforced (no identity_factory/geometry_inversion/reference_acoustic imports or calls in runtime)": g_scan,
         "EP-12-4 runtime modules free of identity writes (AST scan, no comment whitelist)": g_scan,
         "EP-12-5 I1/I2 structural (AcousticStateRef F0-free; RealizationState F0-bearing) + I3/I4 declared": g_inv,
-        "EP-12-G01 PCF-1 unchanged (pinned sha256_16, commit a85fc67)": g_pcf1,
+        "EP-12-G01 PCF-1 pinned sha256_16 (Stage-2 adopted carrier, NCLS DR 2026-10-05; prior a85fc67)": g_pcf1,
         "EP-12-G03 runtime contract core frozen (pinned sha256_16)": g_core,
     }
     all_pass = all(gates.values())

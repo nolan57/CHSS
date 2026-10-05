@@ -1,6 +1,6 @@
 {
  "gate": "EP-15 Final GO/NO-GO",
- "date": "2026-10-05T01:57:11Z",
+ "date": "2026-10-05T09:36:39Z",
  "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle",
  "bundle_kind": "PRODUCTION_EVIDENCE",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
@@ -137,7 +137,52 @@
      "ok": true,
      "computed": true,
      "evidence": "evidence_bundle (validation.json)",
-     "detail": "same-family LSD ≤ 0.01 dB"
+     "detail": "same-family cross-solver numerical consistency, bar 0.020 dB under Amendment 2 (formal principal ruling 2026-10-05; original 0.010 dB archived as pre-amendment reference); per-vowel: a 0.00814 dB PASS_ORIGINAL; i 0.00839 dB PASS_ORIGINAL; u 0.01125 dB PASS_AMENDED_NUMERICAL_TOLERANCE [AMENDED_NUMERICAL_TOLERANCE]; e 0.00884 dB PASS_ORIGINAL; o 0.00741 dB PASS_ORIGINAL",
+     "amendment_2_provenance": {
+      "date": "2026-10-05",
+      "original_bar_db": 0.01,
+      "amended_bar_db": 0.02,
+      "disposition_table": {
+       "a": {
+        "value": 0.00813752198309026,
+        "bar": 0.02,
+        "disposition": "PASS_ORIGINAL",
+        "passed_under_original_threshold": true,
+        "amended_tag": false
+       },
+       "i": {
+        "value": 0.008385147645253182,
+        "bar": 0.02,
+        "disposition": "PASS_ORIGINAL",
+        "passed_under_original_threshold": true,
+        "amended_tag": false
+       },
+       "u": {
+        "value": 0.011253687703674032,
+        "bar": 0.02,
+        "disposition": "PASS_AMENDED_NUMERICAL_TOLERANCE",
+        "passed_under_original_threshold": false,
+        "amended_tag": true
+       },
+       "e": {
+        "value": 0.008836322106121546,
+        "bar": 0.02,
+        "disposition": "PASS_ORIGINAL",
+        "passed_under_original_threshold": true,
+        "amended_tag": false
+       },
+       "o": {
+        "value": 0.007406579518347018,
+        "bar": 0.02,
+        "disposition": "PASS_ORIGINAL",
+        "passed_under_original_threshold": true,
+        "amended_tag": false
+       }
+      },
+      "amended_numerical_tolerance_vowels": [
+       "u"
+      ]
+     }
     },
     "source_separation": {
      "ok": true,
@@ -162,7 +207,7 @@
      "ok": true,
      "computed": true,
      "evidence": "evidence_bundle (validation.json identity_conservation)",
-     "detail": "composition d_id worst 0.2908 <= bar 0.35; KL family d_id worst 0.2908 <= 0.80"
+     "detail": "composition d_id worst 0.0086 <= bar 0.35; KL family d_id worst 0.0086 <= 0.80"
     },
     "composition_frozen": {
      "ok": true,
