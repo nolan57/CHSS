@@ -1,0 +1,875 @@
+{
+ "gate": "real CV-syllable expanded package — matrix-firing run (DR §3 matrix computed on the real-cut group; renders reported separately)",
+ "status": "SCORED",
+ "execution_validity": {
+  "answered": 50,
+  "total": 50,
+  "PASS": true
+ },
+ "provenance": {
+  "listener": "001",
+  "ts": "2026-10-05T04:45:01.244Z",
+  "human_provenance": "ATTESTED",
+  "keys_separated_from_sheet": true,
+  "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+  "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+  "claim_bound": "single_listener_directional (DR §5); this is the matrix-firing run: real-cut n=20 per register + @385 control"
+ },
+ "summary": {
+  "real_cut_120": {
+   "n": 20,
+   "correct": 6,
+   "rate": 0.3,
+   "chance": 0.2,
+   "given_distribution": {
+    "a": 9,
+    "e": 7,
+    "o": 2,
+    "u": 2
+   },
+   "e_attraction_signature": {
+    "modal_given": "a",
+    "modal_share": 0.45,
+    "e_is_modal": false
+   },
+   "per_vowel": {
+    "e": [
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": true
+     }
+    ],
+    "o": [
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "o",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "o",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "a",
+      "correct": false
+     }
+    ],
+    "i": [
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": false
+     }
+    ],
+    "a": [
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": true
+     }
+    ]
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5
+    },
+    "e": {
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5
+    },
+    "i": {
+     "n": 4,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "o": {
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25
+    },
+    "u": {
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rsx_stim_13",
+     "group": "real_cut_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_17",
+     "group": "real_cut_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_16",
+     "group": "real_cut_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_11",
+     "group": "real_cut_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "o",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_19",
+     "group": "real_cut_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "o",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_06",
+     "group": "real_cut_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_10",
+     "group": "real_cut_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_20",
+     "group": "real_cut_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_12",
+     "group": "real_cut_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_07",
+     "group": "real_cut_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_05",
+     "group": "real_cut_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_08",
+     "group": "real_cut_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_15",
+     "group": "real_cut_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_02",
+     "group": "real_cut_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_09",
+     "group": "real_cut_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_14",
+     "group": "real_cut_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_01",
+     "group": "real_cut_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_03",
+     "group": "real_cut_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_04",
+     "group": "real_cut_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_18",
+     "group": "real_cut_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    }
+   ]
+  },
+  "real_cut_385": {
+   "n": 20,
+   "correct": 11,
+   "rate": 0.55,
+   "chance": 0.2,
+   "given_distribution": {
+    "i": 3,
+    "a": 5,
+    "u": 5,
+    "e": 7
+   },
+   "e_attraction_signature": {
+    "modal_given": "e",
+    "modal_share": 0.35,
+    "e_is_modal": true
+   },
+   "per_vowel": {
+    "i": [
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "i",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": false
+     }
+    ],
+    "e": [
+     {
+      "given": "a",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": true
+     },
+     {
+      "given": "a",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     },
+     {
+      "given": "u",
+      "correct": true
+     }
+    ],
+    "o": [
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "u",
+      "correct": false
+     },
+     {
+      "given": "a",
+      "correct": false
+     }
+    ],
+    "a": [
+     {
+      "given": "a",
+      "correct": true
+     },
+     {
+      "given": "a",
+      "correct": true
+     },
+     {
+      "given": "e",
+      "correct": false
+     },
+     {
+      "given": "e",
+      "correct": false
+     }
+    ]
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5
+    },
+    "e": {
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5
+    },
+    "i": {
+     "n": 4,
+     "correct": 3,
+     "rate": 0.75
+    },
+    "o": {
+     "n": 4,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "u": {
+     "n": 4,
+     "correct": 4,
+     "rate": 1.0
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rsx_stim_30",
+     "group": "real_cut_385",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_41",
+     "group": "real_cut_385",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_37",
+     "group": "real_cut_385",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_45",
+     "group": "real_cut_385",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_28",
+     "group": "real_cut_385",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_27",
+     "group": "real_cut_385",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "a",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_38",
+     "group": "real_cut_385",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_36",
+     "group": "real_cut_385",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_35",
+     "group": "real_cut_385",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_33",
+     "group": "real_cut_385",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_39",
+     "group": "real_cut_385",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "e",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_26",
+     "group": "real_cut_385",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_29",
+     "group": "real_cut_385",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_40",
+     "group": "real_cut_385",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_42",
+     "group": "real_cut_385",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "e",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_34",
+     "group": "real_cut_385",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_43",
+     "group": "real_cut_385",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_44",
+     "group": "real_cut_385",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "a",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_31",
+     "group": "real_cut_385",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "i",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_32",
+     "group": "real_cut_385",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "e",
+     "correct": false
+    }
+   ]
+  },
+  "render_120": {
+   "n": 5,
+   "correct": 1,
+   "rate": 0.2,
+   "chance": 0.2,
+   "given_distribution": {
+    "u": 5
+   },
+   "e_attraction_signature": {
+    "modal_given": "u",
+    "modal_share": 1.0,
+    "e_is_modal": false
+   },
+   "per_vowel": {
+    "a": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "e": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "o": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "i": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "u",
+      "correct": true
+     }
+    ]
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "e": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "i": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "o": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "u": {
+     "n": 1,
+     "correct": 1,
+     "rate": 1.0
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rsx_stim_21",
+     "group": "render_120",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_24",
+     "group": "render_120",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_25",
+     "group": "render_120",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_22",
+     "group": "render_120",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_23",
+     "group": "render_120",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    }
+   ]
+  },
+  "render_385": {
+   "n": 5,
+   "correct": 1,
+   "rate": 0.2,
+   "chance": 0.2,
+   "given_distribution": {
+    "u": 5
+   },
+   "e_attraction_signature": {
+    "modal_given": "u",
+    "modal_share": 1.0,
+    "e_is_modal": false
+   },
+   "per_vowel": {
+    "i": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "a": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "u": [
+     {
+      "given": "u",
+      "correct": true
+     }
+    ],
+    "e": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ],
+    "o": [
+     {
+      "given": "u",
+      "correct": false
+     }
+    ]
+   },
+   "per_vowel_recovery": {
+    "a": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "e": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "i": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "o": {
+     "n": 1,
+     "correct": 0,
+     "rate": 0.0
+    },
+    "u": {
+     "n": 1,
+     "correct": 1,
+     "rate": 1.0
+    }
+   },
+   "per_trial": [
+    {
+     "trial_id": "rsx_stim_47",
+     "group": "render_385",
+     "phoneme": "i",
+     "expected": "i",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_46",
+     "group": "render_385",
+     "phoneme": "a",
+     "expected": "a",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_48",
+     "group": "render_385",
+     "phoneme": "u",
+     "expected": "u",
+     "given": "u",
+     "correct": true
+    },
+    {
+     "trial_id": "rsx_stim_49",
+     "group": "render_385",
+     "phoneme": "e",
+     "expected": "e",
+     "given": "u",
+     "correct": false
+    },
+    {
+     "trial_id": "rsx_stim_50",
+     "group": "render_385",
+     "phoneme": "o",
+     "expected": "o",
+     "given": "u",
+     "correct": false
+    }
+   ]
+  }
+ },
+ "pre_registered_matrix": {
+  "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+  "reading_group": "real_cut (floor instrument); renders separate",
+  "real_cut_n_per_register": {
+   "120": 20,
+   "385": 20
+  },
+  "real_cut_rate_per_register": {
+   "120": 0.3,
+   "385": 0.55
+  },
+  "bar": 0.8,
+  "chance": 0.2,
+  "verdict": "CHAIN_ISSUE_REGISTER_INDEPENDENT",
+  "basis": {
+   "rule": "syl@385 < 0.8 on the real-cut group: diagnose the chain before interpreting the @120 column (DR row 3; row-3 precedence over the row-4 band)"
+  },
+  "render_rates_separate": {
+   "render_120": 0.2,
+   "render_385": 0.2
+  },
+  "row4_note": "DR row 4 band (either register 0.6-0.8 -> directional/no verdict) applied to the @120 column; @385 deficiency takes row-3 precedence"
+ },
+ "computed_observations": [
+  "per-vowel recovery reported for every group (e/o watch item, DR §3)",
+  "e-attraction signature checked per group (modal response 'e' flagged, per the registered REGISTER_LEVEL_E_ATTRACTION watch item)",
+  "render_120/385 are the SAME 字辨 files as the 2e7b1cd 字辨 sheet — the render columns replicate the 字辨 context effect under a mixed-anchor sheet at n=5/register (renders NOT duplicated within a register)"
+ ],
+ "verdict_note": "verdict computed by this scorer; any citation additionally requires ATTESTED provenance and execution validity PASS"
+}
