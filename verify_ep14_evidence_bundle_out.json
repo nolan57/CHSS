@@ -1,10 +1,10 @@
 {
  "gate": "EP-14 Evidence Bundle Contract",
- "date": "2026-10-04T23:47:42Z",
+ "date": "2026-10-05T01:56:43Z",
  "schema_version": 1,
- "bundle_version": "1.0",
+ "bundle_version": "1.1.0",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
- "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle_demo",
+ "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle",
  "bundle_loaded": true,
  "required_files": [
   "manifest.json",
@@ -18,15 +18,16 @@
   "hashes.json"
  ],
  "validation_errors": [],
+ "bundle_kind": "PRODUCTION_EVIDENCE",
  "demo_bundle": {
-  "demo": true,
-  "provenance": "SCHEMA_DEMO_NOT_MEASUREMENT"
+  "demo": false,
+  "provenance": "PRODUCTION_EVIDENCE_COMMITTED_ARTIFACTS"
  },
  "overall_PASS": true,
  "status": "EP-14 COMPLETED",
  "bundle_details": {
   "manifest": {
-   "bundle_id": "dss-ep14-demo-20261004",
+   "bundle_id": "dss-ep14-production-evidence-20261005",
    "schema_version": 1,
    "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
    "component_ids": [
@@ -44,33 +45,55 @@
     "o"
    ],
    "corpus_ids": [
-    "opencpop",
-    "opensinger",
-    "avid"
+    "opencpop"
    ],
-   "declared_files": []
+   "declared_files": [
+    "identity.json",
+    "geometry.json",
+    "acoustic_reference.json",
+    "measurement_provenance.json",
+    "inversion_provenance.json",
+    "solver_provenance.json",
+    "validation.json"
+   ]
   },
   "identity": {
    "schema_version": 1,
    "phonemes": [
-    "a"
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
    ],
-   "has_identity_metric": false,
+   "has_identity_metric": true,
    "canonical_spectral_env_sha16": {
-    "a": "c3970a739a24becb"
+    "a": "8de31a49d0199857",
+    "i": "451e05f0aa22e536",
+    "u": "7e20b56d7d5430ba",
+    "e": "51fb944926e41b13",
+    "o": "04d0e0d8d1afbfc5"
    }
   },
   "geometry": {
    "schema_version": 1,
    "phonemes": [
-    "a"
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
    ],
    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg"
   },
   "acoustic_reference": {
    "schema_version": 1,
    "references": [
-    "a"
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
    ]
   },
   "measurement_provenance": {
@@ -80,42 +103,64 @@
    ]
   },
   "inversion_provenance": {
-   "count": 1,
+   "count": 5,
    "phonemes": [
-    "a"
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
    ]
   },
   "solver_provenance": {
    "count": 2,
    "solvers": [
-    "FD",
+    "Webster",
     "KL"
    ],
    "validation_results": {
-    "FD": {
-     "FD_vs_KL_LSD": 0.008021216028384038,
-     "FD_vs_KL_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
-     "FD_vs_KL_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
-     "FD_vs_Webster_LSD": 16.793296194808022,
-     "FD_vs_Webster_LSD_bridge_residual": 11.049543056745726,
-     "FD_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
-     "FD_vs_Webster_source": "reference_acoustic_out.json (EP-06, vowel a, cross_check.envelope_lsd_db)"
+    "Webster": {
+     "role": "primary H_ref (cross-family diagnostic per dual_policy)",
+     "cross_family_envelope_lsd_db": {
+      "a": 16.793296194808022,
+      "i": 17.259738108533025,
+      "u": 17.153283777046685,
+      "e": 17.065296541908364,
+      "o": 16.89159491186674
+     },
+     "classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+     "deterministic_rebuild_identical": {
+      "a": true,
+      "i": true,
+      "u": true,
+      "e": true,
+      "o": true
+     },
+     "source": "reference_acoustic_out.json (EP-06 cross_check + rebuild)"
     },
     "KL": {
-     "KL_vs_FD_LSD": 0.008021216028384038,
-     "KL_vs_FD_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
-     "KL_vs_FD_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
-     "KL_vs_Webster_LSD": 16.79397921503274,
-     "KL_vs_Webster_LSD_bridge_residual": 11.04892610037123,
-     "KL_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
-     "KL_vs_Webster_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_webster)"
+     "role": "certification reference for KLRenderer (H_wg ≈ H_kl_ss dual)",
+     "same_family_H_wg_vs_H_kl_ss_shape_lsd_db": {
+      "a": 0.008021216028384038,
+      "i": 0.008619846564279452,
+      "u": 0.00930579118373449,
+      "e": 0.008395041384314045,
+      "o": 0.009099488841183919
+     },
+     "same_family_bar_lsd_db_ep07": 2.0,
+     "ep15_renderer_tolerance_lsd_db": 0.01,
+     "source": "kl_identity_preservation_out.json (EP-07-rev2 per_vowel H_wg_vs_H_kl_ss)"
     }
    }
   },
   "validation": {
-   "count": 1,
+   "count": 5,
    "phonemes": [
-    "a"
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
    ],
    "ep_gates_sample": {
     "EP-G01_positivity": true,
@@ -125,24 +170,24 @@
     "EP-G05_F1F2F3": true,
     "EP-G06_BW_Q": true,
     "EP-G07_Hf": true,
-    "EP-G08_FD_WG_agreement": true,
     "EP-G09_cross_vowel": true,
-    "EP-G10_reproducibility": true
+    "EP-G10_reproducibility": true,
+    "EP-G08_FD_WG_agreement": true
    }
   },
   "hashes": {
    "schema_version": 1,
    "file_count": 8,
-   "bundle_sha256": "6f226ddc8db7fd8c..."
+   "bundle_sha256": "f80d3fd3e29afc2a..."
   }
  },
  "traceability_chain": {
   "component_id": "a",
   "corpus": "opencpop",
-  "measurement_tool": "LPC-parselmouth-v4",
-  "inversion_solver": "GeometryInversionEngine.v1",
-  "geometry_candidate": "a_cand_001",
-  "acoustic_solver": "FD",
+  "measurement_tool": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+  "inversion_solver": "GeometryInversionEngine v1",
+  "geometry_candidate": null,
+  "acoustic_solver": "Webster",
   "renderer": "kl44",
   "validation_result": {
    "EP-G01_positivity": true,
@@ -152,9 +197,9 @@
    "EP-G05_F1F2F3": true,
    "EP-G06_BW_Q": true,
    "EP-G07_Hf": true,
-   "EP-G08_FD_WG_agreement": true,
    "EP-G09_cross_vowel": true,
-   "EP-G10_reproducibility": true
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
   }
  }
 }

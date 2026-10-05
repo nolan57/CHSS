@@ -35,16 +35,26 @@ import hashlib
 import json
 import os
 import sys
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Dict, Mapping, Optional, Sequence, Tuple
 
 # ---------------------------------------------------------------------------
 # Contract version
 # ---------------------------------------------------------------------------
 EVIDENCE_BUNDLE_SCHEMA = 1
-EVIDENCE_BUNDLE_VERSION = "1.0"
+# 1.1: identity_metric block registered in IdentityBundle (DR
+# docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md) + real
+# PRODUCTION_EVIDENCE bundle support. Schema int stays 1: all changes are
+# additive fields with defaults, so existing (demo) bundles still validate.
+EVIDENCE_BUNDLE_VERSION = "1.1.0"
 FOUNDATION_FREEZE = "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03"
+
+# Bundle kinds (manifest.kind). SCHEMA_DEMO = structure example, NOT
+# measurement evidence; PRODUCTION_EVIDENCE = assembled from committed
+# measurement artifacts with full source provenance.
+KIND_SCHEMA_DEMO = "SCHEMA_DEMO"
+KIND_PRODUCTION_EVIDENCE = "PRODUCTION_EVIDENCE"
 
 # ---------------------------------------------------------------------------
 # 1. MANIFEST
@@ -65,26 +75,37 @@ class Manifest:
     # Honesty markers: demo bundles are schema examples, NOT measurement evidence.
     demo: bool = False
     provenance: str = ""  # e.g. "SCHEMA_DEMO_NOT_MEASUREMENT"
+    # Bundle kind (1.1): "SCHEMA_DEMO" | "PRODUCTION_EVIDENCE" — see KIND_*.
+    kind: str = KIND_SCHEMA_DEMO
+    # 1.1: source-file provenance for PRODUCTION_EVIDENCE bundles:
+    # source filename -> sha256_16 of the committed bytes consumed by the builder.
+    source_provenance: Mapping[str, str] = field(default_factory=dict)
 
 # ---------------------------------------------------------------------------
 # 2. IDENTITY
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class MeasuredAcousticIdentity:
-    """Single-window measurement (from EP-03)."""
+    """Single-window measurement (from EP-03).
+
+    1.1: f0_hz / bw1..3 / q1..3 are Optional — the real committed identity
+    packages (identity_factory_out.json) carry no numeric f0 (only an f0
+    context string) and record BW/Q as DIAGNOSTIC_ONLY, not part of the
+    identity package. Absent values are None, never fabricated.
+    """
     phoneme_id: str
     window_id: str
-    f0_hz: float
     f1_hz: float
     f2_hz: float
     f3_hz: float
-    bw1_hz: float
-    bw2_hz: float
-    bw3_hz: float
-    q1: float
-    q2: float
-    q3: float
-    spectral_env_sha16: str
+    f0_hz: Optional[float] = None
+    bw1_hz: Optional[float] = None
+    bw2_hz: Optional[float] = None
+    bw3_hz: Optional[float] = None
+    q1: Optional[float] = None
+    q2: Optional[float] = None
+    q3: Optional[float] = None
+    spectral_env_sha16: str = ""
     uncertainty: Mapping[str, float] = field(default_factory=dict)
     observation_context: Mapping[str, Any] = field(default_factory=dict)
 
@@ -106,7 +127,14 @@ class IdentityBundle:
     """All phonemes in this release."""
     schema_version: int = EVIDENCE_BUNDLE_SCHEMA
     phonemes: Mapping[str, PhonemeIdentitySet] = field(default_factory=dict)
-    identity_metric: Mapping[str, Any] = field(default_factory=dict)  # d_id config
+    # 1.1: registered d_id metric block (DR
+    # docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md §4):
+    # {name, version, definition_dr, input_domain, normalization_scales_hz,
+    #  weights, formula, aggregation, range, registered_reference_bars,
+    #  per_phoneme (finite d_id values + exact comparison statement),
+    #  pairwise_matrix (phoneme x phoneme, square, finite), computed_from,
+    #  status}. Populated by create_bundle_from_artifacts; demo leaves empty.
+    identity_metric: Mapping[str, Any] = field(default_factory=dict)
 
 # ---------------------------------------------------------------------------
 # 3. GEOMETRY
@@ -120,7 +148,9 @@ class GeometryCandidate:
     objectives: Mapping[str, float]  # formants, smoothness, CSA, F3, passivity, tube_validity
     constraints: Mapping[str, bool]
     q_g: float
-    solver_status: str
+    # Real bundles carry the solver dict (method/nit/seed from
+    # geometry_inversion_sets.json); the demo carries a status string.
+    solver_status: Any
     provenance: Mapping[str, Any] = field(default_factory=dict)
 
 @dataclass(frozen=True)
@@ -143,23 +173,31 @@ class GeometryBundle:
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class AcousticReference:
-    """H_ref(f) from forward solver (EP-06)."""
+    """H_ref(f) from forward solver (EP-06).
+
+    1.1: freq_hz / H_real / H_imag / bw1..3 are Optional — the committed real
+    H_ref evidence (reference_acoustic_href.json) records solver/mesh/
+    tolerance, formant peaks and envelope sha16s but not the full curves
+    (git size policy; curves are recomputable deterministically, EP06-G02).
+    Real bundles carry that committed-envelope representation in `provenance`.
+    """
     phoneme_id: str
     geometry_candidate_id: str
     solver: str  # "FD" | "Webster" | "KL"
-    freq_hz: Sequence[float]
-    H_real: Sequence[float]
-    H_imag: Sequence[float]
     f1_hz: float
     f2_hz: float
     f3_hz: float
-    bw1_hz: float
-    bw2_hz: float
-    bw3_hz: float
-    solver_version: str
+    freq_hz: Optional[Sequence[float]] = None
+    H_real: Optional[Sequence[float]] = None
+    H_imag: Optional[Sequence[float]] = None
+    bw1_hz: Optional[float] = None
+    bw2_hz: Optional[float] = None
+    bw3_hz: Optional[float] = None
+    solver_version: str = ""
     mesh_params: Mapping[str, Any] = field(default_factory=dict)
     numerical_tolerance: Mapping[str, float] = field(default_factory=dict)
     reference_sha16: str = ""
+    provenance: Mapping[str, Any] = field(default_factory=dict)
 
 @dataclass(frozen=True)
 class AcousticReferenceBundle:
@@ -226,6 +264,9 @@ class ValidationResult:
     identity_conservation: Mapping[str, Any] = field(default_factory=dict)  # d_id through chain
     renderer_preservation: Mapping[str, Any] = field(default_factory=dict)  # H_render vs H_ref
     perceptual: Mapping[str, Any] = field(default_factory=dict)  # G1-C / G1-R / G1-P
+    # 1.1: source pointers for real bundles (which committed evidence JSON each
+    # block was read from). Demo bundles leave it empty.
+    provenance: Mapping[str, Any] = field(default_factory=dict)
     date_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     schema_version: int = EVIDENCE_BUNDLE_SCHEMA
 
@@ -503,6 +544,598 @@ def _sha16_obj(obj: Any) -> str:
     import-standalone)."""
     raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _sha16_file(path: str) -> str:
+    """sha256_16 of the raw bytes of a committed file (fail-closed)."""
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:16]
+
+
+def _load_json(path: str) -> Any:
+    """Load a committed evidence JSON; raises on missing/unparseable — the
+    real-bundle builder is fail-closed by design (never fabricate)."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# Source files consumed by create_bundle_from_artifacts (all committed).
+REAL_BUNDLE_SOURCES = (
+    "identity_factory_out.json",
+    "identity_set_out.json",
+    "pcf2_candidate_phonemes.json",
+    "pcf1_canonical_phonemes.json",
+    "geometry_inversion_out.json",
+    "geometry_inversion_sets.json",
+    "reference_acoustic_href.json",
+    "reference_acoustic_out.json",
+    "kl_identity_preservation_out.json",
+    "ep10_perceptual_layer_out.json",
+    "ep11_identity_conservation_out.json",
+)
+
+# Geometry gate key -> canonical EP-15/EP-G key. Real committed keys come from
+# geometry_inversion_out.json per_vowel[v].validation.gates; EP-G08 (FD/WG
+# same-family agreement) has no geometry-gate equivalent and is sourced from
+# the committed EP-07-rev2 gate EP-07-2 (H_wg vs H_kl_ss).
+_GEOMETRY_GATE_KEY_MAP = {
+    "EP-G01 positivity": "EP-G01_positivity",
+    "EP-G02 smoothness": "EP-G02_smoothness",
+    "EP-G03 passivity": "EP-G03_passivity",
+    "EP-G04 tube validity": "EP-G04_tube_validity",
+    "EP-G05 F1/F2/F3 objective present": "EP-G05_F1F2F3",
+    "EP-G06 BW/Q NOT in production objective": "EP-G06_BW_Q",
+    "EP-G07 H(f) produced": "EP-G07_Hf",
+    "EP-G09 cross-vowel collateral (suite)": "EP-G09_cross_vowel",
+    "EP-G10 reproducibility (suite)": "EP-G10_reproducibility",
+}
+_EP07_GATE_FD_WG = "EP-07-2 same-family H_wg ≈ H_kl_ss"
+
+
+def compute_identity_metric(factory: dict, identity_set_out: dict,
+                            sources_sha: Mapping[str, str]) -> dict:
+    """Compute the registered identity_metric block (DR §4) from committed
+    identity evidence, using identity_factory.identity_set.d_id itself.
+
+    per_phoneme[p] = d_id(registered canonical anchor_p, window_aggregate_p)
+      — anchor_p: PCF-1 / geo-lib formants_meas triple
+        (identity_factory_out.json per_package[p].measured.{f1,f2,f3});
+      — window_aggregate_p: IdentityFactory deterministic window aggregate
+        triple (per_package[p].window_aggregate_hz) over n_windows corpus
+        windows. chosen_K = 1 for all phonemes, so there is no cluster
+        centroid to compare against.
+    pairwise_matrix[p][q] = d_id(anchor_p, anchor_q) — informational only;
+      NO separation bar is registered (DR §7).
+    """
+    import numpy as np
+
+    # Packaging script import (NOT a runtime module; outside the EP-12 scan).
+    from identity_factory.identity_set import d_id  # noqa: E402
+
+    scales = (200.0, 300.0, 400.0)
+    packages = factory["per_package"]
+    per_phoneme: Dict[str, Any] = {}
+    anchors: Dict[str, Tuple[float, float, float]] = {}
+    for pid, pkg in packages.items():
+        m = pkg["measured"]
+        anchor = (float(m["f1"]), float(m["f2"]), float(m["f3"]))
+        agg = pkg["window_aggregate_hz"]
+        agg_t = (float(agg["F1"]), float(agg["F2"]), float(agg["F3"]))
+        anchors[pid] = anchor
+        val = d_id(anchor, agg_t, scales)
+        per_phoneme[pid] = {
+            "d_id_canonical_vs_window_aggregate": float(val),
+            "compares": (
+                "registered canonical anchor (PCF-1/geo-lib formants_meas) vs "
+                "IdentityFactory deterministic window aggregate over n_windows "
+                "corpus windows (chosen_K=1; no cluster centroid exists)"
+            ),
+            "anchor_F1F2F3_hz": list(anchor),
+            "window_aggregate_hz": list(agg_t),
+            "n_windows": int(pkg["n_windows"]),
+            "package_sha16": pkg["package_sha16"],
+        }
+
+    pairwise = {
+        p: {q: float(d_id(anchors[p], anchors[q], scales)) for q in anchors}
+        for p in anchors
+    }
+
+    metric = {
+        "name": "d_id",
+        "version": "d_id-v1-registered-2026-10-05",
+        "definition_dr": "docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md",
+        "input_domain": "formant triple (F1, F2, F3) in Hz (finite; F1, F2 > 0 for the spacing term)",
+        "normalization_scales_hz": list(scales),
+        "weights": {"w_p": 0.7, "w_s": 0.3},
+        "formula": (
+            "d_id = w_p * mean_i(|F_ai - F_bi| / s_i) "
+            "+ w_s * mean_j(|(F_a(j+1)/max(F_aj,1)) - (F_b(j+1)/max(F_bj,1))| / s_j), "
+            "i=1..3, j=1..2; s=(200,300,400) Hz; w_p=0.7, w_s=0.3"
+        ),
+        "aggregation": (
+            "weighted mean-absolute normalized position distance (0.7) + "
+            "formant-ratio spacing distance (0.3); NOT L2/Euclidean"
+        ),
+        "range": "[0, inf)",
+        "registered_reference_bars": {
+            "observation_max": 0.8,
+            "composition_max": 0.35,
+            "role": "referenced from EP-11; not defined or moved here",
+        },
+        "per_phoneme": per_phoneme,
+        "pairwise_matrix": pairwise,
+        "pairwise_note": (
+            "d_id between phonemes' registered anchors (PCF-1 formants_meas "
+            "triples). Informational — no separation bar is registered (DR §7)."
+        ),
+        "chosen_k_from_identity_set_evidence": {
+            pid: int(identity_set_out.get("k_summary", {}).get(pid, {}).get("chosen_K", 1))
+            for pid in per_phoneme
+        },
+        "computed_from": {
+            **{fname: sources_sha[fname] for fname in sources_sha},
+            "metric_implementation": "identity_factory/identity_set.py:d_id",
+            "computed_by": "build_evidence_bundle.py",
+        },
+        "status": "REGISTERED_2026-10-05",
+    }
+
+    # Fail-closed: the registration requires all values finite.
+    for pid, entry in per_phoneme.items():
+        v = entry["d_id_canonical_vs_window_aggregate"]
+        if not (isinstance(v, float) and np.isfinite(v)):
+            raise ValueError(f"identity_metric per_phoneme[{pid}] not finite: {v!r}")
+    for p, row in pairwise.items():
+        for q, v in row.items():
+            if not np.isfinite(v):
+                raise ValueError(f"identity_metric pairwise[{p}][{q}] not finite: {v!r}")
+    return metric
+
+
+def create_bundle_from_artifacts(base_dir: Optional[str] = None,
+                                 created_utc: Optional[str] = None,
+                                 phoneme_order: Sequence[str] = ("a", "i", "u", "e", "o"),
+                                 ) -> EvidenceBundle:
+    """Assemble a REAL PRODUCTION_EVIDENCE bundle from committed artifacts.
+
+    Authority: docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md
+    §5 (source map) and §4 (identity_metric block).
+
+    Fail-closed: every consumed file must exist and parse; absent values are
+    None with the reason recorded in provenance — never fabricated. Determinism:
+    same inputs + same created_utc → byte-identical content files.
+    """
+    if base_dir is None:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+    ts = created_utc or datetime.now(timezone.utc).isoformat()
+
+    # --- fail-closed loads + source provenance -----------------------------
+    sources_sha = {}
+    for fname in REAL_BUNDLE_SOURCES:
+        path = os.path.join(base_dir, fname)
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"real bundle source missing: {fname}")
+        sources_sha[fname] = _sha16_file(path)
+
+    factory = _load_json(os.path.join(base_dir, "identity_factory_out.json"))
+    idset_out = _load_json(os.path.join(base_dir, "identity_set_out.json"))
+    pcf2 = _load_json(os.path.join(base_dir, "pcf2_candidate_phonemes.json"))
+    geo_sets = _load_json(os.path.join(base_dir, "geometry_inversion_sets.json"))
+    geo_out = _load_json(os.path.join(base_dir, "geometry_inversion_out.json"))
+    href = _load_json(os.path.join(base_dir, "reference_acoustic_href.json"))
+    href_out = _load_json(os.path.join(base_dir, "reference_acoustic_out.json"))
+    kl_out = _load_json(os.path.join(base_dir, "kl_identity_preservation_out.json"))
+    ep10 = _load_json(os.path.join(base_dir, "ep10_perceptual_layer_out.json"))
+    ep11 = _load_json(os.path.join(base_dir, "ep11_identity_conservation_out.json"))
+
+    if factory.get("verdict") != "PASS":
+        raise ValueError("identity_factory_out.json verdict is not PASS")
+    phonemes = list(phoneme_order)
+    missing = [p for p in phonemes if p not in factory["per_package"]]
+    if missing:
+        raise ValueError(f"identity_factory evidence missing phonemes: {missing}")
+
+    # EP-02 cross-checks (fail-closed): chosen_K must be 1 for every phoneme
+    # (the per-phoneme metric semantics assume no cluster centroid), and the
+    # PCF-2 candidate package sha must match the committed IdentitySet
+    # deterministic rebuild sha.
+    for pid in phonemes:
+        ks = idset_out.get("k_summary", {}).get(pid, {})
+        if int(ks.get("chosen_K", 1)) != 1:
+            raise ValueError(
+                f"{pid}: chosen_K != 1 — per-phoneme metric semantics "
+                f"(no cluster centroid) would not hold; extend the DR first")
+        reb = idset_out.get("rebuild", {}).get(pid, {})
+        pcf2_sha = pcf2["components"][pid]["package_sha16"]
+        if reb.get("sha_a") not in (None, pcf2_sha):
+            raise ValueError(
+                f"{pid}: pcf2 package_sha16 {pcf2_sha} != IdentitySet rebuild "
+                f"sha {reb.get('sha_a')}")
+
+    # --- 1. manifest --------------------------------------------------------
+    manifest = Manifest(
+        bundle_id="dss-ep14-production-evidence-20261005",
+        component_ids=list(phonemes),
+        phoneme_ids=list(phonemes),
+        corpus_ids=["opencpop"],
+        notes=(
+            "EP-14 PRODUCTION_EVIDENCE bundle assembled from committed "
+            "measurement artifacts (identity factory EP-01, IdentitySet EP-02, "
+            "geometry inversion EP-04, H_ref EP-06, renderer preservation "
+            "EP-07-rev2, perceptual readiness EP-10, identity conservation "
+            "EP-11 v2). All 5 PCF-1 vowels. Real H_ref committed as envelope "
+            "sha16s + formant peaks (deterministic rebuild, EP06-G02); f0/BW/Q "
+            "absent from the committed identity package (null, not fabricated)."
+        ),
+        demo=False,
+        provenance="PRODUCTION_EVIDENCE_COMMITTED_ARTIFACTS",
+        kind=KIND_PRODUCTION_EVIDENCE,
+        source_provenance=dict(sources_sha),
+    )
+
+    # --- 2. identity (per-phoneme packages + registered metric) -------------
+    idsets = idset_out.get("k_summary", {})
+    identity_phonemes: Dict[str, PhonemeIdentitySet] = {}
+    for pid in phonemes:
+        pkg = factory["per_package"][pid]
+        m = pkg["measured"]
+        extras = m.get("extras", {})
+        pcf2c = pcf2["components"][pid]
+        ks = idsets.get(pid, {})
+        identity_phonemes[pid] = PhonemeIdentitySet(
+            phoneme_id=pid,
+            canonical=MeasuredAcousticIdentity(
+                phoneme_id=pid,
+                window_id=m["window_id"],
+                f1_hz=float(m["f1"]),
+                f2_hz=float(m["f2"]),
+                f3_hz=float(m["f3"]),
+                # Real committed package has no numeric f0 (context only) and
+                # BW/Q are DIAGNOSTIC_ONLY — None, never fabricated.
+                f0_hz=None,
+                bw1_hz=None, bw2_hz=None, bw3_hz=None,
+                q1=None, q2=None, q3=None,
+                spectral_env_sha16=pkg["package_sha16"],
+                uncertainty={
+                    "f1_unc_hz": float(m["f1_unc"]),
+                    "f2_unc_hz": float(m["f2_unc"]),
+                    "f3_unc_hz": float(m["f3_unc"]),
+                },
+                observation_context={
+                    "f0_context": m["f0_context"],
+                    "measurement_method": m["measurement_method"],
+                    "register": m["register"],
+                    "speaker_id": m["speaker_id"],
+                    "speaker_class": m["speaker_class"],
+                    "sample_id": m["sample_id"],
+                    "n_windows": int(m["n_windows"]),
+                    "window_aggregate_hz": extras.get("window_aggregate_hz"),
+                    "anchor_vs_window_delta_hz": extras.get("anchor_vs_window_delta_hz"),
+                },
+            ),
+            exemplars=[],
+            clusters={},
+            distribution={
+                "n_windows": float(pkg["n_windows"]),
+                "anchor_F1_hz": float(m["f1"]),
+                "anchor_F2_hz": float(m["f2"]),
+                "anchor_F3_hz": float(m["f3"]),
+                "window_aggregate_F1_hz": float(pkg["window_aggregate_hz"]["F1"]),
+                "window_aggregate_F2_hz": float(pkg["window_aggregate_hz"]["F2"]),
+                "window_aggregate_F3_hz": float(pkg["window_aggregate_hz"]["F3"]),
+            },
+            uncertainty={
+                "f1_unc_hz": float(m["f1_unc"]),
+                "f2_unc_hz": float(m["f2_unc"]),
+                "f3_unc_hz": float(m["f3_unc"]),
+                "quality": float(m["quality"]),
+            },
+            regimes={
+                "chosen_k": int(ks.get("chosen_K", pcf2c.get("chosen_k", 1))),
+                "k_choice_reason": (ks.get("k_choice", {}) or {}).get(
+                    "reason", "committed EP-02 k_choice"),
+            },
+            provenance={
+                "identity_factory_package_sha16": pkg["package_sha16"],
+                "identity_set_package_sha16": pcf2c["package_sha16"],
+                "identity_set_id": pcf2c["identity_set_id"],
+                "identity_authority": pkg["identity_authority"],
+                "canonical_source": (
+                    "pcf1_canonical_phonemes.json acoustic_signature."
+                    "formants_meas_hz (== geo-lib formants_meas)"
+                ),
+                "if_gates": pkg["gates"],
+                "factory_sources": factory["sources"],
+                "protected_surface": factory["protected_surface"],
+            },
+        )
+
+    identity_metric = compute_identity_metric(factory, idset_out, sources_sha)
+    identity = IdentityBundle(phonemes=identity_phonemes, identity_metric=identity_metric)
+
+    # --- 3. geometry (GeometryCandidateSet per phoneme, single-best forbidden)
+    geometry_phonemes: Dict[str, GeometryCandidateSet] = {}
+    for pid in phonemes:
+        s = geo_sets[pid]
+        cands = []
+        for c in s["candidates"]:
+            cands.append(GeometryCandidate(
+                candidate_id=c["candidate_id"],
+                a19_m2=[float(x) for x in c["a19"]],
+                a44_m2=[float(x) for x in c["a44"]],
+                objectives={k: float(v) for k, v in c["objective_vector"].items()},
+                constraints={k: bool(v.get("ok")) for k, v in c["constraint_status"].items()},
+                q_g=float(c["q_g"]),
+                solver_status=c["solver_status"],
+                provenance={
+                    "constraint_status": c["constraint_status"],
+                    "solver": c["provenance"],
+                    "engine": s["engine"],
+                    "policy": s["policy"],
+                },
+            ))
+        geometry_phonemes[pid] = GeometryCandidateSet(
+            phoneme_id=pid,
+            candidates=cands,
+            pareto_frontier=list(s["pareto_ids"]),
+            # single_best_forbidden (committed policy) — no selected candidate.
+            selected_candidate_id=None,
+        )
+    geometry = GeometryBundle(phonemes=geometry_phonemes)
+
+    # --- 4. acoustic reference (committed-envelope representation) ----------
+    refs: Dict[str, AcousticReference] = {}
+    for pid in phonemes:
+        c = href["components"][pid]
+        hr = c["H_ref"]
+        peaks = [float(x) for x in hr["formants_hz"]]
+        refs[pid] = AcousticReference(
+            phoneme_id=pid,
+            geometry_candidate_id=f"geometry_sha16:{c['geometry_sha16']}",
+            solver="Webster",
+            f1_hz=peaks[0], f2_hz=peaks[1], f3_hz=peaks[2],
+            # Full H(f) curves are not committed (git size policy); they are
+            # recomputable deterministically (EP06-G02). Envelope sha16s below.
+            freq_hz=None, H_real=None, H_imag=None,
+            bw1_hz=None, bw2_hz=None, bw3_hz=None,
+            solver_version=hr["solver_version"],
+            mesh_params=hr["mesh"],
+            numerical_tolerance=hr["tolerance"],
+            reference_sha16=hr["env_sha16"],
+            provenance={
+                "source": "reference_acoustic_href.json",
+                "solver_id": hr["solver_id"],
+                "n_freq": hr["n_freq"],
+                "H_ref_formants_hz": peaks,
+                "mag_db_sha16": hr["mag_db_sha16"],
+                "env_sha16": hr["env_sha16"],
+                "geometry_sha16": c["geometry_sha16"],
+                "formants_meas_hz": c["formants_meas_hz"],
+                "H_ref_dual_KL": c["H_ref_dual"],
+                "dual_policy": href["dual_policy"],
+                "cross_check_envelope_lsd_db": href_out["cross_check"][pid]["envelope_lsd_db"],
+                "full_curve_note": (
+                    "full freq/magnitude arrays not committed (git size policy); "
+                    "recomputable deterministically (EP06-G02 deterministic rebuild)"
+                ),
+                "formant_peak_note": (
+                    "H_ref envelope peaks vs formants_meas gap recorded in "
+                    "reference_acoustic_out.json findings."
+                    "H_ref_formant_peaks_vs_formants_meas"
+                ),
+            },
+        )
+    acoustic_ref = AcousticReferenceBundle(references=refs)
+
+    # --- 5. measurement provenance ------------------------------------------
+    n_win = {pid: int(factory["per_package"][pid]["n_windows"]) for pid in phonemes}
+    q_weights = [float(factory["per_package"][pid]["qg_roles"]["aggregation_weight"])
+                 for pid in phonemes]
+    measurement_prov = [
+        MeasurementProvenance(
+            corpus_id="opencpop",
+            corpus_version="data03_stg2_real_geo/geo_library.npz + dA9_vowel_geo_lib.npz",
+            speaker_ids=[factory["per_package"][phonemes[0]]["measured"]["speaker_id"]],
+            window_selection={
+                "per_phoneme_n_windows": n_win,
+                "total_windows": float(sum(n_win.values())),
+            },
+            measurement_tool=factory["per_package"][phonemes[0]]["measured"]["measurement_method"],
+            measurement_params={
+                "identity_authority": "geo-lib formants_meas",
+                "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+                "f4": "diagnostic/conditional (not primary)",
+            },
+            rejected_windows=[],
+            q_g_stats={
+                "aggregation_weight_mean": float(sum(q_weights) / len(q_weights)),
+            },
+            date_utc=ts,
+        )
+    ]
+
+    # --- 6. inversion provenance --------------------------------------------
+    inversion_prov = []
+    for pid in phonemes:
+        s = geo_sets[pid]
+        pv = geo_out["per_vowel"][pid]
+        qg = factory["per_package"][pid]["qg_roles"]
+        inversion_prov.append(InversionProvenance(
+            phoneme_id=pid,
+            solver=s["engine"],
+            solver_version="v1",
+            constraints={
+                "positivity": all(bool(c["constraint_status"]["positivity"]["ok"])
+                                  for c in s["candidates"]),
+                "smoothness": all(bool(c["constraint_status"]["smoothness"]["ok"])
+                                  for c in s["candidates"]),
+                "passivity": all(bool(c["constraint_status"]["passivity"]["ok"])
+                                 for c in s["candidates"]),
+                "tube_validity": all(bool(c["constraint_status"]["tube_validity"]["ok"])
+                                     for c in s["candidates"]),
+            },
+            objective_weights={"layer1_F1F2F3": 1.0},
+            q_g_contribution={
+                "aggregation_weight": float(qg["aggregation_weight"]),
+                "inversion_confidence_mean": float(qg["inversion_confidence_mean"]),
+            },
+            residuals={"best_rel_err_F1F2F3": float(pv["best_rel_err"])},
+            pareto_method="10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+            date_utc=ts,
+        ))
+
+    # --- 7. solver provenance (registered dual policy: Webster + KL) --------
+    webster_mesh = href["components"][phonemes[0]]["H_ref"]["mesh"]
+    webster_tol = href["components"][phonemes[0]]["H_ref"]["tolerance"]
+    kl_ref = href["components"][phonemes[0]]["H_ref_dual"]
+    solver_prov = [
+        SolverProvenance(
+            solver="Webster",
+            version=href["components"][phonemes[0]]["H_ref"]["solver_id"],
+            mesh_params=webster_mesh,
+            numerical_tolerance=webster_tol,
+            validation_results={
+                "role": "primary H_ref (cross-family diagnostic per dual_policy)",
+                "cross_family_envelope_lsd_db": {
+                    pid: float(href_out["cross_check"][pid]["envelope_lsd_db"])
+                    for pid in phonemes
+                },
+                "classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+                "deterministic_rebuild_identical": {
+                    pid: bool(href_out["rebuild"][pid]["identical"]) for pid in phonemes
+                },
+                "source": "reference_acoustic_out.json (EP-06 cross_check + rebuild)",
+            },
+            date_utc=ts,
+        ),
+        SolverProvenance(
+            solver="KL",
+            version=kl_ref["solver_id"],
+            mesh_params={
+                "n_seg": webster_mesh["n_seg"],
+                "note": "state-space resolvent H_kl_ss; waveguide renderer H_wg sampled at 86500 Hz (EP-07)",
+            },
+            numerical_tolerance={"rel": 1e-9},
+            validation_results={
+                "role": "certification reference for KLRenderer (H_wg ≈ H_kl_ss dual)",
+                "same_family_H_wg_vs_H_kl_ss_shape_lsd_db": {
+                    pid: float(kl_out["per_vowel"][pid]["H_wg_vs_H_kl_ss"]["raw_shape_lsd_db"])
+                    for pid in phonemes
+                },
+                "same_family_bar_lsd_db_ep07": float(
+                    kl_out["findings"]["same_family_bars"]["lsd_db"]),
+                "ep15_renderer_tolerance_lsd_db": 0.01,
+                "source": "kl_identity_preservation_out.json (EP-07-rev2 per_vowel H_wg_vs_H_kl_ss)",
+            },
+            date_utc=ts,
+        ),
+    ]
+
+    # --- 8. validation (real committed gate results) -------------------------
+    ep07_gates = kl_out["gates"]
+    if _EP07_GATE_FD_WG not in ep07_gates:
+        raise ValueError(f"EP-07 gate key not found: {_EP07_GATE_FD_WG!r}")
+    readiness = ep10["readiness"]
+    validation = []
+    for pid in phonemes:
+        g = geo_out["per_vowel"][pid]["validation"]["gates"]
+        ep_gates = {canon: bool(g[raw]) for raw, canon in _GEOMETRY_GATE_KEY_MAP.items()}
+        ep_gates["EP-G08_FD_WG_agreement"] = bool(ep07_gates[_EP07_GATE_FD_WG])
+
+        ep11_v = ep11["per_vowel"][pid]
+        comp_d = float(ep11_v["d_id_final_vs_initial"])
+        kl_stage = next(r for r in ep11_v["stages"] if r["stage"] == "H_ref_KL")
+        kl_d = float(kl_stage["d_id"])
+        kl_row = kl_out["per_vowel"][pid]["H_wg_vs_H_kl_ss"]
+
+        validation.append(ValidationResult(
+            phoneme_id=pid,
+            ep_gates=ep_gates,
+            identity_conservation={
+                "composition_d_id": comp_d,
+                "composition_bar": 0.35,
+                "composition_within_bar": bool(comp_d <= 0.35),
+                "KL_family_d_id": kl_d,
+                "bar": 0.80,
+                "PASS": bool(comp_d <= 0.35 and kl_d <= 0.80),
+                "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+                "note": (
+                    "v2 measurement (TransitionModel v2 DR 2026-10-05); the "
+                    "demo-era ==0.0 composition requirement is retired by the "
+                    "d_id registration DR §6.1 in favor of the registered "
+                    "composition bar 0.35"
+                ),
+            },
+            renderer_preservation={
+                "H_render_vs_H_ref_LSD": float(kl_row["raw_shape_lsd_db"]),
+                "multi_band_errors": {
+                    k: float(v) for k, v in kl_row["multi_band_shape_db"].items()
+                },
+                "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+                "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+                "source": "kl_identity_preservation_out.json (EP-07-rev2)",
+            },
+            perceptual={
+                "G1-C": readiness["G1-C"],
+                "G1-R": readiness["G1-R"],
+                "G1-P": readiness["G1-P"],
+                "source": "ep10_perceptual_layer_out.json (EP-10 readiness)",
+            },
+            provenance={
+                "ep_gates_source": (
+                    "geometry_inversion_out.json per_vowel gates; EP-G08 from "
+                    "kl_identity_preservation_out.json gate EP-07-2; key map "
+                    "recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP"
+                ),
+                "raw_geometry_gate_keys": dict(g),
+            },
+            date_utc=ts,
+        ))
+
+    hashes = HashBundle(schema_version=EVIDENCE_BUNDLE_SCHEMA)
+    return EvidenceBundle(
+        manifest=manifest,
+        identity=identity,
+        geometry=geometry,
+        acoustic_reference=acoustic_ref,
+        measurement_provenance=measurement_prov,
+        inversion_provenance=inversion_prov,
+        solver_provenance=solver_prov,
+        validation=validation,
+        hashes=hashes,
+    )
+
+
+def write_bundle(bundle: EvidenceBundle, out_dir: str) -> str:
+    """Write a bundle and finalize the hash chain over ALL content files.
+
+    Unlike to_files() alone, this populates manifest.files with the sha256 of
+    every content file and recomputes hashes.json afterwards, so the manifest
+    participates in the integrity chain (used for PRODUCTION_EVIDENCE bundles).
+    Returns the bundle_sha256.
+    """
+    bundle.to_files(out_dir)
+
+    # sha256 of every content file as written (manifest included, but the
+    # manifest still has empty files -> rewrite manifest, then re-hash).
+    def _disk_sha(fname: str) -> str:
+        with open(os.path.join(out_dir, fname), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+
+    content_files = [
+        "identity.json", "geometry.json", "acoustic_reference.json",
+        "measurement_provenance.json", "inversion_provenance.json",
+        "solver_provenance.json", "validation.json",
+    ]
+    bundle.manifest = replace(
+        bundle.manifest,
+        files={fname: _disk_sha(fname) for fname in content_files},
+    )
+    with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(asdict(bundle.manifest), f, indent=1, ensure_ascii=False, default=str)
+    bundle._write_hashes(out_dir)
+    return bundle.hashes.bundle_sha256
 
 
 def create_demo_bundle() -> EvidenceBundle:

@@ -1,0 +1,89 @@
+{
+ "gate": "build_evidence_bundle (EP-14 PRODUCTION_EVIDENCE assembly)",
+ "date": "2026-10-05T01:56:43Z",
+ "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle",
+ "bundle_kind": "PRODUCTION_EVIDENCE",
+ "bundle_id": "dss-ep14-production-evidence-20261005",
+ "bundle_sha256_16": "f80d3fd3e29afc2a",
+ "manifest_demo": false,
+ "manifest_provenance": "PRODUCTION_EVIDENCE_COMMITTED_ARTIFACTS",
+ "phoneme_ids": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
+ "identity_metric_registered": true,
+ "identity_metric_dr": "docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md",
+ "per_phoneme_d_id": {
+  "a": 0.1998061383775228,
+  "e": 0.08154231190122695,
+  "i": 0.13984493077330756,
+  "o": 0.16229572790467392,
+  "u": 0.11641039839548407
+ },
+ "pairwise_matrix": {
+  "a": {
+   "a": 0.0,
+   "i": 0.3132496660120398,
+   "u": 0.4292695281196447,
+   "e": 0.18991261795401385,
+   "o": 0.23784192086765113
+  },
+  "i": {
+   "a": 0.3132496660120398,
+   "i": 0.0,
+   "u": 0.2710923589379986,
+   "e": 0.16772358980943047,
+   "o": 0.33244298661927435
+  },
+  "u": {
+   "a": 0.4292695281196447,
+   "i": 0.2710923589379986,
+   "u": 0.0,
+   "e": 0.23935691016563088,
+   "o": 0.19146905256508295
+  },
+  "e": {
+   "a": 0.18991261795401385,
+   "i": 0.16772358980943047,
+   "u": 0.23935691016563088,
+   "e": 0.0,
+   "o": 0.1897158567707813
+  },
+  "o": {
+   "a": 0.23784192086765113,
+   "i": 0.33244298661927435,
+   "u": 0.19146905256508295,
+   "e": 0.1897158567707813,
+   "o": 0.0
+  }
+ },
+ "min_pairwise_separation": 0.16772358980943047,
+ "min_pairwise_pair": [
+  "e",
+  "i"
+ ],
+ "separation_bar_note": "informational only — no separation bar is registered (DR §7)",
+ "source_provenance": {
+  "identity_factory_out.json": "206997db05e1b074",
+  "identity_set_out.json": "e2d08e0fe00a0b2e",
+  "pcf2_candidate_phonemes.json": "163df5131ebb6a7b",
+  "pcf1_canonical_phonemes.json": "24ed41de6c78323a",
+  "geometry_inversion_out.json": "026c7f30a4074f4e",
+  "geometry_inversion_sets.json": "0523fac05834ed1e",
+  "reference_acoustic_href.json": "168d638ce608bf57",
+  "reference_acoustic_out.json": "8556b3f3516dd615",
+  "kl_identity_preservation_out.json": "451dbb982d19e3ba",
+  "ep10_perceptual_layer_out.json": "769622a89f4971ff",
+  "ep11_identity_conservation_out.json": "1944235012501923"
+ },
+ "validation_PASS": true,
+ "validation_errors": [],
+ "status": "COMPLETED",
+ "refs": [
+  "docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md",
+  "evidence_bundle.py (create_bundle_from_artifacts / write_bundle)"
+ ]
+}

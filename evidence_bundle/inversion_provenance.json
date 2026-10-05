@@ -1,0 +1,122 @@
+[
+ {
+  "phoneme_id": "a",
+  "solver": "GeometryInversionEngine v1",
+  "solver_version": "v1",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "layer1_F1F2F3": 1.0
+  },
+  "q_g_contribution": {
+   "aggregation_weight": 0.31894640816899483,
+   "inversion_confidence_mean": 0.31894640816899483
+  },
+  "residuals": {
+   "best_rel_err_F1F2F3": 0.1296969809715758
+  },
+  "pareto_method": "10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "i",
+  "solver": "GeometryInversionEngine v1",
+  "solver_version": "v1",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "layer1_F1F2F3": 1.0
+  },
+  "q_g_contribution": {
+   "aggregation_weight": 0.35926694749251303,
+   "inversion_confidence_mean": 0.35926694749251303
+  },
+  "residuals": {
+   "best_rel_err_F1F2F3": 0.1326574131236506
+  },
+  "pareto_method": "10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "u",
+  "solver": "GeometryInversionEngine v1",
+  "solver_version": "v1",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "layer1_F1F2F3": 1.0
+  },
+  "q_g_contribution": {
+   "aggregation_weight": 0.40790056030270233,
+   "inversion_confidence_mean": 0.40790056030270233
+  },
+  "residuals": {
+   "best_rel_err_F1F2F3": 0.16428151008337216
+  },
+  "pareto_method": "10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "e",
+  "solver": "GeometryInversionEngine v1",
+  "solver_version": "v1",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "layer1_F1F2F3": 1.0
+  },
+  "q_g_contribution": {
+   "aggregation_weight": 0.40550492893644213,
+   "inversion_confidence_mean": 0.40550492893644213
+  },
+  "residuals": {
+   "best_rel_err_F1F2F3": 0.018480083429784598
+  },
+  "pareto_method": "10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "o",
+  "solver": "GeometryInversionEngine v1",
+  "solver_version": "v1",
+  "constraints": {
+   "positivity": true,
+   "smoothness": true,
+   "passivity": true,
+   "tube_validity": true
+  },
+  "objective_weights": {
+   "layer1_F1F2F3": 1.0
+  },
+  "q_g_contribution": {
+   "aggregation_weight": 0.365538115269719,
+   "inversion_confidence_mean": 0.365538115269719
+  },
+  "residuals": {
+   "best_rel_err_F1F2F3": 0.17146418051537574
+  },
+  "pareto_method": "10-D articulator family seeds (nelder-mead) + Pareto dominance (single-best forbidden)",
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ }
+]

@@ -6,16 +6,21 @@ with all 9 required JSON files, matching schemas, and verified hashes.
 
 Authority: DSS_Extreme-Precision_Execution_Checklist_v1.md §EP-14
            DSS_ExtremePrecision_Identity_Renderer_Architecture_DR_2026-10-04.md
+           DSS_Identity_Metric_d_Registration_DR_2026-10-05.md (real bundle)
 
 Run:  python -X utf8 verify_ep14_evidence_bundle.py [bundle_dir] [--rebuild-demo]
 
-Default (no args): VALIDATES the existing default demo bundle directory
-(evidence_bundle_demo/) — fail-closed if it does not exist. The gate never
-creates the artifact it validates.
+Default (no args): VALIDATES the existing PRODUCTION_EVIDENCE bundle directory
+(evidence_bundle/) — fail-closed if it does not exist. The gate never creates
+the artifact it validates. (Since the d_id registration DR 2026-10-05, the
+default input is the real bundle; the SCHEMA_DEMO bundle is no longer the
+gate's default evidence.)
 
 --rebuild-demo: regenerates the SCHEMA DEMO bundle (structure example,
-NOT measurement evidence), then validates it. For schema round-trip
-checks only; never usable as PASS evidence for a release.
+NOT measurement evidence) into evidence_bundle_demo/, then validates it.
+For schema round-trip checks only; never usable as PASS evidence for a release.
+A positional bundle_dir still works to validate any other directory (e.g.
+evidence_bundle_demo).
 """
 from __future__ import annotations
 
@@ -55,9 +60,9 @@ def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
         bundle_dir = demo_dir
         print(f"Demo bundle written to: {bundle_dir}")
     elif bundle_dir is None:
-        # Fail-closed default: validate the existing demo bundle directory;
-        # never create the artifact we are about to validate.
-        bundle_dir = os.path.join(BASE, "evidence_bundle_demo")
+        # Fail-closed default: validate the existing PRODUCTION_EVIDENCE bundle
+        # directory (DR 2026-10-05); never create the artifact we validate.
+        bundle_dir = os.path.join(BASE, "evidence_bundle")
 
     print(f"\n=== EP-14 Evidence Bundle Contract Verification ===")
     print(f"Bundle: {bundle_dir}")
@@ -103,6 +108,9 @@ def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
             "validation.json", "hashes.json"
         ],
         "validation_errors": errors,
+        "bundle_kind": (
+            getattr(bundle.manifest, "kind", "SCHEMA_DEMO") if bundle_loaded else None
+        ),
         "demo_bundle": {
             "demo": bool(getattr(bundle.manifest, "demo", False)) if bundle_loaded else False,
             "provenance": getattr(bundle.manifest, "provenance", "") if bundle_loaded else "",
@@ -186,6 +194,8 @@ def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
     
     # Print summary
     print(f"\nValidation: {'PASS' if ok else 'FAIL'}")
+    if bundle_loaded:
+        print(f"Bundle kind: {getattr(bundle.manifest, 'kind', 'SCHEMA_DEMO')}")
     if bundle_loaded and getattr(bundle.manifest, "demo", False):
         print("NOTE: bundle is a SCHEMA DEMO (manifest.demo=true, "
               f"provenance={bundle.manifest.provenance!r}) — NOT measurement evidence.")

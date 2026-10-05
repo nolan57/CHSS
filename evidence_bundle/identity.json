@@ -1,0 +1,621 @@
+{
+ "schema_version": 1,
+ "phonemes": {
+  "a": {
+   "phoneme_id": "a",
+   "canonical": {
+    "phoneme_id": "a",
+    "window_id": "canonical",
+    "f1_hz": 644.578857421875,
+    "f2_hz": 1493.7774658203125,
+    "f3_hz": 2650.5087890625,
+    "f0_hz": null,
+    "bw1_hz": null,
+    "bw2_hz": null,
+    "bw3_hz": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "spectral_env_sha16": "8de31a49d0199857",
+    "uncertainty": {
+     "f1_unc_hz": 315.29229736328125,
+     "f2_unc_hz": 410.3330078125,
+     "f3_unc_hz": 627.800048828125
+    },
+    "observation_context": {
+     "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+     "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+     "register": "modal-sung",
+     "speaker_id": "multi-opencpop",
+     "speaker_class": "singer-mixed",
+     "sample_id": "aggregate:a",
+     "n_windows": 480,
+     "window_aggregate_hz": {
+      "F1": 699.703857421875,
+      "F2": 1450.8955078125,
+      "F3": 2825.14599609375
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": 55.125,
+      "F2": -42.8819580078125,
+      "F3": 174.63720703125
+     }
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "n_windows": 480.0,
+    "anchor_F1_hz": 644.578857421875,
+    "anchor_F2_hz": 1493.7774658203125,
+    "anchor_F3_hz": 2650.5087890625,
+    "window_aggregate_F1_hz": 699.703857421875,
+    "window_aggregate_F2_hz": 1450.8955078125,
+    "window_aggregate_F3_hz": 2825.14599609375
+   },
+   "uncertainty": {
+    "f1_unc_hz": 315.29229736328125,
+    "f2_unc_hz": 410.3330078125,
+    "f3_unc_hz": 627.800048828125,
+    "quality": 0.31894640816899483
+   },
+   "regimes": {
+    "chosen_k": 1,
+    "k_choice_reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)"
+   },
+   "provenance": {
+    "identity_factory_package_sha16": "8de31a49d0199857",
+    "identity_set_package_sha16": "5bbdd83933d97a5e",
+    "identity_set_id": "onset::a::ep2-2026-10-04",
+    "identity_authority": "geo-lib formants_meas",
+    "canonical_source": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz (== geo-lib formants_meas)",
+    "if_gates": {
+     "IF-G01 Measurement provenance": true,
+     "IF-G02 ObservationContext complete": true,
+     "IF-G03 deterministic aggregation": true,
+     "IF-G04 uncertainty present": true,
+     "IF-G05 geometry provenance complete": true,
+     "IF-G06 reproducible rebuild": true
+    },
+    "factory_sources": {
+     "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+     "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+    },
+    "protected_surface": {
+     "PCF1_untouched": true,
+     "PCF1_sha16": "24ed41de6c78323a",
+     "formants_meas_untouched": true,
+     "P0_P1_untouched": true,
+     "Runtime_not_called": true
+    }
+   },
+   "schema_version": 1
+  },
+  "i": {
+   "phoneme_id": "i",
+   "canonical": {
+    "phoneme_id": "i",
+    "window_id": "canonical",
+    "f1_hz": 490.02301025390625,
+    "f2_hz": 1593.0235595703125,
+    "f3_hz": 2744.82421875,
+    "f0_hz": null,
+    "bw1_hz": null,
+    "bw2_hz": null,
+    "bw3_hz": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "spectral_env_sha16": "451e05f0aa22e536",
+    "uncertainty": {
+     "f1_unc_hz": 154.57516479492188,
+     "f2_unc_hz": 875.8719482421875,
+     "f3_unc_hz": 515.819091796875
+    },
+    "observation_context": {
+     "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+     "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+     "register": "modal-sung",
+     "speaker_id": "multi-opencpop",
+     "speaker_class": "singer-mixed",
+     "sample_id": "aggregate:i",
+     "n_windows": 2590,
+     "window_aggregate_hz": {
+      "F1": 475.3061828613281,
+      "F2": 1690.0328369140625,
+      "F3": 2825.34326171875
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -14.716827392578125,
+      "F2": 97.00927734375,
+      "F3": 80.51904296875
+     }
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "n_windows": 2590.0,
+    "anchor_F1_hz": 490.02301025390625,
+    "anchor_F2_hz": 1593.0235595703125,
+    "anchor_F3_hz": 2744.82421875,
+    "window_aggregate_F1_hz": 475.3061828613281,
+    "window_aggregate_F2_hz": 1690.0328369140625,
+    "window_aggregate_F3_hz": 2825.34326171875
+   },
+   "uncertainty": {
+    "f1_unc_hz": 154.57516479492188,
+    "f2_unc_hz": 875.8719482421875,
+    "f3_unc_hz": 515.819091796875,
+    "quality": 0.35926694749251303
+   },
+   "regimes": {
+    "chosen_k": 1,
+    "k_choice_reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)"
+   },
+   "provenance": {
+    "identity_factory_package_sha16": "451e05f0aa22e536",
+    "identity_set_package_sha16": "6ed3be90fe15b4c5",
+    "identity_set_id": "onset::i::ep2-2026-10-04",
+    "identity_authority": "geo-lib formants_meas",
+    "canonical_source": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz (== geo-lib formants_meas)",
+    "if_gates": {
+     "IF-G01 Measurement provenance": true,
+     "IF-G02 ObservationContext complete": true,
+     "IF-G03 deterministic aggregation": true,
+     "IF-G04 uncertainty present": true,
+     "IF-G05 geometry provenance complete": true,
+     "IF-G06 reproducible rebuild": true
+    },
+    "factory_sources": {
+     "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+     "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+    },
+    "protected_surface": {
+     "PCF1_untouched": true,
+     "PCF1_sha16": "24ed41de6c78323a",
+     "formants_meas_untouched": true,
+     "P0_P1_untouched": true,
+     "Runtime_not_called": true
+    }
+   },
+   "schema_version": 1
+  },
+  "u": {
+   "phoneme_id": "u",
+   "canonical": {
+    "phoneme_id": "u",
+    "window_id": "canonical",
+    "f1_hz": 462.0528869628906,
+    "f2_hz": 1305.4620361328125,
+    "f3_hz": 2769.309814453125,
+    "f0_hz": null,
+    "bw1_hz": null,
+    "bw2_hz": null,
+    "bw3_hz": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "spectral_env_sha16": "7e20b56d7d5430ba",
+    "uncertainty": {
+     "f1_unc_hz": 141.11795043945312,
+     "f2_unc_hz": 449.16259765625,
+     "f3_unc_hz": 646.123779296875
+    },
+    "observation_context": {
+     "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+     "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+     "register": "modal-sung",
+     "speaker_id": "multi-opencpop",
+     "speaker_class": "singer-mixed",
+     "sample_id": "aggregate:u",
+     "n_windows": 1536,
+     "window_aggregate_hz": {
+      "F1": 461.1722106933594,
+      "F2": 1227.182373046875,
+      "F3": 2862.343994140625
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -0.88067626953125,
+      "F2": -78.2796630859375,
+      "F3": 93.0341796875
+     }
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "n_windows": 1536.0,
+    "anchor_F1_hz": 462.0528869628906,
+    "anchor_F2_hz": 1305.4620361328125,
+    "anchor_F3_hz": 2769.309814453125,
+    "window_aggregate_F1_hz": 461.1722106933594,
+    "window_aggregate_F2_hz": 1227.182373046875,
+    "window_aggregate_F3_hz": 2862.343994140625
+   },
+   "uncertainty": {
+    "f1_unc_hz": 141.11795043945312,
+    "f2_unc_hz": 449.16259765625,
+    "f3_unc_hz": 646.123779296875,
+    "quality": 0.40790056030270233
+   },
+   "regimes": {
+    "chosen_k": 1,
+    "k_choice_reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)"
+   },
+   "provenance": {
+    "identity_factory_package_sha16": "7e20b56d7d5430ba",
+    "identity_set_package_sha16": "954b754d8127b665",
+    "identity_set_id": "onset::u::ep2-2026-10-04",
+    "identity_authority": "geo-lib formants_meas",
+    "canonical_source": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz (== geo-lib formants_meas)",
+    "if_gates": {
+     "IF-G01 Measurement provenance": true,
+     "IF-G02 ObservationContext complete": true,
+     "IF-G03 deterministic aggregation": true,
+     "IF-G04 uncertainty present": true,
+     "IF-G05 geometry provenance complete": true,
+     "IF-G06 reproducible rebuild": true
+    },
+    "factory_sources": {
+     "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+     "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+    },
+    "protected_surface": {
+     "PCF1_untouched": true,
+     "PCF1_sha16": "24ed41de6c78323a",
+     "formants_meas_untouched": true,
+     "P0_P1_untouched": true,
+     "Runtime_not_called": true
+    }
+   },
+   "schema_version": 1
+  },
+  "e": {
+   "phoneme_id": "e",
+   "canonical": {
+    "phoneme_id": "e",
+    "window_id": "canonical",
+    "f1_hz": 548.2244262695312,
+    "f2_hz": 1481.3721923828125,
+    "f3_hz": 2766.249755859375,
+    "f0_hz": null,
+    "bw1_hz": null,
+    "bw2_hz": null,
+    "bw3_hz": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "spectral_env_sha16": "51fb944926e41b13",
+    "uncertainty": {
+     "f1_unc_hz": 213.69766235351562,
+     "f2_unc_hz": 640.1011962890625,
+     "f3_unc_hz": 594.334716796875
+    },
+    "observation_context": {
+     "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+     "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+     "register": "modal-sung",
+     "speaker_id": "multi-opencpop",
+     "speaker_class": "singer-mixed",
+     "sample_id": "aggregate:e",
+     "n_windows": 2452,
+     "window_aggregate_hz": {
+      "F1": 544.5569458007812,
+      "F2": 1479.617919921875,
+      "F3": 2896.26611328125
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -3.66748046875,
+      "F2": -1.7542724609375,
+      "F3": 130.016357421875
+     }
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "n_windows": 2452.0,
+    "anchor_F1_hz": 548.2244262695312,
+    "anchor_F2_hz": 1481.3721923828125,
+    "anchor_F3_hz": 2766.249755859375,
+    "window_aggregate_F1_hz": 544.5569458007812,
+    "window_aggregate_F2_hz": 1479.617919921875,
+    "window_aggregate_F3_hz": 2896.26611328125
+   },
+   "uncertainty": {
+    "f1_unc_hz": 213.69766235351562,
+    "f2_unc_hz": 640.1011962890625,
+    "f3_unc_hz": 594.334716796875,
+    "quality": 0.40550492893644213
+   },
+   "regimes": {
+    "chosen_k": 1,
+    "k_choice_reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)"
+   },
+   "provenance": {
+    "identity_factory_package_sha16": "51fb944926e41b13",
+    "identity_set_package_sha16": "0e047286a5c8af24",
+    "identity_set_id": "onset::e::ep2-2026-10-04",
+    "identity_authority": "geo-lib formants_meas",
+    "canonical_source": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz (== geo-lib formants_meas)",
+    "if_gates": {
+     "IF-G01 Measurement provenance": true,
+     "IF-G02 ObservationContext complete": true,
+     "IF-G03 deterministic aggregation": true,
+     "IF-G04 uncertainty present": true,
+     "IF-G05 geometry provenance complete": true,
+     "IF-G06 reproducible rebuild": true
+    },
+    "factory_sources": {
+     "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+     "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+    },
+    "protected_surface": {
+     "PCF1_untouched": true,
+     "PCF1_sha16": "24ed41de6c78323a",
+     "formants_meas_untouched": true,
+     "P0_P1_untouched": true,
+     "Runtime_not_called": true
+    }
+   },
+   "schema_version": 1
+  },
+  "o": {
+   "phoneme_id": "o",
+   "canonical": {
+    "phoneme_id": "o",
+    "window_id": "canonical",
+    "f1_hz": 580.281005859375,
+    "f2_hz": 1328.7373046875,
+    "f3_hz": 2709.326171875,
+    "f0_hz": null,
+    "bw1_hz": null,
+    "bw2_hz": null,
+    "bw3_hz": null,
+    "q1": null,
+    "q2": null,
+    "q3": null,
+    "spectral_env_sha16": "04d0e0d8d1afbfc5",
+    "uncertainty": {
+     "f1_unc_hz": 220.57254028320312,
+     "f2_unc_hz": 443.3623046875,
+     "f3_unc_hz": 717.705810546875
+    },
+    "observation_context": {
+     "f0_context": "opencpop-mixed (MIDI-sung; bins in geo_library)",
+     "measurement_method": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+     "register": "modal-sung",
+     "speaker_id": "multi-opencpop",
+     "speaker_class": "singer-mixed",
+     "sample_id": "aggregate:o",
+     "n_windows": 1906,
+     "window_aggregate_hz": {
+      "F1": 578.98876953125,
+      "F2": 1268.1033935546875,
+      "F3": 2903.774658203125
+     },
+     "anchor_vs_window_delta_hz": {
+      "F1": -1.292236328125,
+      "F2": -60.6339111328125,
+      "F3": 194.448486328125
+     }
+    }
+   },
+   "exemplars": [],
+   "clusters": {},
+   "distribution": {
+    "n_windows": 1906.0,
+    "anchor_F1_hz": 580.281005859375,
+    "anchor_F2_hz": 1328.7373046875,
+    "anchor_F3_hz": 2709.326171875,
+    "window_aggregate_F1_hz": 578.98876953125,
+    "window_aggregate_F2_hz": 1268.1033935546875,
+    "window_aggregate_F3_hz": 2903.774658203125
+   },
+   "uncertainty": {
+    "f1_unc_hz": 220.57254028320312,
+    "f2_unc_hz": 443.3623046875,
+    "f3_unc_hz": 717.705810546875,
+    "quality": 0.365538115269719
+   },
+   "regimes": {
+    "chosen_k": 1,
+    "k_choice_reason": "only one of K=2/K=3 clears the material bar — treat as diagnostic, keep supported K=1 (do not manufacture clusters)"
+   },
+   "provenance": {
+    "identity_factory_package_sha16": "04d0e0d8d1afbfc5",
+    "identity_set_package_sha16": "6d821631a2df7c8c",
+    "identity_set_id": "onset::o::ep2-2026-10-04",
+    "identity_authority": "geo-lib formants_meas",
+    "canonical_source": "pcf1_canonical_phonemes.json acoustic_signature.formants_meas_hz (== geo-lib formants_meas)",
+    "if_gates": {
+     "IF-G01 Measurement provenance": true,
+     "IF-G02 ObservationContext complete": true,
+     "IF-G03 deterministic aggregation": true,
+     "IF-G04 uncertainty present": true,
+     "IF-G05 geometry provenance complete": true,
+     "IF-G06 reproducible rebuild": true
+    },
+    "factory_sources": {
+     "geo_library.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\data03_stg2_real_geo\\geo_library.npz",
+     "dA9_vowel_geo_lib.npz": "D:\\Docs\\SS\\DSS_project\\data_pipeline\\dA9_vowel_geo_lib.npz"
+    },
+    "protected_surface": {
+     "PCF1_untouched": true,
+     "PCF1_sha16": "24ed41de6c78323a",
+     "formants_meas_untouched": true,
+     "P0_P1_untouched": true,
+     "Runtime_not_called": true
+    }
+   },
+   "schema_version": 1
+  }
+ },
+ "identity_metric": {
+  "name": "d_id",
+  "version": "d_id-v1-registered-2026-10-05",
+  "definition_dr": "docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md",
+  "input_domain": "formant triple (F1, F2, F3) in Hz (finite; F1, F2 > 0 for the spacing term)",
+  "normalization_scales_hz": [
+   200.0,
+   300.0,
+   400.0
+  ],
+  "weights": {
+   "w_p": 0.7,
+   "w_s": 0.3
+  },
+  "formula": "d_id = w_p * mean_i(|F_ai - F_bi| / s_i) + w_s * mean_j(|(F_a(j+1)/max(F_aj,1)) - (F_b(j+1)/max(F_bj,1))| / s_j), i=1..3, j=1..2; s=(200,300,400) Hz; w_p=0.7, w_s=0.3",
+  "aggregation": "weighted mean-absolute normalized position distance (0.7) + formant-ratio spacing distance (0.3); NOT L2/Euclidean",
+  "range": "[0, inf)",
+  "registered_reference_bars": {
+   "observation_max": 0.8,
+   "composition_max": 0.35,
+   "role": "referenced from EP-11; not defined or moved here"
+  },
+  "per_phoneme": {
+   "a": {
+    "d_id_canonical_vs_window_aggregate": 0.1998061383775228,
+    "compares": "registered canonical anchor (PCF-1/geo-lib formants_meas) vs IdentityFactory deterministic window aggregate over n_windows corpus windows (chosen_K=1; no cluster centroid exists)",
+    "anchor_F1F2F3_hz": [
+     644.578857421875,
+     1493.7774658203125,
+     2650.5087890625
+    ],
+    "window_aggregate_hz": [
+     699.703857421875,
+     1450.8955078125,
+     2825.14599609375
+    ],
+    "n_windows": 480,
+    "package_sha16": "8de31a49d0199857"
+   },
+   "i": {
+    "d_id_canonical_vs_window_aggregate": 0.13984493077330756,
+    "compares": "registered canonical anchor (PCF-1/geo-lib formants_meas) vs IdentityFactory deterministic window aggregate over n_windows corpus windows (chosen_K=1; no cluster centroid exists)",
+    "anchor_F1F2F3_hz": [
+     490.02301025390625,
+     1593.0235595703125,
+     2744.82421875
+    ],
+    "window_aggregate_hz": [
+     475.3061828613281,
+     1690.0328369140625,
+     2825.34326171875
+    ],
+    "n_windows": 2590,
+    "package_sha16": "451e05f0aa22e536"
+   },
+   "u": {
+    "d_id_canonical_vs_window_aggregate": 0.11641039839548407,
+    "compares": "registered canonical anchor (PCF-1/geo-lib formants_meas) vs IdentityFactory deterministic window aggregate over n_windows corpus windows (chosen_K=1; no cluster centroid exists)",
+    "anchor_F1F2F3_hz": [
+     462.0528869628906,
+     1305.4620361328125,
+     2769.309814453125
+    ],
+    "window_aggregate_hz": [
+     461.1722106933594,
+     1227.182373046875,
+     2862.343994140625
+    ],
+    "n_windows": 1536,
+    "package_sha16": "7e20b56d7d5430ba"
+   },
+   "e": {
+    "d_id_canonical_vs_window_aggregate": 0.08154231190122695,
+    "compares": "registered canonical anchor (PCF-1/geo-lib formants_meas) vs IdentityFactory deterministic window aggregate over n_windows corpus windows (chosen_K=1; no cluster centroid exists)",
+    "anchor_F1F2F3_hz": [
+     548.2244262695312,
+     1481.3721923828125,
+     2766.249755859375
+    ],
+    "window_aggregate_hz": [
+     544.5569458007812,
+     1479.617919921875,
+     2896.26611328125
+    ],
+    "n_windows": 2452,
+    "package_sha16": "51fb944926e41b13"
+   },
+   "o": {
+    "d_id_canonical_vs_window_aggregate": 0.16229572790467392,
+    "compares": "registered canonical anchor (PCF-1/geo-lib formants_meas) vs IdentityFactory deterministic window aggregate over n_windows corpus windows (chosen_K=1; no cluster centroid exists)",
+    "anchor_F1F2F3_hz": [
+     580.281005859375,
+     1328.7373046875,
+     2709.326171875
+    ],
+    "window_aggregate_hz": [
+     578.98876953125,
+     1268.1033935546875,
+     2903.774658203125
+    ],
+    "n_windows": 1906,
+    "package_sha16": "04d0e0d8d1afbfc5"
+   }
+  },
+  "pairwise_matrix": {
+   "a": {
+    "a": 0.0,
+    "i": 0.3132496660120398,
+    "u": 0.4292695281196447,
+    "e": 0.18991261795401385,
+    "o": 0.23784192086765113
+   },
+   "i": {
+    "a": 0.3132496660120398,
+    "i": 0.0,
+    "u": 0.2710923589379986,
+    "e": 0.16772358980943047,
+    "o": 0.33244298661927435
+   },
+   "u": {
+    "a": 0.4292695281196447,
+    "i": 0.2710923589379986,
+    "u": 0.0,
+    "e": 0.23935691016563088,
+    "o": 0.19146905256508295
+   },
+   "e": {
+    "a": 0.18991261795401385,
+    "i": 0.16772358980943047,
+    "u": 0.23935691016563088,
+    "e": 0.0,
+    "o": 0.1897158567707813
+   },
+   "o": {
+    "a": 0.23784192086765113,
+    "i": 0.33244298661927435,
+    "u": 0.19146905256508295,
+    "e": 0.1897158567707813,
+    "o": 0.0
+   }
+  },
+  "pairwise_note": "d_id between phonemes' registered anchors (PCF-1 formants_meas triples). Informational — no separation bar is registered (DR §7).",
+  "chosen_k_from_identity_set_evidence": {
+   "a": 1,
+   "i": 1,
+   "u": 1,
+   "e": 1,
+   "o": 1
+  },
+  "computed_from": {
+   "identity_factory_out.json": "206997db05e1b074",
+   "identity_set_out.json": "e2d08e0fe00a0b2e",
+   "pcf2_candidate_phonemes.json": "163df5131ebb6a7b",
+   "pcf1_canonical_phonemes.json": "24ed41de6c78323a",
+   "geometry_inversion_out.json": "026c7f30a4074f4e",
+   "geometry_inversion_sets.json": "0523fac05834ed1e",
+   "reference_acoustic_href.json": "168d638ce608bf57",
+   "reference_acoustic_out.json": "8556b3f3516dd615",
+   "kl_identity_preservation_out.json": "451dbb982d19e3ba",
+   "ep10_perceptual_layer_out.json": "769622a89f4971ff",
+   "ep11_identity_conservation_out.json": "1944235012501923",
+   "metric_implementation": "identity_factory/identity_set.py:d_id",
+   "computed_by": "build_evidence_bundle.py"
+  },
+  "status": "REGISTERED_2026-10-05"
+ }
+}

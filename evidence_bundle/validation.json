@@ -1,0 +1,302 @@
+[
+ {
+  "phoneme_id": "a",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.14572346408179693,
+   "composition_bar": 0.35,
+   "composition_within_bar": true,
+   "KL_family_d_id": 0.14572346408179693,
+   "bar": 0.8,
+   "PASS": true,
+   "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+   "note": "v2 measurement (TransitionModel v2 DR 2026-10-05); the demo-era ==0.0 composition requirement is retired by the d_id registration DR §6.1 in favor of the registered composition bar 0.35"
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.008021216028384038,
+   "multi_band_errors": {
+    "0-500": 0.0027962619888826073,
+    "500-1500": 0.010242011192014101,
+    "1500-3000": 0.007536743013388712,
+    "3000-8000": 0.007959629635811332
+   },
+   "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+   "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "source": "kl_identity_preservation_out.json (EP-07-rev2)"
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE",
+   "source": "ep10_perceptual_layer_out.json (EP-10 readiness)"
+  },
+  "provenance": {
+   "ep_gates_source": "geometry_inversion_out.json per_vowel gates; EP-G08 from kl_identity_preservation_out.json gate EP-07-2; key map recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP",
+   "raw_geometry_gate_keys": {
+    "EP-G01 positivity": true,
+    "EP-G02 smoothness": true,
+    "EP-G03 passivity": true,
+    "EP-G04 tube validity": true,
+    "EP-G05 F1/F2/F3 objective present": true,
+    "EP-G06 BW/Q NOT in production objective": true,
+    "EP-G07 H(f) produced": true,
+    "EP-G08 chain self-consistency (packaging)": true,
+    "EP-G09 cross-vowel collateral (suite)": true,
+    "EP-G10 reproducibility (suite)": true
+   }
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "i",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.21552884209345707,
+   "composition_bar": 0.35,
+   "composition_within_bar": true,
+   "KL_family_d_id": 0.21552884209345707,
+   "bar": 0.8,
+   "PASS": true,
+   "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+   "note": "v2 measurement (TransitionModel v2 DR 2026-10-05); the demo-era ==0.0 composition requirement is retired by the d_id registration DR §6.1 in favor of the registered composition bar 0.35"
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.008619846564279452,
+   "multi_band_errors": {
+    "0-500": 0.006874757565600331,
+    "500-1500": 0.007387214979133365,
+    "1500-3000": 0.010590163601478658,
+    "3000-8000": 0.008325106834189551
+   },
+   "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+   "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "source": "kl_identity_preservation_out.json (EP-07-rev2)"
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE",
+   "source": "ep10_perceptual_layer_out.json (EP-10 readiness)"
+  },
+  "provenance": {
+   "ep_gates_source": "geometry_inversion_out.json per_vowel gates; EP-G08 from kl_identity_preservation_out.json gate EP-07-2; key map recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP",
+   "raw_geometry_gate_keys": {
+    "EP-G01 positivity": true,
+    "EP-G02 smoothness": true,
+    "EP-G03 passivity": true,
+    "EP-G04 tube validity": true,
+    "EP-G05 F1/F2/F3 objective present": true,
+    "EP-G06 BW/Q NOT in production objective": true,
+    "EP-G07 H(f) produced": true,
+    "EP-G08 chain self-consistency (packaging)": true,
+    "EP-G09 cross-vowel collateral (suite)": true,
+    "EP-G10 reproducibility (suite)": true
+   }
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "u",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.29078192674965914,
+   "composition_bar": 0.35,
+   "composition_within_bar": true,
+   "KL_family_d_id": 0.29078192674965914,
+   "bar": 0.8,
+   "PASS": true,
+   "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+   "note": "v2 measurement (TransitionModel v2 DR 2026-10-05); the demo-era ==0.0 composition requirement is retired by the d_id registration DR §6.1 in favor of the registered composition bar 0.35"
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.00930579118373449,
+   "multi_band_errors": {
+    "0-500": 0.007361052559797428,
+    "500-1500": 0.012539845797027506,
+    "1500-3000": 0.0081782861331659,
+    "3000-8000": 0.009014983215182511
+   },
+   "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+   "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "source": "kl_identity_preservation_out.json (EP-07-rev2)"
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE",
+   "source": "ep10_perceptual_layer_out.json (EP-10 readiness)"
+  },
+  "provenance": {
+   "ep_gates_source": "geometry_inversion_out.json per_vowel gates; EP-G08 from kl_identity_preservation_out.json gate EP-07-2; key map recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP",
+   "raw_geometry_gate_keys": {
+    "EP-G01 positivity": true,
+    "EP-G02 smoothness": true,
+    "EP-G03 passivity": true,
+    "EP-G04 tube validity": true,
+    "EP-G05 F1/F2/F3 objective present": true,
+    "EP-G06 BW/Q NOT in production objective": true,
+    "EP-G07 H(f) produced": true,
+    "EP-G08 chain self-consistency (packaging)": true,
+    "EP-G09 cross-vowel collateral (suite)": true,
+    "EP-G10 reproducibility (suite)": true
+   }
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "e",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.2226770265670752,
+   "composition_bar": 0.35,
+   "composition_within_bar": true,
+   "KL_family_d_id": 0.2226770265670752,
+   "bar": 0.8,
+   "PASS": true,
+   "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+   "note": "v2 measurement (TransitionModel v2 DR 2026-10-05); the demo-era ==0.0 composition requirement is retired by the d_id registration DR §6.1 in favor of the registered composition bar 0.35"
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.008395041384314045,
+   "multi_band_errors": {
+    "0-500": 0.004411384174769356,
+    "500-1500": 0.009588834084562955,
+    "1500-3000": 0.00890000652410996,
+    "3000-8000": 0.008245171958868387
+   },
+   "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+   "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "source": "kl_identity_preservation_out.json (EP-07-rev2)"
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE",
+   "source": "ep10_perceptual_layer_out.json (EP-10 readiness)"
+  },
+  "provenance": {
+   "ep_gates_source": "geometry_inversion_out.json per_vowel gates; EP-G08 from kl_identity_preservation_out.json gate EP-07-2; key map recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP",
+   "raw_geometry_gate_keys": {
+    "EP-G01 positivity": true,
+    "EP-G02 smoothness": true,
+    "EP-G03 passivity": true,
+    "EP-G04 tube validity": true,
+    "EP-G05 F1/F2/F3 objective present": true,
+    "EP-G06 BW/Q NOT in production objective": true,
+    "EP-G07 H(f) produced": true,
+    "EP-G08 chain self-consistency (packaging)": true,
+    "EP-G09 cross-vowel collateral (suite)": true,
+    "EP-G10 reproducibility (suite)": true
+   }
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "phoneme_id": "o",
+  "ep_gates": {
+   "EP-G01_positivity": true,
+   "EP-G02_smoothness": true,
+   "EP-G03_passivity": true,
+   "EP-G04_tube_validity": true,
+   "EP-G05_F1F2F3": true,
+   "EP-G06_BW_Q": true,
+   "EP-G07_Hf": true,
+   "EP-G09_cross_vowel": true,
+   "EP-G10_reproducibility": true,
+   "EP-G08_FD_WG_agreement": true
+  },
+  "identity_conservation": {
+   "composition_d_id": 0.24347723077868627,
+   "composition_bar": 0.35,
+   "composition_within_bar": true,
+   "KL_family_d_id": 0.24347723077868627,
+   "bar": 0.8,
+   "PASS": true,
+   "source": "ep11_identity_conservation_out.json (EP-11 v2 real measurement)",
+   "note": "v2 measurement (TransitionModel v2 DR 2026-10-05); the demo-era ==0.0 composition requirement is retired by the d_id registration DR §6.1 in favor of the registered composition bar 0.35"
+  },
+  "renderer_preservation": {
+   "H_render_vs_H_ref_LSD": 0.009099488841183919,
+   "multi_band_errors": {
+    "0-500": 0.004204657318009672,
+    "500-1500": 0.012835293192575387,
+    "1500-3000": 0.008524002982600129,
+    "3000-8000": 0.008664384738928572
+   },
+   "pair": "H_wg_vs_H_kl_ss (same-family identity gate)",
+   "classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "source": "kl_identity_preservation_out.json (EP-07-rev2)"
+  },
+  "perceptual": {
+   "G1-C": "GREEN",
+   "G1-R": "GREEN",
+   "G1-P": "INFORMATIVE",
+   "source": "ep10_perceptual_layer_out.json (EP-10 readiness)"
+  },
+  "provenance": {
+   "ep_gates_source": "geometry_inversion_out.json per_vowel gates; EP-G08 from kl_identity_preservation_out.json gate EP-07-2; key map recorded in evidence_bundle._GEOMETRY_GATE_KEY_MAP",
+   "raw_geometry_gate_keys": {
+    "EP-G01 positivity": true,
+    "EP-G02 smoothness": true,
+    "EP-G03 passivity": true,
+    "EP-G04 tube validity": true,
+    "EP-G05 F1/F2/F3 objective present": true,
+    "EP-G06 BW/Q NOT in production objective": true,
+    "EP-G07 H(f) produced": true,
+    "EP-G08 chain self-consistency (packaging)": true,
+    "EP-G09 cross-vowel collateral (suite)": true,
+    "EP-G10 reproducibility (suite)": true
+   }
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ }
+]

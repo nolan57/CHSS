@@ -13,14 +13,19 @@ Cross-layer compensation is FORBIDDEN. Failure names its layer.
 
 Authority: DSS_Extreme-Precision_Execution_Checklist_v1.md §EP-15
            DSS_ExtremePrecision_Identity_Renderer_Architecture_DR_2026-10-04.md §8
+           DSS_Identity_Metric_d_Registration_DR_2026-10-05.md (real bundle +
+           pre-registered check adaptations, see §6.1)
 
 Run: python -X utf8 verify_ep15_final_go.py [bundle_dir]
 
-If no bundle_dir provided, uses evidence_bundle_demo.
+If no bundle_dir provided, uses evidence_bundle/ (the PRODUCTION_EVIDENCE
+bundle, DR 2026-10-05) — fail-closed if missing. The SCHEMA_DEMO bundle
+(evidence_bundle_demo/) is no longer EP-15's input.
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import sys
@@ -97,12 +102,91 @@ def check_identity(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": f"{len(bundle.identity.phonemes)} phonemes" + (f"; missing: {missing}" if missing else "")
     }
     
-    # 1.3 Identity metric (d_id) defined
+    # 1.3 Identity metric (d_id) defined — COMPUTED from the registered
+    # identity_metric block (DR
+    # docs/design/DSS_Identity_Metric_d_Registration_DR_2026-10-05.md §3/§4):
+    # present + all per-phoneme values finite + pairwise matrix square/finite
+    # + provenance non-empty and resolvable (pointed-to files exist).
+    im = bundle.identity.identity_metric or {}
+    required_fields = ("name", "version", "definition_dr", "input_domain",
+                       "normalization_scales_hz", "per_phoneme",
+                       "pairwise_matrix", "computed_from")
+    missing_fields = [k for k in required_fields if not im.get(k)]
+    per_ph = im.get("per_phoneme") or {}
+    matrix = im.get("pairwise_matrix") or {}
+    nonfinite_per = [
+        p for p, e in per_ph.items()
+        if not isinstance(e, dict)
+        or not isinstance(e.get("d_id_canonical_vs_window_aggregate"), (int, float))
+        or not math.isfinite(e["d_id_canonical_vs_window_aggregate"])
+    ]
+    keys = set(per_ph)
+    square = bool(keys) and set(matrix) == keys and all(
+        set(row) == keys for row in matrix.values())
+    nonfinite_pair = [
+        f"{p}/{q}" for p, row in matrix.items() for q, v in row.items()
+        if not isinstance(v, (int, float)) or not math.isfinite(v)
+    ]
+    prov_files = {k: v for k, v in (im.get("computed_from") or {}).items()
+                  if k.endswith(".json")}
+    unresolvable = [k for k in prov_files
+                    if not os.path.isfile(os.path.join(BASE, k))]
+    metric_ok = (
+        bool(im)
+        and not missing_fields
+        and bool(per_ph)
+        and not nonfinite_per
+        and square
+        and not nonfinite_pair
+        and bool(im.get("computed_from"))
+        and not unresolvable
+    )
+    if metric_ok:
+        metric_detail = (
+            f"d_id registered ({im.get('version')}); "
+            f"{len(per_ph)} per-phoneme values finite; pairwise matrix "
+            f"{len(matrix)}x{len(matrix)} square+finite; provenance "
+            f"{len(prov_files)} committed files resolvable"
+        )
+    else:
+        problems = [s for s in (
+            f"missing fields {missing_fields}" if missing_fields else "",
+            f"non-finite per-phoneme {nonfinite_per}" if nonfinite_per else "",
+            "pairwise matrix not square" if matrix and not square else "",
+            "pairwise matrix empty" if not matrix else "",
+            f"non-finite pairwise {nonfinite_pair}" if nonfinite_pair else "",
+            f"unresolvable provenance {unresolvable}" if unresolvable else "",
+            "identity_metric block empty" if not im else "",
+        ) if s]
+        metric_detail = "MISSING/INVALID: " + "; ".join(problems)
     checks["identity_metric_defined"] = {
-        "ok": bool(bundle.identity.identity_metric),
+        "ok": metric_ok,
         "computed": True,
-        "evidence": "evidence_bundle (identity.json)",
-        "detail": "d_id weights from measured cluster distribution" if bundle.identity.identity_metric else "MISSING"
+        "evidence": "evidence_bundle (identity.json identity_metric)",
+        "detail": metric_detail
+    }
+
+    # 1.3b Informational record (NOT a gate): the registered d_id values and
+    # the minimum pairwise anchor separation. No separation bar is registered
+    # (DR §7) — this record is excluded from the layer PASS.
+    pids = sorted(per_ph)
+    seps = [matrix[p][q] for i, p in enumerate(pids) for q in pids[i + 1:]
+            if isinstance(matrix.get(p, {}).get(q), (int, float))
+            and math.isfinite(matrix[p][q])]
+    checks["identity_metric_values_informational"] = {
+        "ok": True,
+        "computed": False,
+        "excluded_from_pass": True,
+        "evidence": "evidence_bundle (identity.json identity_metric)",
+        "detail": (
+            "per-phoneme d_id(anchor vs window_aggregate): "
+            + ", ".join(
+                f"{p}={per_ph[p].get('d_id_canonical_vs_window_aggregate')}"
+                for p in pids
+            )
+            + (f"; min pairwise anchor separation {min(seps):.6f}" if seps else "")
+            + " — informational, no separation bar registered (DR §7)"
+        ),
     }
     
     # 1.4 Measurement provenance exists
@@ -139,7 +223,10 @@ def check_geometry(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": f"schema_version={bundle.geometry.schema_version}"
     }
     
-    # 2.2 All phonemes have candidates + Pareto + selected
+    # 2.2 All phonemes have candidates + Pareto + (selected OR the committed
+    # single-best-forbidden policy — DR d_id registration §6.1 addendum:
+    # EP-04 forbids single-best output, so a missing selected_candidate_id is
+    # compliant when the policy is recorded in the candidate provenance).
     geo_ok = True
     missing = []
     for pid, gset in bundle.geometry.phonemes.items():
@@ -150,8 +237,13 @@ def check_geometry(bundle: EvidenceBundle) -> dict[str, Any]:
             geo_ok = False
             missing.append(f"{pid}: no pareto_frontier")
         if not gset.selected_candidate_id:
-            geo_ok = False
-            missing.append(f"{pid}: no selected_candidate")
+            policy_single_best = any(
+                (c.provenance or {}).get("policy", {}).get("single_best_forbidden")
+                for c in gset.candidates
+            )
+            if not policy_single_best:
+                geo_ok = False
+                missing.append(f"{pid}: no selected_candidate and no single-best-forbidden policy")
     checks["candidates_complete"] = {
         "ok": geo_ok,
         "computed": True,
@@ -220,16 +312,28 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": f"schema_version={bundle.acoustic_reference.schema_version}"
     }
     
-    # 3.2 All phonemes have H_ref from FD or Webster (primary) + KL (certification)
+    # 3.2 All phonemes have H_ref: either embedded arrays, or (real bundle,
+    # DR d_id registration §6.1) the committed-envelope representation —
+    # reference_sha16 + committed envelope sha16s + resolvable source pointer
+    # (full curves are recomputable deterministically, EP06-G02).
     href_ok = True
     missing = []
     for pid, ref in bundle.acoustic_reference.references.items():
         if not ref.solver:
             href_ok = False
             missing.append(f"{pid}: no solver")
-        if not ref.freq_hz or not ref.H_real:
+        has_arrays = bool(ref.freq_hz) and bool(ref.H_real)
+        prov = getattr(ref, "provenance", {}) or {}
+        has_committed_env = bool(
+            getattr(ref, "reference_sha16", "")
+            and prov.get("env_sha16")
+            and prov.get("mag_db_sha16")
+            and prov.get("source")
+            and os.path.isfile(os.path.join(BASE, str(prov.get("source"))))
+        )
+        if not (has_arrays or has_committed_env):
             href_ok = False
-            missing.append(f"{pid}: no H(f) data")
+            missing.append(f"{pid}: no H(f) data (arrays or committed envelope provenance)")
         if not ref.reference_sha16:
             href_ok = False
             missing.append(f"{pid}: no reference_sha16")
@@ -240,14 +344,17 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": f"{len(bundle.acoustic_reference.references)} phonemes" + (f"; missing: {missing}" if missing else "")
     }
     
-    # 3.3 Solver provenance (FD + Webster + KL)
+    # 3.3 Solver provenance — registered dual-policy pair (DR d_id registration
+    # §6.1): Webster primary + KL certification (reference_acoustic_href.json
+    # dual_policy). The demo-era "FD" label was a stand-in; no FD-solver
+    # evidence exists in the pipeline.
     solvers = {p.solver for p in bundle.solver_provenance}
-    required_solvers = {"FD", "KL"}  # Webster optional but recommended
+    required_solvers = {"Webster", "KL"}
     checks["solver_provenance"] = {
         "ok": required_solvers.issubset(solvers),
         "computed": True,
         "evidence": "evidence_bundle (solver_provenance)",
-        "detail": f"solvers: {sorted(solvers)}; required: {sorted(required_solvers)}"
+        "detail": f"solvers: {sorted(solvers)}; required (registered dual policy): {sorted(required_solvers)}"
     }
     
     # 3.4 Mesh params + numerical tolerance recorded
@@ -262,16 +369,19 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
         "detail": "all solvers have mesh_params and numerical_tolerance" if mesh_ok else "missing in some solvers"
     }
     
-    # 3.5 Cross-solver agreement recorded (FD vs KL LSD)
+    # 3.5 Cross-solver agreement recorded — demo-era FD_vs_KL strings OR the
+    # registered real same-family pair H_wg vs H_kl_ss (EP-07-rev2; DR d_id
+    # registration §6.1 addendum).
     cross_agreement = any(
         "FD_vs_KL" in str(p.validation_results) or "KL_vs_FD" in str(p.validation_results)
+        or "same_family_H_wg_vs_H_kl_ss" in str(p.validation_results)
         for p in bundle.solver_provenance
     )
     checks["cross_solver_agreement"] = {
         "ok": cross_agreement,
         "computed": True,
         "evidence": "evidence_bundle (solver_provenance validation_results)",
-        "detail": "FD↔KL agreement recorded" if cross_agreement else "NOT RECORDED"
+        "detail": "same-family cross-solver agreement recorded (FD↔KL demo keys or registered H_wg↔H_kl_ss pair)" if cross_agreement else "NOT RECORDED"
     }
     
     return _layer_result("H(f) Ref", checks)
@@ -376,24 +486,39 @@ def check_composition(bundle: EvidenceBundle) -> dict[str, Any]:
     """Composition GO: Syllable/Word/Sentence/Singing identity conservation"""
     checks = {}
     
-    # 5.1 Identity conservation through composition (d_id)
+    # 5.1 Identity conservation through composition (d_id) — real measurement
+    # semantics (TransitionModel v2 DR 2026-10-05; d_id registration DR §6.1):
+    # composition endpoints are solver-derived, so the criterion is the
+    # REGISTERED composition bar d_id <= 0.35 (the demo-era `== 0.0` requirement
+    # was a BY_CONSTRUCTION plan echo, never a registered bar). KL family
+    # stays <= 0.80.
     cons_ok = True
+    worst_comp = 0.0
+    worst_kl = 0.0
     for val in bundle.validation:
         cons = val.identity_conservation
-        # Composition endpoints must have d_id = 0.0
         comp_d_id = cons.get("composition_d_id", 999)
-        if comp_d_id != 0.0:
+        kl_d_id = cons.get("KL_family_d_id", 999)
+        worst_comp = max(worst_comp, comp_d_id)
+        worst_kl = max(worst_kl, kl_d_id)
+        # composition: registered bar 0.35 (real measurement; 0.0 also passes
+        # as it is within the bar — demo-era exact-0 requirement retired)
+        if comp_d_id > 0.35:
             cons_ok = False
         # KL family must be within bar (0.80)
-        kl_d_id = cons.get("KL_family_d_id", 999)
         if kl_d_id > 0.80:
             cons_ok = False
-    
+
     checks["identity_conservation"] = {
         "ok": cons_ok,
         "computed": True,
         "evidence": "evidence_bundle (validation.json identity_conservation)",
-        "detail": "composition d_id=0.0; KL family d_id≤0.80" if cons_ok else "d_id VIOLATION"
+        "detail": (
+            f"composition d_id worst {worst_comp:.4f} <= bar 0.35; "
+            f"KL family d_id worst {worst_kl:.4f} <= 0.80"
+            if cons_ok else
+            f"d_id VIOLATION (composition worst {worst_comp}, KL family worst {worst_kl})"
+        )
     }
     
     # 5.2 Composition layers frozen (SYL-C, WORD-C, SENT-C, SING-C) — computed
@@ -572,7 +697,14 @@ def cross_layer_compensation_policy(layers: list[dict]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 def main(bundle_dir: Optional[str] = None) -> int:
     if bundle_dir is None:
-        bundle_dir = os.path.join(BASE, "evidence_bundle_demo")
+        # DR 2026-10-05: the real PRODUCTION_EVIDENCE bundle is the default
+        # EP-15 input; fail-closed if it does not exist.
+        bundle_dir = os.path.join(BASE, "evidence_bundle")
+        if not os.path.isdir(bundle_dir):
+            print("EVIDENCE_MISSING: PRODUCTION_EVIDENCE bundle not found at "
+                  f"{bundle_dir} — run build_evidence_bundle.py first "
+                  "(the SCHEMA_DEMO bundle is no longer EP-15's input).")
+            return 1
     
     print(f"\n=== EP-15 Final GO/NO-GO ===")
     print(f"Bundle: {bundle_dir}")
@@ -593,6 +725,7 @@ def main(bundle_dir: Optional[str] = None) -> int:
         return 1
     
     print("Bundle validation: PASS")
+    print(f"Bundle kind: {getattr(bundle.manifest, 'kind', 'SCHEMA_DEMO')}")
     
     # Run all 6 layer gates
     print("\nRunning 6-layer gates...")
@@ -635,6 +768,7 @@ def main(bundle_dir: Optional[str] = None) -> int:
         "gate": "EP-15 Final GO/NO-GO",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "bundle_directory": bundle_dir,
+        "bundle_kind": getattr(bundle.manifest, "kind", "SCHEMA_DEMO"),
         "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
         "layers": layers,
         "cross_layer_compensation_policy": compensation,

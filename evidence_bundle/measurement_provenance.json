@@ -1,0 +1,32 @@
+[
+ {
+  "corpus_id": "opencpop",
+  "corpus_version": "data03_stg2_real_geo/geo_library.npz + dA9_vowel_geo_lib.npz",
+  "speaker_ids": [
+   "multi-opencpop"
+  ],
+  "window_selection": {
+   "per_phoneme_n_windows": {
+    "a": 480,
+    "i": 2590,
+    "u": 1536,
+    "e": 2452,
+    "o": 1906
+   },
+   "total_windows": 8964.0
+  },
+  "measurement_tool": "LPC18-root-median (data03_stg2_real_geo.frame_formants/window_formants)",
+  "measurement_params": {
+   "identity_authority": "geo-lib formants_meas",
+   "bw_q": "progressive/diagnostic (not identity hard gates yet)",
+   "f4": "diagnostic/conditional (not primary)"
+  },
+  "rejected_windows": [],
+  "rejection_reasons": {},
+  "q_g_stats": {
+   "aggregation_weight_mean": 0.37143139203407427
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ }
+]

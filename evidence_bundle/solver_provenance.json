@@ -1,0 +1,66 @@
+[
+ {
+  "solver": "Webster",
+  "version": "webster-lossy-chain-v1",
+  "mesh_params": {
+   "n_seg": 44,
+   "tube_length_m": 0.175,
+   "f_lo": 80.0,
+   "f_hi": 8000.0,
+   "f_step": 10.0,
+   "boundary": "closed-glottis ABCD + Robin lip (zeta analytic)"
+  },
+  "numerical_tolerance": {
+   "finite": true,
+   "env_smooth_win": 3,
+   "formant_prominence_db": 1.0
+  },
+  "validation_results": {
+   "role": "primary H_ref (cross-family diagnostic per dual_policy)",
+   "cross_family_envelope_lsd_db": {
+    "a": 16.793296194808022,
+    "i": 17.259738108533025,
+    "u": 17.153283777046685,
+    "e": 17.065296541908364,
+    "o": 16.89159491186674
+   },
+   "classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+   "deterministic_rebuild_identical": {
+    "a": true,
+    "i": true,
+    "u": true,
+    "e": true,
+    "o": true
+   },
+   "source": "reference_acoustic_out.json (EP-06 cross_check + rebuild)"
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ },
+ {
+  "solver": "KL",
+  "version": "kl-state-space-resolvent-v1",
+  "mesh_params": {
+   "n_seg": 44,
+   "note": "state-space resolvent H_kl_ss; waveguide renderer H_wg sampled at 86500 Hz (EP-07)"
+  },
+  "numerical_tolerance": {
+   "rel": 1e-09
+  },
+  "validation_results": {
+   "role": "certification reference for KLRenderer (H_wg ≈ H_kl_ss dual)",
+   "same_family_H_wg_vs_H_kl_ss_shape_lsd_db": {
+    "a": 0.008021216028384038,
+    "i": 0.008619846564279452,
+    "u": 0.00930579118373449,
+    "e": 0.008395041384314045,
+    "o": 0.009099488841183919
+   },
+   "same_family_bar_lsd_db_ep07": 2.0,
+   "ep15_renderer_tolerance_lsd_db": 0.01,
+   "source": "kl_identity_preservation_out.json (EP-07-rev2 per_vowel H_wg_vs_H_kl_ss)"
+  },
+  "date_utc": "2026-10-05T01:56:43.640691+00:00",
+  "schema_version": 1
+ }
+]
