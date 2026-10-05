@@ -4,6 +4,7 @@
  "verdict": "PASS",
  "gates": {
   "EP-11-2 KL/waveguide observation within d_id bar (0.8)": true,
+  "EP-11-3 v2 composition endpoints within d_id bar (0.35, real)": true,
   "EP-11-4 full chain recorded P→…→Sentence": true,
   "EP-11-5 Webster cross-family recorded (recorded-only)": true,
   "EP-11-G01 PCF-1 freeze hash matches": true,
@@ -24,15 +25,9 @@
     "a": [
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
      0.0
     ],
     "i": [
-     0.0,
-     0.0,
-     0.0,
      0.0,
      0.0,
      0.0
@@ -40,15 +35,9 @@
     "u": [
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
      0.0
     ],
     "e": [
-     0.0,
-     0.0,
-     0.0,
      0.0,
      0.0,
      0.0
@@ -56,71 +45,8 @@
     "o": [
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
      0.0
     ]
-   }
-  },
-  {
-   "id": "EP-11-3 composition endpoints within d_id bar",
-   "type": "BY_CONSTRUCTION",
-   "excluded_from_pass": true,
-   "detail": "endpoint equals registered target by construction (plan echo); not a conservation measurement",
-   "stages": [
-    "Syllable_CVC_nucleus",
-    "Word_CV_end",
-    "Sentence_last_V"
-   ],
-   "per_vowel_d_id": {
-    "a": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "i": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "u": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "e": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "o": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "per_vowel_d_id_final_vs_initial": {
-    "a": 0.0,
-    "i": 0.0,
-    "u": 0.0,
-    "e": 0.0,
-    "o": 0.0
    }
   }
  ],
@@ -132,7 +58,7 @@
    300.0,
    400.0
   ],
-  "note": "identity distance, not byte equality of waveforms; bars unchanged from the original gate — composition bar retained as metadata only (composition endpoints are BY_CONSTRUCTION plan echoes, not gated)"
+  "note": "identity distance, not byte equality of waveforms; observation bar 0.8 unchanged; composition bar 0.35 restored as a REAL gate (v2, DR 2026-10-05 — composition endpoints are TransitionModel solver-derived from the planned geometry, no longer plan echoes)"
  },
  "per_vowel": {
   "a": {
@@ -252,59 +178,59 @@
      "stage": "Syllable_CVC_nucleus",
      "kind": "composition",
      "observed_F1F2F3": [
-      644.578857421875,
-      1493.7774658203125,
-      2650.5087890625
+      670.0,
+      1530.0,
+      2500.0
      ],
      "registered_F1F2F3": [
       644.578857421875,
       1493.7774658203125,
       2650.5087890625
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.14572346408179693,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Word_CV_end",
      "kind": "composition",
      "observed_F1F2F3": [
-      644.578857421875,
-      1493.7774658203125,
-      2650.5087890625
+      670.0,
+      1530.0,
+      2500.0
      ],
      "registered_F1F2F3": [
       644.578857421875,
       1493.7774658203125,
       2650.5087890625
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.14572346408179693,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Sentence_last_V",
      "kind": "composition",
      "observed_F1F2F3": [
-      644.578857421875,
-      1493.7774658203125,
-      2650.5087890625
+      670.0,
+      1530.0,
+      2500.0
      ],
      "registered_F1F2F3": [
       644.578857421875,
       1493.7774658203125,
       2650.5087890625
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.14572346408179693,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     }
    ],
-   "d_id_final_vs_initial": 0.0,
-   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+   "d_id_final_vs_initial": 0.14572346408179693,
+   "final_vs_initial": "v2 MEASUREMENT (gated with the composition bar)"
   },
   "i": {
    "registered": [
@@ -423,59 +349,59 @@
      "stage": "Syllable_CVC_nucleus",
      "kind": "composition",
      "observed_F1F2F3": [
-      490.02301025390625,
-      1593.0235595703125,
-      2744.82421875
+      560.0,
+      1560.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       490.02301025390625,
       1593.0235595703125,
       2744.82421875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.21552884209345707,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Word_CV_end",
      "kind": "composition",
      "observed_F1F2F3": [
-      490.02301025390625,
-      1593.0235595703125,
-      2744.82421875
+      560.0,
+      1560.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       490.02301025390625,
       1593.0235595703125,
       2744.82421875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.21552884209345707,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Sentence_last_V",
      "kind": "composition",
      "observed_F1F2F3": [
-      490.02301025390625,
-      1593.0235595703125,
-      2744.82421875
+      560.0,
+      1560.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       490.02301025390625,
       1593.0235595703125,
       2744.82421875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.21552884209345707,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     }
    ],
-   "d_id_final_vs_initial": 0.0,
-   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+   "d_id_final_vs_initial": 0.21552884209345707,
+   "final_vs_initial": "v2 MEASUREMENT (gated with the composition bar)"
   },
   "u": {
    "registered": [
@@ -594,59 +520,59 @@
      "stage": "Syllable_CVC_nucleus",
      "kind": "composition",
      "observed_F1F2F3": [
-      462.0528869628906,
-      1305.4620361328125,
-      2769.309814453125
+      550.0,
+      1420.0,
+      2600.0
      ],
      "registered_F1F2F3": [
       462.0528869628906,
       1305.4620361328125,
       2769.309814453125
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.29078192674965914,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Word_CV_end",
      "kind": "composition",
      "observed_F1F2F3": [
-      462.0528869628906,
-      1305.4620361328125,
-      2769.309814453125
+      550.0,
+      1420.0,
+      2600.0
      ],
      "registered_F1F2F3": [
       462.0528869628906,
       1305.4620361328125,
       2769.309814453125
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.29078192674965914,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Sentence_last_V",
      "kind": "composition",
      "observed_F1F2F3": [
-      462.0528869628906,
-      1305.4620361328125,
-      2769.309814453125
+      550.0,
+      1420.0,
+      2600.0
      ],
      "registered_F1F2F3": [
       462.0528869628906,
       1305.4620361328125,
       2769.309814453125
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.29078192674965914,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     }
    ],
-   "d_id_final_vs_initial": 0.0,
-   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+   "d_id_final_vs_initial": 0.29078192674965914,
+   "final_vs_initial": "v2 MEASUREMENT (gated with the composition bar)"
   },
   "e": {
    "registered": [
@@ -765,59 +691,59 @@
      "stage": "Syllable_CVC_nucleus",
      "kind": "composition",
      "observed_F1F2F3": [
-      548.2244262695312,
-      1481.3721923828125,
-      2766.249755859375
+      610.0,
+      1520.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       548.2244262695312,
       1481.3721923828125,
       2766.249755859375
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.2226770265670752,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Word_CV_end",
      "kind": "composition",
      "observed_F1F2F3": [
-      548.2244262695312,
-      1481.3721923828125,
-      2766.249755859375
+      610.0,
+      1520.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       548.2244262695312,
       1481.3721923828125,
       2766.249755859375
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.2226770265670752,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Sentence_last_V",
      "kind": "composition",
      "observed_F1F2F3": [
-      548.2244262695312,
-      1481.3721923828125,
-      2766.249755859375
+      610.0,
+      1520.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       548.2244262695312,
       1481.3721923828125,
       2766.249755859375
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.2226770265670752,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     }
    ],
-   "d_id_final_vs_initial": 0.0,
-   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+   "d_id_final_vs_initial": 0.2226770265670752,
+   "final_vs_initial": "v2 MEASUREMENT (gated with the composition bar)"
   },
   "o": {
    "registered": [
@@ -936,67 +862,68 @@
      "stage": "Syllable_CVC_nucleus",
      "kind": "composition",
      "observed_F1F2F3": [
-      580.281005859375,
-      1328.7373046875,
-      2709.326171875
+      640.0,
+      1440.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       580.281005859375,
       1328.7373046875,
       2709.326171875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.24347723077868627,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Word_CV_end",
      "kind": "composition",
      "observed_F1F2F3": [
-      580.281005859375,
-      1328.7373046875,
-      2709.326171875
+      640.0,
+      1440.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       580.281005859375,
       1328.7373046875,
       2709.326171875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.24347723077868627,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     },
     {
      "stage": "Sentence_last_V",
      "kind": "composition",
      "observed_F1F2F3": [
-      580.281005859375,
-      1328.7373046875,
-      2709.326171875
+      640.0,
+      1440.0,
+      2560.0
      ],
      "registered_F1F2F3": [
       580.281005859375,
       1328.7373046875,
       2709.326171875
      ],
-     "d_id": 0.0,
-     "type": "BY_CONSTRUCTION",
-     "excluded_from_pass": true,
-     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+     "d_id": 0.24347723077868627,
+     "type": "MEASUREMENT",
+     "ok": true,
+     "bar": 0.35
     }
    ],
-   "d_id_final_vs_initial": 0.0,
-   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
+   "d_id_final_vs_initial": 0.24347723077868627,
+   "final_vs_initial": "v2 MEASUREMENT (gated with the composition bar)"
   }
  },
- "summary": "EP-11 PASS — a:d_final=0.0, i:d_final=0.0, u:d_final=0.0, e:d_final=0.0, o:d_final=0.0",
+ "summary": "EP-11 PASS — a:d_final=0.14572346408179693, i:d_final=0.21552884209345707, u:d_final=0.29078192674965914, e:d_final=0.2226770265670752, o:d_final=0.24347723077868627",
  "next": [
   "EP-12 Runtime contract (READ-only identity; EXECUTE realization)",
   "EP-13 C++ alignment after Python schema freeze"
  ],
  "refs": [
+  "docs/design/DSS_TransitionModel_Geometry_Derived_Formants_DR_2026-10-05.md",
   "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 11",
   "identity_factory.identity_set.d_id"
  ]

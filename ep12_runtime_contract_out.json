@@ -310,22 +310,32 @@
      {
       "module": "__future__",
       "kind": "external",
-      "line": 11
+      "line": 32
      },
      {
       "module": "dataclasses",
       "kind": "external",
-      "line": 13
+      "line": 34
      },
      {
       "module": "typing",
       "kind": "external",
-      "line": 14
+      "line": 35
      },
      {
       "module": "numpy",
       "kind": "external",
-      "line": 16
+      "line": 37
+     },
+     {
+      "module": "torch",
+      "kind": "external",
+      "line": 99
+     },
+     {
+      "module": "tract",
+      "kind": "local",
+      "line": 100
      }
     ],
     "imports_runtime_contract": false

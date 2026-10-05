@@ -1,26 +1,44 @@
 {
  "phase": "EP-09",
- "gate": "EP-09 TransitionModel v1 + CV coarticulation",
+ "gate": "EP-09 TransitionModel v2 (geometry-derived) + CV coarticulation",
  "verdict": "PASS",
  "gates": {
   "EP-09-1 CV suite @120 and @385": true,
   "EP-09-2 VC implemented": true,
   "EP-09-2 CVC implemented": true,
   "EP-09-2 CCV implemented": true,
-  "EP-09-3 endpoint identity == formants_meas": true,
-  "EP-09-3 continuity (no formant cliff)": true,
+  "EP-09-3 v2-ENDPOINT solver-derived vowel endpoint d_id <= 0.8": true,
+  "EP-09-3 continuity (no formant cliff over detected frames)": true,
   "EP-09-G01 F0 does not change identity targets": true,
   "EP-09-G02 PCF-1 / identity non-rewrite": true,
   "EP-09-G03 TransitionModel deterministic": true
  },
  "gate_detail": {
-  "EP-09-3 endpoint identity == formants_meas": "endpoint identity is by construction (plan echo of registered targets); continuity/no-cliff gates are the real measurements"
+  "EP-09-3 v2-ENDPOINT": "REAL measurement (v2, DR 2026-10-05): vowel-side endpoint formants are solver-derived from the planned geometry via the runtime KL waveguide instrument (same family/settings/grid as the EP-11 H_wg_live observation stage); d_id vs the registered formants_meas is gated at 0.8. Registered formants_meas stay the declared identity (PCF-1); geometry does not redefine it.",
+  "EP-09-3 continuity": "max per-frame jump over DETECTED consecutive frames <= 80 Hz; closure frames with no detectable formants are null and excluded (coverage fraction recorded, informational)."
  },
- "model": "TransitionModel-v1-smoothstep",
+ "model": "TransitionModel-v2-geometry-derived",
  "bars": {
-  "endpoint_match_hz": 1.0,
+  "endpoint_d_id_max": 0.8,
+  "d_id_scales_hz": [
+   200.0,
+   300.0,
+   400.0
+  ],
   "max_frame_jump_hz": 80.0,
   "note": "contextual identity gate — not isolated-vowel 5-AFC"
+ },
+ "solver": {
+  "instrument": "TractWaveguide impulse (8192 samples, float64) → rfft → 80–8000 Hz / 10 Hz grid → envelope-maxima picker n=3 (EP-11 H_wg_live family); tract.waveguide is runtime EXECUTE-side physics (EP-12-allowed import)",
+  "unique_frames_evaluated": 284,
+  "cache_hits": 525,
+  "runtime_s": 28.11
+ },
+ "coverage": {
+  "min": 1.0,
+  "mean": 1.0,
+  "n_trajectories_below_1": 0,
+  "note": "informational: closure frames with no detectable formants are excluded from the continuity gate"
  },
  "suite": [
   {
@@ -30,42 +48,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     644.578857421875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1493.7774658203125
+     1430.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2650.5087890625
+     2340.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.148246415480116,
-     "F2": 20.313577859765246,
-     "F3": 18.02186667243859
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -74,11 +101,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0494cba8fb79d132"
+   "traj_sha16": "470f4a465daa7ad0"
   },
   {
    "label": "ab@120",
@@ -87,31 +121,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     644.578857421875,
-     547.8920288085938
+     670.0,
+     650.0
     ],
     "endpoint_F2": [
-     1493.7774658203125,
-     1643.155212402344
+     1530.0,
+     1430.0
     ],
     "endpoint_F3": [
-     2650.5087890625,
-     2783.0342285156253
+     2500.0,
+     2340.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.148246415480116,
-     "F2": 20.313577859765473,
-     "F3": 18.02186667243859
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -122,20 +160,32 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "46bd3cfd54fe7ec8"
+   "traj_sha16": "aba82fd62e1c281f"
   },
   {
    "label": "bab@120-onset",
@@ -144,42 +194,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     644.578857421875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1493.7774658203125
+     1430.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2650.5087890625
+     2340.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 16.04815673828125,
-     "F2": 24.793837224178333,
-     "F3": 21.996677879051276
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 40.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -188,11 +247,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "32aa29f1e980a5fd"
+   "traj_sha16": "09bbd953341762d0"
   },
   {
    "label": "bab@120-offset",
@@ -201,31 +267,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     644.578857421875,
-     547.8920288085938
+     670.0,
+     650.0
     ],
     "endpoint_F2": [
-     1493.7774658203125,
-     1643.155212402344
+     1530.0,
+     1430.0
     ],
     "endpoint_F3": [
-     2650.5087890625,
-     2783.0342285156253
+     2500.0,
+     2340.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.654358886718683,
-     "F2": 14.915644621672527,
-     "F3": 13.232910546875246
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -236,20 +306,32 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0769e9d6dc59b257"
+   "traj_sha16": "d274404217b53ed8"
   },
   {
    "label": "bda@120-cluster",
@@ -258,52 +340,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     580.1209716796875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1867.2218322753906
+     1430.0,
+     1540.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2915.55966796875
+     2340.0,
+     2480.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.917032480239868,
-     "F2": 41.1372309923172,
-     "F3": 24.33084239959726
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 40.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.000353929371485329,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      580.1209716796875,
-      1867.2218322753906,
-      2915.55966796875
+      670.0,
+      1540.0,
+      2480.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1540.0,
+      2480.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "3ded42b655261915"
+   "traj_sha16": "f24640d9afd75cc2"
   },
   {
    "label": "bda@120-nucleus",
@@ -312,42 +410,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     580.1209716796875,
-     644.578857421875
+     670.0,
+     670.0
     ],
     "endpoint_F2": [
-     1867.2218322753906,
-     1493.7774658203125
+     1540.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2915.55966796875,
-     2650.5087890625
+     2480.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.834064960479736,
-     "F2": 68.562051653862,
-     "F3": 48.66168479919452
+     "F1": 0.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 7.900000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      580.1209716796875,
-      1867.2218322753906,
-      2915.55966796875
+      670.0,
+      1540.0,
+      2480.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1540.0,
+      2480.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -356,11 +463,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "5b29baa6c17f93aa"
+   "traj_sha16": "28e2f2c9b41497a6"
   },
   {
    "label": "be@120",
@@ -369,42 +483,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     548.2244262695312
+     590.0,
+     610.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1481.3721923828125
+     1440.0,
+     1520.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     2766.249755859375
+     2420.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.182789761996844,
-     "F2": 20.14488105344026,
-     "F3": 18.80883568033596
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -413,11 +536,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "50415d541fff4429"
+   "traj_sha16": "52046b19ec7bcf15"
   },
   {
    "label": "eb@120",
@@ -426,31 +556,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     548.2244262695312,
-     465.9907623291015
+     610.0,
+     590.0
     ],
     "endpoint_F2": [
-     1481.3721923828125,
-     1629.509411621094
+     1520.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2766.249755859375,
-     2904.562243652344
+     2560.0,
+     2420.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.182789761996844,
-     "F2": 20.14488105344026,
-     "F3": 18.808835680336415
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -461,20 +595,32 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "1f63e42d6c9c6145"
+   "traj_sha16": "83398c1ce9899455"
   },
   {
    "label": "beb@120-onset",
@@ -483,42 +629,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     548.2244262695312
+     590.0,
+     610.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1481.3721923828125
+     1440.0,
+     1520.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     2766.249755859375
+     2420.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.649208966792798,
-     "F2": 24.587933508685865,
-     "F3": 22.95721676673429
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -527,11 +682,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "fca55c010474edca"
+   "traj_sha16": "811695aaeb5d9268"
   },
   {
    "label": "beb@120-offset",
@@ -540,31 +702,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     548.2244262695312,
-     465.9907623291015
+     610.0,
+     590.0
     ],
     "endpoint_F2": [
-     1481.3721923828125,
-     1629.509411621094
+     1520.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2766.249755859375,
-     2904.562243652344
+     2560.0,
+     2420.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.211183629014727,
-     "F2": 14.79177566912631,
-     "F3": 13.810758040364362
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -575,20 +741,32 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4a9627f259890d52"
+   "traj_sha16": "cb9b00ab2a500127"
   },
   {
    "label": "bde@120-cluster",
@@ -597,52 +775,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     493.40198364257816
+     590.0,
+     600.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1851.7152404785156
+     1440.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     3042.8747314453126
+     2420.0,
+     2540.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.03252891302111,
-     "F2": 40.79560139179239,
-     "F3": 25.393308305740447
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00027868620346188655,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      493.40198364257816,
-      1851.7152404785156,
-      3042.8747314453126
+      600.0,
+      1530.0,
+      2540.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      600.0,
+      1530.0,
+      2540.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "fc30ba6cc17c6204"
+   "traj_sha16": "8fdd164bbff731e4"
   },
   {
    "label": "bde@120-nucleus",
@@ -651,42 +845,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     493.40198364257816,
-     548.2244262695312
+     600.0,
+     610.0
     ],
     "endpoint_F2": [
-     1851.7152404785156,
-     1481.3721923828125
+     1530.0,
+     1520.0
     ],
     "endpoint_F3": [
-     3042.8747314453126,
-     2766.249755859375
+     2540.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 10.06505782604222,
-     "F2": 67.9926689863205,
-     "F3": 50.786616611480895
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 6.500000000000001e-05,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      493.40198364257816,
-      1851.7152404785156,
-      3042.8747314453126
+      600.0,
+      1530.0,
+      2540.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      600.0,
+      1530.0,
+      2540.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -695,11 +898,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "971c2e1c52c2cd17"
+   "traj_sha16": "2ffc9f5332a89be8"
   },
   {
    "label": "bi@120",
@@ -708,42 +918,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     490.02301025390625
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1593.0235595703125
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     2744.82421875
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.995585821482791,
-     "F2": 21.663205430670587,
-     "F3": 18.663154905851115
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -752,11 +971,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "c5885b90ae41655f"
+   "traj_sha16": "633a1c36aed6ec80"
   },
   {
    "label": "ib@120",
@@ -765,31 +991,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     490.02301025390625,
-     416.5195587158203
+     560.0,
+     550.0
     ],
     "endpoint_F2": [
-     1593.0235595703125,
-     1752.3259155273438
+     1560.0,
+     1500.0
     ],
     "endpoint_F3": [
-     2744.82421875,
-     2882.0654296875
+     2560.0,
+     2440.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.995585821482791,
-     "F2": 21.663205430670814,
-     "F3": 18.663154905851115
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -800,20 +1030,32 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "ef4b4fff633ba721"
+   "traj_sha16": "fb7172d28846c904"
   },
   {
    "label": "bib@120-onset",
@@ -822,42 +1064,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     490.02301025390625
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1593.0235595703125
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     2744.82421875
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 12.20016136640379,
-     "F2": 26.441131784363506,
-     "F3": 22.779405381944798
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -866,11 +1117,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "1bef7af42a4a1d69"
+   "traj_sha16": "da5148900a46c4e7"
   },
   {
    "label": "bib@120-offset",
@@ -879,31 +1137,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     490.02301025390625,
-     416.5195587158203
+     560.0,
+     550.0
     ],
     "endpoint_F2": [
-     1593.0235595703125,
-     1752.3259155273438
+     1560.0,
+     1500.0
     ],
     "endpoint_F3": [
-     2744.82421875,
-     2882.0654296875
+     2560.0,
+     2440.0
     ],
     "max_frame_jump_hz": {
-     "F1": 7.339455753580694,
-     "F2": 15.906635246672522,
-     "F3": 13.703789062499709
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -914,20 +1176,32 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "2147547c784d683e"
+   "traj_sha16": "aa7e4b892b9ef924"
   },
   {
    "label": "bdi@120-cluster",
@@ -936,52 +1210,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     441.0207092285156
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1991.2794494628906
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     3019.3066406250005
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 4.498258101940166,
-     "F2": 43.870375370979446,
-     "F3": 25.196628570557095
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00024199380157351142,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      441.0207092285156,
-      1991.2794494628906,
-      3019.3066406250005
+      560.0,
+      1560.0,
+      2560.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "78a75bd33a33f66f"
+   "traj_sha16": "0eb64820a8831186"
   },
   {
    "label": "bdi@120-nucleus",
@@ -990,42 +1280,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     441.0207092285156,
-     490.02301025390625
+     560.0,
+     560.0
     ],
     "endpoint_F2": [
-     1991.2794494628906,
-     1593.0235595703125
+     1560.0,
+     1560.0
     ],
     "endpoint_F3": [
-     3019.3066406250005,
-     2744.82421875
+     2560.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.996516203880333,
-     "F2": 73.11729228496552,
-     "F3": 50.393257141113736
+     "F1": 0.0,
+     "F2": 0.0,
+     "F3": 0.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 3.100000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      441.0207092285156,
-      1991.2794494628906,
-      3019.3066406250005
+      560.0,
+      1560.0,
+      2560.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -1034,11 +1333,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4ca881133d4ddb3a"
+   "traj_sha16": "5b3d4b0832eb5a10"
   },
   {
    "label": "bo@120",
@@ -1047,42 +1353,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     580.281005859375
+     620.0,
+     640.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1328.7373046875
+     1360.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2709.326171875
+     2430.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.836686182631183,
-     "F2": 18.06923006374427,
-     "F3": 18.421789523266852
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -1091,11 +1406,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "43c9d677b04e9480"
+   "traj_sha16": "f571a61c83c3e6dc"
   },
   {
    "label": "ob@120",
@@ -1104,31 +1426,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     580.281005859375,
-     493.2388549804687
+     640.0,
+     620.0
     ],
     "endpoint_F2": [
-     1328.7373046875,
-     1461.6110351562502
+     1440.0,
+     1360.0
     ],
     "endpoint_F3": [
-     2709.326171875,
-     2844.79248046875
+     2560.0,
+     2430.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.836686182631183,
-     "F2": 18.06923006374427,
-     "F3": 18.421789523266852
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1139,20 +1465,32 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "eddd8a9dfda92f67"
+   "traj_sha16": "62b802a46fe7d912"
   },
   {
    "label": "bob@120-onset",
@@ -1161,42 +1499,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     580.281005859375
+     620.0,
+     640.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1328.7373046875
+     1360.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2709.326171875
+     2430.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 14.447325454523593,
-     "F2": 22.05448749892821,
-     "F3": 22.484805678797784
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -1205,11 +1552,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "6d05c5d6bd82a213"
+   "traj_sha16": "4372d92cb7bc084f"
   },
   {
    "label": "bob@120-offset",
@@ -1218,31 +1572,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     580.281005859375,
-     493.2388549804687
+     640.0,
+     620.0
     ],
     "endpoint_F2": [
-     1328.7373046875,
-     1461.6110351562502
+     1440.0,
+     1360.0
     ],
     "endpoint_F3": [
-     2709.326171875,
-     2844.79248046875
+     2560.0,
+     2430.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.691319954427058,
-     "F2": 13.267688049768367,
-     "F3": 13.526561776619928
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1253,20 +1611,32 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "025e5292260510a2"
+   "traj_sha16": "0fc4b281f718edcd"
   },
   {
    "label": "bdo@120-cluster",
@@ -1275,52 +1645,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     522.2529052734375
+     620.0,
+     630.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1660.921630859375
+     1360.0,
+     1460.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2980.2587890625005
+     2430.0,
+     2530.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.326798295974754,
-     "F2": 36.592179679870696,
-     "F3": 24.87076759338379
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00028170374509402604,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      522.2529052734375,
-      1660.921630859375,
-      2980.2587890625005
+      630.0,
+      1460.0,
+      2530.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      630.0,
+      1460.0,
+      2530.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "429c192bf6f6fe96"
+   "traj_sha16": "14cdf53304bc6621"
   },
   {
    "label": "bdo@120-nucleus",
@@ -1329,42 +1715,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     522.2529052734375,
-     580.281005859375
+     630.0,
+     640.0
     ],
     "endpoint_F2": [
-     1660.921630859375,
-     1328.7373046875
+     1460.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2980.2587890625005,
-     2709.326171875
+     2530.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 10.653596591949508,
-     "F2": 60.986966133117676,
-     "F3": 49.74153518676758
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.000106,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      522.2529052734375,
-      1660.921630859375,
-      2980.2587890625005
+      630.0,
+      1460.0,
+      2530.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      630.0,
+      1460.0,
+      2530.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -1373,11 +1768,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "dc85b5510ac38599"
+   "traj_sha16": "1f07319588b97353"
   },
   {
    "label": "bu@120",
@@ -1386,42 +1788,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     462.0528869628906
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1305.4620361328125
+     1370.0,
+     1420.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     2769.309814453125
+     2520.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.425045740828295,
-     "F2": 17.752714390686606,
-     "F3": 18.82964223951967
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -1430,11 +1841,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "325add95edca59de"
+   "traj_sha16": "1eb05a25cfec571f"
   },
   {
    "label": "ub@120",
@@ -1443,31 +1861,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     462.0528869628906,
-     392.74495391845704
+     550.0,
+     540.0
     ],
     "endpoint_F2": [
-     1305.4620361328125,
-     1436.008239746094
+     1420.0,
+     1370.0
     ],
     "endpoint_F3": [
-     2769.309814453125,
-     2907.7753051757813
+     2600.0,
+     2520.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.425045740828295,
-     "F2": 17.752714390686606,
-     "F3": 18.82964223951967
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1478,20 +1900,32 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0976eb4f8fe7e48b"
+   "traj_sha16": "791e3e3ba498a66c"
   },
   {
    "label": "bub@120-onset",
@@ -1500,42 +1934,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     462.0528869628906
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1305.4620361328125
+     1370.0,
+     1420.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     2769.309814453125
+     2520.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.50378586882914,
-     "F2": 21.668162739653326,
-     "F3": 22.98261231473498
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -1544,11 +1987,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4b4131fcf6eb9669"
+   "traj_sha16": "ccfc3f114d3f531d"
   },
   {
    "label": "bub@120-offset",
@@ -1557,31 +2007,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     462.0528869628906,
-     392.74495391845704
+     550.0,
+     540.0
     ],
     "endpoint_F2": [
-     1305.4620361328125,
-     1436.008239746094
+     1420.0,
+     1370.0
     ],
     "endpoint_F3": [
-     2769.309814453125,
-     2907.7753051757813
+     2600.0,
+     2520.0
     ],
     "max_frame_jump_hz": {
-     "F1": 6.920525462510852,
-     "F2": 13.035280183015175,
-     "F3": 13.826035666232656
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1592,20 +2046,32 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "d689f4cf3fa3cf09"
+   "traj_sha16": "8933d52137d3f353"
   },
   {
    "label": "bdu@120-cluster",
@@ -1614,52 +2080,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     415.84759826660155
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1631.8275451660156
+     1370.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     3046.2407958984377
+     2520.0,
+     2580.0
     ],
     "max_frame_jump_hz": {
-     "F1": 4.241501110792171,
-     "F2": 35.95120060443878,
-     "F3": 25.421398687362853
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00019109421759959145,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      415.84759826660155,
-      1631.8275451660156,
-      3046.2407958984377
+      550.0,
+      1440.0,
+      2580.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1440.0,
+      2580.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "72235cab83656090"
+   "traj_sha16": "963596ccb564375c"
   },
   {
    "label": "bdu@120-nucleus",
@@ -1668,42 +2150,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     415.84759826660155,
-     462.0528869628906
+     550.0,
+     550.0
     ],
     "endpoint_F2": [
-     1631.8275451660156,
-     1305.4620361328125
+     1440.0,
+     1420.0
     ],
     "endpoint_F3": [
-     3046.2407958984377,
-     2769.309814453125
+     2580.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.483002221584343,
-     "F2": 59.918667674064636,
-     "F3": 50.84279737472525
+     "F1": 0.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 7.900000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 120.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      415.84759826660155,
-      1631.8275451660156,
-      3046.2407958984377
+      550.0,
+      1440.0,
+      2580.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1440.0,
+      2580.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -1712,11 +2203,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "774d269c15631750"
+   "traj_sha16": "b3c6993a58b79e6c"
   },
   {
    "label": "ba@385",
@@ -1725,42 +2223,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     644.578857421875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1493.7774658203125
+     1430.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2650.5087890625
+     2340.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.148246415480116,
-     "F2": 20.313577859765246,
-     "F3": 18.02186667243859
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -1769,11 +2276,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0494cba8fb79d132"
+   "traj_sha16": "470f4a465daa7ad0"
   },
   {
    "label": "ab@385",
@@ -1782,31 +2296,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     644.578857421875,
-     547.8920288085938
+     670.0,
+     650.0
     ],
     "endpoint_F2": [
-     1493.7774658203125,
-     1643.155212402344
+     1530.0,
+     1430.0
     ],
     "endpoint_F3": [
-     2650.5087890625,
-     2783.0342285156253
+     2500.0,
+     2340.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.148246415480116,
-     "F2": 20.313577859765473,
-     "F3": 18.02186667243859
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1817,20 +2335,32 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "46bd3cfd54fe7ec8"
+   "traj_sha16": "aba82fd62e1c281f"
   },
   {
    "label": "bab@385-onset",
@@ -1839,42 +2369,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     644.578857421875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1493.7774658203125
+     1430.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2650.5087890625
+     2340.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 16.04815673828125,
-     "F2": 24.793837224178333,
-     "F3": 21.996677879051276
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 40.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -1883,11 +2422,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "32aa29f1e980a5fd"
+   "traj_sha16": "09bbd953341762d0"
   },
   {
    "label": "bab@385-offset",
@@ -1896,31 +2442,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     644.578857421875,
-     547.8920288085938
+     670.0,
+     650.0
     ],
     "endpoint_F2": [
-     1493.7774658203125,
-     1643.155212402344
+     1530.0,
+     1430.0
     ],
     "endpoint_F3": [
-     2650.5087890625,
-     2783.0342285156253
+     2500.0,
+     2340.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.654358886718683,
-     "F2": 14.915644621672527,
-     "F3": 13.232910546875246
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00034500000000000004,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -1931,20 +2481,32 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0769e9d6dc59b257"
+   "traj_sha16": "d274404217b53ed8"
   },
   {
    "label": "bda@385-cluster",
@@ -1953,52 +2515,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     547.8920288085938,
-     580.1209716796875
+     650.0,
+     670.0
     ],
     "endpoint_F2": [
-     1643.155212402344,
-     1867.2218322753906
+     1430.0,
+     1540.0
     ],
     "endpoint_F3": [
-     2783.0342285156253,
-     2915.55966796875
+     2340.0,
+     2480.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.917032480239868,
-     "F2": 41.1372309923172,
-     "F3": 24.33084239959726
+     "F1": 10.0,
+     "F2": 30.0,
+     "F3": 40.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.000353929371485329,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      547.8920288085938,
-      1643.155212402344,
-      2783.0342285156253
+      650.0,
+      1430.0,
+      2340.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      650.0,
+      1430.0,
+      2340.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      580.1209716796875,
-      1867.2218322753906,
-      2915.55966796875
+      670.0,
+      1540.0,
+      2480.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1540.0,
+      2480.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "3ded42b655261915"
+   "traj_sha16": "f24640d9afd75cc2"
   },
   {
    "label": "bda@385-nucleus",
@@ -2007,42 +2585,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     580.1209716796875,
-     644.578857421875
+     670.0,
+     670.0
     ],
     "endpoint_F2": [
-     1867.2218322753906,
-     1493.7774658203125
+     1540.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2915.55966796875,
-     2650.5087890625
+     2480.0,
+     2500.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.834064960479736,
-     "F2": 68.562051653862,
-     "F3": 48.66168479919452
+     "F1": 0.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 7.900000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    25.421142578125,
+    36.2225341796875,
+    150.5087890625
    ],
+   "endpoint_d_id_vs_formants_meas": 0.14572346408179693,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      580.1209716796875,
-      1867.2218322753906,
-      2915.55966796875
+      670.0,
+      1540.0,
+      2480.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1540.0,
+      2480.0
+     ]
     },
     "B": {
      "phoneme_id": "a",
@@ -2051,11 +2638,18 @@
       1493.7774658203125,
       2650.5087890625
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      670.0,
+      1530.0,
+      2500.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "5b29baa6c17f93aa"
+   "traj_sha16": "28e2f2c9b41497a6"
   },
   {
    "label": "be@385",
@@ -2064,42 +2658,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     548.2244262695312
+     590.0,
+     610.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1481.3721923828125
+     1440.0,
+     1520.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     2766.249755859375
+     2420.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.182789761996844,
-     "F2": 20.14488105344026,
-     "F3": 18.80883568033596
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -2108,11 +2711,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "50415d541fff4429"
+   "traj_sha16": "52046b19ec7bcf15"
   },
   {
    "label": "eb@385",
@@ -2121,31 +2731,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     548.2244262695312,
-     465.9907623291015
+     610.0,
+     590.0
     ],
     "endpoint_F2": [
-     1481.3721923828125,
-     1629.509411621094
+     1520.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2766.249755859375,
-     2904.562243652344
+     2560.0,
+     2420.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.182789761996844,
-     "F2": 20.14488105344026,
-     "F3": 18.808835680336415
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2156,20 +2770,32 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "1f63e42d6c9c6145"
+   "traj_sha16": "83398c1ce9899455"
   },
   {
    "label": "beb@385-onset",
@@ -2178,42 +2804,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     548.2244262695312
+     590.0,
+     610.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1481.3721923828125
+     1440.0,
+     1520.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     2766.249755859375
+     2420.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 13.649208966792798,
-     "F2": 24.587933508685865,
-     "F3": 22.95721676673429
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -2222,11 +2857,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "fca55c010474edca"
+   "traj_sha16": "811695aaeb5d9268"
   },
   {
    "label": "beb@385-offset",
@@ -2235,31 +2877,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     548.2244262695312,
-     465.9907623291015
+     610.0,
+     590.0
     ],
     "endpoint_F2": [
-     1481.3721923828125,
-     1629.509411621094
+     1520.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2766.249755859375,
-     2904.562243652344
+     2560.0,
+     2420.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.211183629014727,
-     "F2": 14.79177566912631,
-     "F3": 13.810758040364362
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00027100000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2270,20 +2916,32 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4a9627f259890d52"
+   "traj_sha16": "cb9b00ab2a500127"
   },
   {
    "label": "bde@385-cluster",
@@ -2292,52 +2950,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     465.9907623291015,
-     493.40198364257816
+     590.0,
+     600.0
     ],
     "endpoint_F2": [
-     1629.509411621094,
-     1851.7152404785156
+     1440.0,
+     1530.0
     ],
     "endpoint_F3": [
-     2904.562243652344,
-     3042.8747314453126
+     2420.0,
+     2540.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.03252891302111,
-     "F2": 40.79560139179239,
-     "F3": 25.393308305740447
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00027868620346188655,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      465.9907623291015,
-      1629.509411621094,
-      2904.562243652344
+      590.0,
+      1440.0,
+      2420.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      590.0,
+      1440.0,
+      2420.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      493.40198364257816,
-      1851.7152404785156,
-      3042.8747314453126
+      600.0,
+      1530.0,
+      2540.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      600.0,
+      1530.0,
+      2540.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "fc30ba6cc17c6204"
+   "traj_sha16": "8fdd164bbff731e4"
   },
   {
    "label": "bde@385-nucleus",
@@ -2346,42 +3020,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     493.40198364257816,
-     548.2244262695312
+     600.0,
+     610.0
     ],
     "endpoint_F2": [
-     1851.7152404785156,
-     1481.3721923828125
+     1530.0,
+     1520.0
     ],
     "endpoint_F3": [
-     3042.8747314453126,
-     2766.249755859375
+     2540.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 10.06505782604222,
-     "F2": 67.9926689863205,
-     "F3": 50.786616611480895
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 6.500000000000001e-05,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    61.77557373046875,
+    38.6278076171875,
+    206.249755859375
    ],
+   "endpoint_d_id_vs_formants_meas": 0.2226770265670752,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      493.40198364257816,
-      1851.7152404785156,
-      3042.8747314453126
+      600.0,
+      1530.0,
+      2540.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      600.0,
+      1530.0,
+      2540.0
+     ]
     },
     "B": {
      "phoneme_id": "e",
@@ -2390,11 +3073,18 @@
       1481.3721923828125,
       2766.249755859375
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      610.0,
+      1520.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "971c2e1c52c2cd17"
+   "traj_sha16": "2ffc9f5332a89be8"
   },
   {
    "label": "bi@385",
@@ -2403,42 +3093,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     490.02301025390625
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1593.0235595703125
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     2744.82421875
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.995585821482791,
-     "F2": 21.663205430670587,
-     "F3": 18.663154905851115
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -2447,11 +3146,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "c5885b90ae41655f"
+   "traj_sha16": "633a1c36aed6ec80"
   },
   {
    "label": "ib@385",
@@ -2460,31 +3166,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     490.02301025390625,
-     416.5195587158203
+     560.0,
+     550.0
     ],
     "endpoint_F2": [
-     1593.0235595703125,
-     1752.3259155273438
+     1560.0,
+     1500.0
     ],
     "endpoint_F3": [
-     2744.82421875,
-     2882.0654296875
+     2560.0,
+     2440.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.995585821482791,
-     "F2": 21.663205430670814,
-     "F3": 18.663154905851115
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2495,20 +3205,32 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "ef4b4fff633ba721"
+   "traj_sha16": "fb7172d28846c904"
   },
   {
    "label": "bib@385-onset",
@@ -2517,42 +3239,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     490.02301025390625
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1593.0235595703125
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     2744.82421875
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 12.20016136640379,
-     "F2": 26.441131784363506,
-     "F3": 22.779405381944798
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -2561,11 +3292,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "1bef7af42a4a1d69"
+   "traj_sha16": "da5148900a46c4e7"
   },
   {
    "label": "bib@385-offset",
@@ -2574,31 +3312,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     490.02301025390625,
-     416.5195587158203
+     560.0,
+     550.0
     ],
     "endpoint_F2": [
-     1593.0235595703125,
-     1752.3259155273438
+     1560.0,
+     1500.0
     ],
     "endpoint_F3": [
-     2744.82421875,
-     2882.0654296875
+     2560.0,
+     2440.0
     ],
     "max_frame_jump_hz": {
-     "F1": 7.339455753580694,
-     "F2": 15.906635246672522,
-     "F3": 13.703789062499709
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.00024000000000000003,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2609,20 +3351,32 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "2147547c784d683e"
+   "traj_sha16": "aa7e4b892b9ef924"
   },
   {
    "label": "bdi@385-cluster",
@@ -2631,52 +3385,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     416.5195587158203,
-     441.0207092285156
+     550.0,
+     560.0
     ],
     "endpoint_F2": [
-     1752.3259155273438,
-     1991.2794494628906
+     1500.0,
+     1560.0
     ],
     "endpoint_F3": [
-     2882.0654296875,
-     3019.3066406250005
+     2440.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 4.498258101940166,
-     "F2": 43.870375370979446,
-     "F3": 25.196628570557095
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00024199380157351142,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      416.5195587158203,
-      1752.3259155273438,
-      2882.0654296875
+      550.0,
+      1500.0,
+      2440.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1500.0,
+      2440.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      441.0207092285156,
-      1991.2794494628906,
-      3019.3066406250005
+      560.0,
+      1560.0,
+      2560.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "78a75bd33a33f66f"
+   "traj_sha16": "0eb64820a8831186"
   },
   {
    "label": "bdi@385-nucleus",
@@ -2685,42 +3455,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     441.0207092285156,
-     490.02301025390625
+     560.0,
+     560.0
     ],
     "endpoint_F2": [
-     1991.2794494628906,
-     1593.0235595703125
+     1560.0,
+     1560.0
     ],
     "endpoint_F3": [
-     3019.3066406250005,
-     2744.82421875
+     2560.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.996516203880333,
-     "F2": 73.11729228496552,
-     "F3": 50.393257141113736
+     "F1": 0.0,
+     "F2": 0.0,
+     "F3": 0.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 3.100000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    69.97698974609375,
+    33.0235595703125,
+    184.82421875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.21552884209345707,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      441.0207092285156,
-      1991.2794494628906,
-      3019.3066406250005
+      560.0,
+      1560.0,
+      2560.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "i",
@@ -2729,11 +3508,18 @@
       1593.0235595703125,
       2744.82421875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      560.0,
+      1560.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4ca881133d4ddb3a"
+   "traj_sha16": "5b3d4b0832eb5a10"
   },
   {
    "label": "bo@385",
@@ -2742,42 +3528,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     580.281005859375
+     620.0,
+     640.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1328.7373046875
+     1360.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2709.326171875
+     2430.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.836686182631183,
-     "F2": 18.06923006374427,
-     "F3": 18.421789523266852
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -2786,11 +3581,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "43c9d677b04e9480"
+   "traj_sha16": "f571a61c83c3e6dc"
   },
   {
    "label": "ob@385",
@@ -2799,31 +3601,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     580.281005859375,
-     493.2388549804687
+     640.0,
+     620.0
     ],
     "endpoint_F2": [
-     1328.7373046875,
-     1461.6110351562502
+     1440.0,
+     1360.0
     ],
     "endpoint_F3": [
-     2709.326171875,
-     2844.79248046875
+     2560.0,
+     2430.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.836686182631183,
-     "F2": 18.06923006374427,
-     "F3": 18.421789523266852
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2834,20 +3640,32 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "eddd8a9dfda92f67"
+   "traj_sha16": "62b802a46fe7d912"
   },
   {
    "label": "bob@385-onset",
@@ -2856,42 +3674,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     580.281005859375
+     620.0,
+     640.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1328.7373046875
+     1360.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2709.326171875
+     2430.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 14.447325454523593,
-     "F2": 22.05448749892821,
-     "F3": 22.484805678797784
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -2900,11 +3727,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "6d05c5d6bd82a213"
+   "traj_sha16": "4372d92cb7bc084f"
   },
   {
    "label": "bob@385-offset",
@@ -2913,31 +3747,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     580.281005859375,
-     493.2388549804687
+     640.0,
+     620.0
     ],
     "endpoint_F2": [
-     1328.7373046875,
-     1461.6110351562502
+     1440.0,
+     1360.0
     ],
     "endpoint_F3": [
-     2709.326171875,
-     2844.79248046875
+     2560.0,
+     2430.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.691319954427058,
-     "F2": 13.267688049768367,
-     "F3": 13.526561776619928
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.000261,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -2948,20 +3786,32 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "025e5292260510a2"
+   "traj_sha16": "0fc4b281f718edcd"
   },
   {
    "label": "bdo@385-cluster",
@@ -2970,52 +3820,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     493.2388549804687,
-     522.2529052734375
+     620.0,
+     630.0
     ],
     "endpoint_F2": [
-     1461.6110351562502,
-     1660.921630859375
+     1360.0,
+     1460.0
     ],
     "endpoint_F3": [
-     2844.79248046875,
-     2980.2587890625005
+     2430.0,
+     2530.0
     ],
     "max_frame_jump_hz": {
-     "F1": 5.326798295974754,
-     "F2": 36.592179679870696,
-     "F3": 24.87076759338379
+     "F1": 10.0,
+     "F2": 20.0,
+     "F3": 30.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00028170374509402604,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      493.2388549804687,
-      1461.6110351562502,
-      2844.79248046875
+      620.0,
+      1360.0,
+      2430.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      620.0,
+      1360.0,
+      2430.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      522.2529052734375,
-      1660.921630859375,
-      2980.2587890625005
+      630.0,
+      1460.0,
+      2530.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      630.0,
+      1460.0,
+      2530.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "429c192bf6f6fe96"
+   "traj_sha16": "14cdf53304bc6621"
   },
   {
    "label": "bdo@385-nucleus",
@@ -3024,42 +3890,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     522.2529052734375,
-     580.281005859375
+     630.0,
+     640.0
     ],
     "endpoint_F2": [
-     1660.921630859375,
-     1328.7373046875
+     1460.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2980.2587890625005,
-     2709.326171875
+     2530.0,
+     2560.0
     ],
     "max_frame_jump_hz": {
-     "F1": 10.653596591949508,
-     "F2": 60.986966133117676,
-     "F3": 49.74153518676758
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.000106,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    59.718994140625,
+    111.2626953125,
+    149.326171875
    ],
+   "endpoint_d_id_vs_formants_meas": 0.24347723077868627,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      522.2529052734375,
-      1660.921630859375,
-      2980.2587890625005
+      630.0,
+      1460.0,
+      2530.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      630.0,
+      1460.0,
+      2530.0
+     ]
     },
     "B": {
      "phoneme_id": "o",
@@ -3068,11 +3943,18 @@
       1328.7373046875,
       2709.326171875
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      640.0,
+      1440.0,
+      2560.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "dc85b5510ac38599"
+   "traj_sha16": "1f07319588b97353"
   },
   {
    "label": "bu@385",
@@ -3081,42 +3963,51 @@
    "context": "CV",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     462.0528869628906
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1305.4620361328125
+     1370.0,
+     1420.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     2769.309814453125
+     2520.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.425045740828295,
-     "F2": 17.752714390686606,
-     "F3": 18.82964223951967
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -3125,11 +4016,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "325add95edca59de"
+   "traj_sha16": "1eb05a25cfec571f"
   },
   {
    "label": "ub@385",
@@ -3138,31 +4036,35 @@
    "context": "VC",
    "metrics": {
     "endpoint_F1": [
-     462.0528869628906,
-     392.74495391845704
+     550.0,
+     540.0
     ],
     "endpoint_F2": [
-     1305.4620361328125,
-     1436.008239746094
+     1420.0,
+     1370.0
     ],
     "endpoint_F3": [
-     2769.309814453125,
-     2907.7753051757813
+     2600.0,
+     2520.0
     ],
     "max_frame_jump_hz": {
-     "F1": 9.425045740828295,
-     "F2": 17.752714390686606,
-     "F3": 18.82964223951967
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 12,
+    "n_frames_detected": 12,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -3173,20 +4075,32 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "0976eb4f8fe7e48b"
+   "traj_sha16": "791e3e3ba498a66c"
   },
   {
    "label": "bub@385-onset",
@@ -3195,42 +4109,51 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     462.0528869628906
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1305.4620361328125
+     1370.0,
+     1420.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     2769.309814453125
+     2520.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 11.50378586882914,
-     "F2": 21.668162739653326,
-     "F3": 22.98261231473498
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 10,
+    "n_frames_detected": 10,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -3239,11 +4162,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "4b4131fcf6eb9669"
+   "traj_sha16": "ccfc3f114d3f531d"
   },
   {
    "label": "bub@385-offset",
@@ -3252,31 +4182,35 @@
    "context": "CVC",
    "metrics": {
     "endpoint_F1": [
-     462.0528869628906,
-     392.74495391845704
+     550.0,
+     540.0
     ],
     "endpoint_F2": [
-     1305.4620361328125,
-     1436.008239746094
+     1420.0,
+     1370.0
     ],
     "endpoint_F3": [
-     2769.309814453125,
-     2907.7753051757813
+     2600.0,
+     2520.0
     ],
     "max_frame_jump_hz": {
-     "F1": 6.920525462510852,
-     "F2": 13.035280183015175,
-     "F3": 13.826035666232656
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 16,
+    "n_frames_detected": 16,
     "geometry_endpoint_delta_l2": 0.000174,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
@@ -3287,20 +4221,32 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
     "B": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "d689f4cf3fa3cf09"
+   "traj_sha16": "8933d52137d3f353"
   },
   {
    "label": "bdu@385-cluster",
@@ -3309,52 +4255,68 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     392.74495391845704,
-     415.84759826660155
+     540.0,
+     550.0
     ],
     "endpoint_F2": [
-     1436.008239746094,
-     1631.8275451660156
+     1370.0,
+     1440.0
     ],
     "endpoint_F3": [
-     2907.7753051757813,
-     3046.2407958984377
+     2520.0,
+     2580.0
     ],
     "max_frame_jump_hz": {
-     "F1": 4.241501110792171,
-     "F2": 35.95120060443878,
-     "F3": 25.421398687362853
+     "F1": 10.0,
+     "F2": 10.0,
+     "F3": 20.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 0.00019109421759959145,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": null,
+   "endpoint_d_id_vs_formants_meas": null,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "b",
      "formants_meas": [
-      392.74495391845704,
-      1436.008239746094,
-      2907.7753051757813
+      540.0,
+      1370.0,
+      2520.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      540.0,
+      1370.0,
+      2520.0
+     ]
     },
     "B": {
      "phoneme_id": "d",
      "formants_meas": [
-      415.84759826660155,
-      1631.8275451660156,
-      3046.2407958984377
+      550.0,
+      1440.0,
+      2580.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1440.0,
+      2580.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
    "note": "no vowel endpoint (cluster segment)",
-   "traj_sha16": "72235cab83656090"
+   "traj_sha16": "963596ccb564375c"
   },
   {
    "label": "bdu@385-nucleus",
@@ -3363,42 +4325,51 @@
    "context": "CCV",
    "metrics": {
     "endpoint_F1": [
-     415.84759826660155,
-     462.0528869628906
+     550.0,
+     550.0
     ],
     "endpoint_F2": [
-     1631.8275451660156,
-     1305.4620361328125
+     1440.0,
+     1420.0
     ],
     "endpoint_F3": [
-     3046.2407958984377,
-     2769.309814453125
+     2580.0,
+     2600.0
     ],
     "max_frame_jump_hz": {
-     "F1": 8.483002221584343,
-     "F2": 59.918667674064636,
-     "F3": 50.84279737472525
+     "F1": 0.0,
+     "F2": 10.0,
+     "F3": 10.0
     },
+    "formant_coverage": 1.0,
+    "n_frames": 9,
+    "n_frames_detected": 9,
     "geometry_endpoint_delta_l2": 7.900000000000002e-05,
     "monotonic_s": true,
     "f0_hz": 385.0
    },
    "endpoint_vs_formants_meas_err_hz": [
-    0.0,
-    0.0,
-    0.0
+    87.94711303710938,
+    114.5379638671875,
+    169.309814453125
    ],
+   "endpoint_d_id_vs_formants_meas": 0.29078192674965914,
    "endpoint_ok": true,
    "continuity_ok": true,
    "identity_endpoints": {
     "A": {
      "phoneme_id": "d",
      "formants_meas": [
-      415.84759826660155,
-      1631.8275451660156,
-      3046.2407958984377
+      550.0,
+      1440.0,
+      2580.0
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1440.0,
+      2580.0
+     ]
     },
     "B": {
      "phoneme_id": "u",
@@ -3407,11 +4378,18 @@
       1305.4620361328125,
       2769.309814453125
      ],
-     "component_id_unchanged": true
+     "component_id_unchanged": true,
+     "endpoint_measured": [
+      550.0,
+      1420.0,
+      2600.0
+     ]
     },
-    "rule": "context may move trajectory; MUST NOT redefine identity"
+    "rule": "context may move trajectory; MUST NOT redefine identity",
+    "note": "formants_meas = declared identity (vowel side: registered PCF-1); endpoint_measured = solver-derived formants of the endpoint geometry (v2 EXECUTE-side realization, null at closure). d_id vs registered is computed at gate level.",
+    "mode": "geometry_derived"
    },
-   "traj_sha16": "774d269c15631750"
+   "traj_sha16": "b3c6993a58b79e6c"
   }
  ],
  "f0_invariance": {
@@ -3460,19 +4438,20 @@
   }
  },
  "decision": {
-  "identity": "endpoint formants_meas preserved BY CONSTRUCTION (plan echo of registered targets); the real measurements are continuity/no-cliff + F0-invariance",
+  "identity": "v2: endpoint formants are solver-derived from the planned geometry (EXECUTE-side realization planning, NOT identity inference); registered formants_meas stay the declared identity (PCF-1) and d_id vs registered is measured + gated (v2-ENDPOINT, 0.8)",
   "F0": "realization/observation only (120 vs 385)",
   "isolated_vowel_120": "retained as diagnostic only (REGISTER_TASK_SIDE)"
  },
  "pcf1_sha16": "24ed41de6c78323a",
- "summary": "EP-09 PASS — 60 CV trajectories; real gates = continuity/no-cliff + F0-invariance + determinism (endpoint identity by construction).",
+ "summary": "EP-09 PASS — 60 trajectories, model TransitionModel-v2-geometry-derived; worst vowel endpoint d_id=0.29078192674965914 (bar 0.8); formant coverage min=1.0; real gates = endpoint d_id + continuity/no-cliff + F0-invariance + determinism.",
  "next": [
-  "Expand VC / CVC / CCV with the same TransitionModelV1",
+  "Expand VC / CVC / CCV with the same TransitionModel v2",
   "Optional real-geometry transitions from corpus coarticulated frames (Phase III master plan)",
   "Syllable-level G1-C uses these trajectories (not isolated @120 5-AFC)"
  ],
  "refs": [
+  "docs/design/DSS_TransitionModel_Geometry_Derived_Formants_DR_2026-10-05.md",
   "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md Phase 9",
-  "phoneme_primitive.TransitionModel (skeleton) → this v1"
+  "SS12 audit finding: formant path was a cosmetic linear blend (v1)"
  ]
 }
