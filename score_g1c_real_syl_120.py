@@ -45,6 +45,40 @@ Two packages, one instrument (select with --package):
                               no verdict).
     Chance = 0.2; all rates directional n=20 single listener.
 
+  ax (redesigned instrument, build_real_syl_ax.py): the 54-trial
+  same-different (AX) joint-unit package (rq_gt_pair/real_syl_ax/) per
+  docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md.  Each trial
+  plays A (always first) then X; the listener answers SAME 字 or
+  DIFFERENT 字; chance = 0.5.  PRIMARY endpoint = real same-pair acceptance
+  rate per register (acc(nat->120) vs acc(nat->385), n=10/cell); renders
+  reported separately, NOT in the verdict.  The interpretation bands below
+  are PRE-REGISTERED -- pinned in rq_g1c_real_syl_ax_ready_out.json and the
+  ax keys JSON BEFORE any scoring -- and mirrored here verbatim:
+
+    acc(nat->120) >= 0.8 AND |acc(nat->120)-acc(nat->385)| <= 0.15
+                               -> REGISTER_ROBUST_UNDER_AX: the 字 survives
+                                  at 120 when the task matches the joint
+                                  unit; syllable-level @120 claims revive
+                                  UNDER THIS INSTRUMENT (a separate
+                                  recalibration note maps the old bar)
+    acc(nat->120) <= 0.5        -> REGISTER_RESIDUAL_UNDER_AX: register
+                                  effect confirmed under a valid
+                                  joint-unit instrument -> the demoted
+                                  low-F0 realization work reopens as a
+                                  CANDIDATE (its own DR still required;
+                                  geometry-value re-derivation first
+                                  instrument per the 19->44 experiment)
+    else                        -> DIRECTIONAL_NO_VERDICT (report the
+                                  gradient)
+    Discrimination gate: real different-pair rejection >= 0.6 overall,
+    else the instrument is insensitive and the verdict downgrades to
+    DIRECTIONAL_NO_VERDICT regardless of the band above.
+    Execution validity: 54/54 answered AND catch compliance 4/4 SAME AND
+    ATTESTED provenance, else NO_VERDICT_EXECUTION_INVALID (rates still
+    reported).
+    chance = 0.5; all rates directional, single listener, n=10 per real
+    cell + 4 catches.
+
 Provenance rule (SS12): answers must carry BOTH listener and ts, else the
 score is computed but stamped UNATTESTED and must not be cited as human
 perceptual evidence.  Keys are read from the separated keys directory.
@@ -78,6 +112,14 @@ EXPAND_ANSWERS = os.path.join("rq_gt_pair", "real_syl_expand", "g1c_syl_expand_a
 EXPAND_KEYS = os.path.join("rq_gt_pair", "real_syl_expand_keys", "g1c_real_syl_expand_keys.json")
 NATURAL_ANSWERS = os.path.join("rq_gt_pair", "real_syl_natural", "g1c_syl_natural_answers.json")
 NATURAL_KEYS = os.path.join("rq_gt_pair", "real_syl_natural_keys", "g1c_real_syl_natural_keys.json")
+AX_ANSWERS = os.path.join("rq_gt_pair", "real_syl_ax", "g1c_syl_ax_answers.json")
+AX_KEYS = os.path.join("rq_gt_pair", "real_syl_ax_keys", "g1c_real_syl_ax_keys.json")
+AX_GOVERNING_DR = "docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md"
+AX_BAR = 0.8                 # same-acceptance bar (REGISTER_ROBUST_UNDER_AX)
+AX_GRADIENT_TOL = 0.15       # |acc(nat->120) - acc(nat->385)| tolerance
+AX_RESIDUAL_CEILING = 0.5    # REGISTER_RESIDUAL_UNDER_AX at or below
+AX_DISCRIMINATION_GATE = 0.6  # real diff-pair rejection floor
+AX_CHANCE = 0.5
 NATURAL_BAR = 0.8            # batch-2 bar; SHIFT_REGISTER_PRIMARY threshold
 NATURAL_FLOOR = 0.55         # batch-2 @385 rate; TASK_CUT_BOTTLENECK below
 MIN_NATURAL_N = 20
@@ -452,18 +494,256 @@ def score_natural(args):
     return 0 if out["execution_validity"]["PASS"] else 2
 
 
+def compute_ax_bands(acc120, acc385):
+    """Pre-registered DR bands on the real same-pair acceptance rates
+    (pinned in rq_g1c_real_syl_ax_ready_out.json + the ax keys JSON BEFORE
+    any scoring; see module doc -- mirrored verbatim)."""
+    if acc120 >= AX_BAR and abs(acc120 - acc385) <= AX_GRADIENT_TOL:
+        return "REGISTER_ROBUST_UNDER_AX", {
+            "rule": ("acc(nat->120) >= 0.8 AND |acc(nat->120)-acc(nat->385)| "
+                     "<= 0.15: the 字 survives at 120 when the task matches "
+                     "the joint unit; syllable-level @120 claims revive "
+                     "UNDER THIS INSTRUMENT (a separate recalibration note "
+                     "maps the old 0.8 bar)"),
+        }
+    if acc120 <= AX_RESIDUAL_CEILING:
+        return "REGISTER_RESIDUAL_UNDER_AX", {
+            "rule": ("acc(nat->120) <= 0.5: register effect confirmed under "
+                     "a valid joint-unit instrument -> the demoted low-F0 "
+                     "realization work reopens as a CANDIDATE (its own DR "
+                     "still required; geometry-value re-derivation first "
+                     "instrument per the 19->44 experiment)"),
+        }
+    return "DIRECTIONAL_NO_VERDICT", {
+        "rule": ("otherwise: report the gradient acc(nat->385) vs "
+                 "acc(nat->120) honestly; no register claim either way"),
+    }
+
+
+def score_ax(args):
+    with open(args.answers, encoding="utf-8") as f:
+        ans = json.load(f)
+    with open(args.keys, encoding="utf-8") as f:
+        keys = json.load(f)
+
+    listener = ans.get("listener")
+    ts = ans.get("ts")
+    answers = ans.get("answers", [])
+    trials = keys.get("trials", [])
+
+    provenance = {
+        "listener": listener or None,
+        "ts": ts or None,
+        "human_provenance": "ATTESTED" if (listener and ts) else "UNATTESTED",
+        "keys_separated_from_sheet": bool(keys.get("keys_separated_from_sheet")),
+        "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+        "governing_dr": AX_GOVERNING_DR,
+        "claim_bound": ("single_listener_directional (DR section 5); "
+                        "same-different AX joint-unit instrument, n=10 per "
+                        "real cell + 4 catches, chance = 0.5"),
+    }
+    if provenance["human_provenance"] != "ATTESTED":
+        print("WARNING: UNATTESTED answers (listener/ts missing) -- must not "
+              "be cited as human perceptual evidence")
+
+    options = trials[0]["options"] if trials else ["same", "different"]
+    rows = []
+    for i, t in enumerate(trials):
+        given = answers[i].get("answer") if i < len(answers) else None
+        rows.append({
+            "trial_id": t["trial_id"],
+            "group": t["stimulus_group"],
+            "register": t.get("register"),
+            "vowel_a": t.get("vowel_a"),
+            "vowel_x": t.get("vowel_x"),
+            "expected": t["answer_key"],
+            "given": given,
+            "correct": given == t["answer_key"],
+        })
+
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["group"], []).append(r)
+    summary = {}
+    for g, rs in sorted(groups.items()):
+        n = len(rs)
+        c = sum(r["correct"] for r in rs)
+        given_counter = {}
+        for r in rs:
+            given_counter[r["given"]] = given_counter.get(r["given"], 0) + 1
+        modal = max(given_counter.items(), key=lambda kv: kv[1]) \
+            if given_counter else (None, 0)
+        per_register = {}
+        for r in rs:
+            if r["group"] in ("same_real", "diff_real") and r["register"]:
+                per_register.setdefault(int(r["register"]), []).append(r)
+        per_vowel = {}
+        for r in rs:
+            if r["group"] == "same_real":
+                per_vowel.setdefault(r["vowel_a"], []).append(r)
+        summary[g] = {
+            "n": n,
+            "correct": c,
+            "rate": round(c / n, 3) if n else None,
+            "chance": AX_CHANCE,
+            "given_distribution": given_counter,
+            "modal_response": {
+                "modal_given": modal[0],
+                "modal_share": round(modal[1] / n, 3) if n else None,
+                "different_is_modal": modal[0] == "different",
+            },
+            "rate_per_register": {
+                reg: {
+                    "n": len(rsr),
+                    "accepted": sum(x["correct"] for x in rsr),
+                    "rate": (round(sum(x["correct"] for x in rsr) / len(rsr), 3)
+                             if rsr else None),
+                } for reg, rsr in sorted(per_register.items())
+            },
+            "per_vowel_recovery": {
+                v: {
+                    "n": len(vs),
+                    "accepted": sum(x["correct"] for x in vs),
+                    "rate": (round(sum(x["correct"] for x in vs) / len(vs), 3)
+                             if vs else None),
+                } for v, vs in sorted(per_vowel.items())
+            },
+            "per_trial": rs,
+        }
+
+    answered = sum(1 for r in rows if r["given"] in options)
+
+    # primary endpoint: real same-pair acceptance per register
+    same_real = summary.get("same_real", {})
+    acc385 = same_real.get("rate_per_register", {}).get(385, {}).get("rate")
+    acc120 = same_real.get("rate_per_register", {}).get(120, {}).get("rate")
+    # discrimination: real different-pair rejection (n=20)
+    diff_rej = summary.get("diff_real", {}).get("rate")
+    # catch compliance
+    catch = summary.get("catch", {})
+    catch_ok = catch.get("n") == 4 and catch.get("correct") == 4
+
+    verdict, basis = compute_ax_bands(acc120 if acc120 is not None else 0.0,
+                                      acc385 if acc385 is not None else 0.0)
+    downgraded = False
+    if diff_rej is not None and diff_rej < AX_DISCRIMINATION_GATE:
+        downgraded = True
+        verdict = "DIRECTIONAL_NO_VERDICT"
+        basis = {
+            "rule": ("DISCRIMINATION GATE FAILED: real different-pair "
+                     f"rejection {diff_rej} < {AX_DISCRIMINATION_GATE} -- "
+                     "the instrument is insensitive; verdict downgraded to "
+                     "DIRECTIONAL_NO_VERDICT regardless of the band above "
+                     "(band before downgrade: " + verdict + ")"),
+        }
+
+    execution_pass = answered == len(rows) and catch_ok
+    if not execution_pass:
+        verdict = "NO_VERDICT_EXECUTION_INVALID"
+        basis = {
+            "rule": ("execution validity failed: answered "
+                     f"{answered}/{len(rows)}, catch compliance "
+                     f"{catch.get('correct')}/{catch.get('n')} (must be "
+                     "4/4) -- rates still reported, no verdict"),
+        }
+
+    out = {
+        "gate": ("syllable AX (same-different) joint-unit listen -- "
+                 "redesigned instrument (DR: " + AX_GOVERNING_DR + ")"),
+        "status": "SCORED" if answered == len(rows) else "INCOMPLETE",
+        "execution_validity": {
+            "answered": answered,
+            "total": len(rows),
+            "catch_compliance": (f"{catch.get('correct')}/{catch.get('n')}"
+                                 if catch.get("n") else None),
+            "catch_ok": catch_ok,
+            "PASS": execution_pass,
+        },
+        "provenance": provenance,
+        "summary": summary,
+        "pre_registered_bands": {
+            "governing_dr": AX_GOVERNING_DR,
+            "registered_in": ("rq_g1c_real_syl_ax_ready_out.json + "
+                              "rq_gt_pair/real_syl_ax_keys/"
+                              "g1c_real_syl_ax_keys.json (pinned BEFORE any "
+                              "scoring); mirrored verbatim in this scorer"),
+            "primary_endpoint": ("real same-pair acceptance rate per "
+                                 "register; renders reported separately, "
+                                 "NOT in the verdict"),
+            "bar_same_accept": AX_BAR,
+            "gradient_tolerance": AX_GRADIENT_TOL,
+            "residual_ceiling": AX_RESIDUAL_CEILING,
+            "discrimination_gate": AX_DISCRIMINATION_GATE,
+            "chance": AX_CHANCE,
+            "acc_nat_to_385": acc385,
+            "acc_nat_to_120": acc120,
+            "gradient_120_minus_385": (round(acc120 - acc385, 3)
+                                       if acc120 is not None
+                                       and acc385 is not None else None),
+            "different_pair_rejection": diff_rej,
+            "verdict": verdict,
+            "basis": basis,
+            "downgraded_by_discrimination_gate": downgraded,
+            "render_rates_separate": {
+                "same_render_accept": summary.get("same_render", {}).get("rate"),
+                "diff_render_reject": summary.get("diff_render", {}).get("rate"),
+            },
+            "note": ("chance = 0.5 (balanced same/different); all rates "
+                     "directional, single listener, n=10 per real cell + 4 "
+                     "catches (DR section 5 claim bound)"),
+        },
+        "computed_observations": [
+            "per-vowel same-acceptance recovery reported for the real "
+            "same-pair group (vowel_a keying; e/o formant-adjacent watch "
+            "item carried from the 5-AFC packages)",
+            "modal-response check per group (different_is_modal flagged -- "
+            "response-bias analog of the registered e-attraction watch "
+            "item; batch-1 modal was 'e', batch-2 render modal was 'u')",
+            "catch trials (identical token, answer SAME) measure basic "
+            "task compliance; 4/4 required for execution validity",
+            "renders use the SAME 字辨 files as batches 1-2 (syl_{v}_{reg})"
+            " -- reported separately and never in the verdict",
+        ],
+        "verdict_note": ("verdict computed by this scorer; any citation "
+                         "additionally requires ATTESTED provenance and "
+                         "execution validity PASS"),
+    }
+
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"wrote {args.out}")
+    for g, s in summary.items():
+        print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) "
+              f"given={s['given_distribution']}")
+    print("same-acceptance nat->385:", acc385, " nat->120:", acc120,
+          " gradient:", out["pre_registered_bands"]["gradient_120_minus_385"])
+    print("different-pair rejection:", diff_rej,
+          "(gate >=", AX_DISCRIMINATION_GATE, ")")
+    print("catch compliance:", out["execution_validity"]["catch_compliance"])
+    print("AX VERDICT:", verdict, "(downgraded)" if downgraded else "")
+    print("human_provenance:", provenance["human_provenance"])
+    return 0 if execution_pass else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--package", choices=["batch1", "expand", "natural"],
+    ap.add_argument("--package", choices=["batch1", "expand", "natural", "ax"],
                     default="batch1",
                     help="batch1 = 10-trial @120 floor package (default, "
                          "unchanged); expand = 50-trial matrix-firing "
                          "package; natural = 20-trial natural-register "
-                         "row-3 diagnosis control (pre-registered matrix)")
+                         "row-3 diagnosis control (pre-registered matrix); "
+                         "ax = 54-trial same-different joint-unit package "
+                         "(redesigned instrument, pre-registered bands)")
     ap.add_argument("--answers", default=None)
     ap.add_argument("--keys", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.package == "ax":
+        args.answers = args.answers or AX_ANSWERS
+        args.keys = args.keys or AX_KEYS
+        args.out = args.out or "g1c_real_syl_ax_score_out.json"
+        return score_ax(args)
     if args.package == "natural":
         args.answers = args.answers or NATURAL_ANSWERS
         args.keys = args.keys or NATURAL_KEYS

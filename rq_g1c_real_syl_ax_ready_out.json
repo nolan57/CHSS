@@ -1,0 +1,385 @@
+{
+ "gate": "syllable AX (same-different) joint-unit listening package readiness (redesigned instrument per docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md; NOT scored here)",
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "date": "2026-10-05T05:31:04Z",
+ "head": "d6faccc",
+ "n_trials": 54,
+ "n_unique_stims": 40,
+ "groups": {
+  "same_real": 20,
+  "diff_real": 20,
+  "diff_render": 5,
+  "same_render": 5,
+  "catch": 4
+ },
+ "real_register_split": {
+  "diff_real_120": 10,
+  "diff_real_385": 10,
+  "same_real_120": 10,
+  "same_real_385": 10
+ },
+ "sheet": "rq_gt_pair/real_syl_ax/g1c_real_syl_ax.html",
+ "keys": "rq_gt_pair/real_syl_ax_keys/g1c_real_syl_ax_keys.json",
+ "keys_separated_from_sheet": true,
+ "export_filename": "g1c_syl_ax_answers.json",
+ "seed": 20261013,
+ "governing_dr": "docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md",
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest_v2.json",
+ "pre_registered_bands": {
+  "role": "redesigned syllable listening instrument (same-different AX, joint-unit task) per docs/design/DSS_Syllable_AX_Joint_Unit_Task_DR_2026-10-05.md -- pinned BEFORE any scoring; mirrored in score_g1c_real_syl_120.py --package ax.",
+  "task": "A plays first, X second; listener answers SAME 字 (同一个字) or DIFFERENT 字 (不同的字); the joint unit (onset+vowel as one perceptual 字) is the explicit target of judgment; X may be at a different voice pitch",
+  "primary_endpoint": "real same-pair acceptance rate per register: acc(nat->120) vs acc(nat->385), n=10 per cell; renders reported separately, NOT in the verdict",
+  "chance": 0.5,
+  "bar_same_accept": 0.8,
+  "gradient_tolerance": 0.15,
+  "residual_ceiling": 0.5,
+  "discrimination_gate": 0.6,
+  "verdicts": {
+   "REGISTER_ROBUST_UNDER_AX": "acc(nat->120) >= 0.8 AND |acc(nat->120)-acc(nat->385)| <= 0.15: the 字 survives at 120 when the task matches the joint unit; syllable-level @120 claims revive UNDER THIS INSTRUMENT (a separate recalibration note maps the old 0.8 bar)",
+   "REGISTER_RESIDUAL_UNDER_AX": "acc(nat->120) <= 0.5: register effect confirmed under a valid joint-unit instrument -> the demoted low-F0 realization work reopens as a CANDIDATE (its own DR still required; geometry-value re-derivation first instrument per the 19->44 experiment)",
+   "DIRECTIONAL_NO_VERDICT": "otherwise: report the gradient acc(nat->385) vs acc(nat->120) honestly; no register claim either way"
+  },
+  "discrimination_gate_rule": "real different-pair rejection rate (n=20) must be >= 0.6; below it the instrument is insensitive and the verdict downgrades to DIRECTIONAL_NO_VERDICT regardless of the band above",
+  "execution_rule": "54/54 answered AND catch compliance 4/4 SAME and ATTESTED provenance (listener+ts) required, else NO_VERDICT_EXECUTION_INVALID (rates still reported)",
+  "note": "chance = 0.5 (balanced same/different); all rates directional, single listener, n=10 per real cell + 4 catches (DR section 5 claim bound)"
+ },
+ "stimulus_design": {
+  "selected_cuts": [
+   "real_ba",
+   "real_ba_2",
+   "real_di",
+   "real_di_2",
+   "real_bu",
+   "real_bu_2",
+   "real_de",
+   "real_de_2",
+   "real_bo",
+   "real_bo_2"
+  ],
+  "foil_map": {
+   "a": "e",
+   "e": "i",
+   "i": "e",
+   "u": "o",
+   "o": "u"
+  },
+  "foil_pairings_actual": [
+   {
+    "a_cut": "real_ba",
+    "a_vowel": "a",
+    "foil_cut": "real_de",
+    "foil_vowel": "e"
+   },
+   {
+    "a_cut": "real_ba_2",
+    "a_vowel": "a",
+    "foil_cut": "real_de_2",
+    "foil_vowel": "e"
+   },
+   {
+    "a_cut": "real_di",
+    "a_vowel": "i",
+    "foil_cut": "real_de",
+    "foil_vowel": "e"
+   },
+   {
+    "a_cut": "real_di_2",
+    "a_vowel": "i",
+    "foil_cut": "real_de_2",
+    "foil_vowel": "e"
+   },
+   {
+    "a_cut": "real_bu",
+    "a_vowel": "u",
+    "foil_cut": "real_bo",
+    "foil_vowel": "o"
+   },
+   {
+    "a_cut": "real_bu_2",
+    "a_vowel": "u",
+    "foil_cut": "real_bo_2",
+    "foil_vowel": "o"
+   },
+   {
+    "a_cut": "real_de",
+    "a_vowel": "e",
+    "foil_cut": "real_di",
+    "foil_vowel": "i"
+   },
+   {
+    "a_cut": "real_de_2",
+    "a_vowel": "e",
+    "foil_cut": "real_di_2",
+    "foil_vowel": "i"
+   },
+   {
+    "a_cut": "real_bo",
+    "a_vowel": "o",
+    "foil_cut": "real_bu",
+    "foil_vowel": "u"
+   },
+   {
+    "a_cut": "real_bo_2",
+    "a_vowel": "o",
+    "foil_cut": "real_bu_2",
+    "foil_vowel": "u"
+   }
+  ],
+  "catch_cuts": [
+   "real_ba",
+   "real_bu",
+   "real_de",
+   "real_bo"
+  ],
+  "sheet_instructions_disclose": "sung CV syllables; A always first; X may be at a different voice pitch; question is whether both are the same 字 (onset+vowel judged as one unit) -- no hidden structure"
+ },
+ "provenance_rule": "listener + ts required at scoring (SS12/score_ep12p-style); not scored here — the principal listens LATER; no gate verdict",
+ "construction": {
+  "natural": "manifest-v2 cuts read, resampled 44100, RMS-matched 0.10, NO pitch shift (natural-control method)",
+  "shifted": "librosa.effects.pitch_shift to 385/120 Hz, duration preserved (batch-1 method; F0 source = pyin vowel-span median), shift clip +/-24 st, RMS 0.10",
+  "renders": "字辨 rq_gt_pair/c3syl/syl_{v}_{reg}.wav, resampled 44100, RMS-matched 0.10, neutral filenames"
+ },
+ "verification": {
+  "audio_files_exist_and_serve": true,
+  "n_wavs_on_disk": 40,
+  "shift_residual_rule": "|pyin_post/register - 1| <= 0.08 (pyin, whole stim; batch-2 check)",
+  "shift_residual_ok_fraction": "20/20",
+  "f0_post_ratio_min": 0.9782,
+  "f0_post_ratio_max": 1.0068,
+  "pyin_table_shifted": [
+   {
+    "wav": "stim_11.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_ba",
+    "vowel": "a",
+    "f0_src_pyin_hz": 415.46,
+    "shift_n_semitones": -1.32,
+    "f0_post_pyin_hz": 385.4,
+    "f0_post_ratio": 1.001,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_12.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_ba_2",
+    "vowel": "a",
+    "f0_src_pyin_hz": 416.66,
+    "shift_n_semitones": -1.37,
+    "f0_post_pyin_hz": 385.4,
+    "f0_post_ratio": 1.001,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_13.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_di",
+    "vowel": "i",
+    "f0_src_pyin_hz": 413.06,
+    "shift_n_semitones": -1.22,
+    "f0_post_pyin_hz": 385.4,
+    "f0_post_ratio": 1.001,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_14.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_di_2",
+    "vowel": "i",
+    "f0_src_pyin_hz": 403.63,
+    "shift_n_semitones": -0.82,
+    "f0_post_pyin_hz": 386.52,
+    "f0_post_ratio": 1.0039,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_15.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_bu",
+    "vowel": "u",
+    "f0_src_pyin_hz": 260.21,
+    "shift_n_semitones": 6.78,
+    "f0_post_pyin_hz": 385.4,
+    "f0_post_ratio": 1.001,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_16.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_bu_2",
+    "vowel": "u",
+    "f0_src_pyin_hz": 260.21,
+    "shift_n_semitones": 6.78,
+    "f0_post_pyin_hz": 385.4,
+    "f0_post_ratio": 1.001,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_17.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_de",
+    "vowel": "e",
+    "f0_src_pyin_hz": 263.24,
+    "shift_n_semitones": 6.58,
+    "f0_post_pyin_hz": 383.18,
+    "f0_post_ratio": 0.9953,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_18.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_de_2",
+    "vowel": "e",
+    "f0_src_pyin_hz": 259.47,
+    "shift_n_semitones": 6.83,
+    "f0_post_pyin_hz": 387.64,
+    "f0_post_ratio": 1.0068,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_19.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_bo",
+    "vowel": "o",
+    "f0_src_pyin_hz": 205.34,
+    "shift_n_semitones": 10.88,
+    "f0_post_pyin_hz": 376.6,
+    "f0_post_ratio": 0.9782,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_20.wav",
+    "kind": "shifted_385",
+    "cut_id": "real_bo_2",
+    "vowel": "o",
+    "f0_src_pyin_hz": 207.73,
+    "shift_n_semitones": 10.68,
+    "f0_post_pyin_hz": 380.98,
+    "f0_post_ratio": 0.9895,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_21.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_ba",
+    "vowel": "a",
+    "f0_src_pyin_hz": 415.46,
+    "shift_n_semitones": -21.5,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_22.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_ba_2",
+    "vowel": "a",
+    "f0_src_pyin_hz": 416.66,
+    "shift_n_semitones": -21.55,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_23.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_di",
+    "vowel": "i",
+    "f0_src_pyin_hz": 413.06,
+    "shift_n_semitones": -21.4,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_24.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_di_2",
+    "vowel": "i",
+    "f0_src_pyin_hz": 403.63,
+    "shift_n_semitones": -21.0,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_25.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_bu",
+    "vowel": "u",
+    "f0_src_pyin_hz": 260.21,
+    "shift_n_semitones": -13.4,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_26.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_bu_2",
+    "vowel": "u",
+    "f0_src_pyin_hz": 260.21,
+    "shift_n_semitones": -13.4,
+    "f0_post_pyin_hz": 120.0,
+    "f0_post_ratio": 1.0,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_27.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_de",
+    "vowel": "e",
+    "f0_src_pyin_hz": 263.24,
+    "shift_n_semitones": -13.6,
+    "f0_post_pyin_hz": 119.31,
+    "f0_post_ratio": 0.9942,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_28.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_de_2",
+    "vowel": "e",
+    "f0_src_pyin_hz": 259.47,
+    "shift_n_semitones": -13.35,
+    "f0_post_pyin_hz": 120.7,
+    "f0_post_ratio": 1.0058,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_29.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_bo",
+    "vowel": "o",
+    "f0_src_pyin_hz": 205.34,
+    "shift_n_semitones": -9.3,
+    "f0_post_pyin_hz": 117.94,
+    "f0_post_ratio": 0.9828,
+    "f0_post_ok": true
+   },
+   {
+    "wav": "stim_30.wav",
+    "kind": "shifted_120",
+    "cut_id": "real_bo_2",
+    "vowel": "o",
+    "f0_src_pyin_hz": 207.73,
+    "shift_n_semitones": -9.5,
+    "f0_post_pyin_hz": 119.31,
+    "f0_post_ratio": 0.9942,
+    "f0_post_ok": true
+   }
+  ],
+  "natural_no_shift_check": "|pyin_natural/manifest_f0 - 1| <= 0.08; nothing shifted",
+  "natural_ok_fraction": "10/10",
+  "natural_vs_manifest_ratio_min": 0.9971,
+  "natural_vs_manifest_ratio_max": 1.0029,
+  "leak_check_ids_filenames": "0 leaks",
+  "leak_check_whole_sheet": "0 leaks"
+ },
+ "caveats": [
+  "real A/X stimuli are natural vs pitch-shifted real speech — shift artifacts possible (registered DR caveat, batch-1/2 lineage)",
+  "onset is forced per vowel by the corpus (a/u/o admit b only, i/e admit d only with a clean boundary); the joint-unit framing makes this a declared property, not a hidden confound",
+  "single listener expected, same-different; single_listener_directional claim bound per DR section 5",
+  "n=10 per real cell gives 0.1 quantization; the band boundaries are directional, not significance tests"
+ ],
+ "claim_bound": "no verdict until the principal listens and the scorer (score_g1c_real_syl_120.py --package ax) computes the pinned bands"
+}
