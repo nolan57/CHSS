@@ -79,6 +79,24 @@ Two packages, one instrument (select with --package):
     chance = 0.5; all rates directional, single listener, n=10 per real
     cell + 4 catches.
 
+  layer6 (Ruling A): the Layer-6 Human Linguistic Identity ACCEPTANCE gate
+  (primary assay = AX joint-unit; 96-trial package rq_gt_pair/layer6_ax/
+  per docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md,
+  pre-registration FROZEN before any listening).  Per listener per cell
+  Wilson 95% CIs; decision on POOLED listeners: non-inferiority of DSS
+  canonical vs natural baseline per pitch condition (natF0 / 385 / 120)
+  with margin delta = 0.15 and absolute floor 0.70; assay validity first
+  (catches >= 5/6 per listener; degraded-line rejection >= 0.70 pooled,
+  else NO_VERDICT_INSENSITIVE; natural-baseline @385 >= 0.80 pooled, else
+  NO_VERDICT_BASELINE_UNHEALTHY).  Verdicts: LAYER6_GO (all three pitch
+  conditions pass) / LAYER6_NO_GO / REGISTER_RESIDUAL_UNDER_LAYER6 (385
+  passes, only 120 fails -> licensed re-open signal for the demoted
+  low-F0 work per its own DR) / NO_VERDICT_EXECUTION_INVALID.  The 0.8
+  number appears in NO acceptance rule (C3_new 0.7/0.8 archived as
+  renderer-diagnostic history; C3_new demoted to renderer diagnostic).
+  N < registered 5 -> PILOT tag (directional only).  Answers may be one
+  file or a directory of per-listener session files.
+
 Provenance rule (SS12): answers must carry BOTH listener and ts, else the
 score is computed but stamped UNATTESTED and must not be cited as human
 perceptual evidence.  Keys are read from the separated keys directory.
@@ -102,6 +120,7 @@ JSON and the ready-out:
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -120,6 +139,20 @@ AX_GRADIENT_TOL = 0.15       # |acc(nat->120) - acc(nat->385)| tolerance
 AX_RESIDUAL_CEILING = 0.5    # REGISTER_RESIDUAL_UNDER_AX at or below
 AX_DISCRIMINATION_GATE = 0.6  # real diff-pair rejection floor
 AX_CHANCE = 0.5
+LAYER6_ANSWERS = os.path.join("rq_gt_pair", "layer6_ax",
+                              "g1c_layer6_ax_answers.json")
+LAYER6_KEYS = os.path.join("rq_gt_pair", "layer6_ax_keys",
+                           "g1c_layer6_ax_keys.json")
+LAYER6_GOVERNING_DR = ("docs/design/"
+                       "DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-"
+                       "10-05.md")
+LAYER6_DELTA = 0.15           # pre-registered non-inferiority margin
+LAYER6_FLOOR = 0.70           # pre-registered absolute floor (DSS cell)
+LAYER6_DEGRADED_GATE = 0.70   # pooled degraded-line rejection gate
+LAYER6_BASELINE_GATE = 0.80   # pooled natural-baseline health gate
+LAYER6_CATCH_MIN = 5          # of 6 per listener
+LAYER6_CHANCE = 0.5
+LAYER6_REGISTERED_N = 5       # formal-panel listener target
 NATURAL_BAR = 0.8            # batch-2 bar; SHIFT_REGISTER_PRIMARY threshold
 NATURAL_FLOOR = 0.55         # batch-2 @385 rate; TASK_CUT_BOTTLENECK below
 MIN_NATURAL_N = 20
@@ -725,9 +758,341 @@ def score_ax(args):
     return 0 if execution_pass else 2
 
 
+# ---------------------------------------------------------------------------
+# layer6 -- Ruling A: Layer-6 Human Linguistic Identity acceptance gate
+# (PRIMARY assay = AX Joint-Unit; mirrors DR PR-1..PR-11 verbatim; the rules
+# below are FROZEN in the DR + keys + ready-out BEFORE any listening)
+# ---------------------------------------------------------------------------
+
+def wilson_ci(k, n, z=1.96):
+    """Wilson 95% CI on a proportion (no continuity correction)."""
+    if not n:
+        return None, None
+    p = k / n
+    z2 = z * z
+    denom = 1 + z2 / n
+    center = (p + z2 / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / denom
+    return round(center - half, 4), round(center + half, 4)
+
+
+def newcombe_ci(k1, n1, k2, n2, z=1.96):
+    """Newcombe hybrid-score 95% CI for the difference p1 - p2 (method 10):
+    built from the two Wilson intervals."""
+    l1, u1 = wilson_ci(k1, n1, z)
+    l2, u2 = wilson_ci(k2, n2, z)
+    if l1 is None or l2 is None:
+        return None, None
+    d = k1 / n1 - k2 / n2
+    lo = d - math.sqrt((k1 / n1 - l1) ** 2 + (u2 - k2 / n2) ** 2)
+    hi = d + math.sqrt((u1 - k1 / n1) ** 2 + (k2 / n2 - l2) ** 2)
+    return round(lo, 4), round(hi, 4)
+
+
+def _layer6_register_cell_rows(cells, group):
+    """register cells are stored flat in `cells` under their group name."""
+    return cells.get(group, (0, 0))
+
+
+def compute_layer6_verdict(cells, n_valid_sessions):
+    """The FROZEN decision rules (DR PR-10/PR-11), on pooled counts.
+
+    cells: dict of {group: (k, n)} pooled over valid sessions.
+    Returns (verdict, basis, tags).
+    """
+    tags = []
+    if n_valid_sessions < LAYER6_REGISTERED_N:
+        tags.append("PILOT_SINGLE_LISTENER" if n_valid_sessions == 1
+                    else "PILOT_N_BELOW_REGISTERED")
+
+    # Step 1 -- ASSAY VALIDITY first
+    ck, cn = cells.get("catch", (0, 0))
+    degraded_k, degraded_n = cells.get("degraded_diff", (0, 0))
+    base_k, base_n = _layer6_register_cell_rows(cells, "same_real_385")
+    degraded_rej = degraded_k / degraded_n if degraded_n else None
+    base_rate = base_k / base_n if base_n else None
+    if degraded_rej is None or degraded_rej < LAYER6_DEGRADED_GATE:
+        return "NO_VERDICT_INSENSITIVE", {
+            "rule": (f"degraded-line rejection {degraded_rej} < "
+                     f"{LAYER6_DEGRADED_GATE}: listeners cannot reject the "
+                     "known 50% identity loss -> the assay is insensitive; "
+                     "no Layer-6 claim either way (construction evidence "
+                     "re-examined before any re-run)"),
+            "degraded_rejection": degraded_rej,
+        }, tags
+    if base_rate is None or base_rate < LAYER6_BASELINE_GATE:
+        return "NO_VERDICT_BASELINE_UNHEALTHY", {
+            "rule": (f"natural-baseline same-字 acceptance at 385 "
+                     f"{base_rate} < {LAYER6_BASELINE_GATE}: the natural "
+                     "baseline must itself be healthy"),
+            "baseline_385_rate": base_rate,
+        }, tags
+
+    # Step 2 -- Layer-6 verdict: non-inferiority per pitch condition
+    def cell(k, n):
+        return {"accepted": k, "n": n, "rate": round(k / n, 4) if n else
+                None, "wilson95": list(wilson_ci(k, n))}
+
+    comps = {}
+    passes = {}
+    # 385: dss_same_385 vs same_real_385
+    k_d, n_d = cells.get("dss_same_385", (0, 0))
+    k_n, n_n = base_k, base_n
+    passes["385"] = (n_d > 0 and k_d / n_d >= LAYER6_FLOOR
+                     and (k_d / n_d - k_n / n_n) >= -LAYER6_DELTA)
+    comps["385"] = {"dss": cell(k_d, n_d), "natural": cell(k_n, n_n),
+                    "diff": round(k_d / n_d - k_n / n_n, 4) if n_d else None,
+                    "diff_ci95": list(newcombe_ci(k_d, n_d, k_n, n_n)),
+                    "pass": passes["385"]}
+    # 120: dss_same_120 vs same_real_120
+    k_d, n_d = cells.get("dss_same_120", (0, 0))
+    k_n, n_n = _layer6_register_cell_rows(cells, "same_real_120")
+    passes["120"] = (n_d > 0 and k_d / n_d >= LAYER6_FLOOR
+                     and (k_d / n_d - k_n / n_n) >= -LAYER6_DELTA)
+    comps["120"] = {"dss": cell(k_d, n_d), "natural": cell(k_n, n_n),
+                    "diff": round(k_d / n_d - k_n / n_n, 4) if n_d else None,
+                    "diff_ci95": list(newcombe_ci(k_d, n_d, k_n, n_n)),
+                    "pass": passes["120"]}
+    # natf0: dss_same_natf0 vs natural baseline POOLED over both registers
+    k_d, n_d = cells.get("dss_same_natf0", (0, 0))
+    k1, n1 = base_k, base_n
+    k2, n2 = _layer6_register_cell_rows(cells, "same_real_120")
+    k_n, n_n = k1 + k2, n1 + n2
+    passes["natf0"] = (n_d > 0 and k_d / n_d >= LAYER6_FLOOR
+                       and (k_d / n_d - k_n / n_n) >= -LAYER6_DELTA)
+    comps["natf0"] = {"dss": cell(k_d, n_d), "natural": cell(k_n, n_n),
+                      "diff": round(k_d / n_d - k_n / n_n, 4) if n_d
+                      else None,
+                      "diff_ci95": list(newcombe_ci(k_d, n_d, k_n, n_n)),
+                      "pass": passes["natf0"],
+                      "comparator_note": "natural baseline pooled over "
+                                         "same_real_385 + same_real_120 "
+                                         "(no natF0 natural cell by design)"}
+
+    if all(passes.values()):
+        verdict = "LAYER6_GO"
+        basis = {"rule": "all THREE pitch conditions pass non-inferiority "
+                         "(delta 0.15 + absolute floor 0.70)"}
+    elif passes["385"] and passes["natf0"] and not passes["120"]:
+        verdict = "REGISTER_RESIDUAL_UNDER_LAYER6"
+        basis = {"rule": "385 passes and ONLY 120 fails -> licensed "
+                         "re-open signal for the demoted low-F0 work, per "
+                         "its own DR"}
+    else:
+        verdict = "LAYER6_NO_GO"
+        basis = {"rule": "at least one register fails non-inferiority "
+                         "(not the 385-passes-120-only-fails case)"}
+    return verdict, {"pitch_conditions": comps}, tags
+
+
+def score_layer6(args):
+    """Ruling A Layer-6 acceptance scorer (DR PR-1..PR-11, mirrored)."""
+    with open(args.keys, encoding="utf-8") as f:
+        keys = json.load(f)
+    trials = keys["trials"]
+    options = trials[0]["options"]
+
+    # answers: one file, or a directory of per-listener session files
+    paths = []
+    if os.path.isdir(args.answers):
+        paths = sorted(os.path.join(args.answers, f)
+                       for f in os.listdir(args.answers)
+                       if f.endswith(".json"))
+    else:
+        paths = [args.answers]
+
+    all_rows = []
+    sessions = []
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            ans = json.load(f)
+        listener, ts = ans.get("listener"), ans.get("ts")
+        answers = ans.get("answers", [])
+        rows = []
+        for i, t in enumerate(trials):
+            given = answers[i].get("answer") if i < len(answers) else None
+            rows.append({
+                "session_file": os.path.basename(p),
+                "listener": listener, "ts": ts,
+                "trial_id": t["trial_id"],
+                "group": t["stimulus_group"],
+                "register": t.get("register"),
+                "vowel_a": (t.get("provenance_a") or {}).get("vowel"),
+                "expected": t["answer_key"], "given": given,
+                "correct": given == t["answer_key"],
+            })
+        answered = sum(1 for r in rows if r["given"] in options)
+        catches = [r for r in rows if r["group"] == "catch"]
+        catch_ok_n = sum(1 for r in catches if r["correct"])
+        valid = (listener and ts and answered == len(rows)
+                 and catch_ok_n >= LAYER6_CATCH_MIN)
+        sessions.append({
+            "session_file": os.path.basename(p), "listener": listener,
+            "ts": ts, "answered": answered, "total": len(rows),
+            "catch_compliance": f"{catch_ok_n}/{len(catches)}",
+            "attested": bool(listener and ts),
+            "session_valid": bool(valid),
+            "invalid_reason": (None if valid else
+                               ("UNATTESTED" if not (listener and ts) else
+                                "incomplete answers" if answered !=
+                                len(rows) else
+                                f"catch compliance {catch_ok_n}/{len(catches)}"
+                                f" < {LAYER6_CATCH_MIN}")),
+        })
+        if valid:
+            all_rows.extend(rows)
+
+    n_valid = sum(1 for s in sessions if s["session_valid"])
+
+    # pooled per-cell counts (expected-answer scoring; catches expect SAME)
+    groups = {}
+    for r in all_rows:
+        groups.setdefault(r["group"], []).append(r)
+    cells = {}
+    per_group_summary = {}
+    for g, rs in sorted(groups.items()):
+        k = sum(r["correct"] for r in rs)
+        cells[g] = (k, len(rs))
+        given_counter = {}
+        for r in rs:
+            given_counter[r["given"]] = given_counter.get(r["given"], 0) + 1
+        modal = max(given_counter.items(), key=lambda kv: kv[1]) \
+            if given_counter else (None, 0)
+        per_group_summary[g] = {
+            "n": len(rs), "accepted": k,
+            "rate": round(k / len(rs), 4) if rs else None,
+            "chance": LAYER6_CHANCE if g != "catch" else None,
+            "wilson95": list(wilson_ci(k, len(rs))),
+            "given_distribution": given_counter,
+            "modal_response": {"modal_given": modal[0],
+                               "modal_share": round(modal[1] / len(rs), 3)
+                               if rs else None,
+                               "different_is_modal": modal[0] == "different"},
+        }
+
+    # three reference lines
+    reference_lines = {
+        "natural_baseline": {
+            "same_real_385": per_group_summary.get("same_real_385"),
+            "same_real_120": per_group_summary.get("same_real_120"),
+            "pooled_registers": {
+                "accepted": (cells.get("same_real_385", (0, 0))[0]
+                             + cells.get("same_real_120", (0, 0))[0]),
+                "n": (cells.get("same_real_385", (0, 0))[1]
+                      + cells.get("same_real_120", (0, 0))[1]),
+            },
+        },
+        "dss_canonical": {
+            "dss_same_natf0": per_group_summary.get("dss_same_natf0"),
+            "dss_same_385": per_group_summary.get("dss_same_385"),
+            "dss_same_120": per_group_summary.get("dss_same_120"),
+        },
+        "known_degraded": {
+            "degraded_diff_rejection":
+                per_group_summary.get("degraded_diff"),
+            "construction": "50% a19 interpolation toward the "
+                            "pre-registered foil (known identity loss by "
+                            "construction; sensitivity control)",
+        },
+    }
+
+    # per-vowel recovery on the DSS canonical same-字 cells
+    per_vowel = {}
+    for g in ("dss_same_natf0", "dss_same_385", "dss_same_120"):
+        vv = {}
+        for r in all_rows:
+            if r["group"] == g:
+                vv.setdefault(r["vowel_a"], []).append(r)
+        per_vowel[g] = {v: {"n": len(rs),
+                            "accepted": sum(x["correct"] for x in rs),
+                            "rate": round(sum(x["correct"] for x in rs) /
+                                          len(rs), 3) if rs else None}
+                        for v, rs in sorted(vv.items())}
+
+    verdict, basis, tags = compute_layer6_verdict(cells, n_valid)
+
+    out = {
+        "gate": ("LAYER-6 Human Linguistic Identity acceptance -- AX "
+                 "Joint-Unit PRIMARY assay (Ruling A; DR: "
+                 + LAYER6_GOVERNING_DR + ")"),
+        "status": "SCORED" if all_rows else "NO_VALID_SESSION",
+        "provenance": {
+            "rule": "SS12: listener + ts required; UNATTESTED evidence must "
+                    "not be cited as human evidence",
+            "keys_separated_from_sheet":
+                bool(keys.get("keys_separated_from_sheet")),
+            "sessions": sessions,
+            "n_sessions": len(sessions),
+            "n_valid_sessions": n_valid,
+            "registered_panel_n": LAYER6_REGISTERED_N,
+            "governing_dr": LAYER6_GOVERNING_DR,
+        },
+        "pilot_tag": tags or None,
+        "verdict": verdict,
+        "verdict_basis": basis,
+        "tags": tags,
+        "tags_note": ("PILOT_* tags make the result DIRECTIONAL ONLY; a "
+                      "formal GO/NO-GO requires the pre-registered N or a "
+                      "registered reduction decision"),
+        "cells": {g: {"accepted": k, "n": n, "rate": round(k / n, 4) if n
+                      else None, "wilson95": list(wilson_ci(k, n))}
+                  for g, (k, n) in sorted(cells.items())},
+        "per_group_summary": per_group_summary,
+        "reference_lines": reference_lines,
+        "per_vowel_recovery_dss_same": per_vowel,
+        "decision_rules_frozen": {
+            "non_inferiority_delta": LAYER6_DELTA,
+            "absolute_floor": LAYER6_FLOOR,
+            "cell_go_rule": "(DSS_acc - Nat_acc) >= -0.15 AND DSS_acc >= "
+                            "0.70 (pooled); Wilson CIs + Newcombe diff CI "
+                            "reported",
+            "assay_validity": {"catch_min_per_listener":
+                               f"{LAYER6_CATCH_MIN}/6",
+                               "degraded_rejection_pooled":
+                               LAYER6_DEGRADED_GATE,
+                               "baseline_385_pooled": LAYER6_BASELINE_GATE},
+            "verdict_strings": ["LAYER6_GO", "LAYER6_NO_GO",
+                                "REGISTER_RESIDUAL_UNDER_LAYER6",
+                                "NO_VERDICT_INSENSITIVE",
+                                "NO_VERDICT_BASELINE_UNHEALTHY",
+                                "NO_VERDICT_EXECUTION_INVALID"],
+            "no_08_bar": ("the 0.8 number appears in NO acceptance rule of "
+                          "this gate (C3_new audit: never calibrated); "
+                          "C3_new 0.7/0.8 archived as renderer-diagnostic "
+                          "history"),
+        },
+        "computed_observations": [
+            "assay validity evaluated FIRST (catches, degraded line, "
+            "baseline health), then the Layer-6 verdict",
+            "modal-response check per group flags response-bias (the "
+            "batch-1/-2 'e'/'u' modal signatures)",
+            "renders never enter the verdict as a separate group -- here "
+            "the DSS renders ARE the object under test (Ruling A)",
+            "no post-hoc trial exclusion (PR-8)",
+        ],
+    }
+    if not all(s["session_valid"] for s in sessions) or n_valid == 0:
+        out["verdict"] = "NO_VERDICT_EXECUTION_INVALID"
+        out["verdict_basis"] = {"rule": "no valid session (catch "
+                                        "compliance / completeness / "
+                                        "provenance); rates still reported"}
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"wrote {args.out}")
+    print("sessions:", [(s["listener"], s["session_valid"],
+                         s["catch_compliance"]) for s in sessions])
+    for g, s in per_group_summary.items():
+        print(f"  {g}: {s['accepted']}/{s['n']} = {s['rate']}")
+    print("LAYER6 VERDICT:", out["verdict"],
+          f"(tags: {tags})" if tags else "")
+    return 0 if out["verdict"] not in ("NO_VERDICT_EXECUTION_INVALID",) \
+        else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--package", choices=["batch1", "expand", "natural", "ax"],
+    ap.add_argument("--package",
+                    choices=["batch1", "expand", "natural", "ax", "layer6"],
                     default="batch1",
                     help="batch1 = 10-trial @120 floor package (default, "
                          "unchanged); expand = 50-trial matrix-firing "
@@ -739,6 +1104,11 @@ def main() -> int:
     ap.add_argument("--keys", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.package == "layer6":
+        args.answers = args.answers or LAYER6_ANSWERS
+        args.keys = args.keys or LAYER6_KEYS
+        args.out = args.out or "g1c_layer6_ax_score_out.json"
+        return score_layer6(args)
     if args.package == "ax":
         args.answers = args.answers or AX_ANSWERS
         args.keys = args.keys or AX_KEYS
