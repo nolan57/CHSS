@@ -8,10 +8,24 @@
   "EP12P-2 ABX/SIM protocols registered (results pending)": true,
   "EP12P-3 which-real informative only": true,
   "EP12P-4 coarticulation machine continuity available": true,
-  "EP12P-5 soft-gates only (not production acceptance)": true,
-  "EP12P-G01 EP-12 contract not relaxed": true,
   "EP12P-G02 PCF-1 unchanged": true
  },
+ "assertions": [
+  {
+   "id": "EP12P-5",
+   "claim": "soft-gates only (not production acceptance)",
+   "type": "ASSERTION",
+   "evidence": "architectural",
+   "detail": "track status: SOFT gates (SOFT block) are evidence baselines, not production bars; this track does NOT replace EP-12 runtime contract or EP-13 C++ ABI."
+  },
+  {
+   "id": "EP12P-G01",
+   "claim": "EP-12 contract not relaxed",
+   "type": "ASSERTION",
+   "evidence": "architectural",
+   "detail": "process status: the EP-12 runtime contract is untouched by this evidence track; no EP-12 gate or threshold is modified here."
+  }
+ ],
  "soft_gates": {
   "ABX_same_identity_rate_min": 0.7,
   "SIM_min": 0.75,
@@ -435,230 +449,13 @@
     "status": "PROTOCOL_READY",
     "design": "A=real reference, B=synthesis, X=random; same-identity judgment",
     "soft_gate": "same-identity ≥ 0.7",
-    "result": {
-     "status": "PENDING_HUMAN",
-     "n_trials": 20,
-     "rate_same_identity": null,
-     "soft_bar": 0.7,
-     "sheet": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx.html",
-     "keys": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx_keys.json",
-     "fill_via": "score_ep12p_abx.py after listen (answers file)"
-    }
+    "result": null
    },
    "SIM": {
     "status": "PROTOCOL_READY",
     "design": "speaker encoder / voiceprint cosine(real, syn)",
     "soft_gate": "SIM ≥ 0.75",
-    "result": {
-     "status": "COMPUTED",
-     "instrument": "log-mel cosine → [0,1] (NOT speaker-encoder SIM)",
-     "soft_bar": 0.75,
-     "mean": 0.8246445046094756,
-     "n": 20,
-     "rows": [
-      {
-       "package": "c3_re_p1",
-       "vowel": "a",
-       "real": "real_c3_re_p1_a.wav",
-       "render": "render_c3_re_p1_a.wav",
-       "SIM_proxy": 0.9264343409042402,
-       "logmel_cosine": 0.8528686818084802,
-       "centroid_ratio": 0.9923325050780933,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re_p1",
-       "vowel": "i",
-       "real": "real_c3_re_p1_i.wav",
-       "render": "render_c3_re_p1_i.wav",
-       "SIM_proxy": 0.9676792796436696,
-       "logmel_cosine": 0.9353585592873392,
-       "centroid_ratio": 0.8571033145819978,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re_p1",
-       "vowel": "u",
-       "real": "real_c3_re_p1_u.wav",
-       "render": "render_c3_re_p1_u.wav",
-       "SIM_proxy": 0.9058787337669778,
-       "logmel_cosine": 0.8117574675339557,
-       "centroid_ratio": 0.9541655965624058,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re_p1",
-       "vowel": "e",
-       "real": "real_c3_re_p1_e.wav",
-       "render": "render_c3_re_p1_e.wav",
-       "SIM_proxy": 0.9346111755994562,
-       "logmel_cosine": 0.8692223511989122,
-       "centroid_ratio": 0.9482621196503702,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re_p1",
-       "vowel": "o",
-       "real": "real_c3_re_p1_o.wav",
-       "render": "render_c3_re_p1_o.wav",
-       "SIM_proxy": 0.8551426797414848,
-       "logmel_cosine": 0.7102853594829697,
-       "centroid_ratio": 0.6528605502178682,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120_p1",
-       "vowel": "a",
-       "real": "real_c3_120_p1_a.wav",
-       "render": "render_c3_120_p1_a.wav",
-       "SIM_proxy": 0.8280081630344648,
-       "logmel_cosine": 0.6560163260689296,
-       "centroid_ratio": 0.8505992574828726,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120_p1",
-       "vowel": "i",
-       "real": "real_c3_120_p1_i.wav",
-       "render": "render_c3_120_p1_i.wav",
-       "SIM_proxy": 0.8010274741539551,
-       "logmel_cosine": 0.6020549483079102,
-       "centroid_ratio": 0.7495694104963112,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120_p1",
-       "vowel": "u",
-       "real": "real_c3_120_p1_u.wav",
-       "render": "render_c3_120_p1_u.wav",
-       "SIM_proxy": 0.8733839424509166,
-       "logmel_cosine": 0.7467678849018331,
-       "centroid_ratio": 0.7523956647687,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120_p1",
-       "vowel": "e",
-       "real": "real_c3_120_p1_e.wav",
-       "render": "render_c3_120_p1_e.wav",
-       "SIM_proxy": 0.8235337542928275,
-       "logmel_cosine": 0.647067508585655,
-       "centroid_ratio": 0.7749870307867176,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120_p1",
-       "vowel": "o",
-       "real": "real_c3_120_p1_o.wav",
-       "render": "render_c3_120_p1_o.wav",
-       "SIM_proxy": 0.7570660514350034,
-       "logmel_cosine": 0.5141321028700068,
-       "centroid_ratio": 0.6424491831167628,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re",
-       "vowel": "a",
-       "real": "real_c3_re_a.wav",
-       "render": "render_c3_re_a.wav",
-       "SIM_proxy": 0.769886196397351,
-       "logmel_cosine": 0.539772392794702,
-       "centroid_ratio": 0.3482611992407674,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re",
-       "vowel": "i",
-       "real": "real_c3_re_i.wav",
-       "render": "render_c3_re_i.wav",
-       "SIM_proxy": 0.7230754253027107,
-       "logmel_cosine": 0.4461508506054216,
-       "centroid_ratio": 0.27038501357076433,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re",
-       "vowel": "u",
-       "real": "real_c3_re_u.wav",
-       "render": "render_c3_re_u.wav",
-       "SIM_proxy": 0.8210381157220066,
-       "logmel_cosine": 0.6420762314440132,
-       "centroid_ratio": 0.29536235103978514,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re",
-       "vowel": "e",
-       "real": "real_c3_re_e.wav",
-       "render": "render_c3_re_e.wav",
-       "SIM_proxy": 0.6628615639879929,
-       "logmel_cosine": 0.32572312797598574,
-       "centroid_ratio": 0.2856774828096888,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_re",
-       "vowel": "o",
-       "real": "real_c3_re_o.wav",
-       "render": "render_c3_re_o.wav",
-       "SIM_proxy": 0.6677925997023452,
-       "logmel_cosine": 0.3355851994046903,
-       "centroid_ratio": 0.27589646070171225,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120",
-       "vowel": "a",
-       "real": "real_c3_120_a.wav",
-       "render": "render_c3_120_a.wav",
-       "SIM_proxy": 0.8907147653288949,
-       "logmel_cosine": 0.7814295306577899,
-       "centroid_ratio": 0.5489577045045763,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120",
-       "vowel": "i",
-       "real": "real_c3_120_i.wav",
-       "render": "render_c3_120_i.wav",
-       "SIM_proxy": 0.8502978855085515,
-       "logmel_cosine": 0.7005957710171028,
-       "centroid_ratio": 0.3561506143621162,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120",
-       "vowel": "u",
-       "real": "real_c3_120_u.wav",
-       "render": "render_c3_120_u.wav",
-       "SIM_proxy": 0.8921031583367286,
-       "logmel_cosine": 0.7842063166734572,
-       "centroid_ratio": 0.3734550801137791,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120",
-       "vowel": "e",
-       "real": "real_c3_120_e.wav",
-       "render": "render_c3_120_e.wav",
-       "SIM_proxy": 0.8222881659118894,
-       "logmel_cosine": 0.6445763318237787,
-       "centroid_ratio": 0.3713334016296077,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      },
-      {
-       "package": "c3_120",
-       "vowel": "o",
-       "real": "real_c3_120_o.wav",
-       "render": "render_c3_120_o.wav",
-       "SIM_proxy": 0.720066620968043,
-       "logmel_cosine": 0.440133241936086,
-       "centroid_ratio": 0.3106304931088941,
-       "note": "NOT speaker-encoder SIM; proxy only until encoder is wired"
-      }
-     ],
-     "pass_soft_bar_mean": true
-    }
+    "result": null
    },
    "which_real": {
     "status": "INFORMATIVE_ONLY",
@@ -711,11 +508,5 @@
  "refs": [
   "docs/design/DSS_EP14_Perception_Gate_DR_Template_2026-10-04.md",
   "docs/design/DSS_Extreme-Precision_Execution_Checklist_v1.md"
- ],
- "ABX_SIM_artifacts": {
-  "html": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx.html",
-  "keys": "rq_gt_pair/ep12p_abx/g1c_ep12p_abx_keys.json",
-  "scorer": "score_ep12p_abx.py",
-  "out": "ep12p_abx_sim_out.json"
- }
+ ]
 }

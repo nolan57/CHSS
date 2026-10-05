@@ -1,6 +1,6 @@
 {
  "gate": "C3_120 anchor diagnostic scoring (option C, diagnostic only)",
- "date": "2026-10-04T04:42:43Z",
+ "date": "2026-10-04T23:47:46Z",
  "answers_ts": "2026-10-04T04:40:55.675Z",
  "rows": [
   {
@@ -105,6 +105,9 @@
   ],
   "note": "different letters on correct real anchors exclude button/positional bias"
  },
+ "caveats": [
+  "anchors are pitch-SHIFTED real speech; shift artifacts possible"
+ ],
  "note": "no gate verdict; C3_new bar 0.8 unmoved; single listener pre-registered, directional",
  "PASS": true
 }

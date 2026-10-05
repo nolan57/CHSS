@@ -32,6 +32,11 @@ OUT = os.path.join(BASE, "geometry_inversion_out.json")
 SETS_J = os.path.join(BASE, "geometry_inversion_sets.json")
 VOWELS = ("a", "i", "u", "e", "o")
 
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Freeze reporting compares
+# against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+
 
 def load_targets():
     import numpy as _np
@@ -105,12 +110,34 @@ def main() -> int:
             else:
                 ep_g[k] = ep_g[k] and bool(ok)
 
+    # EP-04-1 (packaging) and EP-04-5 (P1/19→44 not reopened) carry no
+    # measurement in this suite — they are architectural / process-status
+    # claims, so they are recorded as ASSERTION entries (excluded from the
+    # verdict computation) instead of hardcoded True gates (audit R10).
+    assertions = [
+        {
+            "id": "EP-04-1",
+            "claim": "GeometryInversionEngine packaged",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("engine exists as the packaged geometry_inversion/ "
+                       "module (engine/candidates/pareto/validation); this "
+                       "suite exercises it but does not measure packaging."),
+        },
+        {
+            "id": "EP-04-5",
+            "claim": "P1/19→44 not reopened",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("process status: D6/D7 geometry contract locked; "
+                       "19-D/10-D is packaging family only, not a P1 reopen."),
+        },
+    ]
+
     gates = {
-        "EP-04-1 GeometryInversionEngine packaged": True,
         "EP-04-2 GeometryCandidateSet (not single-best)": bool(g01 and g02),
         "EP-04-3 objective layer-1 only (no BW/Q mix)": bool(g03),
         "EP-04-4 Pareto front present": bool(g04),
-        "EP-04-5 P1/19→44 not reopened": True,
     }
     gates.update(ep_g)
     all_pass = all(gates.values())
@@ -137,6 +164,7 @@ def main() -> int:
         "gate": "EP-04 GeometryInversionEngine (candidate set + Pareto)",
         "verdict": "PASS" if all_pass else "FAIL",
         "gates": {k: bool(v) for k, v in gates.items()},
+        "assertions": assertions,
         "decision": {
             "output": "GeometryCandidateSet (single-best forbidden)",
             "objective": "layer1 F1/F2/F3 only",
@@ -147,7 +175,7 @@ def main() -> int:
         "per_vowel": summary_sets,
         "collateral_ok": collateral_ok,
         "pcf1_sha16": pcf1_sha,
-        "pcf1_unchanged": (pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False,
+        "pcf1_unchanged": (pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False,
         "summary": (
             f"EP-04 {'PASS' if all_pass else 'FAIL'} — "
             + ", ".join(f"{v}:{summary_sets[v]['n_candidates']}cand" for v in VOWELS)
@@ -168,6 +196,8 @@ def main() -> int:
     print(f"verdict={out['verdict']}")
     for k, v in out["gates"].items():
         print(f"  {'PASS' if v else 'FAIL'} {k}")
+    for a in out["assertions"]:
+        print(f"  ASSERT {a['id']} {a['claim']} ({a['evidence']})")
     for v in VOWELS:
         s = summary_sets[v]
         print(f"  {v}: n={s['n_candidates']} rejected={s['n_rejected']} "

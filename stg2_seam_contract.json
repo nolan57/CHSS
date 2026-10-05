@@ -81,6 +81,9 @@
     "file": "m6_flowmatch.py:334",
     "today": "cond = cat([zbio, controls]);  cond_dim = Z_DIM + CONTROL_DIM",
     "stage2": "cond = cat([zbio, controls, phn_onehot]);  cond_dim = Z_DIM + CONTROL_DIM + PHN_DIM(58)",
+    "seam_edit_applied": false,
+    "seam_status": "REGISTERED_NOT_APPLIED",
+    "status_note": "2026-10-05 audit: the committed m6_flowmatch.py:334 still reads cond = cat([zbio, controls]) (pre-edit form); no phn_onehot reaches any committed model conditioning (train_v42_c2.py / joint_graph_v42.py have no phn path). The ONLY permitted Stage-2 edit point REMAINS m6_flowmatch.py:334; this contract registers the permission, it does not record an applied edit. PHN_DIM=58 unchanged.",
     "geometry_19to44": "UNCHANGED (D6/D7 locked)",
     "adapter_seam": "UNCHANGED (19->44 GeometryAdapter, validated S1/S2)"
   },

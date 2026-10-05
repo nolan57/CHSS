@@ -13,6 +13,9 @@
   "EP-09-G02 PCF-1 / identity non-rewrite": true,
   "EP-09-G03 TransitionModel deterministic": true
  },
+ "gate_detail": {
+  "EP-09-3 endpoint identity == formants_meas": "endpoint identity is by construction (plan echo of registered targets); continuity/no-cliff gates are the real measurements"
+ },
  "model": "TransitionModel-v1-smoothstep",
  "bars": {
   "endpoint_match_hz": 1.0,
@@ -3457,12 +3460,12 @@
   }
  },
  "decision": {
-  "identity": "endpoint formants_meas preserved; trajectory is context",
+  "identity": "endpoint formants_meas preserved BY CONSTRUCTION (plan echo of registered targets); the real measurements are continuity/no-cliff + F0-invariance",
   "F0": "realization/observation only (120 vs 385)",
   "isolated_vowel_120": "retained as diagnostic only (REGISTER_TASK_SIDE)"
  },
  "pcf1_sha16": "24ed41de6c78323a",
- "summary": "EP-09 PASS — 60 CV trajectories; endpoint/continuity/F0-invariance gated.",
+ "summary": "EP-09 PASS — 60 CV trajectories; real gates = continuity/no-cliff + F0-invariance + determinism (endpoint identity by construction).",
  "next": [
   "Expand VC / CVC / CCV with the same TransitionModelV1",
   "Optional real-geometry transitions from corpus coarticulated frames (Phase III master plan)",

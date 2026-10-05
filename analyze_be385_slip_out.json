@@ -1,0 +1,45 @@
+{
+ "gate": "be_385 -> 'a' slip machine-side diagnostic (n=1, directional)",
+ "date": "2026-10-04T23:47:46Z",
+ "instrument": "rq_rqd_v0 envelope-maxima formant picker (F1 200-1000, F2 800-2500) on loudness-normalized long-term spectrum — same as G1-C confusion diagnostics",
+ "stimuli": {
+  "render_be_385": "rq_gt_pair/c3syl/syl_e_385.wav",
+  "render_ba_385": "rq_gt_pair/c3syl/syl_a_385.wav",
+  "real_e": "rq_gt_pair/real_e.wav",
+  "real_a": "rq_gt_pair/real_a.wav"
+ },
+ "real_counterpart_note": "the 字辨 build (g1c_c3syl_build.py) used no real CV recordings; isolated corpus cuts real_e.wav / real_a.wav are the closest available real counterparts — comparison is directional only",
+ "formants": {
+  "render_be_385": {
+   "F1": 387.6,
+   "F2": 1162.8
+  },
+  "render_ba_385": {
+   "F1": 387.6,
+   "F2": 1162.8
+  },
+  "real_e": {
+   "F1": 351.6,
+   "F2": 1746.1
+  },
+  "real_a": {
+   "F1": 820.3,
+   "F2": 1242.2
+  }
+ },
+ "measures": {
+  "render_e_vs_real_e": {
+   "dF1_hz": 36.0,
+   "dF2_hz": -583.3
+  },
+  "ea_f1_distance_render_hz": 0.0,
+  "ea_f1_distance_real_hz": 468.7,
+  "one_harmonic_spacing_385_hz": 385.0
+ },
+ "finding_rule": "SUPPORTED if ea_f1_distance_render < 385 AND render e-F1 nearer e-region than a-region AND render distance < real distance; NOT_SUPPORTED if render distance >= 385 or not compressed vs real; else INCONCLUSIVE — computed from the numbers above, no narrative override",
+ "harmonic_comb_note": null,
+ "finding": "SUPPORTED",
+ "claim_bound": "single_trial_directional",
+ "conventions": "SINGLE_LISTENER, directional; no gate verdict; C3_new bar 0.8 unmoved; one re-listen or panel required before any chain-defect conclusion",
+ "PASS": true
+}

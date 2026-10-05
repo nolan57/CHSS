@@ -41,6 +41,11 @@ BAR_SAME_BAND = 3.0
 # Cross-family after bridge (H_wg vs H_webster)
 BAR_BRIDGE_RESID = 3.0
 
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Identity-freeze gates
+# compare against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+
 
 def main() -> int:
     pcf1_sha = sha16_file(PCF1) if os.path.isfile(PCF1) else None
@@ -104,13 +109,33 @@ def main() -> int:
         "source_cannot_modify_identity": True,
     }
 
+    # EP-07-5 (source/track separation) is an architectural declaration
+    # (src_sep above) with no measurement in this suite — recorded as an
+    # ASSERTION entry, excluded from the verdict computation (audit R10).
+    # EP-07-3 / EP-07-4 are now computed from the per-vowel rows (audit R10).
+    assertions = [
+        {
+            "id": "EP-07-5",
+            "claim": "source/track separation",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("architectural contract: VocalTractTransfer = geometry "
+                       "→ H(f) only; SourceModel (F0/LF/aspiration) excluded "
+                       "from all H comparisons; source_cannot_modify_identity."),
+        },
+    ]
+
     gates = {
         "EP-07-1 H_wg live TractWaveguide wired": all(rows[v]["waveguide_ok"] for v in VOWELS),
         "EP-07-2 same-family H_wg ≈ H_kl_ss": bool(same_ok),
-        "EP-07-3 multi-band + bridge residual computed": True,
-        "EP-07-4 formant peaks recorded": True,
-        "EP-07-5 source/track separation": True,
-        "EP-07-G01 identity non-rewrite": bool(pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False,
+        "EP-07-3 multi-band + bridge residual computed": all(
+            rows[v]["H_wg_vs_H_kl_ss"] and rows[v]["H_wg_vs_H_webster"]
+            for v in VOWELS),
+        "EP-07-4 formant peaks recorded": all(
+            rows[v]["formants_webster"] and rows[v]["formants_kl_ss"]
+            and rows[v]["formants_wg"] for v in VOWELS),
+        "EP-07-G01 identity non-rewrite": bool(
+            pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False,
     }
     identity_preserving = bool(same_ok)
     all_pass = all(gates.values())
@@ -135,6 +160,7 @@ def main() -> int:
         "verdict": "PASS" if all_pass else "FAIL",
         "identity_preservation": findings["identity_preservation"],
         "gates": {k: bool(v) for k, v in gates.items()},
+        "assertions": assertions,
         "findings": findings,
         "per_vowel": rows,
         "source_separation": src_sep,
@@ -165,6 +191,8 @@ def main() -> int:
     print(f"verdict={out['verdict']}  identity={out['identity_preservation']}")
     for k, v in out["gates"].items():
         print(f"  {'PASS' if v else 'FAIL'} {k}")
+    for a in out["assertions"]:
+        print(f"  ASSERT {a['id']} {a['claim']} ({a['evidence']})")
     for v in VOWELS:
         r = rows[v]
         s = r["H_wg_vs_H_kl_ss"]

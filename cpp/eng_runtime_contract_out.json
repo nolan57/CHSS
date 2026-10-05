@@ -1,6 +1,6 @@
 {
     "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze (C++ EP-13)",
-    "date": "2026-10-04T22:11:29Z",
+    "date": "2026-10-04T23:47:42Z",
     "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
     "contract_schema": 1,
   "invariants": {
@@ -18,32 +18,32 @@
       {
           "id": "I1_acoustic_no_f0",
           "ok": true,
-          "detail": "AcousticStateRef has no f0 member"
+          "detail": "compile-time member scan: no f0/f0_hz/f0_t_hz/f0_t_ms/f0_series_hz/f0_series member in AcousticStateRef"
       },
       {
           "id": "I2_realization_may_have_f0",
           "ok": true,
-          "detail": "f0 present (legal)"
+          "detail": "f0_hz/f0_t_hz/f0_t_ms members present and populated (legal)"
       },
       {
           "id": "I3_geometry_not_identity",
           "ok": true,
-          "detail": "GeometryState fields are geometry only"
+          "detail": "no formants_meas/f1_hz/f2_hz/f3_hz/identity_class/primitive_id; n_seg/a44_m2/a19_m2/geometry_sha16 present"
       },
       {
           "id": "I4_identity_not_harmonic_peaks",
           "ok": true,
-          "detail": "IdentityState has no harmonic-peak fields"
+          "detail": "no harmonic_peak_f1/harmonic_peaks/waveform_f1/f0_hz/f0; primitive_id/ipa/phoneme_class/identity_class/identity_sha16 present"
       },
       {
           "id": "I5_no_phoneme_wav",
           "ok": true,
-          "detail": "parameters only; render â†?AudioBuffer"
+          "detail": "no wav/audio/audio_buffer/buffer/samples/data member; parameter sub-states present; render -> continuous AudioBuffer"
       },
       {
           "id": "I6_p1_not_1944",
           "ok": true,
-          "detail": "P1 retarget CLOSED != 19->44 approved"
+          "detail": "kN44==44, kN19==19; GeometryState default n_seg == kN44 (structural proxy: 19->44 retarget stays CLOSED)"
       },
       {
           "id": "I0_geometry_length",
@@ -56,6 +56,86 @@
   "negative_detector": {
       "identity_forbidden_field_detector": true
   },
+  "cpp_required_fields": [
+    {
+          "type": "IdentityState",
+          "ok": true,
+      "fields_checked": ["primitive_id", "ipa", "phoneme_class", "identity_class", "identity_sha16"],
+      "missing": []
+    },
+    {
+          "type": "GeometryState",
+          "ok": true,
+      "fields_checked": ["n_seg", "a44_m2", "a19_m2", "geometry_sha16"],
+      "missing": []
+    },
+    {
+          "type": "AcousticStateRef",
+          "ok": true,
+      "fields_checked": ["f1_hz", "f2_hz", "f3_hz", "bw1_hz", "q1", "env_sha16"],
+      "missing": []
+    },
+    {
+          "type": "SourceState",
+          "ok": true,
+      "fields_checked": ["f0_hz", "tension", "airflow", "omega", "larynx_r", "attack", "voicing", "noise_bias"],
+      "missing": []
+    },
+    {
+          "type": "RealizationState",
+          "ok": true,
+      "fields_checked": ["f0_hz", "f0_t_hz", "f0_t_ms", "alpha", "register_id", "renderer_id", "continuous"],
+      "missing": []
+    },
+    {
+          "type": "PhonemeObject",
+          "ok": true,
+      "fields_checked": ["identity", "geometry", "acoustic", "source", "realization", "contract_schema"],
+      "missing": []
+    },
+    {
+          "type": "RuntimeContext",
+          "ok": true,
+      "fields_checked": ["sample_rate", "audio_format", "target_language", "speaker_id", "style_id", "renderer_id", "f0_regime", "random_seed", "certification_policy"],
+      "missing": []
+    },
+    {
+          "type": "RuntimeState",
+          "ok": true,
+      "fields_checked": ["current_time_ms", "current_frame", "global_f0", "global_energy", "phrase_state", "speaker_state", "source_state", "filter_state", "articulation_state", "renderer_state", "continuity"],
+      "missing": []
+    },
+    {
+          "type": "ContinuityState",
+          "ok": true,
+      "fields_checked": ["oscillator_phase", "source_phase", "filter_memory", "energy", "f0", "articulation", "last_component_id", "last_t_ms"],
+      "missing": []
+    },
+    {
+          "type": "Timeline",
+          "ok": true,
+      "fields_checked": ["duration_ms", "events"],
+      "missing": []
+    },
+    {
+          "type": "PhonemeComponent",
+          "ok": true,
+      "fields_checked": ["identity", "geometry", "acoustic", "source_policy", "realization_template", "component_schema"],
+      "missing": []
+    },
+    {
+          "type": "PhonemeTrajectory",
+          "ok": true,
+      "fields_checked": ["component_id", "duration_ms", "geometry_series", "f0_series", "phase_timeline_ms", "phases", "cv_kind"],
+      "missing": []
+    },
+    {
+          "type": "AudioBuffer",
+          "ok": true,
+      "fields_checked": ["data", "sample_rate", "buf_sha16", "identity_sha16"],
+      "missing": []
+    }
+  ],
   "regressions": {
       "PCA-R": true,
       "KLRenderer": true
@@ -82,6 +162,12 @@
       "MODIFY PCF",
       "MODIFY Registry"
     ]
+  },
+  "ep12_cpp_compliance": {
+      "read_authority_enum": true,
+      "execute_authority_enum": true,
+      "forbidden_authority_enum": true,
+      "registry_ref_read_only": true
   },
   "pca_r_cpp_model": {
       "RuntimeContext": true,

@@ -35,6 +35,11 @@ OUT = os.path.join(BASE, "ep12p_perceptual_evidence_out.json")
 GT = os.path.join(BASE, "rq_gt_pair")
 SR = 16000
 
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Freeze gates compare
+# against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+
 # Soft gates (initial baselines — NOT hard production bars)
 SOFT = {
     "ABX_same_identity_rate_min": 0.70,
@@ -248,14 +253,45 @@ def main() -> int:
         ep09 = json.load(open(p09, encoding="utf-8"))
     cont_ok = bool(ep09 and ep09.get("verdict") == "PASS")
 
+    # EP12P-2 / EP12P-3 are computed structurally from the protocols block
+    # built above (audit R10: were hardcoded True).
+    # EP12P-5 / EP12P-G01 carry no measurement in this suite — they are
+    # architectural / process-status claims, so they are recorded as
+    # ASSERTION entries, excluded from the verdict computation (audit R10).
+    assertions = [
+        {
+            "id": "EP12P-5",
+            "claim": "soft-gates only (not production acceptance)",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("track status: SOFT gates (SOFT block) are evidence "
+                       "baselines, not production bars; this track does NOT "
+                       "replace EP-12 runtime contract or EP-13 C++ ABI."),
+        },
+        {
+            "id": "EP12P-G01",
+            "claim": "EP-12 contract not relaxed",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("process status: the EP-12 runtime contract is "
+                       "untouched by this evidence track; no EP-12 gate or "
+                       "threshold is modified here."),
+        },
+    ]
+
     gates = {
         "EP12P-1 objective metrics computed on real/render pairs": bool(metrics),
-        "EP12P-2 ABX/SIM protocols registered (results pending)": True,
-        "EP12P-3 which-real informative only": True,
+        "EP12P-2 ABX/SIM protocols registered (results pending)":
+            (protocols["L1_identity"]["ABX"]["status"] == "PROTOCOL_READY"
+             and protocols["L1_identity"]["SIM"]["status"] == "PROTOCOL_READY"),
+        "EP12P-3 which-real informative only":
+            protocols["L1_identity"]["which_real"]["status"] == "INFORMATIVE_ONLY",
         "EP12P-4 coarticulation machine continuity available": cont_ok,
-        "EP12P-5 soft-gates only (not production acceptance)": True,
-        "EP12P-G01 EP-12 contract not relaxed": True,
-        "EP12P-G02 PCF-1 unchanged": bool(pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False,
+        # Freeze check (audit R10, 2026-10-05): compare against the named
+        # constant established from the committed file (commit a85fc67);
+        # re-hashing the same live file was vacuously true.
+        "EP12P-G02 PCF-1 unchanged": bool(
+            pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False,
     }
     all_pass = all(gates.values())
 
@@ -265,6 +301,7 @@ def main() -> int:
         "verdict": "PASS" if all_pass else "FAIL",
         "claim": "EVIDENCE_ONLY — NOT production perception acceptance",
         "gates": {k: bool(v) for k, v in gates.items()},
+        "assertions": assertions,
         "soft_gates": SOFT,
         "packages": metrics,
         "protocols": protocols,
@@ -299,6 +336,8 @@ def main() -> int:
     print(f"verdict={out['verdict']}  packages={list(metrics)}")
     for k, v in out["gates"].items():
         print(f"  {'PASS' if v else 'FAIL'} {k}")
+    for a in out["assertions"]:
+        print(f"  ASSERT {a['id']} {a['claim']} ({a['evidence']})")
     for d, row in metrics.items():
         print(f"  {d}: mcd={row['mcd_mean_db']} f0_rmse={row['f0_rmse_mean_hz']}")
     print(f"wrote {OUT}")

@@ -263,6 +263,16 @@ def main() -> int:
         "gate": "EP-12-P ABX package + SIM proxy",
         "verdict": "EVIDENCE_READY",
         "claim": "NOT perception acceptance — soft gates only",
+        "provenance_note": (
+            "Keys file g1c_ep12p_abx_keys.json is written into the SAME "
+            "directory as the HTML sheet (rq_gt_pair/ep12p_abx/), so the "
+            "answer key is trivially accessible during the listen. A perfect "
+            "or near-perfect score on this layout is NOT leakage-proof; "
+            "separate the keys from the sheet directory (and require "
+            "listener+ts in the answers file) before citing any ABX rate as "
+            "human perceptual evidence — see provenance block in "
+            "ep12p_abx_score_out.json (credibility audit R3)."
+        ),
         "ABX": abx_result,
         "SIM_proxy": {
             "status": "COMPUTED",

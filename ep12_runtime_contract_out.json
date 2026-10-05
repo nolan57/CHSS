@@ -3,12 +3,13 @@
  "gate": "EP-12 Final Runtime Contract",
  "verdict": "PASS",
  "gates": {
-  "EP-12-1 READ set frozen": true,
-  "EP-12-2 EXECUTE set frozen": true,
-  "EP-12-3 FORBIDDEN set frozen": true,
-  "EP-12-4 runtime modules free of identity writes": true,
-  "EP-12-5 I1/I3/I4 invariants present": true,
-  "EP-12-G01 PCF-1 unchanged": true,
+  "EP-12-1 READ set honored (runtime import closure within permitted authorities)": true,
+  "EP-12-2 contract schema complete (fields + invariants I1–I6 present)": true,
+  "EP-12-3 FORBIDDEN enforced (no identity_factory/geometry_inversion/reference_acoustic imports or calls in runtime)": true,
+  "EP-12-4 runtime modules free of identity writes (AST scan, no comment whitelist)": true,
+  "EP-12-5 I1/I2 structural (AcousticStateRef F0-free; RealizationState F0-bearing) + I3/I4 declared": true,
+  "EP-12-G01 PCF-1 unchanged (pinned sha256_16, commit a85fc67)": true,
+  "EP-12-G03 runtime contract core frozen (pinned sha256_16)": true,
   "EP-12-G02 contract artifact written": true
  },
  "contract": {
@@ -61,6 +62,7 @@
   }
  },
  "static_scan": {
+  "method": "ast (comments/docstrings invisible to the scan; dynamic importlib/__import__ usage is a fail-closed hit)",
   "modules": {
    "phoneme_executable.py": {
     "exists": true,
@@ -89,13 +91,298 @@
   },
   "hits": []
  },
+ "read_set_audit": {
+  "method": "every static import classified as local-in-permitted-set or external; unknown = fail-closed. READ is a permission, not an obligation — no gate requires importing runtime_contract; direct importers recorded below.",
+  "modules": {
+   "phoneme_executable.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 26
+     },
+     {
+      "module": "dataclasses",
+      "kind": "external",
+      "line": 28
+     },
+     {
+      "module": "enum",
+      "kind": "external",
+      "line": 29
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 30
+     },
+     {
+      "module": "numpy",
+      "kind": "external",
+      "line": 32
+     },
+     {
+      "module": "phoneme_component",
+      "kind": "local",
+      "line": 34
+     }
+    ],
+    "imports_runtime_contract": false
+   },
+   "kl_renderer.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 20
+     },
+     {
+      "module": "os",
+      "kind": "external",
+      "line": 22
+     },
+     {
+      "module": "sys",
+      "kind": "external",
+      "line": 23
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 24
+     },
+     {
+      "module": "numpy",
+      "kind": "external",
+      "line": 26
+     },
+     {
+      "module": "torch",
+      "kind": "external",
+      "line": 27
+     },
+     {
+      "module": "torch",
+      "kind": "external",
+      "line": 28
+     },
+     {
+      "module": "dss_runtime",
+      "kind": "local",
+      "line": 33
+     },
+     {
+      "module": "tract",
+      "kind": "local",
+      "line": 40
+     },
+     {
+      "module": "tract",
+      "kind": "local",
+      "line": 41
+     },
+     {
+      "module": "json",
+      "kind": "external",
+      "line": 216
+     },
+     {
+      "module": "phoneme_executable",
+      "kind": "local",
+      "line": 217
+     },
+     {
+      "module": "phoneme_component",
+      "kind": "local",
+      "line": 218
+     },
+     {
+      "module": "tract",
+      "kind": "local",
+      "line": 136
+     }
+    ],
+    "imports_runtime_contract": false
+   },
+   "dss_runtime.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 21
+     },
+     {
+      "module": "hashlib",
+      "kind": "external",
+      "line": 23
+     },
+     {
+      "module": "json",
+      "kind": "external",
+      "line": 24
+     },
+     {
+      "module": "dataclasses",
+      "kind": "external",
+      "line": 25
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 26
+     },
+     {
+      "module": "numpy",
+      "kind": "external",
+      "line": 28
+     }
+    ],
+    "imports_runtime_contract": false
+   },
+   "runtime_contract.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 30
+     },
+     {
+      "module": "hashlib",
+      "kind": "external",
+      "line": 32
+     },
+     {
+      "module": "json",
+      "kind": "external",
+      "line": 33
+     },
+     {
+      "module": "dataclasses",
+      "kind": "external",
+      "line": 34
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 35
+     }
+    ],
+    "imports_runtime_contract": false
+   },
+   "phoneme_component.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 24
+     },
+     {
+      "module": "json",
+      "kind": "external",
+      "line": 26
+     },
+     {
+      "module": "re",
+      "kind": "external",
+      "line": 27
+     },
+     {
+      "module": "dataclasses",
+      "kind": "external",
+      "line": 28
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 29
+     }
+    ],
+    "imports_runtime_contract": false
+   },
+   "dynamic_coarticulation/transition_model.py": {
+    "exists": true,
+    "imports": [
+     {
+      "module": "__future__",
+      "kind": "external",
+      "line": 11
+     },
+     {
+      "module": "dataclasses",
+      "kind": "external",
+      "line": 13
+     },
+     {
+      "module": "typing",
+      "kind": "external",
+      "line": 14
+     },
+     {
+      "module": "numpy",
+      "kind": "external",
+      "line": 16
+     }
+    ],
+    "imports_runtime_contract": false
+   }
+  },
+  "hits": []
+ },
  "invariants": {
   "I1_AcousticState_no_F0": true,
+  "I2_RealizationState_has_F0": true,
   "I3_geometry_not_identity": true,
   "I4_identity_no_harmonic_peaks": true
  },
+ "invariant_detail": {
+  "I1": {
+   "class": "AcousticStateRef",
+   "fields": [
+    "f1_hz",
+    "f2_hz",
+    "f3_hz",
+    "bw1_hz",
+    "q1",
+    "env_sha16"
+   ],
+   "f0_fields": []
+  },
+  "I2": {
+   "class": "RealizationState",
+   "fields": [
+    "f0_hz",
+    "f0_t_ms",
+    "f0_t_hz",
+    "alpha",
+    "register",
+    "renderer_id",
+    "continuous"
+   ],
+   "f0_fields": [
+    "f0_hz",
+    "f0_t_ms",
+    "f0_t_hz"
+   ]
+  },
+  "I3_I4": {
+   "INVARIANTS_keys": [
+    "I1_acoustic_no_f0",
+    "I2_realization_may_have_f0",
+    "I3_geometry_not_identity",
+    "I4_identity_not_harmonic_peaks",
+    "I5_no_phoneme_wav",
+    "I6_p1_not_1944"
+   ]
+  }
+ },
  "pcf1_sha16": "24ed41de6c78323a",
- "summary": "EP-12 PASS — static identity-write hits=0.",
+ "core_sha16": "19309962caf7c208",
+ "summary": "EP-12 PASS — static identity hits=0; read-set hits=0; core_sha16=19309962caf7c208.",
  "next": [
   "EP-13 C++ Runtime alignment (identity schema → PCF → Python → C++ → ABI)",
   "Do NOT freeze ABI until after EP-13 mapping"

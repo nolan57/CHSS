@@ -1,0 +1,106 @@
+{
+ "gate": "C3-syllable (字辨) stimulus rendered-F0 verification",
+ "date": "2026-10-04T23:47:45Z",
+ "method": "librosa.pyin median over voiced frames (fmin=70, fmax=800) — same pattern as rq_g1c_taskb_c3_rebuild.py:74-78",
+ "tolerance": {
+  "rule": "|f0_measured/f0_target − 1| ≤ f0_tol",
+  "f0_tol": 0.08,
+  "source": "confound_flags f0_tol=0.08, rq_g1c_taskb_c3_rebuild.py:123 (the c3_re/c3_120 rebuild gate)"
+ },
+ "n_stimuli": 10,
+ "n_in_tolerance": 10,
+ "rows": [
+  {
+   "trial_id": "c3syl_ba_120",
+   "file": "rq_gt_pair/c3syl/syl_a_120.wav",
+   "f0_target_hz": 120.0,
+   "f0_measured_hz": 120.48,
+   "ratio_measured_over_target": 1.004,
+   "in_tolerance": true,
+   "register": "120"
+  },
+  {
+   "trial_id": "c3syl_ba_385",
+   "file": "rq_gt_pair/c3syl/syl_a_385.wav",
+   "f0_target_hz": 385.0,
+   "f0_measured_hz": 384.71,
+   "ratio_measured_over_target": 0.9992,
+   "in_tolerance": true,
+   "register": "385"
+  },
+  {
+   "trial_id": "c3syl_be_120",
+   "file": "rq_gt_pair/c3syl/syl_e_120.wav",
+   "f0_target_hz": 120.0,
+   "f0_measured_hz": 120.48,
+   "ratio_measured_over_target": 1.004,
+   "in_tolerance": true,
+   "register": "120"
+  },
+  {
+   "trial_id": "c3syl_be_385",
+   "file": "rq_gt_pair/c3syl/syl_e_385.wav",
+   "f0_target_hz": 385.0,
+   "f0_measured_hz": 384.71,
+   "ratio_measured_over_target": 0.9992,
+   "in_tolerance": true,
+   "register": "385"
+  },
+  {
+   "trial_id": "c3syl_bi_120",
+   "file": "rq_gt_pair/c3syl/syl_i_120.wav",
+   "f0_target_hz": 120.0,
+   "f0_measured_hz": 120.48,
+   "ratio_measured_over_target": 1.004,
+   "in_tolerance": true,
+   "register": "120"
+  },
+  {
+   "trial_id": "c3syl_bi_385",
+   "file": "rq_gt_pair/c3syl/syl_i_385.wav",
+   "f0_target_hz": 385.0,
+   "f0_measured_hz": 384.71,
+   "ratio_measured_over_target": 0.9992,
+   "in_tolerance": true,
+   "register": "385"
+  },
+  {
+   "trial_id": "c3syl_bo_120",
+   "file": "rq_gt_pair/c3syl/syl_o_120.wav",
+   "f0_target_hz": 120.0,
+   "f0_measured_hz": 120.48,
+   "ratio_measured_over_target": 1.004,
+   "in_tolerance": true,
+   "register": "120"
+  },
+  {
+   "trial_id": "c3syl_bo_385",
+   "file": "rq_gt_pair/c3syl/syl_o_385.wav",
+   "f0_target_hz": 385.0,
+   "f0_measured_hz": 384.71,
+   "ratio_measured_over_target": 0.9992,
+   "in_tolerance": true,
+   "register": "385"
+  },
+  {
+   "trial_id": "c3syl_bu_120",
+   "file": "rq_gt_pair/c3syl/syl_u_120.wav",
+   "f0_target_hz": 120.0,
+   "f0_measured_hz": 120.48,
+   "ratio_measured_over_target": 1.004,
+   "in_tolerance": true,
+   "register": "120"
+  },
+  {
+   "trial_id": "c3syl_bu_385",
+   "file": "rq_gt_pair/c3syl/syl_u_385.wav",
+   "f0_target_hz": 385.0,
+   "f0_measured_hz": 384.71,
+   "ratio_measured_over_target": 0.9992,
+   "in_tolerance": true,
+   "register": "385"
+  }
+ ],
+ "note": "diagnostic only; a failing stimulus is a FINDING (stimulus-validity caveat for the 字辨 result), not a fix here; single-listener/directional conventions unchanged",
+ "PASS": true
+}

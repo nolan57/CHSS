@@ -7,9 +7,15 @@ with all 9 required JSON files, matching schemas, and verified hashes.
 Authority: DSS_Extreme-Precision_Execution_Checklist_v1.md §EP-14
            DSS_ExtremePrecision_Identity_Renderer_Architecture_DR_2026-10-04.md
 
-Run:  python -X utf8 verify_ep14_evidence_bundle.py [bundle_dir]
+Run:  python -X utf8 verify_ep14_evidence_bundle.py [bundle_dir] [--rebuild-demo]
 
-If no bundle_dir provided, creates and validates a demo bundle.
+Default (no args): VALIDATES the existing default demo bundle directory
+(evidence_bundle_demo/) — fail-closed if it does not exist. The gate never
+creates the artifact it validates.
+
+--rebuild-demo: regenerates the SCHEMA DEMO bundle (structure example,
+NOT measurement evidence), then validates it. For schema round-trip
+checks only; never usable as PASS evidence for a release.
 """
 from __future__ import annotations
 
@@ -17,6 +23,7 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from typing import Optional
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "verify_ep14_evidence_bundle_out.json")
@@ -31,33 +38,54 @@ from evidence_bundle import (
 )
 
 
-def main(bundle_dir: Optional[str] = None) -> int:
-    if bundle_dir is None:
-        # Create and validate demo bundle
-        print("No bundle directory provided; creating demo bundle...")
+def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
+    ok = True
+    errors: list = []
+
+    if rebuild_demo:
+        if bundle_dir is not None:
+            print("ERROR: --rebuild-demo regenerates the default demo bundle; "
+                  "do not pass a bundle_dir with it.")
+            return 1
+        print("WARNING: --rebuild-demo writes a SCHEMA DEMO bundle "
+              "(structure example), NOT measurement evidence.")
         demo_dir = os.path.join(BASE, "evidence_bundle_demo")
         bundle = create_demo_bundle()
         bundle.to_files(demo_dir)
         bundle_dir = demo_dir
-        print(f"Demo bundle created at: {bundle_dir}")
-    
+        print(f"Demo bundle written to: {bundle_dir}")
+    elif bundle_dir is None:
+        # Fail-closed default: validate the existing demo bundle directory;
+        # never create the artifact we are about to validate.
+        bundle_dir = os.path.join(BASE, "evidence_bundle_demo")
+
     print(f"\n=== EP-14 Evidence Bundle Contract Verification ===")
     print(f"Bundle: {bundle_dir}")
     print(f"Schema: {EVIDENCE_BUNDLE_SCHEMA}")
     print(f"Foundation Freeze: {FOUNDATION_FREEZE}")
-    
-    # Validate bundle
-    ok, errors = validate_bundle(bundle_dir)
-    
-    # Load bundle for detailed evidence
-    try:
-        bundle = EvidenceBundle.from_dir(bundle_dir)
-        bundle_loaded = True
-    except Exception as e:
-        bundle_loaded = False
-        bundle = None
-        errors.append(f"Failed to load bundle: {e}")
+
+    # Validate bundle (fail-closed when the directory is absent)
+    if os.path.isdir(bundle_dir):
+        ok, errors = validate_bundle(bundle_dir)
+    else:
         ok = False
+        errors.append(
+            f"Bundle directory not found (fail-closed; pass bundle_dir or "
+            f"use --rebuild-demo for the SCHEMA DEMO): {bundle_dir}"
+        )
+
+    # Load bundle for detailed evidence
+    bundle = None
+    bundle_loaded = False
+    if ok:
+        try:
+            bundle = EvidenceBundle.from_dir(bundle_dir)
+            bundle_loaded = True
+        except Exception as e:
+            bundle_loaded = False
+            bundle = None
+            errors.append(f"Failed to load bundle: {e}")
+            ok = False
     
     # Build evidence payload
     payload = {
@@ -75,6 +103,10 @@ def main(bundle_dir: Optional[str] = None) -> int:
             "validation.json", "hashes.json"
         ],
         "validation_errors": errors,
+        "demo_bundle": {
+            "demo": bool(getattr(bundle.manifest, "demo", False)) if bundle_loaded else False,
+            "provenance": getattr(bundle.manifest, "provenance", "") if bundle_loaded else "",
+        },
         "overall_PASS": ok,
         "status": "EP-14 COMPLETED" if ok else "EP-14 FAILED"
     }
@@ -95,6 +127,10 @@ def main(bundle_dir: Optional[str] = None) -> int:
                 "schema_version": bundle.identity.schema_version,
                 "phonemes": list(bundle.identity.phonemes.keys()),
                 "has_identity_metric": bool(bundle.identity.identity_metric),
+                "canonical_spectral_env_sha16": {
+                    pid: ps.canonical.spectral_env_sha16
+                    for pid, ps in bundle.identity.phonemes.items()
+                },
             },
             "geometry": {
                 "schema_version": bundle.geometry.schema_version,
@@ -116,6 +152,9 @@ def main(bundle_dir: Optional[str] = None) -> int:
             "solver_provenance": {
                 "count": len(bundle.solver_provenance),
                 "solvers": [p.solver for p in bundle.solver_provenance],
+                "validation_results": {
+                    p.solver: p.validation_results for p in bundle.solver_provenance
+                },
             },
             "validation": {
                 "count": len(bundle.validation),
@@ -147,6 +186,9 @@ def main(bundle_dir: Optional[str] = None) -> int:
     
     # Print summary
     print(f"\nValidation: {'PASS' if ok else 'FAIL'}")
+    if bundle_loaded and getattr(bundle.manifest, "demo", False):
+        print("NOTE: bundle is a SCHEMA DEMO (manifest.demo=true, "
+              f"provenance={bundle.manifest.provenance!r}) — NOT measurement evidence.")
     if errors:
         print("Errors:")
         for e in errors:
@@ -157,5 +199,8 @@ def main(bundle_dir: Optional[str] = None) -> int:
 
 
 if __name__ == "__main__":
-    bundle_dir = sys.argv[1] if len(sys.argv) > 1 else None
-    raise SystemExit(main(bundle_dir))
+    argv = list(sys.argv[1:])
+    rebuild_demo = "--rebuild-demo" in argv
+    argv = [a for a in argv if a != "--rebuild-demo"]
+    bundle_dir = argv[0] if argv else None
+    raise SystemExit(main(bundle_dir, rebuild_demo=rebuild_demo))

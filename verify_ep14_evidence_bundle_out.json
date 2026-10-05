@@ -1,6 +1,6 @@
 {
  "gate": "EP-14 Evidence Bundle Contract",
- "date": "2026-10-04T22:25:30Z",
+ "date": "2026-10-04T23:47:42Z",
  "schema_version": 1,
  "bundle_version": "1.0",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
@@ -18,6 +18,10 @@
   "hashes.json"
  ],
  "validation_errors": [],
+ "demo_bundle": {
+  "demo": true,
+  "provenance": "SCHEMA_DEMO_NOT_MEASUREMENT"
+ },
  "overall_PASS": true,
  "status": "EP-14 COMPLETED",
  "bundle_details": {
@@ -51,7 +55,10 @@
    "phonemes": [
     "a"
    ],
-   "has_identity_metric": false
+   "has_identity_metric": false,
+   "canonical_spectral_env_sha16": {
+    "a": "c3970a739a24becb"
+   }
   },
   "geometry": {
    "schema_version": 1,
@@ -83,7 +90,27 @@
    "solvers": [
     "FD",
     "KL"
-   ]
+   ],
+   "validation_results": {
+    "FD": {
+     "FD_vs_KL_LSD": 0.008021216028384038,
+     "FD_vs_KL_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+     "FD_vs_KL_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+     "FD_vs_Webster_LSD": 16.793296194808022,
+     "FD_vs_Webster_LSD_bridge_residual": 11.049543056745726,
+     "FD_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+     "FD_vs_Webster_source": "reference_acoustic_out.json (EP-06, vowel a, cross_check.envelope_lsd_db)"
+    },
+    "KL": {
+     "KL_vs_FD_LSD": 0.008021216028384038,
+     "KL_vs_FD_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+     "KL_vs_FD_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+     "KL_vs_Webster_LSD": 16.79397921503274,
+     "KL_vs_Webster_LSD_bridge_residual": 11.04892610037123,
+     "KL_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+     "KL_vs_Webster_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_webster)"
+    }
+   }
   },
   "validation": {
    "count": 1,
@@ -106,7 +133,7 @@
   "hashes": {
    "schema_version": 1,
    "file_count": 8,
-   "bundle_sha256": "799b74316e06948c..."
+   "bundle_sha256": "6f226ddc8db7fd8c..."
   }
  },
  "traceability_chain": {

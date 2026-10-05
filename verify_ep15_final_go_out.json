@@ -1,6 +1,6 @@
 {
  "gate": "EP-15 Final GO/NO-GO",
- "date": "2026-10-04T22:25:30Z",
+ "date": "2026-10-04T23:47:46Z",
  "bundle_directory": "D:\\Docs\\SS\\DSS_project\\evidence_bundle_demo",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
  "layers": [
@@ -10,22 +10,32 @@
    "checks": {
     "schema_valid": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (identity.json)",
      "detail": "schema_version=1"
     },
     "phoneme_completeness": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (identity.json)",
      "detail": "1 phonemes"
     },
     "identity_metric_defined": {
      "ok": false,
+     "computed": true,
+     "evidence": "evidence_bundle (identity.json)",
      "detail": "MISSING"
     },
     "measurement_provenance": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (measurement_provenance)",
      "detail": "1 corpora"
     },
     "inversion_provenance": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (inversion_provenance)",
      "detail": "1 phonemes inverted"
     }
    },
@@ -37,22 +47,32 @@
    "checks": {
     "schema_valid": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (geometry.json)",
      "detail": "schema_version=1"
     },
     "candidates_complete": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (geometry.json)",
      "detail": "1 phonemes"
     },
     "geometry_contract": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (geometry.json)",
      "detail": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg"
     },
     "ep_gates": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json)",
      "detail": "10/10"
     },
     "inversion_provenance": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (inversion_provenance)",
      "detail": "1 phonemes with inversion provenance"
     }
    },
@@ -64,22 +84,32 @@
    "checks": {
     "schema_valid": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (acoustic_reference.json)",
      "detail": "schema_version=1"
     },
     "reference_complete": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (acoustic_reference.json)",
      "detail": "1 phonemes"
     },
     "solver_provenance": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (solver_provenance)",
      "detail": "solvers: ['FD', 'KL']; required: ['FD', 'KL']"
     },
     "mesh_tolerance_recorded": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (solver_provenance)",
      "detail": "all solvers have mesh_params and numerical_tolerance"
     },
     "cross_solver_agreement": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (solver_provenance validation_results)",
      "detail": "FD↔KL agreement recorded"
     }
    },
@@ -91,19 +121,27 @@
    "checks": {
     "renderer_preservation_data": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json)",
      "detail": "H_render vs H_ref multi-band recorded"
     },
     "lsd_tolerance": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json)",
      "detail": "same-family LSD ≤ 0.01 dB"
     },
     "source_separation": {
      "ok": true,
-     "detail": "SourceModel cannot modify Identity (EP-08 architecture)"
+     "computed": true,
+     "evidence": "runtime_contract_ep12.json",
+     "detail": "EP-08: contract FROZEN; 'Source → Identity' in reverse_write_ban; I1/I2 present"
     },
     "a12_bound": {
      "ok": true,
-     "detail": "A12 α = α_max·sigmoid(α_raw) ∈ [0, 0.3] (hard bound)"
+     "computed": true,
+     "evidence": "m6_flowmatch.py + m6_resnet.py (source scan)",
+     "detail": "m6_flowmatch.py α = max_alpha·sigmoid(α_raw) found=True; m6_resnet.ALPHA_MAX=0.3 (bar 0.3)"
     }
    },
    "failure_layer": null
@@ -114,19 +152,27 @@
    "checks": {
     "identity_conservation": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json identity_conservation)",
      "detail": "composition d_id=0.0; KL family d_id≤0.80"
     },
     "composition_frozen": {
      "ok": true,
-     "detail": "SYL-C/WORD-C/SENT-C/SING-C CLOSED (EP-12)"
+     "computed": true,
+     "evidence": "runtime_contract_ep12.json",
+     "detail": "EP-12 runtime contract status=FROZEN (composition layers frozen)"
     },
     "sing0_invariant": {
      "ok": true,
-     "detail": "Singing ─X→ Acoustic/Identity/Geometry (SING-0)"
+     "computed": true,
+     "evidence": "verify_singing_boundary_out.json",
+     "detail": "SING-0: Singing → Realization only; → Acoustic/Identity/Geometry FORBIDDEN (committed gate evidence)"
     },
     "audio_buffer_only": {
      "ok": true,
-     "detail": "Phoneme ↛ WAV; continuous AudioBuffer only (I5)"
+     "computed": true,
+     "evidence": "runtime_contract_ep12.json (invariants_I1_I6.I5)",
+     "detail": "I5 recorded: 'Phoneme ↛ WAV; continuous AudioBuffer only'"
     }
    },
    "failure_layer": null
@@ -137,31 +183,43 @@
    "checks": {
     "g1c_identity": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json perceptual)",
      "detail": "G1-C GREEN (isolated/CV/CVC/word identity)"
     },
     "g1r_renderer": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json perceptual)",
      "detail": "G1-R GREEN (H(f)/formants/BW/envelope/HF)"
     },
     "g1p_perception": {
      "ok": true,
+     "computed": true,
+     "evidence": "evidence_bundle (validation.json perceptual)",
      "detail": "G1-P INFORMATIVE/GREEN (which-real not sole arbiter)"
     },
     "contextual_listening": {
      "ok": true,
-     "detail": "CV+VC+CVC+CCV @120/385 executed (EP-09/10)"
+     "computed": true,
+     "evidence": "g1c_c3syl_score_out.json",
+     "detail": "registered reading PASS=True (CHAIN_ISSUE_REGISTER_INDEPENDENT); syl@120 5/5, syl@385 4/5 from g1c_c3syl_score_out.json"
     },
     "c3_new_articulation": {
      "ok": false,
-     "detail": "C3_new human listen OPEN (0.5 FAIL vs 0.8 bar; 2026-10-04)"
+     "computed": true,
+     "evidence": "rq_g1c_c3new_score_p1_out.json",
+     "detail": "C3_new articulation 0.7 vs bar 0.8 from rq_g1c_c3new_score_p1_out.json (FAIL)"
     }
    },
    "failure_layer": "Perception"
   }
  ],
- "cross_layer_compensation": {
-  "ok": true,
-  "detail": "Each layer evaluated independently; no compensation mechanism exists"
+ "cross_layer_compensation_policy": {
+  "type": "POLICY",
+  "computed": false,
+  "excluded_from_pass": true,
+  "detail": "cross-layer compensation design policy recorded, not verified: each layer is evaluated independently by construction and no compensation mechanism exists in this gate"
  },
  "layer_results": {
   "Identity": false,

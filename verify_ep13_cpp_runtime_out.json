@@ -1,6 +1,6 @@
 {
  "gate": "EP-13 C++ Runtime Contract Alignment",
- "date": "2026-10-04T22:11:29Z",
+ "date": "2026-10-04T23:47:42Z",
  "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
  "schema_version": 1,
  "ep13_requirements": {
@@ -38,7 +38,7 @@
  },
  "python_freeze_gate": {
   "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze",
-  "date": "2026-10-04T22:11:25Z",
+  "date": "2026-10-04T23:47:38Z",
   "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
   "contract_schema": 1,
   "invariants": {
@@ -127,7 +127,7 @@
  },
  "cpp_gate": {
   "gate": "DSS V4.2 Identity/Geometry/Runtime Foundation Freeze (C++ EP-13)",
-  "date": "2026-10-04T22:11:29Z",
+  "date": "2026-10-04T23:47:42Z",
   "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
   "contract_schema": 1,
   "invariants": {
@@ -145,32 +145,32 @@
     {
      "id": "I1_acoustic_no_f0",
      "ok": true,
-     "detail": "AcousticStateRef has no f0 member"
+     "detail": "compile-time member scan: no f0/f0_hz/f0_t_hz/f0_t_ms/f0_series_hz/f0_series member in AcousticStateRef"
     },
     {
      "id": "I2_realization_may_have_f0",
      "ok": true,
-     "detail": "f0 present (legal)"
+     "detail": "f0_hz/f0_t_hz/f0_t_ms members present and populated (legal)"
     },
     {
      "id": "I3_geometry_not_identity",
      "ok": true,
-     "detail": "GeometryState fields are geometry only"
+     "detail": "no formants_meas/f1_hz/f2_hz/f3_hz/identity_class/primitive_id; n_seg/a44_m2/a19_m2/geometry_sha16 present"
     },
     {
      "id": "I4_identity_not_harmonic_peaks",
      "ok": true,
-     "detail": "IdentityState has no harmonic-peak fields"
+     "detail": "no harmonic_peak_f1/harmonic_peaks/waveform_f1/f0_hz/f0; primitive_id/ipa/phoneme_class/identity_class/identity_sha16 present"
     },
     {
      "id": "I5_no_phoneme_wav",
      "ok": true,
-     "detail": "parameters only; render ???AudioBuffer"
+     "detail": "no wav/audio/audio_buffer/buffer/samples/data member; parameter sub-states present; render -> continuous AudioBuffer"
     },
     {
      "id": "I6_p1_not_1944",
      "ok": true,
-     "detail": "P1 retarget CLOSED != 19->44 approved"
+     "detail": "kN44==44, kN19==19; GeometryState default n_seg == kN44 (structural proxy: 19->44 retarget stays CLOSED)"
     },
     {
      "id": "I0_geometry_length",
@@ -183,6 +183,182 @@
   "negative_detector": {
    "identity_forbidden_field_detector": true
   },
+  "cpp_required_fields": [
+   {
+    "type": "IdentityState",
+    "ok": true,
+    "fields_checked": [
+     "primitive_id",
+     "ipa",
+     "phoneme_class",
+     "identity_class",
+     "identity_sha16"
+    ],
+    "missing": []
+   },
+   {
+    "type": "GeometryState",
+    "ok": true,
+    "fields_checked": [
+     "n_seg",
+     "a44_m2",
+     "a19_m2",
+     "geometry_sha16"
+    ],
+    "missing": []
+   },
+   {
+    "type": "AcousticStateRef",
+    "ok": true,
+    "fields_checked": [
+     "f1_hz",
+     "f2_hz",
+     "f3_hz",
+     "bw1_hz",
+     "q1",
+     "env_sha16"
+    ],
+    "missing": []
+   },
+   {
+    "type": "SourceState",
+    "ok": true,
+    "fields_checked": [
+     "f0_hz",
+     "tension",
+     "airflow",
+     "omega",
+     "larynx_r",
+     "attack",
+     "voicing",
+     "noise_bias"
+    ],
+    "missing": []
+   },
+   {
+    "type": "RealizationState",
+    "ok": true,
+    "fields_checked": [
+     "f0_hz",
+     "f0_t_hz",
+     "f0_t_ms",
+     "alpha",
+     "register_id",
+     "renderer_id",
+     "continuous"
+    ],
+    "missing": []
+   },
+   {
+    "type": "PhonemeObject",
+    "ok": true,
+    "fields_checked": [
+     "identity",
+     "geometry",
+     "acoustic",
+     "source",
+     "realization",
+     "contract_schema"
+    ],
+    "missing": []
+   },
+   {
+    "type": "RuntimeContext",
+    "ok": true,
+    "fields_checked": [
+     "sample_rate",
+     "audio_format",
+     "target_language",
+     "speaker_id",
+     "style_id",
+     "renderer_id",
+     "f0_regime",
+     "random_seed",
+     "certification_policy"
+    ],
+    "missing": []
+   },
+   {
+    "type": "RuntimeState",
+    "ok": true,
+    "fields_checked": [
+     "current_time_ms",
+     "current_frame",
+     "global_f0",
+     "global_energy",
+     "phrase_state",
+     "speaker_state",
+     "source_state",
+     "filter_state",
+     "articulation_state",
+     "renderer_state",
+     "continuity"
+    ],
+    "missing": []
+   },
+   {
+    "type": "ContinuityState",
+    "ok": true,
+    "fields_checked": [
+     "oscillator_phase",
+     "source_phase",
+     "filter_memory",
+     "energy",
+     "f0",
+     "articulation",
+     "last_component_id",
+     "last_t_ms"
+    ],
+    "missing": []
+   },
+   {
+    "type": "Timeline",
+    "ok": true,
+    "fields_checked": [
+     "duration_ms",
+     "events"
+    ],
+    "missing": []
+   },
+   {
+    "type": "PhonemeComponent",
+    "ok": true,
+    "fields_checked": [
+     "identity",
+     "geometry",
+     "acoustic",
+     "source_policy",
+     "realization_template",
+     "component_schema"
+    ],
+    "missing": []
+   },
+   {
+    "type": "PhonemeTrajectory",
+    "ok": true,
+    "fields_checked": [
+     "component_id",
+     "duration_ms",
+     "geometry_series",
+     "f0_series",
+     "phase_timeline_ms",
+     "phases",
+     "cv_kind"
+    ],
+    "missing": []
+   },
+   {
+    "type": "AudioBuffer",
+    "ok": true,
+    "fields_checked": [
+     "data",
+     "sample_rate",
+     "buf_sha16",
+     "identity_sha16"
+    ],
+    "missing": []
+   }
+  ],
   "regressions": {
    "PCA-R": true,
    "KLRenderer": true
@@ -209,6 +385,12 @@
     "MODIFY PCF",
     "MODIFY Registry"
    ]
+  },
+  "ep12_cpp_compliance": {
+   "read_authority_enum": true,
+   "execute_authority_enum": true,
+   "forbidden_authority_enum": true,
+   "registry_ref_read_only": true
   },
   "pca_r_cpp_model": {
    "RuntimeContext": true,
@@ -265,21 +447,33 @@
  },
  "ep12_runtime_contract_compliance": {
   "checks": {
-   "read_authority_defined": {
+   "read_authority_enum": {
     "ok": true,
-    "detail": "ReadAuthority enum present in runtime_contract.h with PCF, IdentitySet, Geometry, Acoustic, SourcePolicy"
+    "detail": "ReadAuthority must define kPCF..kSourcePolicy (ordinals 0-4); C++ reported True"
    },
-   "execute_authority_defined": {
+   "execute_authority_enum": {
     "ok": true,
-    "detail": "ExecuteAuthority enum present with realization, trajectory, timing, coarticulation, rendering"
+    "detail": "ExecuteAuthority must define kRealization..kRendering (ordinals 0-4); C++ reported True"
    },
-   "forbidden_authority_defined": {
+   "forbidden_authority_enum": {
     "ok": true,
-    "detail": "ForbiddenAuthority enum present with LEARN/INFER/OPTIMIZE identity, MODIFY PCF/Registry"
+    "detail": "ForbiddenAuthority must define kLearnIdentity..kModifyRegistry (ordinals 0-4); C++ reported True"
    },
-   "memory_bodies_compliant": {
+   "registry_ref_read_only": {
     "ok": true,
-    "detail": "Phoneme/Syllable/Word/Sentence/Singing MemoryBody use refs only; no identity mutation"
+    "detail": "PhonemeInstance::component must be a const PhonemeComponent* (read-only registry reference); C++ reported True"
+   },
+   "read_set_match": {
+    "ok": true,
+    "detail": "emitted=['PCF', 'IdentitySet', 'Geometry', 'Acoustic', 'SourcePolicy'], frozen=['PCF', 'IdentitySet', 'Geometry', 'Acoustic', 'SourcePolicy']"
+   },
+   "execute_set_match": {
+    "ok": true,
+    "detail": "emitted=['realization', 'trajectory', 'timing', 'coarticulation', 'rendering'], frozen=['realization', 'trajectory', 'timing', 'coarticulation', 'rendering']"
+   },
+   "forbidden_set_match": {
+    "ok": true,
+    "detail": "emitted=['LEARN identity', 'INFER identity', 'OPTIMIZE identity', 'MODIFY PCF', 'MODIFY Registry'], frozen=['LEARN identity', 'INFER identity', 'OPTIMIZE identity', 'MODIFY PCF', 'MODIFY Registry']"
    }
   },
   "PASS": true
@@ -288,55 +482,103 @@
   "checks": {
    "type_RuntimeContext": {
     "ok": true,
-    "detail": "RuntimeContext defined in runtime_contract.h"
+    "detail": "RuntimeContext reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_RuntimeState": {
     "ok": true,
-    "detail": "RuntimeState defined in runtime_contract.h"
+    "detail": "RuntimeState reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_ContinuityState": {
     "ok": true,
-    "detail": "ContinuityState defined in runtime_contract.h"
+    "detail": "ContinuityState reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_Timeline": {
     "ok": true,
-    "detail": "Timeline defined in runtime_contract.h"
+    "detail": "Timeline reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_PhonemeComponent": {
     "ok": true,
-    "detail": "PhonemeComponent defined in runtime_contract.h"
+    "detail": "PhonemeComponent reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_PhonemeInstance": {
     "ok": true,
-    "detail": "PhonemeInstance defined in runtime_contract.h"
+    "detail": "PhonemeInstance reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_ExecutionContext": {
     "ok": true,
-    "detail": "ExecutionContext defined in runtime_contract.h"
+    "detail": "ExecutionContext reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_PhonemeState": {
     "ok": true,
-    "detail": "PhonemeState defined in runtime_contract.h"
+    "detail": "PhonemeState reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_PhonemeTrajectory": {
     "ok": true,
-    "detail": "PhonemeTrajectory defined in runtime_contract.h"
+    "detail": "PhonemeTrajectory reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_AudioBuffer": {
     "ok": true,
-    "detail": "AudioBuffer defined in runtime_contract.h"
+    "detail": "AudioBuffer reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_Renderer": {
     "ok": true,
-    "detail": "Renderer defined in runtime_contract.h"
+    "detail": "Renderer reported True by C++ gate (member traits / interface abstractness)"
    },
    "type_DSSRuntime": {
     "ok": true,
-    "detail": "DSSRuntime defined in runtime_contract.h"
+    "detail": "DSSRuntime reported True by C++ gate (member traits / interface abstractness)"
    },
-   "field_level": {
+   "fields_IdentityState": {
     "ok": true,
-    "detail": "Required fields per type verified in CPP_REQUIRED_FIELDS"
+    "detail": "missing=[]; C++ checked 5 fields"
+   },
+   "fields_GeometryState": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 4 fields"
+   },
+   "fields_AcousticStateRef": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 6 fields"
+   },
+   "fields_SourceState": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 8 fields"
+   },
+   "fields_RealizationState": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 7 fields"
+   },
+   "fields_PhonemeObject": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 6 fields"
+   },
+   "fields_RuntimeContext": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 9 fields"
+   },
+   "fields_RuntimeState": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 11 fields"
+   },
+   "fields_ContinuityState": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 8 fields"
+   },
+   "fields_Timeline": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 2 fields"
+   },
+   "fields_PhonemeComponent": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 6 fields"
+   },
+   "fields_PhonemeTrajectory": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 7 fields"
+   },
+   "fields_AudioBuffer": {
+    "ok": true,
+    "detail": "missing=[]; C++ checked 4 fields"
    }
   },
   "PASS": true

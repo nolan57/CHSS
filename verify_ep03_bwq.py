@@ -47,6 +47,11 @@ BAR_Q_IQR_FRAC = 0.80     # IQR(Q) / median(Q)
 BAR_F4_RATE = 0.50        # F4 frame detect rate below this → keep conditional
 BAR_F0_CV = 0.45          # cross-speaker F4 CV; higher → unreliable
 
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Identity-freeze gates
+# compare against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+
 
 def _write(path: str, obj: Any) -> None:
     with open(path, "w", encoding="utf-8") as fh:
@@ -209,13 +214,20 @@ def main() -> int:
     f4_role = "DIAGNOSTIC_CONDITIONAL" if f4_reliable else "DIAGNOSTIC_UNRELIABLE"
 
     measured_ok = all((agg.get(v) or {}).get("n_windows", 0) > 0 for v in VOWELS)
-    pcf_ok = (pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False
+    # Freeze check (audit R10, 2026-10-05): compare against the named constant
+    # established from the committed file (commit a85fc67), not a re-hash of
+    # the same file (that comparison was vacuously true).
+    pcf_ok = (pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False
+    # EP03-G05 computed (was hardcoded True): "proven or downgraded" is
+    # satisfied by either classification outcome, but only if the F4
+    # assessment actually measured detect rates on the sampled windows.
+    # Fails closed when no F4 windows exist.
     gates = {
         "EP03-G01 BW/Q measured on corpus sample": measured_ok,
         "EP03-G02 dual-estimator reliability assessed": len(env_scores) > 0,
         "EP03-G03 Q stability assessed": len(q_scores) > 0,
         "EP03-G04 F1–F3 re-measure recorded (no overwrite)": measured_ok,
-        "EP03-G05 F4 reliability proven or downgraded": True,
+        "EP03-G05 F4 reliability proven or downgraded": bool(f4_rates),
         "EP03-G06 no identity rewrite": pcf_ok,
         "EP03-G07 BW/Q role classified (not silent production identity)":
             bwq_presentation.startswith("DIAGNOSTIC"),

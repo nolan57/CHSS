@@ -12,10 +12,15 @@
    "abs": 1e-09
   },
   "validation_results": {
-   "FD_vs_Webster_LSD": 0.008,
-   "FD_vs_KL_LSD": 11.0
+   "FD_vs_KL_LSD": 0.008021216028384038,
+   "FD_vs_KL_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "FD_vs_KL_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+   "FD_vs_Webster_LSD": 16.793296194808022,
+   "FD_vs_Webster_LSD_bridge_residual": 11.049543056745726,
+   "FD_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+   "FD_vs_Webster_source": "reference_acoustic_out.json (EP-06, vowel a, cross_check.envelope_lsd_db)"
   },
-  "date_utc": "2026-10-04T22:25:30.931336+00:00",
+  "date_utc": "2026-10-04T23:27:09.700725+00:00",
   "schema_version": 1
  },
  {
@@ -29,9 +34,15 @@
    "rel": 1e-09
   },
   "validation_results": {
-   "KL_vs_FD_LSD": 0.008
+   "KL_vs_FD_LSD": 0.008021216028384038,
+   "KL_vs_FD_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+   "KL_vs_FD_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+   "KL_vs_Webster_LSD": 16.79397921503274,
+   "KL_vs_Webster_LSD_bridge_residual": 11.04892610037123,
+   "KL_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+   "KL_vs_Webster_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_webster)"
   },
-  "date_utc": "2026-10-04T22:25:30.931341+00:00",
+  "date_utc": "2026-10-04T23:27:09.700729+00:00",
   "schema_version": 1
  }
 ]

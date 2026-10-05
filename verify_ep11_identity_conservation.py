@@ -6,25 +6,30 @@ Out:  ep11_identity_conservation_out.json
 
 For each PhonemeComponent P:
   P → Geometry → H_ref → H_KL → Source/F0 → Syllable → Word → Sentence
-and check Identity(P_final) ≈ Identity(P_initial) via d_id ≤ tolerance.
 
-Two conservation classes:
-  A. AUTHORITY — registered formants_meas / geometry / H hashes never rewritten
-  B. OBSERVATION — recovered peaks / composition endpoints vs registered identity
+Record classes (repair 2026-10-05, honest relabeling — audit R2):
+  A. BY_CONSTRUCTION — authority stages (registered identity echoed through
+     geometry/source) and composition stages (TransitionModel plan endpoints,
+     which equal the registered target by construction). These are plan echoes,
+     NOT conservation measurements: kept in the output for history, listed
+     under "assertions", EXCLUDED from the verdict.
+  B. MEASUREMENT — H-derived observation stages (H_ref_KL, H_wg_live):
+     recovered formant peaks vs registered identity via d_id. These are the
+     only PASS gates. Webster cross-family stays "recorded only".
 """
 from __future__ import annotations
 
 import json
 import os
 import sys
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Tuple
 
 import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
-from dynamic_coarticulation import TransitionModelV1, trajectory_metrics  # noqa: E402
+from dynamic_coarticulation import TransitionModelV1  # noqa: E402
 from identity_factory import sha16_file, sha16_obj  # noqa: E402
 from identity_factory.identity_set import d_id  # noqa: E402
 from reference_acoustic import ReferenceAcousticSolver  # noqa: E402
@@ -37,13 +42,26 @@ VOWELS = ("a", "i", "u", "e", "o")
 F0 = 220.0
 # d_id scales (Hz) — position-dominant
 SCALES = (200.0, 300.0, 400.0)
-BAR_AUTHORITY_EXACT = True
-BAR_D_ID = 0.55          # mean |ΔFi|/scale roughly
-BAR_STAGE_D_ID = 0.80    # any single stage
-BAR_COMP_D_ID = 0.35     # composition endpoint (should be near-exact)
+# PCF-1 canonical phonemes sha256_16, frozen at commit a85fc67 (PCF/PCA
+# evidence package). Freeze check compares against this constant instead of
+# the previous vacuous hash-then-rehash.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
+BAR_STAGE_D_ID = 0.80    # H-derived observation stages (real measurement bar)
+BAR_COMP_D_ID = 0.35     # retained numeric composition bar (metadata only —
+                         # no non-tautological composition measurement exists)
+
+BY_CONSTRUCTION_CAVEAT = (
+    "endpoint equals registered target by construction (plan echo); "
+    "not a conservation measurement"
+)
+EXPECTED_STAGES = (
+    "P_registered", "Geometry_carrier", "H_ref_webster", "H_ref_KL",
+    "H_wg_live", "Source_F0", "Syllable_CVC_nucleus", "Word_CV_end",
+    "Sentence_last_V",
+)
 
 
-def _f_triple(formants: Sequence[float]) -> Tuple[float, float, float]:
+def _f_triple(formants) -> Tuple[float, float, float]:
     f = list(formants) + [float("nan")] * 3
     return (float(f[0]), float(f[1]), float(f[2]))
 
@@ -62,9 +80,7 @@ def main() -> int:
     tm = TransitionModelV1()
 
     per_vowel = {}
-    authority_ok = True
     obs_ok = True
-    comp_ok = True
 
     for v in VOWELS:
         comp = raw["components"][v]
@@ -75,120 +91,163 @@ def main() -> int:
 
         # --- chain stages ---
         stages = []
-        # 1. P registered identity
+        # 1. P registered identity (BY_CONSTRUCTION: authority echo)
         stages.append(("P_registered", F0id, "authority"))
-        # 2. Geometry carrier (identity not redefined by geometry)
+        # 2. Geometry carrier (BY_CONSTRUCTION: identity not redefined by geometry)
         stages.append(("Geometry_carrier", F0id, "authority"))
         # 3. H_ref Webster — cross-family diagnostic (DEF-01 class), NOT the
         #    production identity-conservation bar (KL dual is the cert path).
         h_web = webster_H(geom, freqs)
         stages.append(("H_ref_webster", _obs_from_H(freqs, np.abs(h_web)), "cross_family"))
-        # 4. H_ref KL dual
+        # 4. H_ref KL dual (MEASUREMENT)
         h_ss = kl_statespace_H(geom, freqs)
         stages.append(("H_ref_KL", _obs_from_H(freqs, np.abs(h_ss)), "observation"))
-        # 5. Live waveguide H
+        # 5. Live waveguide H (MEASUREMENT)
         try:
             h_wg = np.abs(waveguide_H(geom, freqs))
             stages.append(("H_wg_live", _obs_from_H(freqs, h_wg), "observation"))
         except Exception:
             stages.append(("H_wg_live", (float("nan"),) * 3, "observation"))
-        # 6. Source / F0 realization — identity authority unchanged
+        # 6. Source / F0 realization (BY_CONSTRUCTION: authority echo)
         stages.append(("Source_F0", F0id, "authority"))
-        # 7. Syllable (CVC) vowel endpoint
+        # 7. Syllable (CVC) vowel endpoint — TransitionModel plan endpoint,
+        #    BY_CONSTRUCTION (plan echo of the registered target)
         segs = tm.plan_cvc(v, geom, F0id, f0_hz=F0, c1="b", c2="b",
                            hold_ms=80.0, transition_ms=50.0)
-        # onset ends at vowel; offset starts at vowel
         onset = segs[0]
         offset = segs[1]
         syl_F = _f_triple([onset.F1[-1], onset.F2[-1], onset.F3[-1]])
         stages.append(("Syllable_CVC_nucleus", syl_F, "composition"))
-        # 8. Word = two syllables chained (bV.bV) — endpoint identity of second V
+        # 8. Word = two syllables chained (bV.bV) — plan endpoint, BY_CONSTRUCTION
         w_on = tm.plan_cv(v, geom, F0id, f0_hz=F0, consonant="b")
         w_off = tm.plan_vc(v, geom, F0id, f0_hz=F0, consonant="b")
         word_F = _f_triple([w_on.F1[-1], w_on.F2[-1], w_on.F3[-1]])
         stages.append(("Word_CV_end", word_F, "composition"))
-        # 9. Sentence = sequence of CV holds; take last vowel endpoint
+        # 9. Sentence = sequence of CV holds — plan endpoint, BY_CONSTRUCTION
         s_last = tm.plan_cv(v, geom, F0id, f0_hz=F0, consonant="d")
         sent_F = _f_triple([s_last.F1[-1], s_last.F2[-1], s_last.F3[-1]])
         stages.append(("Sentence_last_V", sent_F, "composition"))
 
         rows = []
         for name, Fobs, kind in stages:
-            if kind == "authority":
-                # must be bit-identical to registered
-                exact = (
-                    abs(Fobs[0] - F0id[0]) < 1e-9
-                    and abs(Fobs[1] - F0id[1]) < 1e-9
-                    and abs(Fobs[2] - F0id[2]) < 1e-9
-                )
-                dist = 0.0 if exact else d_id(F0id, Fobs, SCALES)
-                ok = exact if BAR_AUTHORITY_EXACT else (dist <= BAR_D_ID)
-                if not ok:
-                    authority_ok = False
-            else:
-                if any(not np.isfinite(x) for x in Fobs):
-                    dist = float("inf")
-                    ok = False
-                else:
-                    dist = d_id(F0id, Fobs, SCALES)
-                    if kind == "composition":
-                        ok = dist <= BAR_COMP_D_ID
-                        if not ok:
-                            comp_ok = False
-                    elif kind == "cross_family":
-                        # recorded only — family gap, not identity failure
-                        ok = True
-                    else:
-                        ok = dist <= BAR_STAGE_D_ID
-                        if not ok:
-                            obs_ok = False
-            rows.append({
+            finite = all(np.isfinite(x) for x in Fobs)
+            dist = d_id(F0id, Fobs, SCALES) if finite else float("inf")
+            row = {
                 "stage": name,
                 "kind": kind,
                 "observed_F1F2F3": list(Fobs),
                 "registered_F1F2F3": list(F0id),
-                "d_id": None if not np.isfinite(dist) else float(dist),
-                "ok": bool(ok),
-            })
+                "d_id": float(dist) if np.isfinite(dist) else None,
+            }
+            if kind in ("authority", "composition"):
+                # BY_CONSTRUCTION record: informational, excluded from verdict
+                row["type"] = "BY_CONSTRUCTION"
+                row["excluded_from_pass"] = True
+                row["caveat"] = BY_CONSTRUCTION_CAVEAT
+            elif kind == "cross_family":
+                # RECORDED_ONLY: family gap diagnostic, not an identity bar
+                row["type"] = "RECORDED_ONLY"
+                row["excluded_from_pass"] = True
+            else:
+                # MEASUREMENT: the only gated class (bar 0.8, unchanged)
+                ok = finite and dist <= BAR_STAGE_D_ID
+                if not ok:
+                    obs_ok = False
+                row["type"] = "MEASUREMENT"
+                row["ok"] = bool(ok)
+            rows.append(row)
 
-        # final vs initial
+        # final vs initial — the sentence endpoint is a plan echo, so this
+        # number is retained for history only (BY_CONSTRUCTION, not gated).
         final = stages[-1][1]
         d_final = d_id(F0id, final, SCALES) if all(np.isfinite(final)) else float("inf")
-        final_ok = d_final <= BAR_COMP_D_ID
-        if not final_ok:
-            comp_ok = False
 
         per_vowel[v] = {
             "registered": list(F0id),
             "geometry_sha16": geom_sha,
             "stages": rows,
             "d_id_final_vs_initial": float(d_final) if np.isfinite(d_final) else None,
-            "final_ok": bool(final_ok),
+            "final_vs_initial": BY_CONSTRUCTION_CAVEAT,
         }
 
-    nonrewrite = (pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False
+    # --- gates: computed checks only ---
+    nonrewrite = (pcf1_sha == PCF1_SHA16_FREEZE)  # fail-closed: missing file ⇒ False
+    chain_recorded = all(
+        tuple(r["stage"] for r in per_vowel[v]["stages"]) == EXPECTED_STAGES
+        for v in VOWELS
+    )
+    webster_recorded = all(
+        any(
+            r["stage"] == "H_ref_webster" and r["d_id"] is not None
+            and np.isfinite(r["d_id"])
+            for r in per_vowel[v]["stages"]
+        )
+        for v in VOWELS
+    )
+    d_id_interface = all(
+        any(
+            r["type"] == "MEASUREMENT" and r["d_id"] is not None
+            and np.isfinite(r["d_id"])
+            for r in per_vowel[v]["stages"]
+        )
+        for v in VOWELS
+    )
+
     gates = {
-        "EP-11-1 authority conservation (identity never rewritten)": bool(authority_ok),
-        "EP-11-2 KL-family observation within d_id bar": bool(obs_ok),
-        "EP-11-3 composition endpoints within d_id bar": bool(comp_ok),
-        "EP-11-4 full chain recorded P→…→Sentence": True,
-        "EP-11-5 Webster cross-family recorded (not identity bar)": True,
-        "EP-11-G01 PCF-1 unchanged": bool(nonrewrite),
-        "EP-11-G02 d_id interface used (not byte equality)": True,
+        "EP-11-2 KL/waveguide observation within d_id bar (0.8)": bool(obs_ok),
+        "EP-11-4 full chain recorded P→…→Sentence": bool(chain_recorded),
+        "EP-11-5 Webster cross-family recorded (recorded-only)": bool(webster_recorded),
+        "EP-11-G01 PCF-1 freeze hash matches": bool(nonrewrite),
+        "EP-11-G02 d_id interface used (not byte equality)": bool(d_id_interface),
     }
     all_pass = all(gates.values())
+
+    # --- assertions: BY_CONSTRUCTION records kept for traceability ---
+    assertions = [
+        {
+            "id": "EP-11-1 authority conservation (identity never rewritten)",
+            "type": "BY_CONSTRUCTION",
+            "excluded_from_pass": True,
+            "detail": BY_CONSTRUCTION_CAVEAT,
+            "stages": ["P_registered", "Geometry_carrier", "Source_F0"],
+            "per_vowel_d_id": {
+                v: [r["d_id"] for r in per_vowel[v]["stages"]
+                    if r["type"] == "BY_CONSTRUCTION"]
+                for v in VOWELS
+            },
+        },
+        {
+            "id": "EP-11-3 composition endpoints within d_id bar",
+            "type": "BY_CONSTRUCTION",
+            "excluded_from_pass": True,
+            "detail": BY_CONSTRUCTION_CAVEAT,
+            "stages": ["Syllable_CVC_nucleus", "Word_CV_end", "Sentence_last_V"],
+            "per_vowel_d_id": {
+                v: [r["d_id"] for r in per_vowel[v]["stages"]
+                    if r["type"] == "BY_CONSTRUCTION"]
+                for v in VOWELS
+            },
+            "per_vowel_d_id_final_vs_initial": {
+                v: per_vowel[v]["d_id_final_vs_initial"] for v in VOWELS
+            },
+        },
+    ]
 
     out = {
         "phase": "EP-11",
         "gate": "EP-11 Identity Conservation (P → … → Sentence)",
         "verdict": "PASS" if all_pass else "FAIL",
         "gates": {k: bool(v) for k, v in gates.items()},
+        "assertions": assertions,
         "bars": {
-            "authority": "bit-exact formants_meas",
             "d_id_observation_max": BAR_STAGE_D_ID,
             "d_id_composition_max": BAR_COMP_D_ID,
             "d_id_scales_hz": list(SCALES),
-            "note": "identity distance, not byte equality of waveforms",
+            "note": (
+                "identity distance, not byte equality of waveforms; bars unchanged "
+                "from the original gate — composition bar retained as metadata only "
+                "(composition endpoints are BY_CONSTRUCTION plan echoes, not gated)"
+            ),
         },
         "per_vowel": per_vowel,
         "summary": (
@@ -213,12 +272,15 @@ def main() -> int:
     print(f"verdict={out['verdict']}")
     for k, v in out["gates"].items():
         print(f"  {'PASS' if v else 'FAIL'} {k}")
+    print(f"  PCF-1 sha16={pcf1_sha} (freeze {PCF1_SHA16_FREEZE})")
     for v in VOWELS:
         row = per_vowel[v]
-        print(f"  {v}: d_final={row['d_id_final_vs_initial']} final_ok={row['final_ok']}")
+        print(f"  {v}: d_final={row['d_id_final_vs_initial']} (by construction, not gated)")
         for s in row["stages"]:
-            if s["kind"] != "authority":
+            if s["type"] == "MEASUREMENT":
                 print(f"      {s['stage']}: d_id={s['d_id']} ok={s['ok']}")
+            elif s["type"] == "RECORDED_ONLY":
+                print(f"      {s['stage']}: d_id={s['d_id']} (recorded only)")
     print(f"wrote {OUT}")
     return 0 if all_pass else 1
 

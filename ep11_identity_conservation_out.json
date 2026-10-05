@@ -3,16 +3,128 @@
  "gate": "EP-11 Identity Conservation (P → … → Sentence)",
  "verdict": "PASS",
  "gates": {
-  "EP-11-1 authority conservation (identity never rewritten)": true,
-  "EP-11-2 KL-family observation within d_id bar": true,
-  "EP-11-3 composition endpoints within d_id bar": true,
+  "EP-11-2 KL/waveguide observation within d_id bar (0.8)": true,
   "EP-11-4 full chain recorded P→…→Sentence": true,
-  "EP-11-5 Webster cross-family recorded (not identity bar)": true,
-  "EP-11-G01 PCF-1 unchanged": true,
+  "EP-11-5 Webster cross-family recorded (recorded-only)": true,
+  "EP-11-G01 PCF-1 freeze hash matches": true,
   "EP-11-G02 d_id interface used (not byte equality)": true
  },
+ "assertions": [
+  {
+   "id": "EP-11-1 authority conservation (identity never rewritten)",
+   "type": "BY_CONSTRUCTION",
+   "excluded_from_pass": true,
+   "detail": "endpoint equals registered target by construction (plan echo); not a conservation measurement",
+   "stages": [
+    "P_registered",
+    "Geometry_carrier",
+    "Source_F0"
+   ],
+   "per_vowel_d_id": {
+    "a": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "i": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "u": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "e": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "o": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "EP-11-3 composition endpoints within d_id bar",
+   "type": "BY_CONSTRUCTION",
+   "excluded_from_pass": true,
+   "detail": "endpoint equals registered target by construction (plan echo); not a conservation measurement",
+   "stages": [
+    "Syllable_CVC_nucleus",
+    "Word_CV_end",
+    "Sentence_last_V"
+   ],
+   "per_vowel_d_id": {
+    "a": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "i": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "u": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "e": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "o": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "per_vowel_d_id_final_vs_initial": {
+    "a": 0.0,
+    "i": 0.0,
+    "u": 0.0,
+    "e": 0.0,
+    "o": 0.0
+   }
+  }
+ ],
  "bars": {
-  "authority": "bit-exact formants_meas",
   "d_id_observation_max": 0.8,
   "d_id_composition_max": 0.35,
   "d_id_scales_hz": [
@@ -20,7 +132,7 @@
    300.0,
    400.0
   ],
-  "note": "identity distance, not byte equality of waveforms"
+  "note": "identity distance, not byte equality of waveforms; bars unchanged from the original gate — composition bar retained as metadata only (composition endpoints are BY_CONSTRUCTION plan echoes, not gated)"
  },
  "per_vowel": {
   "a": {
@@ -45,7 +157,9 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Geometry_carrier",
@@ -61,7 +175,9 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "H_ref_webster",
@@ -77,7 +193,8 @@
       2650.5087890625
      ],
      "d_id": 1.350484083477447,
-     "ok": true
+     "type": "RECORDED_ONLY",
+     "excluded_from_pass": true
     },
     {
      "stage": "H_ref_KL",
@@ -93,6 +210,7 @@
       2650.5087890625
      ],
      "d_id": 0.14572346408179693,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -109,6 +227,7 @@
       2650.5087890625
      ],
      "d_id": 0.14572346408179693,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -125,7 +244,9 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Syllable_CVC_nucleus",
@@ -141,7 +262,9 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Word_CV_end",
@@ -157,7 +280,9 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Sentence_last_V",
@@ -173,11 +298,13 @@
       2650.5087890625
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     }
    ],
    "d_id_final_vs_initial": 0.0,
-   "final_ok": true
+   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
   },
   "i": {
    "registered": [
@@ -201,7 +328,9 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Geometry_carrier",
@@ -217,7 +346,9 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "H_ref_webster",
@@ -233,7 +364,8 @@
       2744.82421875
      ],
      "d_id": 1.3642834871087268,
-     "ok": true
+     "type": "RECORDED_ONLY",
+     "excluded_from_pass": true
     },
     {
      "stage": "H_ref_KL",
@@ -249,6 +381,7 @@
       2744.82421875
      ],
      "d_id": 0.21552884209345707,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -265,6 +398,7 @@
       2744.82421875
      ],
      "d_id": 0.21552884209345707,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -281,7 +415,9 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Syllable_CVC_nucleus",
@@ -297,7 +433,9 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Word_CV_end",
@@ -313,7 +451,9 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Sentence_last_V",
@@ -329,11 +469,13 @@
       2744.82421875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     }
    ],
    "d_id_final_vs_initial": 0.0,
-   "final_ok": true
+   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
   },
   "u": {
    "registered": [
@@ -357,7 +499,9 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Geometry_carrier",
@@ -373,7 +517,9 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "H_ref_webster",
@@ -389,7 +535,8 @@
       2769.309814453125
      ],
      "d_id": 1.1461879232617995,
-     "ok": true
+     "type": "RECORDED_ONLY",
+     "excluded_from_pass": true
     },
     {
      "stage": "H_ref_KL",
@@ -405,6 +552,7 @@
       2769.309814453125
      ],
      "d_id": 0.29078192674965914,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -421,6 +569,7 @@
       2769.309814453125
      ],
      "d_id": 0.29078192674965914,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -437,7 +586,9 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Syllable_CVC_nucleus",
@@ -453,7 +604,9 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Word_CV_end",
@@ -469,7 +622,9 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Sentence_last_V",
@@ -485,11 +640,13 @@
       2769.309814453125
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     }
    ],
    "d_id_final_vs_initial": 0.0,
-   "final_ok": true
+   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
   },
   "e": {
    "registered": [
@@ -513,7 +670,9 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Geometry_carrier",
@@ -529,7 +688,9 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "H_ref_webster",
@@ -545,7 +706,8 @@
       2766.249755859375
      ],
      "d_id": 1.3484436147088215,
-     "ok": true
+     "type": "RECORDED_ONLY",
+     "excluded_from_pass": true
     },
     {
      "stage": "H_ref_KL",
@@ -561,6 +723,7 @@
       2766.249755859375
      ],
      "d_id": 0.2226770265670752,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -577,6 +740,7 @@
       2766.249755859375
      ],
      "d_id": 0.2226770265670752,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -593,7 +757,9 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Syllable_CVC_nucleus",
@@ -609,7 +775,9 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Word_CV_end",
@@ -625,7 +793,9 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Sentence_last_V",
@@ -641,11 +811,13 @@
       2766.249755859375
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     }
    ],
    "d_id_final_vs_initial": 0.0,
-   "final_ok": true
+   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
   },
   "o": {
    "registered": [
@@ -669,7 +841,9 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Geometry_carrier",
@@ -685,7 +859,9 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "H_ref_webster",
@@ -701,7 +877,8 @@
       2709.326171875
      ],
      "d_id": 1.216661038158761,
-     "ok": true
+     "type": "RECORDED_ONLY",
+     "excluded_from_pass": true
     },
     {
      "stage": "H_ref_KL",
@@ -717,6 +894,7 @@
       2709.326171875
      ],
      "d_id": 0.24347723077868627,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -733,6 +911,7 @@
       2709.326171875
      ],
      "d_id": 0.24347723077868627,
+     "type": "MEASUREMENT",
      "ok": true
     },
     {
@@ -749,7 +928,9 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Syllable_CVC_nucleus",
@@ -765,7 +946,9 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Word_CV_end",
@@ -781,7 +964,9 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     },
     {
      "stage": "Sentence_last_V",
@@ -797,11 +982,13 @@
       2709.326171875
      ],
      "d_id": 0.0,
-     "ok": true
+     "type": "BY_CONSTRUCTION",
+     "excluded_from_pass": true,
+     "caveat": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
     }
    ],
    "d_id_final_vs_initial": 0.0,
-   "final_ok": true
+   "final_vs_initial": "endpoint equals registered target by construction (plan echo); not a conservation measurement"
   }
  },
  "summary": "EP-11 PASS — a:d_final=0.0, i:d_final=0.0, u:d_final=0.0, e:d_final=0.0, o:d_final=0.0",

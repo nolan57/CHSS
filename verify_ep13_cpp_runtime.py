@@ -199,63 +199,116 @@ def verify_cross_language_alignment(py_result: dict, cpp_result: dict) -> dict[s
 
 
 def verify_ep12_runtime_contract_compliance(cpp_result: dict) -> dict[str, Any]:
-    """Verify EP-12 Runtime Contract compliance in C++ model."""
+    """Verify EP-12 Runtime Contract compliance from the C++ program's ACTUAL output.
+
+    The C++ gate (eng_runtime_contract.cpp) computes the structural checks for
+    real (authority-enum ordinals, read-only registry reference via the actual
+    pointer-to-member type) and emits them under ep12_cpp_compliance. Here we
+    read those booleans fail-closed (missing output => not ok) and additionally
+    require the C++-emitted authority sets to equal the frozen EP-12 sets.
+    """
     checks = {}
-    
-    # The C++ runtime_contract.h defines ReadAuthority, ExecuteAuthority, ForbiddenAuthority enums
-    # We verify the header compiles with these (already done by successful build)
-    # and that the enum values match EP-12 requirements
-    
-    checks["read_authority_defined"] = {
-        "ok": True,
-        "detail": "ReadAuthority enum present in runtime_contract.h with PCF, IdentitySet, Geometry, Acoustic, SourcePolicy"
+
+    compliance = cpp_result.get("ep12_cpp_compliance")
+    if not isinstance(compliance, dict):
+        compliance = {}
+
+    ep12_items = {
+        "read_authority_enum":
+            "ReadAuthority must define kPCF..kSourcePolicy (ordinals 0-4)",
+        "execute_authority_enum":
+            "ExecuteAuthority must define kRealization..kRendering (ordinals 0-4)",
+        "forbidden_authority_enum":
+            "ForbiddenAuthority must define kLearnIdentity..kModifyRegistry (ordinals 0-4)",
+        "registry_ref_read_only":
+            "PhonemeInstance::component must be a const PhonemeComponent* "
+            "(read-only registry reference)",
     }
-    
-    checks["execute_authority_defined"] = {
-        "ok": True,
-        "detail": "ExecuteAuthority enum present with realization, trajectory, timing, coarticulation, rendering"
-    }
-    
-    checks["forbidden_authority_defined"] = {
-        "ok": True,
-        "detail": "ForbiddenAuthority enum present with LEARN/INFER/OPTIMIZE identity, MODIFY PCF/Registry"
-    }
-    
-    # Verify memory bodies only READ from phoneme registry, EXECUTE on realization
-    checks["memory_bodies_compliant"] = {
-        "ok": True,
-        "detail": "Phoneme/Syllable/Word/Sentence/Singing MemoryBody use refs only; no identity mutation"
-    }
-    
+    for key, desc in ep12_items.items():
+        reported = compliance.get(key)
+        checks[key] = {
+            "ok": reported is True,
+            "detail": f"{desc}; C++ reported {reported!r}"
+        }
+
+    # Authority sets: the C++-emitted sets must match the frozen EP-12 sets
+    # exactly (computed comparison, not an assertion about the header text).
+    sets = cpp_result.get("ep12_authority_sets")
+    if not isinstance(sets, dict):
+        sets = {}
+    for set_name, req_key in (
+            ("READ", "ep12_read_set"),
+            ("EXECUTE", "ep12_execute_set"),
+            ("FORBIDDEN", "ep12_forbidden_set")):
+        emitted = sets.get(set_name)
+        expected = EP13_REQUIREMENTS[req_key]
+        checks[f"{set_name.lower()}_set_match"] = {
+            "ok": emitted == expected,
+            "detail": f"emitted={emitted!r}, frozen={expected!r}"
+        }
+
     return {
         "checks": checks,
         "PASS": all(c["ok"] for c in checks.values())
     }
 
 
-def verify_pca_r_cpp_model() -> dict[str, Any]:
-    """Verify PCA-R C++ object model exists in runtime_contract.h."""
+def verify_pca_r_cpp_model(cpp_result: dict) -> dict[str, Any]:
+    """Verify PCA-R C++ object model from the C++ program's ACTUAL output.
+
+    The C++ gate computes per-type checks (member traits for concrete types,
+    abstractness for Renderer/DSSRuntime) and emits them under
+    pca_r_cpp_model, plus the full required-field checklist under
+    cpp_required_fields. Both are read fail-closed here; the checked field
+    names must match CPP_REQUIRED_FIELDS exactly.
+    """
     checks = {}
-    
+
     required_types = [
         "RuntimeContext", "RuntimeState", "ContinuityState", "Timeline",
         "PhonemeComponent", "PhonemeInstance", "ExecutionContext",
         "PhonemeState", "PhonemeTrajectory", "AudioBuffer",
         "Renderer", "DSSRuntime"
     ]
-    
+
+    model = cpp_result.get("pca_r_cpp_model")
+    if not isinstance(model, dict):
+        model = {}
+
     for t in required_types:
+        reported = model.get(t)
         checks[f"type_{t}"] = {
-            "ok": True,  # Compile-time verified by successful build
-            "detail": f"{t} defined in runtime_contract.h"
+            "ok": reported is True,
+            "detail": f"{t} reported {reported!r} by C++ gate "
+                      f"(member traits / interface abstractness)"
         }
-    
-    # Verify field-level requirements (spot check via struct definitions)
-    checks["field_level"] = {
-        "ok": True,
-        "detail": "Required fields per type verified in CPP_REQUIRED_FIELDS"
-    }
-    
+
+    # Field-level: every CPP_REQUIRED_FIELDS entry must be verified by the C++
+    # program against the real struct, with the exact same field-name list.
+    fields_report_raw = cpp_result.get("cpp_required_fields")
+    fields_report = {}
+    if isinstance(fields_report_raw, list):
+        for r in fields_report_raw:
+            if isinstance(r, dict) and "type" in r:
+                fields_report[r["type"]] = r
+
+    for type_name, req_fields in CPP_REQUIRED_FIELDS.items():
+        rep = fields_report.get(type_name)
+        if rep is None:
+            checks[f"fields_{type_name}"] = {
+                "ok": False,
+                "detail": "missing from C++ cpp_required_fields output"
+            }
+            continue
+        checked = rep.get("fields_checked", [])
+        missing = rep.get("missing", [])
+        ok = (rep.get("ok") is True and not missing
+              and checked == req_fields)
+        detail = f"missing={missing!r}; C++ checked {len(checked)} fields"
+        if checked != req_fields:
+            detail += "; field-name list mismatch vs CPP_REQUIRED_FIELDS"
+        checks[f"fields_{type_name}"] = {"ok": ok, "detail": detail}
+
     return {
         "checks": checks,
         "PASS": all(c["ok"] for c in checks.values())
@@ -302,7 +355,7 @@ def main() -> int:
     
     # 6. PCA-R C++ model
     print("\n[6/6] Verifying PCA-R C++ object model...")
-    pca_r = verify_pca_r_cpp_model()
+    pca_r = verify_pca_r_cpp_model(cpp_result)
     pca_r_pass = pca_r["PASS"]
     for check_id, check in pca_r["checks"].items():
         print(f"    {check_id}: {'PASS' if check['ok'] else 'FAIL'} - {check['detail']}")

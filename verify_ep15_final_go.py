@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from typing import Any, Mapping, Optional
@@ -31,6 +32,34 @@ OUT = os.path.join(BASE, "verify_ep15_final_go_out.json")
 
 sys.path.insert(0, BASE)
 from evidence_bundle import EvidenceBundle, validate_bundle
+
+
+def _load_json(path: str) -> Optional[dict]:
+    """Load a committed evidence JSON; None if missing or unparseable.
+
+    Callers must treat None as fail-closed (ok=False), never as a pass.
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _layer_result(layer_name: str, checks: dict[str, Any]) -> dict[str, Any]:
+    """Layer PASS counts computed checks only.
+
+    Records flagged computed=False (ASSERTION / POLICY) are informational and
+    excluded from the layer verdict, so architectural claims can never mask a
+    failed measurement.
+    """
+    layer_pass = all(c["ok"] for c in checks.values() if c.get("computed"))
+    return {
+        "layer": layer_name,
+        "PASS": layer_pass,
+        "checks": checks,
+        "failure_layer": layer_name if not layer_pass else None,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -43,6 +72,8 @@ def check_identity(bundle: EvidenceBundle) -> dict[str, Any]:
     # 1.1 IdentityBundle schema valid
     checks["schema_valid"] = {
         "ok": bundle.identity.schema_version == 1,
+        "computed": True,
+        "evidence": "evidence_bundle (identity.json)",
         "detail": f"schema_version={bundle.identity.schema_version}"
     }
     
@@ -61,29 +92,36 @@ def check_identity(bundle: EvidenceBundle) -> dict[str, Any]:
             missing.append(f"{pid}: no distribution")
     checks["phoneme_completeness"] = {
         "ok": phoneme_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (identity.json)",
         "detail": f"{len(bundle.identity.phonemes)} phonemes" + (f"; missing: {missing}" if missing else "")
     }
     
     # 1.3 Identity metric (d_id) defined
     checks["identity_metric_defined"] = {
         "ok": bool(bundle.identity.identity_metric),
+        "computed": True,
+        "evidence": "evidence_bundle (identity.json)",
         "detail": "d_id weights from measured cluster distribution" if bundle.identity.identity_metric else "MISSING"
     }
     
     # 1.4 Measurement provenance exists
     checks["measurement_provenance"] = {
         "ok": len(bundle.measurement_provenance) > 0,
+        "computed": True,
+        "evidence": "evidence_bundle (measurement_provenance)",
         "detail": f"{len(bundle.measurement_provenance)} corpora"
     }
     
     # 1.5 Inversion provenance exists
     checks["inversion_provenance"] = {
         "ok": len(bundle.inversion_provenance) > 0,
+        "computed": True,
+        "evidence": "evidence_bundle (inversion_provenance)",
         "detail": f"{len(bundle.inversion_provenance)} phonemes inverted"
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "Identity", "PASS": layer_pass, "checks": checks, "failure_layer": "Identity" if not layer_pass else None}
+    return _layer_result("Identity", checks)
 
 
 # ---------------------------------------------------------------------------
@@ -96,6 +134,8 @@ def check_geometry(bundle: EvidenceBundle) -> dict[str, Any]:
     # 2.1 GeometryBundle schema valid
     checks["schema_valid"] = {
         "ok": bundle.geometry.schema_version == 1,
+        "computed": True,
+        "evidence": "evidence_bundle (geometry.json)",
         "detail": f"schema_version={bundle.geometry.schema_version}"
     }
     
@@ -114,12 +154,16 @@ def check_geometry(bundle: EvidenceBundle) -> dict[str, Any]:
             missing.append(f"{pid}: no selected_candidate")
     checks["candidates_complete"] = {
         "ok": geo_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (geometry.json)",
         "detail": f"{len(bundle.geometry.phonemes)} phonemes" + (f"; missing: {missing}" if missing else "")
     }
     
     # 2.3 Geometry contract D6/D7
     checks["geometry_contract"] = {
         "ok": "D6/D7" in bundle.geometry.geometry_contract,
+        "computed": True,
+        "evidence": "evidence_bundle (geometry.json)",
         "detail": bundle.geometry.geometry_contract
     }
     
@@ -145,17 +189,20 @@ def check_geometry(bundle: EvidenceBundle) -> dict[str, Any]:
     
     checks["ep_gates"] = {
         "ok": gate_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json)",
         "detail": f"{len([g for g in required_gates if ep_gates.get(g)])}/{len(required_gates)}" + (f"; missing: {missing_gates}" if missing_gates else "")
     }
     
     # 2.5 Inversion provenance (solver, constraints, q_g)
     checks["inversion_provenance"] = {
         "ok": len(bundle.inversion_provenance) > 0,
+        "computed": True,
+        "evidence": "evidence_bundle (inversion_provenance)",
         "detail": f"{len(bundle.inversion_provenance)} phonemes with inversion provenance"
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "Geometry", "PASS": layer_pass, "checks": checks, "failure_layer": "Geometry" if not layer_pass else None}
+    return _layer_result("Geometry", checks)
 
 
 # ---------------------------------------------------------------------------
@@ -168,6 +215,8 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
     # 3.1 AcousticReferenceBundle schema valid
     checks["schema_valid"] = {
         "ok": bundle.acoustic_reference.schema_version == 1,
+        "computed": True,
+        "evidence": "evidence_bundle (acoustic_reference.json)",
         "detail": f"schema_version={bundle.acoustic_reference.schema_version}"
     }
     
@@ -186,6 +235,8 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
             missing.append(f"{pid}: no reference_sha16")
     checks["reference_complete"] = {
         "ok": href_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (acoustic_reference.json)",
         "detail": f"{len(bundle.acoustic_reference.references)} phonemes" + (f"; missing: {missing}" if missing else "")
     }
     
@@ -194,6 +245,8 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
     required_solvers = {"FD", "KL"}  # Webster optional but recommended
     checks["solver_provenance"] = {
         "ok": required_solvers.issubset(solvers),
+        "computed": True,
+        "evidence": "evidence_bundle (solver_provenance)",
         "detail": f"solvers: {sorted(solvers)}; required: {sorted(required_solvers)}"
     }
     
@@ -204,6 +257,8 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
     )
     checks["mesh_tolerance_recorded"] = {
         "ok": mesh_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (solver_provenance)",
         "detail": "all solvers have mesh_params and numerical_tolerance" if mesh_ok else "missing in some solvers"
     }
     
@@ -214,11 +269,12 @@ def check_href(bundle: EvidenceBundle) -> dict[str, Any]:
     )
     checks["cross_solver_agreement"] = {
         "ok": cross_agreement,
+        "computed": True,
+        "evidence": "evidence_bundle (solver_provenance validation_results)",
         "detail": "FD↔KL agreement recorded" if cross_agreement else "NOT RECORDED"
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "H(f) Ref", "PASS": layer_pass, "checks": checks, "failure_layer": "H(f) Ref" if not layer_pass else None}
+    return _layer_result("H(f) Ref", checks)
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +301,8 @@ def check_renderer(bundle: EvidenceBundle) -> dict[str, Any]:
                     missing.append(f"{val.phoneme_id}: missing band {band}")
     checks["renderer_preservation_data"] = {
         "ok": renderer_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json)",
         "detail": "H_render vs H_ref multi-band recorded" if renderer_ok else f"missing: {missing}"
     }
     
@@ -256,23 +314,59 @@ def check_renderer(bundle: EvidenceBundle) -> dict[str, Any]:
             lsd_ok = False
     checks["lsd_tolerance"] = {
         "ok": lsd_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json)",
         "detail": "same-family LSD ≤ 0.01 dB" if lsd_ok else "LSD EXCEEDS 0.01 dB"
     }
     
-    # 4.3 Source/realization separation (EP-08)
+    # 4.3 Source/realization separation (EP-08) — computed from the frozen
+    # EP-12 runtime contract: reverse write-ban must forbid Source → Identity
+    # and the I1/I2 invariants must separate AcousticState from RealizationState.
+    contract = _load_json(os.path.join(BASE, "runtime_contract_ep12.json"))
+    inv = (contract or {}).get("invariants_I1_I6", {})
+    sep_ok = (
+        contract is not None
+        and contract.get("status") == "FROZEN"
+        and "Source → Identity" in contract.get("reverse_write_ban", [])
+        and bool(inv.get("I1"))
+        and bool(inv.get("I2"))
+    )
     checks["source_separation"] = {
-        "ok": True,  # Enforced by architecture (SourceState vs RealizationState)
-        "detail": "SourceModel cannot modify Identity (EP-08 architecture)"
+        "ok": sep_ok,
+        "computed": True,
+        "evidence": "runtime_contract_ep12.json",
+        "detail": (
+            "EP-08: contract FROZEN; 'Source → Identity' in reverse_write_ban; I1/I2 present"
+            if sep_ok else "EVIDENCE_MISSING: runtime_contract_ep12.json missing/not FROZEN or Source→Identity ban absent"
+        )
     }
     
-    # 4.4 A12 residual bound (α ≤ 0.3)
+    # 4.4 A12 residual bound (α ≤ 0.3) — computed by scanning the shipping
+    # engine source for the sigmoid parameterization and the ALPHA_MAX constant.
+    try:
+        with open(os.path.join(BASE, "m6_flowmatch.py"), encoding="utf-8") as f:
+            fm_src = f.read()
+        with open(os.path.join(BASE, "m6_resnet.py"), encoding="utf-8") as f:
+            rn_src = f.read()
+        sigmoid_param = bool(re.search(r"max_alpha\s*\*\s*torch\.sigmoid", fm_src))
+        alpha_match = re.search(r"^ALPHA_MAX\s*=\s*([0-9.]+)\s*$", rn_src, re.MULTILINE)
+        alpha_max = float(alpha_match.group(1)) if alpha_match else None
+        a12_ok = sigmoid_param and alpha_max == 0.3
+        a12_detail = (
+            f"m6_flowmatch.py α = max_alpha·sigmoid(α_raw) found={sigmoid_param}; "
+            f"m6_resnet.ALPHA_MAX={alpha_max} (bar 0.3)"
+        )
+    except OSError:
+        a12_ok = False
+        a12_detail = "EVIDENCE_MISSING: m6_flowmatch.py / m6_resnet.py unreadable"
     checks["a12_bound"] = {
-        "ok": True,  # Enforced by architecture (m6_resnet.py sigmoid α_max=0.3)
-        "detail": "A12 α = α_max·sigmoid(α_raw) ∈ [0, 0.3] (hard bound)"
+        "ok": a12_ok,
+        "computed": True,
+        "evidence": "m6_flowmatch.py + m6_resnet.py (source scan)",
+        "detail": a12_detail
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "Renderer", "PASS": layer_pass, "checks": checks, "failure_layer": "Renderer" if not layer_pass else None}
+    return _layer_result("Renderer", checks)
 
 
 # ---------------------------------------------------------------------------
@@ -297,29 +391,61 @@ def check_composition(bundle: EvidenceBundle) -> dict[str, Any]:
     
     checks["identity_conservation"] = {
         "ok": cons_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json identity_conservation)",
         "detail": "composition d_id=0.0; KL family d_id≤0.80" if cons_ok else "d_id VIOLATION"
     }
     
-    # 5.2 Composition layers frozen (SYL-C, WORD-C, SENT-C, SING-C)
+    # 5.2 Composition layers frozen (SYL-C, WORD-C, SENT-C, SING-C) — computed
+    # from the committed EP-12 runtime contract freeze status (the contract
+    # schema registers freeze via status=FROZEN; there is no separate verdict key).
+    contract = _load_json(os.path.join(BASE, "runtime_contract_ep12.json"))
+    frozen_ok = contract is not None and contract.get("status") == "FROZEN"
     checks["composition_frozen"] = {
-        "ok": True,  # Verified by EP-12 Runtime contract
-        "detail": "SYL-C/WORD-C/SENT-C/SING-C CLOSED (EP-12)"
+        "ok": frozen_ok,
+        "computed": True,
+        "evidence": "runtime_contract_ep12.json",
+        "detail": (
+            f"EP-12 runtime contract status={contract.get('status') if contract else 'EVIDENCE_MISSING'} (composition layers frozen)"
+            if frozen_ok else "EVIDENCE_MISSING: runtime_contract_ep12.json missing/unparseable or status != FROZEN"
+        )
     }
     
-    # 5.3 SING-0 invariant: Singing → Realization only
+    # 5.3 SING-0 invariant: Singing → Realization only — computed from the
+    # committed SING-0 boundary gate evidence.
+    sing = _load_json(os.path.join(BASE, "verify_singing_boundary_out.json"))
+    sinv = (sing or {}).get("invariant", {})
+    sing0_ok = (
+        sinv.get("Singing_to_Realization") is True
+        and sinv.get("Singing_to_Acoustic") == "FORBIDDEN"
+        and sinv.get("Singing_to_Identity") == "FORBIDDEN"
+        and sinv.get("Singing_to_Geometry") == "FORBIDDEN"
+    )
     checks["sing0_invariant"] = {
-        "ok": True,  # Architecture enforced
-        "detail": "Singing ─X→ Acoustic/Identity/Geometry (SING-0)"
+        "ok": sing0_ok,
+        "computed": True,
+        "evidence": "verify_singing_boundary_out.json",
+        "detail": (
+            "SING-0: Singing → Realization only; → Acoustic/Identity/Geometry FORBIDDEN (committed gate evidence)"
+            if sing0_ok else "EVIDENCE_MISSING: verify_singing_boundary_out.json missing/unparseable or SING-0 invariant not recorded"
+        )
     }
     
-    # 5.4 Phoneme→WAV forbidden; continuous AudioBuffer only
+    # 5.4 Phoneme→WAV forbidden; continuous AudioBuffer only — computed from
+    # invariant I5 of the frozen EP-12 runtime contract.
+    i5 = (contract or {}).get("invariants_I1_I6", {}).get("I5", "")
+    buffer_ok = "Phoneme" in i5 and "AudioBuffer" in i5
     checks["audio_buffer_only"] = {
-        "ok": True,  # Architecture enforced
-        "detail": "Phoneme ↛ WAV; continuous AudioBuffer only (I5)"
+        "ok": buffer_ok,
+        "computed": True,
+        "evidence": "runtime_contract_ep12.json (invariants_I1_I6.I5)",
+        "detail": (
+            f"I5 recorded: '{i5}'"
+            if buffer_ok else "EVIDENCE_MISSING: invariant I5 (Phoneme ↛ WAV; continuous AudioBuffer only) not found in runtime_contract_ep12.json"
+        )
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "Composition", "PASS": layer_pass, "checks": checks, "failure_layer": "Composition" if not layer_pass else None}
+    return _layer_result("Composition", checks)
 
 
 # ---------------------------------------------------------------------------
@@ -337,6 +463,8 @@ def check_perception(bundle: EvidenceBundle) -> dict[str, Any]:
             g1c_ok = False
     checks["g1c_identity"] = {
         "ok": g1c_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json perceptual)",
         "detail": "G1-C GREEN (isolated/CV/CVC/word identity)" if g1c_ok else "G1-C NOT GREEN"
     }
     
@@ -348,6 +476,8 @@ def check_perception(bundle: EvidenceBundle) -> dict[str, Any]:
             g1r_ok = False
     checks["g1r_renderer"] = {
         "ok": g1r_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json perceptual)",
         "detail": "G1-R GREEN (H(f)/formants/BW/envelope/HF)" if g1r_ok else "G1-R NOT GREEN"
     }
     
@@ -359,36 +489,81 @@ def check_perception(bundle: EvidenceBundle) -> dict[str, Any]:
             g1p_ok = False
     checks["g1p_perception"] = {
         "ok": g1p_ok,
+        "computed": True,
+        "evidence": "evidence_bundle (validation.json perceptual)",
         "detail": "G1-P INFORMATIVE/GREEN (which-real not sole arbiter)" if g1p_ok else "G1-P INSUFFICIENT"
     }
     
-    # 6.4 Human listen at syllable/word level (EP-10)
+    # 6.4 Human listen at syllable/word level — computed from the committed
+    # C3-syllable context diagnostic (g1c_c3syl_score_out.json); its registered
+    # reading is used fail-closed (absent PASS flag ⇒ not a pass).
+    c3syl = _load_json(os.path.join(BASE, "g1c_c3syl_score_out.json"))
+    if c3syl is None:
+        ctx_ok = False
+        ctx_detail = "EVIDENCE_MISSING: g1c_c3syl_score_out.json"
+    else:
+        ctx_ok = c3syl.get("PASS") is True
+        s120 = c3syl.get("syl_120") or {}
+        s385 = c3syl.get("syl_385") or {}
+        ctx_detail = (
+            f"registered reading PASS={c3syl.get('PASS')} ({c3syl.get('reading')}); "
+            f"syl@120 {s120.get('ok')}/{s120.get('n')}, syl@385 {s385.get('ok')}/{s385.get('n')} "
+            f"from g1c_c3syl_score_out.json"
+        )
     checks["contextual_listening"] = {
-        "ok": True,  # EP-10 CV @120/385 = 5/5 + VC/CVC/CCV
-        "detail": "CV+VC+CVC+CCV @120/385 executed (EP-09/10)"
+        "ok": ctx_ok,
+        "computed": True,
+        "evidence": "g1c_c3syl_score_out.json",
+        "detail": ctx_detail
     }
     
-    # 6.5 C3_new human articulation gate (production bar 0.8)
-    # This is OPEN in current state - recorded as such
+    # 6.5 C3_new human articulation gate (production bar 0.8) — computed
+    # fail-closed from the committed P1 score evidence.
+    c3new = _load_json(os.path.join(BASE, "rq_g1c_c3new_score_p1_out.json"))
+    if c3new is None:
+        c3_ok = False
+        c3_detail = "EVIDENCE_MISSING: rq_g1c_c3new_score_p1_out.json"
+    else:
+        score = c3new.get("score") or {}
+        rate = score.get("rate")
+        bar = c3new.get("bar")
+        if not isinstance(rate, (int, float)) or not isinstance(bar, (int, float)):
+            c3_ok = False
+            c3_detail = "EVIDENCE_UNPARSEABLE: score.rate / bar missing in rq_g1c_c3new_score_p1_out.json"
+        else:
+            c3_ok = rate >= bar
+            c3_detail = (
+                f"C3_new articulation {rate} vs bar {bar} from rq_g1c_c3new_score_p1_out.json "
+                f"({'PASS' if c3_ok else 'FAIL'})"
+            )
     checks["c3_new_articulation"] = {
-        "ok": False,  # Currently OPEN (0.5 vs 0.8 bar)
-        "detail": "C3_new human listen OPEN (0.5 FAIL vs 0.8 bar; 2026-10-04)"
+        "ok": c3_ok,
+        "computed": True,
+        "evidence": "rq_g1c_c3new_score_p1_out.json",
+        "detail": c3_detail
     }
     
-    layer_pass = all(c["ok"] for c in checks.values())
-    return {"layer": "Perception", "PASS": layer_pass, "checks": checks, "failure_layer": "Perception" if not layer_pass else None}
+    return _layer_result("Perception", checks)
 
 
 # ---------------------------------------------------------------------------
-# Cross-layer compensation check
+# Cross-layer compensation policy (informational record, excluded from PASS)
 # ---------------------------------------------------------------------------
-def check_no_cross_layer_compensation(layers: list[dict]) -> dict[str, Any]:
-    """Verify no layer uses downstream success to mask upstream failure."""
-    # This is a structural check: each layer's PASS/FAIL is independent
-    # The gate structure already enforces this by design
+def cross_layer_compensation_policy(layers: list[dict]) -> dict[str, Any]:
+    """Record the design policy: layers are evaluated independently.
+
+    This is a POLICY record, not a verified measurement — it is excluded from
+    every layer PASS and from FINAL_GO (computed gates only count).
+    """
     return {
-        "ok": True,
-        "detail": "Each layer evaluated independently; no compensation mechanism exists"
+        "type": "POLICY",
+        "computed": False,
+        "excluded_from_pass": True,
+        "detail": (
+            "cross-layer compensation design policy recorded, not verified: "
+            "each layer is evaluated independently by construction and no "
+            "compensation mechanism exists in this gate"
+        )
     }
 
 
@@ -431,8 +606,8 @@ def main(bundle_dir: Optional[str] = None) -> int:
         check_perception(bundle),
     ]
     
-    # Cross-layer compensation check
-    compensation = check_no_cross_layer_compensation(layers)
+    # Cross-layer compensation policy (informational, excluded from PASS)
+    compensation = cross_layer_compensation_policy(layers)
     
     # Results
     layer_results = {layer["layer"]: layer["PASS"] for layer in layers}
@@ -446,9 +621,11 @@ def main(bundle_dir: Optional[str] = None) -> int:
             c_status = "✓" if check["ok"] else "✗"
             print(f"    {c_status} {check_id}: {check['detail']}")
     
-    print(f"\nCross-layer compensation: {'PASS' if compensation['ok'] else 'FAIL'} - {compensation['detail']}")
+    print(f"\nCross-layer compensation policy: {compensation['detail']}")
     
-    final_go = all_pass and compensation["ok"]
+    # FINAL_GO is decided by computed layer gates only; the POLICY record above
+    # is informational and cannot flip the verdict.
+    final_go = all_pass
     print(f"\n{'='*40}")
     print(f"FINAL: {'GO' if final_go else 'NO-GO'}")
     print(f"{'='*40}")
@@ -460,7 +637,7 @@ def main(bundle_dir: Optional[str] = None) -> int:
         "bundle_directory": bundle_dir,
         "foundation_freeze": "DSS_V4.2_Identity_Geometry_Foundation_2026-10-03",
         "layers": layers,
-        "cross_layer_compensation": compensation,
+        "cross_layer_compensation_policy": compensation,
         "layer_results": layer_results,
         "FINAL_GO": final_go,
         "status": "GO" if final_go else "NO-GO",

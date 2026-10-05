@@ -90,6 +90,9 @@ def main() -> int:
         "reading": reading,
         "meaning": meaning,
         "response_bias_check": bias_check,
+        "caveats": [
+            "anchors are pitch-SHIFTED real speech; shift artifacts possible",
+        ],
         "note": "no gate verdict; C3_new bar 0.8 unmoved; single listener "
                 "pre-registered, directional",
         "PASS": execution_ok,

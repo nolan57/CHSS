@@ -31,7 +31,13 @@ CONSONANT = "b"
 # EP-09-3 bars (contextual, not isolated-vowel 5-AFC)
 BAR_ENDPOINT_MATCH_HZ = 1.0     # endpoint formants == registered formants_meas
 BAR_MAX_JUMP_HZ = 80.0          # per-frame formant step (smoothstep, 5 ms)
-BAR_F0_INVARIANT = True         # same identity targets across F0
+BAR_F0_INVARIANT = True         # same identity targets across F0 (measured
+                                # below as f0_inv_ok, not assumed)
+
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Identity-freeze gates
+# compare against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
 
 
 def main() -> int:
@@ -50,6 +56,9 @@ def main() -> int:
             geom = tuple(float(x) for x in comp["geometry"]["a44_cm2"])
             fm = comp["acoustic_signature"]["formants_meas_hz"]
             formants = (float(fm["F1"]), float(fm["F2"]), float(fm["F3"]))
+            # keep a reference condition for the determinism re-plan (G03)
+            if v == VOWELS[0] and f0 == F0S[0]:
+                ref_geom, ref_formants = geom, formants
 
             def _check(tr, ctx, vowel_id, formants_v):
                 nonlocal endpoint_ok, jump_ok
@@ -143,7 +152,20 @@ def main() -> int:
         "CCV": {"implemented": True, "n": sum(1 for r in suite if r["context"] == "CCV")},
     }
 
-    nonrewrite = (pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False
+    nonrewrite = (pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False
+
+    # EP-09-G03 determinism (audit R10: was hardcoded True): re-plan the
+    # reference CV condition and require a bit-identical formant track to
+    # the suite row (same traj_sha16). Fails closed on any mismatch.
+    cv_ref = next(r for r in suite if r["context"] == "CV"
+                  and r["vowel"] == VOWELS[0] and r["f0_hz"] == F0S[0])
+    tr_re = model.plan_cv(VOWELS[0], ref_geom, ref_formants, f0_hz=F0S[0],
+                          consonant=CONSONANT, transition_ms=60.0)
+    det_ok = (sha16_obj({"F1": [round(x, 6) for x in tr_re.F1],
+                         "F2": [round(x, 6) for x in tr_re.F2],
+                         "F3": [round(x, 6) for x in tr_re.F3]})
+              == cv_ref["traj_sha16"])
+
     gates = {
         "EP-09-1 CV suite @120 and @385": contexts["CV"]["n"] == len(VOWELS) * len(F0S),
         "EP-09-2 VC implemented": contexts["VC"]["n"] == len(VOWELS) * len(F0S),
@@ -153,7 +175,7 @@ def main() -> int:
         "EP-09-3 continuity (no formant cliff)": bool(jump_ok),
         "EP-09-G01 F0 does not change identity targets": bool(f0_inv_ok),
         "EP-09-G02 PCF-1 / identity non-rewrite": bool(nonrewrite),
-        "EP-09-G03 TransitionModel deterministic": True,
+        "EP-09-G03 TransitionModel deterministic": bool(det_ok),
     }
     all_pass = all(gates.values())
 
@@ -162,6 +184,12 @@ def main() -> int:
         "gate": "EP-09 TransitionModel v1 + CV coarticulation",
         "verdict": "PASS" if all_pass else "FAIL",
         "gates": {k: bool(v) for k, v in gates.items()},
+        "gate_detail": {
+            "EP-09-3 endpoint identity == formants_meas": (
+                "endpoint identity is by construction (plan echo of "
+                "registered targets); continuity/no-cliff gates are the "
+                "real measurements"),
+        },
         "model": model.VERSION,
         "bars": {
             "endpoint_match_hz": BAR_ENDPOINT_MATCH_HZ,
@@ -172,14 +200,17 @@ def main() -> int:
         "f0_invariance": f0_inv_detail,
         "contexts": contexts,
         "decision": {
-            "identity": "endpoint formants_meas preserved; trajectory is context",
+            "identity": "endpoint formants_meas preserved BY CONSTRUCTION "
+                        "(plan echo of registered targets); the real "
+                        "measurements are continuity/no-cliff + F0-invariance",
             "F0": "realization/observation only (120 vs 385)",
             "isolated_vowel_120": "retained as diagnostic only (REGISTER_TASK_SIDE)",
         },
         "pcf1_sha16": pcf1_sha,
         "summary": (
             f"EP-09 {'PASS' if all_pass else 'FAIL'} — "
-            f"{len(suite)} CV trajectories; endpoint/continuity/F0-invariance gated."
+            f"{len(suite)} CV trajectories; real gates = continuity/no-cliff "
+            f"+ F0-invariance + determinism (endpoint identity by construction)."
         ),
         "next": [
             "Expand VC / CVC / CCV with the same TransitionModelV1",

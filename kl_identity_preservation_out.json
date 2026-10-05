@@ -8,9 +8,17 @@
   "EP-07-2 same-family H_wg ≈ H_kl_ss": true,
   "EP-07-3 multi-band + bridge residual computed": true,
   "EP-07-4 formant peaks recorded": true,
-  "EP-07-5 source/track separation": true,
   "EP-07-G01 identity non-rewrite": true
  },
+ "assertions": [
+  {
+   "id": "EP-07-5",
+   "claim": "source/track separation",
+   "type": "ASSERTION",
+   "evidence": "architectural",
+   "detail": "architectural contract: VocalTractTransfer = geometry → H(f) only; SourceModel (F0/LF/aspiration) excluded from all H comparisons; source_cannot_modify_identity."
+  }
+ ],
  "findings": {
   "identity_preservation": "PASS",
   "same_family_bars": {

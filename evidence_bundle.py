@@ -62,6 +62,9 @@ class Manifest:
     corpus_ids: Sequence[str] = ()
     files: Mapping[str, str] = field(default_factory=dict)  # filename -> sha256
     notes: str = ""
+    # Honesty markers: demo bundles are schema examples, NOT measurement evidence.
+    demo: bool = False
+    provenance: str = ""  # e.g. "SCHEMA_DEMO_NOT_MEASUREMENT"
 
 # ---------------------------------------------------------------------------
 # 2. IDENTITY
@@ -494,32 +497,58 @@ def validate_bundle(bundle_dir: str) -> tuple[bool, list[str]]:
 # ---------------------------------------------------------------------------
 # Demo: create example bundle from existing artifacts
 # ---------------------------------------------------------------------------
+def _sha16_obj(obj: Any) -> str:
+    """sha256_16 over canonical JSON — same algorithm as
+    identity_factory.provenance.sha16_obj (kept local so this module stays
+    import-standalone)."""
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def create_demo_bundle() -> EvidenceBundle:
-    """Create a demo bundle using existing project artifacts."""
+    """Create a SCHEMA DEMO bundle. NOT measurement evidence.
+
+    All content values are structural stand-ins so the 9-file bundle
+    layout, hash chain, and cross-references can be exercised end to end.
+    The two sha16 fields are computed from the payload actually embedded
+    below (no hand-coded placeholder hashes). Formant/geometry values are
+    demo stand-ins, not measured data; the bundle manifest self-declares
+    this via demo=True / provenance="SCHEMA_DEMO_NOT_MEASUREMENT".
+    The solver cross-check LSD values ARE the real committed EP-06/EP-07
+    measurements (see comments below) so the provenance stays internally
+    consistent with the rest of the repo.
+    """
     now = datetime.now(timezone.utc).isoformat()
-    
-    # 1. Manifest
+
+    # 1. Manifest (self-declared demo, not measurement evidence)
     manifest = Manifest(
         bundle_id="dss-ep14-demo-20261004",
         component_ids=["a", "i", "u", "e", "o"],
         phoneme_ids=["a", "i", "u", "e", "o"],
         corpus_ids=["opencpop", "opensinger", "avid"],
-        notes="EP-14 demo bundle from existing P0/P1/Route-B/Stage-2 artifacts"
+        notes="EP-14 SCHEMA DEMO bundle (structure example, NOT measurement evidence)",
+        demo=True,
+        provenance="SCHEMA_DEMO_NOT_MEASUREMENT",
     )
-    
+
     # 2. Identity (from PCF-1 + EP-02/03)
+    # Demo stand-in measurement; spectral_env_sha16 is computed from this
+    # exact payload (not a placeholder).
+    a_canonical_payload = {
+        "phoneme_id": "a", "window_id": "a_001",
+        "f0_hz": 120.0, "f1_hz": 645.0, "f2_hz": 1494.0, "f3_hz": 2651.0,
+        "bw1_hz": 80.0, "bw2_hz": 120.0, "bw3_hz": 180.0,
+        "q1": 8.06, "q2": 12.45, "q3": 14.73,
+        "uncertainty": {"f1": 2.1, "f2": 5.3, "f3": 8.7},
+        "observation_context": {"f0_regime": "120", "method": "LPC-18"},
+    }
     identity = IdentityBundle(
         phonemes={
             "a": PhonemeIdentitySet(
                 phoneme_id="a",
                 canonical=MeasuredAcousticIdentity(
-                    phoneme_id="a", window_id="a_001",
-                    f0_hz=120.0, f1_hz=645.0, f2_hz=1494.0, f3_hz=2651.0,
-                    bw1_hz=80.0, bw2_hz=120.0, bw3_hz=180.0,
-                    q1=8.06, q2=12.45, q3=14.73,
-                    spectral_env_sha16="a1b2c3d4e5f67890",
-                    uncertainty={"f1": 2.1, "f2": 5.3, "f3": 8.7},
-                    observation_context={"f0_regime": "120", "method": "LPC-18"}
+                    spectral_env_sha16=_sha16_obj(a_canonical_payload),
+                    **a_canonical_payload,
                 ),
                 exemplars=[],
                 clusters={},
@@ -554,21 +583,28 @@ def create_demo_bundle() -> EvidenceBundle:
     )
     
     # 4. Acoustic Reference (from EP-06)
+    # Demo stand-in H(f); reference_sha16 is computed from this exact
+    # payload (not a placeholder).
+    a_freq_hz = [0.0, 100.0, 200.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0]
+    a_H_real = [1.0] * 8
+    a_H_imag = [0.0] * 8
     acoustic_ref = AcousticReferenceBundle(
         references={
             "a": AcousticReference(
                 phoneme_id="a",
                 geometry_candidate_id="a_cand_001",
                 solver="FD",
-                freq_hz=[0.0, 100.0, 200.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0],
-                H_real=[1.0]*8,
-                H_imag=[0.0]*8,
+                freq_hz=a_freq_hz,
+                H_real=a_H_real,
+                H_imag=a_H_imag,
                 f1_hz=645.0, f2_hz=1494.0, f3_hz=2651.0,
                 bw1_hz=80.0, bw2_hz=120.0, bw3_hz=180.0,
                 solver_version="FD-solver.v1",
                 mesh_params={"N_seg": 44, "dx": 0.001, "dt": 1e-6},
                 numerical_tolerance={"rel": 1e-6, "abs": 1e-9},
-                reference_sha16="fedcba9876543210"
+                reference_sha16=_sha16_obj(
+                    {"freq_hz": a_freq_hz, "H_real": a_H_real, "H_imag": a_H_imag}
+                ),
             )
         }
     )
@@ -602,21 +638,64 @@ def create_demo_bundle() -> EvidenceBundle:
     ]
     
     # 7. Solver Provenance
+    # Real cross-solver LSD values from the committed EP-06/EP-07-rev2
+    # evidence (vowel "a"):
+    #   SAME-FAMILY identity gate (bar <= 0.01 dB): KL44 waveguide renderer
+    #     H_wg vs KL state-space resolvent H_kl_ss
+    #     -> raw_shape_lsd_db = 0.008021216028384038 dB
+    #     (kl_identity_preservation_out.json, EP-07-rev2).
+    #   CROSS-FAMILY diagnostic (DEF-01 class gap, NOT an identity gate):
+    #     KL resolvent vs Webster-ABCD chain
+    #     -> envelope_lsd_db = 16.793296194808022 dB raw,
+    #        11.049543056745726 dB after bridge correction
+    #     (reference_acoustic_out.json EP-06 cross_check +
+    #      kl_identity_preservation_out.json EP-07-rev2 bridge residual,
+    #      pair H_kl_ss_vs_H_webster).
+    # Each pair is recorded ONCE per value; both directions of the
+    # same-family pair quote the SAME measurement (no contradiction).
+    LSD_SAME_FAMILY_KL_WG_VS_KL_SS = 0.008021216028384038
+    LSD_CROSS_FAMILY_KL_SS_VS_WEBSTER_RAW = 16.793296194808022
+    LSD_CROSS_FAMILY_KL_SS_VS_WEBSTER_BRIDGE_RESIDUAL = 11.049543056745726
+    LSD_CROSS_FAMILY_WG_VS_WEBSTER_RAW = 16.79397921503274
+    LSD_CROSS_FAMILY_WG_VS_WEBSTER_BRIDGE_RESIDUAL = 11.04892610037123
     solver_prov = [
         SolverProvenance(
             solver="FD",
             version="FD-solver.v1",
             mesh_params={"N_seg": 44, "dx": 0.001, "dt": 1e-6},
             numerical_tolerance={"rel": 1e-6, "abs": 1e-9},
-            validation_results={"FD_vs_Webster_LSD": 0.008, "FD_vs_KL_LSD": 11.0}
+            validation_results={
+                # Same-family pair (identity gate): FD (KL state-space
+                # resolvent family) vs KL44 waveguide renderer.
+                "FD_vs_KL_LSD": LSD_SAME_FAMILY_KL_WG_VS_KL_SS,
+                "FD_vs_KL_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+                "FD_vs_KL_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+                # Cross-family pair (diagnostic only): FD (KL resolvent)
+                # vs Webster-ABCD chain.
+                "FD_vs_Webster_LSD": LSD_CROSS_FAMILY_KL_SS_VS_WEBSTER_RAW,
+                "FD_vs_Webster_LSD_bridge_residual": LSD_CROSS_FAMILY_KL_SS_VS_WEBSTER_BRIDGE_RESIDUAL,
+                "FD_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+                "FD_vs_Webster_source": "reference_acoustic_out.json (EP-06, vowel a, cross_check.envelope_lsd_db)",
+            },
         ),
         SolverProvenance(
             solver="KL",
             version="kl44",
             mesh_params={"N_seg": 44, "sample_rate": 86500},
             numerical_tolerance={"rel": 1e-9},
-            validation_results={"KL_vs_FD_LSD": 0.008}
-        )
+            validation_results={
+                # Same pair as FD_vs_KL_LSD above: SAME value, one measurement.
+                "KL_vs_FD_LSD": LSD_SAME_FAMILY_KL_WG_VS_KL_SS,
+                "KL_vs_FD_classification": "SAME_FAMILY_IDENTITY_GATE (bar <= 0.01 dB)",
+                "KL_vs_FD_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_kl_ss)",
+                # Cross-family pair (diagnostic only): KL44 waveguide
+                # renderer vs Webster-ABCD chain.
+                "KL_vs_Webster_LSD": LSD_CROSS_FAMILY_WG_VS_WEBSTER_RAW,
+                "KL_vs_Webster_LSD_bridge_residual": LSD_CROSS_FAMILY_WG_VS_WEBSTER_BRIDGE_RESIDUAL,
+                "KL_vs_Webster_classification": "CROSS_FAMILY_DIAGNOSTIC (DEF-01 class gap; NOT an identity gate)",
+                "KL_vs_Webster_source": "kl_identity_preservation_out.json (EP-07-rev2, vowel a, H_wg_vs_H_webster)",
+            },
+        ),
     ]
     
     # 8. Validation (EP-05/EP-11)
@@ -670,8 +749,10 @@ def create_demo_bundle() -> EvidenceBundle:
 
 
 if __name__ == "__main__":
-    # Create demo bundle
-    out_dir = os.path.join(os.path.dirname(__file__), "evidence_bundle_demo")
+    # Create demo bundle (SCHEMA DEMO — NOT measurement evidence)
+    print("WARNING: this writes a SCHEMA DEMO bundle, NOT measurement evidence. "
+          "All content values are structural stand-ins.")
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evidence_bundle_demo")
     bundle = create_demo_bundle()
     bundle.to_files(out_dir)
     print(f"Demo bundle written to {out_dir}")

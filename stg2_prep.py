@@ -7,10 +7,10 @@ determinism (the actual Stage-2 conditioning seam, cheap per-frame) + L3
 per corpus singer, Stage-1-identical stratification). CPU only.
 
 Locks the three Stage-2 seams (decision-record next-action item 7):
-  1. PHONEME VOCABULARY  -- fixed OpenCPOP inventory (21 initials + 36 finals
-     + SP/AP) with corpus-missing finals (`iong`,`ue`) registered via the
-     decision-record fallbacks (iong->ong, ue->e), locked as PHN_DIM before
-     any Stage-2 GPU spend.
+  1. PHONEME VOCABULARY  -- fixed OpenCPOP inventory (23 initials + 35 finals
+     + SP/AP, with the corpus-missing finals `iong`,`ue` registered via the
+     decision-record fallbacks iong->ong, ue->e and NOT occupying vocab
+     slots), locked as PHN_DIM = 58 before any Stage-2 GPU spend.
   2. CONDITIONING SEAM    -- the ONLY Stage-2 code edit in m6_flowmatch.py:
      cond := cat([zbio, controls])  ->  cat([zbio, controls, phn_onehot]);
      cond_dim := Z_DIM + CONTROL_DIM + PHN_DIM. Geometry (19->44, D6) and L3
@@ -42,13 +42,21 @@ AP = "AP"
 INITIALS = ["b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h",
             "j", "q", "x", "zh", "ch", "sh", "r", "z", "c", "s",
             "y", "w"]
-FINALS = ["a", "o", "e", "i", "u", "v",
-          "ai", "ei", "ui", "ao", "ou", "iu", "ie", "ve", "er",
-          "an", "en", "in", "un", "vn", "ang", "eng", "ing", "ong",
-          "ia", "ua", "uo", "ue", "iong",
-          "ian", "iao", "iang", "uan", "uang", "iong"]
+FINALS = ["a", "o", "e", "i", "u", "v", "ai", "ei", "ui", "ao", "ou",
+          "iu", "ie", "ve", "er", "an", "en", "in", "un", "vn",
+          "ang", "eng", "ing", "ong", "ia", "ua", "uo", "ue",
+          "iong", "ian", "iao", "iang", "uan", "uang", "uai"]
 FALLBACK = {"iong": "ong", "ue": "e"}  # decision-record next-action item 5
-PHN_DIM = len(INITIALS) + len(FINALS) + 2  # + SP + AP
+# corpus-missing finals (fallback keys) are fallback-registered, NOT vocab
+# slots: dedup exactly like stg2_cloud_prep.py so PHN_DIM = 58 (frozen
+# Stage-2 seam contract; a pre-2026-10-05 duplicate `iong` here inflated
+# this to 60).
+_finals_fb = [f for f in FINALS if f not in FALLBACK]
+_fb_vals = list(FALLBACK.values())
+PHN = sorted(set(INITIALS) | set(_finals_fb) | set(_fb_vals)) + [SP, AP]
+PHN_IDX = {p: i for i, p in enumerate(PHN)}
+PHN_DIM = len(PHN_IDX)
+assert len(set(PHN)) == len(PHN), "PHN must be duplicate-free"
 
 
 def sha16(by):
@@ -104,7 +112,7 @@ def main():
             "PHN_DIM": PHN_DIM,
             "n_initials": len(INITIALS),
             "n_finals": len(FINALS),
-            "missing_corpus_finals": sorted(set(FINALS) - set(FALLBACK)),
+            "missing_corpus_finals": sorted(set(FALLBACK)),  # fallback-registered
             "fallbacks": FALLBACK,
         },
         "conditioning_seam": {

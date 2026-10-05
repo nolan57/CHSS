@@ -63,6 +63,62 @@ enum class ForbiddenAuthority {
 // core sources may NOT include headers that define NN/KAN/DSP training.
 
 // ---------------------------------------------------------------------------
+// Additional member traits for the EP-13 required-field checklist (verified
+// against the real structs below by eng_runtime_contract.cpp via the SFINAE
+// machinery from runtime_object_model.h).
+// ---------------------------------------------------------------------------
+
+DSS_DEFINE_MEMBER_TRAIT(bw1_hz)
+DSS_DEFINE_MEMBER_TRAIT(q1)
+DSS_DEFINE_MEMBER_TRAIT(env_sha16)
+DSS_DEFINE_MEMBER_TRAIT(tension)
+DSS_DEFINE_MEMBER_TRAIT(airflow)
+DSS_DEFINE_MEMBER_TRAIT(omega)
+DSS_DEFINE_MEMBER_TRAIT(larynx_r)
+DSS_DEFINE_MEMBER_TRAIT(attack)
+DSS_DEFINE_MEMBER_TRAIT(voicing)
+DSS_DEFINE_MEMBER_TRAIT(noise_bias)
+DSS_DEFINE_MEMBER_TRAIT(sample_rate)
+DSS_DEFINE_MEMBER_TRAIT(audio_format)
+DSS_DEFINE_MEMBER_TRAIT(target_language)
+DSS_DEFINE_MEMBER_TRAIT(speaker_id)
+DSS_DEFINE_MEMBER_TRAIT(style_id)
+DSS_DEFINE_MEMBER_TRAIT(f0_regime)
+DSS_DEFINE_MEMBER_TRAIT(random_seed)
+DSS_DEFINE_MEMBER_TRAIT(certification_policy)
+DSS_DEFINE_MEMBER_TRAIT(current_time_ms)
+DSS_DEFINE_MEMBER_TRAIT(current_frame)
+DSS_DEFINE_MEMBER_TRAIT(global_f0)
+DSS_DEFINE_MEMBER_TRAIT(global_energy)
+DSS_DEFINE_MEMBER_TRAIT(phrase_state)
+DSS_DEFINE_MEMBER_TRAIT(speaker_state)
+DSS_DEFINE_MEMBER_TRAIT(source_state)
+DSS_DEFINE_MEMBER_TRAIT(filter_state)
+DSS_DEFINE_MEMBER_TRAIT(articulation_state)
+DSS_DEFINE_MEMBER_TRAIT(renderer_state)
+DSS_DEFINE_MEMBER_TRAIT(continuity)
+DSS_DEFINE_MEMBER_TRAIT(oscillator_phase)
+DSS_DEFINE_MEMBER_TRAIT(source_phase)
+DSS_DEFINE_MEMBER_TRAIT(filter_memory)
+DSS_DEFINE_MEMBER_TRAIT(energy)
+DSS_DEFINE_MEMBER_TRAIT(articulation)
+DSS_DEFINE_MEMBER_TRAIT(last_component_id)
+DSS_DEFINE_MEMBER_TRAIT(last_t_ms)
+DSS_DEFINE_MEMBER_TRAIT(duration_ms)
+DSS_DEFINE_MEMBER_TRAIT(events)
+DSS_DEFINE_MEMBER_TRAIT(source_policy)
+DSS_DEFINE_MEMBER_TRAIT(realization_template)
+DSS_DEFINE_MEMBER_TRAIT(component_id)
+DSS_DEFINE_MEMBER_TRAIT(geometry_series)
+DSS_DEFINE_MEMBER_TRAIT(phase_timeline_ms)
+DSS_DEFINE_MEMBER_TRAIT(phases)
+DSS_DEFINE_MEMBER_TRAIT(cv_kind)
+DSS_DEFINE_MEMBER_TRAIT(buf_sha16)
+DSS_DEFINE_MEMBER_TRAIT(component)
+DSS_DEFINE_MEMBER_TRAIT(state)
+DSS_DEFINE_MEMBER_TRAIT(context)
+
+// ---------------------------------------------------------------------------
 // Runtime Context (read-only environment for a single run)
 // Mirrors Python RuntimeContext (dss_runtime.py)
 // ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ import json
 import math
 import os
 import sys
+import zlib
 from typing import Any, Dict, List
 
 import numpy as np
@@ -31,6 +32,11 @@ PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
 OUT = os.path.join(BASE, "ep08_source_out.json")
 VOWELS = ("a", "i", "u", "e", "o")
 SR = 44100
+
+# Freeze anchor (audit R10, 2026-10-05): sha256_16 of the committed
+# pcf1_canonical_phonemes.json (commit a85fc67). Identity-freeze gates
+# compare against this constant; re-hashing the same live file was vacuous.
+PCF1_SHA16_FREEZE = "24ed41de6c78323a"
 
 
 def lf_pulse(f0: float, n: int, open_q: float = 0.5, asym: float = 1.0) -> np.ndarray:
@@ -119,7 +125,10 @@ def main() -> int:
             # realization-only synthesis
             n = int(0.08 * SR)
             g = lf_pulse(var["f0"], n, open_q=var["open_q"])
-            g = add_aspiration(g, var["noise_bias"], seed=hash(var["name"]) & 0xFFFF)
+            # stable seed (audit R8): hash() is salted per-process on str,
+            # which drifted h1h2/tilt/cpp ±0.1 dB run-to-run; crc32 is fixed
+            g = add_aspiration(g, var["noise_bias"],
+                               seed=zlib.crc32(var["name"].encode("utf-8")) & 0xFFFF)
             y = transfer_filter(h_ss, g, freqs)
             feat = spectrum_features(y, var["f0"], sr=SR, n_fft=4096)
             feats_by_var[var["name"]] = feat
@@ -168,11 +177,29 @@ def main() -> int:
         "production_map": "F0-regime β(120)=−4.4 / β(350)=−2.3 (existing DR; realization only)",
     }
 
-    # formants_meas / PCF-1 non-rewrite
-    nonrewrite = (pcf1_sha == sha16_file(PCF1)) if pcf1_sha else False
+    # formants_meas / PCF-1 non-rewrite — freeze check against the named
+    # constant established from the committed file (audit R10, 2026-10-05;
+    # re-hashing the same live file was vacuously true).
+    nonrewrite = (pcf1_sha == PCF1_SHA16_FREEZE) if pcf1_sha else False
+
+    # EP-08-1 (aspiration = realization only) is the aspiration_policy
+    # declaration above — an architectural contract with no measurement in
+    # this suite — so it is recorded as an ASSERTION entry, excluded from
+    # the verdict computation (audit R10).
+    assertions = [
+        {
+            "id": "EP-08-1",
+            "claim": "aspiration = realization only",
+            "type": "ASSERTION",
+            "evidence": "architectural",
+            "detail": ("aspiration_policy contract: noise_bias is spectral "
+                       "realization only; must_not = change formants_meas / "
+                       "geometry / H_ref / phoneme_id. Neutrality itself is "
+                       "measured by EP-08-2 and EP-08-G02."),
+        },
+    ]
 
     gates = {
-        "EP-08-1 aspiration = realization only": True,
         "EP-08-2 identity neutrality across F0/LF/asp/α": bool(neutrality_ok),
         "EP-08-3 H1H2/tilt/CPP recorded as RealizationState": all(
             id_rows[v]["h1h2_by_variant"] for v in VOWELS),
@@ -188,6 +215,7 @@ def main() -> int:
         "gate": "EP-08 Source/Realization precision + identity neutrality",
         "verdict": "PASS" if all_pass else "FAIL",
         "gates": {k: bool(v) for k, v in gates.items()},
+        "assertions": assertions,
         "RealizationParameterSet": rps,
         "aspiration_policy": asp_policy,
         "per_vowel": id_rows,
@@ -217,6 +245,8 @@ def main() -> int:
     print(f"verdict={out['verdict']}")
     for k, v in out["gates"].items():
         print(f"  {'PASS' if v else 'FAIL'} {k}")
+    for a in out["assertions"]:
+        print(f"  ASSERT {a['id']} {a['claim']} ({a['evidence']})")
     for v in VOWELS:
         r = id_rows[v]
         print(f"  {v}: neutrality={r['neutrality_ok']} h1h2_moves={r['h1h2_moves_with_source']} "
