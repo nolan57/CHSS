@@ -1,0 +1,1636 @@
+{
+ "role": "EXPANDED real CV-syllable cut set (20 cuts, 4 per vowel) for the n>=20-per-register syllable-level matrix run (batch 2); governed by docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+ "date": "2026-10-05T04:25:18Z",
+ "head": "4b904c4",
+ "batch1_block": "batch-1 5-cut set + manifest real_syl_manifest.json (7a19b36) kept intact; its 5 cuts are reused here as rank-1 per vowel",
+ "source_corpus": "data_pipeline/data02_out (acesinger; phone-level alignment ann + real 48 kHz mono wavs)",
+ "selection_rule": "batch-1 cuts reused as rank 1; 3 more per vowel from the remaining pool in the batch-1 preference order (onset b > d > g, longest vowel span, deterministic utt tie-break); utt used at most once across the whole set; vowel >= 0.18 s, onset >= 0.03 s, prev SP/AP/START",
+ "cuts_per_vowel_target": 4,
+ "coverage": {
+  "a": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 18,
+   "pool_distinct_utts": 18,
+   "shortfall": 0
+  },
+  "i": {
+   "n_cuts": 4,
+   "onsets": [
+    "d"
+   ],
+   "pool_candidates": 54,
+   "pool_distinct_utts": 54,
+   "shortfall": 0
+  },
+  "u": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 36,
+   "pool_distinct_utts": 36,
+   "shortfall": 0
+  },
+  "e": {
+   "n_cuts": 4,
+   "onsets": [
+    "d"
+   ],
+   "pool_candidates": 108,
+   "pool_distinct_utts": 108,
+   "shortfall": 0
+  },
+  "o": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 18,
+   "pool_distinct_utts": 18,
+   "shortfall": 0
+  }
+ },
+ "known_gaps": [
+  "a: only 'b' onset(s) available with a clean boundary (pool 18 utts)",
+  "i: only 'd' onset(s) available with a clean boundary (pool 54 utts)",
+  "u: only 'b' onset(s) available with a clean boundary (pool 36 utts)",
+  "e: only 'd' onset(s) available with a clean boundary (pool 108 utts)",
+  "o: only 'b' onset(s) available with a clean boundary (pool 18 utts)",
+  "onset diversity within a vowel is 1 by corpus property (a/u/o admit b only, i/e admit d only with a clean boundary); onset mismatch vs the b-onset 字辨 renders for i/e is carried over from batch 1 and recorded per cut"
+ ],
+ "n_cuts": 20,
+ "cuts": [
+  {
+   "cut_id": "real_ba",
+   "vowel": "a",
+   "onset": "b",
+   "onset_note": "batch-1 cut reused for continuity; b onset (matches 字辨 renders)",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2044001669.json",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "wav_sha16": "a7448cd1e3f46bd9",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 38.27,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 893.6,
+     "level_db": 26.0,
+     "bw_hz": 161.5,
+     "Q": 5.53
+    },
+    "F2": {
+     "f_hz": 1636.5,
+     "level_db": 27.09,
+     "bw_hz": 161.5,
+     "Q": 10.13
+    },
+    "F3": {
+     "f_hz": 2907.0,
+     "level_db": 18.75,
+     "bw_hz": 150.7,
+     "Q": 19.29
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation, README 2026-10-05); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ],
+   "batch1_reused": true,
+   "rank_within_vowel": 1,
+   "sha_reverified": true
+  },
+  {
+   "cut_id": "real_ba_2",
+   "vowel": "a",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 2,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2044001669.json",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_2.wav",
+   "wav_sha16": "a39bfccca514445d",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 850.6,
+     "level_db": 53.22,
+     "bw_hz": 32.3,
+     "Q": 26.33
+    },
+    "F2": {
+     "f_hz": 850.6,
+     "level_db": 53.22,
+     "bw_hz": 32.3,
+     "Q": 26.33
+    },
+    "F3": {
+     "f_hz": 2950.0,
+     "level_db": 40.41,
+     "bw_hz": 32.3,
+     "Q": 91.33
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 24.98,
+     "bw_hz": 161.5,
+     "Q": 5.2
+    },
+    "F2": {
+     "f_hz": 1227.4,
+     "level_db": 25.81,
+     "bw_hz": 129.2,
+     "Q": 9.5
+    },
+    "F3": {
+     "f_hz": 2907.0,
+     "level_db": 20.01,
+     "bw_hz": 150.7,
+     "Q": 19.29
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_ba_3",
+   "vowel": "a",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 3,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2044001669.json",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_3.wav",
+   "wav_sha16": "83b27dde0005045f",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 52.42,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 52.42,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 3326.9,
+     "level_db": 39.35,
+     "bw_hz": 43.1,
+     "Q": 77.25
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 882.9,
+     "level_db": 27.28,
+     "bw_hz": 172.3,
+     "Q": 5.12
+    },
+    "F2": {
+     "f_hz": 882.9,
+     "level_db": 27.28,
+     "bw_hz": 53.8,
+     "Q": 16.4
+    },
+    "F3": {
+     "f_hz": 3294.6,
+     "level_db": 26.47,
+     "bw_hz": 129.2,
+     "Q": 25.5
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_ba_4",
+   "vowel": "a",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 4,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2044001669.json",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_4.wav",
+   "wav_sha16": "8a5a168cc7fa20e3",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 52.02,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 52.02,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 2088.7,
+     "level_db": 39.22,
+     "bw_hz": 32.3,
+     "Q": 64.67
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 25.08,
+     "bw_hz": 161.5,
+     "Q": 5.2
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 25.08,
+     "bw_hz": 86.1,
+     "Q": 9.75
+    },
+    "F3": {
+     "f_hz": 2034.9,
+     "level_db": 19.72,
+     "bw_hz": 140.0,
+     "Q": 14.54
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_di",
+   "vowel": "i",
+   "onset": "d",
+   "onset_note": "batch-1 cut reused for continuity (7a19b36); only stop onset with a clean boundary before this vowel in the corpus",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003436.json",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.9305
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.931
+   ],
+   "vowel_dur_s": 0.636,
+   "cut_dur_s": 0.7095,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_di.wav",
+   "wav_sha16": "f0bbbf1b6c8114fc",
+   "f0_hz": 413.06,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 56.24,
+     "bw_hz": 32.3,
+     "Q": 12.67
+    },
+    "F2": {
+     "f_hz": 2067.2,
+     "level_db": 48.62,
+     "bw_hz": 75.4,
+     "Q": 27.43
+    },
+    "F3": {
+     "f_hz": 2067.2,
+     "level_db": 48.62,
+     "bw_hz": 75.4,
+     "Q": 27.43
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 376.8,
+     "level_db": 37.51,
+     "bw_hz": 96.9,
+     "Q": 3.89
+    },
+    "F2": {
+     "f_hz": 2045.7,
+     "level_db": 36.29,
+     "bw_hz": 129.2,
+     "Q": 15.83
+    },
+    "F3": {
+     "f_hz": 2045.7,
+     "level_db": 36.29,
+     "bw_hz": 75.4,
+     "Q": 27.14
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation, README 2026-10-05); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ],
+   "batch1_reused": true,
+   "rank_within_vowel": 1,
+   "sha_reverified": true
+  },
+  {
+   "cut_id": "real_di_2",
+   "vowel": "i",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 2,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003436.json",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.9305
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.931
+   ],
+   "vowel_dur_s": 0.636,
+   "cut_dur_s": 0.7095,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_2.wav",
+   "wav_sha16": "04306d9ff486c62c",
+   "f0_hz": 404.8,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 57.27,
+     "bw_hz": 43.1,
+     "Q": 9.5
+    },
+    "F2": {
+     "f_hz": 1970.3,
+     "level_db": 45.05,
+     "bw_hz": 107.7,
+     "Q": 18.3
+    },
+    "F3": {
+     "f_hz": 2002.6,
+     "level_db": 43.41,
+     "bw_hz": 75.4,
+     "Q": 26.57
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 355.3,
+     "level_db": 46.42,
+     "bw_hz": 75.4,
+     "Q": 4.71
+    },
+    "F2": {
+     "f_hz": 2013.4,
+     "level_db": 41.56,
+     "bw_hz": 118.4,
+     "Q": 17.0
+    },
+    "F3": {
+     "f_hz": 2013.4,
+     "level_db": 41.56,
+     "bw_hz": 43.1,
+     "Q": 46.75
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_di_3",
+   "vowel": "i",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 3,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003436.json",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.9305
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.931
+   ],
+   "vowel_dur_s": 0.636,
+   "cut_dur_s": 0.7095,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_3.wav",
+   "wav_sha16": "1b9cc7c4a13f81c7",
+   "f0_hz": 413.06,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 56.79,
+     "bw_hz": 32.3,
+     "Q": 12.67
+    },
+    "F2": {
+     "f_hz": 829.0,
+     "level_db": 47.42,
+     "bw_hz": 43.1,
+     "Q": 19.25
+    },
+    "F3": {
+     "f_hz": 2907.0,
+     "level_db": 39.8,
+     "bw_hz": 64.6,
+     "Q": 45.0
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 32.96,
+     "bw_hz": 118.4,
+     "Q": 3.45
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 29.59,
+     "bw_hz": 53.8,
+     "Q": 15.0
+    },
+    "F3": {
+     "f_hz": 2874.7,
+     "level_db": 34.51,
+     "bw_hz": 107.7,
+     "Q": 26.7
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_di_4",
+   "vowel": "i",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 4,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2092003436.json",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.9305
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.931
+   ],
+   "vowel_dur_s": 0.636,
+   "cut_dur_s": 0.7095,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_4.wav",
+   "wav_sha16": "c3bdb9c08aef61bb",
+   "f0_hz": 410.69,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 56.5,
+     "bw_hz": 32.3,
+     "Q": 12.67
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 45.62,
+     "bw_hz": 21.5,
+     "Q": 37.5
+    },
+    "F3": {
+     "f_hz": 3251.5,
+     "level_db": 35.57,
+     "bw_hz": 64.6,
+     "Q": 50.33
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 441.4,
+     "level_db": 29.73,
+     "bw_hz": 161.5,
+     "Q": 2.73
+    },
+    "F2": {
+     "f_hz": 2433.3,
+     "level_db": 27.53,
+     "bw_hz": 75.4,
+     "Q": 32.29
+    },
+    "F3": {
+     "f_hz": 3219.2,
+     "level_db": 31.19,
+     "bw_hz": 129.2,
+     "Q": 24.92
+    }
+   },
+   "harmonic_lock_risk": true,
+   "harmonic_lock_note": "F0 > 300 Hz: the 50 Hz-smoothed envelope can lock onto harmonics (registered instrument limitation); formants_smooth200 is the pre-declared sensitivity variant",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bu",
+   "vowel": "u",
+   "onset": "b",
+   "onset_note": "batch-1 cut reused for continuity; b onset (matches 字辨 renders)",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003435.json",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 51.71,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 41.25,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 2347.1,
+     "level_db": 24.27,
+     "bw_hz": 32.3,
+     "Q": 72.67
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 484.5,
+     "level_db": 24.53,
+     "bw_hz": 96.9,
+     "Q": 5.0
+    },
+    "F2": {
+     "f_hz": 1098.2,
+     "level_db": 18.21,
+     "bw_hz": 150.7,
+     "Q": 7.29
+    },
+    "F3": {
+     "f_hz": 2304.1,
+     "level_db": 6.23,
+     "bw_hz": 183.0,
+     "Q": 12.59
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ],
+   "batch1_reused": true,
+   "rank_within_vowel": 1,
+   "sha_reverified": true
+  },
+  {
+   "cut_id": "real_bu_2",
+   "vowel": "u",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 2,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003435.json",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_2.wav",
+   "wav_sha16": "c4e1c7c1edbe2dad",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 51.65,
+     "bw_hz": 32.3,
+     "Q": 8.0
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 36.65,
+     "bw_hz": 10.8,
+     "Q": 75.0
+    },
+    "F3": {
+     "f_hz": 2357.9,
+     "level_db": 32.0,
+     "bw_hz": 32.3,
+     "Q": 73.0
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 301.5,
+     "level_db": 25.24,
+     "bw_hz": 96.9,
+     "Q": 3.11
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 19.59,
+     "bw_hz": 53.8,
+     "Q": 15.0
+    },
+    "F3": {
+     "f_hz": 2411.7,
+     "level_db": 14.38,
+     "bw_hz": 96.9,
+     "Q": 24.89
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bu_3",
+   "vowel": "u",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 3,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003435.json",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_3.wav",
+   "wav_sha16": "8147a22b672935f3",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 51.04,
+     "bw_hz": 32.3,
+     "Q": 8.0
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 40.74,
+     "bw_hz": 21.5,
+     "Q": 48.5
+    },
+    "F3": {
+     "f_hz": 2863.9,
+     "level_db": 29.21,
+     "bw_hz": 32.3,
+     "Q": 88.67
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 301.5,
+     "level_db": 24.83,
+     "bw_hz": 96.9,
+     "Q": 3.11
+    },
+    "F2": {
+     "f_hz": 990.5,
+     "level_db": 20.49,
+     "bw_hz": 183.0,
+     "Q": 5.41
+    },
+    "F3": {
+     "f_hz": 2831.6,
+     "level_db": 10.56,
+     "bw_hz": 183.0,
+     "Q": 15.47
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bu_4",
+   "vowel": "u",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 4,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2092003435.json",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_4.wav",
+   "wav_sha16": "ec48ceafa6637f0c",
+   "f0_hz": 261.72,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 53.15,
+     "bw_hz": 21.5,
+     "Q": 12.5
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 39.08,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 3122.3,
+     "level_db": 8.72,
+     "bw_hz": 32.3,
+     "Q": 96.67
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 247.6,
+     "level_db": 23.71,
+     "bw_hz": 107.7,
+     "Q": 2.3
+    },
+    "F2": {
+     "f_hz": 1012.1,
+     "level_db": 20.72,
+     "bw_hz": 183.0,
+     "Q": 5.53
+    },
+    "F3": {
+     "f_hz": 3186.9,
+     "level_db": -2.78,
+     "bw_hz": 193.8,
+     "Q": 16.44
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_de",
+   "vowel": "e",
+   "onset": "d",
+   "onset_note": "batch-1 cut reused for continuity (7a19b36); only stop onset with a clean boundary before this vowel in the corpus",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003410.json",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "wav_sha16": "1deb5fbaa20aaeb1",
+   "f0_hz": 263.24,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 549.1,
+     "level_db": 55.25,
+     "bw_hz": 32.3,
+     "Q": 17.0
+    },
+    "F2": {
+     "f_hz": 1356.6,
+     "level_db": 47.77,
+     "bw_hz": 53.8,
+     "Q": 25.2
+    },
+    "F3": {
+     "f_hz": 2950.0,
+     "level_db": 32.25,
+     "bw_hz": 64.6,
+     "Q": 45.67
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 538.3,
+     "level_db": 35.24,
+     "bw_hz": 107.7,
+     "Q": 5.0
+    },
+    "F2": {
+     "f_hz": 1367.4,
+     "level_db": 33.92,
+     "bw_hz": 129.2,
+     "Q": 10.58
+    },
+    "F3": {
+     "f_hz": 2960.8,
+     "level_db": 25.48,
+     "bw_hz": 129.2,
+     "Q": 22.92
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ],
+   "batch1_reused": true,
+   "rank_within_vowel": 1,
+   "sha_reverified": true
+  },
+  {
+   "cut_id": "real_de_2",
+   "vowel": "e",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 2,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003410.json",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_2.wav",
+   "wav_sha16": "6946fe55c6bc9caa",
+   "f0_hz": 259.47,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 53.38,
+     "bw_hz": 43.1,
+     "Q": 6.0
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 45.15,
+     "bw_hz": 53.8,
+     "Q": 19.4
+    },
+    "F3": {
+     "f_hz": 2357.9,
+     "level_db": 32.49,
+     "bw_hz": 53.8,
+     "Q": 43.8
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 463.0,
+     "level_db": 42.65,
+     "bw_hz": 107.7,
+     "Q": 4.3
+    },
+    "F2": {
+     "f_hz": 979.8,
+     "level_db": 40.26,
+     "bw_hz": 183.0,
+     "Q": 5.35
+    },
+    "F3": {
+     "f_hz": 3337.6,
+     "level_db": 28.79,
+     "bw_hz": 236.9,
+     "Q": 14.09
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_de_3",
+   "vowel": "e",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 3,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003410.json",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_3.wav",
+   "wav_sha16": "47257131a950db8e",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 54.69,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 41.5,
+     "bw_hz": 10.8,
+     "Q": 75.0
+    },
+    "F3": {
+     "f_hz": 3165.4,
+     "level_db": 28.12,
+     "bw_hz": 43.1,
+     "Q": 73.5
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 559.9,
+     "level_db": 32.31,
+     "bw_hz": 161.5,
+     "Q": 3.47
+    },
+    "F2": {
+     "f_hz": 818.3,
+     "level_db": 27.19,
+     "bw_hz": 64.6,
+     "Q": 12.67
+    },
+    "F3": {
+     "f_hz": 3100.8,
+     "level_db": 20.05,
+     "bw_hz": 236.9,
+     "Q": 13.09
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_de_4",
+   "vowel": "e",
+   "onset": "d",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 4,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2092003410.json",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_4.wav",
+   "wav_sha16": "92570cd77e64b225",
+   "f0_hz": 262.48,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 54.46,
+     "bw_hz": 21.5,
+     "Q": 12.5
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 31.89,
+     "bw_hz": 10.8,
+     "Q": 75.0
+    },
+    "F3": {
+     "f_hz": 3176.1,
+     "level_db": 19.57,
+     "bw_hz": 53.8,
+     "Q": 59.0
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 215.3,
+     "level_db": 30.8,
+     "bw_hz": 118.4,
+     "Q": 1.82
+    },
+    "F2": {
+     "f_hz": 1604.2,
+     "level_db": 24.78,
+     "bw_hz": 183.0,
+     "Q": 8.76
+    },
+    "F3": {
+     "f_hz": 3434.5,
+     "level_db": 16.07,
+     "bw_hz": 279.9,
+     "Q": 12.27
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bo",
+   "vowel": "o",
+   "onset": "b",
+   "onset_note": "batch-1 cut reused for continuity; b onset (matches 字辨 renders)",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003409.json",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "wav_sha16": "5a32d379f87a68a5",
+   "f0_hz": 205.34,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 635.2,
+     "level_db": 50.36,
+     "bw_hz": 32.3,
+     "Q": 19.67
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 52.89,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2928.5,
+     "level_db": 34.15,
+     "bw_hz": 21.5,
+     "Q": 136.0
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 990.5,
+     "level_db": 28.91,
+     "bw_hz": 21.5,
+     "Q": 46.0
+    },
+    "F2": {
+     "f_hz": 1076.7,
+     "level_db": 31.69,
+     "bw_hz": 150.7,
+     "Q": 7.14
+    },
+    "F3": {
+     "f_hz": 2896.2,
+     "level_db": 17.85,
+     "bw_hz": 269.2,
+     "Q": 10.76
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ],
+   "batch1_reused": true,
+   "rank_within_vowel": 1,
+   "sha_reverified": true
+  },
+  {
+   "cut_id": "real_bo_2",
+   "vowel": "o",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 2,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003409.json",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_2.wav",
+   "wav_sha16": "cd9cc51dabf59028",
+   "f0_hz": 207.73,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 419.9,
+     "level_db": 53.43,
+     "bw_hz": 32.3,
+     "Q": 13.0
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 46.4,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 29.82,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 990.5,
+     "level_db": 26.79,
+     "bw_hz": 32.3,
+     "Q": 30.67
+    },
+    "F2": {
+     "f_hz": 1022.8,
+     "level_db": 28.92,
+     "bw_hz": 150.7,
+     "Q": 6.79
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 13.89,
+     "bw_hz": 172.3,
+     "Q": 16.94
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bo_3",
+   "vowel": "o",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 3,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003409.json",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_3.wav",
+   "wav_sha16": "e9a1e4cb726c33e7",
+   "f0_hz": 207.73,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 215.3,
+     "level_db": 53.78,
+     "bw_hz": 21.5,
+     "Q": 10.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 43.79,
+     "bw_hz": 21.5,
+     "Q": 39.0
+    },
+    "F3": {
+     "f_hz": 3133.1,
+     "level_db": 28.03,
+     "bw_hz": 43.1,
+     "Q": 72.75
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 915.2,
+     "level_db": 27.68,
+     "bw_hz": 183.0,
+     "Q": 5.0
+    },
+    "F2": {
+     "f_hz": 915.2,
+     "level_db": 27.68,
+     "bw_hz": 32.3,
+     "Q": 28.33
+    },
+    "F3": {
+     "f_hz": 3057.7,
+     "level_db": 22.81,
+     "bw_hz": 161.5,
+     "Q": 18.93
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "cut_id": "real_bo_4",
+   "vowel": "o",
+   "onset": "b",
+   "onset_note": "only stop onset with a clean boundary before this vowel in the corpus (census 2026-10-05); onset diversity within vowel = 1",
+   "batch1_reused": false,
+   "rank_within_vowel": 4,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2092003409.json",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_4.wav",
+   "wav_sha16": "4f683a0c4a57d11a",
+   "f0_hz": 205.34,
+   "f0_method": "librosa.pyin median (vowel span)",
+   "formants": {
+    "F1": {
+     "f_hz": 215.3,
+     "level_db": 55.5,
+     "bw_hz": 21.5,
+     "Q": 10.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 38.91,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 3143.8,
+     "level_db": 16.73,
+     "bw_hz": 43.1,
+     "Q": 73.0
+    }
+   },
+   "formants_smooth200": {
+    "F1": {
+     "f_hz": 247.6,
+     "level_db": 27.45,
+     "bw_hz": 53.8,
+     "Q": 4.6
+    },
+    "F2": {
+     "f_hz": 1270.5,
+     "level_db": 22.41,
+     "bw_hz": 193.8,
+     "Q": 6.56
+    },
+    "F3": {
+     "f_hz": 3090.0,
+     "level_db": 8.6,
+     "bw_hz": 226.1,
+     "Q": 13.67
+    }
+   },
+   "harmonic_lock_risk": false,
+   "harmonic_lock_note": "F0 <= 300 Hz: registered instrument primary",
+   "formant_method": "RQD envelope-maxima picker (rq_rqd_v0.env_db + pick_formant_peaks, F1 200-1000 / F2 800-2500 / F3 2000-3500), late-vowel window 40-85%, resampled 44100",
+   "measure_window_frac": [
+    0.4,
+    0.85
+   ]
+  }
+ ],
+ "instrument": {
+  "f0": "librosa.pyin",
+  "formants": "RQD envelope-maxima picker (same family as the committed rq_rqd_v0 real/render comparison that produced the 44% e-o F2 baseline)"
+ }
+}

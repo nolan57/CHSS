@@ -1,0 +1,91 @@
+{
+ "gate": "expanded real CV-syllable listening package readiness (matrix-firing run; NOT scored here)",
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "date": "2026-10-05T04:30:29Z",
+ "head": "4b904c4",
+ "n_trials": 50,
+ "n_per_register": {
+  "120": 25,
+  "385": 25
+ },
+ "groups": {
+  "real_cut_120": 20,
+  "render_120": 5,
+  "real_cut_385": 20,
+  "render_385": 5
+ },
+ "per_vowel_per_register": {
+  "120": {
+   "a": {
+    "real": 4,
+    "render": 1
+   },
+   "i": {
+    "real": 4,
+    "render": 1
+   },
+   "u": {
+    "real": 4,
+    "render": 1
+   },
+   "e": {
+    "real": 4,
+    "render": 1
+   },
+   "o": {
+    "real": 4,
+    "render": 1
+   }
+  },
+  "385": {
+   "a": {
+    "real": 4,
+    "render": 1
+   },
+   "i": {
+    "real": 4,
+    "render": 1
+   },
+   "u": {
+    "real": 4,
+    "render": 1
+   },
+   "e": {
+    "real": 4,
+    "render": 1
+   },
+   "o": {
+    "real": 4,
+    "render": 1
+   }
+  }
+ },
+ "sheet": "rq_gt_pair/real_syl_expand/g1c_real_syl_expand.html",
+ "keys": "rq_gt_pair/real_syl_expand_keys/g1c_real_syl_expand_keys.json",
+ "keys_separated_from_sheet": true,
+ "seed": 20261011,
+ "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest_v2.json",
+ "matrix_firing_note": "THIS is the matrix-firing run: real-cut floor n = 20 per register (>= 20 in BOTH registers) + @385 control column present, satisfying the DR section 2/3 n>=20 requirement at the package level. The pre-registered matrix is computed by score_g1c_real_syl_120.py --package expand from the exported answers; NOT scored here -- the principal listens.",
+ "provenance_rule": "listener + ts required at scoring (SS12/score_ep12p-style); not scored here — the principal listens LATER; no gate verdict",
+ "construction": {
+  "real_shift": "librosa.effects.pitch_shift to the register F0, duration preserved (batch-1 method; F0 source = pyin vowel-span median), shift clip +/-24 st, RMS matched 0.10 both groups; the SAME 20 cuts appear at BOTH registers as separate trials (floor-vs-control design)",
+  "renders": "字辨 package rq_gt_pair/c3syl/syl_{v}_{reg}.wav, resampled 44100, RMS-matched 0.10, neutral filenames"
+ },
+ "verification": {
+  "audio_files_exist_and_serve": true,
+  "shift_residual_rule": "|pyin_post/register - 1| <= 0.08 (pyin, whole stim)",
+  "shift_residual_ok_fraction": "40/40",
+  "f0_post_ratio_min": 0.9782,
+  "f0_post_ratio_max": 1.0068,
+  "leak_check_ids_filenames": "0 leaks",
+  "leak_check_whole_sheet": "0 leaks"
+ },
+ "caveats": [
+  "real anchors are pitch-SHIFTED real speech — shift artifacts possible (registered DR caveat)",
+  "onset is forced per vowel by the corpus (a/u/o admit b only, i/e admit d only with a clean boundary); renders use b onset",
+  "per vowel the 4 real cuts are 4 DIFFERENT singers performing the same clip id (acesinger_10..13_*); F0s within a vowel are close because the corpus is single-song-family at that clip",
+  "single listener expected, forced choice 5-AFC; single_listener_directional claim bound per DR section 5"
+ ],
+ "claim_bound": "matrix machinery for the syllable-level gate semantics DR; no verdict until the principal listens and the scorer runs"
+}

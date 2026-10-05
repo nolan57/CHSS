@@ -1,0 +1,258 @@
+{
+ "gate": "expanded real CV-syllable cut set readiness (measurement only; directional, no human verdict)",
+ "date": "2026-10-05T04:25:18Z",
+ "head": "4b904c4",
+ "n_cuts": 20,
+ "coverage": {
+  "a": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 18,
+   "pool_distinct_utts": 18,
+   "shortfall": 0
+  },
+  "i": {
+   "n_cuts": 4,
+   "onsets": [
+    "d"
+   ],
+   "pool_candidates": 54,
+   "pool_distinct_utts": 54,
+   "shortfall": 0
+  },
+  "u": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 36,
+   "pool_distinct_utts": 36,
+   "shortfall": 0
+  },
+  "e": {
+   "n_cuts": 4,
+   "onsets": [
+    "d"
+   ],
+   "pool_candidates": 108,
+   "pool_distinct_utts": 108,
+   "shortfall": 0
+  },
+  "o": {
+   "n_cuts": 4,
+   "onsets": [
+    "b"
+   ],
+   "pool_candidates": 18,
+   "pool_distinct_utts": 18,
+   "shortfall": 0
+  }
+ },
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest_v2.json",
+ "cuts": [
+  {
+   "cut_id": "real_ba",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "cut_dur_s": 0.303,
+   "batch1_reused": true,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "wav_sha16": "a7448cd1e3f46bd9"
+  },
+  {
+   "cut_id": "real_ba_2",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "cut_dur_s": 0.303,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_2.wav",
+   "wav_sha16": "a39bfccca514445d"
+  },
+  {
+   "cut_id": "real_ba_3",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "cut_dur_s": 0.303,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_3.wav",
+   "wav_sha16": "83b27dde0005045f"
+  },
+  {
+   "cut_id": "real_ba_4",
+   "vowel": "a",
+   "onset": "b",
+   "f0_hz": 415.46,
+   "cut_dur_s": 0.303,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_4.wav",
+   "wav_sha16": "8a5a168cc7fa20e3"
+  },
+  {
+   "cut_id": "real_di",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 413.06,
+   "cut_dur_s": 0.7095,
+   "batch1_reused": true,
+   "wav": "rq_gt_pair/real_syl/real_syl_di.wav",
+   "wav_sha16": "f0bbbf1b6c8114fc"
+  },
+  {
+   "cut_id": "real_di_2",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 404.8,
+   "cut_dur_s": 0.7095,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_2.wav",
+   "wav_sha16": "04306d9ff486c62c"
+  },
+  {
+   "cut_id": "real_di_3",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 413.06,
+   "cut_dur_s": 0.7095,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_3.wav",
+   "wav_sha16": "1b9cc7c4a13f81c7"
+  },
+  {
+   "cut_id": "real_di_4",
+   "vowel": "i",
+   "onset": "d",
+   "f0_hz": 410.69,
+   "cut_dur_s": 0.7095,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_di_4.wav",
+   "wav_sha16": "c3bdb9c08aef61bb"
+  },
+  {
+   "cut_id": "real_bu",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 260.21,
+   "cut_dur_s": 0.325,
+   "batch1_reused": true,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66"
+  },
+  {
+   "cut_id": "real_bu_2",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 260.21,
+   "cut_dur_s": 0.325,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_2.wav",
+   "wav_sha16": "c4e1c7c1edbe2dad"
+  },
+  {
+   "cut_id": "real_bu_3",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 260.21,
+   "cut_dur_s": 0.325,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_3.wav",
+   "wav_sha16": "8147a22b672935f3"
+  },
+  {
+   "cut_id": "real_bu_4",
+   "vowel": "u",
+   "onset": "b",
+   "f0_hz": 261.72,
+   "cut_dur_s": 0.325,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_4.wav",
+   "wav_sha16": "ec48ceafa6637f0c"
+  },
+  {
+   "cut_id": "real_de",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 263.24,
+   "cut_dur_s": 0.5412,
+   "batch1_reused": true,
+   "wav": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "wav_sha16": "1deb5fbaa20aaeb1"
+  },
+  {
+   "cut_id": "real_de_2",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 259.47,
+   "cut_dur_s": 0.5412,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_2.wav",
+   "wav_sha16": "6946fe55c6bc9caa"
+  },
+  {
+   "cut_id": "real_de_3",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 260.21,
+   "cut_dur_s": 0.5412,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_3.wav",
+   "wav_sha16": "47257131a950db8e"
+  },
+  {
+   "cut_id": "real_de_4",
+   "vowel": "e",
+   "onset": "d",
+   "f0_hz": 262.48,
+   "cut_dur_s": 0.5412,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_4.wav",
+   "wav_sha16": "92570cd77e64b225"
+  },
+  {
+   "cut_id": "real_bo",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 205.34,
+   "cut_dur_s": 0.326,
+   "batch1_reused": true,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "wav_sha16": "5a32d379f87a68a5"
+  },
+  {
+   "cut_id": "real_bo_2",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 207.73,
+   "cut_dur_s": 0.326,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_2.wav",
+   "wav_sha16": "cd9cc51dabf59028"
+  },
+  {
+   "cut_id": "real_bo_3",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 207.73,
+   "cut_dur_s": 0.326,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_3.wav",
+   "wav_sha16": "e9a1e4cb726c33e7"
+  },
+  {
+   "cut_id": "real_bo_4",
+   "vowel": "o",
+   "onset": "b",
+   "f0_hz": 205.34,
+   "cut_dur_s": 0.326,
+   "batch1_reused": false,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_4.wav",
+   "wav_sha16": "4f683a0c4a57d11a"
+  }
+ ],
+ "claim_bound": "directional machine measurement; n = 20 cuts",
+ "PASS": true
+}
