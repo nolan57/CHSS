@@ -1,0 +1,103 @@
+{
+ "gate": "natural-register real CV-syllable control package readiness (row-3 diagnosis control for the batch-2 verdict; NOT scored here)",
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "date": "2026-10-05T04:57:53Z",
+ "head": "81b22d4",
+ "n_trials": 20,
+ "groups": {
+  "real_cut_natural": 20
+ },
+ "per_vowel": {
+  "a": 4,
+  "i": 4,
+  "u": 4,
+  "e": 4,
+  "o": 4
+ },
+ "sheet": "rq_gt_pair/real_syl_natural/g1c_real_syl_natural.html",
+ "keys": "rq_gt_pair/real_syl_natural_keys/g1c_real_syl_natural_keys.json",
+ "keys_separated_from_sheet": true,
+ "export_filename": "g1c_syl_natural_answers.json",
+ "seed": 20261012,
+ "governing_dr": "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md",
+ "manifest": "rq_gt_pair/real_syl/real_syl_manifest_v2.json",
+ "context": {
+  "batch2_verdict": "CHAIN_ISSUE_REGISTER_INDEPENDENT",
+  "batch2_real_cut_385_rate": 0.55,
+  "batch2_real_cut_120_rate": 0.3,
+  "batch2_register_effect_delta": 0.25,
+  "scope_refinement": "the row-3 'chain' is the stimulus/task pipeline (cut quality, shift artifacts, 5-AFC-on-sung-syllables design), NOT the render engine -- real cuts bypass the renderer",
+  "this_control": "the SAME 20 manifest-v2 cuts at their NATURAL register, NO pitch shift -- discriminates shift/register artifacts from task/cut bottleneck"
+ },
+ "pre_registered_matrix": {
+  "role": "discriminating control for the batch-2 matrix verdict CHAIN_ISSUE_REGISTER_INDEPENDENT (real-cut @385 = 0.55 < 0.8; scope refinement: the 'chain' is the stimulus/task pipeline, NOT the render engine).  Pinned BEFORE any scoring; mirrored in score_g1c_real_syl_120.py --package natural.",
+  "reading_group": "real_cut_natural (the 20 manifest-v2 cuts, natural register, NO pitch shift)",
+  "bar": 0.8,
+  "batch2_floor": 0.55,
+  "chance": 0.2,
+  "verdicts": {
+   "SHIFT_REGISTER_PRIMARY": "natural >= 0.8 (n=20): the stimulus pipeline is valid at natural register; the @385/@120 deficiencies are attributable to pitch-shift artifacts and/or register; the row-3 'chain' diagnosis closes with stimulus-side shift as the dominant factor; @120 interpretation remains bounded by the measured register effect (delta = 0.25).",
+   "TASK_CUT_BOTTLENECK": "natural < 0.55 (below the batch-2 @385 rate): even unshifted natural sung syllables fail the 5-AFC task -> the task/cut design (sung phonation, cut quality, no carrier context) is the bottleneck; the entire syllable-5-AFC instrument needs redesign (e.g., same-different/ABX) before any register claims; batch-2 rates are then floors of the INSTRUMENT, not of the register.",
+   "PARTIAL": "0.55 <= natural < 0.8: both shift and task/cut contribute; report the split honestly."
+  },
+  "note": "chance = 0.2 (5-AFC); all rates directional n=20 single listener (DR section 5 claim bound); n < 20 -> NO_VERDICT_INSUFFICIENT_N (rates reported, no verdict)"
+ },
+ "provenance_rule": "listener + ts required at scoring (SS12/score_ep12p-style); not scored here — the principal listens LATER; no gate verdict",
+ "construction": {
+  "real_natural": "manifest-v2 cuts read, resampled 44100, RMS-matched 0.10, written back; NO pitch_shift call anywhere in this builder; natural sung F0 kept per cut",
+  "f0_instrument": "librosa.pyin median over the vowel span (cut-local), batch-1 method"
+ },
+ "verification": {
+  "audio_files_exist_and_serve": true,
+  "n_wavs_on_disk": 20,
+  "no_shift_rule": "pyin(vowel span) of the built stim must match the manifest natural F0 within |ratio-1| <= 0.08; nothing was shifted so a large residual = build bug",
+  "f0_natural_ok_fraction": "20/20",
+  "f0_natural_vs_manifest_ratio_min": 0.9943,
+  "f0_natural_vs_manifest_ratio_max": 1.0058,
+  "natural_f0_range_hz": [
+   205.34,
+   416.66
+  ],
+  "natural_f0_per_vowel_hz": {
+   "a": [
+    415.46,
+    415.46,
+    415.46,
+    416.66
+   ],
+   "i": [
+    403.63,
+    410.69,
+    413.06,
+    413.06
+   ],
+   "u": [
+    260.21,
+    260.21,
+    261.72,
+    261.72
+   ],
+   "e": [
+    259.47,
+    260.21,
+    261.72,
+    263.24
+   ],
+   "o": [
+    205.34,
+    205.34,
+    207.73,
+    207.73
+   ]
+  },
+  "leak_check_ids_filenames": "0 leaks",
+  "leak_check_whole_sheet": "0 leaks"
+ },
+ "caveats": [
+  "natural F0 is 205-415 Hz and VOWEL-STRUCTURED (a/i ~410-415 Hz, u/e ~260 Hz, o ~205 Hz; single-song-family corpus per vowel) -- 'natural register' therefore VARIES PER CUT, by design: each cut is heard at its own sung pitch, unshifted; recorded per cut in the keys JSON",
+  "onset is forced per vowel by the corpus (a/u/o admit b only, i/e admit d only with a clean boundary); carried over from batch 1/2 unchanged (same cuts, same onsets)",
+  "single listener expected, forced choice 5-AFC; single_listener_directional claim bound per DR section 5",
+  "n=20 single listen gives 0.05 quantization; the 0.55/0.8 boundaries of the pinned matrix are directional, not significance tests"
+ ],
+ "claim_bound": "discriminating control for the batch-2 verdict; no verdict until the principal listens and the scorer (score_g1c_real_syl_120.py --package natural) runs"
+}

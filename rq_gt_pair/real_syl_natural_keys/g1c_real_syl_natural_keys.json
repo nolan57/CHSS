@@ -1,0 +1,642 @@
+{
+ "seed": 20261012,
+ "semantic_label": "SYLLABLE_MATRIX_RUN",
+ "keys_separated_from_sheet": true,
+ "sheet": "rq_gt_pair/real_syl_natural/g1c_real_syl_natural.html",
+ "provenance_rule": "answers must declare BOTH ts and listener (score_ep12p-style); UNATTESTED / colocated evidence must not be cited as human evidence",
+ "pre_registered_matrix": {
+  "role": "discriminating control for the batch-2 matrix verdict CHAIN_ISSUE_REGISTER_INDEPENDENT (real-cut @385 = 0.55 < 0.8; scope refinement: the 'chain' is the stimulus/task pipeline, NOT the render engine).  Pinned BEFORE any scoring; mirrored in score_g1c_real_syl_120.py --package natural.",
+  "reading_group": "real_cut_natural (the 20 manifest-v2 cuts, natural register, NO pitch shift)",
+  "bar": 0.8,
+  "batch2_floor": 0.55,
+  "chance": 0.2,
+  "verdicts": {
+   "SHIFT_REGISTER_PRIMARY": "natural >= 0.8 (n=20): the stimulus pipeline is valid at natural register; the @385/@120 deficiencies are attributable to pitch-shift artifacts and/or register; the row-3 'chain' diagnosis closes with stimulus-side shift as the dominant factor; @120 interpretation remains bounded by the measured register effect (delta = 0.25).",
+   "TASK_CUT_BOTTLENECK": "natural < 0.55 (below the batch-2 @385 rate): even unshifted natural sung syllables fail the 5-AFC task -> the task/cut design (sung phonation, cut quality, no carrier context) is the bottleneck; the entire syllable-5-AFC instrument needs redesign (e.g., same-different/ABX) before any register claims; batch-2 rates are then floors of the INSTRUMENT, not of the register.",
+   "PARTIAL": "0.55 <= natural < 0.8: both shift and task/cut contribute; report the split honestly."
+  },
+  "note": "chance = 0.2 (5-AFC); all rates directional n=20 single listener (DR section 5 claim bound); n < 20 -> NO_VERDICT_INSUFFICIENT_N (rates reported, no verdict)"
+ },
+ "trials": [
+  {
+   "trial_id": "rsx_stim_03",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_03.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_ba_3.wav",
+   "provenance": {
+    "source_cut_id": "real_ba_3",
+    "source_sha16": "83b27dde0005045f",
+    "f0_manifest_hz": 415.46,
+    "f0_natural_pyin_hz": 415.46,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 3,
+    "dur_s": 0.303
+   }
+  },
+  {
+   "trial_id": "rsx_stim_12",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_12.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bu_4.wav",
+   "provenance": {
+    "source_cut_id": "real_bu_4",
+    "source_sha16": "ec48ceafa6637f0c",
+    "f0_manifest_hz": 261.72,
+    "f0_natural_pyin_hz": 261.72,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 4,
+    "dur_s": 0.325
+   }
+  },
+  {
+   "trial_id": "rsx_stim_08",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_08.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_di_4.wav",
+   "provenance": {
+    "source_cut_id": "real_di_4",
+    "source_sha16": "c3bdb9c08aef61bb",
+    "f0_manifest_hz": 410.69,
+    "f0_natural_pyin_hz": 413.06,
+    "f0_natural_vs_manifest_ratio": 1.0058,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 4,
+    "dur_s": 0.71
+   }
+  },
+  {
+   "trial_id": "rsx_stim_05",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_05.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_di.wav",
+   "provenance": {
+    "source_cut_id": "real_di",
+    "source_sha16": "f0bbbf1b6c8114fc",
+    "f0_manifest_hz": 413.06,
+    "f0_natural_pyin_hz": 413.06,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": true,
+    "rank_within_vowel": 1,
+    "dur_s": 0.71
+   }
+  },
+  {
+   "trial_id": "rsx_stim_06",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_06.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_di_2.wav",
+   "provenance": {
+    "source_cut_id": "real_di_2",
+    "source_sha16": "04306d9ff486c62c",
+    "f0_manifest_hz": 404.8,
+    "f0_natural_pyin_hz": 403.63,
+    "f0_natural_vs_manifest_ratio": 0.9971,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 2,
+    "dur_s": 0.71
+   }
+  },
+  {
+   "trial_id": "rsx_stim_10",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_10.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bu_2.wav",
+   "provenance": {
+    "source_cut_id": "real_bu_2",
+    "source_sha16": "c4e1c7c1edbe2dad",
+    "f0_manifest_hz": 260.21,
+    "f0_natural_pyin_hz": 260.21,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 2,
+    "dur_s": 0.325
+   }
+  },
+  {
+   "trial_id": "rsx_stim_17",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_17.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "provenance": {
+    "source_cut_id": "real_bo",
+    "source_sha16": "5a32d379f87a68a5",
+    "f0_manifest_hz": 205.34,
+    "f0_natural_pyin_hz": 205.34,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": true,
+    "rank_within_vowel": 1,
+    "dur_s": 0.326
+   }
+  },
+  {
+   "trial_id": "rsx_stim_07",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_07.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "i",
+   "phoneme": "i",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_di_3.wav",
+   "provenance": {
+    "source_cut_id": "real_di_3",
+    "source_sha16": "1b9cc7c4a13f81c7",
+    "f0_manifest_hz": 413.06,
+    "f0_natural_pyin_hz": 410.69,
+    "f0_natural_vs_manifest_ratio": 0.9943,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 3,
+    "dur_s": 0.71
+   }
+  },
+  {
+   "trial_id": "rsx_stim_04",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_04.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_ba_4.wav",
+   "provenance": {
+    "source_cut_id": "real_ba_4",
+    "source_sha16": "8a5a168cc7fa20e3",
+    "f0_manifest_hz": 415.46,
+    "f0_natural_pyin_hz": 415.46,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 4,
+    "dur_s": 0.303
+   }
+  },
+  {
+   "trial_id": "rsx_stim_16",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_16.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_de_4.wav",
+   "provenance": {
+    "source_cut_id": "real_de_4",
+    "source_sha16": "92570cd77e64b225",
+    "f0_manifest_hz": 262.48,
+    "f0_natural_pyin_hz": 261.72,
+    "f0_natural_vs_manifest_ratio": 0.9971,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 4,
+    "dur_s": 0.541
+   }
+  },
+  {
+   "trial_id": "rsx_stim_11",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_11.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bu_3.wav",
+   "provenance": {
+    "source_cut_id": "real_bu_3",
+    "source_sha16": "8147a22b672935f3",
+    "f0_manifest_hz": 260.21,
+    "f0_natural_pyin_hz": 261.72,
+    "f0_natural_vs_manifest_ratio": 1.0058,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 3,
+    "dur_s": 0.325
+   }
+  },
+  {
+   "trial_id": "rsx_stim_15",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_15.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_de_3.wav",
+   "provenance": {
+    "source_cut_id": "real_de_3",
+    "source_sha16": "47257131a950db8e",
+    "f0_manifest_hz": 260.21,
+    "f0_natural_pyin_hz": 260.21,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 3,
+    "dur_s": 0.541
+   }
+  },
+  {
+   "trial_id": "rsx_stim_13",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_13.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "provenance": {
+    "source_cut_id": "real_de",
+    "source_sha16": "1deb5fbaa20aaeb1",
+    "f0_manifest_hz": 263.24,
+    "f0_natural_pyin_hz": 263.24,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": true,
+    "rank_within_vowel": 1,
+    "dur_s": 0.541
+   }
+  },
+  {
+   "trial_id": "rsx_stim_20",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_20.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bo_4.wav",
+   "provenance": {
+    "source_cut_id": "real_bo_4",
+    "source_sha16": "4f683a0c4a57d11a",
+    "f0_manifest_hz": 205.34,
+    "f0_natural_pyin_hz": 205.34,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 4,
+    "dur_s": 0.326
+   }
+  },
+  {
+   "trial_id": "rsx_stim_09",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_09.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "u",
+   "phoneme": "u",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "provenance": {
+    "source_cut_id": "real_bu",
+    "source_sha16": "2a4299d6544d7a66",
+    "f0_manifest_hz": 260.21,
+    "f0_natural_pyin_hz": 260.21,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": true,
+    "rank_within_vowel": 1,
+    "dur_s": 0.325
+   }
+  },
+  {
+   "trial_id": "rsx_stim_18",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_18.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bo_2.wav",
+   "provenance": {
+    "source_cut_id": "real_bo_2",
+    "source_sha16": "cd9cc51dabf59028",
+    "f0_manifest_hz": 207.73,
+    "f0_natural_pyin_hz": 207.73,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 2,
+    "dur_s": 0.326
+   }
+  },
+  {
+   "trial_id": "rsx_stim_19",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_19.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "o",
+   "phoneme": "o",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_bo_3.wav",
+   "provenance": {
+    "source_cut_id": "real_bo_3",
+    "source_sha16": "e9a1e4cb726c33e7",
+    "f0_manifest_hz": 207.73,
+    "f0_natural_pyin_hz": 207.73,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 3,
+    "dur_s": 0.326
+   }
+  },
+  {
+   "trial_id": "rsx_stim_02",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_02.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_ba_2.wav",
+   "provenance": {
+    "source_cut_id": "real_ba_2",
+    "source_sha16": "a39bfccca514445d",
+    "f0_manifest_hz": 415.46,
+    "f0_natural_pyin_hz": 416.66,
+    "f0_natural_vs_manifest_ratio": 1.0029,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 2,
+    "dur_s": 0.303
+   }
+  },
+  {
+   "trial_id": "rsx_stim_01",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_01.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "a",
+   "phoneme": "a",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "b",
+   "source": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "provenance": {
+    "source_cut_id": "real_ba",
+    "source_sha16": "a7448cd1e3f46bd9",
+    "f0_manifest_hz": 415.46,
+    "f0_natural_pyin_hz": 415.46,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": true,
+    "rank_within_vowel": 1,
+    "dur_s": 0.303
+   }
+  },
+  {
+   "trial_id": "rsx_stim_14",
+   "type": "vowel_identity_syllable_matrix",
+   "question": "Which vowel do you hear in the syllable? (stimuli at mixed voice pitches)",
+   "audio": "stim_14.wav",
+   "options": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o"
+   ],
+   "answer_key": "e",
+   "phoneme": "e",
+   "group": "real_cut_natural",
+   "stimulus_kind": "real_cut_natural",
+   "onset": "d",
+   "source": "rq_gt_pair/real_syl/real_syl_de_2.wav",
+   "provenance": {
+    "source_cut_id": "real_de_2",
+    "source_sha16": "6946fe55c6bc9caa",
+    "f0_manifest_hz": 259.47,
+    "f0_natural_pyin_hz": 259.47,
+    "f0_natural_vs_manifest_ratio": 1.0,
+    "f0_natural_ok": true,
+    "pitch_shift_applied": false,
+    "batch1_reused": false,
+    "rank_within_vowel": 2,
+    "dur_s": 0.541
+   }
+  }
+ ]
+}

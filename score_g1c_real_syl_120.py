@@ -14,6 +14,37 @@ Two packages, one instrument (select with --package):
   §3 from the real-cut group (the floor instrument); renders are reported
   separately and do not enter the verdict.
 
+  natural (row-3 diagnosis control, build_real_syl_natural_control.py): the
+  SAME 20 manifest-v2 cuts at their NATURAL register, NO pitch shift
+  (rq_gt_pair/real_syl_natural/).  This is the discriminating control for
+  the batch-2 verdict CHAIN_ISSUE_REGISTER_INDEPENDENT (real-cut @385 =
+  0.55 < 0.8; scope refinement: the row-3 'chain' is the stimulus/task
+  pipeline, NOT the render engine).  The interpretation matrix below is
+  PRE-REGISTERED -- pinned in rq_g1c_real_syl_natural_ready_out.json and
+  the natural keys JSON BEFORE any scoring -- and mirrored here verbatim:
+
+    natural >= 0.8         -> SHIFT_REGISTER_PRIMARY: the stimulus pipeline
+                              is valid at natural register; the @385/@120
+                              deficiencies are attributable to pitch-shift
+                              artifacts and/or register; the row-3 'chain'
+                              diagnosis closes with stimulus-side shift as
+                              the dominant factor; @120 interpretation
+                              remains bounded by the measured register
+                              effect (delta = 0.25).
+    natural <  0.55        -> TASK_CUT_BOTTLENECK: even unshifted natural
+                              sung syllables fail the 5-AFC task -> the
+                              task/cut design (sung phonation, cut quality,
+                              no carrier context) is the bottleneck; the
+                              entire syllable-5-AFC instrument needs
+                              redesign (e.g., same-different/ABX) before
+                              any register claims; batch-2 rates are then
+                              floors of the INSTRUMENT, not of the register.
+    0.55 <= natural < 0.8  -> PARTIAL: both shift and task/cut contribute;
+                              report the split honestly.
+    n < 20                 -> NO_VERDICT_INSUFFICIENT_N (rates reported,
+                              no verdict).
+    Chance = 0.2; all rates directional n=20 single listener.
+
 Provenance rule (SS12): answers must carry BOTH listener and ts, else the
 score is computed but stamped UNATTESTED and must not be cited as human
 perceptual evidence.  Keys are read from the separated keys directory.
@@ -45,6 +76,11 @@ DEFAULT_KEYS = os.path.join("rq_gt_pair", "real_syl_120_keys", "g1c_real_syl_120
 
 EXPAND_ANSWERS = os.path.join("rq_gt_pair", "real_syl_expand", "g1c_syl_expand_answers.json")
 EXPAND_KEYS = os.path.join("rq_gt_pair", "real_syl_expand_keys", "g1c_real_syl_expand_keys.json")
+NATURAL_ANSWERS = os.path.join("rq_gt_pair", "real_syl_natural", "g1c_syl_natural_answers.json")
+NATURAL_KEYS = os.path.join("rq_gt_pair", "real_syl_natural_keys", "g1c_real_syl_natural_keys.json")
+NATURAL_BAR = 0.8            # batch-2 bar; SHIFT_REGISTER_PRIMARY threshold
+NATURAL_FLOOR = 0.55         # batch-2 @385 rate; TASK_CUT_BOTTLENECK below
+MIN_NATURAL_N = 20
 GOVERNING_DR = "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md"
 BAR = 0.8
 DIRECTIONAL_BAND = (0.6, BAR)
@@ -226,15 +262,213 @@ def score_expand(args):
     return 0 if out["execution_validity"]["PASS"] else 2
 
 
+def compute_natural_matrix(n_natural, r_nat):
+    """Pre-registered interpretation matrix for the natural-register control
+    (pinned in rq_g1c_real_syl_natural_ready_out.json BEFORE any scoring;
+    see module doc -- mirrored verbatim)."""
+    if n_natural < MIN_NATURAL_N:
+        return "NO_VERDICT_INSUFFICIENT_N", {
+            "rule": (f"requires n >= {MIN_NATURAL_N} in the natural group; "
+                     f"rates still reported"),
+            "natural_n": n_natural,
+        }
+    if r_nat >= NATURAL_BAR:
+        return "SHIFT_REGISTER_PRIMARY", {
+            "rule": ("natural >= 0.8 (n=20): the stimulus pipeline is valid "
+                     "at natural register; the @385/@120 deficiencies are "
+                     "attributable to pitch-shift artifacts and/or register; "
+                     "the row-3 'chain' diagnosis closes with stimulus-side "
+                     "shift as the dominant factor; @120 interpretation "
+                     "remains bounded by the measured register effect "
+                     "(delta = 0.25)"),
+        }
+    if r_nat < NATURAL_FLOOR:
+        return "TASK_CUT_BOTTLENECK", {
+            "rule": ("natural < 0.55 (below the batch-2 @385 rate): even "
+                     "unshifted natural sung syllables fail the 5-AFC task "
+                     "-> the task/cut design (sung phonation, cut quality, "
+                     "no carrier context) is the bottleneck; the entire "
+                     "syllable-5-AFC instrument needs redesign (e.g., "
+                     "same-different/ABX) before any register claims; "
+                     "batch-2 rates are then floors of the INSTRUMENT, not "
+                     "of the register"),
+        }
+    return "PARTIAL", {
+        "rule": ("0.55 <= natural < 0.8: both shift and task/cut "
+                 "contribute; report the split honestly"),
+    }
+
+
+def score_natural(args):
+    with open(args.answers, encoding="utf-8") as f:
+        ans = json.load(f)
+    with open(args.keys, encoding="utf-8") as f:
+        keys = json.load(f)
+
+    listener = ans.get("listener")
+    ts = ans.get("ts")
+    answers = ans.get("answers", [])
+    trials = keys.get("trials", [])
+
+    provenance = {
+        "listener": listener or None,
+        "ts": ts or None,
+        "human_provenance": "ATTESTED" if (listener and ts) else "UNATTESTED",
+        "keys_separated_from_sheet": bool(keys.get("keys_separated_from_sheet")),
+        "citation_rule": "must not be cited as human perceptual evidence unless listener+ts present and keys separated",
+        "governing_dr": GOVERNING_DR,
+        "claim_bound": ("single_listener_directional (DR §5); row-3 "
+                        "diagnosis control for the batch-2 verdict "
+                        "CHAIN_ISSUE_REGISTER_INDEPENDENT; the SAME 20 "
+                        "manifest-v2 cuts at natural register, no shift"),
+    }
+    if provenance["human_provenance"] != "ATTESTED":
+        print("WARNING: UNATTESTED answers (listener/ts missing) -- must not "
+              "be cited as human perceptual evidence")
+
+    rows = []
+    for i, t in enumerate(trials):
+        given = answers[i].get("answer") if i < len(answers) else None
+        rows.append({
+            "trial_id": t["trial_id"],
+            "group": t["stimulus_kind"],
+            "phoneme": t["phoneme"],
+            "expected": t["answer_key"],
+            "given": given,
+            "correct": given == t["answer_key"],
+        })
+    options = trials[0]["options"] if trials else []
+    chance = round(1.0 / len(options), 3) if options else None
+
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["group"], []).append(r)
+    summary = {}
+    for g, rs in sorted(groups.items()):
+        n = len(rs)
+        c = sum(r["correct"] for r in rs)
+        given_counter = {}
+        for r in rs:
+            given_counter[r["given"]] = given_counter.get(r["given"], 0) + 1
+        per_vowel = {}
+        for r in rs:
+            per_vowel.setdefault(r["expected"], []).append(
+                {"given": r["given"], "correct": r["correct"]})
+        # modal-response check (e-attraction signature, same instrument as
+        # batches 1-2): modal given answer + its share; flagged when 'e' is
+        # modal
+        modal = max(given_counter.items(), key=lambda kv: kv[1]) \
+            if given_counter else (None, 0)
+        summary[g] = {
+            "n": n,
+            "correct": c,
+            "rate": round(c / n, 3) if n else None,
+            "chance": chance,
+            "given_distribution": given_counter,
+            "e_attraction_signature": {
+                "modal_given": modal[0],
+                "modal_share": round(modal[1] / n, 3) if n else None,
+                "e_is_modal": modal[0] == "e",
+            },
+            "per_vowel": per_vowel,
+            "per_vowel_recovery": {
+                v: {
+                    "n": len(vs),
+                    "correct": sum(x["correct"] for x in vs),
+                    "rate": (round(sum(x["correct"] for x in vs) / len(vs), 3)
+                             if vs else None),
+                } for v, vs in sorted(per_vowel.items())
+            },
+            "per_trial": rs,
+        }
+
+    answered = sum(1 for r in rows if r["given"] in options)
+    n_natural = len(groups.get("real_cut_natural", []))
+    r_nat = summary.get("real_cut_natural", {}).get("rate")
+    verdict, basis = compute_natural_matrix(
+        n_natural, r_nat if r_nat is not None else 0.0)
+
+    out = {
+        "gate": ("real CV-syllable natural-register control — row-3 "
+                 "diagnosis control for the batch-2 verdict "
+                 "CHAIN_ISSUE_REGISTER_INDEPENDENT (the SAME 20 cuts, NO "
+                 "pitch shift)"),
+        "status": "SCORED" if answered == len(rows) else "INCOMPLETE",
+        "execution_validity": {
+            "answered": answered,
+            "total": len(rows),
+            "PASS": answered == len(rows),
+        },
+        "provenance": provenance,
+        "summary": summary,
+        "pre_registered_matrix": {
+            "governing_dr": GOVERNING_DR,
+            "registered_in": ("rq_g1c_real_syl_natural_ready_out.json + "
+                              "rq_gt_pair/real_syl_natural_keys/"
+                              "g1c_real_syl_natural_keys.json (pinned "
+                              "BEFORE any scoring); mirrored verbatim in "
+                              "this scorer"),
+            "reading_group": "real_cut_natural (20 manifest-v2 cuts, "
+                             "natural register, no shift)",
+            "natural_n": n_natural,
+            "natural_rate": r_nat,
+            "bar": NATURAL_BAR,
+            "batch2_floor": NATURAL_FLOOR,
+            "batch2_reference_rates": {"120": 0.3, "385": 0.55,
+                                       "register_effect_delta": 0.25},
+            "chance": chance,
+            "verdict": verdict,
+            "basis": basis,
+            "note": ("chance = 0.2 (5-AFC); all rates directional n=20 "
+                     "single listener (DR §5 claim bound)"),
+        },
+        "computed_observations": [
+            "per-vowel recovery reported for the natural group (e/o watch "
+            "item, DR §3)",
+            "e-attraction signature checked (modal response 'e' flagged, "
+            "per the registered REGISTER_LEVEL_E_ATTRACTION watch item); "
+            "batch-1 modal was 'e', batch-2 render modal was 'u' — modal "
+            "letter moved between sessions, response-bias re-check is a "
+            "registered batch-2 follow-up",
+            "the SAME manifest-v2 cuts as batch 2 (sha16 in keys provenance) "
+            "— any rate difference vs the batch-2 @385 column is "
+            "attributable to register/shift, not to the cut set",
+        ],
+        "verdict_note": ("verdict computed by this scorer; any citation "
+                         "additionally requires ATTESTED provenance and "
+                         "execution validity PASS"),
+    }
+
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"wrote {args.out}")
+    for g, s in summary.items():
+        print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) "
+              f"given={s['given_distribution']}")
+    print("natural rate:", r_nat, "n:", n_natural,
+          "(batch-2 reference @385 = 0.55, @120 = 0.30)")
+    print("CONTROL MATRIX VERDICT:", verdict)
+    print("human_provenance:", provenance["human_provenance"])
+    return 0 if out["execution_validity"]["PASS"] else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--package", choices=["batch1", "expand"], default="batch1",
+    ap.add_argument("--package", choices=["batch1", "expand", "natural"],
+                    default="batch1",
                     help="batch1 = 10-trial @120 floor package (default, "
-                         "unchanged); expand = 50-trial matrix-firing package")
+                         "unchanged); expand = 50-trial matrix-firing "
+                         "package; natural = 20-trial natural-register "
+                         "row-3 diagnosis control (pre-registered matrix)")
     ap.add_argument("--answers", default=None)
     ap.add_argument("--keys", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.package == "natural":
+        args.answers = args.answers or NATURAL_ANSWERS
+        args.keys = args.keys or NATURAL_KEYS
+        args.out = args.out or "g1c_real_syl_natural_score_out.json"
+        return score_natural(args)
     if args.package == "expand":
         args.answers = args.answers or EXPAND_ANSWERS
         args.keys = args.keys or EXPAND_KEYS
