@@ -1,0 +1,443 @@
+{
+ "instrument": "librosa.lpc Burg 16kHz, pre-emphasis 0.97, 40ms nucleus frame",
+ "polyu_reference": {
+  "aa": [
+   341,
+   850
+  ],
+  "e": [
+   299,
+   647
+  ],
+  "i": [
+   228,
+   550
+  ],
+  "o": [
+   385,
+   545
+  ],
+  "u": [
+   300,
+   577
+  ],
+  "oe": [
+   395,
+   667
+  ],
+  "yu": [
+   249,
+   557
+  ],
+  "m": [
+   249,
+   894
+  ],
+  "ng": [
+   261,
+   499
+  ]
+ },
+ "trials": [
+  {
+   "id": "lab_02",
+   "group": "dss_abx_385",
+   "labeled": "o",
+   "F1": 386,
+   "F2": 772,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_03",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 429,
+   "F2": 890,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_05",
+   "group": "nat_abx",
+   "labeled": "e",
+   "F1": 384,
+   "F2": 773,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_06",
+   "group": "dss_abx_120",
+   "labeled": "e",
+   "F1": 220,
+   "F2": 590,
+   "nearest_polyu": "i"
+  },
+  {
+   "id": "lab_07",
+   "group": "dss_abx_120",
+   "labeled": "o",
+   "F1": 607,
+   "F2": 1334,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_08",
+   "group": "dss_abx_natf0",
+   "labeled": "a",
+   "F1": 411,
+   "F2": 832,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_09",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 260,
+   "F2": 557,
+   "nearest_polyu": "yu"
+  },
+  {
+   "id": "lab_10",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 419,
+   "F2": 839,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_11",
+   "group": "nat_abx",
+   "labeled": "o",
+   "F1": 270,
+   "F2": 704,
+   "nearest_polyu": "e"
+  },
+  {
+   "id": "lab_12",
+   "group": "nat_abx",
+   "labeled": "a",
+   "F1": 304,
+   "F2": 355,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_13",
+   "group": "dss_abx_385",
+   "labeled": "a",
+   "F1": 389,
+   "F2": 769,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_14",
+   "group": "nat_abx",
+   "labeled": "i",
+   "F1": 408,
+   "F2": 835,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_16",
+   "group": "dss_abx_120",
+   "labeled": "e",
+   "F1": 220,
+   "F2": 590,
+   "nearest_polyu": "i"
+  },
+  {
+   "id": "lab_17",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 277,
+   "F2": 523,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_18",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 429,
+   "F2": 891,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_19",
+   "group": "dss_abx_385",
+   "labeled": "a",
+   "F1": 389,
+   "F2": 769,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_20",
+   "group": "degraded_abx",
+   "labeled": "a",
+   "F1": 417,
+   "F2": 829,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_21",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 389,
+   "F2": 766,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_22",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 387,
+   "F2": 770,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_23",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 429,
+   "F2": 890,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_24",
+   "group": "dss_abx_natf0",
+   "labeled": "e",
+   "F1": 417,
+   "F2": 830,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_25",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 372,
+   "F2": 601,
+   "nearest_polyu": "o"
+  },
+  {
+   "id": "lab_26",
+   "group": "nat_abx",
+   "labeled": "o",
+   "F1": 206,
+   "F2": 239,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_27",
+   "group": "nat_abx",
+   "labeled": "a",
+   "F1": 427,
+   "F2": 846,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_28",
+   "group": "dss_abx_120",
+   "labeled": "a",
+   "F1": 652,
+   "F2": 1470,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_30",
+   "group": "degraded_abx",
+   "labeled": "e",
+   "F1": 283,
+   "F2": 532,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_32",
+   "group": "degraded_abx",
+   "labeled": "o",
+   "F1": 372,
+   "F2": 601,
+   "nearest_polyu": "o"
+  },
+  {
+   "id": "lab_33",
+   "group": "dss_abx_120",
+   "labeled": "a",
+   "F1": 652,
+   "F2": 1470,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_34",
+   "group": "dss_abx_natf0",
+   "labeled": "o",
+   "F1": 287,
+   "F2": 525,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_35",
+   "group": "dss_abx_natf0",
+   "labeled": "i",
+   "F1": 276,
+   "F2": 524,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_36",
+   "group": "nat_abx",
+   "labeled": "e",
+   "F1": 223,
+   "F2": 504,
+   "nearest_polyu": "i"
+  },
+  {
+   "id": "lab_37",
+   "group": "dss_abx_385",
+   "labeled": "i",
+   "F1": 386,
+   "F2": 774,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_38",
+   "group": "degraded_abx",
+   "labeled": "a",
+   "F1": 417,
+   "F2": 829,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_39",
+   "group": "dss_abx_natf0",
+   "labeled": "e",
+   "F1": 275,
+   "F2": 533,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_40",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 412,
+   "F2": 551,
+   "nearest_polyu": "o"
+  },
+  {
+   "id": "lab_41",
+   "group": "degraded_abx",
+   "labeled": "e",
+   "F1": 417,
+   "F2": 830,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_42",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 275,
+   "F2": 529,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_44",
+   "group": "dss_abx_385",
+   "labeled": "e",
+   "F1": 388,
+   "F2": 771,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_45",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 386,
+   "F2": 769,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_46",
+   "group": "degraded_abx",
+   "labeled": "o",
+   "F1": 277,
+   "F2": 523,
+   "nearest_polyu": "ng"
+  },
+  {
+   "id": "lab_47",
+   "group": "dss_abx_natf0",
+   "labeled": "a",
+   "F1": 411,
+   "F2": 832,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_48",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 419,
+   "F2": 834,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_49",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 389,
+   "F2": 766,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_50",
+   "group": "dss_abx_385",
+   "labeled": "o",
+   "F1": 386,
+   "F2": 772,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_51",
+   "group": "dss_abx_385",
+   "labeled": "e",
+   "F1": 385,
+   "F2": 772,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_52",
+   "group": "dss_abx_120",
+   "labeled": "i",
+   "F1": 462,
+   "F2": 929,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_53",
+   "group": "dss_abx_natf0",
+   "labeled": "o",
+   "F1": 320,
+   "F2": 618,
+   "nearest_polyu": "e"
+  },
+  {
+   "id": "lab_54",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 388,
+   "F2": 766,
+   "nearest_polyu": "oe"
+  },
+  {
+   "id": "lab_55",
+   "group": "dss_abx_120",
+   "labeled": "o",
+   "F1": 607,
+   "F2": 1334,
+   "nearest_polyu": "aa"
+  },
+  {
+   "id": "lab_56",
+   "group": "degraded_abx",
+   "labeled": "i",
+   "F1": 283,
+   "F2": 532,
+   "nearest_polyu": "ng"
+  }
+ ]
+}

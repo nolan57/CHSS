@@ -1,0 +1,456 @@
+{
+ "pipeline": "polyu_calibrate_vowels.measure_nucleus SR=16000 order16 nucleus-mid50 (reproduces registered polyu values exactly)",
+ "polyu_reference": {
+  "aa": [
+   1037,
+   1469,
+   2916
+  ],
+  "e": [
+   642,
+   1874,
+   2983
+  ],
+  "i": [
+   259,
+   2670,
+   3119
+  ],
+  "o": [
+   598,
+   936,
+   2979
+  ],
+  "u": [
+   313,
+   872,
+   2821
+  ],
+  "oe": [
+   656,
+   1593,
+   2672
+  ],
+  "yu": [
+   272,
+   2087,
+   2562
+  ],
+  "m": [
+   241,
+   1447,
+   3104
+  ],
+  "ng": [
+   527,
+   1948,
+   3207
+  ]
+ },
+ "trials": [
+  {
+   "trial": "lab_02",
+   "group": "dss_abx_385",
+   "labeled": "o",
+   "F1": 463,
+   "F2": 1026,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_03",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 230,
+   "F2": 897,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_05",
+   "group": "nat_abx",
+   "labeled": "e",
+   "F1": 598,
+   "F2": 1136,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_06",
+   "group": "dss_abx_120",
+   "labeled": "e",
+   "F1": 211,
+   "F2": 1096,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_07",
+   "group": "dss_abx_120",
+   "labeled": "o",
+   "F1": 222,
+   "F2": 889,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_08",
+   "group": "dss_abx_natf0",
+   "labeled": "a",
+   "F1": 511,
+   "F2": 1095,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_09",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 323,
+   "F2": 1022,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_10",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 417,
+   "F2": 1213,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_11",
+   "group": "nat_abx",
+   "labeled": "o",
+   "F1": 417,
+   "F2": 1184,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_12",
+   "group": "nat_abx",
+   "labeled": "a",
+   "F1": 317,
+   "F2": 1057,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_13",
+   "group": "dss_abx_385",
+   "labeled": "a",
+   "F1": 580,
+   "F2": 1126,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_14",
+   "group": "nat_abx",
+   "labeled": "i",
+   "F1": 558,
+   "F2": 2886,
+   "nearest_polyu": "i"
+  },
+  {
+   "trial": "lab_16",
+   "group": "dss_abx_120",
+   "labeled": "e",
+   "F1": 213,
+   "F2": 1179,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_17",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 510,
+   "F2": 1106,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_18",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 229,
+   "F2": 901,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_19",
+   "group": "dss_abx_385",
+   "labeled": "a",
+   "F1": 580,
+   "F2": 1126,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_20",
+   "group": "degraded_abx",
+   "labeled": "a",
+   "F1": 468,
+   "F2": 1129,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_21",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 390,
+   "F2": 1085,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_22",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 390,
+   "F2": 1086,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_23",
+   "group": "dss_abx_120",
+   "labeled": "u",
+   "F1": 230,
+   "F2": 897,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_24",
+   "group": "dss_abx_natf0",
+   "labeled": "e",
+   "F1": 439,
+   "F2": 1148,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_25",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 378,
+   "F2": 894,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_26",
+   "group": "nat_abx",
+   "labeled": "o",
+   "F1": 290,
+   "F2": 1280,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_27",
+   "group": "nat_abx",
+   "labeled": "a",
+   "F1": 823,
+   "F2": 1256,
+   "nearest_polyu": "aa"
+  },
+  {
+   "trial": "lab_28",
+   "group": "dss_abx_120",
+   "labeled": "a",
+   "F1": 225,
+   "F2": 1057,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_30",
+   "group": "degraded_abx",
+   "labeled": "e",
+   "F1": 520,
+   "F2": 3295,
+   "nearest_polyu": "i"
+  },
+  {
+   "trial": "lab_32",
+   "group": "degraded_abx",
+   "labeled": "o",
+   "F1": 378,
+   "F2": 894,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_33",
+   "group": "dss_abx_120",
+   "labeled": "a",
+   "F1": 225,
+   "F2": 1057,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_34",
+   "group": "dss_abx_natf0",
+   "labeled": "o",
+   "F1": 492,
+   "F2": 1057,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_35",
+   "group": "dss_abx_natf0",
+   "labeled": "i",
+   "F1": 507,
+   "F2": 1565,
+   "nearest_polyu": "oe"
+  },
+  {
+   "trial": "lab_36",
+   "group": "nat_abx",
+   "labeled": "e",
+   "F1": 352,
+   "F2": 1447,
+   "nearest_polyu": "m"
+  },
+  {
+   "trial": "lab_37",
+   "group": "dss_abx_385",
+   "labeled": "i",
+   "F1": 402,
+   "F2": 1320,
+   "nearest_polyu": "oe"
+  },
+  {
+   "trial": "lab_38",
+   "group": "degraded_abx",
+   "labeled": "a",
+   "F1": 468,
+   "F2": 1129,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_39",
+   "group": "dss_abx_natf0",
+   "labeled": "e",
+   "F1": 515,
+   "F2": 3330,
+   "nearest_polyu": "i"
+  },
+  {
+   "trial": "lab_40",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 384,
+   "F2": 873,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_41",
+   "group": "degraded_abx",
+   "labeled": "e",
+   "F1": 431,
+   "F2": 1242,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_42",
+   "group": "dss_abx_natf0",
+   "labeled": "u",
+   "F1": 453,
+   "F2": 1104,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_44",
+   "group": "dss_abx_385",
+   "labeled": "e",
+   "F1": 443,
+   "F2": 1189,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_45",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 483,
+   "F2": 1127,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_46",
+   "group": "degraded_abx",
+   "labeled": "o",
+   "F1": 510,
+   "F2": 1106,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_47",
+   "group": "dss_abx_natf0",
+   "labeled": "a",
+   "F1": 511,
+   "F2": 1095,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_48",
+   "group": "degraded_abx",
+   "labeled": "u",
+   "F1": 427,
+   "F2": 1206,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_49",
+   "group": "dss_abx_385",
+   "labeled": "u",
+   "F1": 390,
+   "F2": 1085,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_50",
+   "group": "dss_abx_385",
+   "labeled": "o",
+   "F1": 463,
+   "F2": 1026,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_51",
+   "group": "dss_abx_385",
+   "labeled": "e",
+   "F1": 443,
+   "F2": 1169,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_52",
+   "group": "dss_abx_120",
+   "labeled": "i",
+   "F1": 249,
+   "F2": 3494,
+   "nearest_polyu": "i"
+  },
+  {
+   "trial": "lab_53",
+   "group": "dss_abx_natf0",
+   "labeled": "o",
+   "F1": 487,
+   "F2": 693,
+   "nearest_polyu": "o"
+  },
+  {
+   "trial": "lab_54",
+   "group": "nat_abx",
+   "labeled": "u",
+   "F1": 542,
+   "F2": 1519,
+   "nearest_polyu": "oe"
+  },
+  {
+   "trial": "lab_55",
+   "group": "dss_abx_120",
+   "labeled": "o",
+   "F1": 222,
+   "F2": 889,
+   "nearest_polyu": "u"
+  },
+  {
+   "trial": "lab_56",
+   "group": "degraded_abx",
+   "labeled": "i",
+   "F1": 520,
+   "F2": 3295,
+   "nearest_polyu": "i"
+  }
+ ],
+ "natural_X_mismatch": "7/10",
+ "dss_X_mismatch": "25/40",
+ "reading": "instrument misclassifies natural and DSS at comparable rates -> the Cantonese-referenced nearest-neighbor audit cannot separate key errors from perceptual shift; dialect mismatch + low-F0 LPC harmonic bias dominate",
+ "verdict": "INCONCLUSIVE for the key-integrity question at this reference; structured per-pair H decomposition (relative, no external vowel space) remains the decisive instrument"
+}
