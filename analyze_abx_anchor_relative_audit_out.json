@@ -1,0 +1,19 @@
+{
+ "gate": "Anchor-relative spectral classification audit of ABX X stimuli (ad-hoc instrument)",
+ "instrument": "40-band LTS (200-3000 Hz) cosine distance to per-trial anchors",
+ "validation": {
+  "natural_X_validity": "9/10"
+ },
+ "result": {
+  "dss_x_agreement_with_key": "12/30 (chance)",
+  "listener_misses": "17/56",
+  "classifier_listener_overlap": "partial (9 shared; classifier also flags 8 listener-correct trials)"
+ },
+ "interpretation": [
+  "construction provenance verified 30/30 (label->render->carrier); no key mislabeling at build level",
+  "H/geometry chain verified (C1 d_id 0.006, C5, EP-11)",
+  "both human (timbre-strategy) and crude spectral metric fail to attribute DSS X at key rates, with PARTIALLY DISJOINT error sets -> no single simple dimension explains both",
+  "leading hypothesis: DSS render spectra sit BETWEEN the natural anchors (peaks exact, BW/tilt/valley shape between) -> single-anchor attribution degenerate for human and metric alike; degraded==canonical (both in the same between-space) supports this"
+ ],
+ "verdict": "INCONCLUSIVE_AT_THIS_INSTRUMENT_GRADE — decisive study requires structured per-dimension H decomposition (option a)"
+}

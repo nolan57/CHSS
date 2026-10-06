@@ -1,0 +1,538 @@
+{
+ "gate": "LPC output audit — does each X stimulus acoustically match its labeled vowel?",
+ "instrument": "Burg LPC (16 kHz, pre-emphasis, order ~2*sr/1000), highest-energy 40 ms nucleus frame",
+ "instrument_validity": {
+  "natural_anchor_self_classification": "3/20 = 0.15",
+  "valid": false
+ },
+ "per_group_x_classification": {
+  "dss_abx_385": {
+   "n": 10,
+   "as_labeled": 5
+  },
+  "dss_abx_120": {
+   "n": 10,
+   "as_labeled": 5
+  },
+  "nat_abx": {
+   "n": 10,
+   "as_labeled": 6
+  },
+  "dss_abx_natf0": {
+   "n": 10,
+   "as_labeled": 3
+  },
+  "degraded_abx": {
+   "n": 10,
+   "as_labeled": 3
+  }
+ },
+ "x_mismatches": [
+  {
+   "trial": "lab_03",
+   "group": "dss_abx_120",
+   "role": "x",
+   "file": "stim_31.wav",
+   "labeled": "u",
+   "pair": "P3",
+   "pitch": "120",
+   "formants": [
+    3189.2,
+    3189.2,
+    3873.3
+   ],
+   "d_v": 22.67,
+   "d_w": 22.15,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_05",
+   "group": "nat_abx",
+   "role": "x",
+   "file": "stim_08.wav",
+   "labeled": "e",
+   "pair": "P1",
+   "pitch": "385",
+   "formants": [
+    751.2,
+    751.2,
+    3606.1
+   ],
+   "d_v": 5.53,
+   "d_w": 5.41,
+   "closer": "w",
+   "source_kind": "natural"
+  },
+  {
+   "trial": "lab_06",
+   "group": "dss_abx_120",
+   "role": "x",
+   "file": "stim_22.wav",
+   "labeled": "e",
+   "pair": "P1",
+   "pitch": "120",
+   "formants": [
+    3415.9,
+    3415.9,
+    3991.0
+   ],
+   "d_v": 23.83,
+   "d_w": 23.65,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_08",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_17.wav",
+   "labeled": "a",
+   "pair": "P5",
+   "pitch": "natf0",
+   "formants": [
+    329.3,
+    329.3,
+    675.9
+   ],
+   "d_v": 10.36,
+   "d_w": 9.16,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_09",
+   "group": "nat_abx",
+   "role": "x",
+   "file": "stim_16.wav",
+   "labeled": "u",
+   "pair": "P5",
+   "pitch": "natf0",
+   "formants": [
+    3012.7,
+    3012.7,
+    3777.5
+   ],
+   "d_v": 20.96,
+   "d_w": 19.76,
+   "closer": "w",
+   "source_kind": "natural"
+  },
+  {
+   "trial": "lab_10",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_41.wav",
+   "labeled": "u",
+   "pair": "P5",
+   "pitch": "natf0",
+   "formants": [
+    3158.5,
+    3158.5,
+    3856.9
+   ],
+   "d_v": 22.37,
+   "d_w": 21.17,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_17",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_48.wav",
+   "labeled": "u",
+   "pair": "P3",
+   "pitch": "natf0",
+   "formants": [
+    3042.3,
+    3042.3,
+    3854.6
+   ],
+   "d_v": 21.4,
+   "d_w": 20.88,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_18",
+   "group": "dss_abx_120",
+   "role": "x",
+   "file": "stim_43.wav",
+   "labeled": "u",
+   "pair": "P5",
+   "pitch": "120",
+   "formants": [
+    3189.2,
+    3189.2,
+    3873.3
+   ],
+   "d_v": 22.67,
+   "d_w": 21.47,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_20",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_44.wav",
+   "labeled": "a",
+   "pair": "P5",
+   "pitch": "natf0",
+   "formants": [
+    448.4,
+    448.4,
+    758.3
+   ],
+   "d_v": 9.16,
+   "d_w": 7.96,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_21",
+   "group": "dss_abx_385",
+   "role": "x",
+   "file": "stim_39.wav",
+   "labeled": "u",
+   "pair": "P4",
+   "pitch": "385",
+   "formants": [
+    3385.4,
+    3385.4,
+    3975.4
+   ],
+   "d_v": 24.56,
+   "d_w": 24.04,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_22",
+   "group": "dss_abx_385",
+   "role": "x",
+   "file": "stim_42.wav",
+   "labeled": "u",
+   "pair": "P5",
+   "pitch": "385",
+   "formants": [
+    3320.9,
+    3320.9,
+    3942.3
+   ],
+   "d_v": 23.94,
+   "d_w": 22.74,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_23",
+   "group": "dss_abx_120",
+   "role": "x",
+   "file": "stim_40.wav",
+   "labeled": "u",
+   "pair": "P4",
+   "pitch": "120",
+   "formants": [
+    3189.2,
+    3189.2,
+    3873.3
+   ],
+   "d_v": 22.67,
+   "d_w": 22.15,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_24",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_20.wav",
+   "labeled": "e",
+   "pair": "P1",
+   "pitch": "natf0",
+   "formants": [
+    3561.3,
+    3561.3,
+    4041.7
+   ],
+   "d_v": 25.17,
+   "d_w": 24.99,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_25",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_51.wav",
+   "labeled": "u",
+   "pair": "P4",
+   "pitch": "natf0",
+   "formants": [
+    3295.4,
+    3295.4,
+    3929.0
+   ],
+   "d_v": 23.69,
+   "d_w": 23.18,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_27",
+   "group": "nat_abx",
+   "role": "x",
+   "file": "stim_07.wav",
+   "labeled": "a",
+   "pair": "P1",
+   "pitch": "natf0",
+   "formants": [
+    216.3,
+    216.3,
+    1647.0
+   ],
+   "d_v": 8.87,
+   "d_w": 8.69,
+   "closer": "w",
+   "source_kind": "natural"
+  },
+  {
+   "trial": "lab_35",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_26.wav",
+   "labeled": "i",
+   "pair": "P2",
+   "pitch": "natf0",
+   "formants": [
+    3306.3,
+    3306.3,
+    3995.2
+   ],
+   "d_v": 22.94,
+   "d_w": 22.93,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_37",
+   "group": "dss_abx_385",
+   "role": "x",
+   "file": "stim_27.wav",
+   "labeled": "i",
+   "pair": "P2",
+   "pitch": "385",
+   "formants": [
+    3612.2,
+    3612.2,
+    3871.8
+   ],
+   "d_v": 25.18,
+   "d_w": 25.17,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_38",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_44.wav",
+   "labeled": "a",
+   "pair": "P1",
+   "pitch": "natf0",
+   "formants": [
+    448.4,
+    448.4,
+    758.3
+   ],
+   "d_v": 9.16,
+   "d_w": 8.98,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_40",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_38.wav",
+   "labeled": "u",
+   "pair": "P4",
+   "pitch": "natf0",
+   "formants": [
+    3087.0,
+    3087.0,
+    3818.4
+   ],
+   "d_v": 21.68,
+   "d_w": 21.16,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_41",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_45.wav",
+   "labeled": "e",
+   "pair": "P1",
+   "pitch": "natf0",
+   "formants": [
+    3574.1,
+    3574.1,
+    4048.4
+   ],
+   "d_v": 25.3,
+   "d_w": 25.11,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_42",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_29.wav",
+   "labeled": "u",
+   "pair": "P3",
+   "pitch": "natf0",
+   "formants": [
+    3261.2,
+    3261.2,
+    3911.2
+   ],
+   "d_v": 23.36,
+   "d_w": 22.85,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_44",
+   "group": "dss_abx_385",
+   "role": "x",
+   "file": "stim_24.wav",
+   "labeled": "e",
+   "pair": "P2",
+   "pitch": "385",
+   "formants": [
+    400.0,
+    400.0,
+    1601.0
+   ],
+   "d_v": 7.27,
+   "d_w": 7.26,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_45",
+   "group": "nat_abx",
+   "role": "x",
+   "file": "stim_11.wav",
+   "labeled": "u",
+   "pair": "P3",
+   "pitch": "385",
+   "formants": [
+    613.2,
+    613.2,
+    3688.5
+   ],
+   "d_v": 5.38,
+   "d_w": 5.0,
+   "closer": "w",
+   "source_kind": "natural"
+  },
+  {
+   "trial": "lab_47",
+   "group": "dss_abx_natf0",
+   "role": "x",
+   "file": "stim_17.wav",
+   "labeled": "a",
+   "pair": "P1",
+   "pitch": "natf0",
+   "formants": [
+    329.3,
+    329.3,
+    675.9
+   ],
+   "d_v": 10.36,
+   "d_w": 10.17,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_48",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_52.wav",
+   "labeled": "u",
+   "pair": "P5",
+   "pitch": "natf0",
+   "formants": [
+    3450.6,
+    3450.6,
+    4008.6
+   ],
+   "d_v": 25.19,
+   "d_w": 23.99,
+   "closer": "w",
+   "source_kind": "degraded"
+  },
+  {
+   "trial": "lab_49",
+   "group": "dss_abx_385",
+   "role": "x",
+   "file": "stim_30.wav",
+   "labeled": "u",
+   "pair": "P3",
+   "pitch": "385",
+   "formants": [
+    3385.4,
+    3385.4,
+    3975.4
+   ],
+   "d_v": 24.56,
+   "d_w": 24.04,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_52",
+   "group": "dss_abx_120",
+   "role": "x",
+   "file": "stim_28.wav",
+   "labeled": "i",
+   "pair": "P2",
+   "pitch": "120",
+   "formants": [
+    3427.9,
+    3427.9,
+    3997.1
+   ],
+   "d_v": 23.96,
+   "d_w": 23.95,
+   "closer": "w",
+   "source_kind": "dss"
+  },
+  {
+   "trial": "lab_56",
+   "group": "degraded_abx",
+   "role": "x",
+   "file": "stim_47.wav",
+   "labeled": "i",
+   "pair": "P2",
+   "pitch": "natf0",
+   "formants": [
+    3086.2,
+    3086.2,
+    3878.7
+   ],
+   "d_v": 20.81,
+   "d_w": 20.81,
+   "closer": "w",
+   "source_kind": "degraded"
+  }
+ ],
+ "verdict": "NO_VERDICT_INSTRUMENT_INVALID",
+ "computed_observations": []
+}
