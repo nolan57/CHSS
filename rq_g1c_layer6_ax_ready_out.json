@@ -1,8 +1,8 @@
 {
  "gate": "LAYER-6 AX joint-unit ACCEPTANCE package readiness (Ruling A; DR docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md; NOT scored here)",
  "status": "READY_FOR_HUMAN_LISTENING",
- "date": "2026-10-05T16:58:40Z",
- "head": "0c50690",
+ "date": "2026-10-06T02:07:15Z",
+ "head": "c09096d",
  "layer6_redefinition": {
   "name": "Layer 6 — Human Linguistic Identity",
   "primary_acceptance_assay": "AX Joint-Unit (same-different), syllable/字 level",
@@ -35,7 +35,7 @@
   ]
  },
  "n_trials": 96,
- "n_unique_stims": 70,
+ "n_unique_stims": 80,
  "groups": {
   "same_real_385": 10,
   "diff_real_385": 10,
@@ -48,11 +48,17 @@
   "degraded_diff": 10,
   "catch": 6
  },
+ "amendment_2": {
+  "title": "Duration-matched DSS stimuli (2026-10-06, principal listener defect report)",
+  "dr_section": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 2",
+  "change": "ALL 50 DSS-origin X stimuli re-rendered with vow_ms extended so total duration matches the paired A reference within max(10% of dur_A, 30 ms); clo/rel/vot fixed 55/40/20 ms, vow clamped >= 80 ms; dss_same_385/120 are now per-cut (10 each); F0 conditions unchanged; degraded keeps 50% interpolation at the new durations; renderer FROZEN",
+  "archived_pilot": "listener 001 pilot session (head c09096d, answers file already committed) stands as PILOT_UNDER_DEFECTIVE_STIMULI — NOT deleted; re-pilot uses a fresh seed so the answers file cannot collide"
+ },
  "sheet": "rq_gt_pair/layer6_ax/g1c_layer6_ax.html",
  "keys": "rq_gt_pair/layer6_ax_keys/g1c_layer6_ax_keys.json",
  "keys_separated_from_sheet": true,
  "export_filename": "g1c_layer6_ax_answers.json",
- "seed": 20261015,
+ "seed": 20261006,
  "seed_rule": "fresh seed per listener session (--seed); the shipped package carries the default seed",
  "listener_rule": "listener-id REQUIRED at export; listener 001 (principal) may run first, tagged PILOT_SINGLE_LISTENER, directional; formal verdict requires N >= 5 or a registered reduction decision; no answer-sheet reuse",
  "split_session": {
@@ -179,12 +185,85 @@
  "degraded_between_check": "5/5 vowels with degraded solver F1 AND F2 between the canonical/foil endpoints (+/-10% of endpoint span)",
  "verification": {
   "audio_files_exist_and_serve": true,
-  "n_wavs_on_disk": 70,
+  "n_wavs_on_disk": 80,
   "f0_residual_rule": "|pyin_post/target - 1| <= 0.08 for ALL DSS renders + shifted stims",
-  "f0_ok_fraction": "60/60",
+  "f0_ok_fraction": "70/70",
   "f0_ratio_min": 0.9782,
   "f0_ratio_max": 1.0068,
   "natural_no_shift_ok": "10/10",
+  "duration_matching_amendment2": {
+   "dss_same_natf0": {
+    "n": 10,
+    "dur_a_min_s": 0.303,
+    "dur_a_max_s": 0.71,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.71,
+    "abs_delta_ms_min": 0.0,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_A| <= max(10% of dur_A, 30 ms) (Amendment 2)",
+    "n_ok": 10,
+    "all_ok": true,
+    "vow_ms_min": 188.0,
+    "vow_ms_max": 595.0
+   },
+   "dss_same_385": {
+    "n": 10,
+    "dur_a_min_s": 0.303,
+    "dur_a_max_s": 0.71,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.71,
+    "abs_delta_ms_min": 0.0,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_A| <= max(10% of dur_A, 30 ms) (Amendment 2)",
+    "n_ok": 10,
+    "all_ok": true,
+    "vow_ms_min": 188.0,
+    "vow_ms_max": 595.0
+   },
+   "dss_same_120": {
+    "n": 10,
+    "dur_a_min_s": 0.303,
+    "dur_a_max_s": 0.71,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.71,
+    "abs_delta_ms_min": 0.0,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_A| <= max(10% of dur_A, 30 ms) (Amendment 2)",
+    "n_ok": 10,
+    "all_ok": true,
+    "vow_ms_min": 188.0,
+    "vow_ms_max": 595.0
+   },
+   "dss_foil_diff": {
+    "n": 10,
+    "dur_a_min_s": 0.303,
+    "dur_a_max_s": 0.71,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.71,
+    "abs_delta_ms_min": 0.0,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_A| <= max(10% of dur_A, 30 ms) (Amendment 2)",
+    "n_ok": 10,
+    "all_ok": true,
+    "vow_ms_min": 188.0,
+    "vow_ms_max": 595.0
+   },
+   "degraded_diff": {
+    "n": 10,
+    "dur_a_min_s": 0.303,
+    "dur_a_max_s": 0.71,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.71,
+    "abs_delta_ms_min": 0.0,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_A| <= max(10% of dur_A, 30 ms) (Amendment 2)",
+    "n_ok": 10,
+    "all_ok": true,
+    "vow_ms_min": 188.0,
+    "vow_ms_max": 595.0
+   }
+  },
+  "duration_matching_all_ok": true,
   "leak_check_ids_filenames": "0 leaks",
   "leak_check_whole_sheet": "0 leaks"
  },

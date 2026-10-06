@@ -55,9 +55,16 @@ rq_gt_pair/layer6_ax_keys/, SS12 listener+ts rule, split-session markers
 
 Writes:
   rq_gt_pair/layer6_ax/g1c_layer6_ax.html        (sheet; no keys)
-  rq_gt_pair/layer6_ax/stim_XX.wav               (70 neutral wavs)
+  rq_gt_pair/layer6_ax/stim_XX.wav               (80 neutral wavs)
   rq_gt_pair/layer6_ax_keys/g1c_layer6_ax_keys.json
   rq_g1c_layer6_ax_ready_out.json                (READY_FOR_HUMAN_LISTENING)
+
+Amendment 2 (2026-10-06): ALL 50 DSS-origin stimuli are duration-matched
+to their paired A reference (vow_ms extension, tolerance max(10% dur_A,
+30 ms)); dss_same_385/120 are per-cut (10 each); total stims 70 -> 80.
+The 2026-10-05 pilot session (head c09096d) is ARCHIVED as
+pilot-under-defective-stimuli; its answers file is history and is not
+deleted; the re-pilot uses a fresh seed (no answer-file collision).
 
 Prior packages are NOT touched.  Run:  python -X utf8 build_layer6_ax_gate.py
 """
@@ -97,8 +104,17 @@ NATURAL_F0_TOL = 0.08
 
 GOVERNING_DR = ("docs/design/"
                 "DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md")
-HEAD = "0c50690"
-SEED_DEFAULT = 20261015           # fresh per listener session (--seed)
+HEAD = "c09096d"
+SEED_DEFAULT = 20261006           # fresh per listener session (--seed);
+                                  # refreshed for Amendment 2 re-pilot
+# ---- Amendment 2 (2026-10-06): duration-matched DSS stimuli ----
+# Every DSS-origin X stimulus must match its paired A reference within
+# +/-10% of the A duration or +/-30 ms, whichever is larger.
+DUR_TOL_REL = 0.10
+DUR_TOL_ABS_MS = 30.0
+CV_CLO_MS, CV_REL_MS, CV_VOT_MS, CV_VOW_MS_BASE = 55.0, 40.0, 20.0, 150.0
+CV_FIXED_MS = CV_CLO_MS + CV_REL_MS + CV_VOT_MS   # 115 ms non-vowel
+CV_VOW_MS_MIN = 80.0                              # validity clamp
 
 # ---- FROZEN pre-registration values (DR PR-1..PR-11) ----
 FOIL_MAP = {"a": "e", "e": "i", "i": "e", "u": "o", "o": "u"}
@@ -182,15 +198,47 @@ def vowel_span_of(c, y):
     return y[max(0, int(v0c * SR)):int(v1c * SR)]
 
 
-def render_cv(a44_vowel, f0, onsets_b_spec):
-    """Existing word-example render path (FROZEN) at arbitrary F0."""
+def render_cv(a44_vowel, f0, onsets_b_spec, vow_ms=CV_VOW_MS_BASE):
+    """Existing word-example render path (FROZEN) at arbitrary F0.
+
+    Amendment 2: vow_ms is a parameter (default = original 150 ms
+    template); clo/rel/vot stay fixed at 55/40/20 ms.
+    """
     from render_audition_runtime import build_cv_trajectory, render_traj
     traj = build_cv_trajectory(onsets_b_spec, np.asarray(a44_vowel,
                                                          dtype=np.float64),
-                               f0=float(f0), clo_ms=55.0, rel_ms=40.0,
-                               vot_ms=20.0, vow_ms=150.0)
+                               f0=float(f0), clo_ms=CV_CLO_MS,
+                               rel_ms=CV_REL_MS, vot_ms=CV_VOT_MS,
+                               vow_ms=float(vow_ms))
     y, buf, _ = render_traj(traj, f0_regime=str(int(round(f0))))
     return y, buf
+
+
+def render_cv_dur_matched(a44_vowel, f0, onsets_b_spec, a_dur_s):
+    """Amendment 2: render with vow_ms extended so total duration matches
+    the paired A reference (clo/rel/vot fixed 55/40/20; vow clamped
+    >= 80 ms).  One corrective re-render using the measured duration."""
+    target_ms = a_dur_s * 1000.0
+    vow = max(CV_VOW_MS_MIN, target_ms - CV_FIXED_MS)
+    y, buf = render_cv(a44_vowel, f0, onsets_b_spec, vow_ms=vow)
+    for _ in range(2):
+        got_ms = y.size / SR * 1000.0
+        err_ms = target_ms - got_ms
+        tol_ms = max(DUR_TOL_ABS_MS, DUR_TOL_REL * target_ms)
+        if abs(err_ms) <= tol_ms:
+            break
+        vow = max(CV_VOW_MS_MIN, vow + err_ms)
+        y, buf = render_cv(a44_vowel, f0, onsets_b_spec, vow_ms=vow)
+    got_ms = y.size / SR * 1000.0
+    tol_ms = max(DUR_TOL_ABS_MS, DUR_TOL_REL * target_ms)
+    return y, buf, {
+        "vow_ms": round(vow, 1),
+        "a_ref_dur_s": round(a_dur_s, 4),
+        "dur_x_s": round(y.size / SR, 4),
+        "dur_delta_ms": round(got_ms - target_ms, 2),
+        "dur_tol_ms": round(tol_ms, 2),
+        "dur_ok": bool(abs(got_ms - target_ms) <= tol_ms),
+    }
 
 
 def main() -> int:
@@ -351,30 +399,40 @@ def main() -> int:
                 pyin_checked(k, yr, regn)
 
     # (c) DSS canonical renders (FROZEN path, PCF-1 carrier post Amendment 1)
+    #     Amendment 2: one render PER CUT at each register, duration-matched
+    #     to that cut's natural A reference (dss_same_385/120 are now
+    #     per-cut: 10 stims each, not 5 per vowel).
     for f0 in REGISTERS:
         for v in VOWELS:
-            y, buf = render_cv(a44_cer[v], f0, spec_b)
-            k = (f"dss{int(f0)}", v)
-            emit(k, y)
-            stims[k].update({
-                "kind": f"dss_canonical_{int(f0)}", "register": f0,
-                "vowel": v, "cut_id": None, "render_path":
-                "build_cv_trajectory + render_traj (word-example path, "
-                "production F0-regime aspiration map; nucleus = PCF-1 "
-                "carrier post Amendment 1)",
-                "buf_sha16": buf.sha16(),
-            })
-            pyin_checked(k, y, f0)
+            for c in [c for c in cuts if c["vowel"] == v
+                      and c["rank_within_vowel"] in (1, 2)]:
+                a_dur = stims[("nat", c["cut_id"])]["dur_s"]
+                y, buf, dm = render_cv_dur_matched(a44_cer[v], f0, spec_b,
+                                                   a_dur)
+                k = (f"dss{int(f0)}", c["cut_id"])
+                emit(k, y)
+                stims[k].update({
+                    "kind": f"dss_canonical_{int(f0)}", "register": f0,
+                    "vowel": v, "cut_id": c["cut_id"], "render_path":
+                    "build_cv_trajectory + render_traj (word-example path, "
+                    "production F0-regime aspiration map; nucleus = PCF-1 "
+                    "carrier post Amendment 1; Amendment 2 duration-matched "
+                    "to paired A cut via vow_ms extension)",
+                    "buf_sha16": buf.sha16(), **dm,
+                })
+                pyin_checked(k, y, f0)
 
     # (d/e/f) DSS renders at per-cut natural F0: canonical / foil / degraded
+    #         (Amendment 2: all duration-matched to the paired A cut)
     for v in VOWELS:
         for c in [c for c in cuts if c["vowel"] == v
                   and c["rank_within_vowel"] in (1, 2)]:
             f0 = stims[("nat", c["cut_id"])]["f0_pyin_hz"]
+            a_dur = stims[("nat", c["cut_id"])]["dur_s"]
             for kind, geom in (("dssnatf0", a44_cer[v]),
                                ("dssfoil", a44_cer[FOIL_MAP[v]]),
                                ("dssdeg", a44_deg[v])):
-                y, buf = render_cv(geom, f0, spec_b)
+                y, buf, dm = render_cv_dur_matched(geom, f0, spec_b, a_dur)
                 k = (kind, c["cut_id"])
                 emit(k, y)
                 stims[k].update({
@@ -385,14 +443,15 @@ def main() -> int:
                     "cut_id": c["cut_id"], "render_f0_hz": f0,
                     "render_path": "build_cv_trajectory + render_traj "
                                    "(word-example path; PCF-1 carrier post "
-                                   "Amendment 1"
+                                   "Amendment 1; Amendment 2 duration-matched"
+                                   " to paired A cut via vow_ms extension"
                                    + ("; 50% a19 interpolation toward "
                                       f"foil {FOIL_MAP[v]}"
                                       if kind == "dssdeg" else ")"),
-                    "buf_sha16": buf.sha16(),
+                    "buf_sha16": buf.sha16(), **dm,
                 })
                 pyin_checked(k, y, f0)
-    assert len(stims) == 70, f"expected 70 unique stims, got {len(stims)}"
+    assert len(stims) == 80, f"expected 80 unique stims, got {len(stims)}"
 
     def prov(s):
         return {k: s.get(k) for k in
@@ -401,7 +460,9 @@ def main() -> int:
                  "f0_pyin_hz", "f0_vs_manifest_ratio", "f0_natural_ok",
                  "f0_src_pyin_hz", "shift_n_semitones", "f0_target_hz",
                  "f0_post_pyin_hz", "f0_post_ratio", "f0_ok", "render_f0_hz",
-                 "render_path", "buf_sha16", "dur_s")}
+                 "render_path", "buf_sha16", "dur_s",
+                 "vow_ms", "a_ref_dur_s", "dur_x_s", "dur_delta_ms",
+                 "dur_tol_ms", "dur_ok")}
 
     # ---- assemble 96 trials (fixed cell order; shuffled after) ----
     trials = []
@@ -434,10 +495,10 @@ def main() -> int:
                     (f"sh{int(regn)}", cid), regn)
                 add(f"diff_real_{int(regn)}", "different", ("nat", cid),
                     (f"sh{int(regn)}", fc["cut_id"]), regn)
-            # B2 DSS canonical
+            # B2 DSS canonical (Amendment 2: per-cut, duration-matched)
             add("dss_same_natf0", "same", ("nat", cid), ("dssnatf0", cid))
-            add("dss_same_385", "same", ("nat", cid), ("dss385", v), 385.0)
-            add("dss_same_120", "same", ("nat", cid), ("dss120", v), 120.0)
+            add("dss_same_385", "same", ("nat", cid), ("dss385", cid), 385.0)
+            add("dss_same_120", "same", ("nat", cid), ("dss120", cid), 120.0)
             # B3 DSS foil different / B4 known degraded (at the cut's F0)
             add("dss_foil_diff", "different", ("nat", cid),
                 ("dssfoil", cid))
@@ -550,6 +611,18 @@ function exportJSON(){{
                 "catch_cuts": CATCH_CUTS,
                 "split_session": {"marker_at_trial": SPLIT_AT,
                                   "parts": [1, 2]},
+                "duration_matching_amendment2": {
+                    "rule": ("every DSS-origin X stimulus duration-matched "
+                             "to its paired A reference within max(10% of "
+                             "dur_A, 30 ms) via vow_ms extension "
+                             "(clo/rel/vot fixed 55/40/20 ms, vow >= 80 ms)"),
+                    "per_trial_fields": ["provenance_x.vow_ms",
+                                         "provenance_x.a_ref_dur_s",
+                                         "provenance_x.dur_x_s",
+                                         "provenance_x.dur_delta_ms",
+                                         "provenance_x.dur_tol_ms",
+                                         "provenance_x.dur_ok"],
+                },
             },
             "render_carrier": {
                 "pcf1_sha16": pcf1_sha,
@@ -611,12 +684,38 @@ function exportJSON(){{
                        and deg_evidence[v]["between_F2"])
                    for v in VOWELS}
 
+    # ---- Amendment 2 duration verification: per-group A vs X table ----
+    DSS_GROUPS = ["dss_same_natf0", "dss_same_385", "dss_same_120",
+                  "dss_foil_diff", "degraded_diff"]
+    dur_table = {}
+    for grp in DSS_GROUPS:
+        rows = [t for t in trials if t["group"] == grp]
+        px = [t["provenance_x"] for t in rows]
+        pa = [t["provenance_a"] for t in rows]
+        dur_table[grp] = {
+            "n": len(rows),
+            "dur_a_min_s": min(p["dur_s"] for p in pa),
+            "dur_a_max_s": max(p["dur_s"] for p in pa),
+            "dur_x_min_s": min(p["dur_x_s"] for p in px),
+            "dur_x_max_s": max(p["dur_x_s"] for p in px),
+            "abs_delta_ms_min": min(abs(p["dur_delta_ms"]) for p in px),
+            "abs_delta_ms_max": max(abs(p["dur_delta_ms"]) for p in px),
+            "tol_rule": ("|dur_X - dur_A| <= max(10% of dur_A, 30 ms) "
+                         "(Amendment 2)"),
+            "n_ok": sum(1 for p in px if p["dur_ok"]),
+            "all_ok": all(p["dur_ok"] for p in px),
+            "vow_ms_min": min(p["vow_ms"] for p in px),
+            "vow_ms_max": max(p["vow_ms"] for p in px),
+        }
+    dur_all_ok = all(dur_table[g]["all_ok"] for g in DSS_GROUPS)
+
     payload = {
         "gate": "LAYER-6 AX joint-unit ACCEPTANCE package readiness "
                 "(Ruling A; DR " + GOVERNING_DR + "; NOT scored here)",
         "status": "READY_FOR_HUMAN_LISTENING" if (
-            audio_ok and n_wavs == 70 and not id_leaks and not html_leaks
-            and all(f0_ok_all) and all(nat_ok) and all(deg_between.values()))
+            audio_ok and n_wavs == 80 and not id_leaks and not html_leaks
+            and all(f0_ok_all) and all(nat_ok) and all(deg_between.values())
+            and dur_all_ok)
             else "BLOCKED",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "head": HEAD,
@@ -660,6 +759,23 @@ function exportJSON(){{
         "n_trials": len(trials),
         "n_unique_stims": len(stims),
         "groups": cell_counts,
+        "amendment_2": {
+            "title": "Duration-matched DSS stimuli (2026-10-06, principal "
+                     "listener defect report)",
+            "dr_section": GOVERNING_DR + " Amendment 2",
+            "change": ("ALL 50 DSS-origin X stimuli re-rendered with vow_ms "
+                       "extended so total duration matches the paired A "
+                       "reference within max(10% of dur_A, 30 ms); "
+                       "clo/rel/vot fixed 55/40/20 ms, vow clamped >= 80 ms; "
+                       "dss_same_385/120 are now per-cut (10 each); F0 "
+                       "conditions unchanged; degraded keeps 50% "
+                       "interpolation at the new durations; renderer FROZEN"),
+            "archived_pilot": ("listener 001 pilot session (head c09096d, "
+                               "answers file already committed) stands as "
+                               "PILOT_UNDER_DEFECTIVE_STIMULI — NOT deleted; "
+                               "re-pilot uses a fresh seed so the answers "
+                               "file cannot collide"),
+        },
         "sheet": "rq_gt_pair/layer6_ax/g1c_layer6_ax.html",
         "keys": "rq_gt_pair/layer6_ax_keys/g1c_layer6_ax_keys.json",
         "keys_separated_from_sheet": True,
@@ -703,6 +819,8 @@ function exportJSON(){{
             "f0_ratio_min": min(ratios) if ratios else None,
             "f0_ratio_max": max(ratios) if ratios else None,
             "natural_no_shift_ok": f"{sum(nat_ok)}/{len(nat_ok)}",
+            "duration_matching_amendment2": dur_table,
+            "duration_matching_all_ok": dur_all_ok,
             "leak_check_ids_filenames": ("0 leaks" if not id_leaks
                                          else id_leaks),
             "leak_check_whole_sheet": ("0 leaks" if not html_leaks
@@ -727,6 +845,14 @@ function exportJSON(){{
           payload["verification"]["f0_ratio_max"])
     print("degraded between check:",
           payload["degraded_between_check"])
+    print("Amendment 2 duration matching:")
+    for g, d in dur_table.items():
+        print(f"  {g:16s} A {d['dur_a_min_s']:.3f}-{d['dur_a_max_s']:.3f}s "
+              f"X {d['dur_x_min_s']:.3f}-{d['dur_x_max_s']:.3f}s "
+              f"|d| {d['abs_delta_ms_min']:.1f}-{d['abs_delta_ms_max']:.1f}ms"
+              f" tol<= {d['tol_rule'].split('<= ')[-1][:5]}ms ok "
+              f"{d['n_ok']}/{d['n']} vow {d['vow_ms_min']}-"
+              f"{d['vow_ms_max']}ms")
     print("leak ids/files:", payload["verification"]
           ["leak_check_ids_filenames"])
     print("leak sheet:", payload["verification"]["leak_check_whole_sheet"])
