@@ -21,7 +21,9 @@ losses) are reported as not evaluable per DIR-1, never silently imputed.
 Natural-control and DSS-probe lines are descriptive only.
 """
 import json
+import math
 import os
+import sys
 import glob
 from datetime import datetime, timezone
 
@@ -31,9 +33,27 @@ KEYS = os.path.join(PKG, "l6_dvi01_keys")
 OUT = "score_l6_dvi01_out.json"
 DR = "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md"
 
+# Optional CLI overrides for re-scored package generations (v2 panel sheets):
+#   python -X utf8 score_l6_dvi01.py [pkg_dir] [keys_dir] [out_json]
+if len(sys.argv) > 1:
+    PKG = sys.argv[1]
+    KEYS = os.path.join(PKG, "l6_dvi01_keys")
+if len(sys.argv) > 2:
+    KEYS = sys.argv[2]
+if len(sys.argv) > 3:
+    OUT = sys.argv[3]
+
 CORE = {"s1_p1_e_to_a", "s3_p2_i_to_e", "s5_p3_o_to_u"}
 REVERSE = {"s2_p1_a_to_e", "s4_p2_e_to_i", "s6_p3_u_to_o"}
 DIMS = ["D1", "D3", "D2"]
+
+
+def catch_threshold(n_catches):
+    """Registered validity bar >= 5/6, scaled with the catch count
+    (v1: 6 catches -> 5; v2 panel sheets: 10 catches -> 9). Same ~83% bar."""
+    if n_catches <= 0:
+        return 99
+    return max(5, math.ceil(5 * n_catches / 6))
 
 
 def wilson(k, n, z=1.959964):
@@ -98,10 +118,12 @@ def main():
                     b_used += 1
         conv_s = f"{s_ok}/{s_n}"
         conv_i = f"{i_ok}/{i_n}"
-        # resolve convention (Amendment-5 rule 1)
-        if s_n > 0 and s_ok >= 5:
+        # resolve convention (Amendment-5 rule 1); validity bar scales with
+        # the catch count (5/6 -> v1:5, v2 panel sheets (10 catches): 9)
+        thr = catch_threshold(s_n)
+        if s_n > 0 and s_ok >= thr:
             convention = "S"
-        elif (i_n > 0 and i_ok >= 5 and b_used >= 1 and b_on_tgt_catch == 0):
+        elif (i_n > 0 and i_ok >= thr and b_used >= 1 and b_on_tgt_catch == 0):
             convention = "I"
         else:
             convention = None
@@ -170,6 +192,7 @@ def main():
             "convention": convention,
             "convention_S_catches": conv_s,
             "convention_I_catches": conv_i,
+            "catch_threshold": thr,
             "convention_I_detail": {
                 "foil_identity_catches": f"{i_foil_ok}/{i_foil_n}",
                 "target_identity_catches": f"{i_tgt_ok}/{i_tgt_n}",

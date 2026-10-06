@@ -1,6 +1,6 @@
 {
  "scorer": "L6-DVI-01 registered decision logic (DR section 7) with Amendment-5 dual-convention rule (DR section 15); scorer written AFTER package, rules registered BEFORE any listening (A5 dual-convention registered post-first-listening per DR section 15, admissibility fixed from catch-structure only)",
- "date": "2026-10-06T12:15:16.083410+00:00",
+ "date": "2026-10-06T12:24:57.727170+00:00",
  "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
  "package_commit": "92f989c",
  "supersedes_convention_S_scoring": "3f3681c (NO_VERDICT_SESSIONS_INVALID under the sheet-side convention; on record, not erased)",
@@ -13,6 +13,7 @@
    "convention": "I",
    "convention_S_catches": "2/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",
@@ -258,6 +259,7 @@
    "convention": "I",
    "convention_S_catches": "2/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",
@@ -490,6 +492,7 @@
    "convention": "I",
    "convention_S_catches": "3/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",
@@ -681,6 +684,7 @@
    "convention": "I",
    "convention_S_catches": "4/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",
@@ -919,6 +923,7 @@
    "convention": "I",
    "convention_S_catches": "3/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",
@@ -1164,6 +1169,7 @@
    "convention": "I",
    "convention_S_catches": "1/6",
    "convention_I_catches": "6/6",
+   "catch_threshold": 5,
    "convention_I_detail": {
     "foil_identity_catches": "3/3",
     "target_identity_catches": "3/3",

@@ -1,0 +1,224 @@
+{
+ "gate": "L6-DVI-01 v2 panel-sheet rebuild — DR Amendment 5 item 3 ONLY (option-order position decoy + catches 6->10); stimulus wavs byte-identical to the 92f989c package (sha16-verified per file, NO re-synthesis)",
+ "date": "2026-10-06T12:26:41.910432+00:00",
+ "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
+ "v2_seed_base": 20361006,
+ "validity_bar": ">= ceil(5/6 * n_catches); v1 = 5/6, v2 = 9/10",
+ "sessions": [
+  {
+   "session": "s1_p1_e_to_a",
+   "n_trials": 61,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 30,
+   "n_morph_stimuli": 15,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch dss_120.wav",
+    "sha mismatch dss_385.wav",
+    "sha mismatch dss_natf0.wav",
+    "sha mismatch stim_01.wav",
+    "sha mismatch stim_02.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 4,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 7,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 5,
+     "I": 7,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  },
+  {
+   "session": "s2_p1_a_to_e",
+   "n_trials": 58,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 29,
+   "n_morph_stimuli": 15,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch stim_01.wav",
+    "sha mismatch stim_02.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 3,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 4,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 5,
+     "I": 4,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  },
+  {
+   "session": "s3_p2_i_to_e",
+   "n_trials": 51,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 25,
+   "n_morph_stimuli": 12,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch dss_120.wav",
+    "sha mismatch dss_385.wav",
+    "sha mismatch dss_natf0.wav",
+    "sha mismatch stim_03.wav",
+    "sha mismatch stim_04.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 4,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 7,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 4,
+     "I": 6,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  },
+  {
+   "session": "s4_p2_e_to_i",
+   "n_trials": 58,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 29,
+   "n_morph_stimuli": 15,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch stim_03.wav",
+    "sha mismatch stim_04.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 3,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 4,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 1,
+     "I": 8,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  },
+  {
+   "session": "s5_p3_o_to_u",
+   "n_trials": 61,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 30,
+   "n_morph_stimuli": 15,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch dss_120.wav",
+    "sha mismatch dss_385.wav",
+    "sha mismatch dss_natf0.wav",
+    "sha mismatch stim_05.wav",
+    "sha mismatch stim_06.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 5,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 6,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 4,
+     "I": 5,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  },
+  {
+   "session": "s6_p3_u_to_o",
+   "n_trials": 58,
+   "n_catches": 10,
+   "n_foil_identity_catches": 5,
+   "opt_order_ab": 29,
+   "n_morph_stimuli": 15,
+   "byte_verified": false,
+   "byte_failures": [
+    "sha mismatch stim_05.wav",
+    "sha mismatch stim_06.wav"
+   ],
+   "sheet_leaks": [],
+   "synthetic_responder_selftest": {
+    "catch_threshold": 9,
+    "identity_perfect": {
+     "S": 6,
+     "I": 10,
+     "admissible": "I"
+    },
+    "always_value_a": {
+     "S": 7,
+     "I": 5,
+     "admissible": null
+    },
+    "always_first_position": {
+     "S": 5,
+     "I": 5,
+     "admissible": null
+    }
+   },
+   "selftest_pass": true,
+   "session_pass": false
+  }
+ ],
+ "all_sessions_pass": false,
+ "verdict": "GATE_FAIL"
+}

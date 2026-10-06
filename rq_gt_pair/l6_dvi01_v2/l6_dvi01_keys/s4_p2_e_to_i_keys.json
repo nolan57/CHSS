@@ -1,0 +1,2311 @@
+{
+ "session": "s4_p2_e_to_i",
+ "pair": "P2",
+ "direction": "e_to_i",
+ "core": false,
+ "seed": 20361009,
+ "package_version": "v2",
+ "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
+ "amendments_in_force": "Amendments 1-5 (A5 item-3 sheet fixes: option-order position decoy + catches 6->10; stimulus wavs byte-identical to 92f989c, sha16-verified; validity bar scaled to ceil(5/6*n_catches) = 9/10)",
+ "registered_at_head": "dc31420",
+ "v1_package": "92f989c (listener-001 pilot data stays with v1 keys)",
+ "stimulus_losses": [],
+ "anchor_target": {
+  "wav": "stim_03.wav",
+  "cut_id": "real_de",
+  "sha16": "1deb5fbaa20aaeb1",
+  "f0_hz": 263.24,
+  "vowel": "e"
+ },
+ "anchor_foil": {
+  "wav": "stim_04.wav",
+  "cut_id": "real_syl_v3_di_P2b",
+  "sha16": "852855de0f637db2",
+  "f0_hz": 403.63,
+  "vowel": "i"
+ },
+ "envelope_picks": {
+  "target": {
+   "F1": 585.9375,
+   "F2": 1292.96875,
+   "F3": 2863.28125,
+   "tilt": -5.20280089496801
+  },
+  "foil": {
+   "F1": 593.75,
+   "F2": 2027.34375,
+   "F3": 2789.0625,
+   "tilt": -2.4254674639111657
+  }
+ },
+ "morph_provenance": {
+  "x01.wav": {
+   "sha16": "dbfb4c4a3d8aa0b2",
+   "dim": "D1",
+   "lam": 0.0,
+   "rebuilt": false,
+   "gain_db_sha16": "ebddba40727b675d"
+  },
+  "x02.wav": {
+   "sha16": "82093de1b82ecd7c",
+   "dim": "D1",
+   "lam": 0.25,
+   "rebuilt": false,
+   "gain_db_sha16": "b76832755fee707b"
+  },
+  "x03.wav": {
+   "sha16": "9c74f248a90e1b4a",
+   "dim": "D1",
+   "lam": 0.5,
+   "rebuilt": false,
+   "gain_db_sha16": "dca163f5e3366692"
+  },
+  "x04.wav": {
+   "sha16": "286f0b13965fbc78",
+   "dim": "D1",
+   "lam": 0.75,
+   "rebuilt": false,
+   "gain_db_sha16": "490cce12b25f9f22"
+  },
+  "x05.wav": {
+   "sha16": "2f9c678f8cb97000",
+   "dim": "D1",
+   "lam": 1.0,
+   "rebuilt": true,
+   "gain_db_sha16": "2244f4a16a7ce408"
+  },
+  "x06.wav": {
+   "sha16": "dbfb4c4a3d8aa0b2",
+   "dim": "D3",
+   "lam": 0.0,
+   "rebuilt": false,
+   "gain_db_sha16": "1a928a483e78f37d"
+  },
+  "x07.wav": {
+   "sha16": "98835c5e717e30f3",
+   "dim": "D3",
+   "lam": 0.25,
+   "rebuilt": false,
+   "gain_db_sha16": "d41d11c24d43185b"
+  },
+  "x08.wav": {
+   "sha16": "049ed877cbba0a75",
+   "dim": "D3",
+   "lam": 0.5,
+   "rebuilt": false,
+   "gain_db_sha16": "08742cb10cb77b92"
+  },
+  "x09.wav": {
+   "sha16": "112a201aea9341d2",
+   "dim": "D3",
+   "lam": 0.75,
+   "rebuilt": false,
+   "gain_db_sha16": "b18c9337a8c0ee32"
+  },
+  "x10.wav": {
+   "sha16": "53e1183281bb7ab8",
+   "dim": "D3",
+   "lam": 1.0,
+   "rebuilt": false,
+   "gain_db_sha16": "9a5df0203b0d4a17"
+  },
+  "x11.wav": {
+   "sha16": "dbfb4c4a3d8aa0b2",
+   "dim": "D2",
+   "lam": 0.0,
+   "rebuilt": false,
+   "gain_db_sha16": "dd7b33f4f69afa21"
+  },
+  "x12.wav": {
+   "sha16": "8b2d4f159c93c7a2",
+   "dim": "D2",
+   "lam": 0.25,
+   "rebuilt": false,
+   "gain_db_sha16": "0a7aa2ff1e017183"
+  },
+  "x13.wav": {
+   "sha16": "78e134415f51c973",
+   "dim": "D2",
+   "lam": 0.5,
+   "rebuilt": false,
+   "gain_db_sha16": "daf0b1150e20e145"
+  },
+  "x14.wav": {
+   "sha16": "b777984333a0eb9b",
+   "dim": "D2",
+   "lam": 0.75,
+   "rebuilt": false,
+   "gain_db_sha16": "8906ec5b8a287687"
+  },
+  "x15.wav": {
+   "sha16": "bc179d1feffde1be",
+   "dim": "D2",
+   "lam": 1.0,
+   "rebuilt": false,
+   "gain_db_sha16": "92e68892cac9314b"
+  }
+ },
+ "gate_blocks": {
+  "x01.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.0,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.0,
+     "W2_odd": 0.0,
+     "W1_guard": 0.0,
+     "above_W2": 0.0,
+     "tilt_res": -0.0
+    },
+    "target_descriptor": "W2_even",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.0,
+    "step_ratio": 1.0,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.0,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x02.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.444,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 3.9,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -7.8,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.1434,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 1.026,
+     "W2_odd": 0.485,
+     "W1_guard": 0.268,
+     "above_W2": 0.425,
+     "tilt_res": -0.131
+    },
+    "target_descriptor": "W2_even",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.009,
+    "norm_db_applied": 0.308,
+    "step_ratio": 1.022,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.243,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x03.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.027,
+    "corr": 0.9999,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 7.8,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -15.6,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.2868,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 1.863,
+     "W2_odd": 0.724,
+     "W1_guard": 0.687,
+     "above_W2": 0.806,
+     "tilt_res": -0.227
+    },
+    "target_descriptor": "W2_even",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.015,
+    "norm_db_applied": 0.483,
+    "step_ratio": 1.041,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.417,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x04.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.753,
+    "corr": 0.9997,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 11.7,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -27.3,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -7.8,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.4301,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 2.438,
+     "W2_odd": 0.703,
+     "W1_guard": 1.227,
+     "above_W2": 1.141,
+     "tilt_res": -0.24
+    },
+    "target_descriptor": "W2_even",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.02,
+    "norm_db_applied": 0.574,
+    "step_ratio": 1.05,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.509,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x05.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.439,
+    "corr": 0.9998,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 7.8,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -23.4,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -7.8,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.3599,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 2.468,
+     "W2_odd": 0.683,
+     "W1_guard": 0.879,
+     "above_W2": 0.999,
+     "tilt_res": -0.237
+    },
+    "target_descriptor": "W2_even",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.018,
+    "norm_db_applied": 0.565,
+    "step_ratio": 1.049,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.499,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x06.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.0,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 0.0,
+      "tol_hz": 150.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.0,
+     "W2_odd": 0.0,
+     "W1_guard": 0.0,
+     "above_W2": 0.0,
+     "tilt_res": -0.0
+    },
+    "target_descriptor": "W2_odd",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.0,
+    "step_ratio": 1.0,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.0,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x07.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.437,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 7.8,
+      "tol_hz": 150.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.1519,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.204,
+     "W2_odd": 0.624,
+     "W1_guard": 0.167,
+     "above_W2": 0.384,
+     "tilt_res": -0.108
+    },
+    "target_descriptor": "W2_odd",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.028,
+    "step_ratio": 1.001,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.027,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x08.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.915,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 11.7,
+      "tol_hz": 150.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.3037,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.459,
+     "W2_odd": 1.237,
+     "W1_guard": 0.315,
+     "above_W2": 0.751,
+     "tilt_res": -0.213
+    },
+    "target_descriptor": "W2_odd",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.052,
+    "step_ratio": 1.001,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.053,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x09.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.435,
+    "corr": 0.9999,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 19.5,
+      "tol_hz": 150.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -7.8,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.4556,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.783,
+     "W2_odd": 1.829,
+     "W1_guard": 0.476,
+     "above_W2": 1.106,
+     "tilt_res": -0.311
+    },
+    "target_descriptor": "W2_odd",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.07,
+    "step_ratio": 1.001,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": -0.0,
+    "peak_diff_db": 0.078,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x10.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.996,
+    "corr": 0.9998,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 27.3,
+      "tol_hz": 150.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": -15.6,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "W1_guard_max_db": 0.0,
+     "W1_guard_pass": true,
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.01,
+    "parity_applied_recorded_db": 0.6075,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 1.188,
+     "W2_odd": 2.395,
+     "W1_guard": 0.689,
+     "above_W2": 1.453,
+     "tilt_res": -0.397
+    },
+    "target_descriptor": "W2_odd",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.001,
+    "norm_db_applied": 0.084,
+    "step_ratio": 1.002,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.102,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x11.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.0,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 0.0,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "record_only": true,
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 0.0,
+    "parity_tier1_tol_db": 0.05,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.0,
+     "W2_odd": 0.0,
+     "W1_guard": 0.0,
+     "above_W2": 0.0,
+     "tilt_res": -0.0
+    },
+    "target_descriptor": "tilt_res",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.0,
+    "step_ratio": 1.0,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.0,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x12.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.108,
+    "corr": 0.9997,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 7.8,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "record_only": true,
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 1e-06,
+    "parity_tier1_tol_db": 0.05,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.05,
+     "W2_odd": 0.21,
+     "W1_guard": 0.524,
+     "above_W2": 0.457,
+     "tilt_res": -0.271
+    },
+    "target_descriptor": "tilt_res",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.008,
+    "norm_db_applied": 0.59,
+    "step_ratio": 1.068,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": -0.0,
+    "peak_diff_db": 0.525,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x13.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 2.054,
+    "corr": 0.999,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 19.5,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 7.8,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "record_only": true,
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 2e-06,
+    "parity_tier1_tol_db": 0.05,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.1,
+     "W2_odd": 0.415,
+     "W1_guard": 1.045,
+     "above_W2": 0.898,
+     "tilt_res": -0.546
+    },
+    "target_descriptor": "tilt_res",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.015,
+    "norm_db_applied": 1.134,
+    "step_ratio": 1.136,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": -0.0,
+    "peak_diff_db": 1.069,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x14.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 3.11,
+    "corr": 0.9979,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 31.2,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 11.7,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "record_only": true,
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 2e-06,
+    "parity_tier1_tol_db": 0.05,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.184,
+     "W2_odd": 0.613,
+     "W1_guard": 1.546,
+     "above_W2": 1.319,
+     "tilt_res": -0.817
+    },
+    "target_descriptor": "tilt_res",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.022,
+    "norm_db_applied": 1.63,
+    "step_ratio": 1.205,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 1.565,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x15.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 4.137,
+    "corr": 0.9966,
+    "n_frames_kept": 85,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 43.0,
+      "tol_hz": 46.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 11.7,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 3.9,
+      "tol_hz": 100.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "record_only": true,
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "outside_support_max_db": 0.0,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "parity_tier1_db": 3e-06,
+    "parity_tier1_tol_db": 0.05,
+    "parity_applied_recorded_db": 0.0,
+    "pass": true,
+    "recorded_only": {
+     "W2_even": 0.316,
+     "W2_odd": 0.8,
+     "W1_guard": 2.01,
+     "above_W2": 1.716,
+     "tilt_res": -1.074
+    },
+    "target_descriptor": "tilt_res",
+    "note": "re-estimated residuals are estimator bias at provably-zero channels (Amendment 4); gated checks are tier-1 construction parity + native-gain support/guard zeros"
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": -0.027,
+    "norm_db_applied": 2.077,
+    "step_ratio": 1.273,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 2.012,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  }
+ },
+ "dss_probes": [],
+ "trials": [
+  {
+   "trial_id": "s4_p2_e_to_i_t01",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x15.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t02",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t03",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t04",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t05",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x15.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D2",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t06",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t07",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t08",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x12.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t09",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x06.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t10",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t11",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x15.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t12",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x06.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t13",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x07.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t14",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x14.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t15",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x13.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t16",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x09.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t17",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x12.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t18",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x09.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t19",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x11.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t20",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t21",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x13.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t22",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t23",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t24",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x07.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t25",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x08.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t26",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x08.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t27",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x10.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t28",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t29",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t30",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t31",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t32",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t33",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x06.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t34",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t35",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "identity": "e",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t36",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x14.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D2",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t37",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t38",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t39",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "identity": "i",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t40",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.0,
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t41",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x08.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t42",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t43",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x12.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D2",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t44",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x10.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D3",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t45",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t46",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x10.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t47",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x13.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t48",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t49",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x11.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D2",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t50",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t51",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t52",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x11.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D2",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t53",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x14.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D2",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t54",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x09.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t55",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "dim": "D1",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t56",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x07.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "dim": "D3",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t57",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.0,
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s4_p2_e_to_i_t58",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "dim": "D1",
+   "lam": 0.75,
+   "answer_key": null
+  }
+ ],
+ "completeness_identity_max_err_db": 0.003,
+ "completeness_identity_max_err_db_linear_grid_recorded_only": 0.438
+}
