@@ -1,16 +1,24 @@
 {
- "scorer": "L6-DVI-01 registered decision logic (DR section 7); scorer written AFTER package, rules registered BEFORE any listening",
- "date": "2026-10-06T11:46:39.142657+00:00",
+ "scorer": "L6-DVI-01 registered decision logic (DR section 7) with Amendment-5 dual-convention rule (DR section 15); scorer written AFTER package, rules registered BEFORE any listening (A5 dual-convention registered post-first-listening per DR section 15, admissibility fixed from catch-structure only)",
+ "date": "2026-10-06T12:15:16.083410+00:00",
  "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
  "package_commit": "92f989c",
+ "supersedes_convention_S_scoring": "3f3681c (NO_VERDICT_SESSIONS_INVALID under the sheet-side convention; on record, not erased)",
  "single_listener_pilot": "directional only (existing convention)",
  "sessions": {
   "s1_p1_e_to_a": {
    "listener": "001",
    "n_answered": 57,
    "n_trials": 57,
-   "catches": "2/6",
-   "session_valid": false,
+   "convention": "I",
+   "convention_S_catches": "2/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
    "side_balance": {
     "a": 51,
     "b": 6
@@ -23,138 +31,12 @@
     "D1": {
      "curve": {
       "0.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.25": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.5": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.75": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "1.0": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": -0.3333,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      -0.3333,
-      0.3333,
-      0.0,
-      -0.3333
-     ],
-     "DIR3_pass": true,
-     "DIR3_p05": 0.6667,
-     "endpoint_sanity_P0": 0.6667,
-     "INVALID_PATH": true
-    },
-    "D3": {
-     "curve": {
-      "0.0": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.25": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.5": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.75": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "1.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": 0.3333,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      0.3333,
-      -0.3333,
-      0.0,
-      0.3333
-     ],
-     "DIR3_pass": true,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.3333,
-     "INVALID_PATH": false
-    },
-    "D2": {
-     "curve": {
-      "0.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
@@ -167,12 +49,12 @@
        ]
       },
       "0.5": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
@@ -185,186 +67,12 @@
        ]
       },
       "1.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": 0.0,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      -0.6667,
-      1.0,
-      -1.0,
-      0.6667
-     ],
-     "DIR3_pass": false,
-     "DIR3_p05": 1.0,
-     "endpoint_sanity_P0": 0.6667,
-     "INVALID_PATH": true
-    }
-   },
-   "natural_control": [
-    {
-     "lam": 0.0,
-     "foil_attribution": 0,
-     "expected_side": "a"
-    },
-    {
-     "lam": 0.0,
-     "foil_attribution": 0,
-     "expected_side": "a"
-    },
-    {
-     "lam": 1.0,
-     "foil_attribution": 0,
-     "expected_side": null
-    }
-   ],
-   "dss_probe_foil_attribution": [
-    {
-     "pitch": "120",
-     "foil_attribution": 0
-    },
-    {
-     "pitch": "385",
-     "foil_attribution": 1
-    },
-    {
-     "pitch": "natf0",
-     "foil_attribution": 0
-    }
-   ]
-  },
-  "s2_p1_a_to_e": {
-   "listener": "001",
-   "n_answered": 54,
-   "n_trials": 54,
-   "catches": "2/6",
-   "session_valid": false,
-   "side_balance": {
-    "a": 51,
-    "b": 3
-   },
-   "core": false,
-   "pair": "P1",
-   "direction": "a_to_e",
-   "registered_losses": [],
-   "dims": {
-    "D1": {
-     "curve": {
-      "0.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.25": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.5": {
-       "k": 3,
-       "n": 3,
-       "wilson": [
-        1.0,
-        0.4385,
-        1.0
-       ]
-      },
-      "0.75": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "1.0": {
        "k": 0,
        "n": 3,
        "wilson": [
         0.0,
         0.0,
         0.5615
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": -0.6667,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      0.0,
-      0.3333,
-      -0.6667,
-      -0.3333
-     ],
-     "DIR3_pass": false,
-     "DIR3_p05": 1.0,
-     "endpoint_sanity_P0": 0.6667,
-     "INVALID_PATH": false
-    },
-    "D3": {
-     "curve": {
-      "0.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.25": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.5": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.75": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "1.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
        ]
       }
      },
@@ -379,19 +87,19 @@
       0.0
      ],
      "DIR3_pass": true,
-     "DIR3_p05": 0.6667,
-     "endpoint_sanity_P0": 0.6667,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
      "INVALID_PATH": false
     },
-    "D2": {
+    "D3": {
      "curve": {
       "0.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
@@ -404,12 +112,12 @@
        ]
       },
       "0.5": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
@@ -422,46 +130,355 @@
        ]
       },
       "1.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
-     "DIR1_dp": 0.3333,
-     "DIR2_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      -0.3333,
-      0.3333,
-      -0.3333,
-      0.6667
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "DIR3_pass": true,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.3333,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D2": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
      "INVALID_PATH": false
     }
    },
+   "morph_foil_attribution_cells": [],
    "natural_control": [
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 0.0,
-     "foil_attribution": 1,
-     "expected_side": "b"
+     "foil_attribution": 0,
+     "answer_key": "a"
     },
     {
      "lam": 1.0,
      "foil_attribution": 0,
-     "expected_side": null
+     "answer_key": null
+    }
+   ],
+   "dss_probe_foil_attribution": [
+    {
+     "pitch": "120",
+     "foil_attribution": 1
+    },
+    {
+     "pitch": "385",
+     "foil_attribution": 1
+    },
+    {
+     "pitch": "natf0",
+     "foil_attribution": 1
+    }
+   ]
+  },
+  "s2_p1_a_to_e": {
+   "listener": "001",
+   "n_answered": 54,
+   "n_trials": 54,
+   "convention": "I",
+   "convention_S_catches": "2/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
+   "side_balance": {
+    "a": 51,
+    "b": 3
+   },
+   "core": false,
+   "pair": "P1",
+   "direction": "a_to_e",
+   "registered_losses": [],
+   "dims": {
+    "D1": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D3": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D2": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    }
+   },
+   "morph_foil_attribution_cells": [],
+   "natural_control": [
+    {
+     "lam": 0.0,
+     "foil_attribution": 0,
+     "answer_key": "a"
+    },
+    {
+     "lam": 0.0,
+     "foil_attribution": 0,
+     "answer_key": "b"
+    },
+    {
+     "lam": 1.0,
+     "foil_attribution": 0,
+     "answer_key": null
     }
    ],
    "dss_probe_foil_attribution": []
@@ -470,8 +487,15 @@
    "listener": "001",
    "n_answered": 47,
    "n_trials": 47,
-   "catches": "3/6",
-   "session_valid": false,
+   "convention": "I",
+   "convention_S_catches": "3/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
    "side_balance": {
     "a": 42,
     "b": 5
@@ -506,12 +530,12 @@
        ]
       },
       "0.5": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
@@ -520,39 +544,39 @@
     "D3": {
      "curve": {
       "0.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
@@ -561,87 +585,88 @@
     "D2": {
      "curve": {
       "0.0": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
-     "DIR1_dp": -0.6667,
-     "DIR2_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      -0.3333,
-      0.3333,
-      -0.6667,
+      0.0,
+      0.0,
+      0.0,
       0.0
      ],
      "DIR3_pass": true,
-     "DIR3_p05": 1.0,
-     "endpoint_sanity_P0": 1.0,
-     "INVALID_PATH": true
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
     }
    },
+   "morph_foil_attribution_cells": [],
    "natural_control": [
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     }
    ],
    "dss_probe_foil_attribution": [
     {
      "pitch": "120",
-     "foil_attribution": 0
+     "foil_attribution": 1
     },
     {
      "pitch": "385",
-     "foil_attribution": 1
+     "foil_attribution": 0
     },
     {
      "pitch": "natf0",
@@ -653,8 +678,15 @@
    "listener": "001",
    "n_answered": 54,
    "n_trials": 54,
-   "catches": "4/6",
-   "session_valid": false,
+   "convention": "I",
+   "convention_S_catches": "4/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
    "side_balance": {
     "a": 50,
     "b": 4
@@ -667,64 +699,64 @@
     "D1": {
      "curve": {
       "0.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
-     "DIR1_dp": -0.3333,
-     "DIR2_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      0.3333,
-      -0.6667,
+      0.0,
+      0.0,
       0.0,
       0.0
      ],
      "DIR3_pass": true,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.6667,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
      "INVALID_PATH": false
     },
     "D3": {
@@ -739,12 +771,12 @@
        ]
       },
       "0.25": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
@@ -757,33 +789,33 @@
        ]
       },
       "0.75": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 2,
+       "k": 1,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.3333,
+        0.0615,
+        0.7923
        ]
       }
      },
      "dir_evaluable": true,
-     "DIR1_pass": true,
-     "DIR1_dp": 0.6667,
-     "DIR2_pass": false,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.3333,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      1.0,
-      -1.0,
-      0.6667,
-      0.0
+      0.0,
+      0.0,
+      0.0,
+      0.3333
      ],
      "DIR3_pass": true,
      "DIR3_p05": 0.0,
@@ -793,82 +825,89 @@
     "D2": {
      "curve": {
       "0.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
      "DIR1_dp": 0.0,
-     "DIR2_pass": false,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
       0.0,
-      -0.3333,
-      0.3333,
+      0.0,
+      0.0,
       0.0
      ],
-     "DIR3_pass": false,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.6667,
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
      "INVALID_PATH": false
     }
    },
+   "morph_foil_attribution_cells": [
+    {
+     "dim": "D3",
+     "lam": 1.0,
+     "trial_id": "s4_p2_e_to_i_t01"
+    }
+   ],
    "natural_control": [
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 0.0,
-     "foil_attribution": 1,
-     "expected_side": "b"
+     "foil_attribution": 0,
+     "answer_key": "b"
     },
     {
      "lam": 1.0,
-     "foil_attribution": 1,
-     "expected_side": null
+     "foil_attribution": 0,
+     "answer_key": null
     }
    ],
    "dss_probe_foil_attribution": []
@@ -877,8 +916,15 @@
    "listener": "001",
    "n_answered": 57,
    "n_trials": 57,
-   "catches": "3/6",
-   "session_valid": false,
+   "convention": "I",
+   "convention_S_catches": "3/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
    "side_balance": {
     "a": 51,
     "b": 6
@@ -891,21 +937,21 @@
     "D1": {
      "curve": {
       "0.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
@@ -918,129 +964,66 @@
        ]
       },
       "0.75": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": 0.3333,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      0.0,
-      -0.3333,
-      0.3333,
-      0.3333
-     ],
-     "DIR3_pass": false,
-     "DIR3_p05": 0.0,
-     "endpoint_sanity_P0": 0.3333,
-     "INVALID_PATH": false
-    },
-    "D3": {
-     "curve": {
-      "0.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.25": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.5": {
-       "k": 3,
-       "n": 3,
-       "wilson": [
-        1.0,
-        0.4385,
-        1.0
-       ]
-      },
-      "0.75": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "1.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
      "DIR1_dp": 0.0,
-     "DIR2_pass": false,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      -0.3333,
-      0.6667,
-      -0.6667,
-      0.3333
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "DIR3_pass": false,
-     "DIR3_p05": 1.0,
-     "endpoint_sanity_P0": 0.6667,
-     "INVALID_PATH": true
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
     },
-    "D2": {
+    "D3": {
      "curve": {
       "0.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 3,
+       "k": 0,
        "n": 3,
        "wilson": [
-        1.0,
-        0.4385,
-        1.0
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
@@ -1053,46 +1036,110 @@
        ]
       },
       "1.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
-     "DIR1_dp": -0.3333,
-     "DIR2_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
-      0.3333,
-      -0.3333,
-      -0.6667,
-      0.3333
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "DIR3_pass": true,
-     "DIR3_p05": 0.6667,
-     "endpoint_sanity_P0": 0.6667,
-     "INVALID_PATH": true
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D2": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
     }
    },
+   "morph_foil_attribution_cells": [],
    "natural_control": [
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 0.0,
-     "foil_attribution": 1,
-     "expected_side": "b"
+     "foil_attribution": 0,
+     "answer_key": "b"
     },
     {
      "lam": 1.0,
-     "foil_attribution": 1,
-     "expected_side": null
+     "foil_attribution": 0,
+     "answer_key": null
     }
    ],
    "dss_probe_foil_attribution": [
@@ -1102,7 +1149,7 @@
     },
     {
      "pitch": "385",
-     "foil_attribution": 0
+     "foil_attribution": 1
     },
     {
      "pitch": "natf0",
@@ -1114,8 +1161,15 @@
    "listener": "001",
    "n_answered": 54,
    "n_trials": 54,
-   "catches": "1/6",
-   "session_valid": false,
+   "convention": "I",
+   "convention_S_catches": "1/6",
+   "convention_I_catches": "6/6",
+   "convention_I_detail": {
+    "foil_identity_catches": "3/3",
+    "target_identity_catches": "3/3",
+    "b_on_target_identity_catch": 0
+   },
+   "session_valid": true,
    "side_balance": {
     "a": 51,
     "b": 3
@@ -1128,208 +1182,209 @@
     "D1": {
      "curve": {
       "0.0": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.25": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.5": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "0.75": {
-       "k": 1,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       },
       "1.0": {
-       "k": 2,
+       "k": 0,
        "n": 3,
        "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": 0.3333,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      0.3333,
-      -0.3333,
-      0.0,
-      0.3333
-     ],
-     "DIR3_pass": true,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.3333,
-     "INVALID_PATH": false
-    },
-    "D3": {
-     "curve": {
-      "0.0": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.25": {
-       "k": 3,
-       "n": 3,
-       "wilson": [
-        1.0,
-        0.4385,
-        1.0
-       ]
-      },
-      "0.5": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.75": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "1.0": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      }
-     },
-     "dir_evaluable": true,
-     "DIR1_pass": false,
-     "DIR1_dp": 0.3333,
-     "DIR2_pass": false,
-     "DIR2_adjacent": [
-      0.6667,
-      -0.6667,
-      0.0,
-      0.3333
-     ],
-     "DIR3_pass": true,
-     "DIR3_p05": 0.3333,
-     "endpoint_sanity_P0": 0.3333,
-     "INVALID_PATH": false
-    },
-    "D2": {
-     "curve": {
-      "0.0": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.25": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
-       ]
-      },
-      "0.5": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "0.75": {
-       "k": 2,
-       "n": 3,
-       "wilson": [
-        0.6667,
-        0.2077,
-        0.9385
-       ]
-      },
-      "1.0": {
-       "k": 1,
-       "n": 3,
-       "wilson": [
-        0.3333,
-        0.0615,
-        0.7923
+        0.0,
+        0.0,
+        0.5615
        ]
       }
      },
      "dir_evaluable": true,
      "DIR1_pass": false,
      "DIR1_dp": 0.0,
-     "DIR2_pass": false,
+     "DIR2_pass": true,
      "DIR2_adjacent": [
       0.0,
-      0.3333,
       0.0,
-      -0.3333
+      0.0,
+      0.0
      ],
-     "DIR3_pass": false,
-     "DIR3_p05": 0.6667,
-     "endpoint_sanity_P0": 0.3333,
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D3": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
+     "INVALID_PATH": false
+    },
+    "D2": {
+     "curve": {
+      "0.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.25": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.5": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "0.75": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      },
+      "1.0": {
+       "k": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.0,
+        0.5615
+       ]
+      }
+     },
+     "dir_evaluable": true,
+     "DIR1_pass": false,
+     "DIR1_dp": 0.0,
+     "DIR2_pass": true,
+     "DIR2_adjacent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DIR3_pass": true,
+     "DIR3_p05": 0.0,
+     "endpoint_sanity_P0": 0.0,
      "INVALID_PATH": false
     }
    },
+   "morph_foil_attribution_cells": [],
    "natural_control": [
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 0.0,
      "foil_attribution": 0,
-     "expected_side": "a"
+     "answer_key": "a"
     },
     {
      "lam": 1.0,
      "foil_attribution": 0,
-     "expected_side": null
+     "answer_key": null
     }
    ],
    "dss_probe_foil_attribution": []
@@ -1339,15 +1394,15 @@
   "s1_p1_e_to_a:D1": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
+   "DIR2": true,
    "DIR3": true,
-   "INVALID_PATH": true,
+   "INVALID_PATH": false,
    "dir_evaluable": true
   },
   "s1_p1_e_to_a:D3": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
+   "DIR2": true,
    "DIR3": true,
    "INVALID_PATH": false,
    "dir_evaluable": true
@@ -1355,9 +1410,9 @@
   "s1_p1_e_to_a:D2": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
-   "DIR3": false,
-   "INVALID_PATH": true,
+   "DIR2": true,
+   "DIR3": true,
+   "INVALID_PATH": false,
    "dir_evaluable": true
   },
   "s3_p2_i_to_e:D1": {
@@ -1379,33 +1434,33 @@
   "s3_p2_i_to_e:D2": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
+   "DIR2": true,
    "DIR3": true,
-   "INVALID_PATH": true,
+   "INVALID_PATH": false,
    "dir_evaluable": true
   },
   "s5_p3_o_to_u:D1": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
-   "DIR3": false,
+   "DIR2": true,
+   "DIR3": true,
    "INVALID_PATH": false,
    "dir_evaluable": true
   },
   "s5_p3_o_to_u:D3": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
-   "DIR3": false,
-   "INVALID_PATH": true,
+   "DIR2": true,
+   "DIR3": true,
+   "INVALID_PATH": false,
    "dir_evaluable": true
   },
   "s5_p3_o_to_u:D2": {
    "pass": false,
    "DIR1": false,
-   "DIR2": false,
+   "DIR2": true,
    "DIR3": true,
-   "INVALID_PATH": true,
+   "INVALID_PATH": false,
    "dir_evaluable": true
   }
  },
@@ -1419,6 +1474,6 @@
   "D3": 0,
   "D2": 0
  },
- "all_sessions_valid": false,
- "verdict": "NO_VERDICT_SESSIONS_INVALID"
+ "all_sessions_valid": true,
+ "verdict": "UNLOCALIZED_RESIDUAL"
 }

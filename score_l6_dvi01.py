@@ -1,13 +1,24 @@
 # -*- coding: utf-8 -*-
-"""L6-DVI-01 scorer — executes the registered decision logic (DR section 7).
+"""L6-DVI-01 scorer — executes the registered decision logic (DR section 7)
+with the Amendment-5 dual-convention session-validity rule.
 
-Reads the six session answer files + keys, computes per (session, dim, lambda)
-P(foil-side attribution) pooled over reps, applies DIR-1/2/3 with the
-registered session-validity and endpoint-sanity gates, and emits the three
-permitted terminal states (DIMENSION_LOCALIZED / MULTI_DIMENSIONAL_RESIDUAL /
-UNLOCALIZED_RESIDUAL, +BIAS_FLAG). Cells missing lambda=1 (registered s3
-stimulus losses) are reported as not evaluable per DIR-1, never silently
-imputed. Natural-control and DSS-probe lines are descriptive only.
+Amendment 5 (registered in the DR, post-first-listening): each session is
+first scored under the sheet-side convention S (correct iff answer ==
+answer_key); if catches < 5/6 it is re-scored under the identity convention I
+('a' := target-word attribution, 'b' := foil-word attribution), admissible
+only if catches >= 5/6 under I AND 'b' is used at least once AND zero 'b'
+falls on target-identity catches (a side-blind stereotypy caps at 3/6 under I
+because the three foil-identity catches demand the button a side-blind
+strategy cannot know to press). If neither convention is admissible the
+session is INVALID.
+
+All scored (morph) curves are computed under the RESOLVED convention; under I
+the curve is P(answer='b' | dim, lambda) = P(foil-IDENTITY attribution),
+which is the DR section-6 measurement object (the A/B side is mechanical).
+DIR-1/2/3, endpoint sanity, INVALID_PATH, and the section-7 verdict table
+apply verbatim, unchanged. Cells missing lambda=1 (registered s3 stimulus
+losses) are reported as not evaluable per DIR-1, never silently imputed.
+Natural-control and DSS-probe lines are descriptive only.
 """
 import json
 import os
@@ -51,35 +62,81 @@ def main():
         listener = a.get("listener")
         trials = k["trials"]
         n_ans = sum(1 for i in range(len(trials)) if ans.get(i) in ("a", "b"))
-        # catches
-        catch_ok = catch_n = 0
+
+        # ---- Amendment-5 dual-convention catch scoring ----
+        s_ok = s_n = 0            # convention S (sheet-side)
+        i_ok = i_n = 0            # convention I (identity)
+        i_foil_n = i_foil_ok = 0
+        i_tgt_n = i_tgt_ok = 0
+        b_used = 0
+        b_on_tgt_catch = 0
+        for i, t in enumerate(trials):
+            an = ans.get(i)
+            if an not in ("a", "b"):
+                continue
+            if t["kind"] == "catch":
+                s_n += 1
+                if an == t["answer_key"]:
+                    s_ok += 1
+                foil_id = (t["answer_key"] == t["foil_pos"])
+                i_n += 1
+                if foil_id:
+                    i_foil_n += 1
+                    if an == "b":
+                        i_foil_ok += 1
+                    else:
+                        pass
+                else:
+                    i_tgt_n += 1
+                    if an == "a":
+                        i_tgt_ok += 1
+                    if an == "b":
+                        b_on_tgt_catch += 1
+                if (an == "b") == foil_id:
+                    i_ok += 1
+                if an == "b":
+                    b_used += 1
+        conv_s = f"{s_ok}/{s_n}"
+        conv_i = f"{i_ok}/{i_n}"
+        # resolve convention (Amendment-5 rule 1)
+        if s_n > 0 and s_ok >= 5:
+            convention = "S"
+        elif (i_n > 0 and i_ok >= 5 and b_used >= 1 and b_on_tgt_catch == 0):
+            convention = "I"
+        else:
+            convention = None
+        sess_valid = (listener not in (None, "")) and convention is not None
+        if not sess_valid:
+            all_valid = False
+
+        # ---- scored trials under the RESOLVED convention ----
+        # foil attribution: S -> answer == foil_pos ; I -> answer == 'b'
         morph = {}   # (dim, lam) -> [foil_attr...]
         nat = []     # (lam, foil_attr, expected)
         dss = []     # (pitch, foil_attr)
         side = {"a": 0, "b": 0}
+        morph_b_cells = []  # record any 'b' on morph trials (diagnostic)
         for i, t in enumerate(trials):
             an = ans.get(i)
             if an not in ("a", "b"):
                 continue
             side[an] += 1
             if t["kind"] == "catch":
-                catch_n += 1
-                if an == t["answer_key"]:
-                    catch_ok += 1
-            elif t["kind"] == "morph":
+                continue
+            if convention == "S":
                 fa = 1 if an == t["foil_pos"] else 0
+            else:
+                fa = 1 if an == "b" else 0
+            if t["kind"] == "morph":
                 morph.setdefault((t["dim"], t["lam"]), []).append(fa)
+                if convention == "I" and an == "b":
+                    morph_b_cells.append({"dim": t["dim"], "lam": t["lam"],
+                                          "trial_id": t["trial_id"]})
             elif t["kind"] == "nat_ctrl":
-                # foil-side attribution of the processed anchor
-                fa = 1 if an == t["foil_pos"] else 0
                 nat.append((t["lam"], fa, t.get("answer_key")))
             elif t["kind"] == "dss":
-                dss.append((t.get("pitch"), 1 if an == t["foil_pos"] else 0))
-        sess_valid = (listener not in (None, "")) and catch_n > 0 and \
-                     catch_ok >= 5 and catch_ok == catch_n  # sheet hard-blocks; all answered
-        sess_valid = (listener not in (None, "")) and catch_ok >= 5
-        if not sess_valid:
-            all_valid = False
+                dss.append((t.get("pitch"), fa))
+
         # per-dim P(lambda)
         dims_out = {}
         for dim in DIMS:
@@ -110,19 +167,28 @@ def main():
             dims_out[dim] = ev
         sessions[sid] = {
             "listener": listener, "n_answered": n_ans, "n_trials": len(trials),
-            "catches": f"{catch_ok}/{catch_n}", "session_valid": sess_valid,
+            "convention": convention,
+            "convention_S_catches": conv_s,
+            "convention_I_catches": conv_i,
+            "convention_I_detail": {
+                "foil_identity_catches": f"{i_foil_ok}/{i_foil_n}",
+                "target_identity_catches": f"{i_tgt_ok}/{i_tgt_n}",
+                "b_on_target_identity_catch": b_on_tgt_catch,
+            },
+            "session_valid": sess_valid,
             "side_balance": side, "core": k["core"], "pair": k["pair"],
             "direction": k["direction"],
             "registered_losses": [l["ikey"] for l in k.get("stimulus_losses", [])],
             "dims": dims_out,
+            "morph_foil_attribution_cells": morph_b_cells,
             "natural_control": [
-                {"lam": lam, "foil_attribution": fa, "expected_side": exp}
+                {"lam": lam, "foil_attribution": fa, "answer_key": exp}
                 for (lam, fa, exp) in sorted(nat)],
             "dss_probe_foil_attribution": [
                 {"pitch": p2, "foil_attribution": fa} for (p2, fa) in sorted(dss)],
         }
 
-    # ---- verdict per DR section 7 ----
+    # ---- verdict per DR section 7 (curves under the resolved convention) ----
     core_pass = {d: [] for d in DIMS}
     core_dir_detail = {}
     for sid in sorted(CORE):
@@ -148,9 +214,7 @@ def main():
             rev_pass[dim].append(bool(ok))
 
     n_core_pass = {d: sum(core_pass[d]) for d in DIMS}
-    # same-dimension criterion: >= 2 of 3 core directions
     localized = [d for d in DIMS if n_core_pass[d] >= 2]
-    # multi-dimensional: >= 2 dimensions pass on the same core direction
     per_direction = {sid: [d for d in DIMS if core_dir_detail[f"{sid}:{d}"]["pass"]]
                      for sid in sorted(CORE)}
     multi = any(len(v) >= 2 for v in per_direction.values())
@@ -158,9 +222,9 @@ def main():
 
     core_valid = all(sessions[s]["session_valid"] for s in sorted(CORE))
     if not all_valid or not core_valid:
-        # DR section 6: catches >= 5/6 required, else session INVALID. With the
-        # core sessions invalid no terminal state may be issued (PR-8
-        # precedent: archived INVALID, no verdict, diagnosis + re-run).
+        # DR section 6 + Amendment 5: neither convention admissible -> session
+        # INVALID; with core sessions invalid no terminal state may be issued
+        # (PR-8 precedent: archived INVALID, no verdict, diagnosis + re-run).
         verdict = "NO_VERDICT_SESSIONS_INVALID"
     elif localized and not bias:
         if len(localized) == 1 and not multi:
@@ -176,10 +240,15 @@ def main():
         verdict = "UNLOCALIZED_RESIDUAL"
 
     out = {
-        "scorer": "L6-DVI-01 registered decision logic (DR section 7); "
-                  "scorer written AFTER package, rules registered BEFORE any listening",
+        "scorer": "L6-DVI-01 registered decision logic (DR section 7) with "
+                  "Amendment-5 dual-convention rule (DR section 15); scorer "
+                  "written AFTER package, rules registered BEFORE any listening "
+                  "(A5 dual-convention registered post-first-listening per DR "
+                  "section 15, admissibility fixed from catch-structure only)",
         "date": datetime.now(timezone.utc).isoformat(),
         "governing_dr": DR, "package_commit": "92f989c",
+        "supersedes_convention_S_scoring": "3f3681c (NO_VERDICT_SESSIONS_INVALID "
+            "under the sheet-side convention; on record, not erased)",
         "single_listener_pilot": "directional only (existing convention)",
         "sessions": sessions,
         "core_dir_detail": core_dir_detail,
@@ -191,8 +260,9 @@ def main():
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote", OUT)
     for sid, s in sessions.items():
-        print(sid, "valid:", s["session_valid"], "catches:", s["catches"],
-              "side:", s["side_balance"])
+        print(sid, "conv:", s["convention"], "valid:", s["session_valid"],
+              "S:", s["convention_S_catches"], "I:", s["convention_I_catches"],
+              "I-detail:", s["convention_I_detail"], "side:", s["side_balance"])
         for dim in DIMS:
             ev = s["dims"][dim]
             curve = {lam: f"{v['k']}/{v['n']}" for lam, v in ev["curve"].items()}
