@@ -6,9 +6,9 @@
   "keys_separated_from_sheet": true,
   "sessions": [
    {
-    "session_file": "g1c_layer6_abx_answers_2.json",
+    "session_file": "g1c_layer6_abx_answers_3.json",
     "listener": "001",
-    "ts": "2026-10-06T05:57:32.236Z",
+    "ts": "2026-10-06T07:59:19.918Z",
     "answered": 56,
     "total": 56,
     "catch_compliance": "6/6",
@@ -32,8 +32,8 @@
  "verdict": "NO_VERDICT_INSENSITIVE",
  "verdict_basis": {
   "rule": "sensitivity gap canonical - degraded = 0.0 < 0.2: the instrument cannot separate canonical from the known 50% identity loss -> no Layer-6 claim either way (construction evidence re-examined before any re-run)",
-  "canonical_pooled_rate": 0.5,
-  "degraded_pooled_rate": 0.5,
+  "canonical_pooled_rate": 0.6,
+  "degraded_pooled_rate": 0.6,
   "sensitivity_gap": 0.0
  },
  "cells": {
@@ -47,39 +47,39 @@
    ]
   },
   "degraded_abx": {
-   "identified": 5,
+   "identified": 6,
    "n": 10,
-   "rate": 0.5,
+   "rate": 0.6,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ]
   },
   "dss_abx_120": {
-   "identified": 5,
+   "identified": 6,
    "n": 10,
-   "rate": 0.5,
+   "rate": 0.6,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ]
   },
   "dss_abx_385": {
-   "identified": 5,
+   "identified": 6,
    "n": 10,
-   "rate": 0.5,
+   "rate": 0.6,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ]
   },
   "dss_abx_natf0": {
-   "identified": 5,
+   "identified": 6,
    "n": 10,
-   "rate": 0.5,
+   "rate": 0.6,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ]
   },
   "nat_abx": {
@@ -130,64 +130,64 @@
     1.0
    ],
    "given_distribution": {
-    "b": 3,
-    "a": 3
+    "b": 5,
+    "a": 1
    }
   },
   "degraded_abx": {
    "n": 10,
-   "identified": 5,
-   "rate": 0.5,
+   "identified": 6,
+   "rate": 0.6,
    "chance": 0.5,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ],
    "given_distribution": {
-    "b": 5,
-    "a": 5
+    "b": 6,
+    "a": 4
    }
   },
   "dss_abx_120": {
    "n": 10,
-   "identified": 5,
-   "rate": 0.5,
+   "identified": 6,
+   "rate": 0.6,
    "chance": 0.5,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ],
    "given_distribution": {
-    "b": 5,
-    "a": 5
+    "b": 6,
+    "a": 4
    }
   },
   "dss_abx_385": {
    "n": 10,
-   "identified": 5,
-   "rate": 0.5,
+   "identified": 6,
+   "rate": 0.6,
    "chance": 0.5,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ],
    "given_distribution": {
-    "b": 3,
-    "a": 7
+    "a": 6,
+    "b": 4
    }
   },
   "dss_abx_natf0": {
    "n": 10,
-   "identified": 5,
-   "rate": 0.5,
+   "identified": 6,
+   "rate": 0.6,
    "chance": 0.5,
    "wilson95": [
-    0.2366,
-    0.7634
+    0.3127,
+    0.8318
    ],
    "given_distribution": {
-    "a": 5,
-    "b": 5
+    "b": 4,
+    "a": 6
    }
   },
   "nat_abx": {
@@ -228,7 +228,8 @@
     1.0
    ],
    "given_distribution": {
-    "a": 3
+    "a": 2,
+    "b": 1
    }
   },
   "nat_abx@natf0": {
@@ -241,18 +242,18 @@
     1.0
    ],
    "given_distribution": {
-    "a": 2,
-    "b": 2
+    "b": 1,
+    "a": 3
    }
   }
  },
  "side_bias_check": {
-  "given_a": 29,
-  "given_b": 21,
+  "given_a": 27,
+  "given_b": 23,
   "truth_a": 25,
   "truth_b": 25,
   "note": "with Amendment-4 variable play order, given_a/given_b are POSITIONAL (first/second reference) preference counts; identity attribution uses the keys' per-trial pos1_vowel/pos2_vowel mapping (archived packages had a fixed A-B order where position == vowel side)",
-  "a_side_share": 0.58
+  "a_side_share": 0.54
  },
  "play_order_check": {
   "rule": "anchor play order counterbalanced per trial: play_order AB = side-a vowel first; BA = side-b vowel first; answer options are POSITIONAL ('第一个参考'/'第二个参考'); the per-trial pos1_vowel / pos2_vowel / answer_key fields are the scoring map",
@@ -333,10 +334,10 @@
    "o": {
     "n": 5,
     "attributed": {
-     "o": 2,
-     "u": 3
+     "o": 1,
+     "u": 4
     },
-    "identified": 2
+    "identified": 1
    }
   },
   "P4": {
@@ -351,38 +352,36 @@
    "u": {
     "n": 5,
     "attributed": {
-     "o": 1,
-     "u": 4
+     "u": 5
     },
-    "identified": 4
+    "identified": 5
    }
   },
   "P5": {
    "a": {
     "n": 5,
     "attributed": {
-     "a": 1,
-     "u": 4
+     "a": 4,
+     "u": 1
     },
-    "identified": 1
+    "identified": 4
    },
    "u": {
     "n": 5,
     "attributed": {
-     "a": 1,
-     "u": 4
+     "u": 5
     },
-    "identified": 4
+    "identified": 5
    }
   }
  },
  "sensitivity": {
   "canonical_pooled": {
-   "identified": 15,
+   "identified": 18,
    "n": 30
   },
   "degraded_pooled": {
-   "identified": 5,
+   "identified": 6,
    "n": 10
   },
   "rule": "(canonical pooled - degraded pooled) >= 0.20 else NO_VERDICT_INSENSITIVE",
