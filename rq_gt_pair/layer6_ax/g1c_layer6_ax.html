@@ -27,6 +27,18 @@ cited)</p>
 function exportJSON(){
   const listener=document.getElementById('listener').value.trim();
   const answers=[];
+  let unanswered=[];
+  document.querySelectorAll('.trial').forEach(d=>{
+    const i=+d.dataset.i;
+    const sel=d.querySelector('input:checked');
+    if(!sel){const b=d.querySelector('b'); unanswered.push(b?b.textContent:('#'+(i+1)));}
+    answers.push({trial_index:i, answer: sel?sel.value:null});
+  });
+  if(unanswered.length){
+    alert('还有 '+unanswered.length+' 题未作答: '+unanswered.join(', ')+'
+(Unanswered trials — please answer all before exporting; pre-registered session validity requires 100% completion.)');
+    return;
+  }
   document.querySelectorAll('.trial').forEach(d=>{
     const i=+d.dataset.i;
     const sel=d.querySelector('input:checked');

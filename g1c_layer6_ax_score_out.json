@@ -1,531 +1,63 @@
 {
  "gate": "LAYER-6 Human Linguistic Identity acceptance -- AX Joint-Unit PRIMARY assay (Ruling A; DR: docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md)",
- "status": "SCORED",
+ "status": "NO_VALID_SESSION",
  "provenance": {
   "rule": "SS12: listener + ts required; UNATTESTED evidence must not be cited as human evidence",
   "keys_separated_from_sheet": true,
   "sessions": [
    {
-    "session_file": "g1c_layer6_ax_answers.json",
+    "session_file": "g1c_layer6_ax_answers_2.json",
     "listener": "001",
-    "ts": "2026-10-06T01:41:03.955Z",
-    "answered": 96,
+    "ts": "2026-10-06T02:22:43.559Z",
+    "answered": 95,
     "total": 96,
-    "catch_compliance": "6/6",
+    "catch_compliance": "4/6",
     "attested": true,
-    "session_valid": true,
-    "invalid_reason": null
+    "session_valid": false,
+    "invalid_reason": "incomplete answers"
    }
   ],
   "n_sessions": 1,
-  "n_valid_sessions": 1,
+  "n_valid_sessions": 0,
   "registered_panel_n": 5,
   "governing_dr": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md"
  },
  "pilot_tag": [
-  "PILOT_SINGLE_LISTENER"
+  "PILOT_N_BELOW_REGISTERED"
  ],
- "verdict": "NO_VERDICT_INSENSITIVE",
+ "verdict": "NO_VERDICT_EXECUTION_INVALID",
  "verdict_basis": {
-  "rule": "degraded-line rejection 0.3 < 0.7: listeners cannot reject the known 50% identity loss -> the assay is insensitive; no Layer-6 claim either way (construction evidence re-examined before any re-run)",
-  "degraded_rejection": 0.3
+  "rule": "no valid session (catch compliance / completeness / provenance); rates still reported"
  },
  "tags": [
-  "PILOT_SINGLE_LISTENER"
+  "PILOT_N_BELOW_REGISTERED"
  ],
  "tags_note": "PILOT_* tags make the result DIRECTIONAL ONLY; a formal GO/NO-GO requires the pre-registered N or a registered reduction decision",
- "cells": {
-  "catch": {
-   "accepted": 6,
-   "n": 6,
-   "rate": 1.0,
-   "wilson95": [
-    0.6097,
-    1.0
-   ]
-  },
-  "degraded_diff": {
-   "accepted": 3,
-   "n": 10,
-   "rate": 0.3,
-   "wilson95": [
-    0.1078,
-    0.6032
-   ]
-  },
-  "diff_real_120": {
-   "accepted": 8,
-   "n": 10,
-   "rate": 0.8,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ]
-  },
-  "diff_real_385": {
-   "accepted": 8,
-   "n": 10,
-   "rate": 0.8,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ]
-  },
-  "dss_foil_diff": {
-   "accepted": 4,
-   "n": 10,
-   "rate": 0.4,
-   "wilson95": [
-    0.1682,
-    0.6873
-   ]
-  },
-  "dss_same_120": {
-   "accepted": 6,
-   "n": 10,
-   "rate": 0.6,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ]
-  },
-  "dss_same_385": {
-   "accepted": 6,
-   "n": 10,
-   "rate": 0.6,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ]
-  },
-  "dss_same_natf0": {
-   "accepted": 6,
-   "n": 10,
-   "rate": 0.6,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ]
-  },
-  "same_real_120": {
-   "accepted": 2,
-   "n": 10,
-   "rate": 0.2,
-   "wilson95": [
-    0.0567,
-    0.5098
-   ]
-  },
-  "same_real_385": {
-   "accepted": 8,
-   "n": 10,
-   "rate": 0.8,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ]
-  }
- },
- "per_group_summary": {
-  "catch": {
-   "n": 6,
-   "accepted": 6,
-   "rate": 1.0,
-   "chance": null,
-   "wilson95": [
-    0.6097,
-    1.0
-   ],
-   "given_distribution": {
-    "same": 6
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 1.0,
-    "different_is_modal": false
-   }
-  },
-  "degraded_diff": {
-   "n": 10,
-   "accepted": 3,
-   "rate": 0.3,
-   "chance": 0.5,
-   "wilson95": [
-    0.1078,
-    0.6032
-   ],
-   "given_distribution": {
-    "different": 3,
-    "same": 7
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.7,
-    "different_is_modal": false
-   }
-  },
-  "diff_real_120": {
-   "n": 10,
-   "accepted": 8,
-   "rate": 0.8,
-   "chance": 0.5,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ],
-   "given_distribution": {
-    "different": 8,
-    "same": 2
-   },
-   "modal_response": {
-    "modal_given": "different",
-    "modal_share": 0.8,
-    "different_is_modal": true
-   }
-  },
-  "diff_real_385": {
-   "n": 10,
-   "accepted": 8,
-   "rate": 0.8,
-   "chance": 0.5,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ],
-   "given_distribution": {
-    "different": 8,
-    "same": 2
-   },
-   "modal_response": {
-    "modal_given": "different",
-    "modal_share": 0.8,
-    "different_is_modal": true
-   }
-  },
-  "dss_foil_diff": {
-   "n": 10,
-   "accepted": 4,
-   "rate": 0.4,
-   "chance": 0.5,
-   "wilson95": [
-    0.1682,
-    0.6873
-   ],
-   "given_distribution": {
-    "same": 6,
-    "different": 4
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.6,
-    "different_is_modal": false
-   }
-  },
-  "dss_same_120": {
-   "n": 10,
-   "accepted": 6,
-   "rate": 0.6,
-   "chance": 0.5,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ],
-   "given_distribution": {
-    "different": 4,
-    "same": 6
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.6,
-    "different_is_modal": false
-   }
-  },
-  "dss_same_385": {
-   "n": 10,
-   "accepted": 6,
-   "rate": 0.6,
-   "chance": 0.5,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ],
-   "given_distribution": {
-    "different": 4,
-    "same": 6
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.6,
-    "different_is_modal": false
-   }
-  },
-  "dss_same_natf0": {
-   "n": 10,
-   "accepted": 6,
-   "rate": 0.6,
-   "chance": 0.5,
-   "wilson95": [
-    0.3127,
-    0.8318
-   ],
-   "given_distribution": {
-    "same": 6,
-    "different": 4
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.6,
-    "different_is_modal": false
-   }
-  },
-  "same_real_120": {
-   "n": 10,
-   "accepted": 2,
-   "rate": 0.2,
-   "chance": 0.5,
-   "wilson95": [
-    0.0567,
-    0.5098
-   ],
-   "given_distribution": {
-    "different": 8,
-    "same": 2
-   },
-   "modal_response": {
-    "modal_given": "different",
-    "modal_share": 0.8,
-    "different_is_modal": true
-   }
-  },
-  "same_real_385": {
-   "n": 10,
-   "accepted": 8,
-   "rate": 0.8,
-   "chance": 0.5,
-   "wilson95": [
-    0.4902,
-    0.9433
-   ],
-   "given_distribution": {
-    "same": 8,
-    "different": 2
-   },
-   "modal_response": {
-    "modal_given": "same",
-    "modal_share": 0.8,
-    "different_is_modal": false
-   }
-  }
- },
+ "cells": {},
+ "per_group_summary": {},
  "reference_lines": {
   "natural_baseline": {
-   "same_real_385": {
-    "n": 10,
-    "accepted": 8,
-    "rate": 0.8,
-    "chance": 0.5,
-    "wilson95": [
-     0.4902,
-     0.9433
-    ],
-    "given_distribution": {
-     "same": 8,
-     "different": 2
-    },
-    "modal_response": {
-     "modal_given": "same",
-     "modal_share": 0.8,
-     "different_is_modal": false
-    }
-   },
-   "same_real_120": {
-    "n": 10,
-    "accepted": 2,
-    "rate": 0.2,
-    "chance": 0.5,
-    "wilson95": [
-     0.0567,
-     0.5098
-    ],
-    "given_distribution": {
-     "different": 8,
-     "same": 2
-    },
-    "modal_response": {
-     "modal_given": "different",
-     "modal_share": 0.8,
-     "different_is_modal": true
-    }
-   },
+   "same_real_385": null,
+   "same_real_120": null,
    "pooled_registers": {
-    "accepted": 10,
-    "n": 20
+    "accepted": 0,
+    "n": 0
    }
   },
   "dss_canonical": {
-   "dss_same_natf0": {
-    "n": 10,
-    "accepted": 6,
-    "rate": 0.6,
-    "chance": 0.5,
-    "wilson95": [
-     0.3127,
-     0.8318
-    ],
-    "given_distribution": {
-     "same": 6,
-     "different": 4
-    },
-    "modal_response": {
-     "modal_given": "same",
-     "modal_share": 0.6,
-     "different_is_modal": false
-    }
-   },
-   "dss_same_385": {
-    "n": 10,
-    "accepted": 6,
-    "rate": 0.6,
-    "chance": 0.5,
-    "wilson95": [
-     0.3127,
-     0.8318
-    ],
-    "given_distribution": {
-     "different": 4,
-     "same": 6
-    },
-    "modal_response": {
-     "modal_given": "same",
-     "modal_share": 0.6,
-     "different_is_modal": false
-    }
-   },
-   "dss_same_120": {
-    "n": 10,
-    "accepted": 6,
-    "rate": 0.6,
-    "chance": 0.5,
-    "wilson95": [
-     0.3127,
-     0.8318
-    ],
-    "given_distribution": {
-     "different": 4,
-     "same": 6
-    },
-    "modal_response": {
-     "modal_given": "same",
-     "modal_share": 0.6,
-     "different_is_modal": false
-    }
-   }
+   "dss_same_natf0": null,
+   "dss_same_385": null,
+   "dss_same_120": null
   },
   "known_degraded": {
-   "degraded_diff_rejection": {
-    "n": 10,
-    "accepted": 3,
-    "rate": 0.3,
-    "chance": 0.5,
-    "wilson95": [
-     0.1078,
-     0.6032
-    ],
-    "given_distribution": {
-     "different": 3,
-     "same": 7
-    },
-    "modal_response": {
-     "modal_given": "same",
-     "modal_share": 0.7,
-     "different_is_modal": false
-    }
-   },
+   "degraded_diff_rejection": null,
    "construction": "50% a19 interpolation toward the pre-registered foil (known identity loss by construction; sensitivity control)"
   }
  },
  "per_vowel_recovery_dss_same": {
-  "dss_same_natf0": {
-   "a": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "e": {
-    "n": 2,
-    "accepted": 0,
-    "rate": 0.0
-   },
-   "i": {
-    "n": 2,
-    "accepted": 0,
-    "rate": 0.0
-   },
-   "o": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "u": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   }
-  },
-  "dss_same_385": {
-   "a": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "e": {
-    "n": 2,
-    "accepted": 0,
-    "rate": 0.0
-   },
-   "i": {
-    "n": 2,
-    "accepted": 0,
-    "rate": 0.0
-   },
-   "o": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "u": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   }
-  },
-  "dss_same_120": {
-   "a": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "e": {
-    "n": 2,
-    "accepted": 1,
-    "rate": 0.5
-   },
-   "i": {
-    "n": 2,
-    "accepted": 0,
-    "rate": 0.0
-   },
-   "o": {
-    "n": 2,
-    "accepted": 2,
-    "rate": 1.0
-   },
-   "u": {
-    "n": 2,
-    "accepted": 1,
-    "rate": 0.5
-   }
-  }
+  "dss_same_natf0": {},
+  "dss_same_385": {},
+  "dss_same_120": {}
  },
  "decision_rules_frozen": {
   "non_inferiority_delta": 0.15,
