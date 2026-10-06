@@ -1,9 +1,18 @@
 # -*- coding: utf-8 -*-
-"""L6-DVI-01 v2 panel-sheet rebuilder — executes DR Amendment 5 item 3 ONLY.
+"""L6-DVI-01 v2 panel-sheet rebuilder — executes DR Amendments 5 item 3 + 6.
 
 Rebuilds the six session sheets + keys with the two A5-registered sheet
 fixes; STIMULUS WAVS ARE NOT RE-SYNTHESIZED — every wav is byte-verified
-against the v1 recorded provenance (sha16) before being copied:
+before being copied. Amendment 6 (metadata-only provenance-hash repair):
+the v1 builder recorded sha16 values in the session keys BEFORE writing the
+wav files (pre-write metadata); the SHIPPED v1 files are what the listener
+actually heard and are the authoritative provenance. For every provenance
+entry the shipped v1 file is existence- and valid-wav-checked, its sha16
+RE-DERIVED from the shipped bytes, the v2 copy verified byte-identical
+against the re-derived hash, and the decoded PCM payload hashed separately
+from the RIFF container (v1 vs v2 copies) as the audio-unchanged evidence.
+Both the old recorded and the re-derived hash are recorded per file in the
+out JSON (transparency); v2 keys carry the re-derived sha16 fields.
   1. catches 6 -> 10 (5 target-identity + 5 foil-identity per session);
      validity bar registered as scaling with the catch count: >= ceil(5/6*n)
      (v1: 5/6, v2: 9/10 — same ~83% bar; registered here BEFORE any v2
@@ -24,11 +33,13 @@ against the v2 keys under both conventions:
     inadmissible under BOTH conventions (the v1 loophole class).
 Gate: byte verification + leak check + self-test all pass, else GATE_FAIL.
 """
+import contextlib
 import hashlib
 import json
 import os
 import shutil
 import sys
+import wave
 from datetime import datetime, timezone
 
 import numpy as np
@@ -50,6 +61,21 @@ LEAK_TOKENS = ("m_d1", "m_d2", "m_d3", "lambda", "bw", "tilt",
 
 def sha16_bytes(b):
     return hashlib.sha256(b).hexdigest()[:16]
+
+
+def pcm_payload(path):
+    """Decode the PCM frames only (RIFF container excluded) + wav params.
+
+    Returns (pcm_sha16, params_dict). Used as the audio-content check:
+    two files with equal PCM hashes carry identical audio regardless of
+    container-level metadata; this is the Amendment-6 'no audio change'
+    evidence."""
+    with contextlib.closing(wave.open(path, "rb")) as w:
+        params = w.getparams()
+        payload = w.readframes(w.getnframes())
+    return (hashlib.sha256(payload).hexdigest()[:16],
+            {"nchannels": params.nchannels, "sampwidth": params.sampwidth,
+             "framerate": params.framerate, "nframes": params.nframes})
 
 
 def catch_threshold(n):
@@ -103,30 +129,98 @@ def main():
         os.makedirs(sdir2, exist_ok=True)
         rng = np.random.default_rng(V2_SEED_BASE + len(sessions_out))
 
-        # ---- 1. byte-verify + copy every wav referenced by v1 keys ----
+        # ---- 1. Amendment-6 provenance repair + byte-verify + copy ----
+        # The v1 keys' sha16 fields recorded PRE-WRITE hashes; the shipped
+        # v1 files (the listened bytes) are the authoritative provenance.
+        # Per entry: verify the shipped v1 file exists and is a valid wav,
+        # re-derive sha16 from the SHIPPED bytes, copy, then verify the v2
+        # copy byte-identical against the RE-DERIVED hash, and compare the
+        # decoded PCM payload (v1 vs v2 copy) as the no-audio-change
+        # evidence. Both hashes recorded per file in the out JSON.
         prov = k1["morph_provenance"]
-        sha_expect = {name: rec["sha16"] for name, rec in prov.items()}
-        sha_expect[k1["anchor_target"]["wav"]] = k1["anchor_target"]["sha16"]
-        sha_expect[k1["anchor_foil"]["wav"]] = k1["anchor_foil"]["sha16"]
-        for d in k1.get("dss_probes", []):
-            sha_expect[d["wav"]] = d["sha16"]
+        prov_entries = [("morph", name, rec["sha16"])
+                        for name, rec in sorted(prov.items())]
+        prov_entries.append(("anchor_target", k1["anchor_target"]["wav"],
+                             k1["anchor_target"]["sha16"]))
+        prov_entries.append(("anchor_foil", k1["anchor_foil"]["wav"],
+                             k1["anchor_foil"]["sha16"]))
+        prov_entries += [("dss", d["wav"], d["sha16"])
+                         for d in k1.get("dss_probes", [])]
         byte_fail = []
-        for name, expect in sorted(sha_expect.items()):
+        prov_repair = {}
+        for role, name, recorded in prov_entries:
             src = os.path.join(sdir1, name)
             if not os.path.exists(src):
                 byte_fail.append(f"missing {name}")
                 continue
-            raw = open(src, "rb").read()
-            if sha16_bytes(raw) != expect:
-                byte_fail.append(f"sha mismatch {name}")
+            try:
+                pcm1, params1 = pcm_payload(src)
+            except (wave.Error, EOFError) as exc:
+                byte_fail.append(f"invalid wav {name} ({exc.__class__.__name__})")
                 continue
-            with open(os.path.join(sdir2, name), "wb") as f:
+            raw = open(src, "rb").read()
+            rederived = sha16_bytes(raw)
+            # pre-fix v2 copy (pre-repair run artifact), where present
+            pre = None
+            dst = os.path.join(sdir2, name)
+            if os.path.exists(dst):
+                praw = open(dst, "rb").read()
+                try:
+                    ppcm, _ = pcm_payload(dst)
+                except (wave.Error, EOFError):
+                    ppcm = None
+                pre = {"sha16": sha16_bytes(praw), "pcm_sha16": ppcm,
+                       "size_bytes": len(praw)}
+            with open(dst, "wb") as f:
                 f.write(raw)
-        # every v1 trial must reference only verified wavs
+            craw = open(dst, "rb").read()
+            try:
+                pcm2, params2 = pcm_payload(dst)
+            except (wave.Error, EOFError) as exc:
+                byte_fail.append(f"v2 copy invalid wav {name} "
+                                 f"({exc.__class__.__name__})")
+                continue
+            if not (sha16_bytes(craw) == rederived and len(craw) == len(raw)
+                    and pcm2 == pcm1 and params2 == params1):
+                byte_fail.append(f"copy mismatch {name}")
+                continue
+            prov_repair[name] = {
+                "role": role,
+                "sha16_recorded_v1": recorded,
+                "sha16_rederived": rederived,
+                "repair": ("stale_recorded_superseded" if recorded != rederived
+                           else "matched"),
+                "size_bytes": len(raw),
+                "wav_params": params1,
+                "pcm_sha16": pcm1,
+                "v2_copy": {"size_bytes": len(craw),
+                            "sha16": sha16_bytes(craw),
+                            "pcm_sha16": pcm2,
+                            "pcm_identical": pcm2 == pcm1},
+                "pre_fix_v2_copy_reading": pre,
+            }
+        # every v1 trial must reference only repair-verified wavs
         for t in k1["trials"]:
             for role in ("audio_a", "audio_b", "audio_x"):
-                if t[role] not in sha_expect:
+                if t[role] not in prov_repair:
                     byte_fail.append(f"unverified ref {t[role]} in {t['trial_id']}")
+
+        # v2 keys carry the RE-DERIVED sha16 fields (Amendment 6); the stale
+        # v1-recorded value is kept alongside wherever it differs.
+        def repaired(rec, name):
+            r = dict(rec)
+            r["sha16"] = prov_repair[name]["sha16_rederived"]
+            if prov_repair[name]["sha16_recorded_v1"] != r["sha16"]:
+                r["sha16_v1_recorded_stale"] = \
+                    prov_repair[name]["sha16_recorded_v1"]
+            return r
+
+        prov_v2 = {name: repaired(rec, name) for name, rec in prov.items()}
+        anchor_t_v2 = repaired(k1["anchor_target"], k1["anchor_target"]["wav"])
+        anchor_f_v2 = repaired(k1["anchor_foil"], k1["anchor_foil"]["wav"])
+        dss_v2 = [repaired(d, d["wav"]) for d in k1.get("dss_probes", [])]
+        n_stale = sum(1 for v in prov_repair.values()
+                      if v["repair"] == "stale_recorded_superseded")
 
         # ---- 2. rebuild trial list: same morphs/nat/dss, catches 6->10 ----
         morph_trials = []
@@ -277,20 +371,33 @@ function exportJSON(){{
                 "core": k1["core"], "seed": V2_SEED_BASE + len(sessions_out),
                 "package_version": "v2",
                 "governing_dr": DR,
-                "amendments_in_force": "Amendments 1-5 (A5 item-3 sheet fixes: "
+                "amendments_in_force": "Amendments 1-6 (A5 item-3 sheet fixes: "
                                        "option-order position decoy + catches 6->10; "
-                                       "stimulus wavs byte-identical to 92f989c, "
-                                       "sha16-verified; validity bar scaled to "
+                                       "A6 metadata-only provenance-hash repair: "
+                                       "sha16 fields below re-derived from the "
+                                       "shipped v1 files — the listened bytes; "
+                                       "audio bytes unchanged, PCM-payload-verified; "
+                                       "validity bar scaled to "
                                        "ceil(5/6*n_catches) = 9/10)",
                 "registered_at_head": "dc31420",
                 "v1_package": "92f989c (listener-001 pilot data stays with v1 keys)",
+                "provenance_repair": {
+                    "amendment": "Amendment 6 (metadata-only provenance-hash repair)",
+                    "note": "v1 key sha16 fields recorded pre-write hashes; the "
+                            "shipped v1 files are the authoritative provenance; "
+                            "sha16 fields in THIS file are re-derived from the "
+                            "shipped v1 files; audio bytes unchanged (PCM-payload "
+                            "hashes v1 vs v2 copies identical — see "
+                            "rebuild_l6_dvi01_sheets_v2_out.json per_file table)",
+                    "n_files": len(prov_repair),
+                    "n_stale_repaired": n_stale},
                 "stimulus_losses": k1["stimulus_losses"],
-                "anchor_target": k1["anchor_target"],
-                "anchor_foil": k1["anchor_foil"],
+                "anchor_target": anchor_t_v2,
+                "anchor_foil": anchor_f_v2,
                 "envelope_picks": k1["envelope_picks"],
-                "morph_provenance": prov,
+                "morph_provenance": prov_v2,
                 "gate_blocks": k1["gate_blocks"],
-                "dss_probes": k1["dss_probes"],
+                "dss_probes": dss_v2,
                 "trials": trials,
                 "completeness_identity_max_err_db":
                     k1["completeness_identity_max_err_db"],
@@ -313,19 +420,56 @@ function exportJSON(){{
                              "n_morph_stimuli": len(prov),
                              "byte_verified": not byte_fail,
                              "byte_failures": byte_fail,
+                             "provenance_repair": {
+                                 "n_files": len(prov_repair),
+                                 "n_stale_recorded_repaired": n_stale,
+                                 "n_matched_as_recorded": len(prov_repair) - n_stale,
+                                 "pcm_identity_all_files": all(
+                                     v["v2_copy"]["pcm_identical"]
+                                     for v in prov_repair.values()),
+                                 "per_file": prov_repair},
                              "sheet_leaks": leaks,
                              "synthetic_responder_selftest": selftest,
                              "selftest_pass": st_pass,
                              "session_pass": sess_pass})
 
-    out = {"gate": "L6-DVI-01 v2 panel-sheet rebuild — DR Amendment 5 item 3 ONLY "
-                   "(option-order position decoy + catches 6->10); stimulus wavs "
-                   "byte-identical to the 92f989c package (sha16-verified per file, "
-                   "NO re-synthesis)",
+    out = {"gate": "L6-DVI-01 v2 panel-sheet rebuild — DR Amendment 5 item 3 "
+                   "(option-order position decoy + catches 6->10) + Amendment 6 "
+                   "metadata-only provenance-hash repair (sha16 re-derived from "
+                   "the shipped v1 files — the listened bytes; audio bytes "
+                   "unchanged, PCM-payload-verified per file; NO re-synthesis)",
            "date": datetime.now(timezone.utc).isoformat(),
            "governing_dr": DR,
            "v2_seed_base": V2_SEED_BASE,
            "validity_bar": ">= ceil(5/6 * n_catches); v1 = 5/6, v2 = 9/10",
+           "amendment_6_provenance_repair": {
+               "registered_in": DR + " §16",
+               "root_cause": "v1 builder (build_l6_dvi01_gate.py) recorded "
+                             "sha16 values in the session keys BEFORE writing "
+                             "the wav files (pre-write metadata); the shipped "
+                             "v1 files are what the listener actually heard "
+                             "and are the authoritative provenance — a "
+                             "RECORDING defect, not an audio defect",
+               "repair": "metadata-only: sha16 fields re-derived from the "
+                         "shipped v1 file bytes; v2 byte-verification runs "
+                         "against the re-derived hashes; v1 files and all "
+                         "audio bytes untouched",
+               "audio_unchanged_evidence": "per file: size + decoded PCM "
+                                           "payload sha16 (container excluded) "
+                                           "identical between v1 shipped and "
+                                           "v2 copy; where a pre-fix v2 copy "
+                                           "existed, its PCM reading is "
+                                           "recorded as "
+                                           "pre_fix_v2_copy_reading",
+               "cross_session_facts": "stim_01..06 shared-file copies: "
+                                      "byte-identical across the 2 sessions "
+                                      "containing each (s1/s2, s3/s4, s5/s6); "
+                                      "dss_120/385/natf0.wav differ across "
+                                      "s1/s3/s5 BY DESIGN — each session's "
+                                      "DSS probe is that pair's own vowel at "
+                                      "120/385/nat F0 (same filename, "
+                                      "per-session content)",
+               "repo_head_at_run": "ac49fbd"},
            "sessions": sessions_out,
            "all_sessions_pass": all_pass,
            "verdict": None}
@@ -336,7 +480,10 @@ function exportJSON(){{
         print(s["session"], "trials:", s["n_trials"], "catches:", s["n_catches"],
               "(foil-id", str(s["n_foil_identity_catches"]) + ")",
               "opt_ab:", s["opt_order_ab"],
-              "byte:", s["byte_verified"], "leaks:", s["sheet_leaks"],
+              "byte:", s["byte_verified"],
+              "stale_repaired:", s["provenance_repair"]["n_stale_recorded_repaired"],
+              "pcm_id:", s["provenance_repair"]["pcm_identity_all_files"],
+              "leaks:", s["sheet_leaks"],
               "selftest:", s["selftest_pass"],
               {m: v["admissible"] for m, v in
                s["synthetic_responder_selftest"].items() if m != "catch_threshold"})

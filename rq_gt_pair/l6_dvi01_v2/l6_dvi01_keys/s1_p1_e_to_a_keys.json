@@ -6,23 +6,31 @@
  "seed": 20361006,
  "package_version": "v2",
  "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
- "amendments_in_force": "Amendments 1-5 (A5 item-3 sheet fixes: option-order position decoy + catches 6->10; stimulus wavs byte-identical to 92f989c, sha16-verified; validity bar scaled to ceil(5/6*n_catches) = 9/10)",
+ "amendments_in_force": "Amendments 1-6 (A5 item-3 sheet fixes: option-order position decoy + catches 6->10; A6 metadata-only provenance-hash repair: sha16 fields below re-derived from the shipped v1 files — the listened bytes; audio bytes unchanged, PCM-payload-verified; validity bar scaled to ceil(5/6*n_catches) = 9/10)",
  "registered_at_head": "dc31420",
  "v1_package": "92f989c (listener-001 pilot data stays with v1 keys)",
+ "provenance_repair": {
+  "amendment": "Amendment 6 (metadata-only provenance-hash repair)",
+  "note": "v1 key sha16 fields recorded pre-write hashes; the shipped v1 files are the authoritative provenance; sha16 fields in THIS file are re-derived from the shipped v1 files; audio bytes unchanged (PCM-payload hashes v1 vs v2 copies identical — see rebuild_l6_dvi01_sheets_v2_out.json per_file table)",
+  "n_files": 20,
+  "n_stale_repaired": 5
+ },
  "stimulus_losses": [],
  "anchor_target": {
   "wav": "stim_02.wav",
   "cut_id": "real_syl_v3_ge_P1b",
-  "sha16": "9e9536526a448624",
+  "sha16": "d199d06420e11b97",
   "f0_hz": 311.24,
-  "vowel": "e"
+  "vowel": "e",
+  "sha16_v1_recorded_stale": "9e9536526a448624"
  },
  "anchor_foil": {
   "wav": "stim_01.wav",
   "cut_id": "real_ba",
-  "sha16": "a7448cd1e3f46bd9",
+  "sha16": "2059c0e045b0679c",
   "f0_hz": 415.46,
-  "vowel": "a"
+  "vowel": "a",
+  "sha16_v1_recorded_stale": "a7448cd1e3f46bd9"
  },
  "envelope_picks": {
   "target": {
@@ -1332,19 +1340,22 @@
    "wav": "dss_120.wav",
    "pitch": "120",
    "src_trial": "lab_06",
-   "sha16": "8fefbb2516a49fbd"
+   "sha16": "643835e4c8db4eff",
+   "sha16_v1_recorded_stale": "8fefbb2516a49fbd"
   },
   {
    "wav": "dss_natf0.wav",
    "pitch": "natf0",
    "src_trial": "lab_24",
-   "sha16": "89ddf109f45a5095"
+   "sha16": "442cd68b460a9134",
+   "sha16_v1_recorded_stale": "89ddf109f45a5095"
   },
   {
    "wav": "dss_385.wav",
    "pitch": "385",
    "src_trial": "lab_51",
-   "sha16": "2ced50c801d0f235"
+   "sha16": "87a691fa0edd2ad8",
+   "sha16_v1_recorded_stale": "2ced50c801d0f235"
   }
  ],
  "trials": [

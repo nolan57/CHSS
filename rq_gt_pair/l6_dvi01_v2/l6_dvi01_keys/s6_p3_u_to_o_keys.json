@@ -6,23 +6,31 @@
  "seed": 20361011,
  "package_version": "v2",
  "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
- "amendments_in_force": "Amendments 1-5 (A5 item-3 sheet fixes: option-order position decoy + catches 6->10; stimulus wavs byte-identical to 92f989c, sha16-verified; validity bar scaled to ceil(5/6*n_catches) = 9/10)",
+ "amendments_in_force": "Amendments 1-6 (A5 item-3 sheet fixes: option-order position decoy + catches 6->10; A6 metadata-only provenance-hash repair: sha16 fields below re-derived from the shipped v1 files — the listened bytes; audio bytes unchanged, PCM-payload-verified; validity bar scaled to ceil(5/6*n_catches) = 9/10)",
  "registered_at_head": "dc31420",
  "v1_package": "92f989c (listener-001 pilot data stays with v1 keys)",
+ "provenance_repair": {
+  "amendment": "Amendment 6 (metadata-only provenance-hash repair)",
+  "note": "v1 key sha16 fields recorded pre-write hashes; the shipped v1 files are the authoritative provenance; sha16 fields in THIS file are re-derived from the shipped v1 files; audio bytes unchanged (PCM-payload hashes v1 vs v2 copies identical — see rebuild_l6_dvi01_sheets_v2_out.json per_file table)",
+  "n_files": 17,
+  "n_stale_repaired": 2
+ },
  "stimulus_losses": [],
  "anchor_target": {
   "wav": "stim_05.wav",
   "cut_id": "real_bu",
-  "sha16": "2a4299d6544d7a66",
+  "sha16": "43a1a754444cf983",
   "f0_hz": 260.21,
-  "vowel": "u"
+  "vowel": "u",
+  "sha16_v1_recorded_stale": "2a4299d6544d7a66"
  },
  "anchor_foil": {
   "wav": "stim_06.wav",
   "cut_id": "real_bo",
-  "sha16": "5a32d379f87a68a5",
+  "sha16": "b4bf50fab46ecf33",
   "f0_hz": 205.34,
-  "vowel": "o"
+  "vowel": "o",
+  "sha16_v1_recorded_stale": "5a32d379f87a68a5"
  },
  "envelope_picks": {
   "target": {

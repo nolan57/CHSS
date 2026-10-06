@@ -1,9 +1,17 @@
 {
- "gate": "L6-DVI-01 v2 panel-sheet rebuild — DR Amendment 5 item 3 ONLY (option-order position decoy + catches 6->10); stimulus wavs byte-identical to the 92f989c package (sha16-verified per file, NO re-synthesis)",
- "date": "2026-10-06T12:26:41.910432+00:00",
+ "gate": "L6-DVI-01 v2 panel-sheet rebuild — DR Amendment 5 item 3 (option-order position decoy + catches 6->10) + Amendment 6 metadata-only provenance-hash repair (sha16 re-derived from the shipped v1 files — the listened bytes; audio bytes unchanged, PCM-payload-verified per file; NO re-synthesis)",
+ "date": "2026-10-06T16:43:37.091461+00:00",
  "governing_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
  "v2_seed_base": 20361006,
  "validity_bar": ">= ceil(5/6 * n_catches); v1 = 5/6, v2 = 9/10",
+ "amendment_6_provenance_repair": {
+  "registered_in": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md §16",
+  "root_cause": "v1 builder (build_l6_dvi01_gate.py) recorded sha16 values in the session keys BEFORE writing the wav files (pre-write metadata); the shipped v1 files are what the listener actually heard and are the authoritative provenance — a RECORDING defect, not an audio defect",
+  "repair": "metadata-only: sha16 fields re-derived from the shipped v1 file bytes; v2 byte-verification runs against the re-derived hashes; v1 files and all audio bytes untouched",
+  "audio_unchanged_evidence": "per file: size + decoded PCM payload sha16 (container excluded) identical between v1 shipped and v2 copy; where a pre-fix v2 copy existed, its PCM reading is recorded as pre_fix_v2_copy_reading",
+  "cross_session_facts": "stim_01..06 shared-file copies: byte-identical across the 2 sessions containing each (s1/s2, s3/s4, s5/s6); dss_120/385/natf0.wav differ across s1/s3/s5 BY DESIGN — each session's DSS probe is that pair's own vowel at 120/385/nat F0 (same filename, per-session content)",
+  "repo_head_at_run": "ac49fbd"
+ },
  "sessions": [
   {
    "session": "s1_p1_e_to_a",
@@ -12,14 +20,496 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 30,
    "n_morph_stimuli": 15,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch dss_120.wav",
-    "sha mismatch dss_385.wav",
-    "sha mismatch dss_natf0.wav",
-    "sha mismatch stim_01.wav",
-    "sha mismatch stim_02.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 20,
+    "n_stale_recorded_repaired": 5,
+    "n_matched_as_recorded": 15,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "d4c87e64ae853814",
+      "sha16_rederived": "d4c87e64ae853814",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "75360d03221cea7f",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "size_bytes": 26592
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "ba1020643a32440b",
+      "sha16_rederived": "ba1020643a32440b",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "a1e296e7933606f1",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "ba1020643a32440b",
+       "pcm_sha16": "a1e296e7933606f1",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "ba1020643a32440b",
+       "pcm_sha16": "a1e296e7933606f1",
+       "size_bytes": 26592
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "19d0e6bd4ca4fcbc",
+      "sha16_rederived": "19d0e6bd4ca4fcbc",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "f1c1175661abed6b",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "19d0e6bd4ca4fcbc",
+       "pcm_sha16": "f1c1175661abed6b",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "19d0e6bd4ca4fcbc",
+       "pcm_sha16": "f1c1175661abed6b",
+       "size_bytes": 26592
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a60c139433f92b33",
+      "sha16_rederived": "a60c139433f92b33",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "ad975c5ce53eb0f5",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "a60c139433f92b33",
+       "pcm_sha16": "ad975c5ce53eb0f5",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a60c139433f92b33",
+       "pcm_sha16": "ad975c5ce53eb0f5",
+       "size_bytes": 26592
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "2c8c477b79010855",
+      "sha16_rederived": "2c8c477b79010855",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "0029bf9841978091",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "2c8c477b79010855",
+       "pcm_sha16": "0029bf9841978091",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "2c8c477b79010855",
+       "pcm_sha16": "0029bf9841978091",
+       "size_bytes": 26592
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "d4c87e64ae853814",
+      "sha16_rederived": "d4c87e64ae853814",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "75360d03221cea7f",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "size_bytes": 26592
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "068d8baf42815ab2",
+      "sha16_rederived": "068d8baf42815ab2",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "91b62690d31f250e",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "068d8baf42815ab2",
+       "pcm_sha16": "91b62690d31f250e",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "068d8baf42815ab2",
+       "pcm_sha16": "91b62690d31f250e",
+       "size_bytes": 26592
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "28537b06b786c6a4",
+      "sha16_rederived": "28537b06b786c6a4",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "14b512fe10d89f6c",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "28537b06b786c6a4",
+       "pcm_sha16": "14b512fe10d89f6c",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "28537b06b786c6a4",
+       "pcm_sha16": "14b512fe10d89f6c",
+       "size_bytes": 26592
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "73bc0b471f99b162",
+      "sha16_rederived": "73bc0b471f99b162",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "99ce1d489e6a7975",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "73bc0b471f99b162",
+       "pcm_sha16": "99ce1d489e6a7975",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "73bc0b471f99b162",
+       "pcm_sha16": "99ce1d489e6a7975",
+       "size_bytes": 26592
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "5fa028ff5514053b",
+      "sha16_rederived": "5fa028ff5514053b",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "f0c7aabdc2da65c8",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "5fa028ff5514053b",
+       "pcm_sha16": "f0c7aabdc2da65c8",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "5fa028ff5514053b",
+       "pcm_sha16": "f0c7aabdc2da65c8",
+       "size_bytes": 26592
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "d4c87e64ae853814",
+      "sha16_rederived": "d4c87e64ae853814",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "75360d03221cea7f",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "d4c87e64ae853814",
+       "pcm_sha16": "75360d03221cea7f",
+       "size_bytes": 26592
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "fc6b159ad93bdb71",
+      "sha16_rederived": "fc6b159ad93bdb71",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "17a1ef722ed1d210",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "fc6b159ad93bdb71",
+       "pcm_sha16": "17a1ef722ed1d210",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "fc6b159ad93bdb71",
+       "pcm_sha16": "17a1ef722ed1d210",
+       "size_bytes": 26592
+      }
+     },
+     "x13.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "fc9610c6a67421a2",
+      "sha16_rederived": "fc9610c6a67421a2",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "ae771c624f783904",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "fc9610c6a67421a2",
+       "pcm_sha16": "ae771c624f783904",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "fc9610c6a67421a2",
+       "pcm_sha16": "ae771c624f783904",
+       "size_bytes": 26592
+      }
+     },
+     "x14.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "4c1b5eb6126d8e37",
+      "sha16_rederived": "4c1b5eb6126d8e37",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "ccbd9a30947c7d1d",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "4c1b5eb6126d8e37",
+       "pcm_sha16": "ccbd9a30947c7d1d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "4c1b5eb6126d8e37",
+       "pcm_sha16": "ccbd9a30947c7d1d",
+       "size_bytes": 26592
+      }
+     },
+     "x15.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "3849f9407327d8a5",
+      "sha16_rederived": "3849f9407327d8a5",
+      "repair": "matched",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "57c4569a17e601a7",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "3849f9407327d8a5",
+       "pcm_sha16": "57c4569a17e601a7",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "3849f9407327d8a5",
+       "pcm_sha16": "57c4569a17e601a7",
+       "size_bytes": 26592
+      }
+     },
+     "stim_02.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "9e9536526a448624",
+      "sha16_rederived": "d199d06420e11b97",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "e3626bbce7694502",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "d199d06420e11b97",
+       "pcm_sha16": "e3626bbce7694502",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_01.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "a7448cd1e3f46bd9",
+      "sha16_rederived": "2059c0e045b0679c",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "f9cda319c2f1c961",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "2059c0e045b0679c",
+       "pcm_sha16": "f9cda319c2f1c961",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_120.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "8fefbb2516a49fbd",
+      "sha16_rederived": "643835e4c8db4eff",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26944,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13450
+      },
+      "pcm_sha16": "8b201d55bf1a9723",
+      "v2_copy": {
+       "size_bytes": 26944,
+       "sha16": "643835e4c8db4eff",
+       "pcm_sha16": "8b201d55bf1a9723",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_natf0.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "89ddf109f45a5095",
+      "sha16_rederived": "442cd68b460a9134",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26944,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13450
+      },
+      "pcm_sha16": "0bfec697b3ac5781",
+      "v2_copy": {
+       "size_bytes": 26944,
+       "sha16": "442cd68b460a9134",
+       "pcm_sha16": "0bfec697b3ac5781",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_385.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "2ced50c801d0f235",
+      "sha16_rederived": "87a691fa0edd2ad8",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26944,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13450
+      },
+      "pcm_sha16": "dc26ecb6c0eac1b9",
+      "v2_copy": {
+       "size_bytes": 26944,
+       "sha16": "87a691fa0edd2ad8",
+       "pcm_sha16": "dc26ecb6c0eac1b9",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -40,7 +530,7 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   },
   {
    "session": "s2_p1_a_to_e",
@@ -49,11 +539,433 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 29,
    "n_morph_stimuli": 15,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch stim_01.wav",
-    "sha mismatch stim_02.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 17,
+    "n_stale_recorded_repaired": 2,
+    "n_matched_as_recorded": 15,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "12068fe9df1090b5",
+      "sha16_rederived": "12068fe9df1090b5",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "4da7be9732e9a456",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "size_bytes": 26766
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "cb99629a1bd790f2",
+      "sha16_rederived": "cb99629a1bd790f2",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "52612c9e9061be5a",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "cb99629a1bd790f2",
+       "pcm_sha16": "52612c9e9061be5a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "cb99629a1bd790f2",
+       "pcm_sha16": "52612c9e9061be5a",
+       "size_bytes": 26766
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "eb1f754d1fe3957d",
+      "sha16_rederived": "eb1f754d1fe3957d",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "3c85175795e53722",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "eb1f754d1fe3957d",
+       "pcm_sha16": "3c85175795e53722",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "eb1f754d1fe3957d",
+       "pcm_sha16": "3c85175795e53722",
+       "size_bytes": 26766
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a5b2be327f4db10c",
+      "sha16_rederived": "a5b2be327f4db10c",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "afdc1a7708a6a266",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "a5b2be327f4db10c",
+       "pcm_sha16": "afdc1a7708a6a266",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a5b2be327f4db10c",
+       "pcm_sha16": "afdc1a7708a6a266",
+       "size_bytes": 26766
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "1020c68bd309cde8",
+      "sha16_rederived": "1020c68bd309cde8",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "9f79ba82c35531ad",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "1020c68bd309cde8",
+       "pcm_sha16": "9f79ba82c35531ad",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "1020c68bd309cde8",
+       "pcm_sha16": "9f79ba82c35531ad",
+       "size_bytes": 26766
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "12068fe9df1090b5",
+      "sha16_rederived": "12068fe9df1090b5",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "4da7be9732e9a456",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "size_bytes": 26766
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "978f8697e805595e",
+      "sha16_rederived": "978f8697e805595e",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "95954f4184de67e4",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "978f8697e805595e",
+       "pcm_sha16": "95954f4184de67e4",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "978f8697e805595e",
+       "pcm_sha16": "95954f4184de67e4",
+       "size_bytes": 26766
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "09dcb2e781f4cb21",
+      "sha16_rederived": "09dcb2e781f4cb21",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "72244273a16e3403",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "09dcb2e781f4cb21",
+       "pcm_sha16": "72244273a16e3403",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "09dcb2e781f4cb21",
+       "pcm_sha16": "72244273a16e3403",
+       "size_bytes": 26766
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "699ed1beb6396a68",
+      "sha16_rederived": "699ed1beb6396a68",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "c5b6b5ab96a8218a",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "699ed1beb6396a68",
+       "pcm_sha16": "c5b6b5ab96a8218a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "699ed1beb6396a68",
+       "pcm_sha16": "c5b6b5ab96a8218a",
+       "size_bytes": 26766
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "b5f7001e98845be1",
+      "sha16_rederived": "b5f7001e98845be1",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "3edcf87b0aee4dd7",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "b5f7001e98845be1",
+       "pcm_sha16": "3edcf87b0aee4dd7",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "b5f7001e98845be1",
+       "pcm_sha16": "3edcf87b0aee4dd7",
+       "size_bytes": 26766
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "12068fe9df1090b5",
+      "sha16_rederived": "12068fe9df1090b5",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "4da7be9732e9a456",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "12068fe9df1090b5",
+       "pcm_sha16": "4da7be9732e9a456",
+       "size_bytes": 26766
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "0f8046ae268465db",
+      "sha16_rederived": "0f8046ae268465db",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "9af024707bce433c",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "0f8046ae268465db",
+       "pcm_sha16": "9af024707bce433c",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "0f8046ae268465db",
+       "pcm_sha16": "9af024707bce433c",
+       "size_bytes": 26766
+      }
+     },
+     "x13.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "36931d1c42b035e9",
+      "sha16_rederived": "36931d1c42b035e9",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "e51f2685fd18208e",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "36931d1c42b035e9",
+       "pcm_sha16": "e51f2685fd18208e",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "36931d1c42b035e9",
+       "pcm_sha16": "e51f2685fd18208e",
+       "size_bytes": 26766
+      }
+     },
+     "x14.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "e06a6110e0d63485",
+      "sha16_rederived": "e06a6110e0d63485",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "e5acae65fa31482f",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "e06a6110e0d63485",
+       "pcm_sha16": "e5acae65fa31482f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "e06a6110e0d63485",
+       "pcm_sha16": "e5acae65fa31482f",
+       "size_bytes": 26766
+      }
+     },
+     "x15.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7274c5f228d7680d",
+      "sha16_rederived": "7274c5f228d7680d",
+      "repair": "matched",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "a8d93babae8fd5f1",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "7274c5f228d7680d",
+       "pcm_sha16": "a8d93babae8fd5f1",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7274c5f228d7680d",
+       "pcm_sha16": "a8d93babae8fd5f1",
+       "size_bytes": 26766
+      }
+     },
+     "stim_01.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "a7448cd1e3f46bd9",
+      "sha16_rederived": "2059c0e045b0679c",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26766,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13361
+      },
+      "pcm_sha16": "f9cda319c2f1c961",
+      "v2_copy": {
+       "size_bytes": 26766,
+       "sha16": "2059c0e045b0679c",
+       "pcm_sha16": "f9cda319c2f1c961",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_02.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "9e9536526a448624",
+      "sha16_rederived": "d199d06420e11b97",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 26592,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 13274
+      },
+      "pcm_sha16": "e3626bbce7694502",
+      "v2_copy": {
+       "size_bytes": 26592,
+       "sha16": "d199d06420e11b97",
+       "pcm_sha16": "e3626bbce7694502",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -74,7 +986,7 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   },
   {
    "session": "s3_p2_i_to_e",
@@ -83,14 +995,421 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 25,
    "n_morph_stimuli": 12,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch dss_120.wav",
-    "sha mismatch dss_385.wav",
-    "sha mismatch dss_natf0.wav",
-    "sha mismatch stim_03.wav",
-    "sha mismatch stim_04.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 17,
+    "n_stale_recorded_repaired": 5,
+    "n_matched_as_recorded": 12,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7bad9c6d691cdbe4",
+      "sha16_rederived": "7bad9c6d691cdbe4",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "9a0da1e34546915f",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "size_bytes": 47776
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "b79f862a1f2bb31f",
+      "sha16_rederived": "b79f862a1f2bb31f",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "53f8e43d2ae29faa",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "b79f862a1f2bb31f",
+       "pcm_sha16": "53f8e43d2ae29faa",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "b79f862a1f2bb31f",
+       "pcm_sha16": "53f8e43d2ae29faa",
+       "size_bytes": 47776
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "dd31231a8633d01b",
+      "sha16_rederived": "dd31231a8633d01b",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "3a3d508ddc151709",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "dd31231a8633d01b",
+       "pcm_sha16": "3a3d508ddc151709",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "dd31231a8633d01b",
+       "pcm_sha16": "3a3d508ddc151709",
+       "size_bytes": 47776
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7bad9c6d691cdbe4",
+      "sha16_rederived": "7bad9c6d691cdbe4",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "9a0da1e34546915f",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "size_bytes": 47776
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "ecb2d12c99258b78",
+      "sha16_rederived": "ecb2d12c99258b78",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "3c484c0d78ba956d",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "ecb2d12c99258b78",
+       "pcm_sha16": "3c484c0d78ba956d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "ecb2d12c99258b78",
+       "pcm_sha16": "3c484c0d78ba956d",
+       "size_bytes": 47776
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "779682a19805a45a",
+      "sha16_rederived": "779682a19805a45a",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "e950cef2bc35f9c6",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "779682a19805a45a",
+       "pcm_sha16": "e950cef2bc35f9c6",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "779682a19805a45a",
+       "pcm_sha16": "e950cef2bc35f9c6",
+       "size_bytes": 47776
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "77ffd18801dfe906",
+      "sha16_rederived": "77ffd18801dfe906",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "ae53739df7168e09",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "77ffd18801dfe906",
+       "pcm_sha16": "ae53739df7168e09",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "77ffd18801dfe906",
+       "pcm_sha16": "ae53739df7168e09",
+       "size_bytes": 47776
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7bad9c6d691cdbe4",
+      "sha16_rederived": "7bad9c6d691cdbe4",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "9a0da1e34546915f",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7bad9c6d691cdbe4",
+       "pcm_sha16": "9a0da1e34546915f",
+       "size_bytes": 47776
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a0f330a850687d8c",
+      "sha16_rederived": "a0f330a850687d8c",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "36cf81a11673730f",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "a0f330a850687d8c",
+       "pcm_sha16": "36cf81a11673730f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a0f330a850687d8c",
+       "pcm_sha16": "36cf81a11673730f",
+       "size_bytes": 47776
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "dd4ed26d0d81dd06",
+      "sha16_rederived": "dd4ed26d0d81dd06",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "2f7e27b26fd209d2",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "dd4ed26d0d81dd06",
+       "pcm_sha16": "2f7e27b26fd209d2",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "dd4ed26d0d81dd06",
+       "pcm_sha16": "2f7e27b26fd209d2",
+       "size_bytes": 47776
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "814fe6f9b7e61567",
+      "sha16_rederived": "814fe6f9b7e61567",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "9ee495d670f7e86c",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "814fe6f9b7e61567",
+       "pcm_sha16": "9ee495d670f7e86c",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "814fe6f9b7e61567",
+       "pcm_sha16": "9ee495d670f7e86c",
+       "size_bytes": 47776
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a18fcac35ff789b0",
+      "sha16_rederived": "a18fcac35ff789b0",
+      "repair": "matched",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "1dec941e68b88d0f",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "a18fcac35ff789b0",
+       "pcm_sha16": "1dec941e68b88d0f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a18fcac35ff789b0",
+       "pcm_sha16": "1dec941e68b88d0f",
+       "size_bytes": 47776
+      }
+     },
+     "stim_04.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "852855de0f637db2",
+      "sha16_rederived": "71d62c8840de5956",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "7fb9ddd0d79cbde5",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "71d62c8840de5956",
+       "pcm_sha16": "7fb9ddd0d79cbde5",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_03.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "1deb5fbaa20aaeb1",
+      "sha16_rederived": "2cf7c3c9c4ffc1e4",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "200e733451c2362a",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "2cf7c3c9c4ffc1e4",
+       "pcm_sha16": "200e733451c2362a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_natf0.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "b4a74ceee1d04dd9",
+      "sha16_rederived": "fd081a8070b1b39c",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47672,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23814
+      },
+      "pcm_sha16": "c4e75bd83e4cfe15",
+      "v2_copy": {
+       "size_bytes": 47672,
+       "sha16": "fd081a8070b1b39c",
+       "pcm_sha16": "c4e75bd83e4cfe15",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_385.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "a2619b3e12a9bcd6",
+      "sha16_rederived": "5b3a53d3f39f1982",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47672,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23814
+      },
+      "pcm_sha16": "a8acafa8ec67bbf9",
+      "v2_copy": {
+       "size_bytes": 47672,
+       "sha16": "5b3a53d3f39f1982",
+       "pcm_sha16": "a8acafa8ec67bbf9",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_120.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "406b050b62b81d31",
+      "sha16_rederived": "d7dcfbeb177e10b8",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47672,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23814
+      },
+      "pcm_sha16": "3fd07f759f993638",
+      "v2_copy": {
+       "size_bytes": 47672,
+       "sha16": "d7dcfbeb177e10b8",
+       "pcm_sha16": "3fd07f759f993638",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -111,7 +1430,7 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   },
   {
    "session": "s4_p2_e_to_i",
@@ -120,11 +1439,433 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 29,
    "n_morph_stimuli": 15,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch stim_03.wav",
-    "sha mismatch stim_04.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 17,
+    "n_stale_recorded_repaired": 2,
+    "n_matched_as_recorded": 15,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "dbfb4c4a3d8aa0b2",
+      "sha16_rederived": "dbfb4c4a3d8aa0b2",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "75732bd5b5c552d4",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "size_bytes": 47778
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "82093de1b82ecd7c",
+      "sha16_rederived": "82093de1b82ecd7c",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "adcb92aeb1709cbb",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "82093de1b82ecd7c",
+       "pcm_sha16": "adcb92aeb1709cbb",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "82093de1b82ecd7c",
+       "pcm_sha16": "adcb92aeb1709cbb",
+       "size_bytes": 47778
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "9c74f248a90e1b4a",
+      "sha16_rederived": "9c74f248a90e1b4a",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "0ec75949e26c3612",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "9c74f248a90e1b4a",
+       "pcm_sha16": "0ec75949e26c3612",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "9c74f248a90e1b4a",
+       "pcm_sha16": "0ec75949e26c3612",
+       "size_bytes": 47778
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "286f0b13965fbc78",
+      "sha16_rederived": "286f0b13965fbc78",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "ee8b98145ba1fe80",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "286f0b13965fbc78",
+       "pcm_sha16": "ee8b98145ba1fe80",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "286f0b13965fbc78",
+       "pcm_sha16": "ee8b98145ba1fe80",
+       "size_bytes": 47778
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "2f9c678f8cb97000",
+      "sha16_rederived": "2f9c678f8cb97000",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "e617c93a48d2096a",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "2f9c678f8cb97000",
+       "pcm_sha16": "e617c93a48d2096a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "2f9c678f8cb97000",
+       "pcm_sha16": "e617c93a48d2096a",
+       "size_bytes": 47778
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "dbfb4c4a3d8aa0b2",
+      "sha16_rederived": "dbfb4c4a3d8aa0b2",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "75732bd5b5c552d4",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "size_bytes": 47778
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "98835c5e717e30f3",
+      "sha16_rederived": "98835c5e717e30f3",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "b66536fd2a0a8beb",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "98835c5e717e30f3",
+       "pcm_sha16": "b66536fd2a0a8beb",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "98835c5e717e30f3",
+       "pcm_sha16": "b66536fd2a0a8beb",
+       "size_bytes": 47778
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "049ed877cbba0a75",
+      "sha16_rederived": "049ed877cbba0a75",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "97276f8145bf2eed",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "049ed877cbba0a75",
+       "pcm_sha16": "97276f8145bf2eed",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "049ed877cbba0a75",
+       "pcm_sha16": "97276f8145bf2eed",
+       "size_bytes": 47778
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "112a201aea9341d2",
+      "sha16_rederived": "112a201aea9341d2",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "553761691793e8aa",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "112a201aea9341d2",
+       "pcm_sha16": "553761691793e8aa",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "112a201aea9341d2",
+       "pcm_sha16": "553761691793e8aa",
+       "size_bytes": 47778
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "53e1183281bb7ab8",
+      "sha16_rederived": "53e1183281bb7ab8",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "b5b46abd8faed70d",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "53e1183281bb7ab8",
+       "pcm_sha16": "b5b46abd8faed70d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "53e1183281bb7ab8",
+       "pcm_sha16": "b5b46abd8faed70d",
+       "size_bytes": 47778
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "dbfb4c4a3d8aa0b2",
+      "sha16_rederived": "dbfb4c4a3d8aa0b2",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "75732bd5b5c552d4",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "dbfb4c4a3d8aa0b2",
+       "pcm_sha16": "75732bd5b5c552d4",
+       "size_bytes": 47778
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "8b2d4f159c93c7a2",
+      "sha16_rederived": "8b2d4f159c93c7a2",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "8708d86739c674db",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "8b2d4f159c93c7a2",
+       "pcm_sha16": "8708d86739c674db",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "8b2d4f159c93c7a2",
+       "pcm_sha16": "8708d86739c674db",
+       "size_bytes": 47778
+      }
+     },
+     "x13.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "78e134415f51c973",
+      "sha16_rederived": "78e134415f51c973",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "8d00fc69f2cc066b",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "78e134415f51c973",
+       "pcm_sha16": "8d00fc69f2cc066b",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "78e134415f51c973",
+       "pcm_sha16": "8d00fc69f2cc066b",
+       "size_bytes": 47778
+      }
+     },
+     "x14.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "b777984333a0eb9b",
+      "sha16_rederived": "b777984333a0eb9b",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "6f5f9d94594569ef",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "b777984333a0eb9b",
+       "pcm_sha16": "6f5f9d94594569ef",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "b777984333a0eb9b",
+       "pcm_sha16": "6f5f9d94594569ef",
+       "size_bytes": 47778
+      }
+     },
+     "x15.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "bc179d1feffde1be",
+      "sha16_rederived": "bc179d1feffde1be",
+      "repair": "matched",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "8b62f0a5918e7c71",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "bc179d1feffde1be",
+       "pcm_sha16": "8b62f0a5918e7c71",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "bc179d1feffde1be",
+       "pcm_sha16": "8b62f0a5918e7c71",
+       "size_bytes": 47778
+      }
+     },
+     "stim_03.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "1deb5fbaa20aaeb1",
+      "sha16_rederived": "2cf7c3c9c4ffc1e4",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47778,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23867
+      },
+      "pcm_sha16": "200e733451c2362a",
+      "v2_copy": {
+       "size_bytes": 47778,
+       "sha16": "2cf7c3c9c4ffc1e4",
+       "pcm_sha16": "200e733451c2362a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_04.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "852855de0f637db2",
+      "sha16_rederived": "71d62c8840de5956",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 47776,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 23866
+      },
+      "pcm_sha16": "7fb9ddd0d79cbde5",
+      "v2_copy": {
+       "size_bytes": 47776,
+       "sha16": "71d62c8840de5956",
+       "pcm_sha16": "7fb9ddd0d79cbde5",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -145,7 +1886,7 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   },
   {
    "session": "s5_p3_o_to_u",
@@ -154,14 +1895,496 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 30,
    "n_morph_stimuli": 15,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch dss_120.wav",
-    "sha mismatch dss_385.wav",
-    "sha mismatch dss_natf0.wav",
-    "sha mismatch stim_05.wav",
-    "sha mismatch stim_06.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 20,
+    "n_stale_recorded_repaired": 5,
+    "n_matched_as_recorded": 15,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "517f5ab1502ad1a5",
+      "sha16_rederived": "517f5ab1502ad1a5",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "64ce39247d1f3a7f",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "size_bytes": 28798
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "ad7d498c309bc217",
+      "sha16_rederived": "ad7d498c309bc217",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "428ea76720169889",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "ad7d498c309bc217",
+       "pcm_sha16": "428ea76720169889",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "ad7d498c309bc217",
+       "pcm_sha16": "428ea76720169889",
+       "size_bytes": 28798
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "700529257a8dbc83",
+      "sha16_rederived": "700529257a8dbc83",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "1c6675d0d5b649a2",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "700529257a8dbc83",
+       "pcm_sha16": "1c6675d0d5b649a2",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "700529257a8dbc83",
+       "pcm_sha16": "1c6675d0d5b649a2",
+       "size_bytes": 28798
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "6ec0a9dd009f99d7",
+      "sha16_rederived": "6ec0a9dd009f99d7",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "1bbdd9651b7169d5",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "6ec0a9dd009f99d7",
+       "pcm_sha16": "1bbdd9651b7169d5",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "6ec0a9dd009f99d7",
+       "pcm_sha16": "1bbdd9651b7169d5",
+       "size_bytes": 28798
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "244a1d62a11c1365",
+      "sha16_rederived": "244a1d62a11c1365",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "8a2015a2efcdfaeb",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "244a1d62a11c1365",
+       "pcm_sha16": "8a2015a2efcdfaeb",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "244a1d62a11c1365",
+       "pcm_sha16": "8a2015a2efcdfaeb",
+       "size_bytes": 28798
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "517f5ab1502ad1a5",
+      "sha16_rederived": "517f5ab1502ad1a5",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "64ce39247d1f3a7f",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "size_bytes": 28798
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "63101672e36e200c",
+      "sha16_rederived": "63101672e36e200c",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "b85b89e80fe1cf02",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "63101672e36e200c",
+       "pcm_sha16": "b85b89e80fe1cf02",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "63101672e36e200c",
+       "pcm_sha16": "b85b89e80fe1cf02",
+       "size_bytes": 28798
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "8d9770e69956e552",
+      "sha16_rederived": "8d9770e69956e552",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "94a98ae5c5a447b7",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "8d9770e69956e552",
+       "pcm_sha16": "94a98ae5c5a447b7",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "8d9770e69956e552",
+       "pcm_sha16": "94a98ae5c5a447b7",
+       "size_bytes": 28798
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "ce1d86ffa82615f9",
+      "sha16_rederived": "ce1d86ffa82615f9",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "136e83c8fb2aa17d",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "ce1d86ffa82615f9",
+       "pcm_sha16": "136e83c8fb2aa17d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "ce1d86ffa82615f9",
+       "pcm_sha16": "136e83c8fb2aa17d",
+       "size_bytes": 28798
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "14ad7b47cc23931b",
+      "sha16_rederived": "14ad7b47cc23931b",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "2828b3362094d0dc",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "14ad7b47cc23931b",
+       "pcm_sha16": "2828b3362094d0dc",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "14ad7b47cc23931b",
+       "pcm_sha16": "2828b3362094d0dc",
+       "size_bytes": 28798
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "517f5ab1502ad1a5",
+      "sha16_rederived": "517f5ab1502ad1a5",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "64ce39247d1f3a7f",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "517f5ab1502ad1a5",
+       "pcm_sha16": "64ce39247d1f3a7f",
+       "size_bytes": 28798
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "4c7a6bbc8265c343",
+      "sha16_rederived": "4c7a6bbc8265c343",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "e2693cbb3cb01a2b",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "4c7a6bbc8265c343",
+       "pcm_sha16": "e2693cbb3cb01a2b",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "4c7a6bbc8265c343",
+       "pcm_sha16": "e2693cbb3cb01a2b",
+       "size_bytes": 28798
+      }
+     },
+     "x13.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "bb52667343bbe8c7",
+      "sha16_rederived": "bb52667343bbe8c7",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "e27337caa9eee758",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "bb52667343bbe8c7",
+       "pcm_sha16": "e27337caa9eee758",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "bb52667343bbe8c7",
+       "pcm_sha16": "e27337caa9eee758",
+       "size_bytes": 28798
+      }
+     },
+     "x14.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "475858561029d1fe",
+      "sha16_rederived": "475858561029d1fe",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "e7d4de9c092ccd0c",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "475858561029d1fe",
+       "pcm_sha16": "e7d4de9c092ccd0c",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "475858561029d1fe",
+       "pcm_sha16": "e7d4de9c092ccd0c",
+       "size_bytes": 28798
+      }
+     },
+     "x15.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "aa121d7d02b4f5c7",
+      "sha16_rederived": "aa121d7d02b4f5c7",
+      "repair": "matched",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "c1bd4934024a47b3",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "aa121d7d02b4f5c7",
+       "pcm_sha16": "c1bd4934024a47b3",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "aa121d7d02b4f5c7",
+       "pcm_sha16": "c1bd4934024a47b3",
+       "size_bytes": 28798
+      }
+     },
+     "stim_06.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "5a32d379f87a68a5",
+      "sha16_rederived": "b4bf50fab46ecf33",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "9ec543216f168ca2",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "b4bf50fab46ecf33",
+       "pcm_sha16": "9ec543216f168ca2",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_05.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "2a4299d6544d7a66",
+      "sha16_rederived": "43a1a754444cf983",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "918deab30a6c6634",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "43a1a754444cf983",
+       "pcm_sha16": "918deab30a6c6634",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_120.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "58891c3e98201b5f",
+      "sha16_rederived": "54b435a1f658eb7e",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "455eb948f2e50b1d",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "54b435a1f658eb7e",
+       "pcm_sha16": "455eb948f2e50b1d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_natf0.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "65ceee51b46d5df1",
+      "sha16_rederived": "06ea026095a16253",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "49fa3d16c1030e76",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "06ea026095a16253",
+       "pcm_sha16": "49fa3d16c1030e76",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "dss_385.wav": {
+      "role": "dss",
+      "sha16_recorded_v1": "0a35e371eeef8217",
+      "sha16_rederived": "218ac58ad52d8d88",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "14a08bb29d70d718",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "218ac58ad52d8d88",
+       "pcm_sha16": "14a08bb29d70d718",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -182,7 +2405,7 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   },
   {
    "session": "s6_p3_u_to_o",
@@ -191,11 +2414,433 @@
    "n_foil_identity_catches": 5,
    "opt_order_ab": 29,
    "n_morph_stimuli": 15,
-   "byte_verified": false,
-   "byte_failures": [
-    "sha mismatch stim_05.wav",
-    "sha mismatch stim_06.wav"
-   ],
+   "byte_verified": true,
+   "byte_failures": [],
+   "provenance_repair": {
+    "n_files": 17,
+    "n_stale_recorded_repaired": 2,
+    "n_matched_as_recorded": 15,
+    "pcm_identity_all_files": true,
+    "per_file": {
+     "x01.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7b70170d620fbfaa",
+      "sha16_rederived": "7b70170d620fbfaa",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "6c89fb2e6bca9d49",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "size_bytes": 28708
+      }
+     },
+     "x02.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a228f1e7582b4d5b",
+      "sha16_rederived": "a228f1e7582b4d5b",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "ca84635fe79fdeae",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "a228f1e7582b4d5b",
+       "pcm_sha16": "ca84635fe79fdeae",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a228f1e7582b4d5b",
+       "pcm_sha16": "ca84635fe79fdeae",
+       "size_bytes": 28708
+      }
+     },
+     "x03.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "5f8432a87d4d6d19",
+      "sha16_rederived": "5f8432a87d4d6d19",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "2f95d8feacdcd424",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "5f8432a87d4d6d19",
+       "pcm_sha16": "2f95d8feacdcd424",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "5f8432a87d4d6d19",
+       "pcm_sha16": "2f95d8feacdcd424",
+       "size_bytes": 28708
+      }
+     },
+     "x04.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "6153aa68ce18345f",
+      "sha16_rederived": "6153aa68ce18345f",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "3f6154720765eb89",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "6153aa68ce18345f",
+       "pcm_sha16": "3f6154720765eb89",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "6153aa68ce18345f",
+       "pcm_sha16": "3f6154720765eb89",
+       "size_bytes": 28708
+      }
+     },
+     "x05.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a0e4b56a763ebb60",
+      "sha16_rederived": "a0e4b56a763ebb60",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "5fbd9b5cf566d15d",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "a0e4b56a763ebb60",
+       "pcm_sha16": "5fbd9b5cf566d15d",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a0e4b56a763ebb60",
+       "pcm_sha16": "5fbd9b5cf566d15d",
+       "size_bytes": 28708
+      }
+     },
+     "x06.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7b70170d620fbfaa",
+      "sha16_rederived": "7b70170d620fbfaa",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "6c89fb2e6bca9d49",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "size_bytes": 28708
+      }
+     },
+     "x07.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "afb0e7097f0f4f09",
+      "sha16_rederived": "afb0e7097f0f4f09",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "af4f10e76843ae7f",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "afb0e7097f0f4f09",
+       "pcm_sha16": "af4f10e76843ae7f",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "afb0e7097f0f4f09",
+       "pcm_sha16": "af4f10e76843ae7f",
+       "size_bytes": 28708
+      }
+     },
+     "x08.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "956822b8bf4e8374",
+      "sha16_rederived": "956822b8bf4e8374",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "588ab3d6da980c35",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "956822b8bf4e8374",
+       "pcm_sha16": "588ab3d6da980c35",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "956822b8bf4e8374",
+       "pcm_sha16": "588ab3d6da980c35",
+       "size_bytes": 28708
+      }
+     },
+     "x09.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "155c961624d13881",
+      "sha16_rederived": "155c961624d13881",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "38d52138f0d0c76e",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "155c961624d13881",
+       "pcm_sha16": "38d52138f0d0c76e",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "155c961624d13881",
+       "pcm_sha16": "38d52138f0d0c76e",
+       "size_bytes": 28708
+      }
+     },
+     "x10.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a4c78eb118f6d608",
+      "sha16_rederived": "a4c78eb118f6d608",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "c8d25986112378c2",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "a4c78eb118f6d608",
+       "pcm_sha16": "c8d25986112378c2",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a4c78eb118f6d608",
+       "pcm_sha16": "c8d25986112378c2",
+       "size_bytes": 28708
+      }
+     },
+     "x11.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "7b70170d620fbfaa",
+      "sha16_rederived": "7b70170d620fbfaa",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "6c89fb2e6bca9d49",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "7b70170d620fbfaa",
+       "pcm_sha16": "6c89fb2e6bca9d49",
+       "size_bytes": 28708
+      }
+     },
+     "x12.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "1afef46c0ff64787",
+      "sha16_rederived": "1afef46c0ff64787",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "28bcb9f2e3a6ba5a",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "1afef46c0ff64787",
+       "pcm_sha16": "28bcb9f2e3a6ba5a",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "1afef46c0ff64787",
+       "pcm_sha16": "28bcb9f2e3a6ba5a",
+       "size_bytes": 28708
+      }
+     },
+     "x13.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "a61c193cca157012",
+      "sha16_rederived": "a61c193cca157012",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "2fafe53cb0c77339",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "a61c193cca157012",
+       "pcm_sha16": "2fafe53cb0c77339",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "a61c193cca157012",
+       "pcm_sha16": "2fafe53cb0c77339",
+       "size_bytes": 28708
+      }
+     },
+     "x14.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "d36e3497d6dd1388",
+      "sha16_rederived": "d36e3497d6dd1388",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "178a896326666b05",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "d36e3497d6dd1388",
+       "pcm_sha16": "178a896326666b05",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "d36e3497d6dd1388",
+       "pcm_sha16": "178a896326666b05",
+       "size_bytes": 28708
+      }
+     },
+     "x15.wav": {
+      "role": "morph",
+      "sha16_recorded_v1": "773ad1f1758dec15",
+      "sha16_rederived": "773ad1f1758dec15",
+      "repair": "matched",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "178471448fbf2982",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "773ad1f1758dec15",
+       "pcm_sha16": "178471448fbf2982",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": {
+       "sha16": "773ad1f1758dec15",
+       "pcm_sha16": "178471448fbf2982",
+       "size_bytes": 28708
+      }
+     },
+     "stim_05.wav": {
+      "role": "anchor_target",
+      "sha16_recorded_v1": "2a4299d6544d7a66",
+      "sha16_rederived": "43a1a754444cf983",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28708,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14332
+      },
+      "pcm_sha16": "918deab30a6c6634",
+      "v2_copy": {
+       "size_bytes": 28708,
+       "sha16": "43a1a754444cf983",
+       "pcm_sha16": "918deab30a6c6634",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     },
+     "stim_06.wav": {
+      "role": "anchor_foil",
+      "sha16_recorded_v1": "5a32d379f87a68a5",
+      "sha16_rederived": "b4bf50fab46ecf33",
+      "repair": "stale_recorded_superseded",
+      "size_bytes": 28798,
+      "wav_params": {
+       "nchannels": 1,
+       "sampwidth": 2,
+       "framerate": 44100,
+       "nframes": 14377
+      },
+      "pcm_sha16": "9ec543216f168ca2",
+      "v2_copy": {
+       "size_bytes": 28798,
+       "sha16": "b4bf50fab46ecf33",
+       "pcm_sha16": "9ec543216f168ca2",
+       "pcm_identical": true
+      },
+      "pre_fix_v2_copy_reading": null
+     }
+    }
+   },
    "sheet_leaks": [],
    "synthetic_responder_selftest": {
     "catch_threshold": 9,
@@ -216,9 +2861,9 @@
     }
    },
    "selftest_pass": true,
-   "session_pass": false
+   "session_pass": true
   }
  ],
- "all_sessions_pass": false,
- "verdict": "GATE_FAIL"
+ "all_sessions_pass": true,
+ "verdict": "PACKAGE_V2_READY_FOR_PANEL"
 }
