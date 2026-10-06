@@ -11,8 +11,8 @@ docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md
      max(10%, 30 ms) of EACH OTHER (Amendment-2 vow_ms rule for X renders,
      nat X tokens re-cut/trimmed to the pair target);
   3. anchor play order randomized/counterbalanced A-B vs B-A per trial
-     (recorded in keys; answer options POSITIONAL: "第一个参考" /
-     "第二个参考"; keys record which position held which vowel);
+     (recorded in keys; answer options POSITIONAL: "A" /
+     "B"; keys record which position held which vowel);
   4. fresh seed; X renders re-matched to the new anchor durations.
 Pilot packages (c09096d and head 7408a40 session) are archived in git;
 the /u/ perceptual-divergence finding is SUSPENDED pending re-measurement
@@ -630,19 +630,19 @@ def main() -> int:
         rows_html.append(
             f"<div class='trial' data-i='{i}' data-part='"
             f"{1 if i < SPLIT_AT else 2}'>"
-            f"<p><b>{t['trial_id']}</b> — X 属于哪个参考?</p>"
+            f"<p><b>{t['trial_id']}</b> — X 属于 A 还是 B?</p>"
             f"<div class='triple'>"
-            f"<span class='side'>参考一</span>"
+            f"<span class='side'>A</span>"
             f"<audio controls src=\"{p1}\"></audio>"
-            f"<span class='side'>参考二</span>"
+            f"<span class='side'>B</span>"
             f"<audio controls src=\"{p2}\"></audio>"
             f"<span class='side'>X</span>"
             f"<audio controls src=\"{t['audio_x']}\"></audio>"
             f"</div><div class='opts'>"
             f"<label><input type='radio' name='q{i}' value='a'> "
-            f"X 同第一个参考</label> "
+            f"X 是 A</label> "
             f"<label><input type='radio' name='q{i}' value='b'> "
-            f"X 同第二个参考</label></div></div>")
+            f"X 是 B</label></div></div>")
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Listening package</title>
 <style>
@@ -656,11 +656,11 @@ audio{{vertical-align:middle;margin-right:14px;}}
 <h1>Listening package (Part 1 of 2)</h1>
 <p><b>56 items, order shuffled</b> · seed marker {seed} · answers export as
 g1c_layer6_abx_answers.json</p>
-<p><b>Instructions.</b> Each item plays three sung CV syllables: <b>参考一,
-参考二, then 目标 (X)</b>. The two references are two different sung
+<p><b>Instructions.</b> Each item plays three sung CV syllables: <b>A,
+B, then 目标 (X)</b>. The two references are two different sung
 syllables — listen to both first; <b>which syllable comes first varies from
-item to item</b>. X is a third performance: decide whether <b>X 的字与参考一
-相同还是与参考二相同</b> — X must belong to one of the two; choose the closer
+item to item</b>. X is a third performance: decide whether <b>X 的字与A
+相同还是与B相同</b> — X must belong to one of the two; choose the closer
 identity. Judge the syllable as a whole (onset and vowel together), not by
 isolating the vowel. X may be at a different voice pitch. Answer by first
 impression; you may replay each stimulus before answering. Some items
@@ -716,8 +716,8 @@ function exportJSON(){{
             "provenance_rule": ("answers must declare BOTH ts and listener "
                                 "(SS12); UNATTESTED answers must not be "
                                 "cited as human evidence"),
-            "task_definition": ("positions: 参考一 (first reference) / "
-                                "参考二 (second reference) played in the "
+            "task_definition": ("positions: A (first reference) / "
+                                "B (second reference) played in the "
                                 "recorded play_order; X = DSS render / "
                                 "natural recording / identity-degraded "
                                 "render; answer = which reference's "
@@ -728,7 +728,7 @@ function exportJSON(){{
                 "rule": ("anchor play order counterbalanced per trial: "
                          "play_order AB = side-a vowel first; BA = side-b "
                          "vowel first; answer options are POSITIONAL "
-                         "('第一个参考'/'第二个参考'); the per-trial "
+                         "('A'/'B'); the per-trial "
                          "pos1_vowel / pos2_vowel / answer_key fields are "
                          "the scoring map"),
                 "balance_per_group": order_balance,
