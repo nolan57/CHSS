@@ -1,0 +1,123 @@
+{
+ "gate": "L6-DVI-01 dimension-isolation stimulus construction + M-gate (DR dc31420 + Amendments 1-4, all before first listening)",
+ "date": "2026-10-06T10:58:43.817553+00:00",
+ "renderer": "NOT INVOLVED — natural anchors only; DSS wavs byte-frozen copies",
+ "sessions": [
+  {
+   "session": "s1_p1_e_to_a",
+   "n_trials": 57,
+   "n_morph_stimuli": 15,
+   "stimulus_losses": [],
+   "completeness_identity_max_err_db": 0.001,
+   "completeness_identity_max_err_db_linear": 0.001,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 3
+  },
+  {
+   "session": "s2_p1_a_to_e",
+   "n_trials": 54,
+   "n_morph_stimuli": 15,
+   "stimulus_losses": [],
+   "completeness_identity_max_err_db": 0.948,
+   "completeness_identity_max_err_db_linear": 0.948,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 0
+  },
+  {
+   "session": "s3_p2_i_to_e",
+   "n_trials": 47,
+   "n_morph_stimuli": 12,
+   "stimulus_losses": [
+    {
+     "ikey": "m_D1_075",
+     "dim": "D1",
+     "lam": 0.75,
+     "reason": "flip degeneracy (rebuild failed)"
+    },
+    {
+     "ikey": "m_D1_100",
+     "dim": "D1",
+     "lam": 1.0,
+     "reason": "flip degeneracy (rebuild failed)"
+    },
+    {
+     "ikey": "m_D3_100",
+     "dim": "D3",
+     "lam": 1.0,
+     "reason": "flip degeneracy (rebuild failed)"
+    }
+   ],
+   "completeness_identity_max_err_db": 0.002,
+   "completeness_identity_max_err_db_linear": 0.004,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 3
+  },
+  {
+   "session": "s4_p2_e_to_i",
+   "n_trials": 54,
+   "n_morph_stimuli": 15,
+   "stimulus_losses": [],
+   "completeness_identity_max_err_db": 0.003,
+   "completeness_identity_max_err_db_linear": 0.438,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 0
+  },
+  {
+   "session": "s5_p3_o_to_u",
+   "n_trials": 57,
+   "n_morph_stimuli": 15,
+   "stimulus_losses": [],
+   "completeness_identity_max_err_db": 0.004,
+   "completeness_identity_max_err_db_linear": 2.546,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 3
+  },
+  {
+   "session": "s6_p3_u_to_o",
+   "n_trials": 54,
+   "n_morph_stimuli": 15,
+   "stimulus_losses": [],
+   "completeness_identity_max_err_db": 0.003,
+   "completeness_identity_max_err_db_linear": 3.603,
+   "completeness_identity_pass": true,
+   "gate_pass": true,
+   "sheet_leaks": [],
+   "dss_probes": 0
+  }
+ ],
+ "registered_stimulus_losses": {
+  "s3_p2_i_to_e": [
+   {
+    "ikey": "m_D1_075",
+    "dim": "D1",
+    "lam": 0.75,
+    "reason": "flip degeneracy (rebuild failed)"
+   },
+   {
+    "ikey": "m_D1_100",
+    "dim": "D1",
+    "lam": 1.0,
+    "reason": "flip degeneracy (rebuild failed)"
+   },
+   {
+    "ikey": "m_D3_100",
+    "dim": "D3",
+    "lam": 1.0,
+    "reason": "flip degeneracy (rebuild failed)"
+   }
+  ]
+ },
+ "n_registered_losses": 3,
+ "all_morphs_pass_m_gate": true,
+ "verdict": "PACKAGE_READY_FOR_HUMAN_LISTENING"
+}
