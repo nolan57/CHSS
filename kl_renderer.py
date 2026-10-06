@@ -157,6 +157,25 @@ class KLRenderer(Renderer):
             u_g.unsqueeze(1), size=n_lat, mode="linear", align_corners=False
         ).squeeze(1) * GLOTTAL_FLOW_GAIN
 
+        # FE-AE-01 (DR docs/design/
+        # DSS_Renderer_Freeze_Exception_Amplitude_Envelope_DR_2026-10-06.md):
+        # the ONLY seam of the amplitude-envelope Freeze Exception --
+        # optional trajectory-level source attenuation. If the trajectory
+        # carries meta["source_gain_t"], it multiplies the glottal source;
+        # it is NOT a global energy/output control and nothing else here
+        # changes. Absent key -> gain 1.0 -> byte-identical to the
+        # pre-seam path (strictly additive seam; enforced by the
+        # verify_render_envelope_gate.py reconstruction check).
+        sg_meta = (trajectory.meta or {}).get("source_gain_t") \
+            if getattr(trajectory, "meta", None) else None
+        if sg_meta is not None:
+            sg = np.asarray(sg_meta, dtype=np.float32).reshape(-1)
+            if sg.size != n_lat:
+                sg = np.interp(np.linspace(0, 1, n_lat),
+                               np.linspace(0, 1, max(sg.size, 1)),
+                               sg).astype(np.float32)
+            u_lat = u_lat * torch.from_numpy(sg)[None, :]
+
         # Trajectory-faithful: expand frame geometries to lattice length
         # and run time-varying WG (no phoneme wav concat).
         T = geoms.shape[0]

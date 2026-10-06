@@ -1,7 +1,7 @@
 {
  "gate": "LAYER-6 ABX anchored identification package readiness (Amendment 4; DR docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 4 (2026-10-06); NOT scored here)",
  "status": "READY_FOR_HUMAN_LISTENING",
- "date": "2026-10-06T05:25:12Z",
+ "date": "2026-10-06T07:34:06Z",
  "head": "7408a40",
  "amendment_4": {
   "defect": "anchor-pair durations uncontrolled; pilot confusion hotspots P4/P5 sit on short-anchor pairs; /u/ divergence finding SUSPENDED pending re-measurement under duration-controlled anchors",
@@ -183,12 +183,12 @@
   },
   "per_cell_positional_answer_key": {
    "catch": {
-    "pos1": 3,
-    "pos2": 3
+    "pos1": 1,
+    "pos2": 5
    },
    "degraded_abx": {
-    "pos1": 4,
-    "pos2": 6
+    "pos1": 6,
+    "pos2": 4
    },
    "dss_abx_120": {
     "pos1": 4,
@@ -203,8 +203,8 @@
     "pos2": 6
    },
    "nat_abx": {
-    "pos1": 8,
-    "pos2": 2
+    "pos1": 6,
+    "pos2": 4
    }
   }
  },
@@ -212,7 +212,7 @@
  "keys": "rq_gt_pair/layer6_abx_keys/g1c_layer6_abx_keys.json",
  "keys_separated_from_sheet": true,
  "export_filename": "g1c_layer6_abx_answers.json",
- "seed": 20261021,
+ "seed": 20261022,
  "seed_rule": "fresh seed per listener session (--seed); the shipped package carries the default seed",
  "listener_rule": "listener-id REQUIRED at export; listener 001 (principal) may run first, tagged PILOT_SINGLE_LISTENER, directional; formal verdict requires N >= 5 or a registered reduction decision; no answer-sheet reuse",
  "split_session": {
@@ -448,5 +448,16 @@
   "leak_check_whole_sheet": "0 leaks"
  },
  "claim_bound": "no verdict until the pre-registered panel listens and score_g1c_real_syl_120.py --package abx computes the frozen rules; the principal may run first as PILOT_SINGLE_LISTENER (directional)",
- "prior_packages_untouched": true
+ "prior_packages_untouched": true,
+ "remediation_provenance": {
+  "remediation": "FE-AE-01 amplitude-envelope remediation (closure-source attenuation)",
+  "dr": "docs/design/DSS_Renderer_Freeze_Exception_Amplitude_Envelope_DR_2026-10-06.md",
+  "execution_variable": "build_cv_trajectory ONSET closure source energy: floor 0.005 (ONSET_SOURCE_GAIN) + 48 ms log-linear release ramp (SOURCE_RAMP_MS); meta[\"source_gain_t\"] consumed by the strictly additive KLRenderer seam",
+  "event_gain": "UNCHANGED at 3e-4 (shaped over the closed region by the same trajectory envelope; not re-leveled)",
+  "machine_gate": "verify_render_envelope_gate.py -> verify_render_envelope_gate_out.json (RENDER_ENVELOPE_GATE_PASS, 10/10 cases, 2026-10-06)",
+  "pre_fix_reference": "verify_render_envelope_gate_prefix_ref.json (measured BEFORE the production edit)",
+  "regression": "g1c/ep09/ep11/ep12/ep14 PASS; ep15 NO-GO unchanged (Perception=human ABX pending, pre-existing)",
+  "historical_label": "all prior listening evidence on these stimuli = Historical Evidence - Pre-Amplitude-Envelope-Remediation",
+  "stimuli": "ALL DSS stimuli in this package re-rendered from the remediated runtime (seed 20261022); old pre-remediation stimuli replaced"
+ }
 }

@@ -1,0 +1,44 @@
+verdict=PASS
+  PASS EP-11-2 KL/waveguide observation within d_id bar (0.8)
+  PASS EP-11-3 v2 composition endpoints within d_id bar (0.35, real)
+  PASS EP-11-4 full chain recorded P→…→Sentence
+  PASS EP-11-5 Webster cross-family recorded (recorded-only)
+  PASS EP-11-G01 PCF-1 freeze hash matches
+  PASS EP-11-G02 d_id interface used (not byte equality)
+  PCF-1 sha16=28542a8b3fdf6eac (freeze 28542a8b3fdf6eac)
+  a: d_final=0.008586909732647478 (v2 measurement, composition bar 0.35)
+      H_ref_webster: d_id=1.3442210114829445 (recorded only)
+      H_ref_KL: d_id=0.008586909732647478 ok=True
+      H_wg_live: d_id=0.008586909732647478 ok=True
+      Syllable_CVC_nucleus: d_id=0.008586909732647478 ok=True
+      Word_CV_end: d_id=0.008586909732647478 ok=True
+      Sentence_last_V: d_id=0.008586909732647478 ok=True
+  i: d_final=0.005197264958290062 (v2 measurement, composition bar 0.35)
+      H_ref_webster: d_id=1.421011055884464 (recorded only)
+      H_ref_KL: d_id=0.005197264958290062 ok=True
+      H_wg_live: d_id=0.005197264958290062 ok=True
+      Syllable_CVC_nucleus: d_id=0.005197264958290062 ok=True
+      Word_CV_end: d_id=0.005197264958290062 ok=True
+      Sentence_last_V: d_id=0.005197264958290062 ok=True
+  u: d_final=0.006347436869254905 (v2 measurement, composition bar 0.35)
+      H_ref_webster: d_id=1.2667934660394353 (recorded only)
+      H_ref_KL: d_id=0.006347436869254905 ok=True
+      H_wg_live: d_id=0.006347436869254905 ok=True
+      Syllable_CVC_nucleus: d_id=0.006347436869254905 ok=True
+      Word_CV_end: d_id=0.006347436869254905 ok=True
+      Sentence_last_V: d_id=0.006347436869254905 ok=True
+  e: d_final=0.005336952145524826 (v2 measurement, composition bar 0.35)
+      H_ref_webster: d_id=1.4299573191153152 (recorded only)
+      H_ref_KL: d_id=0.005336952145524826 ok=True
+      H_wg_live: d_id=0.005336952145524826 ok=True
+      Syllable_CVC_nucleus: d_id=0.005336952145524826 ok=True
+      Word_CV_end: d_id=0.005336952145524826 ok=True
+      Sentence_last_V: d_id=0.005336952145524826 ok=True
+  o: d_final=0.0017061823756736793 (v2 measurement, composition bar 0.35)
+      H_ref_webster: d_id=1.209216590966997 (recorded only)
+      H_ref_KL: d_id=0.0017061823756736793 ok=True
+      H_wg_live: d_id=0.0017061823756736793 ok=True
+      Syllable_CVC_nucleus: d_id=0.0017061823756736793 ok=True
+      Word_CV_end: d_id=0.0017061823756736793 ok=True
+      Sentence_last_V: d_id=0.0017061823756736793 ok=True
+wrote D:\Docs\SS\DSS_project\ep11_identity_conservation_out.json

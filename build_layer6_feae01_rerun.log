@@ -1,0 +1,23 @@
+trials 56 -> rq_gt_pair/layer6_abx/g1c_layer6_abx.html
+unique stims: 52 groups: {'dss_abx_natf0': 10, 'dss_abx_385': 10, 'dss_abx_120': 10, 'nat_abx': 10, 'degraded_abx': 10, 'catch': 6}
+side balance (measured cells): {'a': 25, 'b': 25}
+keys (separated dir) -> D:\Docs\SS\DSS_project\rq_gt_pair\layer6_abx_keys\g1c_layer6_abx_keys.json
+ready-out -> D:\Docs\SS\DSS_project\rq_g1c_layer6_abx_ready_out.json
+status: READY_FOR_HUMAN_LISTENING
+f0 residual ok: 36/36 ratio range 1.0 - 1.0068
+degraded between check: 5/5 foil directions with degraded solver F1 AND F2 between the canonical/foil endpoints (+/-10% of endpoint span)
+anchor play order: {'AB': 28, 'BA': 28}
+triple duration matching (Amendment 4):
+  catch           max_spread 22.0ms tol 30.3ms ok 6/6
+  degraded_abx    max_spread 22.0ms tol 30.5ms ok 10/10
+  dss_abx_120     max_spread 22.0ms tol 30.5ms ok 10/10
+  dss_abx_385     max_spread 22.0ms tol 30.5ms ok 10/10
+  dss_abx_natf0   max_spread 22.0ms tol 30.5ms ok 10/10
+  nat_abx         max_spread 22.0ms tol 30.3ms ok 10/10
+duration matching:
+  dss_abx_natf0   ref 0.303-0.541s X 0.305-0.540s |d| 0.0-2.0ms ok 10/10
+  dss_abx_385     ref 0.303-0.541s X 0.305-0.540s |d| 0.0-2.0ms ok 10/10
+  dss_abx_120     ref 0.303-0.541s X 0.305-0.540s |d| 0.0-2.0ms ok 10/10
+  degraded_abx    ref 0.303-0.541s X 0.305-0.540s |d| 0.0-2.0ms ok 10/10
+leak ids/files: 0 leaks
+leak sheet: 0 leaks

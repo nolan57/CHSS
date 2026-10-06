@@ -461,8 +461,8 @@
     "f0_planned_hz": [
      385.0
     ],
-    "f0_measured_hz": 384.71,
-    "ratio_measured_over_target": 0.9992,
+    "f0_measured_hz": 386.94,
+    "ratio_measured_over_target": 1.005,
     "in_tolerance": true,
     "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
    },
@@ -474,8 +474,8 @@
     "f0_planned_hz": [
      120.0
     ],
-    "f0_measured_hz": 120.48,
-    "ratio_measured_over_target": 1.004,
+    "f0_measured_hz": 121.18,
+    "ratio_measured_over_target": 1.0098,
     "in_tolerance": true,
     "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
    },
@@ -513,8 +513,8 @@
     "f0_planned_hz": [
      385.0
     ],
-    "f0_measured_hz": 384.71,
-    "ratio_measured_over_target": 0.9992,
+    "f0_measured_hz": 386.94,
+    "ratio_measured_over_target": 1.005,
     "in_tolerance": true,
     "aspiration_regime": "production f0_regime=385 (KLRenderer regime map active)"
    },
@@ -526,8 +526,8 @@
     "f0_planned_hz": [
      120.0
     ],
-    "f0_measured_hz": 120.48,
-    "ratio_measured_over_target": 1.004,
+    "f0_measured_hz": 121.18,
+    "ratio_measured_over_target": 1.0098,
     "in_tolerance": true,
     "aspiration_regime": "production f0_regime=120 (KLRenderer regime map active)"
    },
@@ -1281,14 +1281,14 @@
     "vowel": "a",
     "register": "385",
     "render_finite": true,
-    "peak_pre_clip": 0.8,
+    "peak_pre_clip": 0.797652,
     "clipped": false
    },
    {
     "vowel": "i",
     "register": "120",
     "render_finite": true,
-    "peak_pre_clip": 0.8,
+    "peak_pre_clip": 0.799139,
     "clipped": false
    },
    {
@@ -1302,7 +1302,7 @@
     "vowel": "u",
     "register": "120",
     "render_finite": true,
-    "peak_pre_clip": 0.8,
+    "peak_pre_clip": 0.798852,
     "clipped": false
    },
    {
@@ -1316,7 +1316,7 @@
     "vowel": "e",
     "register": "120",
     "render_finite": true,
-    "peak_pre_clip": 0.8,
+    "peak_pre_clip": 0.794577,
     "clipped": false
    },
    {
@@ -1330,7 +1330,7 @@
     "vowel": "o",
     "register": "120",
     "render_finite": true,
-    "peak_pre_clip": 0.8,
+    "peak_pre_clip": 0.798891,
     "clipped": false
    },
    {
@@ -1365,12 +1365,12 @@
    "o": 0.0
   }
  },
- "runtime_s": 82.44,
+ "runtime_s": 89.81,
  "solver": {
   "unique_frames_evaluated": 60,
   "cache_hits": 310
  },
- "summary": "G1-C C1-C8 syllable suite PASS — C1 worst d_id=0.008586909732647478 (bar 0.8); C2 pyin in-tolerance 10/10; C5 worst LSD=0.0113 dB (bar 2.0); C6 max jump=50.0 Hz (bar 80); C8 passivity max|r|=-4.0020 dB; 82.4s",
+ "summary": "G1-C C1-C8 syllable suite PASS — C1 worst d_id=0.008586909732647478 (bar 0.8); C2 pyin in-tolerance 10/10; C5 worst LSD=0.0113 dB (bar 2.0); C6 max jump=50.0 Hz (bar 80); C8 passivity max|r|=-4.0020 dB; 89.8s",
  "refs": [
   "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md §4",
   "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md §2.1",

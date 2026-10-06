@@ -1,0 +1,52 @@
+
+=== EP-15 Final GO/NO-GO ===
+Bundle: D:\Docs\SS\DSS_project\evidence_bundle
+Bundle validation: PASS
+Bundle kind: PRODUCTION_EVIDENCE
+
+Running 6-layer gates...
+
+=== LAYER RESULTS ===
+  Identity        : GO
+    ✓ schema_valid: schema_version=1
+    ✓ phoneme_completeness: 5 phonemes
+    ✓ identity_metric_defined: d_id registered (d_id-v1-registered-2026-10-05); 5 per-phoneme values finite; pairwise matrix 5x5 square+finite; provenance 11 committed files resolvable
+    ✓ identity_metric_values_informational: per-phoneme d_id(anchor vs window_aggregate): a=0.1998061383775228, e=0.08154231190122695, i=0.13984493077330756, o=0.16229572790467392, u=0.11641039839548407; min pairwise anchor separation 0.167724 — informational, no separation bar registered (DR §7)
+    ✓ measurement_provenance: 1 corpora
+    ✓ inversion_provenance: 5 phonemes inverted
+  Geometry        : GO
+    ✓ schema_valid: schema_version=1
+    ✓ candidates_complete: 5 phonemes
+    ✓ geometry_contract: D6/D7 19-node B-spline -> GeometryAdapter 44-seg
+    ✓ ep_gates: 10/10
+    ✓ inversion_provenance: 5 phonemes with inversion provenance
+  H(f) Ref        : GO
+    ✓ schema_valid: schema_version=1
+    ✓ reference_complete: 5 phonemes
+    ✓ solver_provenance: solvers: ['KL', 'Webster']; required (registered dual policy): ['KL', 'Webster']
+    ✓ mesh_tolerance_recorded: all solvers have mesh_params and numerical_tolerance
+    ✓ cross_solver_agreement: same-family cross-solver agreement recorded (FD↔KL demo keys or registered H_wg↔H_kl_ss pair)
+  Renderer        : GO
+    ✓ renderer_preservation_data: H_render vs H_ref multi-band recorded
+    ✓ lsd_tolerance: same-family cross-solver numerical consistency, bar 0.020 dB under Amendment 2 (formal principal ruling 2026-10-05; original 0.010 dB archived as pre-amendment reference); per-vowel: a 0.00814 dB PASS_ORIGINAL; i 0.00839 dB PASS_ORIGINAL; u 0.01125 dB PASS_AMENDED_NUMERICAL_TOLERANCE [AMENDED_NUMERICAL_TOLERANCE]; e 0.00884 dB PASS_ORIGINAL; o 0.00741 dB PASS_ORIGINAL
+    ✓ source_separation: EP-08: contract FROZEN; 'Source → Identity' in reverse_write_ban; I1/I2 present
+    ✓ a12_bound: m6_flowmatch.py α = max_alpha·sigmoid(α_raw) found=True; m6_resnet.ALPHA_MAX=0.3 (bar 0.3)
+  Composition     : GO
+    ✓ identity_conservation: composition d_id worst 0.0086 <= bar 0.35; KL family d_id worst 0.0086 <= 0.80
+    ✓ composition_frozen: EP-12 runtime contract status=FROZEN (composition layers frozen)
+    ✓ sing0_invariant: SING-0: Singing → Realization only; → Acoustic/Identity/Geometry FORBIDDEN (committed gate evidence)
+    ✓ audio_buffer_only: I5 recorded: 'Phoneme ↛ WAV; continuous AudioBuffer only'
+  Perception      : NO-GO
+    ✓ g1c_identity: G1-C GREEN (isolated/CV/CVC/word identity)
+    ✓ g1r_renderer: G1-R GREEN (H(f)/formants/BW/envelope/HF)
+    ✓ g1p_perception: G1-P INFORMATIVE/GREEN (which-real not sole arbiter)
+    ✓ contextual_listening: registered reading PASS=True (CHAIN_ISSUE_REGISTER_INDEPENDENT); syl@120 5/5, syl@385 4/5 from g1c_c3syl_score_out.json
+    ✗ c3_new_articulation: C3_new articulation 0.7 vs bar 0.8 from rq_g1c_c3new_score_p1_out.json (FAIL)
+
+Cross-layer compensation policy: cross-layer compensation design policy recorded, not verified: each layer is evaluated independently by construction and no compensation mechanism exists in this gate
+
+========================================
+FINAL: NO-GO
+========================================
+
+Evidence written to: D:\Docs\SS\DSS_project\verify_ep15_final_go_out.json

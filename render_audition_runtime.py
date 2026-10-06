@@ -48,6 +48,18 @@ OUT_DIR = os.path.join(BASE, "audition_runtime")
 MANIFEST = os.path.join(OUT_DIR, "manifest.json")
 TARGET_SR = 44100
 EVENT_GAIN = 3e-4
+# FE-AE-01 (DR docs/design/
+# DSS_Renderer_Freeze_Exception_Amplitude_Envelope_DR_2026-10-06.md):
+# closure-source attenuation in build_cv_trajectory.  During closed ONSET
+# frames the glottal source is suppressed to near zero per the closed
+# state and ramps back continuously (log-linear, constant dB/s) across
+# the closure->release boundary -- no source discontinuity click, no new
+# artificial transient.  This is trajectory-level source attenuation
+# (meta["source_gain_t"]); PhonemeState.energy stays contract metadata
+# with unchanged semantics (proven acoustically inert: renders with
+# energy 0.15 vs 0.005 were byte-identical).  EVENT_GAIN is NOT touched.
+ONSET_SOURCE_GAIN = 0.005
+SOURCE_RAMP_MS = 48.0
 LF = {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3}
 V0 = ["a", "i", "u", "e", "o"]
 F0S = (120.0, 385.0)
@@ -128,7 +140,8 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
     ev = np.zeros(max(n_lat, 8), dtype=np.float64)
     # burst at release start
     clo_s = clo_ms / 1000.0
-    b0 = int(round(clo_s * (44 * 344.0 / 0.175)))
+    lat_rate = 44 * 344.0 / 0.175
+    b0 = int(round(clo_s * lat_rate))
     b1 = min(ev.size, b0 + max(1, int(0.012 * 86500)))
     ev[b0:b1] = EVENT_GAIN
     if aspirated:
@@ -136,6 +149,34 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         ev[b1:b2] = EVENT_GAIN * 0.35
     elif cls == "fricative":
         ev[:b0] = EVENT_GAIN * 0.8
+
+    # FE-AE-01 closure-source attenuation (sole execution variable; DR
+    # DSS_Renderer_Freeze_Exception_Amplitude_Envelope_DR_2026-10-06.md):
+    # near-zero glottal source over the closed ONSET frames, then a
+    # log-linear (constant dB/s) ramp back to unity across the
+    # closure->release boundary -- continuous, no discontinuity click,
+    # no artificial transient.  Applies to the voiced source only; the
+    # event_source burst above is untouched.  Log-linear is required by
+    # the pre-registered 6 dB / 5 ms frame continuity bound (a linear
+    # ramp would step ~28 dB on the first frame).
+    sg = np.ones(max(n_lat, 8), dtype=np.float64)
+    if cls == "stop":
+        # Closed state: attenuate ALL source energy (voiced + the release
+        # event burst) by the same trajectory envelope, so the boundary
+        # stays a controlled continuous transition -- an unattenuated
+        # burst would surface as an isolated artificial transient
+        # (measured: 36 dB frame step, and EVENT_GAIN-dependent envelope).
+        # EVENT_GAIN itself is unchanged; it is shaped, not re-leveled.
+        ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * lat_rate)))
+        r1 = min(sg.size, b0 + ramp_lat)
+        n_ramp = max(1, r1 - b0)
+        floor = max(ONSET_SOURCE_GAIN, 1e-6)
+        sg[:b0] = floor
+        sg[b0:r1] = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
+        ev = ev * sg
+    # fricative: no closure state (the constriction IS the source), so no
+    # closure attenuation applies -- its render is unchanged.
+    use_sg = cls == "stop"
 
     node = int(max(1, min(42, (lo + hi) // 2)))
     ctx = ExecutionContext(f0=float(f0), duration_ms=t, energy=0.8)
@@ -148,6 +189,7 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         meta={
             "event_source": ev.tolist(),
             "event_node": node,
+            "source_gain_t": sg.tolist() if use_sg else None,
             "onset_class": cls,
             "aspirated": aspirated,
         },
