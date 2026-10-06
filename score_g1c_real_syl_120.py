@@ -97,6 +97,26 @@ Two packages, one instrument (select with --package):
   N < registered 5 -> PILOT tag (directional only).  Answers may be one
   file or a directory of per-listener session files.
 
+  abx (Amendment 3, 2026-10-06): the Layer-6 ABX ANCHORED IDENTIFICATION
+  gate -- the primary measurement object CHANGES from cross-source
+  same/different (AX) to ABX anchored identification (joint pronunciation
+  unit identity identification; 56-trial package rq_gt_pair/layer6_abx/,
+  pre-registration FROZEN before any listening).  Each trial plays two
+  natural identity anchors A and B, then X; the listener chooses which
+  anchor's LINGUISTIC IDENTITY X belongs to ("X 同 A" / "X 同 B") --
+  immune to the AX timbre-same bias.  Cells: dss_abx_{natf0,385,120}
+  (x10 each), nat_abx (x10, pooled + per pitch), degraded_abx (x10,
+  scored against its SOURCE vowel), catch (x6, compliance >= 5/6 per
+  listener else session invalid).  Per cell Wilson 95% CIs; side-bias
+  check; per-anchor-pair confusion matrix.  Primary endpoint = DSS
+  canonical attribution accuracy per pitch condition vs the natural
+  control at matched pitch; cell pass = (DSS - Nat) >= -0.15 AND
+  DSS >= 0.70 pooled.  Sensitivity rule: (canonical pooled - degraded
+  pooled) >= 0.20 else NO_VERDICT_INSENSITIVE.  Verdicts: LAYER6_GO /
+  LAYER6_NO_GO / REGISTER_RESIDUAL_UNDER_LAYER6 / NO_VERDICT_INSENSITIVE
+  / NO_VERDICT_EXECUTION_INVALID.  The 0.8 number appears in NO
+  acceptance rule.  N < registered 5 -> PILOT tag (directional only).
+
 Provenance rule (SS12): answers must carry BOTH listener and ts, else the
 score is computed but stamped UNATTESTED and must not be cited as human
 perceptual evidence.  Keys are read from the separated keys directory.
@@ -119,6 +139,7 @@ JSON and the ready-out:
   Chance = 0.2 (5-AFC) throughout.
 """
 import argparse
+import collections
 import json
 import math
 import os
@@ -143,6 +164,20 @@ LAYER6_ANSWERS = os.path.join("rq_gt_pair", "layer6_ax",
                               "g1c_layer6_ax_answers.json")
 LAYER6_KEYS = os.path.join("rq_gt_pair", "layer6_ax_keys",
                            "g1c_layer6_ax_keys.json")
+ABX_ANSWERS = os.path.join("rq_gt_pair", "layer6_abx",
+                           "g1c_layer6_abx_answers.json")
+ABX_KEYS = os.path.join("rq_gt_pair", "layer6_abx_keys",
+                        "g1c_layer6_abx_keys.json")
+ABX_GOVERNING_DR = ("docs/design/"
+                    "DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-"
+                    "10-05.md Amendment 3 (2026-10-06)")
+ABX_DELTA = 0.15            # pre-registered non-inferiority margin
+ABX_FLOOR = 0.70            # pre-registered absolute floor (DSS cell)
+ABX_SENSITIVITY_GAP = 0.20  # (canonical pooled - degraded pooled) >= 0.20
+ABX_CATCH_MIN = 5           # of 6 per listener
+ABX_CHANCE = 0.5
+ABX_REGISTERED_N = 5        # formal-panel listener target
+ABX_PITCH_CONDS = ("natf0", "385", "120")
 LAYER6_GOVERNING_DR = ("docs/design/"
                        "DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-"
                        "10-05.md")
@@ -1089,10 +1124,305 @@ def score_layer6(args):
         else 2
 
 
+# ---------------------------------------------------------------------------
+# abx -- Amendment 3: Layer-6 ABX anchored identification gate (the primary
+# measurement object CHANGES from cross-source same/different (AX) to ABX
+# anchored identification; mirrors DR Amendment 3 items 1-7 verbatim; the
+# rules below are FROZEN in the DR + keys + ready-out BEFORE any listening)
+# ---------------------------------------------------------------------------
+
+def compute_abx_verdict(cells, n_valid_sessions):
+    """The FROZEN decision rules (DR Amendment 3 items 4-5), on pooled
+    counts.
+
+    cells: dict of {group: (k, n)} pooled over valid sessions, where the
+    natural-control per-pitch cells are keyed 'nat_abx@<cond>'.
+    Returns (verdict, basis, tags).
+    """
+    tags = []
+    if n_valid_sessions < ABX_REGISTERED_N:
+        tags.append("PILOT_SINGLE_LISTENER" if n_valid_sessions == 1
+                    else "PILOT_N_BELOW_REGISTERED")
+
+    # Step 1 -- SENSITIVITY first: (canonical pooled - degraded pooled)
+    # >= 0.20 else NO_VERDICT_INSENSITIVE (again)
+    dss_k = sum(cells.get(f"dss_abx_{c}", (0, 0))[0] for c in ABX_PITCH_CONDS)
+    dss_n = sum(cells.get(f"dss_abx_{c}", (0, 0))[1] for c in ABX_PITCH_CONDS)
+    deg_k, deg_n = cells.get("degraded_abx", (0, 0))
+    dss_rate = dss_k / dss_n if dss_n else None
+    deg_rate = deg_k / deg_n if deg_n else None
+    gap = (dss_rate - deg_rate
+           if dss_rate is not None and deg_rate is not None else None)
+    if gap is None or gap < ABX_SENSITIVITY_GAP:
+        return "NO_VERDICT_INSENSITIVE", {
+            "rule": (f"sensitivity gap canonical - degraded = {gap} < "
+                     f"{ABX_SENSITIVITY_GAP}: the instrument cannot "
+                     "separate canonical from the known 50% identity "
+                     "loss -> no Layer-6 claim either way (construction "
+                     "evidence re-examined before any re-run)"),
+            "canonical_pooled_rate": dss_rate,
+            "degraded_pooled_rate": deg_rate,
+            "sensitivity_gap": gap,
+        }, tags
+
+    # Step 2 -- Layer-6 verdict: non-inferiority per pitch condition vs
+    # the natural control at matched pitch
+    def cell(k, n):
+        return {"identified": k, "n": n,
+                "rate": round(k / n, 4) if n else None,
+                "wilson95": list(wilson_ci(k, n))}
+
+    comps, passes = {}, {}
+    for cond in ABX_PITCH_CONDS:
+        k_d, n_d = cells.get(f"dss_abx_{cond}", (0, 0))
+        k_n, n_n = cells.get(f"nat_abx@{cond}", (0, 0))
+        ok = (n_d > 0 and n_n > 0
+              and k_d / n_d >= ABX_FLOOR
+              and (k_d / n_d - k_n / n_n) >= -ABX_DELTA)
+        passes[cond] = ok
+        comps[cond] = {"dss": cell(k_d, n_d), "natural": cell(k_n, n_n),
+                       "diff": round(k_d / n_d - k_n / n_n, 4)
+                       if n_d and n_n else None,
+                       "diff_ci95": list(newcombe_ci(k_d, n_d, k_n, n_n)),
+                       "pass": ok}
+
+    if all(passes.values()):
+        verdict = "LAYER6_GO"
+        basis = {"rule": "non-inferiority at all three pitch conditions "
+                         "(delta 0.15 + absolute floor 0.70) + "
+                         "sensitivity line met"}
+    elif passes["natf0"] and passes["385"] and not passes["120"]:
+        verdict = "REGISTER_RESIDUAL_UNDER_LAYER6"
+        basis = {"rule": "natF0 + 385 pass, only 120 fails"}
+    else:
+        verdict = "LAYER6_NO_GO"
+        basis = {"rule": "non-inferiority fails at natF0 or 385"}
+    return verdict, {"pitch_conditions": comps,
+                     "sensitivity_gap": round(gap, 4)}, tags
+
+
+def score_abx(args):
+    """Amendment 3 Layer-6 ABX scorer (DR Amendment 3 items 1-7)."""
+    with open(args.keys, encoding="utf-8") as f:
+        keys = json.load(f)
+    trials = keys["trials"]
+    options = trials[0].get("options") or ["a", "b"]
+
+    # answers: one file, or a directory of per-listener session files
+    paths = []
+    if os.path.isdir(args.answers):
+        paths = sorted(os.path.join(args.answers, f)
+                       for f in os.listdir(args.answers)
+                       if f.endswith(".json"))
+    else:
+        paths = [args.answers]
+
+    all_rows = []
+    sessions = []
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            ans = json.load(f)
+        listener, ts = ans.get("listener"), ans.get("ts")
+        answers = ans.get("answers", [])
+        rows = []
+        for i, t in enumerate(trials):
+            given = answers[i].get("answer") if i < len(answers) else None
+            attributed = None
+            if given in ("a", "b"):
+                pair = next(pp for pp in keys["anchor_pairs"]
+                            if pp["pair_id"] == t["anchor_pair"])
+                attributed = (pair["a_vowel"] if given == "a"
+                              else pair["b_vowel"])
+            rows.append({
+                "session_file": os.path.basename(p),
+                "listener": listener, "ts": ts,
+                "trial_id": t["trial_id"],
+                "group": t["group"],
+                "anchor_pair": t["anchor_pair"],
+                "x_source": t["x_source"],
+                "true_source_vowel": t["true_source_vowel"],
+                "x_side": t["x_side"],
+                "pitch_cond": t.get("pitch_cond"),
+                "expected": t["answer_key"], "given": given,
+                "attributed_vowel": attributed,
+                "correct": given == t["answer_key"],
+            })
+        answered = sum(1 for r in rows if r["given"] in options)
+        catches = [r for r in rows if r["group"] == "catch"]
+        catch_ok_n = sum(1 for r in catches if r["correct"])
+        valid = (listener and ts and answered == len(rows)
+                 and catch_ok_n >= ABX_CATCH_MIN)
+        sessions.append({
+            "session_file": os.path.basename(p), "listener": listener,
+            "ts": ts, "answered": answered, "total": len(rows),
+            "catch_compliance": f"{catch_ok_n}/{len(catches)}",
+            "attested": bool(listener and ts),
+            "session_valid": bool(valid),
+            "invalid_reason": (None if valid else
+                               ("UNATTESTED" if not (listener and ts) else
+                                "incomplete answers" if answered !=
+                                len(rows) else
+                                f"catch compliance {catch_ok_n}/"
+                                f"{len(catches)} < {ABX_CATCH_MIN}")),
+        })
+        if valid:
+            all_rows.extend(rows)
+
+    n_valid = sum(1 for s in sessions if s["session_valid"])
+
+    # pooled per-cell counts: dss_abx_<cond>, nat_abx (+ per pitch as
+    # nat_abx@<cond>), degraded_abx, catch
+    groups = {}
+    for r in all_rows:
+        g = r["group"]
+        if g == "nat_abx" and r["pitch_cond"]:
+            groups.setdefault(f"nat_abx@{r['pitch_cond']}", []).append(r)
+        groups.setdefault(g, []).append(r)
+    cells, per_group_summary = {}, {}
+    for g, rs in sorted(groups.items()):
+        k = sum(r["correct"] for r in rs)
+        cells[g] = (k, len(rs))
+        given_counter = {}
+        for r in rs:
+            given_counter[r["given"]] = given_counter.get(r["given"], 0) + 1
+        per_group_summary[g] = {
+            "n": len(rs), "identified": k,
+            "rate": round(k / len(rs), 4) if rs else None,
+            "chance": ABX_CHANCE if g != "catch" else None,
+            "wilson95": list(wilson_ci(k, len(rs))),
+            "given_distribution": given_counter,
+        }
+
+    # side-bias check: does the listener prefer the A-side / B-side?
+    measured = [r for r in all_rows if r["group"] != "catch"]
+    side_bias = {
+        "given_a": sum(1 for r in measured if r["given"] == "a"),
+        "given_b": sum(1 for r in measured if r["given"] == "b"),
+        "truth_a": sum(1 for r in measured if r["x_side"] == "a"),
+        "truth_b": sum(1 for r in measured if r["x_side"] == "b"),
+        "note": ("A-side preference would show as given_a >> given_b "
+                 "against a balanced truth; keys carry x_side per trial"),
+    }
+    if side_bias["given_a"] + side_bias["given_b"]:
+        side_bias["a_side_share"] = round(
+            side_bias["given_a"]
+            / (side_bias["given_a"] + side_bias["given_b"]), 4)
+
+    # per-anchor-pair confusion matrix: which vowel X was attributed to
+    confusion = {}
+    for pid in sorted({r["anchor_pair"] for r in all_rows}):
+        pair = next(pp for pp in keys["anchor_pairs"]
+                    if pp["pair_id"] == pid)
+        rs = [r for r in all_rows if r["anchor_pair"] == pid
+              and r["group"] != "catch"]
+        row = {}
+        for v in (pair["a_vowel"], pair["b_vowel"]):
+            sub = [r for r in rs if r["true_source_vowel"] == v]
+            row[v] = {"n": len(sub),
+                      "attributed": dict(sorted(
+                          collections.Counter(
+                              r["attributed_vowel"] for r in sub).items())),
+                      "identified": sum(1 for r in sub
+                                        if r["attributed_vowel"] == v)}
+        confusion[pid] = row
+
+    verdict, basis, tags = compute_abx_verdict(cells, n_valid)
+
+    out = {
+        "gate": ("LAYER-6 ABX anchored identification -- primary "
+                 "measurement object (Amendment 3; DR: "
+                 + ABX_GOVERNING_DR + ")"),
+        "status": "SCORED" if all_rows else "NO_VALID_SESSION",
+        "provenance": {
+            "rule": "SS12: listener + ts required; UNATTESTED evidence "
+                    "must not be cited as human evidence",
+            "keys_separated_from_sheet":
+                bool(keys.get("keys_separated_from_sheet")),
+            "sessions": sessions,
+            "n_sessions": len(sessions),
+            "n_valid_sessions": n_valid,
+            "registered_panel_n": ABX_REGISTERED_N,
+            "governing_dr": ABX_GOVERNING_DR,
+        },
+        "pilot_tag": tags or None,
+        "tags": tags,
+        "tags_note": ("PILOT_* tags make the result DIRECTIONAL ONLY; a "
+                      "formal verdict requires the pre-registered N or a "
+                      "registered reduction decision"),
+        "verdict": verdict,
+        "verdict_basis": basis,
+        "cells": {g: {"identified": k, "n": n,
+                      "rate": round(k / n, 4) if n else None,
+                      "wilson95": list(wilson_ci(k, n))}
+                  for g, (k, n) in sorted(cells.items())},
+        "per_group_summary": per_group_summary,
+        "side_bias_check": side_bias,
+        "confusion_matrix_per_anchor_pair": confusion,
+        "sensitivity": {
+            "canonical_pooled": {
+                "identified": sum(cells.get(f"dss_abx_{c}", (0, 0))[0]
+                                  for c in ABX_PITCH_CONDS),
+                "n": sum(cells.get(f"dss_abx_{c}", (0, 0))[1]
+                         for c in ABX_PITCH_CONDS)},
+            "degraded_pooled": {
+                "identified": cells.get("degraded_abx", (0, 0))[0],
+                "n": cells.get("degraded_abx", (0, 0))[1]},
+            "rule": "(canonical pooled - degraded pooled) >= 0.20 else "
+                    "NO_VERDICT_INSENSITIVE",
+            "note": ("degraded X is scored against its SOURCE vowel (the "
+                     "identity it started from); its expected "
+                     "attribution rate is BELOW canonical -- that gap is "
+                     "the sensitivity line"),
+        },
+        "decision_rules_frozen": {
+            "non_inferiority_delta": ABX_DELTA,
+            "absolute_floor": ABX_FLOOR,
+            "cell_go_rule": ("(DSS_acc - Nat_acc) >= -0.15 AND DSS_acc >= "
+                             "0.70 per pitch condition vs nat_abx at "
+                             "matched pitch (pooled); Wilson CIs + "
+                             "Newcombe diff CI reported"),
+            "sensitivity_gap_min": ABX_SENSITIVITY_GAP,
+            "catch_min_per_listener": f"{ABX_CATCH_MIN}/6",
+            "verdict_strings": ["LAYER6_GO", "LAYER6_NO_GO",
+                                "REGISTER_RESIDUAL_UNDER_LAYER6",
+                                "NO_VERDICT_INSENSITIVE",
+                                "NO_VERDICT_EXECUTION_INVALID"],
+            "no_08_bar": ("the 0.8 number appears in NO acceptance rule "
+                          "of this gate"),
+        },
+        "computed_observations": [
+            "primary endpoint = DSS canonical attribution accuracy per "
+            "pitch condition vs the natural control at matched pitch "
+            "(paired within listener)",
+            "side-bias check guards against a positional A/B preference",
+            "per-anchor-pair confusion matrix reports which vowel X was "
+            "attributed to (systematic identity confusion check)",
+            "no post-hoc trial exclusion (PR-8 discipline carried over)",
+        ],
+    }
+    if not all(s["session_valid"] for s in sessions) or n_valid == 0:
+        out["verdict"] = "NO_VERDICT_EXECUTION_INVALID"
+        out["verdict_basis"] = {"rule": "no valid session (catch "
+                                        "compliance / completeness / "
+                                        "provenance); rates still reported"}
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"wrote {args.out}")
+    print("sessions:", [(s["listener"], s["session_valid"],
+                         s["catch_compliance"]) for s in sessions])
+    for g, s in per_group_summary.items():
+        print(f"  {g}: {s['identified']}/{s['n']} = {s['rate']}")
+    print("ABX VERDICT:", out["verdict"],
+          f"(tags: {tags})" if tags else "")
+    return 0 if out["verdict"] not in ("NO_VERDICT_EXECUTION_INVALID",) \
+        else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--package",
-                    choices=["batch1", "expand", "natural", "ax", "layer6"],
+                    choices=["batch1", "expand", "natural", "ax", "layer6",
+                             "abx"],
                     default="batch1",
                     help="batch1 = 10-trial @120 floor package (default, "
                          "unchanged); expand = 50-trial matrix-firing "
@@ -1104,6 +1434,11 @@ def main() -> int:
     ap.add_argument("--keys", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.package == "abx":
+        args.answers = args.answers or ABX_ANSWERS
+        args.keys = args.keys or ABX_KEYS
+        args.out = args.out or "g1c_layer6_abx_score_out.json"
+        return score_abx(args)
     if args.package == "layer6":
         args.answers = args.answers or LAYER6_ANSWERS
         args.keys = args.keys or LAYER6_KEYS

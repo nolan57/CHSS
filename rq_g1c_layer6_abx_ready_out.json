@@ -1,0 +1,298 @@
+{
+ "gate": "LAYER-6 ABX anchored identification package readiness (Amendment 3; DR docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06); NOT scored here)",
+ "status": "READY_FOR_HUMAN_LISTENING",
+ "date": "2026-10-06T03:23:26Z",
+ "head": "856c2d7",
+ "amendment_3_ruling": {
+  "change": "Layer-6 primary measurement object: cross-source same/different (AX) -> ABX anchored identification (joint pronunciation unit identity identification)",
+  "registered_conclusions": [
+   "Amendment 2 VALIDATED (duration mismatch was a real term; DSS canonical 1.0/0.9/1.0, non-inferior all three)",
+   "AX assay INVALID/INSENSITIVE as primary criterion (timbre saturation, 49/50 same, foil unrejectable)",
+   "identification vs same-different DISSOCIATE for synthetic stimuli (字辨 5/5 evidence)",
+   "NO renderer changes (misattribution guard)"
+  ],
+  "theoretical_100_rule": "P(identify target | canonical joint unit) = 1 is the theoretical identity target; GO is NOT 'DSS scores 100%' but non-inferiority to the natural control + clear outperformance of the degraded condition + no systematic identity confusion"
+ },
+ "pre_registration": {
+  "governing_dr": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06)",
+  "frozen_before_any_listening": true,
+  "items": [
+   "anchor pair set",
+   "trial composition",
+   "scoring rule",
+   "statistics",
+   "verdict strings",
+   "listeners",
+   "randomization"
+  ]
+ },
+ "n_trials": 56,
+ "n_unique_stims": 51,
+ "groups": {
+  "dss_abx_natf0": 10,
+  "dss_abx_385": 10,
+  "dss_abx_120": 10,
+  "nat_abx": 10,
+  "degraded_abx": 10,
+  "catch": 6
+ },
+ "anchor_pairs": [
+  {
+   "pair_id": "P1",
+   "a_vowel": "a",
+   "b_vowel": "e",
+   "a_cut": "real_ba",
+   "b_cut": "real_de"
+  },
+  {
+   "pair_id": "P2",
+   "a_vowel": "e",
+   "b_vowel": "i",
+   "a_cut": "real_de",
+   "b_cut": "real_di"
+  },
+  {
+   "pair_id": "P3",
+   "a_vowel": "u",
+   "b_vowel": "o",
+   "a_cut": "real_bu",
+   "b_cut": "real_bo"
+  },
+  {
+   "pair_id": "P4",
+   "a_vowel": "o",
+   "b_vowel": "u",
+   "a_cut": "real_bo",
+   "b_cut": "real_bu"
+  },
+  {
+   "pair_id": "P5",
+   "a_vowel": "a",
+   "b_vowel": "u",
+   "a_cut": "real_ba",
+   "b_cut": "real_bu"
+  }
+ ],
+ "side_balance_proof": {
+  "measured_cells_a": 25,
+  "measured_cells_b": 25,
+  "per_cell": {
+   "catch": {
+    "a": 4,
+    "b": 2
+   },
+   "degraded_abx": {
+    "a": 5,
+    "b": 5
+   },
+   "dss_abx_120": {
+    "a": 5,
+    "b": 5
+   },
+   "dss_abx_385": {
+    "a": 5,
+    "b": 5
+   },
+   "dss_abx_natf0": {
+    "a": 5,
+    "b": 5
+   },
+   "nat_abx": {
+    "a": 5,
+    "b": 5
+   }
+  }
+ },
+ "sheet": "rq_gt_pair/layer6_abx/g1c_layer6_abx.html",
+ "keys": "rq_gt_pair/layer6_abx_keys/g1c_layer6_abx_keys.json",
+ "keys_separated_from_sheet": true,
+ "export_filename": "g1c_layer6_abx_answers.json",
+ "seed": 20261016,
+ "seed_rule": "fresh seed per listener session (--seed); the shipped package carries the default seed",
+ "listener_rule": "listener-id REQUIRED at export; listener 001 (principal) may run first, tagged PILOT_SINGLE_LISTENER, directional; formal verdict requires N >= 5 or a registered reduction decision; no answer-sheet reuse",
+ "split_session": {
+  "marker_at_trial": 28,
+  "parts": [
+   1,
+   2
+  ],
+  "reason": "56 > 28-trial half"
+ },
+ "construction": {
+  "dss_canonical": "word-example render path (FROZEN; PCF-1 carrier post Amendment 1) at natF0-matched (A-anchor pyin F0) / 385 / 120; Amendment-2 duration matching to the A anchor",
+  "dss_degraded": "50% a19 interpolation toward the pre-registered foil of the SOURCE vowel; scored against the source vowel; pitch = A-anchor pyin F0",
+  "natural_control": "manifest-v2 cuts rank 2-4 (distinct tokens from the rank-1 anchors), natf0 unshifted / 385 / 120 via the batch-1/2 pitch shift",
+  "catches": "X = literally the A or B anchor token"
+ },
+ "degraded_construction_evidence": {
+  "a": {
+   "vowel": "a",
+   "foil": "e",
+   "solver_formants": {
+    "canonical_v": {
+     "F1_hz": 575.0,
+     "F2_hz": 1350.0
+    },
+    "degraded_50pct": {
+     "F1_hz": 575.0,
+     "F2_hz": 1325.0
+    },
+    "foil": {
+     "F1_hz": 550.0,
+     "F2_hz": 950.0
+    }
+   },
+   "between_F1": true,
+   "between_F2": true,
+   "interp_rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on the certified PCF-1 a19_cm2 vectors; a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)"
+  },
+  "e": {
+   "vowel": "e",
+   "foil": "i",
+   "solver_formants": {
+    "canonical_v": {
+     "F1_hz": 550.0,
+     "F2_hz": 950.0
+    },
+    "degraded_50pct": {
+     "F1_hz": 525.0,
+     "F2_hz": 950.0
+    },
+    "foil": {
+     "F1_hz": 300.0,
+     "F2_hz": 500.0
+    }
+   },
+   "between_F1": true,
+   "between_F2": true,
+   "interp_rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on the certified PCF-1 a19_cm2 vectors; a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)"
+  },
+  "i": {
+   "vowel": "i",
+   "foil": "e",
+   "solver_formants": {
+    "canonical_v": {
+     "F1_hz": 300.0,
+     "F2_hz": 500.0
+    },
+    "degraded_50pct": {
+     "F1_hz": 525.0,
+     "F2_hz": 950.0
+    },
+    "foil": {
+     "F1_hz": 550.0,
+     "F2_hz": 950.0
+    }
+   },
+   "between_F1": true,
+   "between_F2": true,
+   "interp_rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on the certified PCF-1 a19_cm2 vectors; a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)"
+  },
+  "o": {
+   "vowel": "o",
+   "foil": "u",
+   "solver_formants": {
+    "canonical_v": {
+     "F1_hz": 575.0,
+     "F2_hz": 1150.0
+    },
+    "degraded_50pct": {
+     "F1_hz": 500.0,
+     "F2_hz": 800.0
+    },
+    "foil": {
+     "F1_hz": 450.0,
+     "F2_hz": 825.0
+    }
+   },
+   "between_F1": true,
+   "between_F2": true,
+   "interp_rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on the certified PCF-1 a19_cm2 vectors; a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)"
+  },
+  "u": {
+   "vowel": "u",
+   "foil": "o",
+   "solver_formants": {
+    "canonical_v": {
+     "F1_hz": 450.0,
+     "F2_hz": 825.0
+    },
+    "degraded_50pct": {
+     "F1_hz": 500.0,
+     "F2_hz": 800.0
+    },
+    "foil": {
+     "F1_hz": 575.0,
+     "F2_hz": 1150.0
+    }
+   },
+   "between_F1": true,
+   "between_F2": true,
+   "interp_rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on the certified PCF-1 a19_cm2 vectors; a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)"
+  }
+ },
+ "degraded_between_check": "5/5 foil directions with degraded solver F1 AND F2 between the canonical/foil endpoints (+/-10% of endpoint span)",
+ "verification": {
+  "audio_files_exist_and_serve": true,
+  "n_wavs_on_disk": 51,
+  "f0_residual_rule": "|pyin_post/target - 1| <= 0.08 for ALL DSS-origin renders + shifted natural controls",
+  "f0_ok_fraction": "36/36",
+  "f0_ratio_min": 1.0,
+  "f0_ratio_max": 1.0068,
+  "duration_matching": {
+   "dss_abx_natf0": {
+    "n": 10,
+    "dur_ref_min_s": 0.303,
+    "dur_ref_max_s": 0.541,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.54,
+    "abs_delta_ms_min": 0.01,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_ref| <= max(10% of dur_ref, 30 ms) (Amendment-2 rule carried over)",
+    "n_ok": 10,
+    "all_ok": true
+   },
+   "dss_abx_385": {
+    "n": 10,
+    "dur_ref_min_s": 0.303,
+    "dur_ref_max_s": 0.541,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.54,
+    "abs_delta_ms_min": 0.01,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_ref| <= max(10% of dur_ref, 30 ms) (Amendment-2 rule carried over)",
+    "n_ok": 10,
+    "all_ok": true
+   },
+   "dss_abx_120": {
+    "n": 10,
+    "dur_ref_min_s": 0.303,
+    "dur_ref_max_s": 0.541,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.54,
+    "abs_delta_ms_min": 0.01,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_ref| <= max(10% of dur_ref, 30 ms) (Amendment-2 rule carried over)",
+    "n_ok": 10,
+    "all_ok": true
+   },
+   "degraded_abx": {
+    "n": 10,
+    "dur_ref_min_s": 0.303,
+    "dur_ref_max_s": 0.541,
+    "dur_x_min_s": 0.305,
+    "dur_x_max_s": 0.54,
+    "abs_delta_ms_min": 0.01,
+    "abs_delta_ms_max": 1.99,
+    "tol_rule": "|dur_X - dur_ref| <= max(10% of dur_ref, 30 ms) (Amendment-2 rule carried over)",
+    "n_ok": 10,
+    "all_ok": true
+   }
+  },
+  "duration_matching_all_ok": true,
+  "leak_check_ids_filenames": "0 leaks",
+  "leak_check_whole_sheet": "0 leaks"
+ },
+ "claim_bound": "no verdict until the pre-registered panel listens and score_g1c_real_syl_120.py --package abx computes the frozen rules; the principal may run first as PILOT_SINGLE_LISTENER (directional)",
+ "prior_packages_untouched": true
+}
