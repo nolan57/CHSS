@@ -35,8 +35,7 @@ function exportJSON(){
     answers.push({trial_index:i, answer: sel?sel.value:null});
   });
   if(unanswered.length){
-    alert('还有 '+unanswered.length+' 题未作答: '+unanswered.join(', ')+'
-(Unanswered trials — please answer all before exporting; pre-registered session validity requires 100% completion.)');
+    alert('还有 '+unanswered.length+' 题未作答: '+unanswered.join(', ')+' (Unanswered trials - please answer all before exporting; pre-registered session validity requires 100% completion.)');
     return;
   }
   document.querySelectorAll('.trial').forEach(d=>{
