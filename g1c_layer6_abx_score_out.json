@@ -1,0 +1,460 @@
+{
+ "gate": "LAYER-6 ABX anchored identification -- primary measurement object (Amendment 3; DR: docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06))",
+ "status": "SCORED",
+ "provenance": {
+  "rule": "SS12: listener + ts required; UNATTESTED evidence must not be cited as human evidence",
+  "keys_separated_from_sheet": true,
+  "sessions": [
+   {
+    "session_file": "g1c_layer6_abx_answers.json",
+    "listener": "001",
+    "ts": "2026-10-06T04:33:33.462Z",
+    "answered": 56,
+    "total": 56,
+    "catch_compliance": "5/6",
+    "attested": true,
+    "session_valid": true,
+    "invalid_reason": null
+   }
+  ],
+  "n_sessions": 1,
+  "n_valid_sessions": 1,
+  "registered_panel_n": 5,
+  "governing_dr": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06)"
+ },
+ "pilot_tag": [
+  "PILOT_SINGLE_LISTENER"
+ ],
+ "tags": [
+  "PILOT_SINGLE_LISTENER"
+ ],
+ "tags_note": "PILOT_* tags make the result DIRECTIONAL ONLY; a formal verdict requires the pre-registered N or a registered reduction decision",
+ "verdict": "LAYER6_NO_GO",
+ "verdict_basis": {
+  "pitch_conditions": {
+   "natf0": {
+    "dss": {
+     "identified": 5,
+     "n": 10,
+     "rate": 0.5,
+     "wilson95": [
+      0.2366,
+      0.7634
+     ]
+    },
+    "natural": {
+     "identified": 4,
+     "n": 4,
+     "rate": 1.0,
+     "wilson95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "diff": -0.5,
+    "diff_ci95": [
+     -0.7634,
+     0.0562
+    ],
+    "pass": false
+   },
+   "385": {
+    "dss": {
+     "identified": 8,
+     "n": 10,
+     "rate": 0.8,
+     "wilson95": [
+      0.4902,
+      0.9433
+     ]
+    },
+    "natural": {
+     "identified": 3,
+     "n": 3,
+     "rate": 1.0,
+     "wilson95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "diff": -0.2,
+    "diff_ci95": [
+     -0.5098,
+     0.3795
+    ],
+    "pass": false
+   },
+   "120": {
+    "dss": {
+     "identified": 6,
+     "n": 10,
+     "rate": 0.6,
+     "wilson95": [
+      0.3127,
+      0.8318
+     ]
+    },
+    "natural": {
+     "identified": 1,
+     "n": 3,
+     "rate": 0.3333,
+     "wilson95": [
+      0.0615,
+      0.7923
+     ]
+    },
+    "diff": 0.2667,
+    "diff_ci95": [
+     -0.2748,
+     0.6239
+    ],
+    "pass": false
+   }
+  },
+  "sensitivity_gap": 0.3333
+ },
+ "cells": {
+  "catch": {
+   "identified": 5,
+   "n": 6,
+   "rate": 0.8333,
+   "wilson95": [
+    0.4365,
+    0.9699
+   ]
+  },
+  "degraded_abx": {
+   "identified": 3,
+   "n": 10,
+   "rate": 0.3,
+   "wilson95": [
+    0.1078,
+    0.6032
+   ]
+  },
+  "dss_abx_120": {
+   "identified": 6,
+   "n": 10,
+   "rate": 0.6,
+   "wilson95": [
+    0.3127,
+    0.8318
+   ]
+  },
+  "dss_abx_385": {
+   "identified": 8,
+   "n": 10,
+   "rate": 0.8,
+   "wilson95": [
+    0.4902,
+    0.9433
+   ]
+  },
+  "dss_abx_natf0": {
+   "identified": 5,
+   "n": 10,
+   "rate": 0.5,
+   "wilson95": [
+    0.2366,
+    0.7634
+   ]
+  },
+  "nat_abx": {
+   "identified": 8,
+   "n": 10,
+   "rate": 0.8,
+   "wilson95": [
+    0.4902,
+    0.9433
+   ]
+  },
+  "nat_abx@120": {
+   "identified": 1,
+   "n": 3,
+   "rate": 0.3333,
+   "wilson95": [
+    0.0615,
+    0.7923
+   ]
+  },
+  "nat_abx@385": {
+   "identified": 3,
+   "n": 3,
+   "rate": 1.0,
+   "wilson95": [
+    0.4385,
+    1.0
+   ]
+  },
+  "nat_abx@natf0": {
+   "identified": 4,
+   "n": 4,
+   "rate": 1.0,
+   "wilson95": [
+    0.5101,
+    1.0
+   ]
+  }
+ },
+ "per_group_summary": {
+  "catch": {
+   "n": 6,
+   "identified": 5,
+   "rate": 0.8333,
+   "chance": null,
+   "wilson95": [
+    0.4365,
+    0.9699
+   ],
+   "given_distribution": {
+    "b": 3,
+    "a": 3
+   }
+  },
+  "degraded_abx": {
+   "n": 10,
+   "identified": 3,
+   "rate": 0.3,
+   "chance": 0.5,
+   "wilson95": [
+    0.1078,
+    0.6032
+   ],
+   "given_distribution": {
+    "b": 4,
+    "a": 6
+   }
+  },
+  "dss_abx_120": {
+   "n": 10,
+   "identified": 6,
+   "rate": 0.6,
+   "chance": 0.5,
+   "wilson95": [
+    0.3127,
+    0.8318
+   ],
+   "given_distribution": {
+    "b": 3,
+    "a": 7
+   }
+  },
+  "dss_abx_385": {
+   "n": 10,
+   "identified": 8,
+   "rate": 0.8,
+   "chance": 0.5,
+   "wilson95": [
+    0.4902,
+    0.9433
+   ],
+   "given_distribution": {
+    "a": 7,
+    "b": 3
+   }
+  },
+  "dss_abx_natf0": {
+   "n": 10,
+   "identified": 5,
+   "rate": 0.5,
+   "chance": 0.5,
+   "wilson95": [
+    0.2366,
+    0.7634
+   ],
+   "given_distribution": {
+    "a": 8,
+    "b": 2
+   }
+  },
+  "nat_abx": {
+   "n": 10,
+   "identified": 8,
+   "rate": 0.8,
+   "chance": 0.5,
+   "wilson95": [
+    0.4902,
+    0.9433
+   ],
+   "given_distribution": {
+    "b": 5,
+    "a": 5
+   }
+  },
+  "nat_abx@120": {
+   "n": 3,
+   "identified": 1,
+   "rate": 0.3333,
+   "chance": 0.5,
+   "wilson95": [
+    0.0615,
+    0.7923
+   ],
+   "given_distribution": {
+    "b": 1,
+    "a": 2
+   }
+  },
+  "nat_abx@385": {
+   "n": 3,
+   "identified": 3,
+   "rate": 1.0,
+   "chance": 0.5,
+   "wilson95": [
+    0.4385,
+    1.0
+   ],
+   "given_distribution": {
+    "a": 1,
+    "b": 2
+   }
+  },
+  "nat_abx@natf0": {
+   "n": 4,
+   "identified": 4,
+   "rate": 1.0,
+   "chance": 0.5,
+   "wilson95": [
+    0.5101,
+    1.0
+   ],
+   "given_distribution": {
+    "b": 2,
+    "a": 2
+   }
+  }
+ },
+ "side_bias_check": {
+  "given_a": 33,
+  "given_b": 17,
+  "truth_a": 25,
+  "truth_b": 25,
+  "note": "A-side preference would show as given_a >> given_b against a balanced truth; keys carry x_side per trial",
+  "a_side_share": 0.66
+ },
+ "confusion_matrix_per_anchor_pair": {
+  "P1": {
+   "a": {
+    "n": 5,
+    "attributed": {
+     "a": 3,
+     "e": 2
+    },
+    "identified": 3
+   },
+   "e": {
+    "n": 5,
+    "attributed": {
+     "a": 2,
+     "e": 3
+    },
+    "identified": 3
+   }
+  },
+  "P2": {
+   "e": {
+    "n": 5,
+    "attributed": {
+     "e": 4,
+     "i": 1
+    },
+    "identified": 4
+   },
+   "i": {
+    "n": 5,
+    "attributed": {
+     "e": 2,
+     "i": 3
+    },
+    "identified": 3
+   }
+  },
+  "P3": {
+   "u": {
+    "n": 5,
+    "attributed": {
+     "o": 1,
+     "u": 4
+    },
+    "identified": 4
+   },
+   "o": {
+    "n": 5,
+    "attributed": {
+     "o": 2,
+     "u": 3
+    },
+    "identified": 2
+   }
+  },
+  "P4": {
+   "o": {
+    "n": 5,
+    "attributed": {
+     "o": 4,
+     "u": 1
+    },
+    "identified": 4
+   },
+   "u": {
+    "n": 5,
+    "attributed": {
+     "o": 3,
+     "u": 2
+    },
+    "identified": 2
+   }
+  },
+  "P5": {
+   "a": {
+    "n": 5,
+    "attributed": {
+     "a": 4,
+     "u": 1
+    },
+    "identified": 4
+   },
+   "u": {
+    "n": 5,
+    "attributed": {
+     "a": 4,
+     "u": 1
+    },
+    "identified": 1
+   }
+  }
+ },
+ "sensitivity": {
+  "canonical_pooled": {
+   "identified": 19,
+   "n": 30
+  },
+  "degraded_pooled": {
+   "identified": 3,
+   "n": 10
+  },
+  "rule": "(canonical pooled - degraded pooled) >= 0.20 else NO_VERDICT_INSENSITIVE",
+  "note": "degraded X is scored against its SOURCE vowel (the identity it started from); its expected attribution rate is BELOW canonical -- that gap is the sensitivity line"
+ },
+ "decision_rules_frozen": {
+  "non_inferiority_delta": 0.15,
+  "absolute_floor": 0.7,
+  "cell_go_rule": "(DSS_acc - Nat_acc) >= -0.15 AND DSS_acc >= 0.70 per pitch condition vs nat_abx at matched pitch (pooled); Wilson CIs + Newcombe diff CI reported",
+  "sensitivity_gap_min": 0.2,
+  "catch_min_per_listener": "5/6",
+  "verdict_strings": [
+   "LAYER6_GO",
+   "LAYER6_NO_GO",
+   "REGISTER_RESIDUAL_UNDER_LAYER6",
+   "NO_VERDICT_INSENSITIVE",
+   "NO_VERDICT_EXECUTION_INVALID"
+  ],
+  "no_08_bar": "the 0.8 number appears in NO acceptance rule of this gate"
+ },
+ "computed_observations": [
+  "primary endpoint = DSS canonical attribution accuracy per pitch condition vs the natural control at matched pitch (paired within listener)",
+  "side-bias check guards against a positional A/B preference",
+  "per-anchor-pair confusion matrix reports which vowel X was attributed to (systematic identity confusion check)",
+  "no post-hoc trial exclusion (PR-8 discipline carried over)"
+ ]
+}
