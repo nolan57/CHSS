@@ -1,0 +1,934 @@
+{
+  "component": "V4.2 queue step 1-b: idx_map CALL-CHAIN AUDIT (read-only)",
+  "authority": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+  "started": "2026-10-06 22:17:21",
+  "mode": "read-only; no mapping/vocabulary/gate/runtime/contract change",
+  "checks": [
+    {
+      "id": "A1_contract_reproducible_initials_first",
+      "ok": true,
+      "detail": "published idx_map equals INITIALS + sorted(fallback-dedup finals) + [SP, AP]; 58 entries"
+    },
+    {
+      "id": "A2_code_order_formula",
+      "ok": true,
+      "detail": "code PHN = sorted(56 tokens) + [SP, AP]; authority stg2_cloud_prep.py:48-49, PHN_DIM=58"
+    },
+    {
+      "id": "A3_same_token_set_58",
+      "ok": true,
+      "detail": "contract and code hold the identical 58-token set"
+    },
+    {
+      "id": "A4_index_mismatch_56_of_58",
+      "ok": true,
+      "detail": "56/58 indices disagree; only SP=56, AP=57 coincide (56 mismatches)"
+    },
+    {
+      "id": "A5_contract_internal_n_finals_field_stale",
+      "ok": true,
+      "detail": "contract self-inconsistency: n_finals=35 but 33 finals listed (pre-dedup 35 vs post-dedup 33); totals still 23+33+2=58 = PHN_DIM"
+    },
+    {
+      "id": "A6_van_absent_from_both",
+      "ok": true,
+      "detail": "van has no slot in contract idx_map nor in code PHN_IDX"
+    },
+    {
+      "id": "A7_contract_phn_dim_field",
+      "ok": true,
+      "detail": "contract PHN_DIM field = 58 = len(idx_map) = 58"
+    },
+    {
+      "id": "B1_no_producer_script_working_tree",
+      "ok": true,
+      "detail": "0 .py files outside the diagnosis/audit scripts write or format idx_map/phoneme_vocab (hits: 44 total incl. readers)"
+    },
+    {
+      "id": "B2_no_producer_script_in_git_history",
+      "ok": true,
+      "detail": "git grep 'idx_map' -- '*.py' empty at all 2 commits touching the contract (introduced 88abc82d)"
+    },
+    {
+      "id": "B3_idx_map_unchanged_since_introduction",
+      "ok": true,
+      "detail": "idx_map introduced 88abc82d identical to working tree; later commits only added seam_status/status_note"
+    },
+    {
+      "id": "B4_code_authority_single_definition",
+      "ok": true,
+      "detail": "sole index authority = stg2_cloud_prep.py:48-49 (PHN/PHN_IDX); stg2_prep.py:56-58 recomputes the same formula for its report only"
+    },
+    {
+      "id": "C1_zero_non_diagnosis_code_consumers",
+      "ok": true,
+      "detail": "no shipped/gate script reads stg2_seam_contract.json or its idx_map; the only reader is the closed VAN-01 diagnosis verify_van01_token_chain.py (13 hits)"
+    },
+    {
+      "id": "C2_gate_suite_never_asserts_contract_mapping",
+      "ok": true,
+      "detail": "no gate asserts idx_map item-for-item consistency"
+    },
+    {
+      "id": "C3_index_space_consumers_intact",
+      "ok": true,
+      "detail": "all 17 call-chain anchor sites present; missing=none"
+    },
+    {
+      "id": "C4_trainer_reads_no_index_map_or_vocab_json",
+      "ok": true,
+      "detail": "train_stg2_core.py loads the npz only (np.load :142); no vocab/idx_map read"
+    },
+    {
+      "id": "C5_doc_references_are_descriptive_inventory",
+      "ok": true,
+      "detail": "40 documentation sites reference idx_map (rulings, dispositions, audit, report, indices) — descriptive, none is a runtime consumer"
+    },
+    {
+      "id": "D1_npz_columns_58_end_to_end",
+      "ok": true,
+      "detail": "real/os/merged npz all carry phn[..., 58]: stg2_corpus_real.npz=58; stg2_corpus_real.npz=58; stg2_corpus_merged.npz=58"
+    },
+    {
+      "id": "D2_sidecar_idx_equals_code_authority",
+      "ok": true,
+      "detail": "stg2_real_vocab.json idx/phn identical to code PHN_IDX/PHN (SP=56, AP=57) — the sidecar every consumer loads"
+    },
+    {
+      "id": "D3_merged_corpus_passthrough",
+      "ok": true,
+      "detail": "merge concatenates phn along rows only (merge_stg2_real_corpus.py:70-71); trainer/gate consume columns positionally — ordering survives to training"
+    },
+    {
+      "id": "D4_phn1_is_an_independent_self_describing_id_space",
+      "ok": true,
+      "detail": "PHN1/M3.3 embedded phn carry ids + token table per file; C++ only range-checks — the B-b-03 track never reads the 58-vocab index space"
+    }
+  ],
+  "n_pass": 20,
+  "n_total": 20,
+  "overall": "PASS",
+  "sections": {
+    "A_contract_vs_authority": {
+      "contract_file": "stg2_seam_contract.json",
+      "contract_introduced_by_commit": "88abc82d",
+      "contract_commits": [
+        {
+          "commit": "e6ab4237",
+          "date": "2026-10-05",
+          "subject": "Credibility audit SS12 EXECUTED + full-coverage repairs R1-R10 — the SS11 defect"
+        },
+        {
+          "commit": "88abc82d",
+          "date": "2026-09-22",
+          "subject": "Route-B (V4.2-B-b) evidence batch (2026-09-20/22): B-b-01..04 Stage-1 complete +"
+        }
+      ],
+      "contract_first12": [
+        "b",
+        "p",
+        "m",
+        "f",
+        "d",
+        "t",
+        "n",
+        "l",
+        "g",
+        "k",
+        "h",
+        "j"
+      ],
+      "code_first12": [
+        "a",
+        "ai",
+        "an",
+        "ang",
+        "ao",
+        "b",
+        "c",
+        "ch",
+        "d",
+        "e",
+        "ei",
+        "en"
+      ],
+      "mismatch_tokens_sample": [
+        "a",
+        "ai",
+        "an",
+        "ang",
+        "ao",
+        "b",
+        "c",
+        "ch",
+        "d",
+        "e"
+      ],
+      "mismatch_n": 56,
+      "contract_self_consistency": {
+        "PHN_DIM_field": 58,
+        "n_initials_field": 23,
+        "n_finals_field": 35,
+        "finals_listed": 33
+      }
+    },
+    "B_producers": {
+      "working_tree_py_hits": {
+        "stg2_seam_contract.json": [
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 30,
+            "text": "CONTRACT = \"stg2_seam_contract.json\""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 185,
+            "text": "\"no shipped/gate script reads stg2_seam_contract.json or its idx_map; \""
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 119,
+            "text": "contract = json.load(open(os.path.join(ROOT, \"stg2_seam_contract.json\"),"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 145,
+            "text": "\"note\": \"no shipped call site reads stg2_seam_contract.json \""
+          }
+        ],
+        "idx_map": [
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 2,
+            "text": "\"\"\"(1)-b idx_map CALL-CHAIN AUDIT — ruling queue step 1-b (READ-ONLY)."
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 14,
+            "text": "Output: analyze_idx_map_callchain_out.json"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 28,
+            "text": "OUT = \"analyze_idx_map_callchain_out.json\""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 85,
+            "text": "if \"idx_map\" in l:"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 98,
+            "text": "imap = pv[\"idx_map\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 108,
+            "text": "\"published idx_map equals INITIALS + sorted(fallback-dedup finals) + \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 131,
+            "text": "\"van has no slot in contract idx_map nor in code PHN_IDX\")"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 134,
+            "text": "\"contract PHN_DIM field = %s = len(idx_map) = 58\" % contract_phn_dim)"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 140,
+            "text": "producer_hits = scan_py([CONTRACT, \"idx_map\", \"phoneme_vocab\"])"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 142,
+            "text": "producers = [h for h in code_py_hits[\"idx_map\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 146,
+            "text": "\"idx_map/phoneme_vocab (hits: %d total incl. readers)\""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 147,
+            "text": "% len(code_py_hits[\"idx_map\"]))"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 149,
+            "text": "idx_map_same_since_intro = None"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 153,
+            "text": "out, err, rc = git(\"grep\", \"-n\", \"idx_map\", ch, \"--\", \"*.py\")"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 160,
+            "text": "orig_map = json.loads(out)[\"phoneme_vocab\"][\"idx_map\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 163,
+            "text": "idx_map_same_since_intro = (orig_map == imap)"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 166,
+            "text": "\"git grep 'idx_map' -- '*.py' empty at all %d commits touching the \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 169,
+            "text": "ck(\"B3_idx_map_unchanged_since_introduction\","
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 170,
+            "text": "idx_map_same_since_intro is True,"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 171,
+            "text": "\"idx_map introduced %s identical to working tree; later commits only \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 180,
+            "text": "readers = [h for h in code_py_hits[\"idx_map\"] + code_py_hits[CONTRACT]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 185,
+            "text": "\"no shipped/gate script reads stg2_seam_contract.json or its idx_map; \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 188,
+            "text": "gate_hits = [h for h in code_py_hits[\"idx_map\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 193,
+            "text": "\"no gate asserts idx_map item-for-item consistency\")"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 235,
+            "text": "\"idx_map\" not in t_src and \"stg2_real_vocab\" not in t_src"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 237,
+            "text": "\"train_stg2_core.py loads the npz only (np.load :142); no vocab/idx_map read\")"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 241,
+            "text": "\"%d documentation sites reference idx_map (rulings, dispositions, \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 293,
+            "text": "\"contract idx_map vs code PHN_IDX: same 58 tokens, 56/58 indices \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 296,
+            "text": "\"contract have zero .py references to idx_map/phoneme_vocab\","
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 312,
+            "text": "\"would encode/train/gate from idx_map; no such call site exists \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 316,
+            "text": "\"regeneration is a documentation-hygiene act: rewrite idx_map \""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 327,
+            "text": "\"component\": \"V4.2 queue step 1-b: idx_map CALL-CHAIN AUDIT (read-only)\","
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 355,
+            "text": "\"idx_map_unchanged_since_introduction\": idx_map_same_since_intro,"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 118,
+            "text": "# 2 — frozen vocabulary + seam-contract idx_map"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 121,
+            "text": "imap = contract[\"phoneme_vocab\"][\"idx_map\"]"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 131,
+            "text": "\"idx_map_n\": len(imap),"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 135,
+            "text": "\"van_in_idx_map\": TOK in imap,"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 144,
+            "text": "\"contract_idx_map_used_at_runtime\": False,"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 146,
+            "text": "\"phoneme_vocab.idx_map; the built tensor column order is \""
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 555,
+            "text": "\"van_absent_from_frozen_vocab_and_idx_map\": (not vocab[\"van_in_vocab\"])"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 556,
+            "text": "and (not vocab[\"seam_contract\"][\"van_in_idx_map\"]),"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 560,
+            "text": "\"idx_map_not_item_for_item\": vocab[\"seam_contract\"][\"index_mismatches_n\"] > 0,"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 561,
+            "text": "\"idx_map_not_used_at_runtime\": not vocab[\"actual_call_path\"][\"contract_idx_map_used_at_runtime\"],"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 578,
+            "text": "\"vocabulary_and_idx_map\": vocab,"
+          }
+        ],
+        "phoneme_vocab": [
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 97,
+            "text": "pv = contract[\"phoneme_vocab\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 140,
+            "text": "producer_hits = scan_py([CONTRACT, \"idx_map\", \"phoneme_vocab\"])"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 146,
+            "text": "\"idx_map/phoneme_vocab (hits: %d total incl. readers)\""
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 160,
+            "text": "orig_map = json.loads(out)[\"phoneme_vocab\"][\"idx_map\"]"
+          },
+          {
+            "file": "analyze_idx_map_callchain.py",
+            "line": 296,
+            "text": "\"contract have zero .py references to idx_map/phoneme_vocab\","
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 121,
+            "text": "imap = contract[\"phoneme_vocab\"][\"idx_map\"]"
+          },
+          {
+            "file": "verify_van01_token_chain.py",
+            "line": 146,
+            "text": "\"phoneme_vocab.idx_map; the built tensor column order is \""
+          }
+        ]
+      },
+      "git_producer_lines": [],
+      "idx_map_unchanged_since_introduction": true,
+      "code_authority": "stg2_cloud_prep.py:48-49 PHN/PHN_IDX"
+    },
+    "C_call_chain": {
+      "contract_consumers_code": [
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 118,
+          "text": "# 2 — frozen vocabulary + seam-contract idx_map"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 121,
+          "text": "imap = contract[\"phoneme_vocab\"][\"idx_map\"]"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 131,
+          "text": "\"idx_map_n\": len(imap),"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 135,
+          "text": "\"van_in_idx_map\": TOK in imap,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 144,
+          "text": "\"contract_idx_map_used_at_runtime\": False,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 146,
+          "text": "\"phoneme_vocab.idx_map; the built tensor column order is \""
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 555,
+          "text": "\"van_absent_from_frozen_vocab_and_idx_map\": (not vocab[\"van_in_vocab\"])"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 556,
+          "text": "and (not vocab[\"seam_contract\"][\"van_in_idx_map\"]),"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 560,
+          "text": "\"idx_map_not_item_for_item\": vocab[\"seam_contract\"][\"index_mismatches_n\"] > 0,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 561,
+          "text": "\"idx_map_not_used_at_runtime\": not vocab[\"actual_call_path\"][\"contract_idx_map_used_at_runtime\"],"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 578,
+          "text": "\"vocabulary_and_idx_map\": vocab,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 119,
+          "text": "contract = json.load(open(os.path.join(ROOT, \"stg2_seam_contract.json\"),"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 145,
+          "text": "\"note\": \"no shipped call site reads stg2_seam_contract.json \""
+        }
+      ],
+      "gate_hits": [
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 118,
+          "text": "# 2 — frozen vocabulary + seam-contract idx_map"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 121,
+          "text": "imap = contract[\"phoneme_vocab\"][\"idx_map\"]"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 131,
+          "text": "\"idx_map_n\": len(imap),"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 135,
+          "text": "\"van_in_idx_map\": TOK in imap,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 144,
+          "text": "\"contract_idx_map_used_at_runtime\": False,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 146,
+          "text": "\"phoneme_vocab.idx_map; the built tensor column order is \""
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 555,
+          "text": "\"van_absent_from_frozen_vocab_and_idx_map\": (not vocab[\"van_in_vocab\"])"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 556,
+          "text": "and (not vocab[\"seam_contract\"][\"van_in_idx_map\"]),"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 560,
+          "text": "\"idx_map_not_item_for_item\": vocab[\"seam_contract\"][\"index_mismatches_n\"] > 0,"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 561,
+          "text": "\"idx_map_not_used_at_runtime\": not vocab[\"actual_call_path\"][\"contract_idx_map_used_at_runtime\"],"
+        },
+        {
+          "file": "verify_van01_token_chain.py",
+          "line": 578,
+          "text": "\"vocabulary_and_idx_map\": vocab,"
+        }
+      ],
+      "index_space_anchors": [
+        {
+          "site": "stg2_cloud_prep.py",
+          "needle": "PHN = sorted(",
+          "label": "authority definition"
+        },
+        {
+          "site": "stg2_cloud_prep.py",
+          "needle": "phn_oh[i0:i1, j] = 1.0",
+          "label": "encoder-1 one-hot write"
+        },
+        {
+          "site": "stg2_cloud_prep.py",
+          "needle": "OUT_VOCAB",
+          "label": "sidecar writer stg2_vocab.json"
+        },
+        {
+          "site": "data_pipeline/data03_stg2_real_geo.py",
+          "needle": "from stg2_cloud_prep import (AP, FINALS, FPS, FALLBACK",
+          "label": "encoder-2 imports the authority"
+        },
+        {
+          "site": "data_pipeline/data03_stg2_real_geo.py",
+          "needle": "PHN_IDX.get(FALLBACK.get(tok, tok), PHN_IDX[SP])",
+          "label": "encoder-2 index use"
+        },
+        {
+          "site": "data_pipeline/data03_stg2_real_geo_os.py",
+          "needle": "from stg2_cloud_prep import FALLBACK, PHN, PHN_IDX, PHN_DIM, SP",
+          "label": "encoder-3 imports the authority"
+        },
+        {
+          "site": "data_pipeline/data03_stg2_real_geo_os.py",
+          "needle": "PHN_IDX.get(map_token(tok)",
+          "label": "encoder-3 index use"
+        },
+        {
+          "site": "verify_stg2_real_geo.py",
+          "needle": "vocab[\"idx\"][p]",
+          "label": "G1_schema consumes sidecar idx"
+        },
+        {
+          "site": "verify_stg2_real_geo.py",
+          "needle": "corpus[\"phn\"].shape == (n, tmax, vocab[\"PHN_DIM\"])",
+          "label": "G1_schema binds corpus columns to sidecar PHN_DIM"
+        },
+        {
+          "site": "data_pipeline/merge_stg2_real_corpus.py",
+          "needle": "assert z1[\"phn\"].shape[-1] == z2[\"phn\"].shape[-1], \"PHN_DIM mismatch\"",
+          "label": "merge guards column count, preserves columns"
+        },
+        {
+          "site": "train_stg2_core.py",
+          "needle": "f_phn = np.concatenate",
+          "label": "trainer packs columns positionally"
+        },
+        {
+          "site": "gate_stg2_holdout.py",
+          "needle": "fr[\"phn\"].append(phn[i][:t])",
+          "label": "holdout gate packs columns positionally"
+        },
+        {
+          "site": "dA9_render_hybrid.py",
+          "needle": "VOCAB.index",
+          "label": "sidecar idx consumed by name"
+        },
+        {
+          "site": "dA9_prep_val.py",
+          "needle": "stg2_real_vocab.json",
+          "label": "sidecar loaded"
+        },
+        {
+          "site": "score_interpreter.py",
+          "needle": "table.get(tok)",
+          "label": "PHN1 ids = first-appearance table"
+        },
+        {
+          "site": "cpp/eng_b3_main.cpp",
+          "needle": "phn.tokens.size()",
+          "label": "C++ range-checks its own table"
+        },
+        {
+          "site": "m6_flowmatch.py",
+          "needle": "torch.cat([zbio, controls], dim=-1)",
+          "label": "seam still pre-edit (:334)"
+        }
+      ],
+      "doc_references_n": 40,
+      "doc_references": [
+        {
+          "file": "PROJECT_ARTIFACT_INDEX.md",
+          "line": 270,
+          "text": "| `verify_van01_token_chain.py` + `van01_token_chain_out.json` | **VAN-01 identity input-chain diagnosis (2026-10-06, ruling queue step ①-a, diagnosis-only)** —"
+        },
+        {
+          "file": "PROJECT_ARTIFACT_INDEX.md",
+          "line": 300,
+          "text": "| `docs/reports/DSS_External_Knowledge_Audit_2026-10-06.md` | **external knowledge audit EXECUTED (2026-10-06, assessment-only)** — the disposition's standing i"
+        },
+        {
+          "file": "PROJECT_ARTIFACT_INDEX.md",
+          "line": 302,
+          "text": "| `docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md` | **VAN-01 diagnosis report (2026-10-06, queue step ①-a EXECUTED)** — acceptance artifac"
+        },
+        {
+          "file": "PROJECT_ARTIFACT_INDEX.md",
+          "line": 303,
+          "text": "| `docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md` + `docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md` | **principal ruling on the Re"
+        },
+        {
+          "file": "README.md",
+          "line": 4,
+          "text": "> **Last updated:** 2026-10-06 (**PRINCIPAL STATUS RULING ON VAN-01 RECEIVED AND REGISTERED** (`docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md`) — "
+        },
+        {
+          "file": "README.md",
+          "line": 101,
+          "text": "| **DSS_External_Knowledge_Audit_2026-10-06.md** | docs/reports/ | **external knowledge audit EXECUTED (2026-10-06)** — the standing item from the disposition C"
+        },
+        {
+          "file": "README.md",
+          "line": 103,
+          "text": "| **DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md** | docs/reports/ | **VAN-01 queue step ①-a EXECUTED (2026-10-06)**: independent `van` input-chain di"
+        },
+        {
+          "file": "README.md",
+          "line": 104,
+          "text": "| **Principal_Ruling_Rev2_Execution_Order_2026-10-06.md** + **DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md** | docs/ + docs/reports/ | **principal ruling"
+        },
+        {
+          "file": "README.md",
+          "line": 373,
+          "text": "- **EXTERNAL KNOWLEDGE AUDIT REV 2 — POST-FE-AE-01 ADDENDUM: IMPLEMENTATION RE-VERIFICATION + INVENTORY-SIDE DOMAINS N–P (2026-10-06, assessment-only, zero gate"
+        },
+        {
+          "file": "README.md",
+          "line": 389,
+          "text": "- **PRINCIPAL RULING ON THE REV 2 ADDENDUM RECEIVED AND ADOPTED IN FULL (2026-10-06, ruling filed at `docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md`;"
+        },
+        {
+          "file": "README.md",
+          "line": 391,
+          "text": "- **VAN-01 IDENTITY INPUT-CHAIN DIAGNOSIS EXECUTED — `van` IS DIVERGENT ON ALL FOUR PATHS AND IS ALREADY IN THE STAGE-2 TRAINING FLOW; CLASSIFICATION `IDENTITY-"
+        },
+        {
+          "file": "README.md",
+          "line": 393,
+          "text": "- **PRINCIPAL STATUS RULING ON VAN-01 — (1)-a CLOSED, (1)-b AUDIT-FIRST, ADJ-VAN01-01 SEPARATED AS AN INDEPENDENT ITEM; SEVERITY FROZEN AS `IDENTITY-INPUT CONTR"
+        },
+        {
+          "file": "docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
+          "line": 11,
+          "text": "Verify whether the Stage-2 idx_map is item-for-item consistent with the frozen vocabulary, and confirm whether the actual call path uses this mapping."
+        },
+        {
+          "file": "docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
+          "line": 18,
+          "text": ". idx_map: perform seam consistency checks first"
+        },
+        {
+          "file": "docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
+          "line": 48,
+          "text": "VAN-01 input-chain tracing + idx_map seam verification → coverage-scheme ruling → necessary minimal fixes and regression → acoustic localization and panel in pa"
+        },
+        {
+          "file": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+          "line": 49,
+          "text": "The idx_map issue is confirmed as a latent contract conflict, not a current runtime"
+        },
+        {
+          "file": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+          "line": 58,
+          "text": "The idx_map 56/58 mismatch has been confirmed, but there is currently no call site"
+        },
+        {
+          "file": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+          "line": 95,
+          "text": "├─ (1)-b idx_map regeneration       OPEN"
+        },
+        {
+          "file": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+          "line": 124,
+          "text": "| 2 | **(1)-b idx_map regeneration stays OPEN** — action = complete the **call-chain audit first**, then classify \"contract that must be fixed\" vs \"historical a"
+        },
+        {
+          "file": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+          "line": 137,
+          "text": "├─ (1)-b idx_map regeneration       OPEN          ← call-chain audit first, then classify"
+        },
+        {
+          "file": "docs/reports/DSS_External_Knowledge_Audit_2026-10-06.md",
+          "line": 138,
+          "text": "| P | **Tokenization/encoding policy.** DSS: one-hot (T,58) → learned Linear in Stage-2 cores (`train_stg2_core.py:38`); flow-renderer seam **REGISTERED_NOT_APP"
+        },
+        {
+          "file": "docs/reports/DSS_External_Knowledge_Audit_2026-10-06.md",
+          "line": 143,
+          "text": "- **Bucket 2 additions (verified in-house, now externally anchored):** the FE-AE-01 datum — pre-fix closure peak 15.9–29.2 dB above vowel body (the first config"
+        },
+        {
+          "file": "docs/reports/DSS_External_Knowledge_Audit_2026-10-06.md",
+          "line": 155,
+          "text": "1. **`van` hole — STATUS: CLOSED 2026-10-06 (VAN-01 executed AND formally closed by `docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md`; the coverage "
+        },
+        {
+          "file": "docs/reports/DSS_External_Knowledge_Audit_2026-10-06.md",
+          "line": 156,
+          "text": "2. **idx_map hazard — STATUS: OPEN, audit-first (consistency verification EXECUTED 2026-10-06 as VAN-01 step 5; regeneration deliberately NOT started).** Verifi"
+        },
+        {
+          "file": "docs/reports/DSS_Project_Lifecycle_and_Alignment_Review_2026-10-03.md",
+          "line": 311,
+          "text": "**Post-review addendum 5 (2026-10-06):** the Rev 2 addendum (§VI of the same report, post-FE-AE-01) was ruled on by the principal the same day — ruling filed at"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 15,
+          "text": "| idx_map ordering conflict | `stg2_cloud_prep.py:48-49` — `PHN = sorted(...) + [SP, AP]` (**alphabetical**); `stg2_seam_contract.json` → `phoneme_vocab.idx_map"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 24,
+          "text": "| 1 | **van coverage gap is a real coverage issue, priority over acoustic-parameter optimization — but neither van→e mapping nor PHN_DIM expansion is approved a"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 25,
+          "text": "| 2 | **idx_map: seam-consistency checks in parallel with VAN-01.** Frozen vocabulary = sole semantic ground truth; regenerate the mapping (no manual index edit"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 28,
+          "text": "| 5 | **Rev 2 documentation acceptance (4 items):** Rev 1 conclusions retained, Rev 2 additions carry an independent version identifier (already satisfied: §VI "
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 29,
+          "text": "| 6 | **Final execution order:** VAN-01 input-chain tracing + idx_map seam verification → coverage-scheme ruling → necessary minimal fixes + regression → acoust"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 33,
+          "text": "1. **VAN-01** — independent van input-chain diagnosis (5 verification steps + mapping-对照 acceptance table), in parallel with **idx_map seam consistency verifica"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 34,
+          "text": "- **①-a VAN-01: EXECUTED 2026-10-06** — all 5 verification steps + the 59-row per-token/per-path acceptance table delivered; verdict `IDENTITY-INPUT CONTRACT VI"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 50,
+          "text": "| **(1)-b idx_map regeneration** | **OPEN — audit-first** | complete the **call-chain audit first**, *then* classify \"contract that must be fixed\" vs \"historica"
+        },
+        {
+          "file": "docs/reports/DSS_Rev2_Principal_Ruling_Disposition_2026-10-06.md",
+          "line": 59,
+          "text": "**RULING ADOPTED IN FULL — zero contradictions with committed evidence; one citation-precision repair; the decision queue is registered, not executed.** Every p"
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 65,
+          "text": "## 6. Ruling step 5 — `idx_map` vs frozen vocabulary, and the actual call path"
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 67,
+          "text": "- `stg2_seam_contract.json → phoneme_vocab.idx_map`: **58 entries, same token set as code `PHN_IDX`**, but **56/58 indices disagree** (only `SP=56` and `AP=57` "
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 69,
+          "text": "- **Actual call path does not use the contract mapping:** no shipped consumer reads `phoneme_vocab.idx_map`; all three encoders import code `PHN_IDX` (enc-2 via"
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 70,
+          "text": "- Per the ruling's second distinction: this is a **latent contract conflict, not a proven runtime mismatch** — no runtime scramble has occurred because nothing "
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 163,
+          "text": "- **(1)-a — CLOSED / EXECUTED.** The 14/14 PASS closes the diagnostic loop for this phase (144/144 · both annotation exports consistent · 58 frozen + `van` · fo"
+        },
+        {
+          "file": "docs/reports/DSS_VAN01_Identity_Input_Chain_Diagnosis_2026-10-06.md",
+          "line": 174,
+          "text": "├─ (1)-b idx_map regeneration       OPEN"
+        }
+      ]
+    },
+    "D_propagation": {
+      "npz": [
+        {
+          "file": "data_pipeline/data03_stg2_real_geo/stg2_corpus_real.npz",
+          "exists": true,
+          "phn_rows": 3240,
+          "phn_last_dim": 58
+        },
+        {
+          "file": "data_pipeline/data03_stg2_real_geo_os/stg2_corpus_real.npz",
+          "exists": true,
+          "phn_rows": 304,
+          "phn_last_dim": 58
+        },
+        {
+          "file": "data_pipeline/data03_stg2_real_geo_merged/stg2_corpus_merged.npz",
+          "exists": true,
+          "phn_rows": 3544,
+          "phn_last_dim": 58
+        }
+      ],
+      "sidecar": {
+        "file": "data_pipeline/data03_stg2_real_geo/stg2_real_vocab.json",
+        "SP": 56,
+        "AP": 57
+      },
+      "sidecar_readers": [
+        "dA9_render_hybrid.py:53,96,111,177",
+        "dA9_prep_val.py:97",
+        "verify_stg2_real_geo.py:289-297 G1_schema"
+      ],
+      "sidecar_writers": [
+        "stg2_cloud_prep.py:108 (stg2_vocab.json, local build artifact, not in git)",
+        "data03_stg2_real_geo.py:541-544",
+        "data03_stg2_real_geo_os.py:300-302"
+      ]
+    },
+    "E_classification_inputs": {
+      "status": "PENDING_PRINCIPAL_ADJUDICATION",
+      "governing_rule": "status ruling 2026-10-06: audit FIRST, then classify; disposition S3.1 'adjudicate after'; no premature conclusions",
+      "facts": [
+        "contract idx_map vs code PHN_IDX: same 58 tokens, 56/58 indices disagree (SP/AP coincide); van absent from both",
+        "no producer script: working tree and every commit touching the contract have zero .py references to idx_map/phoneme_vocab",
+        "no consumer: the only code reader is the closed VAN-01 diagnosis; no gate asserts the contract mapping",
+        "actual index space has ONE authority (stg2_cloud_prep.py:48-49) imported by all three encoders; sidecar idx, npz columns (PHN_DIM=58, SP=56, AP=57), merge guard, G1_schema, trainer and holdout gate are column-consistent end to end",
+        "PHN1/C++ phoneme track is an independent self-describing ID space and does not consume the 58-vocab mapping",
+        "contract self-inconsistent field: n_finals=35 vs 33 finals listed (pre-dedup slip); PHN_DIM total still 58"
+      ],
+      "classification_candidate": "historical artifact inconsistent with the actual indexing system",
+      "candidate_counterfactual_for_the_alternative": "'contract that must be fixed' requires a live consumer that would encode/train/gate from idx_map; no such call site exists in the working tree or in any commit, and regenerating it changes no tensor, gate, or runtime value",
+      "if_adjudicated_as_artifact": "regeneration is a documentation-hygiene act: rewrite idx_map from the frozen vocabulary (or stop publishing one) with an old-vs-new diff; no PHN_DIM, gate, or runtime change implied",
+      "if_adjudicated_as_must_fix_contract": "regenerate from the frozen vocabulary with diff + mapping-consistency tests before any Stage-2 seam, per Rev 2 disposition item 2; still no dimension change implied"
+    }
+  },
+  "elapsed_s": 13.34
+}

@@ -1,0 +1,2676 @@
+{
+ "component": "VAN-01 identity input-chain diagnosis (queue step 1)",
+ "ruling": "docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
+ "scope": "diagnosis only — no code, corpus, gate, threshold, PHN_DIM or renderer change; van->e recorded as CURRENT BEHAVIOR only",
+ "source_of_record": {
+  "shards_present": [
+   "test-00000-of-00005.parquet",
+   "test-00001-of-00005.parquet",
+   "test-00002-of-00005.parquet"
+  ],
+  "shards_named_by_files": 5,
+  "rows": 3240,
+  "van_occurrences": 144,
+  "rows_with_van": 144,
+  "van_segment_ids": [
+   "acesinger_1#2044001637",
+   "acesinger_1#2044001654",
+   "acesinger_1#2044001669",
+   "acesinger_1#2092003434",
+   "acesinger_1#2093003454",
+   "acesinger_1#2100003715",
+   "acesinger_1#2100003743",
+   "acesinger_1#2100003751",
+   "acesinger_10#2044001637",
+   "acesinger_10#2044001654",
+   "acesinger_10#2044001669",
+   "acesinger_10#2092003434",
+   "acesinger_10#2093003454",
+   "acesinger_10#2100003715",
+   "acesinger_10#2100003743",
+   "acesinger_10#2100003751",
+   "acesinger_11#2044001637",
+   "acesinger_11#2044001654",
+   "acesinger_11#2044001669",
+   "acesinger_11#2092003434",
+   "acesinger_11#2093003454",
+   "acesinger_11#2100003715",
+   "acesinger_11#2100003743",
+   "acesinger_11#2100003751",
+   "acesinger_12#2044001637",
+   "acesinger_12#2044001654",
+   "acesinger_12#2044001669",
+   "acesinger_12#2092003434",
+   "acesinger_12#2093003454",
+   "acesinger_12#2100003715",
+   "acesinger_12#2100003743",
+   "acesinger_12#2100003751",
+   "acesinger_13#2044001637",
+   "acesinger_13#2044001654",
+   "acesinger_13#2044001669",
+   "acesinger_13#2092003434",
+   "acesinger_13#2093003454",
+   "acesinger_13#2100003715",
+   "acesinger_13#2100003743",
+   "acesinger_13#2100003751",
+   "acesinger_14#2044001637",
+   "acesinger_14#2044001654",
+   "acesinger_14#2044001669",
+   "acesinger_14#2092003434",
+   "acesinger_14#2093003454",
+   "acesinger_14#2100003715",
+   "acesinger_14#2100003743",
+   "acesinger_14#2100003751",
+   "acesinger_15#2044001637",
+   "acesinger_15#2044001654",
+   "acesinger_15#2044001669",
+   "acesinger_15#2092003434",
+   "acesinger_15#2093003454",
+   "acesinger_15#2100003715",
+   "acesinger_15#2100003743",
+   "acesinger_15#2100003751",
+   "acesinger_16#2044001637",
+   "acesinger_16#2044001654",
+   "acesinger_16#2044001669",
+   "acesinger_16#2092003434",
+   "acesinger_16#2093003454",
+   "acesinger_16#2100003715",
+   "acesinger_16#2100003743",
+   "acesinger_16#2100003751",
+   "acesinger_17#2044001637",
+   "acesinger_17#2044001654",
+   "acesinger_17#2044001669",
+   "acesinger_17#2092003434",
+   "acesinger_17#2093003454",
+   "acesinger_17#2100003715",
+   "acesinger_17#2100003743",
+   "acesinger_17#2100003751",
+   "acesinger_18#2044001637",
+   "acesinger_18#2044001654",
+   "acesinger_18#2044001669",
+   "acesinger_18#2092003434",
+   "acesinger_18#2093003454",
+   "acesinger_18#2100003715",
+   "acesinger_18#2100003743",
+   "acesinger_18#2100003751",
+   "acesinger_19#2044001637",
+   "acesinger_19#2044001654",
+   "acesinger_19#2044001669",
+   "acesinger_19#2092003434",
+   "acesinger_19#2093003454",
+   "acesinger_19#2100003715",
+   "acesinger_19#2100003743",
+   "acesinger_19#2100003751",
+   "acesinger_2#2044001637",
+   "acesinger_2#2044001654",
+   "acesinger_2#2044001669",
+   "acesinger_2#2092003434",
+   "acesinger_2#2093003454",
+   "acesinger_2#2100003715",
+   "acesinger_2#2100003743",
+   "acesinger_2#2100003751",
+   "acesinger_20#2044001637",
+   "acesinger_20#2044001654",
+   "acesinger_20#2044001669",
+   "acesinger_20#2092003434",
+   "acesinger_20#2093003454",
+   "acesinger_20#2100003715",
+   "acesinger_20#2100003743",
+   "acesinger_20#2100003751",
+   "acesinger_21#2044001637",
+   "acesinger_21#2044001654",
+   "acesinger_21#2044001669",
+   "acesinger_21#2092003434",
+   "acesinger_21#2093003454",
+   "acesinger_21#2100003715",
+   "acesinger_21#2100003743",
+   "acesinger_21#2100003751",
+   "acesinger_22#2044001637",
+   "acesinger_22#2044001654",
+   "acesinger_22#2044001669",
+   "acesinger_22#2092003434",
+   "acesinger_22#2093003454",
+   "acesinger_22#2100003715",
+   "acesinger_22#2100003743",
+   "acesinger_22#2100003751",
+   "acesinger_23#2044001637",
+   "acesinger_23#2044001654",
+   "acesinger_23#2044001669",
+   "acesinger_23#2092003434",
+   "acesinger_23#2093003454",
+   "acesinger_23#2100003715",
+   "acesinger_23#2100003743",
+   "acesinger_23#2100003751",
+   "acesinger_24#2044001637",
+   "acesinger_24#2044001654",
+   "acesinger_24#2044001669",
+   "acesinger_24#2092003434",
+   "acesinger_24#2093003454",
+   "acesinger_24#2100003715",
+   "acesinger_24#2100003743",
+   "acesinger_24#2100003751",
+   "acesinger_25#2044001637",
+   "acesinger_25#2044001654",
+   "acesinger_25#2044001669",
+   "acesinger_25#2092003434",
+   "acesinger_25#2093003454",
+   "acesinger_25#2100003715",
+   "acesinger_25#2100003743",
+   "acesinger_25#2100003751"
+  ],
+  "van_contexts": [
+   {
+    "segment_id": "acesinger_1#2044001637",
+    "transcription": "j in j in d e SP b a n a y ong ong b ao SP b ian ch eng y ong ong y van AP",
+    "pinyin_context": "ong ong y van AP"
+   },
+   {
+    "segment_id": "acesinger_1#2044001654",
+    "transcription": "j in j in d e SP b a n a y ong ong b ao b ian ch eng y ong y van AP",
+    "pinyin_context": "y ong y van AP"
+   },
+   {
+    "segment_id": "acesinger_1#2044001669",
+    "transcription": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+    "pinyin_context": "y ong y van AP"
+   },
+   {
+    "segment_id": "acesinger_1#2092003434",
+    "transcription": "ai z ai g uo j ing ing AP y van f en",
+    "pinyin_context": "ing AP y van f"
+   },
+   {
+    "segment_id": "acesinger_1#2093003454",
+    "transcription": "y van f en r ang w o m en m an m an SP j in k ao AP",
+    "pinyin_context": "y van f"
+   },
+   {
+    "segment_id": "acesinger_1#2100003715",
+    "transcription": "y ong d ong m eng j ing b ian y van x iang sh i SP k ong k uang w u u SP t ai SP AP SP",
+    "pinyin_context": "b ian y van x"
+   },
+   {
+    "segment_id": "acesinger_1#2100003743",
+    "transcription": "w o y e y ao r ang sh eng h uo y ong y van ch ong m an zh e s e c ai SP AP",
+    "pinyin_context": "y ong y van ch"
+   },
+   {
+    "segment_id": "acesinger_1#2100003751",
+    "transcription": "w o y e y ao r ang sh eng h uo y ong y van ch ong m an zh e s e c ai SP AP",
+    "pinyin_context": "y ong y van ch"
+   }
+  ],
+  "error": null,
+  "van_base_segments": {
+   "2044001637": 18,
+   "2044001654": 18,
+   "2044001669": 18,
+   "2092003434": 18,
+   "2093003454": 18,
+   "2100003715": 18,
+   "2100003743": 18,
+   "2100003751": 18
+  },
+  "van_distinct_base_segments": 8,
+  "van_singers_per_base_segment": [
+   18
+  ],
+  "token_inventory_n": 59
+ },
+ "annotations": {
+  "data02_out_ann": {
+   "path": "data_pipeline\\data02_out\\ann",
+   "key": "phn",
+   "files": 3240,
+   "van_occurrences": 144,
+   "files_with_van": 144,
+   "van_ids": [
+    "acesinger_10#2044001637",
+    "acesinger_10#2044001654",
+    "acesinger_10#2044001669",
+    "acesinger_10#2092003434",
+    "acesinger_10#2093003454",
+    "acesinger_10#2100003715",
+    "acesinger_10#2100003743",
+    "acesinger_10#2100003751",
+    "acesinger_11#2044001637",
+    "acesinger_11#2044001654",
+    "acesinger_11#2044001669",
+    "acesinger_11#2092003434",
+    "acesinger_11#2093003454",
+    "acesinger_11#2100003715",
+    "acesinger_11#2100003743",
+    "acesinger_11#2100003751",
+    "acesinger_12#2044001637",
+    "acesinger_12#2044001654",
+    "acesinger_12#2044001669",
+    "acesinger_12#2092003434",
+    "acesinger_12#2093003454",
+    "acesinger_12#2100003715",
+    "acesinger_12#2100003743",
+    "acesinger_12#2100003751",
+    "acesinger_13#2044001637",
+    "acesinger_13#2044001654",
+    "acesinger_13#2044001669",
+    "acesinger_13#2092003434",
+    "acesinger_13#2093003454",
+    "acesinger_13#2100003715",
+    "acesinger_13#2100003743",
+    "acesinger_13#2100003751",
+    "acesinger_14#2044001637",
+    "acesinger_14#2044001654",
+    "acesinger_14#2044001669",
+    "acesinger_14#2092003434",
+    "acesinger_14#2093003454",
+    "acesinger_14#2100003715",
+    "acesinger_14#2100003743",
+    "acesinger_14#2100003751",
+    "acesinger_15#2044001637",
+    "acesinger_15#2044001654",
+    "acesinger_15#2044001669",
+    "acesinger_15#2092003434",
+    "acesinger_15#2093003454",
+    "acesinger_15#2100003715",
+    "acesinger_15#2100003743",
+    "acesinger_15#2100003751",
+    "acesinger_16#2044001637",
+    "acesinger_16#2044001654",
+    "acesinger_16#2044001669",
+    "acesinger_16#2092003434",
+    "acesinger_16#2093003454",
+    "acesinger_16#2100003715",
+    "acesinger_16#2100003743",
+    "acesinger_16#2100003751",
+    "acesinger_17#2044001637",
+    "acesinger_17#2044001654",
+    "acesinger_17#2044001669",
+    "acesinger_17#2092003434",
+    "acesinger_17#2093003454",
+    "acesinger_17#2100003715",
+    "acesinger_17#2100003743",
+    "acesinger_17#2100003751",
+    "acesinger_18#2044001637",
+    "acesinger_18#2044001654",
+    "acesinger_18#2044001669",
+    "acesinger_18#2092003434",
+    "acesinger_18#2093003454",
+    "acesinger_18#2100003715",
+    "acesinger_18#2100003743",
+    "acesinger_18#2100003751",
+    "acesinger_19#2044001637",
+    "acesinger_19#2044001654",
+    "acesinger_19#2044001669",
+    "acesinger_19#2092003434",
+    "acesinger_19#2093003454",
+    "acesinger_19#2100003715",
+    "acesinger_19#2100003743",
+    "acesinger_19#2100003751",
+    "acesinger_1#2044001637",
+    "acesinger_1#2044001654",
+    "acesinger_1#2044001669",
+    "acesinger_1#2092003434",
+    "acesinger_1#2093003454",
+    "acesinger_1#2100003715",
+    "acesinger_1#2100003743",
+    "acesinger_1#2100003751",
+    "acesinger_20#2044001637",
+    "acesinger_20#2044001654",
+    "acesinger_20#2044001669",
+    "acesinger_20#2092003434",
+    "acesinger_20#2093003454",
+    "acesinger_20#2100003715",
+    "acesinger_20#2100003743",
+    "acesinger_20#2100003751",
+    "acesinger_21#2044001637",
+    "acesinger_21#2044001654",
+    "acesinger_21#2044001669",
+    "acesinger_21#2092003434",
+    "acesinger_21#2093003454",
+    "acesinger_21#2100003715",
+    "acesinger_21#2100003743",
+    "acesinger_21#2100003751",
+    "acesinger_22#2044001637",
+    "acesinger_22#2044001654",
+    "acesinger_22#2044001669",
+    "acesinger_22#2092003434",
+    "acesinger_22#2093003454",
+    "acesinger_22#2100003715",
+    "acesinger_22#2100003743",
+    "acesinger_22#2100003751",
+    "acesinger_23#2044001637",
+    "acesinger_23#2044001654",
+    "acesinger_23#2044001669",
+    "acesinger_23#2092003434",
+    "acesinger_23#2093003454",
+    "acesinger_23#2100003715",
+    "acesinger_23#2100003743",
+    "acesinger_23#2100003751",
+    "acesinger_24#2044001637",
+    "acesinger_24#2044001654",
+    "acesinger_24#2044001669",
+    "acesinger_24#2092003434",
+    "acesinger_24#2093003454",
+    "acesinger_24#2100003715",
+    "acesinger_24#2100003743",
+    "acesinger_24#2100003751",
+    "acesinger_25#2044001637",
+    "acesinger_25#2044001654",
+    "acesinger_25#2044001669",
+    "acesinger_25#2092003434",
+    "acesinger_25#2093003454",
+    "acesinger_25#2100003715",
+    "acesinger_25#2100003743",
+    "acesinger_25#2100003751",
+    "acesinger_2#2044001637",
+    "acesinger_2#2044001654",
+    "acesinger_2#2044001669",
+    "acesinger_2#2092003434",
+    "acesinger_2#2093003454",
+    "acesinger_2#2100003715",
+    "acesinger_2#2100003743",
+    "acesinger_2#2100003751"
+   ],
+   "error": null,
+   "token_inventory_n": 59,
+   "tokens": [
+    "AP",
+    "SP",
+    "a",
+    "ai",
+    "an",
+    "ang",
+    "ao",
+    "b",
+    "c",
+    "ch",
+    "d",
+    "e",
+    "ei",
+    "en",
+    "eng",
+    "er",
+    "f",
+    "g",
+    "h",
+    "i",
+    "ia",
+    "ian",
+    "iang",
+    "iao",
+    "ie",
+    "in",
+    "ing",
+    "iu",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "ong",
+    "ou",
+    "p",
+    "q",
+    "r",
+    "s",
+    "sh",
+    "t",
+    "u",
+    "ua",
+    "uai",
+    "uan",
+    "uang",
+    "ui",
+    "un",
+    "uo",
+    "v",
+    "van",
+    "ve",
+    "vn",
+    "w",
+    "x",
+    "y",
+    "z",
+    "zh"
+   ]
+  },
+  "data03_v40_opencpop_ann": {
+   "path": "data_pipeline\\data03_v40_out\\opencpop\\ann",
+   "key": "phonemes",
+   "files": 2967,
+   "van_occurrences": 144,
+   "files_with_van": 144,
+   "van_ids": [
+    "acesinger_10_2044001637",
+    "acesinger_10_2044001654",
+    "acesinger_10_2044001669",
+    "acesinger_10_2092003434",
+    "acesinger_10_2093003454",
+    "acesinger_10_2100003715",
+    "acesinger_10_2100003743",
+    "acesinger_10_2100003751",
+    "acesinger_11_2044001637",
+    "acesinger_11_2044001654",
+    "acesinger_11_2044001669",
+    "acesinger_11_2092003434",
+    "acesinger_11_2093003454",
+    "acesinger_11_2100003715",
+    "acesinger_11_2100003743",
+    "acesinger_11_2100003751",
+    "acesinger_12_2044001637",
+    "acesinger_12_2044001654",
+    "acesinger_12_2044001669",
+    "acesinger_12_2092003434",
+    "acesinger_12_2093003454",
+    "acesinger_12_2100003715",
+    "acesinger_12_2100003743",
+    "acesinger_12_2100003751",
+    "acesinger_13_2044001637",
+    "acesinger_13_2044001654",
+    "acesinger_13_2044001669",
+    "acesinger_13_2092003434",
+    "acesinger_13_2093003454",
+    "acesinger_13_2100003715",
+    "acesinger_13_2100003743",
+    "acesinger_13_2100003751",
+    "acesinger_14_2044001637",
+    "acesinger_14_2044001654",
+    "acesinger_14_2044001669",
+    "acesinger_14_2092003434",
+    "acesinger_14_2093003454",
+    "acesinger_14_2100003715",
+    "acesinger_14_2100003743",
+    "acesinger_14_2100003751",
+    "acesinger_15_2044001637",
+    "acesinger_15_2044001654",
+    "acesinger_15_2044001669",
+    "acesinger_15_2092003434",
+    "acesinger_15_2093003454",
+    "acesinger_15_2100003715",
+    "acesinger_15_2100003743",
+    "acesinger_15_2100003751",
+    "acesinger_16_2044001637",
+    "acesinger_16_2044001654",
+    "acesinger_16_2044001669",
+    "acesinger_16_2092003434",
+    "acesinger_16_2093003454",
+    "acesinger_16_2100003715",
+    "acesinger_16_2100003743",
+    "acesinger_16_2100003751",
+    "acesinger_17_2044001637",
+    "acesinger_17_2044001654",
+    "acesinger_17_2044001669",
+    "acesinger_17_2092003434",
+    "acesinger_17_2093003454",
+    "acesinger_17_2100003715",
+    "acesinger_17_2100003743",
+    "acesinger_17_2100003751",
+    "acesinger_18_2044001637",
+    "acesinger_18_2044001654",
+    "acesinger_18_2044001669",
+    "acesinger_18_2092003434",
+    "acesinger_18_2093003454",
+    "acesinger_18_2100003715",
+    "acesinger_18_2100003743",
+    "acesinger_18_2100003751",
+    "acesinger_19_2044001637",
+    "acesinger_19_2044001654",
+    "acesinger_19_2044001669",
+    "acesinger_19_2092003434",
+    "acesinger_19_2093003454",
+    "acesinger_19_2100003715",
+    "acesinger_19_2100003743",
+    "acesinger_19_2100003751",
+    "acesinger_1_2044001637",
+    "acesinger_1_2044001654",
+    "acesinger_1_2044001669",
+    "acesinger_1_2092003434",
+    "acesinger_1_2093003454",
+    "acesinger_1_2100003715",
+    "acesinger_1_2100003743",
+    "acesinger_1_2100003751",
+    "acesinger_20_2044001637",
+    "acesinger_20_2044001654",
+    "acesinger_20_2044001669",
+    "acesinger_20_2092003434",
+    "acesinger_20_2093003454",
+    "acesinger_20_2100003715",
+    "acesinger_20_2100003743",
+    "acesinger_20_2100003751",
+    "acesinger_21_2044001637",
+    "acesinger_21_2044001654",
+    "acesinger_21_2044001669",
+    "acesinger_21_2092003434",
+    "acesinger_21_2093003454",
+    "acesinger_21_2100003715",
+    "acesinger_21_2100003743",
+    "acesinger_21_2100003751",
+    "acesinger_22_2044001637",
+    "acesinger_22_2044001654",
+    "acesinger_22_2044001669",
+    "acesinger_22_2092003434",
+    "acesinger_22_2093003454",
+    "acesinger_22_2100003715",
+    "acesinger_22_2100003743",
+    "acesinger_22_2100003751",
+    "acesinger_23_2044001637",
+    "acesinger_23_2044001654",
+    "acesinger_23_2044001669",
+    "acesinger_23_2092003434",
+    "acesinger_23_2093003454",
+    "acesinger_23_2100003715",
+    "acesinger_23_2100003743",
+    "acesinger_23_2100003751",
+    "acesinger_24_2044001637",
+    "acesinger_24_2044001654",
+    "acesinger_24_2044001669",
+    "acesinger_24_2092003434",
+    "acesinger_24_2093003454",
+    "acesinger_24_2100003715",
+    "acesinger_24_2100003743",
+    "acesinger_24_2100003751",
+    "acesinger_25_2044001637",
+    "acesinger_25_2044001654",
+    "acesinger_25_2044001669",
+    "acesinger_25_2092003434",
+    "acesinger_25_2093003454",
+    "acesinger_25_2100003715",
+    "acesinger_25_2100003743",
+    "acesinger_25_2100003751",
+    "acesinger_2_2044001637",
+    "acesinger_2_2044001654",
+    "acesinger_2_2044001669",
+    "acesinger_2_2092003434",
+    "acesinger_2_2093003454",
+    "acesinger_2_2100003715",
+    "acesinger_2_2100003743",
+    "acesinger_2_2100003751"
+   ],
+   "error": null,
+   "token_inventory_n": 59,
+   "tokens": [
+    "AP",
+    "SP",
+    "a",
+    "ai",
+    "an",
+    "ang",
+    "ao",
+    "b",
+    "c",
+    "ch",
+    "d",
+    "e",
+    "ei",
+    "en",
+    "eng",
+    "er",
+    "f",
+    "g",
+    "h",
+    "i",
+    "ia",
+    "ian",
+    "iang",
+    "iao",
+    "ie",
+    "in",
+    "ing",
+    "iu",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "ong",
+    "ou",
+    "p",
+    "q",
+    "r",
+    "s",
+    "sh",
+    "t",
+    "u",
+    "ua",
+    "uai",
+    "uan",
+    "uang",
+    "ui",
+    "un",
+    "uo",
+    "v",
+    "van",
+    "ve",
+    "vn",
+    "w",
+    "x",
+    "y",
+    "z",
+    "zh"
+   ]
+  }
+ },
+ "vocabulary_and_idx_map": {
+  "phn_dim": 58,
+  "vocab_n": 58,
+  "vocab_tokens": [
+   "a",
+   "ai",
+   "an",
+   "ang",
+   "ao",
+   "b",
+   "c",
+   "ch",
+   "d",
+   "e",
+   "ei",
+   "en",
+   "eng",
+   "er",
+   "f",
+   "g",
+   "h",
+   "i",
+   "ia",
+   "ian",
+   "iang",
+   "iao",
+   "ie",
+   "in",
+   "ing",
+   "iu",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o",
+   "ong",
+   "ou",
+   "p",
+   "q",
+   "r",
+   "s",
+   "sh",
+   "t",
+   "u",
+   "ua",
+   "uai",
+   "uan",
+   "uang",
+   "ui",
+   "un",
+   "uo",
+   "v",
+   "ve",
+   "vn",
+   "w",
+   "x",
+   "y",
+   "z",
+   "zh",
+   "SP",
+   "AP"
+  ],
+  "frozen_fallbacks": {
+   "iong": "ong",
+   "ue": "e"
+  },
+  "van_in_vocab": false,
+  "corpus_tokens_outside_vocab": [
+   "van"
+  ],
+  "vocab_tokens_never_in_corpus": [],
+  "seam_contract": {
+   "idx_map_n": 58,
+   "same_token_set_as_code": true,
+   "index_mismatches_n": 56,
+   "index_mismatches": [
+    {
+     "token": "b",
+     "contract_idx": 0,
+     "code_idx": 5
+    },
+    {
+     "token": "p",
+     "contract_idx": 1,
+     "code_idx": 34
+    },
+    {
+     "token": "m",
+     "contract_idx": 2,
+     "code_idx": 29
+    },
+    {
+     "token": "f",
+     "contract_idx": 3,
+     "code_idx": 14
+    },
+    {
+     "token": "d",
+     "contract_idx": 4,
+     "code_idx": 8
+    },
+    {
+     "token": "t",
+     "contract_idx": 5,
+     "code_idx": 39
+    },
+    {
+     "token": "n",
+     "contract_idx": 6,
+     "code_idx": 30
+    },
+    {
+     "token": "l",
+     "contract_idx": 7,
+     "code_idx": 28
+    },
+    {
+     "token": "g",
+     "contract_idx": 8,
+     "code_idx": 15
+    },
+    {
+     "token": "k",
+     "contract_idx": 9,
+     "code_idx": 27
+    },
+    {
+     "token": "h",
+     "contract_idx": 10,
+     "code_idx": 16
+    },
+    {
+     "token": "j",
+     "contract_idx": 11,
+     "code_idx": 26
+    },
+    {
+     "token": "q",
+     "contract_idx": 12,
+     "code_idx": 35
+    },
+    {
+     "token": "x",
+     "contract_idx": 13,
+     "code_idx": 52
+    },
+    {
+     "token": "zh",
+     "contract_idx": 14,
+     "code_idx": 55
+    },
+    {
+     "token": "ch",
+     "contract_idx": 15,
+     "code_idx": 7
+    },
+    {
+     "token": "sh",
+     "contract_idx": 16,
+     "code_idx": 38
+    },
+    {
+     "token": "r",
+     "contract_idx": 17,
+     "code_idx": 36
+    },
+    {
+     "token": "z",
+     "contract_idx": 18,
+     "code_idx": 54
+    },
+    {
+     "token": "c",
+     "contract_idx": 19,
+     "code_idx": 6
+    },
+    {
+     "token": "s",
+     "contract_idx": 20,
+     "code_idx": 37
+    },
+    {
+     "token": "y",
+     "contract_idx": 21,
+     "code_idx": 53
+    },
+    {
+     "token": "w",
+     "contract_idx": 22,
+     "code_idx": 51
+    },
+    {
+     "token": "a",
+     "contract_idx": 23,
+     "code_idx": 0
+    },
+    {
+     "token": "ai",
+     "contract_idx": 24,
+     "code_idx": 1
+    },
+    {
+     "token": "an",
+     "contract_idx": 25,
+     "code_idx": 2
+    },
+    {
+     "token": "ang",
+     "contract_idx": 26,
+     "code_idx": 3
+    },
+    {
+     "token": "ao",
+     "contract_idx": 27,
+     "code_idx": 4
+    },
+    {
+     "token": "e",
+     "contract_idx": 28,
+     "code_idx": 9
+    },
+    {
+     "token": "ei",
+     "contract_idx": 29,
+     "code_idx": 10
+    },
+    {
+     "token": "en",
+     "contract_idx": 30,
+     "code_idx": 11
+    },
+    {
+     "token": "eng",
+     "contract_idx": 31,
+     "code_idx": 12
+    },
+    {
+     "token": "er",
+     "contract_idx": 32,
+     "code_idx": 13
+    },
+    {
+     "token": "i",
+     "contract_idx": 33,
+     "code_idx": 17
+    },
+    {
+     "token": "ia",
+     "contract_idx": 34,
+     "code_idx": 18
+    },
+    {
+     "token": "ian",
+     "contract_idx": 35,
+     "code_idx": 19
+    },
+    {
+     "token": "iang",
+     "contract_idx": 36,
+     "code_idx": 20
+    },
+    {
+     "token": "iao",
+     "contract_idx": 37,
+     "code_idx": 21
+    },
+    {
+     "token": "ie",
+     "contract_idx": 38,
+     "code_idx": 22
+    },
+    {
+     "token": "in",
+     "contract_idx": 39,
+     "code_idx": 23
+    },
+    {
+     "token": "ing",
+     "contract_idx": 40,
+     "code_idx": 24
+    },
+    {
+     "token": "iu",
+     "contract_idx": 41,
+     "code_idx": 25
+    },
+    {
+     "token": "o",
+     "contract_idx": 42,
+     "code_idx": 31
+    },
+    {
+     "token": "ong",
+     "contract_idx": 43,
+     "code_idx": 32
+    },
+    {
+     "token": "ou",
+     "contract_idx": 44,
+     "code_idx": 33
+    },
+    {
+     "token": "u",
+     "contract_idx": 45,
+     "code_idx": 40
+    },
+    {
+     "token": "ua",
+     "contract_idx": 46,
+     "code_idx": 41
+    },
+    {
+     "token": "uai",
+     "contract_idx": 47,
+     "code_idx": 42
+    },
+    {
+     "token": "uan",
+     "contract_idx": 48,
+     "code_idx": 43
+    },
+    {
+     "token": "uang",
+     "contract_idx": 49,
+     "code_idx": 44
+    },
+    {
+     "token": "ui",
+     "contract_idx": 50,
+     "code_idx": 45
+    },
+    {
+     "token": "un",
+     "contract_idx": 51,
+     "code_idx": 46
+    },
+    {
+     "token": "uo",
+     "contract_idx": 52,
+     "code_idx": 47
+    },
+    {
+     "token": "v",
+     "contract_idx": 53,
+     "code_idx": 48
+    },
+    {
+     "token": "ve",
+     "contract_idx": 54,
+     "code_idx": 49
+    },
+    {
+     "token": "vn",
+     "contract_idx": 55,
+     "code_idx": 50
+    }
+   ],
+   "tokens_that_agree": [
+    "AP",
+    "SP"
+   ],
+   "van_in_idx_map": false,
+   "seam_status": "REGISTERED_NOT_APPLIED",
+   "seam_edit_applied": false,
+   "contract_head": [
+    "b",
+    "p",
+    "m",
+    "f",
+    "d",
+    "t",
+    "n",
+    "l",
+    "g",
+    "k",
+    "h",
+    "j"
+   ],
+   "code_head": [
+    "a",
+    "ai",
+    "an",
+    "ang",
+    "ao",
+    "b",
+    "c",
+    "ch",
+    "d",
+    "e",
+    "ei",
+    "en"
+   ]
+  },
+  "actual_call_path": {
+   "index_source": "stg2_cloud_prep.py:48-49 (sorted + [SP, AP])",
+   "consumers": [
+    "stg2_cloud_prep.py:78",
+    "data_pipeline/data03_stg2_real_geo.py:62,430",
+    "data_pipeline/data03_stg2_real_geo_os.py:53,208"
+   ],
+   "contract_idx_map_used_at_runtime": false,
+   "note": "no shipped call site reads stg2_seam_contract.json phoneme_vocab.idx_map; the built tensor column order is the code PHN_IDX (SP column verified = 56)"
+  }
+ },
+ "encoders_code": {
+  "encoder_1": {
+   "file": "stg2_cloud_prep.py",
+   "lines": "75-79 (:77 fb, :78 SP default)",
+   "artifact": "stg2_corpus.npz",
+   "artifact_exists": false,
+   "artifact_status": "never produced — builder terminated 2026-09-22, re-targeted to real geometry (PROJECT_ARTIFACT_INDEX.md)",
+   "van_code_resolve": {
+    "fallback": "van",
+    "col": 56,
+    "col_token": "SP",
+    "hit": false,
+    "is_sp_default": true
+   },
+   "oov_counter_note": "oov_found at :90-91 only tests frame bounds, not vocab membership — 'OOV impossible by construction' is unfalsifiable by it"
+  },
+  "encoder_2": {
+   "file": "data_pipeline/data03_stg2_real_geo.py",
+   "lines": "428-431 (:430 fb+SP); plan_windows :299",
+   "artifact": "data03_stg2_real_geo/stg2_corpus_real.npz",
+   "artifact_exists": true,
+   "van_code_resolve": {
+    "fallback": "van",
+    "col": 56,
+    "col_token": "SP",
+    "hit": false,
+    "is_sp_default": true
+   }
+  },
+  "encoder_3": {
+   "file": "data_pipeline/data03_stg2_real_geo_os.py",
+   "lines": "204-209 (:208 map_token + SP); OS_MAP :60",
+   "artifact": "data03_stg2_real_geo_os/stg2_corpus_real.npz",
+   "artifact_exists": true,
+   "loop_shape": "for (start, end, tok) in segs (per-segment)",
+   "van_code_resolve": {
+    "fallback": "van",
+    "col": 56,
+    "col_token": "SP",
+    "hit": false,
+    "is_sp_default": true
+   }
+  }
+ },
+ "encoder_2_actual": {
+  "rows": 3240,
+  "rows_segment_gt_token_table": 3204,
+  "zero_vector_frames": 566730,
+  "total_frames": 1511046,
+  "zero_vector_frame_pct": 37.51,
+  "mechanism": "build_phn_timeline returns `tokens` = the DISTINCT first-appearance table (score_interpreter.py:282-310) but stg2_cloud_prep.py:76 and data03_stg2_real_geo.py:299/:429 zip it against the PER-SEGMENT span list -> truncation at len(tokens) plus off-by-k mis-pairing",
+  "per_token": {
+   "y": {
+    "frames_intended": 26910,
+    "as_intended": 7794,
+    "other_token": 12456,
+    "zero": 6660,
+    "segments": 3060
+   },
+   "v": {
+    "frames_intended": 14454,
+    "as_intended": 5508,
+    "other_token": 7362,
+    "zero": 1584,
+    "segments": 540
+   },
+   "l": {
+    "frames_intended": 11124,
+    "as_intended": 3546,
+    "other_token": 4806,
+    "zero": 2772,
+    "segments": 1440
+   },
+   "in": {
+    "frames_intended": 32868,
+    "as_intended": 3384,
+    "other_token": 6678,
+    "zero": 22806,
+    "segments": 648
+   },
+   "sh": {
+    "frames_intended": 42876,
+    "as_intended": 15588,
+    "other_token": 18306,
+    "zero": 8982,
+    "segments": 3024
+   },
+   "i": {
+    "frames_intended": 108954,
+    "as_intended": 25470,
+    "other_token": 56376,
+    "zero": 27108,
+    "segments": 4392
+   },
+   "e": {
+    "frames_intended": 100008,
+    "as_intended": 20988,
+    "other_token": 52308,
+    "zero": 26712,
+    "segments": 4104
+   },
+   "SP": {
+    "frames_intended": 84150,
+    "as_intended": 6876,
+    "other_token": 15066,
+    "zero": 62208,
+    "segments": 4392
+   },
+   "t": {
+    "frames_intended": 7722,
+    "as_intended": 3258,
+    "other_token": 2898,
+    "zero": 1566,
+    "segments": 1026
+   },
+   "ian": {
+    "frames_intended": 40500,
+    "as_intended": 8010,
+    "other_token": 6606,
+    "zero": 25884,
+    "segments": 1188
+   },
+   "k": {
+    "frames_intended": 3654,
+    "as_intended": 432,
+    "other_token": 2520,
+    "zero": 702,
+    "segments": 558
+   },
+   "ong": {
+    "frames_intended": 50112,
+    "as_intended": 6066,
+    "other_token": 25596,
+    "zero": 18450,
+    "segments": 1710
+   },
+   "AP": {
+    "frames_intended": 123606,
+    "as_intended": 7380,
+    "other_token": 24174,
+    "zero": 92052,
+    "segments": 4068
+   },
+   "h": {
+    "frames_intended": 13086,
+    "as_intended": 5004,
+    "other_token": 6318,
+    "zero": 1764,
+    "segments": 1422
+   },
+   "ui": {
+    "frames_intended": 12366,
+    "as_intended": 4320,
+    "other_token": 6048,
+    "zero": 1998,
+    "segments": 486
+   },
+   "d": {
+    "frames_intended": 14310,
+    "as_intended": 3096,
+    "other_token": 8064,
+    "zero": 3150,
+    "segments": 2988
+   },
+   "g": {
+    "frames_intended": 5490,
+    "as_intended": 2214,
+    "other_token": 2502,
+    "zero": 774,
+    "segments": 1602
+   },
+   "eng": {
+    "frames_intended": 32832,
+    "as_intended": 8514,
+    "other_token": 17568,
+    "zero": 6750,
+    "segments": 1440
+   },
+   "j": {
+    "frames_intended": 11790,
+    "as_intended": 3510,
+    "other_token": 4122,
+    "zero": 4158,
+    "segments": 1512
+   },
+   "iang": {
+    "frames_intended": 20412,
+    "as_intended": 10764,
+    "other_token": 2898,
+    "zero": 6750,
+    "segments": 648
+   },
+   "iu": {
+    "frames_intended": 6300,
+    "as_intended": 2898,
+    "other_token": 1962,
+    "zero": 1440,
+    "segments": 306
+   },
+   "n": {
+    "frames_intended": 11286,
+    "as_intended": 4464,
+    "other_token": 5400,
+    "zero": 1422,
+    "segments": 1512
+   },
+   "uo": {
+    "frames_intended": 40806,
+    "as_intended": 10512,
+    "other_token": 15948,
+    "zero": 14346,
+    "segments": 1386
+   },
+   "b": {
+    "frames_intended": 6174,
+    "as_intended": 2340,
+    "other_token": 2286,
+    "zero": 1548,
+    "segments": 1296
+   },
+   "u": {
+    "frames_intended": 28350,
+    "as_intended": 14220,
+    "other_token": 9270,
+    "zero": 4860,
+    "segments": 1404
+   },
+   "w": {
+    "frames_intended": 15462,
+    "as_intended": 7020,
+    "other_token": 6768,
+    "zero": 1674,
+    "segments": 2160
+   },
+   "ei": {
+    "frames_intended": 25092,
+    "as_intended": 8370,
+    "other_token": 13914,
+    "zero": 2808,
+    "segments": 1026
+   },
+   "z": {
+    "frames_intended": 12528,
+    "as_intended": 4878,
+    "other_token": 5598,
+    "zero": 2052,
+    "segments": 1404
+   },
+   "ai": {
+    "frames_intended": 102582,
+    "as_intended": 14598,
+    "other_token": 33768,
+    "zero": 54216,
+    "segments": 2862
+   },
+   "zh": {
+    "frames_intended": 11952,
+    "as_intended": 6336,
+    "other_token": 4230,
+    "zero": 1386,
+    "segments": 1746
+   },
+   "q": {
+    "frames_intended": 10242,
+    "as_intended": 3798,
+    "other_token": 3780,
+    "zero": 2664,
+    "segments": 810
+   },
+   "ou": {
+    "frames_intended": 53694,
+    "as_intended": 15336,
+    "other_token": 24156,
+    "zero": 14202,
+    "segments": 1728
+   },
+   "o": {
+    "frames_intended": 50076,
+    "as_intended": 17928,
+    "other_token": 15246,
+    "zero": 16902,
+    "segments": 1980
+   },
+   "an": {
+    "frames_intended": 32454,
+    "as_intended": 9324,
+    "other_token": 15120,
+    "zero": 8010,
+    "segments": 1260
+   },
+   "ch": {
+    "frames_intended": 9864,
+    "as_intended": 3456,
+    "other_token": 4626,
+    "zero": 1782,
+    "segments": 1008
+   },
+   "en": {
+    "frames_intended": 20394,
+    "as_intended": 7236,
+    "other_token": 8046,
+    "zero": 5112,
+    "segments": 864
+   },
+   "m": {
+    "frames_intended": 13158,
+    "as_intended": 2682,
+    "other_token": 7452,
+    "zero": 3024,
+    "segments": 1368
+   },
+   "s": {
+    "frames_intended": 4266,
+    "as_intended": 2538,
+    "other_token": 504,
+    "zero": 1224,
+    "segments": 360
+   },
+   "uan": {
+    "frames_intended": 8730,
+    "as_intended": 4356,
+    "other_token": 2790,
+    "zero": 1584,
+    "segments": 396
+   },
+   "c": {
+    "frames_intended": 7164,
+    "as_intended": 1548,
+    "other_token": 2970,
+    "zero": 2646,
+    "segments": 720
+   },
+   "p": {
+    "frames_intended": 1998,
+    "as_intended": 702,
+    "other_token": 846,
+    "zero": 450,
+    "segments": 360
+   },
+   "a": {
+    "frames_intended": 14058,
+    "as_intended": 4788,
+    "other_token": 6588,
+    "zero": 2682,
+    "segments": 810
+   },
+   "iao": {
+    "frames_intended": 13104,
+    "as_intended": 1008,
+    "other_token": 6570,
+    "zero": 5526,
+    "segments": 360
+   },
+   "f": {
+    "frames_intended": 5706,
+    "as_intended": 2394,
+    "other_token": 3042,
+    "zero": 270,
+    "segments": 504
+   },
+   "ao": {
+    "frames_intended": 29070,
+    "as_intended": 3384,
+    "other_token": 13518,
+    "zero": 12168,
+    "segments": 864
+   },
+   "van": {
+    "frames_intended": 3924,
+    "as_intended": 378,
+    "other_token": 1188,
+    "zero": 2358,
+    "segments": 144
+   },
+   "uai": {
+    "frames_intended": 9630,
+    "as_intended": 3690,
+    "other_token": 4950,
+    "zero": 990,
+    "segments": 378
+   },
+   "r": {
+    "frames_intended": 5076,
+    "as_intended": 2862,
+    "other_token": 1422,
+    "zero": 792,
+    "segments": 630
+   },
+   "x": {
+    "frames_intended": 20556,
+    "as_intended": 9882,
+    "other_token": 7794,
+    "zero": 2880,
+    "segments": 1422
+   },
+   "ang": {
+    "frames_intended": 26766,
+    "as_intended": 6894,
+    "other_token": 16074,
+    "zero": 3798,
+    "segments": 846
+   },
+   "ing": {
+    "frames_intended": 84204,
+    "as_intended": 11160,
+    "other_token": 23256,
+    "zero": 49788,
+    "segments": 1818
+   },
+   "ve": {
+    "frames_intended": 1908,
+    "as_intended": 1062,
+    "other_token": 0,
+    "zero": 846,
+    "segments": 90
+   },
+   "ua": {
+    "frames_intended": 6984,
+    "as_intended": 2772,
+    "other_token": 1530,
+    "zero": 2682,
+    "segments": 342
+   },
+   "uang": {
+    "frames_intended": 20430,
+    "as_intended": 5670,
+    "other_token": 10116,
+    "zero": 4644,
+    "segments": 414
+   },
+   "er": {
+    "frames_intended": 8046,
+    "as_intended": 2340,
+    "other_token": 2988,
+    "zero": 2718,
+    "segments": 270
+   },
+   "un": {
+    "frames_intended": 7704,
+    "as_intended": 2232,
+    "other_token": 4608,
+    "zero": 864,
+    "segments": 234
+   },
+   "ie": {
+    "frames_intended": 10926,
+    "as_intended": 2322,
+    "other_token": 6480,
+    "zero": 2124,
+    "segments": 378
+   },
+   "ia": {
+    "frames_intended": 7272,
+    "as_intended": 648,
+    "other_token": 6102,
+    "zero": 522,
+    "segments": 180
+   },
+   "vn": {
+    "frames_intended": 990,
+    "as_intended": 0,
+    "other_token": 990,
+    "zero": 0,
+    "segments": 18
+   }
+  },
+  "van_rows_detail": {
+   "rows": 144,
+   "van_frames_all_zero": 54,
+   "van_frames_other_token": 72,
+   "van_frames_sp": 18,
+   "van_frames_rest_anchor": 115,
+   "van_frames_qg_positive": 29,
+   "stray_sp_on_token_table_segment": 144,
+   "written_on_van_segment": {
+    "zero": 54,
+    "en": 18,
+    "SP": 18,
+    "iang": 18,
+    "an": 36
+   },
+   "examples": [
+    {
+     "file": "acesinger_10_2044001637.json",
+     "row": 9,
+     "van_frames": [
+      341,
+      383
+     ],
+     "van_written": "zero",
+     "sp_written_at_table_index": 14,
+     "sp_written_on_segment": "b",
+     "sp_frames": [
+      184,
+      186
+     ],
+     "n_segments": 27,
+     "n_distinct_tokens": 16
+    },
+    {
+     "file": "acesinger_10_2044001654.json",
+     "row": 26,
+     "van_frames": [
+      327,
+      375
+     ],
+     "van_written": "zero",
+     "sp_written_at_table_index": 14,
+     "sp_written_on_segment": "b",
+     "sp_frames": [
+      182,
+      184
+     ],
+     "n_segments": 25,
+     "n_distinct_tokens": 16
+    },
+    {
+     "file": "acesinger_10_2044001669.json",
+     "row": 41,
+     "van_frames": [
+      334,
+      375
+     ],
+     "van_written": "zero",
+     "sp_written_at_table_index": 14,
+     "sp_written_on_segment": "ao",
+     "sp_frames": [
+      181,
+      212
+     ],
+     "n_segments": 25,
+     "n_distinct_tokens": 16
+    },
+    {
+     "file": "acesinger_10_2092003434.json",
+     "row": 112,
+     "van_frames": [
+      289,
+      311
+     ],
+     "van_written": "en",
+     "sp_written_at_table_index": 8,
+     "sp_written_on_segment": "AP",
+     "sp_frames": [
+      249,
+      279
+     ],
+     "n_segments": 13,
+     "n_distinct_tokens": 12
+    },
+    {
+     "file": "acesinger_10_2093003454.json",
+     "row": 132,
+     "van_frames": [
+      3,
+      24
+     ],
+     "van_written": "SP",
+     "sp_written_at_table_index": 1,
+     "sp_written_on_segment": "van",
+     "sp_frames": [
+      3,
+      24
+     ],
+     "n_segments": 20,
+     "n_distinct_tokens": 16
+    }
+   ]
+  }
+ },
+ "encoder_3_actual": {
+  "labels_file": "data_pipeline\\style_labels\\opensinger_labels.json",
+  "labelled_utterances": 42352,
+  "utterances_with_van": 3030,
+  "selected_rows": 304,
+  "selected_rows_with_van": 6,
+  "van_rows_written_sp": 6,
+  "rows": [
+   {
+    "row": 25,
+    "spk": "Man_14",
+    "utt": "14_魔法城堡_14",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       290,
+       293
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   },
+   {
+    "row": 26,
+    "spk": "Man_14",
+    "utt": "14_魔法城堡_31",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       290,
+       293
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   },
+   {
+    "row": 64,
+    "spk": "Man_23",
+    "utt": "23_一笑倾城_0",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       323,
+       326
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   },
+   {
+    "row": 128,
+    "spk": "Woman_12",
+    "utt": "12_一笑倾城_0",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       348,
+       353
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   },
+   {
+    "row": 204,
+    "spk": "Woman_3",
+    "utt": "3_一笑倾城_0",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       363,
+       366
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   },
+   {
+    "row": 265,
+    "spk": "Woman_43",
+    "utt": "43_可惜不是你_10",
+    "ok": true,
+    "detail": [
+     {
+      "frames": [
+       406,
+       509
+      ],
+      "written": [
+       "SP"
+      ],
+      "rest_anchor": true,
+      "qg_max": 0.0
+     }
+    ]
+   }
+  ],
+  "note": "per-segment loop -> SP default lands on the true van frames; geometry planner skips van (not in VOWEL_LIKE) so a19 keeps REST, qg=0"
+ },
+ "geometry_path": {
+  "train_free_anchor": {
+   "file": "verify_b_b04.py",
+   "table": "NUCLEUS :74-84",
+   "van_entry": "e",
+   "van_entry_line": ":83",
+   "generic_final_fallback": "final_nucleus :134-135 -> 'e'",
+   "consumer": "schedule_19 -> a19 target (stg2_cloud_prep.py:71, verify_b_b04 lyric demos)",
+   "status": "CURRENT BEHAVIOR (not an approved semantic mapping)"
+  },
+  "real_geometry_planner": {
+   "file": "data_pipeline/data03_stg2_real_geo.py",
+   "vowel_set": "VOWEL_LIKE :80 = set(FINALS) | {v, er}",
+   "van_in_vowel_like": false,
+   "effect": "plan_windows :301 skips van -> no inversion window, a19 keeps the REST prior, qg = 0",
+   "measured_rest_anchor": 115,
+   "measured_qg_positive": 29,
+   "measured_rows": 144
+  }
+ },
+ "renderer_runtime": {
+  "file": "score_interpreter.py",
+  "finals_line": ":49-54",
+  "van_in_finals": true,
+  "finals_n": 36,
+  "syllable_parse": ":159 phn in FINALS -> syllable final (nucleus)",
+  "van_final_openness": 1.0,
+  "openness_line": "final_openness :67-78 (contains 'a' -> 1.0 = open)",
+  "pause_handling": "PHN_DUR :60 {'SP':0.0,'AP':0.0}; doc :16 'SP = short pause, AP = breath pause'; :147-158 closes the consonant buffer and emits a pause syllable",
+  "runtime_position": "score/syllable -> 6D draft only; the shipping joint graph has NO phoneme path (seam REGISTERED_NOT_APPLIED)"
+ },
+ "sp_semantics": {
+  "corpus": "genuine OpenCPOP pause token (short pause; AP = breath pause)",
+  "geometry": "SP/AP frames -> REST anchor = neutral mid-central rest POSTURE",
+  "encoders_as_used": "SP column doubles as the silent OOV/unknown bucket (PHN_IDX.get(tok, PHN_IDX[SP]))",
+  "third_state": "encoder-2 also ships an ALL-ZERO one-hot on frames past the truncated zip — neither a token nor SP",
+  "is_true_silence": false,
+  "is_unknown_bucket_in_code": true,
+  "conclusion": "SP is a real pause token and a rest posture; in the encoders it is silently doubled as the unknown bucket, so van->SP conflates a vowel final with a pause AND (in encoder-2) writes it on the wrong frames"
+ },
+ "training_consumption": {
+  "merged_corpus": "data_pipeline\\data03_stg2_real_geo_merged\\merge_meta.json",
+  "n_utterances": 3544,
+  "trainer": "train_stg2_core.py --corpus stg2_corpus_merged.npz (Core singer_dim=94)",
+  "merged_contains_encoder2_rows": true,
+  "van_rows_in_encoder2_corpus": 144,
+  "arm_logs": {
+   "stg2_arm1_run.log": "[stg2] 3544 utt; train=3152 holdout=392 (singers (16, 17, 18, 27, 36, 45, 54, 63, 72, 81)) on cpu\n[stg2] arm-1 formant l",
+   "stg2_arm2_run.log": "[stg2] 3544 utt; train=3152 holdout=392 (singers (16, 17, 18, 27, 36, 45, 54, 63, 72, 81)) on cpu\n[stg2] arm-1 formant l"
+  },
+  "artifacts": [
+   "stg2_arm1_out\\stg2_core.pt",
+   "stg2_arm2_out\\stg2_core.pt"
+  ],
+  "shipping_render_path_has_phoneme_input": false
+ },
+ "mapping_table": [
+  {
+   "raw_token": "AP",
+   "count_source_of_record": 4068,
+   "count_data02_ann": 4068,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "AP",
+   "encoder_2_code": "AP",
+   "encoder_2_actual_frames": "partial (7380/123606 correct)",
+   "encoder_3_code": "AP",
+   "geometry_path": "REST (pause)",
+   "renderer_runtime": "pause (AP)",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "SP",
+   "count_source_of_record": 4392,
+   "count_data02_ann": 4392,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "SP",
+   "encoder_2_code": "SP",
+   "encoder_2_actual_frames": "partial (6876/84150 correct)",
+   "encoder_3_code": "SP",
+   "geometry_path": "REST (pause)",
+   "renderer_runtime": "pause (SP)",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "a",
+   "count_source_of_record": 810,
+   "count_data02_ann": 810,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "a",
+   "encoder_2_code": "a",
+   "encoder_2_actual_frames": "partial (4788/14058 correct)",
+   "encoder_3_code": "a",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ai",
+   "count_source_of_record": 2862,
+   "count_data02_ann": 2862,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ai",
+   "encoder_2_code": "ai",
+   "encoder_2_actual_frames": "partial (14598/102582 correct)",
+   "encoder_3_code": "ai",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "an",
+   "count_source_of_record": 1260,
+   "count_data02_ann": 1260,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "an",
+   "encoder_2_code": "an",
+   "encoder_2_actual_frames": "partial (9324/32454 correct)",
+   "encoder_3_code": "an",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ang",
+   "count_source_of_record": 846,
+   "count_data02_ann": 846,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ang",
+   "encoder_2_code": "ang",
+   "encoder_2_actual_frames": "partial (6894/26766 correct)",
+   "encoder_3_code": "ang",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ao",
+   "count_source_of_record": 864,
+   "count_data02_ann": 864,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ao",
+   "encoder_2_code": "ao",
+   "encoder_2_actual_frames": "partial (3384/29070 correct)",
+   "encoder_3_code": "ao",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "b",
+   "count_source_of_record": 1296,
+   "count_data02_ann": 1296,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "b",
+   "encoder_2_code": "b",
+   "encoder_2_actual_frames": "partial (2340/6174 correct)",
+   "encoder_3_code": "b",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "c",
+   "count_source_of_record": 720,
+   "count_data02_ann": 720,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "c",
+   "encoder_2_code": "c",
+   "encoder_2_actual_frames": "partial (1548/7164 correct)",
+   "encoder_3_code": "c",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ch",
+   "count_source_of_record": 1008,
+   "count_data02_ann": 1008,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ch",
+   "encoder_2_code": "ch",
+   "encoder_2_actual_frames": "partial (3456/9864 correct)",
+   "encoder_3_code": "ch",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "d",
+   "count_source_of_record": 2988,
+   "count_data02_ann": 2988,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "d",
+   "encoder_2_code": "d",
+   "encoder_2_actual_frames": "partial (3096/14310 correct)",
+   "encoder_3_code": "d",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "e",
+   "count_source_of_record": 4104,
+   "count_data02_ann": 4104,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "e",
+   "encoder_2_code": "e",
+   "encoder_2_actual_frames": "partial (20988/100008 correct)",
+   "encoder_3_code": "e",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ei",
+   "count_source_of_record": 1026,
+   "count_data02_ann": 1026,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ei",
+   "encoder_2_code": "ei",
+   "encoder_2_actual_frames": "partial (8370/25092 correct)",
+   "encoder_3_code": "ei",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "en",
+   "count_source_of_record": 864,
+   "count_data02_ann": 864,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "en",
+   "encoder_2_code": "en",
+   "encoder_2_actual_frames": "partial (7236/20394 correct)",
+   "encoder_3_code": "en",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "eng",
+   "count_source_of_record": 1440,
+   "count_data02_ann": 1440,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "eng",
+   "encoder_2_code": "eng",
+   "encoder_2_actual_frames": "partial (8514/32832 correct)",
+   "encoder_3_code": "eng",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "er",
+   "count_source_of_record": 270,
+   "count_data02_ann": 270,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "er",
+   "encoder_2_code": "er",
+   "encoder_2_actual_frames": "partial (2340/8046 correct)",
+   "encoder_3_code": "er",
+   "geometry_path": "nucleus=er",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "f",
+   "count_source_of_record": 504,
+   "count_data02_ann": 504,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "f",
+   "encoder_2_code": "f",
+   "encoder_2_actual_frames": "partial (2394/5706 correct)",
+   "encoder_3_code": "f",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "g",
+   "count_source_of_record": 1602,
+   "count_data02_ann": 1602,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "g",
+   "encoder_2_code": "g",
+   "encoder_2_actual_frames": "partial (2214/5490 correct)",
+   "encoder_3_code": "g",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "h",
+   "count_source_of_record": 1422,
+   "count_data02_ann": 1422,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "h",
+   "encoder_2_code": "h",
+   "encoder_2_actual_frames": "partial (5004/13086 correct)",
+   "encoder_3_code": "h",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "i",
+   "count_source_of_record": 4392,
+   "count_data02_ann": 4392,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "i",
+   "encoder_2_code": "i",
+   "encoder_2_actual_frames": "partial (25470/108954 correct)",
+   "encoder_3_code": "i",
+   "geometry_path": "nucleus=i",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ia",
+   "count_source_of_record": 180,
+   "count_data02_ann": 180,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ia",
+   "encoder_2_code": "ia",
+   "encoder_2_actual_frames": "partial (648/7272 correct)",
+   "encoder_3_code": "ia",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ian",
+   "count_source_of_record": 1188,
+   "count_data02_ann": 1188,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ian",
+   "encoder_2_code": "ian",
+   "encoder_2_actual_frames": "partial (8010/40500 correct)",
+   "encoder_3_code": "ian",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "iang",
+   "count_source_of_record": 648,
+   "count_data02_ann": 648,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "iang",
+   "encoder_2_code": "iang",
+   "encoder_2_actual_frames": "partial (10764/20412 correct)",
+   "encoder_3_code": "iang",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "iao",
+   "count_source_of_record": 360,
+   "count_data02_ann": 360,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "iao",
+   "encoder_2_code": "iao",
+   "encoder_2_actual_frames": "partial (1008/13104 correct)",
+   "encoder_3_code": "iao",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ie",
+   "count_source_of_record": 378,
+   "count_data02_ann": 378,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ie",
+   "encoder_2_code": "ie",
+   "encoder_2_actual_frames": "partial (2322/10926 correct)",
+   "encoder_3_code": "ie",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.6",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "in",
+   "count_source_of_record": 648,
+   "count_data02_ann": 648,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "in",
+   "encoder_2_code": "in",
+   "encoder_2_actual_frames": "partial (3384/32868 correct)",
+   "encoder_3_code": "in",
+   "geometry_path": "nucleus=i",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ing",
+   "count_source_of_record": 1818,
+   "count_data02_ann": 1818,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ing",
+   "encoder_2_code": "ing",
+   "encoder_2_actual_frames": "partial (11160/84204 correct)",
+   "encoder_3_code": "ing",
+   "geometry_path": "nucleus=i",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "iu",
+   "count_source_of_record": 306,
+   "count_data02_ann": 306,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "iu",
+   "encoder_2_code": "iu",
+   "encoder_2_actual_frames": "partial (2898/6300 correct)",
+   "encoder_3_code": "iu",
+   "geometry_path": "nucleus=o",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "j",
+   "count_source_of_record": 1512,
+   "count_data02_ann": 1512,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "j",
+   "encoder_2_code": "j",
+   "encoder_2_actual_frames": "partial (3510/11790 correct)",
+   "encoder_3_code": "j",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "k",
+   "count_source_of_record": 558,
+   "count_data02_ann": 558,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "k",
+   "encoder_2_code": "k",
+   "encoder_2_actual_frames": "partial (432/3654 correct)",
+   "encoder_3_code": "k",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "l",
+   "count_source_of_record": 1440,
+   "count_data02_ann": 1440,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "l",
+   "encoder_2_code": "l",
+   "encoder_2_actual_frames": "partial (3546/11124 correct)",
+   "encoder_3_code": "l",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "m",
+   "count_source_of_record": 1368,
+   "count_data02_ann": 1368,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "m",
+   "encoder_2_code": "m",
+   "encoder_2_actual_frames": "partial (2682/13158 correct)",
+   "encoder_3_code": "m",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "n",
+   "count_source_of_record": 1512,
+   "count_data02_ann": 1512,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "n",
+   "encoder_2_code": "n",
+   "encoder_2_actual_frames": "partial (4464/11286 correct)",
+   "encoder_3_code": "n",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "o",
+   "count_source_of_record": 1980,
+   "count_data02_ann": 1980,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "o",
+   "encoder_2_code": "o",
+   "encoder_2_actual_frames": "partial (17928/50076 correct)",
+   "encoder_3_code": "o",
+   "geometry_path": "nucleus=o",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ong",
+   "count_source_of_record": 1710,
+   "count_data02_ann": 1710,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ong",
+   "encoder_2_code": "ong",
+   "encoder_2_actual_frames": "partial (6066/50112 correct)",
+   "encoder_3_code": "ong",
+   "geometry_path": "nucleus=o",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ou",
+   "count_source_of_record": 1728,
+   "count_data02_ann": 1728,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ou",
+   "encoder_2_code": "ou",
+   "encoder_2_actual_frames": "partial (15336/53694 correct)",
+   "encoder_3_code": "ou",
+   "geometry_path": "nucleus=o",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "p",
+   "count_source_of_record": 360,
+   "count_data02_ann": 360,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "p",
+   "encoder_2_code": "p",
+   "encoder_2_actual_frames": "partial (702/1998 correct)",
+   "encoder_3_code": "p",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "q",
+   "count_source_of_record": 810,
+   "count_data02_ann": 810,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "q",
+   "encoder_2_code": "q",
+   "encoder_2_actual_frames": "partial (3798/10242 correct)",
+   "encoder_3_code": "q",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "r",
+   "count_source_of_record": 630,
+   "count_data02_ann": 630,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "r",
+   "encoder_2_code": "r",
+   "encoder_2_actual_frames": "partial (2862/5076 correct)",
+   "encoder_3_code": "r",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "s",
+   "count_source_of_record": 360,
+   "count_data02_ann": 360,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "s",
+   "encoder_2_code": "s",
+   "encoder_2_actual_frames": "partial (2538/4266 correct)",
+   "encoder_3_code": "s",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "sh",
+   "count_source_of_record": 3024,
+   "count_data02_ann": 3024,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "sh",
+   "encoder_2_code": "sh",
+   "encoder_2_actual_frames": "partial (15588/42876 correct)",
+   "encoder_3_code": "sh",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "t",
+   "count_source_of_record": 1026,
+   "count_data02_ann": 1026,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "t",
+   "encoder_2_code": "t",
+   "encoder_2_actual_frames": "partial (3258/7722 correct)",
+   "encoder_3_code": "t",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "u",
+   "count_source_of_record": 1404,
+   "count_data02_ann": 1404,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "u",
+   "encoder_2_code": "u",
+   "encoder_2_actual_frames": "partial (14220/28350 correct)",
+   "encoder_3_code": "u",
+   "geometry_path": "nucleus=u",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ua",
+   "count_source_of_record": 342,
+   "count_data02_ann": 342,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ua",
+   "encoder_2_code": "ua",
+   "encoder_2_actual_frames": "partial (2772/6984 correct)",
+   "encoder_3_code": "ua",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "uai",
+   "count_source_of_record": 378,
+   "count_data02_ann": 378,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "uai",
+   "encoder_2_code": "uai",
+   "encoder_2_actual_frames": "partial (3690/9630 correct)",
+   "encoder_3_code": "uai",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "uan",
+   "count_source_of_record": 396,
+   "count_data02_ann": 396,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "uan",
+   "encoder_2_code": "uan",
+   "encoder_2_actual_frames": "partial (4356/8730 correct)",
+   "encoder_3_code": "uan",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "uang",
+   "count_source_of_record": 414,
+   "count_data02_ann": 414,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "uang",
+   "encoder_2_code": "uang",
+   "encoder_2_actual_frames": "partial (5670/20430 correct)",
+   "encoder_3_code": "uang",
+   "geometry_path": "nucleus=a",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "ui",
+   "count_source_of_record": 486,
+   "count_data02_ann": 486,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ui",
+   "encoder_2_code": "ui",
+   "encoder_2_actual_frames": "partial (4320/12366 correct)",
+   "encoder_3_code": "ui",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "un",
+   "count_source_of_record": 234,
+   "count_data02_ann": 234,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "un",
+   "encoder_2_code": "un",
+   "encoder_2_actual_frames": "partial (2232/7704 correct)",
+   "encoder_3_code": "un",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "uo",
+   "count_source_of_record": 1386,
+   "count_data02_ann": 1386,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "uo",
+   "encoder_2_code": "uo",
+   "encoder_2_actual_frames": "partial (10512/40806 correct)",
+   "encoder_3_code": "uo",
+   "geometry_path": "nucleus=o",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "v",
+   "count_source_of_record": 540,
+   "count_data02_ann": 540,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "v",
+   "encoder_2_code": "v",
+   "encoder_2_actual_frames": "partial (5508/14454 correct)",
+   "encoder_3_code": "v",
+   "geometry_path": "nucleus=v",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "van",
+   "count_source_of_record": 144,
+   "count_data02_ann": 144,
+   "in_frozen_vocab": false,
+   "encoder_1_code": "SP",
+   "encoder_2_code": "SP",
+   "encoder_2_actual_frames": "no vocab slot -> code rule = SP bucket; on the true frames: 378 rule-matched / 1188 other-token / 2358 zero",
+   "encoder_3_code": "SP",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 1.0",
+   "semantic_status": "DIVERGENT (no vocab slot: encoders=SP-bucket/zero, geometry=e, renderer=open final)"
+  },
+  {
+   "raw_token": "ve",
+   "count_source_of_record": 90,
+   "count_data02_ann": 90,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "ve",
+   "encoder_2_code": "ve",
+   "encoder_2_actual_frames": "partial (1062/1908 correct)",
+   "encoder_3_code": "ve",
+   "geometry_path": "nucleus=e",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "vn",
+   "count_source_of_record": 18,
+   "count_data02_ann": 18,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "vn",
+   "encoder_2_code": "vn",
+   "encoder_2_actual_frames": "misaligned (0 frames correct; 990 other-token, 0 zero)",
+   "encoder_3_code": "vn",
+   "geometry_path": "nucleus=v",
+   "renderer_runtime": "syllable final, openness 0.0",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "w",
+   "count_source_of_record": 2178,
+   "count_data02_ann": 2178,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "w",
+   "encoder_2_code": "w",
+   "encoder_2_actual_frames": "partial (7020/15462 correct)",
+   "encoder_3_code": "w",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "x",
+   "count_source_of_record": 1422,
+   "count_data02_ann": 1422,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "x",
+   "encoder_2_code": "x",
+   "encoder_2_actual_frames": "partial (9882/20556 correct)",
+   "encoder_3_code": "x",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "y",
+   "count_source_of_record": 3060,
+   "count_data02_ann": 3060,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "y",
+   "encoder_2_code": "y",
+   "encoder_2_actual_frames": "partial (7794/26910 correct)",
+   "encoder_3_code": "y",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "z",
+   "count_source_of_record": 1404,
+   "count_data02_ann": 1404,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "z",
+   "encoder_2_code": "z",
+   "encoder_2_actual_frames": "partial (4878/12528 correct)",
+   "encoder_3_code": "z",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  },
+  {
+   "raw_token": "zh",
+   "count_source_of_record": 1746,
+   "count_data02_ann": 1746,
+   "in_frozen_vocab": true,
+   "encoder_1_code": "zh",
+   "encoder_2_code": "zh",
+   "encoder_2_actual_frames": "partial (6336/11952 correct)",
+   "encoder_3_code": "zh",
+   "geometry_path": "onset bridge (None)",
+   "renderer_runtime": "onset consonant",
+   "semantic_status": "ENCODER_MISALIGNED (token mapped correctly by code; frame assignment wrong)"
+  }
+ ],
+ "adjacent_findings": {
+  "id": "ADJ-VAN01-01 frame-level zip misalignment (encoder-2)",
+  "in_van01_scope": "surfaced while tracing what van actually receives — tracing step 2 of the ruling; fixing it is OUT of this diagnosis (diagnosis-only scope)",
+  "mechanism": "build_phn_timeline returns `tokens` = the DISTINCT first-appearance table (score_interpreter.py:282-310) but stg2_cloud_prep.py:76 and data03_stg2_real_geo.py:299/:429 zip it against the PER-SEGMENT span list -> truncation at len(tokens) plus off-by-k mis-pairing",
+  "blast_radius": {
+   "rows_pairing_misaligned": "3204/3240 OpenCPOP rows",
+   "all_zero_frames": "566730/1511046 (37.51% of all frames)",
+   "tokens_affected": "every token, not only van — 58 of 59 mapping-table rows carry a non-identity frame write",
+   "one_token_with_zero_correct_frames": [
+    "vn"
+   ]
+  },
+  "not_present_in": [
+   "encoder-3 (data03_stg2_real_geo_os.py:204-209 per-segment loop — verified SP on true van frames 6/6 rows)"
+  ],
+  "downstream": "encoder-2 rows are the first 3240 of the 3544-utterance merged Stage-2 training corpus",
+  "gate_coverage": "verify_stg2_real_geo.py:91-115 G1_schema checks key/shape/range/off-final-qg only — no phn semantic or frame-alignment check, so no gate can catch it",
+  "recommended_handling": "register as a candidate output-correctness defect for a separate DR (ruling §3 category 1: identify mechanism -> authorize minimal change -> regression certification); NOT fixed by this diagnosis"
+ },
+ "answers": {
+  "Q1_van_exists_in_official_annotations": {
+   "answer": "YES",
+   "van_occurrences_source_of_record": 144,
+   "rows_with_van": 144,
+   "distinct_base_segments": 8,
+   "singers_per_base_segment": [
+    18
+   ],
+   "data02_ann": {
+    "files": 3240,
+    "van_occurrences": 144,
+    "files_with_van": 144,
+    "van_count_independent": 144
+   },
+   "data03_v40_ann": {
+    "files": 2967,
+    "van_occurrences": 144,
+    "files_with_van": 144
+   },
+   "all_token_counts_match_between_parquet_and_data02_ann": true,
+   "rev2_144_reproduced": true,
+   "only_corpus_token_outside_vocab": true,
+   "caveat": "3 of the 5 named parquet shards are present locally (3,240 rows = the exact annotation set every consumer uses); shards 4-5 were never downloaded, so this count is corpus-complete, not upstream-download-complete"
+  },
+  "Q2_encoder_mappings": {
+   "encoder_1": "code resolve -> SP column 56 (silent default branch); artifact never produced",
+   "encoder_2": "code resolve -> SP column 56, but the shipped npz writes it on the token-table segment (stray SP 144/144 rows) while the true van frames are zero=54, other-token=72, SP=18",
+   "encoder_3": "code resolve -> SP; verified on the true van frames in 6/6 selected OpenSinger rows",
+   "geometry": "van -> nucleus 'e' (verify_b_b04.py:83) in the train-free anchor path; skipped (REST prior, qg=0) in the real-geometry planner",
+   "renderer": "van is a real syllable final, openness 1.0 (score_interpreter.py:52,67-78)",
+   "van_to_e_in_shipped_code": true,
+   "van_to_e_location": "verify_b_b04.py:83 (only occurrence)"
+  },
+  "Q3_paths_identical_or_divergent": {
+   "answer": "DIVERGENT",
+   "four_outcomes_for_one_token": [
+    "renderer/runtime: genuine open final (openness 1.0)",
+    "train-free geometry anchor: nucleus 'e'",
+    "real-geometry planner: non-vowel -> REST prior, qg=0",
+    "encoders: SP bucket (encoder-3, and encoder-2's stray write) / all-zero or wrong token on the true frames (encoder-2)"
+   ],
+   "agreement": "none of the four agree on what `van` is"
+  },
+  "Q4_entered_training_or_production_flow": {
+   "stage2_training_data_flow": "YES",
+   "evidence": [
+    "merge_meta.json trainer = train_stg2_core.py --corpus stg2_corpus_merged.npz (Core singer_dim=94)",
+    "merged n=3544 = encoder-2 rows(3240) + OpenSinger rows",
+    "arm logs train/holdout n=3152/392, artifacts stg2_arm1_out/stg2_core.pt, stg2_arm2_out/stg2_core.pt"
+   ],
+   "shipping_runtime_flow": "NO — the shipping joint graph carries no phoneme input; m6 seam REGISTERED_NOT_APPLIED",
+   "partial_entry_note": "van is present as conditioning (wrong state) in the trained Stage-2 core's inputs, and absent at runtime"
+  },
+  "classification": {
+   "branch": "van exists (Q1) + paths diverge (Q3) + entered the training data flow (Q4)",
+   "status": "IDENTITY-INPUT CONTRACT VIOLATION / OPEN",
+   "next": "queue step 2 (coverage-scheme ruling) is unblocked: owner compares the three ruling-gated options on this evidence; no mapping, PHN_DIM, renderer, or threshold change is authorized by this diagnosis"
+  }
+ },
+ "checks": {
+  "annotation_counts_match_source_of_record": true,
+  "van_count_reproduced_144": true,
+  "van_is_only_corpus_token_outside_vocab": true,
+  "van_absent_from_frozen_vocab_and_idx_map": true,
+  "sp_default_branch_reached_for_van": true,
+  "van_to_e_present_in_shipped_code": true,
+  "renderer_treats_van_as_final": true,
+  "idx_map_not_item_for_item": true,
+  "idx_map_not_used_at_runtime": true,
+  "encoder2_stray_sp_on_table_segment_all_rows": true,
+  "encoder2_true_van_frames_not_uniformly_sp": true,
+  "van_rows_in_training_corpus": true,
+  "paths_diverge": true,
+  "phn_dim_unchanged": true
+ },
+ "verdict": "PASS",
+ "elapsed_s": 17.3
+}
