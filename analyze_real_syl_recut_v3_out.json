@@ -1,0 +1,95 @@
+{
+ "gate": "Amendment-4 anchor re-cut readiness (measurement only; package rebuild is build_layer6_abx_gate.py's job)",
+ "date": "2026-10-06T05:07:49Z",
+ "head": "7408a40",
+ "manifest_v3": "rq_gt_pair/real_syl/real_syl_manifest_v3.json",
+ "n_new_wavs": 4,
+ "n_reused_v2": 16,
+ "pair_targets_s": {
+  "P1": 0.301,
+  "P2": 0.5412,
+  "P3": 0.325,
+  "P4": 0.325,
+  "P5": 0.303
+ },
+ "pair_check": {
+  "P1": {
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.301,
+   "nat_x_a_dur_s": 0.303,
+   "nat_x_b_dur_s": 0.301,
+   "pair_tol_s": 0.0303,
+   "max_pair_spread_s": 0.002,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": false,
+   "onset": "b"
+  },
+  "P2": {
+   "dur_a_s": 0.5412,
+   "dur_b_s": 0.5412,
+   "nat_x_a_dur_s": 0.5412,
+   "nat_x_b_dur_s": 0.5412,
+   "pair_tol_s": 0.0541,
+   "max_pair_spread_s": 0.0,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": true,
+   "vowel_span_ge_0.30_both": true,
+   "onset_consistent": true,
+   "onset": "d"
+  },
+  "P3": {
+   "dur_a_s": 0.325,
+   "dur_b_s": 0.326,
+   "nat_x_a_dur_s": 0.325,
+   "nat_x_b_dur_s": 0.326,
+   "pair_tol_s": 0.0326,
+   "max_pair_spread_s": 0.001,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  },
+  "P4": {
+   "dur_a_s": 0.326,
+   "dur_b_s": 0.325,
+   "nat_x_a_dur_s": 0.326,
+   "nat_x_b_dur_s": 0.325,
+   "pair_tol_s": 0.0326,
+   "max_pair_spread_s": 0.001,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  },
+  "P5": {
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.325,
+   "nat_x_a_dur_s": 0.303,
+   "nat_x_b_dur_s": 0.325,
+   "pair_tol_s": 0.0325,
+   "max_pair_spread_s": 0.022,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  }
+ },
+ "triple_match_all_feasible": true,
+ "floor_compliant_pairs": [
+  "P2"
+ ],
+ "corpus_caps": {
+  "a": "cap 0.303 s total / 0.225 s vowel: ONE clip family (acesinger_*_2044001669, b onset) passes the clean-boundary census; NO >= 0.40 s cut exists -> Amendment-4 floor unreachable for P1 and P5 (flagged, longest available used)",
+  "u": "b onset capped 0.325 s (= the v2 rank-1 cut); g onset reaches 0.372 s / 0.303 s vowel but would pair g-onset u against the only-available b-onset o -> fixed b-onset DSS X becomes a trivial onset cue; REJECTED for measurement validity (recorded)",
+  "o": "b onset reaches 0.599 s (vowel 0.541 s) from acesinger_*_2086003177 (onset span 0.018 s, below the registered 0.03 s floor) but is pair-capped by the u-b 0.325 s cap inside P3/P4; v2 o cut reused",
+  "e": "d onset 0.541 s (v2 reuse) / 0.575 s; g onset 0.301 s used for P1 so (a,e) becomes duration-matched (onset span 0.027 s, flagged)",
+  "i": "d onset 0.710 s (v2 rank-1); trimmed down to the P2 target 0.5412 s so both P2 anchors meet the 0.40 s floor"
+ },
+ "claim_bound": "no verdict; corpus caps recorded honestly -- the 0.40 s floor is unreachable for pairs containing a/u/o under clean-boundary + onset-consistency",
+ "PASS": true
+}

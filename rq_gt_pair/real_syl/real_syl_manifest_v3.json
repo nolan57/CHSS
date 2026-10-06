@@ -1,0 +1,1289 @@
+{
+ "role": "Amendment-4 re-cut anchor + natural-control-X set for the Layer-6 ABX gate (10 pair-side anchors + 10 natural X tokens; v2 manifest and wavs untouched); governed by docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 4 (2026-10-06)",
+ "date": "2026-10-06T05:07:49Z",
+ "head": "7408a40",
+ "source_corpus": "data_pipeline/data02_out (acesinger; phone-level alignment ann + real 48 kHz mono wavs)",
+ "selection_rule": "per (pair, side) selection table registered in the script; stop onset, prev SP/AP/START, utt used at most once across the v3 set, within-pair onset consistency, pair target = min of the two sides' natural totals, longer side trimmed (12 ms fade) to the target",
+ "duration_floor_s": 0.4,
+ "vowel_span_target_s": 0.3,
+ "triple_match_rule": "dur_A, dur_B, dur_X within max(10%, 30 ms) of each other per trial (Amendment 4)",
+ "pair_targets_s": {
+  "P1": 0.301,
+  "P2": 0.5412,
+  "P3": 0.325,
+  "P4": 0.325,
+  "P5": 0.303
+ },
+ "pair_check": {
+  "P1": {
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.301,
+   "nat_x_a_dur_s": 0.303,
+   "nat_x_b_dur_s": 0.301,
+   "pair_tol_s": 0.0303,
+   "max_pair_spread_s": 0.002,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": false,
+   "onset": "b"
+  },
+  "P2": {
+   "dur_a_s": 0.5412,
+   "dur_b_s": 0.5412,
+   "nat_x_a_dur_s": 0.5412,
+   "nat_x_b_dur_s": 0.5412,
+   "pair_tol_s": 0.0541,
+   "max_pair_spread_s": 0.0,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": true,
+   "vowel_span_ge_0.30_both": true,
+   "onset_consistent": true,
+   "onset": "d"
+  },
+  "P3": {
+   "dur_a_s": 0.325,
+   "dur_b_s": 0.326,
+   "nat_x_a_dur_s": 0.325,
+   "nat_x_b_dur_s": 0.326,
+   "pair_tol_s": 0.0326,
+   "max_pair_spread_s": 0.001,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  },
+  "P4": {
+   "dur_a_s": 0.326,
+   "dur_b_s": 0.325,
+   "nat_x_a_dur_s": 0.326,
+   "nat_x_b_dur_s": 0.325,
+   "pair_tol_s": 0.0326,
+   "max_pair_spread_s": 0.001,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  },
+  "P5": {
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.325,
+   "nat_x_a_dur_s": 0.303,
+   "nat_x_b_dur_s": 0.325,
+   "pair_tol_s": 0.0325,
+   "max_pair_spread_s": 0.022,
+   "triple_match_feasible": true,
+   "floor_0.40_both_anchors": false,
+   "vowel_span_ge_0.30_both": false,
+   "onset_consistent": true,
+   "onset": "b"
+  }
+ },
+ "corpus_caps": {
+  "a": "cap 0.303 s total / 0.225 s vowel: ONE clip family (acesinger_*_2044001669, b onset) passes the clean-boundary census; NO >= 0.40 s cut exists -> Amendment-4 floor unreachable for P1 and P5 (flagged, longest available used)",
+  "u": "b onset capped 0.325 s (= the v2 rank-1 cut); g onset reaches 0.372 s / 0.303 s vowel but would pair g-onset u against the only-available b-onset o -> fixed b-onset DSS X becomes a trivial onset cue; REJECTED for measurement validity (recorded)",
+  "o": "b onset reaches 0.599 s (vowel 0.541 s) from acesinger_*_2086003177 (onset span 0.018 s, below the registered 0.03 s floor) but is pair-capped by the u-b 0.325 s cap inside P3/P4; v2 o cut reused",
+  "e": "d onset 0.541 s (v2 reuse) / 0.575 s; g onset 0.301 s used for P1 so (a,e) becomes duration-matched (onset span 0.027 s, flagged)",
+  "i": "d onset 0.710 s (v2 rank-1); trimmed down to the P2 target 0.5412 s so both P2 anchors meet the 0.40 s floor"
+ },
+ "known_gaps": [
+  "Amendment-4 0.40 s anchor floor is met ONLY by pair P2 (e,i at 0.5412 s); P1/P5 are a-capped at ~0.303 s and P3/P4 u-b-capped at 0.325 s -- corpus property (census above), flagged per pair",
+  "within-pair onset consistency enforced: a mixed-onset pair would make the fixed b-onset DSS X trivially attributable by onset",
+  "the u-g 0.372 s cut is REJECTED (onset cue), not silently dropped",
+  "onset spans below the registered 0.03 s floor are kept only where they unlock a materially longer cut (e-g 0.027 s, o-b 0.018 s available) and flagged per cut",
+  "trimmed cuts end mid-vowel with a 12 ms raised-cosine fade (flagged trimmed_mid_vowel_to_pair_target)",
+  "onset diversity within vowel remains 1 by corpus property (a/u/o admit b only, i/e admit d only; e-g is the one exception used for P1)"
+ ],
+ "n_anchors": 10,
+ "n_natural_x": 10,
+ "anchors": [
+  {
+   "role": "anchor",
+   "pair_id": "P1",
+   "side": "a",
+   "vowel": "a",
+   "onset": "b",
+   "cut_id": "real_ba",
+   "reused_from_v2_cut_id": "real_ba",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2044001669.json",
+   "singer_index": "11",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_in_cut_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "wav_sha16": "a7448cd1e3f46bd9",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 38.27,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "pair_target_dur_s": 0.301,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P1",
+   "side": "b",
+   "vowel": "e",
+   "onset": "g",
+   "cut_id": "real_syl_v3_ge_P1b",
+   "reused_from_v2_cut_id": null,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_1_2044001636.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_1_2044001636.json",
+   "singer_index": "1",
+   "lyric_context": "n eng b u n eng g ei w o y i sh ou SP g e d e sh i i SP j ian AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.309,
+    2.61
+   ],
+   "onset_span_src_s": [
+    2.329,
+    2.356
+   ],
+   "vowel_span_src_s": [
+    2.356,
+    2.59
+   ],
+   "vowel_dur_in_cut_s": 0.234,
+   "cut_dur_s": 0.301,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_v3_ge_P1b.wav",
+   "wav_sha16": "9e9536526a448624",
+   "f0_hz": 311.24,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 635.2,
+     "level_db": 54.28,
+     "bw_hz": 32.3,
+     "Q": 19.67
+    },
+    "F2": {
+     "f_hz": 936.7,
+     "level_db": 37.18,
+     "bw_hz": 43.1,
+     "Q": 21.75
+    },
+    "F3": {
+     "f_hz": 2831.6,
+     "level_db": 29.37,
+     "bw_hz": 43.1,
+     "Q": 65.75
+    }
+   },
+   "pair_target_dur_s": 0.301,
+   "flags": [
+    "onset_span_below_registered_floor_0.03"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P2",
+   "side": "a",
+   "vowel": "e",
+   "onset": "d",
+   "cut_id": "real_de",
+   "reused_from_v2_cut_id": "real_de",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003410.json",
+   "singer_index": "10",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_in_cut_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_de.wav",
+   "wav_sha16": "1deb5fbaa20aaeb1",
+   "f0_hz": 263.24,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 549.1,
+     "level_db": 55.25,
+     "bw_hz": 32.3,
+     "Q": 17.0
+    },
+    "F2": {
+     "f_hz": 1356.6,
+     "level_db": 47.77,
+     "bw_hz": 53.8,
+     "Q": 25.2
+    },
+    "F3": {
+     "f_hz": 2950.0,
+     "level_db": 32.25,
+     "bw_hz": 64.6,
+     "Q": 45.67
+    }
+   },
+   "pair_target_dur_s": 0.5412,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P2",
+   "side": "b",
+   "vowel": "i",
+   "onset": "d",
+   "cut_id": "real_syl_v3_di_P2b",
+   "reused_from_v2_cut_id": null,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_1_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_1_2092003436.json",
+   "singer_index": "1",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.7622
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.7622
+   ],
+   "vowel_dur_in_cut_s": 0.4672,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "trimmed": true,
+   "fade_out_ms": 12,
+   "wav": "rq_gt_pair/real_syl/real_syl_v3_di_P2b.wav",
+   "wav_sha16": "852855de0f637db2",
+   "f0_hz": 403.63,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 409.1,
+     "level_db": 58.06,
+     "bw_hz": 32.3,
+     "Q": 12.67
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 46.39,
+     "bw_hz": 32.3,
+     "Q": 25.0
+    },
+    "F3": {
+     "f_hz": 2056.4,
+     "level_db": 34.09,
+     "bw_hz": 86.1,
+     "Q": 23.88
+    }
+   },
+   "pair_target_dur_s": 0.5412,
+   "flags": [
+    "trimmed_mid_vowel_to_pair_target"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P3",
+   "side": "a",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu",
+   "reused_from_v2_cut_id": "real_bu",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003435.json",
+   "singer_index": "10",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 51.71,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 41.26,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 2347.1,
+     "level_db": 24.26,
+     "bw_hz": 32.3,
+     "Q": 72.67
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P3",
+   "side": "b",
+   "vowel": "o",
+   "onset": "b",
+   "cut_id": "real_bo",
+   "reused_from_v2_cut_id": "real_bo",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003409.json",
+   "singer_index": "10",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_in_cut_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "wav_sha16": "5a32d379f87a68a5",
+   "f0_hz": 205.34,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 635.2,
+     "level_db": 50.36,
+     "bw_hz": 32.3,
+     "Q": 19.67
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 52.89,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2928.5,
+     "level_db": 34.15,
+     "bw_hz": 21.5,
+     "Q": 136.0
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P4",
+   "side": "a",
+   "vowel": "o",
+   "onset": "b",
+   "cut_id": "real_bo",
+   "reused_from_v2_cut_id": "real_bo",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003409.json",
+   "singer_index": "10",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_in_cut_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+   "wav_sha16": "5a32d379f87a68a5",
+   "f0_hz": 205.34,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 635.2,
+     "level_db": 50.36,
+     "bw_hz": 32.3,
+     "Q": 19.67
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 52.89,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2928.5,
+     "level_db": 34.15,
+     "bw_hz": 21.5,
+     "Q": 136.0
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P4",
+   "side": "b",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu",
+   "reused_from_v2_cut_id": "real_bu",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003435.json",
+   "singer_index": "10",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 51.71,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 41.26,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 2347.1,
+     "level_db": 24.26,
+     "bw_hz": 32.3,
+     "Q": 72.67
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P5",
+   "side": "a",
+   "vowel": "a",
+   "onset": "b",
+   "cut_id": "real_ba",
+   "reused_from_v2_cut_id": "real_ba",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2044001669.json",
+   "singer_index": "12",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_in_cut_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+   "wav_sha16": "a7448cd1e3f46bd9",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 51.14,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 38.27,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "pair_target_dur_s": 0.303,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "anchor",
+   "pair_id": "P5",
+   "side": "b",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu",
+   "reused_from_v2_cut_id": "real_bu",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_10_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_10_2092003435.json",
+   "singer_index": "10",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+   "wav_sha16": "2a4299d6544d7a66",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 51.71,
+     "bw_hz": 32.3,
+     "Q": 8.33
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 41.26,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 2347.1,
+     "level_db": 24.26,
+     "bw_hz": 32.3,
+     "Q": 72.67
+    }
+   },
+   "pair_target_dur_s": 0.303,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  }
+ ],
+ "natural_x": [
+  {
+   "role": "natural_control_x",
+   "pair_id": "P1",
+   "side": "a",
+   "vowel": "a",
+   "onset": "b",
+   "cut_id": "real_ba_2",
+   "reused_from_v2_cut_id": "real_ba_2",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2044001669.json",
+   "singer_index": "11",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_in_cut_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_2.wav",
+   "wav_sha16": "a39bfccca514445d",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 850.6,
+     "level_db": 53.22,
+     "bw_hz": 32.3,
+     "Q": 26.33
+    },
+    "F2": {
+     "f_hz": 850.6,
+     "level_db": 53.22,
+     "bw_hz": 32.3,
+     "Q": 26.33
+    },
+    "F3": {
+     "f_hz": 2950.0,
+     "level_db": 40.41,
+     "bw_hz": 32.3,
+     "Q": 91.33
+    }
+   },
+   "pair_target_dur_s": 0.301,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P1",
+   "side": "b",
+   "vowel": "e",
+   "onset": "g",
+   "cut_id": "real_syl_v3_ge_P1bx",
+   "reused_from_v2_cut_id": null,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_2_2044001636.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_2_2044001636.json",
+   "singer_index": "2",
+   "lyric_context": "n eng b u n eng g ei w o y i sh ou SP g e d e sh i i SP j ian AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.309,
+    2.61
+   ],
+   "onset_span_src_s": [
+    2.329,
+    2.356
+   ],
+   "vowel_span_src_s": [
+    2.356,
+    2.59
+   ],
+   "vowel_dur_in_cut_s": 0.234,
+   "cut_dur_s": 0.301,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_v3_ge_P1bx.wav",
+   "wav_sha16": "d9670b896582d5a8",
+   "f0_hz": 311.24,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 624.5,
+     "level_db": 54.26,
+     "bw_hz": 32.3,
+     "Q": 19.33
+    },
+    "F2": {
+     "f_hz": 947.5,
+     "level_db": 49.49,
+     "bw_hz": 32.3,
+     "Q": 29.33
+    },
+    "F3": {
+     "f_hz": 2196.4,
+     "level_db": 33.86,
+     "bw_hz": 32.3,
+     "Q": 68.0
+    }
+   },
+   "pair_target_dur_s": 0.301,
+   "flags": [
+    "onset_span_below_registered_floor_0.03"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P2",
+   "side": "a",
+   "vowel": "e",
+   "onset": "d",
+   "cut_id": "real_de_2",
+   "reused_from_v2_cut_id": "real_de_2",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003410.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003410.json",
+   "singer_index": "11",
+   "lyric_context": "q ing ing ch un n en en l v SP d e",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    2.93,
+    3.4712
+   ],
+   "onset_span_src_s": [
+    2.95,
+    3.049
+   ],
+   "vowel_span_src_s": [
+    3.049,
+    3.471
+   ],
+   "vowel_dur_in_cut_s": 0.422,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_de_2.wav",
+   "wav_sha16": "6946fe55c6bc9caa",
+   "f0_hz": 259.47,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 53.38,
+     "bw_hz": 43.1,
+     "Q": 6.0
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 45.15,
+     "bw_hz": 53.8,
+     "Q": 19.4
+    },
+    "F3": {
+     "f_hz": 2357.9,
+     "level_db": 32.49,
+     "bw_hz": 53.8,
+     "Q": 43.8
+    }
+   },
+   "pair_target_dur_s": 0.5412,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P2",
+   "side": "b",
+   "vowel": "i",
+   "onset": "d",
+   "cut_id": "real_syl_v3_di_P2bx",
+   "reused_from_v2_cut_id": null,
+   "source_wav": "data_pipeline/data02_out/real/acesinger_2_2092003436.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_2_2092003436.json",
+   "singer_index": "2",
+   "lyric_context": "ch uang t ai sh ang ang SP d i l uo d e y v SP d i AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    3.221,
+    3.7622
+   ],
+   "onset_span_src_s": [
+    3.241,
+    3.295
+   ],
+   "vowel_span_src_s": [
+    3.295,
+    3.7622
+   ],
+   "vowel_dur_in_cut_s": 0.4672,
+   "cut_dur_s": 0.5412,
+   "sr": 48000,
+   "trimmed": true,
+   "fade_out_ms": 12,
+   "wav": "rq_gt_pair/real_syl/real_syl_v3_di_P2bx.wav",
+   "wav_sha16": "85939286c62e7841",
+   "f0_hz": 413.06,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 419.9,
+     "level_db": 52.48,
+     "bw_hz": 32.3,
+     "Q": 13.0
+    },
+    "F2": {
+     "f_hz": 829.0,
+     "level_db": 44.71,
+     "bw_hz": 32.3,
+     "Q": 25.67
+    },
+    "F3": {
+     "f_hz": 2896.2,
+     "level_db": 52.17,
+     "bw_hz": 43.1,
+     "Q": 67.25
+    }
+   },
+   "pair_target_dur_s": 0.5412,
+   "flags": [
+    "trimmed_mid_vowel_to_pair_target"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P3",
+   "side": "b",
+   "vowel": "o",
+   "onset": "b",
+   "cut_id": "real_bo_2",
+   "reused_from_v2_cut_id": "real_bo_2",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003409.json",
+   "singer_index": "11",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_in_cut_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_2.wav",
+   "wav_sha16": "cd9cc51dabf59028",
+   "f0_hz": 207.73,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 419.9,
+     "level_db": 53.43,
+     "bw_hz": 32.3,
+     "Q": 13.0
+    },
+    "F2": {
+     "f_hz": 1055.1,
+     "level_db": 46.4,
+     "bw_hz": 32.3,
+     "Q": 32.67
+    },
+    "F3": {
+     "f_hz": 2917.7,
+     "level_db": 29.82,
+     "bw_hz": 43.1,
+     "Q": 67.75
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P3",
+   "side": "a",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu_2",
+   "reused_from_v2_cut_id": "real_bu_2",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_11_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_11_2092003435.json",
+   "singer_index": "11",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_2.wav",
+   "wav_sha16": "c4e1c7c1edbe2dad",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 51.65,
+     "bw_hz": 32.3,
+     "Q": 8.0
+    },
+    "F2": {
+     "f_hz": 807.5,
+     "level_db": 36.65,
+     "bw_hz": 10.8,
+     "Q": 75.0
+    },
+    "F3": {
+     "f_hz": 2357.9,
+     "level_db": 32.0,
+     "bw_hz": 32.3,
+     "Q": 73.0
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P4",
+   "side": "a",
+   "vowel": "o",
+   "onset": "b",
+   "cut_id": "real_bo_3",
+   "reused_from_v2_cut_id": "real_bo_3",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003409.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003409.json",
+   "singer_index": "12",
+   "lyric_context": "b o l i SP p ing l i ch a m an x iao iao x iao SP AP s en l in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.326
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.069
+   ],
+   "vowel_span_src_s": [
+    0.069,
+    0.306
+   ],
+   "vowel_dur_in_cut_s": 0.237,
+   "cut_dur_s": 0.326,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bo_3.wav",
+   "wav_sha16": "e9a1e4cb726c33e7",
+   "f0_hz": 207.73,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 215.3,
+     "level_db": 53.78,
+     "bw_hz": 21.5,
+     "Q": 10.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 43.78,
+     "bw_hz": 21.5,
+     "Q": 39.0
+    },
+    "F3": {
+     "f_hz": 3133.1,
+     "level_db": 28.03,
+     "bw_hz": 43.1,
+     "Q": 72.75
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P4",
+   "side": "b",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu_3",
+   "reused_from_v2_cut_id": "real_bu_3",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2092003435.json",
+   "singer_index": "12",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_3.wav",
+   "wav_sha16": "8147a22b672935f3",
+   "f0_hz": 260.21,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 258.4,
+     "level_db": 51.04,
+     "bw_hz": 32.3,
+     "Q": 8.0
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 40.74,
+     "bw_hz": 21.5,
+     "Q": 48.5
+    },
+    "F3": {
+     "f_hz": 2863.9,
+     "level_db": 29.21,
+     "bw_hz": 32.3,
+     "Q": 88.67
+    }
+   },
+   "pair_target_dur_s": 0.325,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P5",
+   "side": "a",
+   "vowel": "a",
+   "onset": "b",
+   "cut_id": "real_ba_3",
+   "reused_from_v2_cut_id": "real_ba_3",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_12_2044001669.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_12_2044001669.json",
+   "singer_index": "12",
+   "lyric_context": "j in j in d e SP b a n a y ong b ao ao b ian ch eng y ong y van AP",
+   "prev_phone": "SP",
+   "cut_times_src_s": [
+    0.714,
+    1.017
+   ],
+   "onset_span_src_s": [
+    0.734,
+    0.772
+   ],
+   "vowel_span_src_s": [
+    0.772,
+    0.997
+   ],
+   "vowel_dur_in_cut_s": 0.225,
+   "cut_dur_s": 0.303,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_ba_3.wav",
+   "wav_sha16": "83b27dde0005045f",
+   "f0_hz": 415.46,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 839.8,
+     "level_db": 52.42,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F2": {
+     "f_hz": 839.8,
+     "level_db": 52.42,
+     "bw_hz": 32.3,
+     "Q": 26.0
+    },
+    "F3": {
+     "f_hz": 3326.9,
+     "level_db": 39.36,
+     "bw_hz": 43.1,
+     "Q": 77.25
+    }
+   },
+   "pair_target_dur_s": 0.303,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  },
+  {
+   "role": "natural_control_x",
+   "pair_id": "P5",
+   "side": "b",
+   "vowel": "u",
+   "onset": "b",
+   "cut_id": "real_bu_4",
+   "reused_from_v2_cut_id": "real_bu_4",
+   "source_wav": "data_pipeline/data02_out/real/acesinger_13_2092003435.wav",
+   "source_ann": "data_pipeline/data02_out/ann/acesinger_13_2092003435.json",
+   "singer_index": "13",
+   "lyric_context": "b u SP t ing AP sh ui z ai d an x in in SP AP",
+   "prev_phone": "START",
+   "cut_times_src_s": [
+    0.0,
+    0.325
+   ],
+   "onset_span_src_s": [
+    0.0,
+    0.084
+   ],
+   "vowel_span_src_s": [
+    0.084,
+    0.305
+   ],
+   "vowel_dur_in_cut_s": 0.221,
+   "cut_dur_s": 0.325,
+   "sr": 48000,
+   "trimmed": false,
+   "fade_out_ms": 0.0,
+   "wav": "rq_gt_pair/real_syl/real_syl_bu_4.wav",
+   "wav_sha16": "ec48ceafa6637f0c",
+   "f0_hz": 261.72,
+   "f0_method": "librosa.pyin median (vowel span within cut)",
+   "formants": {
+    "F1": {
+     "f_hz": 269.2,
+     "level_db": 53.15,
+     "bw_hz": 21.5,
+     "Q": 12.5
+    },
+    "F2": {
+     "f_hz": 1044.4,
+     "level_db": 39.09,
+     "bw_hz": 32.3,
+     "Q": 32.33
+    },
+    "F3": {
+     "f_hz": 3122.3,
+     "level_db": 8.71,
+     "bw_hz": 32.3,
+     "Q": 96.67
+    }
+   },
+   "pair_target_dur_s": 0.303,
+   "flags": [
+    "reused_from_manifest_v2"
+   ]
+  }
+ ],
+ "instrument": {
+  "f0": "librosa.pyin",
+  "formants": "RQD envelope-maxima picker (same family as the committed rq_rqd_v0 real/render comparison that produced the 44% e-o F2 baseline)"
+ }
+}

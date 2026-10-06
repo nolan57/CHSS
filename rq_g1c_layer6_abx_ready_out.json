@@ -1,8 +1,34 @@
 {
- "gate": "LAYER-6 ABX anchored identification package readiness (Amendment 3; DR docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06); NOT scored here)",
+ "gate": "LAYER-6 ABX anchored identification package readiness (Amendment 4; DR docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 4 (2026-10-06); NOT scored here)",
  "status": "READY_FOR_HUMAN_LISTENING",
- "date": "2026-10-06T03:23:26Z",
- "head": "856c2d7",
+ "date": "2026-10-06T05:25:12Z",
+ "head": "7408a40",
+ "amendment_4": {
+  "defect": "anchor-pair durations uncontrolled; pilot confusion hotspots P4/P5 sit on short-anchor pairs; /u/ divergence finding SUSPENDED pending re-measurement under duration-controlled anchors",
+  "fix": [
+   "anchor re-cut via analyze_real_syl_recut_v3.py -> real_syl_manifest_v3.json (pair-side anchors, provenance, pyin F0, sha16; v2 manifest untouched)",
+   "TRIPLE duration matching: dur_A, dur_B, dur_X within max(10%, 30 ms) of each other per trial (X re-matched via the Amendment-2 vow_ms rule)",
+   "anchor play order randomized/counterbalanced AB vs BA per trial, recorded in keys; answer options positional",
+   "fresh seed"
+  ],
+  "corpus_caps": {
+   "a": "cap 0.303 s total / 0.225 s vowel: ONE clip family (acesinger_*_2044001669, b onset) passes the clean-boundary census; NO >= 0.40 s cut exists -> Amendment-4 floor unreachable for P1 and P5 (flagged, longest available used)",
+   "u": "b onset capped 0.325 s (= the v2 rank-1 cut); g onset reaches 0.372 s / 0.303 s vowel but would pair g-onset u against the only-available b-onset o -> fixed b-onset DSS X becomes a trivial onset cue; REJECTED for measurement validity (recorded)",
+   "o": "b onset reaches 0.599 s (vowel 0.541 s) from acesinger_*_2086003177 (onset span 0.018 s, below the registered 0.03 s floor) but is pair-capped by the u-b 0.325 s cap inside P3/P4; v2 o cut reused",
+   "e": "d onset 0.541 s (v2 reuse) / 0.575 s; g onset 0.301 s used for P1 so (a,e) becomes duration-matched (onset span 0.027 s, flagged)",
+   "i": "d onset 0.710 s (v2 rank-1); trimmed down to the P2 target 0.5412 s so both P2 anchors meet the 0.40 s floor"
+  },
+  "known_gaps": [
+   "Amendment-4 0.40 s anchor floor is met ONLY by pair P2 (e,i at 0.5412 s); P1/P5 are a-capped at ~0.303 s and P3/P4 u-b-capped at 0.325 s -- corpus property (census above), flagged per pair",
+   "within-pair onset consistency enforced: a mixed-onset pair would make the fixed b-onset DSS X trivially attributable by onset",
+   "the u-g 0.372 s cut is REJECTED (onset cue), not silently dropped",
+   "onset spans below the registered 0.03 s floor are kept only where they unlock a materially longer cut (e-g 0.027 s, o-b 0.018 s available) and flagged per cut",
+   "trimmed cuts end mid-vowel with a 12 ms raised-cosine fade (flagged trimmed_mid_vowel_to_pair_target)",
+   "onset diversity within vowel remains 1 by corpus property (a/u/o admit b only, i/e admit d only; e-g is the one exception used for P1)"
+  ],
+  "floor_status": "0.40 s anchor floor met by pair P2 only (e,i); P1/P5 a-capped ~0.303 s, P3/P4 u-b-capped 0.325 s -- corpus property, flagged, longest available used",
+  "scope": "pilot c09096d / sessions answers_2 (invalid) / answers_3 (valid pilot, NO-GO under short anchors) all archived in git; acceptance rules, delta, floors, verdict strings unchanged"
+ },
  "amendment_3_ruling": {
   "change": "Layer-6 primary measurement object: cross-source same/different (AX) -> ABX anchored identification (joint pronunciation unit identity identification)",
   "registered_conclusions": [
@@ -14,7 +40,7 @@
   "theoretical_100_rule": "P(identify target | canonical joint unit) = 1 is the theoretical identity target; GO is NOT 'DSS scores 100%' but non-inferiority to the natural control + clear outperformance of the degraded condition + no systematic identity confusion"
  },
  "pre_registration": {
-  "governing_dr": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 3 (2026-10-06)",
+  "governing_dr": "docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md Amendment 4 (2026-10-06)",
   "frozen_before_any_listening": true,
   "items": [
    "anchor pair set",
@@ -27,7 +53,7 @@
   ]
  },
  "n_trials": 56,
- "n_unique_stims": 51,
+ "n_unique_stims": 52,
  "groups": {
   "dss_abx_natf0": 10,
   "dss_abx_385": 10,
@@ -42,41 +68,94 @@
    "a_vowel": "a",
    "b_vowel": "e",
    "a_cut": "real_ba",
-   "b_cut": "real_de"
+   "b_cut": "real_syl_v3_ge_P1b",
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.301,
+   "floor_0.40_both": false,
+   "triple_match_feasible": true
   },
   {
    "pair_id": "P2",
    "a_vowel": "e",
    "b_vowel": "i",
    "a_cut": "real_de",
-   "b_cut": "real_di"
+   "b_cut": "real_syl_v3_di_P2b",
+   "dur_a_s": 0.5412,
+   "dur_b_s": 0.5412,
+   "floor_0.40_both": true,
+   "triple_match_feasible": true
   },
   {
    "pair_id": "P3",
    "a_vowel": "u",
    "b_vowel": "o",
    "a_cut": "real_bu",
-   "b_cut": "real_bo"
+   "b_cut": "real_bo",
+   "dur_a_s": 0.325,
+   "dur_b_s": 0.326,
+   "floor_0.40_both": false,
+   "triple_match_feasible": true
   },
   {
    "pair_id": "P4",
    "a_vowel": "o",
    "b_vowel": "u",
    "a_cut": "real_bo",
-   "b_cut": "real_bu"
+   "b_cut": "real_bu",
+   "dur_a_s": 0.326,
+   "dur_b_s": 0.325,
+   "floor_0.40_both": false,
+   "triple_match_feasible": true
   },
   {
    "pair_id": "P5",
    "a_vowel": "a",
    "b_vowel": "u",
    "a_cut": "real_ba",
-   "b_cut": "real_bu"
+   "b_cut": "real_bu",
+   "dur_a_s": 0.303,
+   "dur_b_s": 0.325,
+   "floor_0.40_both": false,
+   "triple_match_feasible": true
   }
  ],
+ "anchor_play_order_balance": {
+  "per_group": {
+   "catch": {
+    "AB": 3,
+    "BA": 3
+   },
+   "degraded_abx": {
+    "AB": 5,
+    "BA": 5
+   },
+   "dss_abx_120": {
+    "AB": 5,
+    "BA": 5
+   },
+   "dss_abx_385": {
+    "AB": 5,
+    "BA": 5
+   },
+   "dss_abx_natf0": {
+    "AB": 5,
+    "BA": 5
+   },
+   "nat_abx": {
+    "AB": 5,
+    "BA": 5
+   }
+  },
+  "total": {
+   "AB": 28,
+   "BA": 28
+  },
+  "rule": "counterbalanced per group; keys map position -> vowel per trial (pos1_vowel/pos2_vowel/answer_key)"
+ },
  "side_balance_proof": {
   "measured_cells_a": 25,
   "measured_cells_b": 25,
-  "per_cell": {
+  "per_cell_identity_side": {
    "catch": {
     "a": 4,
     "b": 2
@@ -101,13 +180,39 @@
     "a": 5,
     "b": 5
    }
+  },
+  "per_cell_positional_answer_key": {
+   "catch": {
+    "pos1": 3,
+    "pos2": 3
+   },
+   "degraded_abx": {
+    "pos1": 4,
+    "pos2": 6
+   },
+   "dss_abx_120": {
+    "pos1": 4,
+    "pos2": 6
+   },
+   "dss_abx_385": {
+    "pos1": 6,
+    "pos2": 4
+   },
+   "dss_abx_natf0": {
+    "pos1": 4,
+    "pos2": 6
+   },
+   "nat_abx": {
+    "pos1": 8,
+    "pos2": 2
+   }
   }
  },
  "sheet": "rq_gt_pair/layer6_abx/g1c_layer6_abx.html",
  "keys": "rq_gt_pair/layer6_abx_keys/g1c_layer6_abx_keys.json",
  "keys_separated_from_sheet": true,
  "export_filename": "g1c_layer6_abx_answers.json",
- "seed": 20261016,
+ "seed": 20261021,
  "seed_rule": "fresh seed per listener session (--seed); the shipped package carries the default seed",
  "listener_rule": "listener-id REQUIRED at export; listener 001 (principal) may run first, tagged PILOT_SINGLE_LISTENER, directional; formal verdict requires N >= 5 or a registered reduction decision; no answer-sheet reuse",
  "split_session": {
@@ -121,7 +226,7 @@
  "construction": {
   "dss_canonical": "word-example render path (FROZEN; PCF-1 carrier post Amendment 1) at natF0-matched (A-anchor pyin F0) / 385 / 120; Amendment-2 duration matching to the A anchor",
   "dss_degraded": "50% a19 interpolation toward the pre-registered foil of the SOURCE vowel; scored against the source vowel; pitch = A-anchor pyin F0",
-  "natural_control": "manifest-v2 cuts rank 2-4 (distinct tokens from the rank-1 anchors), natf0 unshifted / 385 / 120 via the batch-1/2 pitch shift",
+  "natural_control": "manifest-v3 natural_x tokens (distinct utts from the anchors, duration-trimmed to the pair target), natf0 unshifted / 385 / 120 via the batch-1/2 pitch shift",
   "catches": "X = literally the A or B anchor token"
  },
  "degraded_construction_evidence": {
@@ -234,7 +339,7 @@
  "degraded_between_check": "5/5 foil directions with degraded solver F1 AND F2 between the canonical/foil endpoints (+/-10% of endpoint span)",
  "verification": {
   "audio_files_exist_and_serve": true,
-  "n_wavs_on_disk": 51,
+  "n_wavs_on_disk": 52,
   "f0_residual_rule": "|pyin_post/target - 1| <= 0.08 for ALL DSS-origin renders + shifted natural controls",
   "f0_ok_fraction": "36/36",
   "f0_ratio_min": 1.0,
@@ -290,6 +395,55 @@
    }
   },
   "duration_matching_all_ok": true,
+  "triple_duration_matching_amendment4": {
+   "per_group": {
+    "catch": {
+     "n": 6,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.3,
+     "n_ok": 6,
+     "all_ok": true
+    },
+    "degraded_abx": {
+     "n": 10,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.5,
+     "n_ok": 10,
+     "all_ok": true
+    },
+    "dss_abx_120": {
+     "n": 10,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.5,
+     "n_ok": 10,
+     "all_ok": true
+    },
+    "dss_abx_385": {
+     "n": 10,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.5,
+     "n_ok": 10,
+     "all_ok": true
+    },
+    "dss_abx_natf0": {
+     "n": 10,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.5,
+     "n_ok": 10,
+     "all_ok": true
+    },
+    "nat_abx": {
+     "n": 10,
+     "max_spread_ms": 22.0,
+     "tol_ms_min": 30.3,
+     "n_ok": 10,
+     "all_ok": true
+    }
+   },
+   "all_ok": true,
+   "rule": "dur_A, dur_B, dur_X within max(10% of the pair span, 30 ms) of EACH OTHER per trial (Amendment 4); DSS X re-matched via the Amendment-2 vow_ms rule",
+   "per_trial_record_in_keys": "trials[i].triple_duration"
+  },
   "leak_check_ids_filenames": "0 leaks",
   "leak_check_whole_sheet": "0 leaks"
  },

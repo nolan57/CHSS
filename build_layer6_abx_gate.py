@@ -1,51 +1,41 @@
 # -*- coding: utf-8 -*-
 """build_layer6_abx_gate: LAYER-6 ABX ANCHORED IDENTIFICATION package.
 
-Amendment 3 (2026-10-06) of
-docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md:
-the Layer-6 primary measurement object formally changes from
-"cross-source same/different (AX)" to "ABX anchored identification" --
-joint pronunciation unit identity identification.
+Amendment 4 (2026-10-06) of
+docs/design/DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md
+(principal listener defect: "部分 B 音频过于短促"):
+  1. anchor duration floor >= 0.40 s via the analyze_real_syl_recut_v3.py
+     re-cut (manifest v3) -- corpus caps recorded honestly there (only P2
+     e,i reaches the floor; a/u/o are clean-boundary-capped, flagged);
+  2. TRIPLE duration matching per trial: dur_A, dur_B, dur_X within
+     max(10%, 30 ms) of EACH OTHER (Amendment-2 vow_ms rule for X renders,
+     nat X tokens re-cut/trimmed to the pair target);
+  3. anchor play order randomized/counterbalanced A-B vs B-A per trial
+     (recorded in keys; answer options POSITIONAL: "第一个参考" /
+     "第二个参考"; keys record which position held which vowel);
+  4. fresh seed; X renders re-matched to the new anchor durations.
+Pilot packages (c09096d and head 7408a40 session) are archived in git;
+the /u/ perceptual-divergence finding is SUSPENDED pending re-measurement
+under duration-controlled anchors.  Acceptance rules, delta, floors and
+verdict strings are UNCHANGED (Amendment 3 items 1-7 carry over).
 
-Registered conclusions encoded (head 856c2d7):
-  * Amendment 2 VALIDATED (duration mismatch was a real term; DSS
-    canonical same-acceptance natF0 1.0 / 385 0.9 / 120 1.0,
-    non-inferior all three cells).
-  * AX assay INVALID/INSENSITIVE as primary criterion (timbre
-    saturation: 49/50 DSS-origin trials answered 'same'; degraded 0/10
-    AND foil 0/10 rejection).
-  * Identification vs same-different DISSOCIATE for synthetic stimuli
-    (字辨 renders-only 5-AFC identified the same vowels 5/5 @120).
-  * NO renderer changes (misattribution guard); renderer FROZEN --
-    renders use the adopted certified geometry via the PCF-1 carrier.
-
-New primary task (FROZEN): "Given two natural reference joint
-pronunciation units A and B, and one DSS executable joint pronunciation
-unit X, the listener judges whether X belongs to A or B."  The listener
-chooses between two linguistic-identity anchors heard in-trial; immune
-to the timbre-same bias.  Theoretical-100% clause carries over: P(
-identify target | canonical joint unit) = 1 is theoretical; GO is NOT
-"DSS scores 100%" but non-inferiority to the natural control under the
-pre-registered criteria + clear outperformance of the known-degraded
-condition + no systematic identity confusion.
-
-FROZEN pre-registration (DR Amendment 3, items 1-7):
-  Anchor pairs: (a,e) (e,i) (u,o) (o,u) + easy control (a,u); anchors
-  = manifest-v2 rank-1 cuts (exact cut recorded in the keys).
+FROZEN pre-registration (DR Amendment 3 items 1-7 + Amendment 4):
+  Anchor pairs: (a,e) (e,i) (u,o) (o,u) + easy control (a,u); anchors =
+  manifest-v3 pair-side cuts (exact cut recorded in the keys).
   Trials 56 (split at 28):
     dss_abx_natf0 / dss_abx_385 / dss_abx_120  x10 each (L6-A; per pair
         per pitch one X = each of the pair's two identities; side-
         balanced 15/15)
-    nat_abx                                    x10 (L6-B; distinct
-        tokens from anchors where available; pitch 4/3/3 across
-        natF0/385/120; side-balanced 5/5)
+    nat_abx                                    x10 (L6-B; distinct tokens
+        from anchors; pitch 4/3/3 across natF0/385/120; side-balanced 5/5)
     degraded_abx                               x10 (L6-C; 50% a19
         interpolation toward the pre-registered foil of the SOURCE
         vowel; scored against its source vowel; pitch = A-anchor pyin
         F0; duration-matched to A)
     catch                                      x6  (X = literally the A
         or B anchor token)
-  Scoring: correct = chose the anchor matching X's true source vowel.
+  Scoring: correct = chose the anchor position holding the vowel matching
+  X's true source vowel (positional answer + keys pos->vowel map).
   Statistics: Wilson 95% CI per cell; primary = DSS canonical per pitch
   vs natural control at matched pitch; pass = (DSS-Nat) >= -0.15 AND
   DSS >= 0.70; sensitivity (canonical pooled - degraded pooled) >= 0.20
@@ -55,13 +45,12 @@ FROZEN pre-registration (DR Amendment 3, items 1-7):
   NO_VERDICT_EXECUTION_INVALID.  The 0.8 number appears in NO
   acceptance rule.
 
-Audit conventions: fresh seed (--seed, default 20261006-A3 base
-20261016), shuffled order, neutral ids lab_NN / stim_XX.wav, export
-name g1c_layer6_abx_answers.json, whole-sheet leak check 0, keys
-SEPARATED in rq_gt_pair/layer6_abx_keys/, SS12 listener+ts rule,
-split-session markers (Part 1/Part 2 at trial 28).  Duration matching
-(Amendment 2 rule carried over): every DSS-origin X matches the
-A-anchor's duration within max(10%, 30 ms) via vow_ms extension.
+Audit conventions: fresh seed (--seed, default Amendment-4 base), shuffled
+order, neutral ids lab_NN / stim_XX.wav, export name
+g1c_layer6_abx_answers.json, whole-sheet leak check 0, keys SEPARATED in
+rq_gt_pair/layer6_abx_keys/, SS12 listener+ts rule, split-session markers
+(Part 1/Part 2 at trial 28).  Duration matching: Amendment-4 TRIPLE rule
+above (supersedes the A-only rule).
 
 Writes:
   rq_gt_pair/layer6_abx/g1c_layer6_abx.html   (sheet; no keys)
@@ -69,8 +58,8 @@ Writes:
   rq_gt_pair/layer6_abx_keys/g1c_layer6_abx_keys.json
   rq_g1c_layer6_abx_ready_out.json            (READY_FOR_HUMAN_LISTENING)
 
-Prior packages are NOT touched.  Run: python -X utf8
-build_layer6_abx_gate.py [--seed N]
+Prior packages are NOT touched (the executed pilot remains archived in git
+at 7408a40).  Run: python -X utf8 build_layer6_abx_gate.py [--seed N]
 """
 from __future__ import annotations
 
@@ -96,7 +85,7 @@ from build_real_syl_expand_package import (  # noqa: E402
 GT = os.path.join(BASE, "rq_gt_pair")
 PKG = os.path.join(GT, "layer6_abx")
 KEYS_DIR = os.path.join(GT, "layer6_abx_keys")
-MANIFEST = os.path.join(GT, "real_syl", "real_syl_manifest_v2.json")
+MANIFEST = os.path.join(GT, "real_syl", "real_syl_manifest_v3.json")
 OUT = os.path.join(BASE, "rq_g1c_layer6_abx_ready_out.json")
 PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
 REG_PATH = os.path.join(BASE, "dA9_registry.json")
@@ -107,9 +96,9 @@ F0_RATIO_TOL = 0.08
 
 GOVERNING_DR = ("docs/design/"
                 "DSS_Layer6_AX_Joint_Unit_Perception_Gate_DR_2026-10-05.md"
-                " Amendment 3 (2026-10-06)")
-HEAD = "856c2d7"
-SEED_DEFAULT = 20261016          # fresh seed per listener session (--seed)
+                " Amendment 4 (2026-10-06)")
+HEAD = "7408a40"
+SEED_DEFAULT = 20261021          # fresh Amendment-4 seed (--seed)
 
 # ---- Amendment 2 duration-matching rule (carried over) ----
 DUR_TOL_REL = 0.10
@@ -130,16 +119,8 @@ ANCHOR_PAIRS = [
 ]
 PITCH_CONDITIONS = ["natf0", "385", "120"]
 REGISTERS = {385.0: "385", 120.0: "120"}
-# natural-control X tokens: rank per (pair, vowel) -- distinct from the
-# rank-1 anchors and from each other where available
-NAT_X_RANK = {
-    ("P1", "a"): 2, ("P1", "e"): 2,
-    ("P2", "e"): 3, ("P2", "i"): 2,
-    ("P3", "u"): 2, ("P3", "o"): 2,
-    ("P4", "o"): 3, ("P4", "u"): 3,
-    ("P5", "a"): 3, ("P5", "u"): 4,
-}
-# natural-control pitch assignment: 4 natF0 / 3 x 385 / 3 x 120
+# natural-control pitch assignment: 4 natF0 / 3 x 385 / 3 x 120 (keyed by
+# (pair, vowel); the X token itself comes from manifest v3 natural_x)
 NAT_X_PITCH = {
     ("P1", "a"): "natf0", ("P1", "e"): "385",
     ("P2", "e"): "120", ("P2", "i"): "natf0",
@@ -330,17 +311,17 @@ def main() -> int:
                            "a44_deg = clip(B44 @ a19_deg, 5e-6, 2e-3)",
         }
 
-    # ---- natural cuts (manifest v2; anchors = rank-1) ----
+    # ---- natural cuts (Amendment-4 manifest v3; pair-side anchors) ----
     man = json.load(open(MANIFEST, encoding="utf-8"))
-    cuts = [c for c in man["cuts"] if "error" not in c]
-    assert len(cuts) == 20
-    by_vr = {(c["vowel"], c["rank_within_vowel"]): c for c in cuts}
-    anchor_cuts = {}
-    for pid, va, vb in ANCHOR_PAIRS:
-        anchor_cuts[(pid, "a")] = by_vr[(va, 1)]
-        anchor_cuts[(pid, "b")] = by_vr[(vb, 1)]
-    for (pid, v), rk in NAT_X_RANK.items():
-        assert (v, rk) in by_vr, (v, rk)
+    anchors_m = {(e["pair_id"], e["side"]): e for e in man["anchors"]}
+    natx_m = {(e["pair_id"], e["side"]): e for e in man["natural_x"]}
+    pair_targets = man["pair_targets_s"]
+    pair_check_m = man["pair_check"]
+    assert len(anchors_m) == 10 and len(natx_m) == 10, (len(anchors_m),
+                                                        len(natx_m))
+    triple_tol_rule = ("dur_A, dur_B, dur_X within max(10% of the pair "
+                       "span, 30 ms) of EACH OTHER per trial (Amendment 4); "
+                       "DSS X re-matched via the Amendment-2 vow_ms rule")
 
     stims = {}
     counter = 0
@@ -368,31 +349,43 @@ def main() -> int:
                           and abs(ratio - 1.0) <= F0_RATIO_TOL),
         })
 
-    # (a) 5 anchor stims: rank-1 natural cuts, resampled, RMS 0.10,
-    #     NO shift (each vowel's rank-1 anchors all pairs using it)
+    # (a) anchor stims: manifest-v3 pair-side cuts (unique cut emitted once
+    #     when shared across pairs, e.g. real_bu for P3a/P4b/P5b), RMS 0.10,
+    #     NO shift
     anchor_stim_of = {}
-    for v in VOWELS:
-        c = by_vr[(v, 1)]
-        y, sr = read_wav(os.path.join(BASE, c["wav"]))
+    anchor_key_by_cut = {}
+    for (pid, side), e in sorted(anchors_m.items()):
+        if e["cut_id"] in anchor_key_by_cut:
+            anchor_stim_of[(pid, side)] = anchor_key_by_cut[e["cut_id"]]
+            continue
+        y, sr = read_wav(os.path.join(BASE, e["wav"]))
         yn = match_rms(resample_linear(y, sr, SR), RMS_TARGET)
-        k = ("anchor", v)
+        k = ("anchor", e["vowel"], e["cut_id"])
         emit(k, yn)
         stims[k].update({
-            "kind": "natural_anchor", "vowel": v, "cut_id": c["cut_id"],
-            "rank": 1, "sha16": c["wav_sha16"],
-            "f0_manifest_hz": float(c["f0_hz"]),
+            "kind": "natural_anchor", "vowel": e["vowel"],
+            "cut_id": e["cut_id"],
+            "reused_from_v2_cut_id": e["reused_from_v2_cut_id"],
+            "pair_sides": [f"{p}:{s}" for (p, s), ee
+                           in sorted(anchors_m.items())
+                           if ee["cut_id"] == e["cut_id"]],
+            "sha16": e["wav_sha16"],
+            "f0_manifest_hz": float(e["f0_hz"]),
+            "flags": e["flags"],
         })
-        f0 = est_f0_pyin(vowel_span_of(c, yn), SR) or float(c["f0_hz"])
+        f0 = est_f0_pyin(vowel_span_of(e, yn), SR) or float(e["f0_hz"])
         stims[k]["f0_pyin_hz"] = round(f0, 2)
-        anchor_stim_of[v] = k
+        anchor_key_by_cut[e["cut_id"]] = k
+        anchor_stim_of[(pid, side)] = k
 
-    # (b) 10 natural-control X stims: distinct tokens (rank 2-4),
-    #     pitch per NAT_X_PITCH (natf0 = no shift; 385/120 = batch-1/2
-    #     pitch shift, duration preserved)
-    for (pid, v), rk in sorted(NAT_X_RANK.items()):
-        c = by_vr[(v, rk)]
+    # (b) 10 natural-control X stims: manifest-v3 natural_x tokens
+    #     (duration-trimmed to the pair target), pitch per NAT_X_PITCH
+    #     (natf0 = no shift; 385/120 = batch-1/2 pitch shift, duration
+    #     preserved)
+    for (pid, side), e in sorted(natx_m.items()):
+        v = e["vowel"]
         cond = NAT_X_PITCH[(pid, v)]
-        y, sr = read_wav(os.path.join(BASE, c["wav"]))
+        y, sr = read_wav(os.path.join(BASE, e["wav"]))
         y44 = resample_linear(y, sr, SR)
         if cond == "natf0":
             yr = match_rms(y44, RMS_TARGET)
@@ -401,15 +394,17 @@ def main() -> int:
             stims[k].update({
                 "kind": "natural_control", "pitch_cond": cond,
                 "register": None, "vowel": v, "pair": pid,
-                "cut_id": c["cut_id"], "rank": rk,
-                "sha16": c["wav_sha16"],
+                "cut_id": e["cut_id"],
+                "reused_from_v2_cut_id": e["reused_from_v2_cut_id"],
+                "sha16": e["wav_sha16"],
                 "f0_src_pyin_hz": round(
-                    est_f0_pyin(vowel_span_of(c, y44), SR)
-                    or float(c["f0_hz"]), 2),
+                    est_f0_pyin(vowel_span_of(e, y44), SR)
+                    or float(e["f0_hz"]), 2),
+                "flags": e["flags"],
             })
         else:
-            f0_src = est_f0_pyin(vowel_span_of(c, y44), SR) \
-                or float(c["f0_hz"])
+            f0_src = est_f0_pyin(vowel_span_of(e, y44), SR) \
+                or float(e["f0_hz"])
             target = 385.0 if cond == "385" else 120.0
             yr, n_steps = pitch_shift_to(y44, SR, f0_src, target)
             yr = match_rms(yr, RMS_TARGET)
@@ -418,26 +413,32 @@ def main() -> int:
             stims[k].update({
                 "kind": "natural_control", "pitch_cond": cond,
                 "register": target, "vowel": v, "pair": pid,
-                "cut_id": c["cut_id"], "rank": rk,
-                "sha16": c["wav_sha16"],
+                "cut_id": e["cut_id"],
+                "reused_from_v2_cut_id": e["reused_from_v2_cut_id"],
+                "sha16": e["wav_sha16"],
                 "f0_src_pyin_hz": round(f0_src, 2),
                 "shift_n_semitones": n_steps,
+                "flags": e["flags"],
             })
             pyin_checked(k, yr, target)
 
     # (c) DSS canonical renders (FROZEN path, PCF-1 carrier post
     #     Amendment 1): unique (vowel, pitch condition, duration ref =
-    #     the A-anchor cut of the pair).  natf0 = the A-anchor's pyin F0.
+    #     the pair's A-anchor).  natf0 = the A-anchor's pyin F0.  Total
+    #     duration matched to the A anchor (Amendment-2 vow_ms rule); the
+    #     B anchor is duration-matched to A by manifest-v3 construction,
+    #     so the Amendment-4 TRIPLE rule holds.
     dss_render = {}
     for pid, va, vb in ANCHOR_PAIRS:
-        aref = anchor_cuts[(pid, "a")]
-        a_dur = stims[("anchor", va)]["dur_s"]
+        aref = anchors_m[(pid, "a")]
+        a_stim = stims[anchor_stim_of[(pid, "a")]]
+        a_dur = a_stim["dur_s"]
         for v in (va, vb):
             for cond in PITCH_CONDITIONS:
                 rk = (v, cond, aref["cut_id"])
                 if rk in dss_render:
                     continue
-                f0 = (stims[("anchor", va)]["f0_pyin_hz"]
+                f0 = (a_stim["f0_pyin_hz"]
                       if cond == "natf0"
                       else (385.0 if cond == "385" else 120.0))
                 y, buf, dm = render_cv_dur_matched(a44_cer[v], f0, spec_b,
@@ -464,13 +465,13 @@ def main() -> int:
     #     duration-matched to the A anchor.
     deg_render = {}
     for pid, va, vb in ANCHOR_PAIRS:
-        aref = anchor_cuts[(pid, "a")]
-        a_dur = stims[("anchor", va)]["dur_s"]
+        aref = anchors_m[(pid, "a")]
+        a_dur = stims[anchor_stim_of[(pid, "a")]]["dur_s"]
         for v in (va, vb):
             rk = (v, aref["cut_id"])
             if rk in deg_render:
                 continue
-            f0 = stims[("anchor", va)]["f0_pyin_hz"]
+            f0 = stims[anchor_stim_of[(pid, "a")]]["f0_pyin_hz"]
             y, buf, dm = render_cv_dur_matched(a44_deg[v], f0, spec_b,
                                                a_dur)
             k = ("deg", v, aref["cut_id"])
@@ -490,7 +491,8 @@ def main() -> int:
             pyin_checked(k, y, f0)
             deg_render[rk] = k
 
-    n_expected = 5 + 10 + len(dss_render) + len(deg_render)
+    n_expected = (len(anchor_key_by_cut) + 10 + len(dss_render)
+                  + len(deg_render))
     assert len(stims) == n_expected, (len(stims), n_expected)
 
     def prov(s):
@@ -509,8 +511,9 @@ def main() -> int:
 
     def add(group, pair_id, x_source, true_vowel, x_side, pitch_cond,
             a_v, b_v, x_key):
-        sa, sb, sx = (stims[("anchor", a_v)], stims[("anchor", b_v)],
-                      stims[x_key])
+        sa = stims[anchor_stim_of[(pair_id, "a")]]
+        sb = stims[anchor_stim_of[(pair_id, "b")]]
+        sx = stims[x_key]
         trials.append({
             "type": "layer6_abx_identification",
             "options": OPTIONS,
@@ -522,7 +525,8 @@ def main() -> int:
             "pitch_cond": pitch_cond,
             "audio_a": sa["wav"], "audio_b": sb["wav"],
             "audio_x": sx["wav"],
-            "answer_key": x_side,
+            "answer_key": x_side,   # identity side; positional key added
+                                    # after play-order assignment
             "provenance_a": prov(sa), "provenance_b": prov(sb),
             "provenance_x": prov(sx),
         })
@@ -532,9 +536,9 @@ def main() -> int:
     for pid, va, vb in ANCHOR_PAIRS:
         for cond in PITCH_CONDITIONS:
             add("dss_abx_" + cond, pid, "dss", va, "a", cond, va, vb,
-                ("dss", va, cond, anchor_cuts[(pid, "a")]["cut_id"]))
+                ("dss", va, cond, anchors_m[(pid, "a")]["cut_id"]))
             add("dss_abx_" + cond, pid, "dss", vb, "b", cond, va, vb,
-                ("dss", vb, cond, anchor_cuts[(pid, "a")]["cut_id"]))
+                ("dss", vb, cond, anchors_m[(pid, "a")]["cut_id"]))
     # L6-B: natural control x10 -- X = distinct token, side-balanced 5/5
     for pid, va, vb in ANCHOR_PAIRS:
         for v, side in ((va, "a"), (vb, "b")):
@@ -545,12 +549,13 @@ def main() -> int:
     for pid, va, vb in ANCHOR_PAIRS:
         for v, side in ((va, "a"), (vb, "b")):
             add("degraded_abx", pid, "degraded", v, side, "natf0",
-                va, vb, ("deg", v, anchor_cuts[(pid, "a")]["cut_id"]))
+                va, vb, ("deg", v, anchors_m[(pid, "a")]["cut_id"]))
     # Catches x6 -- X = literally that side's anchor token
     for pid, side in CATCH_SPEC:
         va, vb = next((a, b) for p, a, b in ANCHOR_PAIRS if p == pid)
         v = va if side == "a" else vb
-        add("catch", pid, "catch", v, side, None, va, vb, ("anchor", v))
+        add("catch", pid, "catch", v, side, None, va, vb,
+            anchor_stim_of[(pid, side)])
     assert len(trials) == 56, f"expected 56 trials, got {len(trials)}"
     cell_counts = {}
     for t in trials:
@@ -565,12 +570,57 @@ def main() -> int:
 
     rng = random.Random(seed)
     rng.shuffle(trials)
+
+    # ---- Amendment-4 anchor play order: counterbalanced A-B vs B-A per
+    #      group (position 1 = first heard reference); the positional
+    #      answer key records which position held the true vowel ----
+    order_balance = {}
+    for grp in sorted(CELL_N):
+        idxs = [i for i, t in enumerate(trials) if t["group"] == grp]
+        rng.shuffle(idxs)
+        half = len(idxs) // 2
+        for j, i in enumerate(idxs):
+            t = trials[i]
+            po = "AB" if j < half else "BA"
+            a_v = next(va for p, va, vb in ANCHOR_PAIRS if p == t[
+                "anchor_pair"])
+            b_v = next(vb for p, va, vb in ANCHOR_PAIRS if p == t[
+                "anchor_pair"])
+            t["play_order"] = po
+            t["pos1_vowel"] = a_v if po == "AB" else b_v
+            t["pos2_vowel"] = b_v if po == "AB" else a_v
+            t["answer_key"] = ("a" if t["x_side"] == "a" else "b") \
+                if po == "AB" else ("b" if t["x_side"] == "a" else "a")
+        order_balance[grp] = {
+            "AB": sum(1 for t in trials
+                      if t["group"] == grp and t["play_order"] == "AB"),
+            "BA": sum(1 for t in trials
+                      if t["group"] == grp and t["play_order"] == "BA"),
+        }
     for i, t in enumerate(trials):
         t["trial_id"] = f"lab_{i + 1:02d}"
+    assert sum(d["AB"] for d in order_balance.values()) == 28
+    assert sum(d["BA"] for d in order_balance.values()) == 28
+
+    # ---- per-trial triple-duration record (Amendment 4) ----
+    for t in trials:
+        da = t["provenance_a"]["dur_s"]
+        db = t["provenance_b"]["dur_s"]
+        dx = t["provenance_x"]["dur_s"]
+        spread = max(abs(da - db), abs(da - dx), abs(db - dx))
+        tol = max(DUR_TOL_REL * max(da, db, dx), DUR_TOL_ABS_MS / 1000.0)
+        t["triple_duration"] = {
+            "dur_a_s": da, "dur_b_s": db, "dur_x_s": dx,
+            "max_spread_s": round(spread, 4),
+            "tol_s": round(tol, 4),
+            "triple_ok": bool(spread <= tol),
+        }
 
     # ---- sheet (no keys; split marker at 28; leak-safe prose) ----
     rows_html = []
     for i, t in enumerate(trials):
+        p1, p2 = (t["audio_a"], t["audio_b"]) if t["play_order"] == "AB" \
+            else (t["audio_b"], t["audio_a"])
         if i == SPLIT_AT:
             rows_html.append(
                 "<div class='split'><h2>Part 2 of 2</h2><p>You may take a "
@@ -582,39 +632,39 @@ def main() -> int:
             f"{1 if i < SPLIT_AT else 2}'>"
             f"<p><b>{t['trial_id']}</b> — X 属于哪个参考?</p>"
             f"<div class='triple'>"
-            f"<span class='side'>A</span>"
-            f"<audio controls src=\"{t['audio_a']}\"></audio>"
-            f"<span class='side'>B</span>"
-            f"<audio controls src=\"{t['audio_b']}\"></audio>"
+            f"<span class='side'>参考一</span>"
+            f"<audio controls src=\"{p1}\"></audio>"
+            f"<span class='side'>参考二</span>"
+            f"<audio controls src=\"{p2}\"></audio>"
             f"<span class='side'>X</span>"
             f"<audio controls src=\"{t['audio_x']}\"></audio>"
             f"</div><div class='opts'>"
             f"<label><input type='radio' name='q{i}' value='a'> "
-            f"X 同 A（第一个参考）</label> "
+            f"X 同第一个参考</label> "
             f"<label><input type='radio' name='q{i}' value='b'> "
-            f"X 同 B（第二个参考）</label></div></div>")
+            f"X 同第二个参考</label></div></div>")
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Listening package</title>
 <style>
 body{{font-family:sans-serif;max-width:780px;margin:24px auto;}}
 .trial{{border:1px solid #ccc;padding:12px;margin:12px 0;border-radius:8px;}}
 .split{{background:#f4f4f8;padding:8px 16px;border-radius:8px;}}
-.triple span.side{{display:inline-block;width:24px;font-weight:bold;}}
+.triple span.side{{display:inline-block;width:64px;font-weight:bold;}}
 audio{{vertical-align:middle;margin-right:14px;}}
 .opts label{{margin-right:16px;}}
 </style></head><body>
 <h1>Listening package (Part 1 of 2)</h1>
 <p><b>56 items, order shuffled</b> · seed marker {seed} · answers export as
 g1c_layer6_abx_answers.json</p>
-<p><b>Instructions.</b> Each item plays three sung CV syllables in a fixed
-order: <b>参考一 (A), 参考二 (B), then 目标 (X)</b>. A and B are two different
-sung syllables — listen to both first. X is a third performance: decide
-whether <b>X 的字与 A 相同还是与 B 相同</b> — X must belong to one of the two;
-choose the closer identity (X 同 A / X 同 B). Judge the syllable as a whole
-(onset and vowel together), not by isolating the vowel. X may be at a
-different voice pitch. Answer by first impression; you may replay each
-stimulus before answering. Some items deliberately repeat one of the
-references as X.</p>
+<p><b>Instructions.</b> Each item plays three sung CV syllables: <b>参考一,
+参考二, then 目标 (X)</b>. The two references are two different sung
+syllables — listen to both first; <b>which syllable comes first varies from
+item to item</b>. X is a third performance: decide whether <b>X 的字与参考一
+相同还是与参考二相同</b> — X must belong to one of the two; choose the closer
+identity. Judge the syllable as a whole (onset and vowel together), not by
+isolating the vowel. X may be at a different voice pitch. Answer by first
+impression; you may replay each stimulus before answering. Some items
+deliberately repeat one of the references as X.</p>
 {''.join(rows_html)}
 <p><label>Your name / listener id: <input type='text' id='listener'></label>
 (required — answers without a listener id are UNATTESTED and must not be
@@ -666,15 +716,45 @@ function exportJSON(){{
             "provenance_rule": ("answers must declare BOTH ts and listener "
                                 "(SS12); UNATTESTED answers must not be "
                                 "cited as human evidence"),
-            "task_definition": ("A = natural identity anchor 1, B = natural "
-                                "identity anchor 2, X = DSS render / "
+            "task_definition": ("positions: 参考一 (first reference) / "
+                                "参考二 (second reference) played in the "
+                                "recorded play_order; X = DSS render / "
                                 "natural recording / identity-degraded "
-                                "render; answer = which anchor's "
-                                "LINGUISTIC IDENTITY X belongs to"),
+                                "render; answer = which reference's "
+                                "LINGUISTIC IDENTITY X belongs to; keys "
+                                "map position -> vowel per trial "
+                                "(pos1_vowel / pos2_vowel)"),
+            "anchor_play_order_amendment4": {
+                "rule": ("anchor play order counterbalanced per trial: "
+                         "play_order AB = side-a vowel first; BA = side-b "
+                         "vowel first; answer options are POSITIONAL "
+                         "('第一个参考'/'第二个参考'); the per-trial "
+                         "pos1_vowel / pos2_vowel / answer_key fields are "
+                         "the scoring map"),
+                "balance_per_group": order_balance,
+                "total": {"AB": 28, "BA": 28},
+            },
             "anchor_pairs": [{"pair_id": p, "a_vowel": a, "b_vowel": b,
-                              "a_cut": anchor_cuts[(p, "a")]["cut_id"],
-                              "b_cut": anchor_cuts[(p, "b")]["cut_id"]}
+                              "a_cut": anchors_m[(p, "a")]["cut_id"],
+                              "b_cut": anchors_m[(p, "b")]["cut_id"],
+                              "dur_a_s": anchors_m[(p, "a")]["cut_dur_s"],
+                              "dur_b_s": anchors_m[(p, "b")]["cut_dur_s"],
+                              "pair_target_s": pair_targets[p],
+                              "amendment4_pair_check":
+                                  pair_check_m[p]}
                              for p, a, b in ANCHOR_PAIRS],
+            "anchor_duration_floor_amendment4": {
+                "floor_s": 0.40,
+                "corpus_caps": man.get("corpus_caps"),
+                "known_gaps": man.get("known_gaps"),
+                "note": ("floor met by P2 only; pairs containing a/u/o are "
+                         "clean-boundary corpus-capped and flagged -- "
+                         "recorded honestly per Amendment 4 scope"),
+            },
+            "triple_duration_matching_amendment4": {
+                "rule": triple_tol_rule,
+                "per_trial_field": "triple_duration",
+            },
             "foil_map": FOIL_MAP,
             "scoring_rule": ("correct = the listener chose the anchor "
                              "matching X's true source vowel; degraded X "
@@ -766,17 +846,58 @@ function exportJSON(){{
         }
     dur_all_ok = all(dur_table[g]["all_ok"] for g in dur_table)
 
+    # Amendment-4 TRIPLE duration verification (per group + overall)
+    triple_by_group = {}
+    for grp in sorted(CELL_N):
+        tds = [t["triple_duration"] for t in trials if t["group"] == grp]
+        triple_by_group[grp] = {
+            "n": len(tds),
+            "max_spread_ms": round(max(td["max_spread_s"] for td in tds)
+                                   * 1000.0, 2),
+            "tol_ms_min": round(min(td["tol_s"] for td in tds) * 1000.0, 2),
+            "n_ok": sum(1 for td in tds if td["triple_ok"]),
+            "all_ok": all(td["triple_ok"] for td in tds),
+        }
+    triple_all_ok = all(d["all_ok"] for d in triple_by_group.values())
+
     payload = {
         "gate": ("LAYER-6 ABX anchored identification package readiness "
-                 "(Amendment 3; DR " + GOVERNING_DR + "; NOT scored here)"),
+                 "(Amendment 4; DR " + GOVERNING_DR + "; NOT scored here)"),
         "status": "READY_FOR_HUMAN_LISTENING" if (
             audio_ok and n_wavs == len(stims) and not id_leaks
             and not html_leaks and all(f0_ok_all)
-            and all(deg_between.values()) and dur_all_ok
+            and all(deg_between.values()) and dur_all_ok and triple_all_ok
             and side_counts == {"a": 25, "b": 25})
             else "BLOCKED",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "head": HEAD,
+        "amendment_4": {
+            "defect": ("anchor-pair durations uncontrolled; pilot "
+                       "confusion hotspots P4/P5 sit on short-anchor "
+                       "pairs; /u/ divergence finding SUSPENDED pending "
+                       "re-measurement under duration-controlled anchors"),
+            "fix": [
+                "anchor re-cut via analyze_real_syl_recut_v3.py -> "
+                "real_syl_manifest_v3.json (pair-side anchors, provenance, "
+                "pyin F0, sha16; v2 manifest untouched)",
+                "TRIPLE duration matching: dur_A, dur_B, dur_X within "
+                "max(10%, 30 ms) of each other per trial (X re-matched "
+                "via the Amendment-2 vow_ms rule)",
+                "anchor play order randomized/counterbalanced AB vs BA "
+                "per trial, recorded in keys; answer options positional",
+                "fresh seed",
+            ],
+            "corpus_caps": man.get("corpus_caps"),
+            "known_gaps": man.get("known_gaps"),
+            "floor_status": ("0.40 s anchor floor met by pair P2 only "
+                             "(e,i); P1/P5 a-capped ~0.303 s, P3/P4 "
+                             "u-b-capped 0.325 s -- corpus property, "
+                             "flagged, longest available used"),
+            "scope": ("pilot c09096d / sessions answers_2 (invalid) / "
+                      "answers_3 (valid pilot, NO-GO under short anchors) "
+                      "all archived in git; acceptance rules, delta, "
+                      "floors, verdict strings unchanged"),
+        },
         "amendment_3_ruling": {
             "change": ("Layer-6 primary measurement object: cross-source "
                        "same/different (AX) -> ABX anchored identification "
@@ -809,19 +930,37 @@ function exportJSON(){{
         "n_unique_stims": len(stims),
         "groups": cell_counts,
         "anchor_pairs": [{"pair_id": p, "a_vowel": a, "b_vowel": b,
-                          "a_cut": anchor_cuts[(p, "a")]["cut_id"],
-                          "b_cut": anchor_cuts[(p, "b")]["cut_id"]}
+                          "a_cut": anchors_m[(p, "a")]["cut_id"],
+                          "b_cut": anchors_m[(p, "b")]["cut_id"],
+                          "dur_a_s": anchors_m[(p, "a")]["cut_dur_s"],
+                          "dur_b_s": anchors_m[(p, "b")]["cut_dur_s"],
+                          "floor_0.40_both":
+                              pair_check_m[p]["floor_0.40_both_anchors"],
+                          "triple_match_feasible":
+                              pair_check_m[p]["triple_match_feasible"]}
                          for p, a, b in ANCHOR_PAIRS],
+        "anchor_play_order_balance": {
+            "per_group": order_balance, "total": {"AB": 28, "BA": 28},
+            "rule": ("counterbalanced per group; keys map position -> "
+                     "vowel per trial (pos1_vowel/pos2_vowel/answer_key)"),
+        },
         "side_balance_proof": {
             "measured_cells_a": side_counts["a"],
             "measured_cells_b": side_counts["b"],
-            "per_cell": {g: {"a": sum(1 for t in trials
-                                      if t["group"] == g
-                                      and t["answer_key"] == "a"),
-                             "b": sum(1 for t in trials
-                                      if t["group"] == g
-                                      and t["answer_key"] == "b")}
-                         for g in sorted(CELL_N)},
+            "per_cell_identity_side": {
+                g: {"a": sum(1 for t in trials
+                             if t["group"] == g and t["x_side"] == "a"),
+                    "b": sum(1 for t in trials
+                             if t["group"] == g and t["x_side"] == "b")}
+                for g in sorted(CELL_N)},
+            "per_cell_positional_answer_key": {
+                g: {"pos1": sum(1 for t in trials
+                                if t["group"] == g
+                                and t["answer_key"] == "a"),
+                    "pos2": sum(1 for t in trials
+                                if t["group"] == g
+                                and t["answer_key"] == "b")}
+                for g in sorted(CELL_N)},
         },
         "sheet": "rq_gt_pair/layer6_abx/g1c_layer6_abx.html",
         "keys": "rq_gt_pair/layer6_abx_keys/g1c_layer6_abx_keys.json",
@@ -847,10 +986,10 @@ function exportJSON(){{
                              "pre-registered foil of the SOURCE vowel; "
                              "scored against the source vowel; pitch = "
                              "A-anchor pyin F0"),
-            "natural_control": ("manifest-v2 cuts rank 2-4 (distinct "
-                                "tokens from the rank-1 anchors), natf0 "
-                                "unshifted / 385 / 120 via the batch-1/2 "
-                                "pitch shift"),
+            "natural_control": ("manifest-v3 natural_x tokens (distinct "
+                                "utts from the anchors, duration-trimmed "
+                                "to the pair target), natf0 unshifted / "
+                                "385 / 120 via the batch-1/2 pitch shift"),
             "catches": "X = literally the A or B anchor token",
         },
         "degraded_construction_evidence": deg_evidence,
@@ -870,6 +1009,12 @@ function exportJSON(){{
             "f0_ratio_max": max(ratios) if ratios else None,
             "duration_matching": dur_table,
             "duration_matching_all_ok": dur_all_ok,
+            "triple_duration_matching_amendment4": {
+                "per_group": triple_by_group,
+                "all_ok": triple_all_ok,
+                "rule": triple_tol_rule,
+                "per_trial_record_in_keys": "trials[i].triple_duration",
+            },
             "leak_check_ids_filenames": ("0 leaks" if not id_leaks
                                          else id_leaks),
             "leak_check_whole_sheet": ("0 leaks" if not html_leaks
@@ -894,6 +1039,11 @@ function exportJSON(){{
           "ratio range", payload["verification"]["f0_ratio_min"], "-",
           payload["verification"]["f0_ratio_max"])
     print("degraded between check:", payload["degraded_between_check"])
+    print("anchor play order:", payload["anchor_play_order_balance"]["total"])
+    print("triple duration matching (Amendment 4):")
+    for g, d in triple_by_group.items():
+        print(f"  {g:15s} max_spread {d['max_spread_ms']:.1f}ms "
+              f"tol {d['tol_ms_min']:.1f}ms ok {d['n_ok']}/{d['n']}")
     print("duration matching:")
     for g, d in dur_table.items():
         print(f"  {g:15s} ref {d['dur_ref_min_s']:.3f}-"

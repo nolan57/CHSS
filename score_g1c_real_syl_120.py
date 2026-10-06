@@ -1224,15 +1224,32 @@ def score_abx(args):
             ans = json.load(f)
         listener, ts = ans.get("listener"), ans.get("ts")
         answers = ans.get("answers", [])
+        # Amendment-4 guard: answers belong to a specific package build
+        # (seed marker); scoring them against a rebuilt package's keys
+        # (fresh seed) is a provenance mismatch -> session INVALID.
+        seed_mismatch = (ans.get("seed_marker") is not None
+                         and keys.get("seed") is not None
+                         and ans["seed_marker"] != keys["seed"])
         rows = []
         for i, t in enumerate(trials):
             given = answers[i].get("answer") if i < len(answers) else None
             attributed = None
             if given in ("a", "b"):
-                pair = next(pp for pp in keys["anchor_pairs"]
-                            if pp["pair_id"] == t["anchor_pair"])
-                attributed = (pair["a_vowel"] if given == "a"
-                              else pair["b_vowel"])
+                # Amendment 4: play order varies per trial, so 'a'/'b' are
+                # POSITIONS (第一个参考/第二个参考).  The keys map position
+                # -> vowel per trial (pos1_vowel/pos2_vowel).  Archived
+                # packages had a fixed A-B order where position == vowel
+                # side, so falling back to the anchor_pairs mapping is
+                # byte-identical for them.
+                pos_vowel = {"a": t.get("pos1_vowel"),
+                             "b": t.get("pos2_vowel")}[given]
+                if pos_vowel is not None:
+                    attributed = pos_vowel
+                else:
+                    pair = next(pp for pp in keys["anchor_pairs"]
+                                if pp["pair_id"] == t["anchor_pair"])
+                    attributed = (pair["a_vowel"] if given == "a"
+                                  else pair["b_vowel"])
             rows.append({
                 "session_file": os.path.basename(p),
                 "listener": listener, "ts": ts,
@@ -1242,6 +1259,7 @@ def score_abx(args):
                 "x_source": t["x_source"],
                 "true_source_vowel": t["true_source_vowel"],
                 "x_side": t["x_side"],
+                "play_order": t.get("play_order"),
                 "pitch_cond": t.get("pitch_cond"),
                 "expected": t["answer_key"], "given": given,
                 "attributed_vowel": attributed,
@@ -1250,8 +1268,8 @@ def score_abx(args):
         answered = sum(1 for r in rows if r["given"] in options)
         catches = [r for r in rows if r["group"] == "catch"]
         catch_ok_n = sum(1 for r in catches if r["correct"])
-        valid = (listener and ts and answered == len(rows)
-                 and catch_ok_n >= ABX_CATCH_MIN)
+        valid = (not seed_mismatch and listener and ts
+                 and answered == len(rows) and catch_ok_n >= ABX_CATCH_MIN)
         sessions.append({
             "session_file": os.path.basename(p), "listener": listener,
             "ts": ts, "answered": answered, "total": len(rows),
@@ -1259,8 +1277,9 @@ def score_abx(args):
             "attested": bool(listener and ts),
             "session_valid": bool(valid),
             "invalid_reason": (None if valid else
-                               ("UNATTESTED" if not (listener and ts) else
-                                "incomplete answers" if answered !=
+                               ("PACKAGE_SEED_MISMATCH" if seed_mismatch
+                                else "UNATTESTED" if not (listener and ts)
+                                else "incomplete answers" if answered !=
                                 len(rows) else
                                 f"catch compliance {catch_ok_n}/"
                                 f"{len(catches)} < {ABX_CATCH_MIN}")),
@@ -1300,8 +1319,11 @@ def score_abx(args):
         "given_b": sum(1 for r in measured if r["given"] == "b"),
         "truth_a": sum(1 for r in measured if r["x_side"] == "a"),
         "truth_b": sum(1 for r in measured if r["x_side"] == "b"),
-        "note": ("A-side preference would show as given_a >> given_b "
-                 "against a balanced truth; keys carry x_side per trial"),
+        "note": ("with Amendment-4 variable play order, given_a/given_b "
+                 "are POSITIONAL (first/second reference) preference "
+                 "counts; identity attribution uses the keys' per-trial "
+                 "pos1_vowel/pos2_vowel mapping (archived packages had a "
+                 "fixed A-B order where position == vowel side)"),
     }
     if side_bias["given_a"] + side_bias["given_b"]:
         side_bias["a_side_share"] = round(
@@ -1357,6 +1379,10 @@ def score_abx(args):
                   for g, (k, n) in sorted(cells.items())},
         "per_group_summary": per_group_summary,
         "side_bias_check": side_bias,
+        "play_order_check": (keys.get("anchor_play_order_amendment4")
+                             or {"note": "archived package: fixed A-B "
+                                         "play order (position == vowel "
+                                         "side)"}),
         "confusion_matrix_per_anchor_pair": confusion,
         "sensitivity": {
             "canonical_pooled": {
