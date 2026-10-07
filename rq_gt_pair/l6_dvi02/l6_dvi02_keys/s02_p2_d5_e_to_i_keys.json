@@ -1,0 +1,46 @@
+{
+ "session": "s02_p2_d5_e_to_i",
+ "pair": "P2",
+ "direction": "e_to_i",
+ "core": false,
+ "dim": "D5",
+ "kind": "main",
+ "seed": 20461007,
+ "governing_dr": "docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md",
+ "parent_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
+ "registered_at_head": "b0b75ac",
+ "session_status": "DEGENERATE_PACKAGE",
+ "shift_construction": null,
+ "envelope_geometry": {
+  "target": {
+   "F1": 585.9375,
+   "F2": 1292.96875,
+   "F3": 2863.28125,
+   "saddle_hz": 964.84375,
+   "saddle_db": 3.3041503546889155,
+   "F1_height_db": 13.364343267305674,
+   "F1_halfwidth_oct": 0.23878685958711648,
+   "f_lo_hz": 691.40625,
+   "f_hi_hz": 1226.5625
+  },
+  "foil": {
+   "F1": 593.75,
+   "F2": 2027.34375,
+   "F3": 2789.0625,
+   "saddle_hz": 1351.5625,
+   "saddle_db": -2.1131582563831937,
+   "F1_height_db": 15.894566188079859,
+   "F1_halfwidth_oct": 0.4799929411196136,
+   "f_lo_hz": 828.125,
+   "f_hi_hz": 1757.8125
+  }
+ },
+ "construction_separability": {
+  "component_rms_at_lam1_db": 0.666,
+  "applied_floor_db": 1.0,
+  "delivered_floor_db": 0.5,
+  "status": "DEGENERATE_PACKAGE"
+ },
+ "trials": [],
+ "stimulus_losses": []
+}

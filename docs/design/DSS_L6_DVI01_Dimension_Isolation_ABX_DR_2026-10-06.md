@@ -189,3 +189,14 @@ Runs 4-6 (Amendments 1-3 in force) converged on the finding that the remaining g
 4. **Audio-bytes-unchanged machine evidence:** per-file size + PCM-payload sha16 identical between v1 shipped and v2 copy for all 108 provenance entries; the 87 previously-copied files additionally match their pre-fix v2 readings exactly (87/87 — whole-file sha16, PCM sha16, size).
 
 **Machine verdict after Amendment 6: PACKAGE_V2_READY_FOR_PANEL** — all six sessions `byte_verified` TRUE (20/17/17/17/20/17 files; 21 stale-recorded entries repaired: 12 anchor roles + 9 DSS probes; 87 matched-as-recorded), PCM identity TRUE for every file, sheet leaks 0, synthetic-responder self-test PASS in all six sessions (identity_perfect admissible under I; always_value_a and always_first_position inadmissible under BOTH conventions). Trial structure unchanged from the pre-repair rebuild (61/58/51/58/61/58 trials, 10 catches with 5 foil-identity, option-order balance 30/29/25/29/30/29 — v2 seeds untouched). Head at repair: ac49fbd.
+
+
+## Amendment 7 (2026-10-06) — PARTIAL_DIMENSION_LOCALIZATION sub-status (principal ruling)
+
+Primary adjudication UNCHANGED: **UNLOCALIZED_RESIDUAL** (the pre-registered rule requires one dimension to account for ALL core sessions; D2 passed only s1 of three core).
+
+Registered non-replacing sub-status: **PARTIAL_DIMENSION_LOCALIZATION — P1 a↔e via D2 (F2 peak/valley shape), BIDIRECTIONALLY**: s1 (e→a) dp=1.0 (λ≥0.75 → foil 3/3); s2 (a→e) dp=1.0 (λ≥0.5 → foil 3/3). This is causal-carrier evidence, not a one-way artifact: both directions migrate to the correct morph target. Status: CANDIDATE CARRIER → N≥5 confirmation → renderer target layer. NOT an immediate renderer patch: the renderer freeze is maintained; P1-D2 does not authorize F2-shape modification.
+
+Pairs P2 (i,e) and P3 (o,u): UNRESOLVED at the registered dimensions (D1/D2/D3 flat both directions) → L6-DVI-02 extended-dimension localization DR (ordered candidate matrix, motivated by observed acoustic separation, not assumed carriers). N≥5 panel runs in parallel with three purposes: (A) P1-D2 cross-listener replication → REPLICATED_DIMENSION_LOCALIZATION if most listeners replicate; (B) listener-specific carriers for P2/P3 (multiple perceptual routes would itself be a finding); (C) chain-shift stability across listeners (individual/reference-frame effect vs systematic DSS residual).
+
+Terminal-state semantics unchanged: UNLOCALIZED_RESIDUAL remains the formal Layer-6 DVI status until a single dimension accounts for all core sessions (or the DR is superseded).

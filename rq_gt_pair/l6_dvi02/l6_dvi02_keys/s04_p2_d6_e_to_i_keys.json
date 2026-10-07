@@ -1,0 +1,1334 @@
+{
+ "session": "s04_p2_d6_e_to_i",
+ "pair": "P2",
+ "direction": "e_to_i",
+ "core": false,
+ "dim": "D6",
+ "kind": "main",
+ "seed": 20461009,
+ "governing_dr": "docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md",
+ "parent_dr": "docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md",
+ "registered_at_head": "b0b75ac",
+ "amendments_in_force": "DVI-01 Amendments 1-7 in force via the parent protocol; DVI-02 DR frozen at registration (repo head b0b75ac), builder executed after registration",
+ "stimulus_losses": [],
+ "anchor_target": {
+  "wav": "stim_03.wav",
+  "cut_id": "real_de",
+  "sha16": "2cf7c3c9c4ffc1e4",
+  "f0_hz": 263.24,
+  "vowel": "e",
+  "source_cut_id": "real_de",
+  "source_sha16": "1deb5fbaa20aaeb1"
+ },
+ "anchor_foil": {
+  "wav": "stim_04.wav",
+  "cut_id": "real_syl_v3_di_P2b",
+  "sha16": "71d62c8840de5956",
+  "f0_hz": 403.63,
+  "vowel": "i",
+  "source_cut_id": "real_syl_v3_di_P2b",
+  "source_sha16": "852855de0f637db2"
+ },
+ "envelope_geometry": {
+  "target": {
+   "F1": 585.9375,
+   "F2": 1292.96875,
+   "F3": 2863.28125,
+   "saddle_hz": 964.84375,
+   "saddle_db": 3.3041503546889155,
+   "F1_height_db": 13.364343267305674,
+   "F1_halfwidth_oct": 0.23878685958711648,
+   "f_lo_hz": 691.40625,
+   "f_hi_hz": 1226.5625
+  },
+  "foil": {
+   "F1": 593.75,
+   "F2": 2027.34375,
+   "F3": 2789.0625,
+   "saddle_hz": 1351.5625,
+   "saddle_db": -2.1131582563831937,
+   "F1_height_db": 15.894566188079859,
+   "F1_halfwidth_oct": 0.4799929411196136,
+   "f_lo_hz": 828.125,
+   "f_hi_hz": 1757.8125
+  }
+ },
+ "construction_separability": {
+  "component_rms_at_lam1_db": 2.234,
+  "applied_floor_db": 1.0,
+  "delivered_floor_db": 0.5,
+  "status": "TESTABLE",
+  "per_lambda": [
+   {
+    "lam": 0.0,
+    "applied_rms_db": 0.0,
+    "delivered_env_rms_db": 0.0,
+    "pick_trajectory": {
+     "F1": {
+      "in": 585.9375,
+      "out": 585.9375
+     },
+     "F2": {
+      "in": 1292.96875,
+      "out": 1292.96875
+     },
+     "F3": {
+      "in": 2863.28125,
+      "out": 2863.28125
+     }
+    }
+   },
+   {
+    "lam": 0.25,
+    "applied_rms_db": 0.558,
+    "delivered_env_rms_db": 0.963,
+    "pick_trajectory": {
+     "F1": {
+      "in": 585.9375,
+      "out": 597.65625
+     },
+     "F2": {
+      "in": 1292.96875,
+      "out": 1289.0625
+     },
+     "F3": {
+      "in": 2863.28125,
+      "out": 2871.09375
+     }
+    }
+   },
+   {
+    "lam": 0.5,
+    "applied_rms_db": 1.117,
+    "delivered_env_rms_db": 2.045,
+    "pick_trajectory": {
+     "F1": {
+      "in": 585.9375,
+      "out": 609.375
+     },
+     "F2": {
+      "in": 1292.96875,
+      "out": 1285.15625
+     },
+     "F3": {
+      "in": 2863.28125,
+      "out": 2875.0
+     }
+    }
+   },
+   {
+    "lam": 0.75,
+    "applied_rms_db": 1.675,
+    "delivered_env_rms_db": 3.167,
+    "pick_trajectory": {
+     "F1": {
+      "in": 585.9375,
+      "out": 625.0
+     },
+     "F2": {
+      "in": 1292.96875,
+      "out": 1281.25
+     },
+     "F3": {
+      "in": 2863.28125,
+      "out": 2882.8125
+     }
+    }
+   },
+   {
+    "lam": 1.0,
+    "applied_rms_db": 2.234,
+    "delivered_env_rms_db": 4.185,
+    "pick_trajectory": {
+     "F1": {
+      "in": 585.9375,
+      "out": 640.625
+     },
+     "F2": {
+      "in": 1292.96875,
+      "out": 1273.4375
+     },
+     "F3": {
+      "in": 2863.28125,
+      "out": 2890.625
+     }
+    }
+   }
+  ],
+  "lam1_applied_rms_db": 2.234,
+  "lam1_delivered_env_rms_db": 4.185,
+  "lam1_delivered_instrument_db": 4.185,
+  "lam1_gate_pass": true
+ },
+ "shift_construction": null,
+ "morph_provenance": {
+  "x01.wav": {
+   "sha16": "dbfb4c4a3d8aa0b2",
+   "lam": 0.0,
+   "gain_db_sha16": "1a928a483e78f37d"
+  },
+  "x02.wav": {
+   "sha16": "955900d00e02db81",
+   "lam": 0.25,
+   "gain_db_sha16": "a8f065094dc32657"
+  },
+  "x03.wav": {
+   "sha16": "6d840c0f79cc480c",
+   "lam": 0.5,
+   "gain_db_sha16": "6166664f0225aec2"
+  },
+  "x04.wav": {
+   "sha16": "a9882b46657100a0",
+   "lam": 0.75,
+   "gain_db_sha16": "48d98ac16fe25361"
+  },
+  "x05.wav": {
+   "sha16": "0e3e3d775b730b11",
+   "lam": 1.0,
+   "gain_db_sha16": "6aeffef871f10fc1"
+  }
+ },
+ "gate_blocks": {
+  "x01.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.0,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "tight_db": 2.0,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 0.0,
+      "tol_hz": 87.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": 0.0,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 0.0,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "F2_guard_max_db": 0.0,
+     "outside_support_max_db": 0.0,
+     "F2_guard_pass": true,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "tier1_pass": true,
+    "applied_parity_recorded_db": 0.0,
+    "recorded_residuals": {
+     "F1_window_rms_db": 0.0,
+     "F2_guard_rms_db": 0.0
+    },
+    "pass": true
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.0,
+    "norm_db_applied": 0.0,
+    "step_ratio": 1.0,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": 0.0,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x02.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 0.624,
+    "corr": 1.0,
+    "n_frames_kept": 85,
+    "tight_db": 2.0,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 11.7,
+      "tol_hz": 87.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -3.9,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 7.8,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "F2_guard_max_db": 0.0,
+     "outside_support_max_db": 0.0,
+     "F2_guard_pass": true,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "tier1_pass": true,
+    "applied_parity_recorded_db": 0.15421,
+    "recorded_residuals": {
+     "F1_window_rms_db": 0.857,
+     "F2_guard_rms_db": 0.484
+    },
+    "pass": true
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.01,
+    "norm_db_applied": -0.51,
+    "step_ratio": 0.95,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": -0.34,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x03.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.206,
+    "corr": 0.9998,
+    "n_frames_kept": 85,
+    "tight_db": 2.0,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 23.4,
+      "tol_hz": 87.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -7.8,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 11.7,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "F2_guard_max_db": 0.0,
+     "outside_support_max_db": 0.0,
+     "F2_guard_pass": true,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "tier1_pass": true,
+    "applied_parity_recorded_db": 0.30842,
+    "recorded_residuals": {
+     "F1_window_rms_db": 1.895,
+     "F2_guard_rms_db": 1.082
+    },
+    "pass": true
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.022,
+    "norm_db_applied": -1.088,
+    "step_ratio": 0.896,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": -0.0,
+    "peak_diff_db": -0.66,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x04.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 1.656,
+    "corr": 0.9992,
+    "n_frames_kept": 85,
+    "tight_db": 2.0,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 39.1,
+      "tol_hz": 87.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -11.7,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 19.5,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "F2_guard_max_db": 0.0,
+     "outside_support_max_db": 0.0,
+     "F2_guard_pass": true,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "tier1_pass": true,
+    "applied_parity_recorded_db": 0.46263,
+    "recorded_residuals": {
+     "F1_window_rms_db": 3.096,
+     "F2_guard_rms_db": 1.769
+    },
+    "pass": true
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.037,
+    "norm_db_applied": -1.745,
+    "step_ratio": 0.838,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": -0.789,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "x05.wav": {
+   "M1_f0": {
+    "in": 262.5,
+    "out": 262.5,
+    "pass": true
+   },
+   "M2_duration": {
+    "pass": true,
+    "n_in": 23867,
+    "n_out": 23867
+   },
+   "M3_time_envelope": {
+    "max_diff_db": 2.986,
+    "corr": 0.9982,
+    "n_frames_kept": 85,
+    "tight_db": 2.0,
+    "pass": true
+   },
+   "M4_peak_location": {
+    "detail": {
+     "F1": {
+      "df_hz": 54.7,
+      "tol_hz": 87.9,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F2": {
+      "df_hz": -19.5,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     },
+     "F3": {
+      "df_hz": 27.3,
+      "tol_hz": 120.0,
+      "pass": true,
+      "catastrophic": false
+     }
+    },
+    "pass": true
+   },
+   "M4_flip_detected": false,
+   "M5_leakage": {
+    "native_gain_checks": {
+     "F2_guard_max_db": 0.0,
+     "outside_support_max_db": 0.0,
+     "F2_guard_pass": true,
+     "outside_support_pass": true,
+     "pass": true
+    },
+    "tier1_pass": true,
+    "applied_parity_recorded_db": 0.61684,
+    "recorded_residuals": {
+     "F1_window_rms_db": 4.415,
+     "F2_guard_rms_db": 2.498
+    },
+    "pass": true
+   },
+   "M6_transients": {
+    "onset_diff_db_levelaligned": 0.054,
+    "norm_db_applied": -2.491,
+    "step_ratio": 0.776,
+    "pass": true
+   },
+   "M7_level": {
+    "rms_vs_anchor_db": 0.0,
+    "peak_diff_db": -0.944,
+    "pass": true
+   },
+   "M8_provenance": {
+    "pass": true
+   },
+   "pass_all": true
+  }
+ },
+ "dss_probes": [],
+ "trials": [
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t01",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t02",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t03",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t04",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t05",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t06",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t07",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "identity": "e",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t08",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t09",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t10",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t11",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t12",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t13",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t14",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t15",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t16",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t17",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t18",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t19",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t20",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t21",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t22",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t23",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t24",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t25",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t26",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t27",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t28",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t29",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t30",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t31",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t32",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 0.5,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t33",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t34",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t35",
+   "kind": "nat_ctrl",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t36",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t37",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x01.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t38",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t39",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "identity": "e",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t40",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t41",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ba",
+   "lam": 0.75,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t42",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "i",
+   "answer_key": "a"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t43",
+   "kind": "catch",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "identity": "i",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t44",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_03.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "identity": "e",
+   "answer_key": "b"
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t45",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x02.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 0.25,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t46",
+   "kind": "morph",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ba",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t47",
+   "kind": "morph",
+   "audio_a": "stim_03.wav",
+   "audio_b": "stim_04.wav",
+   "audio_x": "x05.wav",
+   "pos1_vowel": "e",
+   "pos2_vowel": "i",
+   "foil_pos": "b",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "AB",
+   "opt_order": "ab",
+   "lam": 1.0,
+   "answer_key": null
+  },
+  {
+   "trial_id": "s04_p2_d6_e_to_i_t48",
+   "kind": "catch",
+   "audio_a": "stim_04.wav",
+   "audio_b": "stim_03.wav",
+   "audio_x": "stim_04.wav",
+   "pos1_vowel": "i",
+   "pos2_vowel": "e",
+   "foil_pos": "a",
+   "target_vowel": "e",
+   "foil_vowel": "i",
+   "play_order": "BA",
+   "opt_order": "ab",
+   "identity": "i",
+   "answer_key": "a"
+  }
+ ]
+}

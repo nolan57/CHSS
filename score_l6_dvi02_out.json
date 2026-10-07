@@ -1,0 +1,102 @@
+{
+ "scorer": "L6-DVI-02 registered decision logic (DR section 7): per-pair ordered adjudication D5->D6->D7 with stop-at-localization keyed to the core session; bidirectional DIMENSION_LOCALIZED terminal; Amendment-5 dual-convention session validity carried",
+ "date": "2026-10-07T04:52:10.468388+00:00",
+ "governing_dr": "docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md",
+ "package_registered_at_head": "b0b75ac",
+ "single_listener_pilot": "directional only (existing convention)",
+ "sessions": {},
+ "missing_answer_sessions": [
+  "s01_p2_d5_i_to_e",
+  "s03_p2_d6_i_to_e",
+  "s04_p2_d6_e_to_i",
+  "s05_p2_d7_i_to_e",
+  "s06_p2_d7_e_to_i",
+  "s07_p3_d5_o_to_u",
+  "s08_p3_d5_u_to_o",
+  "s09_p3_d6_o_to_u",
+  "s10_p3_d6_u_to_o",
+  "s11_p3_d7_o_to_u",
+  "s12_p3_d7_u_to_o"
+ ],
+ "invalid_sessions": [],
+ "construction_invalid_sessions": [],
+ "degenerate_packages": [
+  {
+   "session": "s02_p2_d5_e_to_i",
+   "pair": "P2",
+   "dim": "D5",
+   "measured": {
+    "component_rms_at_lam1_db": 0.666,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "DEGENERATE_PACKAGE"
+   }
+  }
+ ],
+ "factorial_sessions": {
+  "P2": {
+   "session": "s13_p2_d5_f0385_i_to_e",
+   "answers_present": false,
+   "note": "registered factorial session (descriptive; not in panel denominator)"
+  },
+  "P3": {
+   "session": "s14_p3_d5_f0385_o_to_u",
+   "answers_present": false,
+   "note": "registered factorial session (descriptive; not in panel denominator)"
+  }
+ },
+ "pair_adjudication": {
+  "P2": {
+   "ordered_walk": {
+    "D5": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    },
+    "D6": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    },
+    "D7": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    }
+   },
+   "candidate_dim": null,
+   "terminal": "UNLOCALIZED_RESIDUAL(P2)",
+   "sub_status": null
+  },
+  "P3": {
+   "ordered_walk": {
+    "D5": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    },
+    "D6": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    },
+    "D7": {
+     "core_session": null,
+     "reverse_session": null,
+     "status": "NOT_EVALUABLE",
+     "reason": "core session missing from the package (degenerate package / registered loss)"
+    }
+   },
+   "candidate_dim": null,
+   "terminal": "UNLOCALIZED_RESIDUAL(P3)",
+   "sub_status": null
+  }
+ },
+ "cross_pair_synthesis": null,
+ "verdict": "NO_VERDICT_PANEL_INCOMPLETE (0/11 adjudication sessions answered; missing: s01_p2_d5_i_to_e, s03_p2_d6_i_to_e, s04_p2_d6_e_to_i, s05_p2_d7_i_to_e, s06_p2_d7_e_to_i, s07_p3_d5_o_to_u, s08_p3_d5_u_to_o, s09_p3_d6_o_to_u, s10_p3_d6_u_to_o, s11_p3_d7_o_to_u, s12_p3_d7_u_to_o)"
+}

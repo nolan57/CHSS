@@ -1,0 +1,1818 @@
+{
+ "gate": "L6-DVI-02 P2/P3 extended-dimension stimulus construction + M-gate + construction-separability validation (DR frozen at b0b75ac; parent protocol DVI-01 A1-A7)",
+ "date": "2026-10-07T04:45:17.709976+00:00",
+ "governing_dr": "docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md",
+ "repo_head_at_registration": "b0b75ac",
+ "renderer": "NOT INVOLVED — natural anchors only; DSS wavs byte-frozen copies",
+ "sessions": [
+  {
+   "session": "s01_p2_d5_i_to_e",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D5",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 1.251,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.313,
+      "delivered_env_rms_db": 0.444,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 0.626,
+      "delivered_env_rms_db": 0.896,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 0.938,
+      "delivered_env_rms_db": 1.357,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 597.65625
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 1.251,
+      "delivered_env_rms_db": 1.828,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 597.65625
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 1.251,
+    "lam1_delivered_env_rms_db": 1.828,
+    "lam1_delivered_instrument_db": 1.828,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s02_p2_d5_e_to_i",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D5",
+   "status": "DEGENERATE_PACKAGE",
+   "construction_separability": {
+    "component_rms_at_lam1_db": 0.666,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "DEGENERATE_PACKAGE"
+   },
+   "stimulus_losses": [],
+   "shift_construction": null,
+   "gate_pass": true
+  },
+  {
+   "session": "s03_p2_d6_i_to_e",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D6",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.667,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.667,
+      "delivered_env_rms_db": 1.659,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 585.9375
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.334,
+      "delivered_env_rms_db": 3.429,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 585.9375
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2031.25
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 2.001,
+      "delivered_env_rms_db": 5.317,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2035.15625
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.667,
+      "delivered_env_rms_db": 7.343,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 621.09375
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2039.0625
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2792.96875
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 2.667,
+    "lam1_delivered_env_rms_db": 7.343,
+    "lam1_delivered_instrument_db": 7.343,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s04_p2_d6_e_to_i",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D6",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.234,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 585.9375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1292.96875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.558,
+      "delivered_env_rms_db": 0.963,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 597.65625
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1289.0625
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2871.09375
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.117,
+      "delivered_env_rms_db": 2.045,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 609.375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1285.15625
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2875.0
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.675,
+      "delivered_env_rms_db": 3.167,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 625.0
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1281.25
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2882.8125
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.234,
+      "delivered_env_rms_db": 4.185,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 640.625
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1273.4375
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2890.625
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 2.234,
+    "lam1_delivered_env_rms_db": 4.185,
+    "lam1_delivered_instrument_db": 4.185,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s05_p2_d7_i_to_e",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D7",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 5.356,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 593.75
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2027.34375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2789.0625
+       }
+      },
+      "delivered_band_rms_db": 0.0
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 1.339,
+      "delivered_env_rms_db": 0.876,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 597.65625
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2023.4375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2785.15625
+       }
+      },
+      "delivered_band_rms_db": 1.09
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 2.678,
+      "delivered_env_rms_db": 2.106,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 609.375
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2015.625
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2781.25
+       }
+      },
+      "delivered_band_rms_db": 2.033
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 2.586,
+      "delivered_env_rms_db": 2.011,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 617.1875
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2023.4375
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2781.25
+       }
+      },
+      "delivered_band_rms_db": 1.946
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 3.448,
+      "delivered_env_rms_db": 2.942,
+      "pick_trajectory": {
+       "F1": {
+        "in": 593.75,
+        "out": 628.90625
+       },
+       "F2": {
+        "in": 2027.34375,
+        "out": 2019.53125
+       },
+       "F3": {
+        "in": 2789.0625,
+        "out": 2781.25
+       }
+      },
+      "delivered_band_rms_db": 2.537
+     }
+    ],
+    "delivered_instrument": "band_delivery (DR section 12 item 5): native-grid magnitude spectrum RMS over W7; the LPC-envelope value is recorded only — the registered band may hold a single harmonic (P3: [650.6, 904.6] Hz at F0 205.3), which the all-pole re-fit smoothing swallows (first run: envelope-delivered 0.10 dB at applied 2.12 dB)",
+    "lam1_applied_rms_db": 3.448,
+    "lam1_delivered_env_rms_db": 2.942,
+    "lam1_delivered_instrument_db": 2.537,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s06_p2_d7_e_to_i",
+   "kind": "main",
+   "pair": "P2",
+   "dim": "D7",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.116,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 585.9375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1292.96875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      },
+      "delivered_band_rms_db": 0.0
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.529,
+      "delivered_env_rms_db": 0.067,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 585.9375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1296.875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      },
+      "delivered_band_rms_db": 0.71
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.058,
+      "delivered_env_rms_db": 0.106,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 589.84375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1296.875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      },
+      "delivered_band_rms_db": 1.268
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.587,
+      "delivered_env_rms_db": 0.123,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 589.84375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1296.875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      },
+      "delivered_band_rms_db": 1.587
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.116,
+      "delivered_env_rms_db": 0.126,
+      "pick_trajectory": {
+       "F1": {
+        "in": 585.9375,
+        "out": 589.84375
+       },
+       "F2": {
+        "in": 1292.96875,
+        "out": 1296.875
+       },
+       "F3": {
+        "in": 2863.28125,
+        "out": 2863.28125
+       }
+      },
+      "delivered_band_rms_db": 2.078
+     }
+    ],
+    "delivered_instrument": "band_delivery (DR section 12 item 5): native-grid magnitude spectrum RMS over W7; the LPC-envelope value is recorded only — the registered band may hold a single harmonic (P3: [650.6, 904.6] Hz at F0 205.3), which the all-pole re-fit smoothing swallows (first run: envelope-delivered 0.10 dB at applied 2.12 dB)",
+    "lam1_applied_rms_db": 2.116,
+    "lam1_delivered_env_rms_db": 0.126,
+    "lam1_delivered_instrument_db": 2.078,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s07_p3_d5_o_to_u",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D5",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 4.097,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 1.024,
+      "delivered_env_rms_db": 1.049,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 554.6875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 2.049,
+      "delivered_env_rms_db": 2.041,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 542.96875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 3.073,
+      "delivered_env_rms_db": 2.952,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 535.15625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 4.097,
+      "delivered_env_rms_db": 3.766,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 523.4375
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 4.097,
+    "lam1_delivered_env_rms_db": 3.766,
+    "lam1_delivered_instrument_db": 3.766,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s08_p3_d5_u_to_o",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D5",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 4.097,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 1.024,
+      "delivered_env_rms_db": 1.049,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 554.6875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 2.049,
+      "delivered_env_rms_db": 2.041,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 542.96875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 3.073,
+      "delivered_env_rms_db": 2.952,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 535.15625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 4.097,
+      "delivered_env_rms_db": 3.766,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 523.4375
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 4.097,
+    "lam1_delivered_env_rms_db": 3.766,
+    "lam1_delivered_instrument_db": 3.766,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s09_p3_d6_o_to_u",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D6",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.28,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.57,
+      "delivered_env_rms_db": 0.544,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 558.59375
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1035.15625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.14,
+      "delivered_env_rms_db": 1.082,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 554.6875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1035.15625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.71,
+      "delivered_env_rms_db": 1.611,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 550.78125
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1031.25
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.28,
+      "delivered_env_rms_db": 2.129,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 546.875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1027.34375
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 2.28,
+    "lam1_delivered_env_rms_db": 2.129,
+    "lam1_delivered_instrument_db": 2.129,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s10_p3_d6_u_to_o",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D6",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.28,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.57,
+      "delivered_env_rms_db": 0.544,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 558.59375
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1035.15625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.14,
+      "delivered_env_rms_db": 1.082,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 554.6875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1035.15625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.71,
+      "delivered_env_rms_db": 1.611,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 550.78125
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1031.25
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.28,
+      "delivered_env_rms_db": 2.129,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 546.875
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1027.34375
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 2.28,
+    "lam1_delivered_env_rms_db": 2.129,
+    "lam1_delivered_instrument_db": 2.129,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s11_p3_d7_o_to_u",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D7",
+   "status": "BUILT",
+   "n_trials": 51,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.069,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 0.0
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.517,
+      "delivered_env_rms_db": 0.028,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 0.688
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.035,
+      "delivered_env_rms_db": 0.054,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 1.429
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.552,
+      "delivered_env_rms_db": 0.077,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 1.973
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.069,
+      "delivered_env_rms_db": 0.098,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 2.353
+     }
+    ],
+    "delivered_instrument": "band_delivery (DR section 12 item 5): native-grid magnitude spectrum RMS over W7; the LPC-envelope value is recorded only — the registered band may hold a single harmonic (P3: [650.6, 904.6] Hz at F0 205.3), which the all-pole re-fit smoothing swallows (first run: envelope-delivered 0.10 dB at applied 2.12 dB)",
+    "lam1_applied_rms_db": 2.069,
+    "lam1_delivered_env_rms_db": 0.098,
+    "lam1_delivered_instrument_db": 2.353,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s12_p3_d7_u_to_o",
+   "kind": "main",
+   "pair": "P3",
+   "dim": "D7",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 2.069,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 0.0
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.517,
+      "delivered_env_rms_db": 0.028,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 0.688
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.035,
+      "delivered_env_rms_db": 0.054,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 1.429
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 1.552,
+      "delivered_env_rms_db": 0.077,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 1.973
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 2.069,
+      "delivered_env_rms_db": 0.098,
+      "pick_trajectory": {
+       "F1": {
+        "in": 566.40625,
+        "out": 562.5
+       },
+       "F2": {
+        "in": 1039.0625,
+        "out": 1039.0625
+       },
+       "F3": {
+        "in": 2906.25,
+        "out": 2906.25
+       }
+      },
+      "delivered_band_rms_db": 2.353
+     }
+    ],
+    "delivered_instrument": "band_delivery (DR section 12 item 5): native-grid magnitude spectrum RMS over W7; the LPC-envelope value is recorded only — the registered band may hold a single harmonic (P3: [650.6, 904.6] Hz at F0 205.3), which the all-pole re-fit smoothing swallows (first run: envelope-delivered 0.10 dB at applied 2.12 dB)",
+    "lam1_applied_rms_db": 2.069,
+    "lam1_delivered_env_rms_db": 0.098,
+    "lam1_delivered_instrument_db": 2.353,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s13_p2_d5_f0385_i_to_e",
+   "kind": "factorial",
+   "pair": "P2",
+   "dim": "D5",
+   "status": "BUILT",
+   "n_trials": 48,
+   "n_morph_stimuli": 5,
+   "stimulus_losses": [],
+   "construction_separability": {
+    "component_rms_at_lam1_db": 3.543,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "TESTABLE",
+    "per_lambda": [
+     {
+      "lam": 0.0,
+      "applied_rms_db": 0.0,
+      "delivered_env_rms_db": 0.0,
+      "pick_trajectory": {
+       "F1": {
+        "in": 632.8125,
+        "out": 632.8125
+       },
+       "F2": {
+        "in": 1972.65625,
+        "out": 1972.65625
+       },
+       "F3": {
+        "in": 2707.03125,
+        "out": 2707.03125
+       }
+      }
+     },
+     {
+      "lam": 0.25,
+      "applied_rms_db": 0.886,
+      "delivered_env_rms_db": 0.725,
+      "pick_trajectory": {
+       "F1": {
+        "in": 632.8125,
+        "out": 613.28125
+       },
+       "F2": {
+        "in": 1972.65625,
+        "out": 1972.65625
+       },
+       "F3": {
+        "in": 2707.03125,
+        "out": 2707.03125
+       }
+      }
+     },
+     {
+      "lam": 0.5,
+      "applied_rms_db": 1.772,
+      "delivered_env_rms_db": 1.438,
+      "pick_trajectory": {
+       "F1": {
+        "in": 632.8125,
+        "out": 589.84375
+       },
+       "F2": {
+        "in": 1972.65625,
+        "out": 1972.65625
+       },
+       "F3": {
+        "in": 2707.03125,
+        "out": 2707.03125
+       }
+      }
+     },
+     {
+      "lam": 0.75,
+      "applied_rms_db": 2.658,
+      "delivered_env_rms_db": 2.131,
+      "pick_trajectory": {
+       "F1": {
+        "in": 632.8125,
+        "out": 566.40625
+       },
+       "F2": {
+        "in": 1972.65625,
+        "out": 1972.65625
+       },
+       "F3": {
+        "in": 2707.03125,
+        "out": 2707.03125
+       }
+      }
+     },
+     {
+      "lam": 1.0,
+      "applied_rms_db": 3.543,
+      "delivered_env_rms_db": 2.798,
+      "pick_trajectory": {
+       "F1": {
+        "in": 632.8125,
+        "out": 542.96875
+       },
+       "F2": {
+        "in": 1972.65625,
+        "out": 1972.65625
+       },
+       "F3": {
+        "in": 2707.03125,
+        "out": 2707.03125
+       }
+      }
+     }
+    ],
+    "lam1_applied_rms_db": 3.543,
+    "lam1_delivered_env_rms_db": 2.798,
+    "lam1_delivered_instrument_db": 2.798,
+    "lam1_gate_pass": true
+   },
+   "gate_blocks_pass": true,
+   "sheet_leaks": [],
+   "selftest_pass": true,
+   "selftest": {
+    "identity_perfect": "I",
+    "always_value_a": null,
+    "always_first_position": null
+   },
+   "gate_pass": true
+  },
+  {
+   "session": "s14_p3_d5_f0385_o_to_u",
+   "kind": "factorial",
+   "pair": "P3",
+   "dim": "D5",
+   "status": "REGISTERED_FACTORIAL_CONSTRUCTION_LOSS",
+   "construction_separability": {
+    "component_rms_at_lam1_db": 0.367,
+    "applied_floor_db": 1.0,
+    "delivered_floor_db": 0.5,
+    "status": "REGISTERED_FACTORIAL_CONSTRUCTION_LOSS"
+   },
+   "stimulus_losses": [
+    {
+     "ikey": "shifted_pair_package",
+     "reason": "D5 component on the shifted pair below the separability floor (0.367 dB < 1.0 dB) — shift-restoration limit (DR section 5b)"
+    }
+   ],
+   "shift_construction": {
+    "registered_construction": "DR section 5b: spectral register shift (corpus pitch_shift_to, f0_src = measured pyin median) + bounded envelope restoration (staged schedule, per-pass QC, first pass meeting S1-S4 wins); formant-preserving by the S3 OR-clause (picks or W5 shape RMS <= 2.0 dB)",
+    "per_anchor": {
+     "o": {
+      "pair_vowel": "P3-o",
+      "f0_src_pyin_hz": 199.5,
+      "n_steps": 11.38,
+      "schedule": [
+       [
+        12,
+        0.35
+       ],
+       [
+        8,
+        0.2
+       ]
+      ],
+      "passes": [
+       {
+        "S1_register_pyin_hz": 383.2,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 230.5,
+          "tol_hz": 45.3,
+          "pass": false
+         },
+         "F2": {
+          "df_hz": -89.8,
+          "tol_hz": 83.1,
+          "pass": false
+         },
+         "F3": {
+          "df_hz": -906.2,
+          "tol_hz": 100.0,
+          "pass": false
+         }
+        },
+        "S3_shape_rms_db": 7.318,
+        "S3_pass": false,
+        "S4_peak_db": 0.96,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.367,
+        "recorded_env_maxdiff_db": 2.794,
+        "f0_autocorr_hz": 397.3,
+        "qc_pass": false,
+        "pass_index": 1
+       },
+       {
+        "S1_register_pyin_hz": 389.9,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 23.4,
+          "tol_hz": 45.3,
+          "pass": true
+         },
+         "F2": {
+          "df_hz": 46.9,
+          "tol_hz": 83.1,
+          "pass": true
+         },
+         "F3": {
+          "df_hz": -82.0,
+          "tol_hz": 100.0,
+          "pass": true
+         }
+        },
+        "S3_shape_rms_db": 2.381,
+        "S3_pass": true,
+        "S4_peak_db": 1.4,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.435,
+        "recorded_env_maxdiff_db": 3.194,
+        "f0_autocorr_hz": 399.1,
+        "qc_pass": true,
+        "pass_index": 2,
+        "rms_matched_db": 0.0
+       }
+      ]
+     },
+     "u": {
+      "pair_vowel": "P3-u",
+      "f0_src_pyin_hz": 260.21,
+      "n_steps": 6.78,
+      "schedule": [
+       [
+        12,
+        0.35
+       ],
+       [
+        8,
+        0.2
+       ]
+      ],
+      "passes": [
+       {
+        "S1_register_pyin_hz": 385.4,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 46.9,
+          "tol_hz": 40.0,
+          "pass": false
+         },
+         "F2": {
+          "df_hz": 121.1,
+          "tol_hz": 77.8,
+          "pass": false
+         },
+         "F3": {
+          "df_hz": 70.3,
+          "tol_hz": 100.0,
+          "pass": true
+         }
+        },
+        "S3_shape_rms_db": 2.766,
+        "S3_pass": false,
+        "S4_peak_db": -1.37,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.441,
+        "recorded_env_maxdiff_db": 1.261,
+        "f0_autocorr_hz": 386.8,
+        "qc_pass": false,
+        "pass_index": 1
+       },
+       {
+        "S1_register_pyin_hz": 385.4,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 70.3,
+          "tol_hz": 40.0,
+          "pass": false
+         },
+         "F2": {
+          "df_hz": -70.3,
+          "tol_hz": 77.8,
+          "pass": true
+         },
+         "F3": {
+          "df_hz": 46.9,
+          "tol_hz": 100.0,
+          "pass": true
+         }
+        },
+        "S3_shape_rms_db": 2.295,
+        "S3_pass": false,
+        "S4_peak_db": -0.41,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.434,
+        "recorded_env_maxdiff_db": 1.378,
+        "f0_autocorr_hz": 386.8,
+        "qc_pass": false,
+        "pass_index": 2
+       },
+       {
+        "S1_register_pyin_hz": 385.4,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 62.5,
+          "tol_hz": 40.0,
+          "pass": false
+         },
+         "F2": {
+          "df_hz": 11.7,
+          "tol_hz": 77.8,
+          "pass": true
+         },
+         "F3": {
+          "df_hz": 35.2,
+          "tol_hz": 100.0,
+          "pass": true
+         }
+        },
+        "S3_shape_rms_db": 2.058,
+        "S3_pass": false,
+        "S4_peak_db": -0.0,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.435,
+        "recorded_env_maxdiff_db": 1.467,
+        "f0_autocorr_hz": 386.8,
+        "qc_pass": false,
+        "pass_index": 3
+       },
+       {
+        "S1_register_pyin_hz": 385.4,
+        "S1_pass": true,
+        "S2_duration_pass": true,
+        "S3_picks": {
+         "F1": {
+          "df_hz": 62.5,
+          "tol_hz": 40.0,
+          "pass": false
+         },
+         "F2": {
+          "df_hz": 19.5,
+          "tol_hz": 77.8,
+          "pass": true
+         },
+         "F3": {
+          "df_hz": 23.4,
+          "tol_hz": 100.0,
+          "pass": true
+         }
+        },
+        "S3_shape_rms_db": 1.941,
+        "S3_pass": true,
+        "S4_peak_db": 0.2,
+        "S4_no_clip_pass": true,
+        "recorded_env_corr": 0.435,
+        "recorded_env_maxdiff_db": 1.515,
+        "f0_autocorr_hz": 386.8,
+        "qc_pass": true,
+        "pass_index": 4,
+        "rms_matched_db": 0.0
+       }
+      ]
+     }
+    },
+    "shifted_from_sha16": {
+     "o": "5a32d379f87a68a5",
+     "u": "2a4299d6544d7a66"
+    }
+   },
+   "gate_pass": true
+  }
+ ],
+ "registered_factorial_construction_losses": [
+  "s14_p3_d5_f0385_o_to_u"
+ ],
+ "n_registered_losses": 1,
+ "any_construction_invalid": false,
+ "verdict": "READY_FOR_HUMAN_LISTENING"
+}
