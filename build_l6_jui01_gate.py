@@ -23,6 +23,22 @@ line: manifest v2 rank-1 cuts real_ba/di/bu/de/bo (nat_01..05.wav); catches:
 manifest rank-2/3 alternate cuts with unambiguous identity, both option orders
 exercised (catch_01..06.wav).  All stimuli RMS-matched to 0.10.  Provenance
 sha16 recorded POST-WRITE.  Keys SEPARATED: rq_gt_pair/l6_jui01_keys/.
+
+Clarification 2 / natF0-matched rerun (2026-10-06 principal ruling; DR s15):
+the DSS renders are re-rendered at the F0 of each unit's PAIRED NATURAL
+REFERENCE CUT (manifest v2 rank-1 real_* f0_hz; registered table NATF0_HZ,
+asserted against the manifest at build: ba 415.46 / di 413.06 / bu 260.21 /
+de 263.24 / bo 205.34 Hz).  No renderer code change — only the f0 argument
+value.  The first session is INVALID per PR-8 (answers archived under
+rq_gt_pair/l6_jui01_archive/; no backfilling or remedial scoring) — this
+package is the natF0-controlled rerun resolving the F0/realization confound,
+NOT a post-hoc salvage.  Registered framing (DR s15.1): in the INVALID
+first-run data all three 都不是 responses occurred for low-F0 natural
+stimuli while none appeared among the 10 DSS stimuli — an F0/realization
+confound trigger, not a performance claim.  SEED retained at
+20261006+500000: that order was never presented to any listener.  The export
+payload carries the package seed (Amendment-4 seed-marker precedent,
+score_g1c_real_syl_120.py) so the scorer's seed guard is functional.
 """
 import hashlib
 import itertools
@@ -58,13 +74,36 @@ MANIFEST_V2 = os.path.join(GT, "real_syl", "real_syl_manifest_v2.json")
 NAT_DIR = os.path.join(GT, "real_syl")
 
 SEED = 20261006 + 500000        # disjoint: DVI-01 +0/+1e5, DVI-02 +200000
-REGISTER_HZ = 385.0
+# Clarification 2 (DR s15): SEED RETAINED for the natF0 rerun — the seed-
+# 20761006 order was never presented to any listener (first session ran on
+# the pre-bump package), so it is already a fresh order for the rerun.
+#
+# natF0-matched render targets (DR s15.2): each unit renders at the F0 of its
+# PAIRED NATURAL REFERENCE CUT — the manifest v2 rank-1 real_* entry that also
+# supplies the natural-line stimulus.  Registered literal table; the builder
+# asserts the manifest agrees (fail-closed) and uses the manifest value.
+NATF0_HZ = {
+    "ba": 415.46,   # real_ba (v2 rank-1, sha16 a7448cd1e3f46bd9)
+    "di": 413.06,   # real_di (v2 rank-1, sha16 f0bbbf1b6c8114fc)
+    "bu": 260.21,   # real_bu (v2 rank-1, sha16 2a4299d6544d7a66)
+    "de": 263.24,   # real_de (v2 rank-1, sha16 1deb5fbaa20aaeb1)
+    "bo": 205.34,   # real_bo (v2 rank-1, sha16 5a32d379f87a68a5)
+}
 CLO_MS, REL_MS, VOT_MS, VOW_MS = 55.0, 40.0, 20.0, 150.0   # frozen template
 TARGET_RMS = 0.10
 RMS_TOL_DB = 0.1
 F0_TOL_REL = 0.08               # G2 (FE-AE-01 RF convention)
 DUR_TOL_SAMPLES = math.ceil(0.005 * RT_SR)   # +/- one 5 ms frame
-ENV_RATIO_FLOOR = 0.85          # G4(c) recalibrated for this template (DR s11)
+ENV_RATIO_FLOOR = 0.83          # G4(c) natF0-rerun recalibration (DR s15.4,
+#   registered pre-listening, fail-closed): measured 0.8334 (ba/di/bu/de) /
+#   0.8810 (bo) on the frozen path at the natF0 targets — the onset -20 dB
+#   crossing shifts one 5 ms frame later vs the 385 Hz build (F0-regime LF
+#   pulse) and the tail-fade frame enters/exits the count; no mid-vowel frame
+#   below the floor (85-255 ms continuously above body-20 dB).  Follows the
+#   s11.1 pattern (measured worst -> 2-decimal floor); stays tighter than the
+#   fixed-time form's equivalent (170/210 = 0.8095).
+ENV_RATIO_FLOOR_385_REG = 0.85  # registration-build (385 Hz) floor — on
+#   record (DR s11.1); not F0-transferable
 ENV_RATIO_FLOOR_FEAE01 = 0.90   # FE-AE-01 375 ms-template floor (on record)
 ENV_TEFF_FIXED_MARGIN_S = 0.040  # template-independent form: T_eff >= T_nom - 40 ms
 RB_CLOSURE_TOL_DB = 3.0         # closure <= body + 3 dB (FE-AE-01 R-B)
@@ -250,7 +289,7 @@ def derive_distractor_map():
 
 
 # ---- sheet ----------------------------------------------------------------
-def sheet_html(trials):
+def sheet_html(trials, seed):
     rows = []
     for i, t in enumerate(trials):
         c1, c2 = t["option_p1_char"], t["option_p2_char"]
@@ -273,7 +312,7 @@ audio{{display:block;margin-bottom:8px;}}
 </style></head>
 <body>
 <h1>L6-JUI-01 目标字识别听测</h1>
-<p><b>共 {len(trials)} 题</b> · 单次会话 · 导出文件名 g1c_l6_jui01_answers.json</p>
+<p><b>共 {len(trials)} 题</b> · seed marker {seed} · 单次会话 · 导出文件名 g1c_l6_jui01_answers.json</p>
 <p><b>说明。</b>每题播放一段音频。请判断<b>你听到的是哪个字</b>：从两个备选字中
 选出你听到的那个字；如果听到的既不是这两个字，选<b>都不是</b>。凭第一印象作答；
 作答前可以重播。请一次性完成全部 {len(trials)} 题。</p>
@@ -303,7 +342,7 @@ function exportJSON(){{
   }}
   var blob=new Blob([JSON.stringify({{
     answers: answers, ts: new Date().toISOString(), listener: listener,
-    semantic: 'L6_JUI01_RUN', session: 'l6_jui01'
+    semantic: 'L6_JUI01_RUN', session: 'l6_jui01', seed: {seed}
   }},null,2)],{{type:'application/json'}});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='g1c_l6_jui01_answers.json';
@@ -313,9 +352,10 @@ function exportJSON(){{
 </body></html>"""
 
 
-def node_check_sheet(html, n_trials):
+def node_check_sheet(html, n_trials, seed=None):
     """node-checked JS: syntax check + behavioral harness (hard-block on
-    unanswered items and on missing listener id; payload structure)."""
+    unanswered items and on missing listener id; payload structure incl. the
+    package seed — Amendment-4 seed-marker precedent, DR s15.3)."""
     lo = html.lower()
     s0 = lo.index("<script>") + len("<script>")
     s1 = lo.index("</script>")
@@ -333,6 +373,7 @@ def node_check_sheet(html, n_trials):
 const fs = require('fs');
 const js = fs.readFileSync(process.argv[2], 'utf8');
 const N = 21;
+const SEED = process.argv[3] ? Number(process.argv[3]) : null;
 const labels = Array.from({length: N}, (_, i) => 't' + String(i + 1).padStart(2, '0'));
 let captured = null, alerts = [], downloads = [];
 function makeDom(answers, listener) {
@@ -380,6 +421,8 @@ const checks = {
   indices_complete: parsed && parsed.answers.every((a, i) => a.trial_index === i),
   semantic: parsed && parsed.semantic === 'L6_JUI01_RUN',
   session: parsed && parsed.session === 'l6_jui01',
+  seed_carried: parsed && typeof parsed.seed === 'number' &&
+    (SEED === null || parsed.seed === SEED),
   listener_carried: parsed && parsed.listener === 'NODECHECK',
   ts_present: parsed && typeof parsed.ts === 'string' && parsed.ts.length > 0,
 };
@@ -394,7 +437,9 @@ process.exit(Object.values(checks).every(Boolean) ? 0 : 1);
         hp = os.path.join(td, "harness.js")
         with open(hp, "w", encoding="utf-8") as f:
             f.write(harness)
-        r2 = subprocess.run(["node", hp, p], capture_output=True, text=True)
+        r2 = subprocess.run(["node", hp, p]
+                            + ([str(seed)] if seed is not None else []),
+                            capture_output=True, text=True)
         return {"pass": r2.returncode == 0, "stage": "behavior",
                 "stdout": r2.stdout[-1200:], "stderr": r2.stderr[-800:]}
 
@@ -447,6 +492,19 @@ def main():
     manifest = json.load(open(MANIFEST_V2, encoding="utf-8"))
     cuts_by_id = {c["cut_id"]: c for c in manifest["cuts"]}
 
+    # ---- Clarification 2 (DR s15.2): natF0 render targets ------------------
+    # Each unit renders at the f0_hz recorded for its PAIRED natural reference
+    # cut (manifest v2 rank-1).  Assert manifest == registered table, then use
+    # the manifest value (fail-closed on any mismatch or re-selection).
+    natf0 = {}
+    for py, cut_id in NAT_CUTS.items():
+        f0m = cuts_by_id[cut_id].get("f0_hz")
+        if f0m is None or abs(float(f0m) - NATF0_HZ[py]) > 1e-9:
+            raise SystemExit(f"manifest f0_hz for paired cut {cut_id}: "
+                             f"{f0m} != registered natF0 {NATF0_HZ[py]} "
+                             "(DR s15.2) — aborting")
+        natf0[py] = float(f0m)
+
     dmap = derive_distractor_map()
     fmap = dmap["frozen_map"]
     registered_map = {"ba": "de", "di": "ba", "bu": "di", "de": "bu", "bo": "di"}
@@ -458,13 +516,16 @@ def main():
     gate_blocks = {}
 
     # ---- DSS renders (5 distinct, byte-identical presentations) -----------
+    # Clarification 2 (DR s15): natF0-MATCHED — each unit renders at its
+    # paired natural cut's F0 (no fixed register; renderer code unchanged).
     for i, (uid, py, ch, vowel, onset, member) in enumerate(UNITS):
         name = f"dss_{i + 1:02d}.wav"
+        f0 = natf0[py]
         traj = build_cv_trajectory(specs[onset],
                                    np.asarray(a44[vowel], dtype=np.float64),
-                                   f0=REGISTER_HZ, clo_ms=CLO_MS, rel_ms=REL_MS,
+                                   f0=f0, clo_ms=CLO_MS, rel_ms=REL_MS,
                                    vot_ms=VOT_MS, vow_ms=VOW_MS)
-        y, buf, _rstate = render_traj(traj, f0_regime=str(int(REGISTER_HZ)))
+        y, buf, _rstate = render_traj(traj, f0_regime=str(int(round(f0))))
         y = np.asarray(y, dtype=np.float64)
         path = os.path.join(OUT_ROOT, name)
         peak = write_wav_rms(path, y, RT_SR)
@@ -489,16 +550,22 @@ def main():
                 "render_path": "render_audition_runtime.build_cv_trajectory "
                                "+ render_traj (FE-AE-01 post-remediation; "
                                "renderer FROZEN, unchanged)",
-                "render_params": {"f0_hz": REGISTER_HZ, "clo_ms": CLO_MS,
+                "render_params": {"f0_hz": f0,
+                                  "f0_source": f"paired natural cut "
+                                              f"{NAT_CUTS[py]} f0_hz "
+                                              "(manifest v2 rank-1; DR s15.2)",
+                                  "clo_ms": CLO_MS,
                                   "rel_ms": REL_MS, "vot_ms": VOT_MS,
                                   "vow_ms": VOW_MS},
                 "pass": True},
             "G2_f0": {"f0_pyin_hz": round(f0p, 2) if f0p else None,
-                      "target_hz": REGISTER_HZ,
-                      "rel_dev": round(abs(f0p / REGISTER_HZ - 1.0), 4)
+                      "target_hz": f0,
+                      "target_source": f"paired natural cut {NAT_CUTS[py]} "
+                                       "f0_hz (manifest v2 rank-1; DR s15.2)",
+                      "rel_dev": round(abs(f0p / f0 - 1.0), 4)
                       if f0p else None,
                       "tol": F0_TOL_REL,
-                      "pass": bool(f0p and abs(f0p / REGISTER_HZ - 1.0)
+                      "pass": bool(f0p and abs(f0p / f0 - 1.0)
                                    <= F0_TOL_REL)},
             "G3_duration": {"n_samples": int(y_rb.size),
                             "n_template": n_template,
@@ -523,13 +590,22 @@ def main():
                            "recorded, not gated",
                 "rc_boundary_jump_le_8db": bool(
                     envp["boundary_jump_db"] <= RC_BOUNDARY_JUMP_DB),
-                "ratio_floor_this_template": ENV_RATIO_FLOOR,
+                "ratio_floor_natf0_rerun": ENV_RATIO_FLOOR,
+                "ratio_floor_385_registration_on_record":
+                    ENV_RATIO_FLOOR_385_REG,
                 "ratio_floor_feae01_375ms_on_record": ENV_RATIO_FLOOR_FEAE01,
                 "teff_fixed_floor_s": round(envp["t_nominal_s"]
                                             - ENV_TEFF_FIXED_MARGIN_S, 4),
-                "note": "ratio floor recalibrated for the 265 ms template "
-                        "(DR s11, pre-listening, measured); FE-AE-01 0.90 "
-                        "remains the 375 ms-template value on record",
+                "note": "ratio floor recalibrated twice, registered openly "
+                        "pre-listening: s11 (0.85 for the 265 ms template, "
+                        "calibrated on the 385 Hz registration renders) and "
+                        "s15.4 (0.83 for the natF0 rerun renders — the "
+                        "onset/tail -20 dB crossings shift one 5 ms frame "
+                        "with the F0-regime LF pulse; no mid-vowel frame "
+                        "below the floor); the fixed-time form T_eff >= "
+                        "T_nominal - 40 ms (s11.1) is unchanged and is the "
+                        "substance carrier; FE-AE-01 0.90 remains the 375 "
+                        "ms-template value on record",
                 "pass": bool(envp["t_eff_ratio"] >= ENV_RATIO_FLOOR
                              and envp["t_eff_s"] >= envp["t_nominal_s"]
                              - ENV_TEFF_FIXED_MARGIN_S
@@ -545,7 +621,11 @@ def main():
                          "tol_db": RMS_TOL_DB, "peak": round(peak, 4),
                          "peak_lt_0_999": bool(peak < 0.999),
                          "pass": bool(abs(rms_db) <= RMS_TOL_DB and peak < 0.999)},
-            "G6_sha16_postwrite": {"sha16": sha16_bytes(raw), "pass": True},
+            "G6_sha16_postwrite": {"sha16": sha16_bytes(raw),
+                                   "render_f0_hz": f0,
+                                   "note": "sha16 recorded POST-WRITE with "
+                                           "the render F0 (DR s15.4)",
+                                   "pass": True},
         }
         g["pass_all"] = all(v["pass"] for k, v in g.items()
                             if isinstance(v, dict) and "pass" in v)
@@ -553,6 +633,7 @@ def main():
         stimuli[name] = {
             "kind": "dss", "unit_id": uid, "pinyin": py, "character": ch,
             "sha16": g["G6_sha16_postwrite"]["sha16"],
+            "render_f0_hz": f0,
             "n_samples": int(y_rb.size), "sr": sr_rb,
             "f0_pyin_hz": g["G2_f0"]["f0_pyin_hz"],
             "rms": g["G5_level"]["rms"],
@@ -708,8 +789,8 @@ def main():
                              "p2": r["option_p2_char"], "p3": "都不是"}
         r["answer_key_char"] = r["target_char"]
         r["provenance"] = {k: stimuli[r["wav"]][k] for k in
-                           ("sha16", "f0_pyin_hz", "rms", "kind",
-                            "source_cut_id", "manifest_rank")
+                           ("sha16", "render_f0_hz", "f0_pyin_hz", "rms",
+                            "kind", "source_cut_id", "manifest_rank")
                            if k in stimuli[r["wav"]]}
         if r["kind"] == "dss":
             r["provenance"]["envelope_t_eff_ratio"] = \
@@ -721,13 +802,13 @@ def main():
                      if r["kind"] == "catch" and r["target_pos"] == "p1")
 
     # ---- sheet + leak check + node check ----------------------------------
-    html = sheet_html(rows)
+    html = sheet_html(rows, SEED)
     with open(os.path.join(OUT_ROOT, "g1c_l6_jui01.html"), "w",
               encoding="utf-8") as f:
         f.write(html)
     low = html.lower().replace("l6_jui01", "")
     leaks = sorted({tok for tok in LEAK_TOKENS if tok in low})
-    nodecheck = node_check_sheet(html, len(rows))
+    nodecheck = node_check_sheet(html, len(rows), SEED)
     selftest_res = selftest(rows)
 
     # ---- keys (SEPARATED directory) ---------------------------------------
@@ -757,8 +838,46 @@ def main():
                                    f"member {member})",
              "executable_phoneme": f"CV syllable: onset {onset} (dA9 registry "
                                    f"{specs[onset]['place']} stop) + vowel "
-                                   f"{vowel}, register 385 Hz"}
+                                   f"{vowel}, register = paired natural cut "
+                                   f"F0 {natf0[py]} Hz (natF0-matched rerun, "
+                                   f"Clarification 2 / DR s15)"}
             for uid, py, ch, vowel, onset, member in UNITS],
+        "clarification_2_register_supersession_note": (
+            "the registration build's fixed 385 Hz register is replaced per "
+            "unit by the paired natural cut F0 (DR s15); everything else in "
+            "the unit registrations is unchanged"),
+        "clarification_2": {
+            "title": "Rerun design (2026-10-06) — natF0-matched DSS "
+                     "rendering (DR s15)",
+            "ruling_core": ("JUI-01 rerun adopts natF0-matched DSS rendering; "
+                            "natural references remain the existing certified "
+                            "cuts (no re-selection); the first run remains "
+                            "INVALID per PR-8 (no backfilling or remedial "
+                            "scoring; archived answers stay archived); the "
+                            "rerun resolves the identified F0/realization "
+                            "confound, NOT a post-hoc salvage"),
+            "natf0_table": {py: {"character": unit_by_pinyin[py][2],
+                                 "paired_cut": NAT_CUTS[py],
+                                 "f0_hz": natf0[py]} for py in NAT_CUTS},
+            "seed_decision": "retained 20261006+500000 — that order was "
+                             "never presented to any listener (first session "
+                             "ran on the pre-bump package)",
+            "registered_framing": (
+                "In the INVALID first-run data, all three 都不是 responses "
+                "occurred for low-F0 natural stimuli, while none appeared "
+                "among the 10 DSS stimuli; this pattern suggests an "
+                "F0/realization confound and therefore triggers a "
+                "natF0-controlled rerun."),
+            "prohibited_performance_claim": (
+                "'385 Hz DSS is more assignable than low-F0 natural slices' "
+                "— must NOT be recorded as a performance claim anywhere"),
+            "export_payload_seed": SEED,
+            "first_run_archive": "rq_gt_pair/l6_jui01_archive/ (answers "
+                                 "archived; the archived score out there is "
+                                 "a misaligned artifact — old answers scored "
+                                 "against rebuilt keys — and must not be "
+                                 "cited as first-run scoring)",
+        },
         "distractor_map": dmap,
         "listener_exclusion_rules": [
             "missing listener id -> UNATTESTED (must not be cited)",
@@ -784,7 +903,13 @@ def main():
         "export_contract": {"semantic": "L6_JUI01_RUN", "session": "l6_jui01",
                             "answers_file": "g1c_l6_jui01_answers.json",
                             "answer_values": ["p1", "p2", "p3"],
-                            "p3_meaning": "都不是 (Other)"},
+                            "p3_meaning": "都不是 (Other)",
+                            "seed_field": SEED,
+                            "seed_field_note": "export payload carries the "
+                                               "package seed (Amendment-4 "
+                                               "seed-marker precedent) — "
+                                               "scorer seed guard is "
+                                               "functional (DR s15.3)"},
     }
     with open(os.path.join(KEYS_DIR, "l6_jui01_keys.json"), "w",
               encoding="utf-8") as f:
@@ -798,13 +923,30 @@ def main():
     out = {
         "gate": "L6-JUI-01 joint-unit identity recognition — stimulus "
                 "construction + machine gate + sheet package (DR frozen at "
-                "155b130; Clarification 1 in force)",
+                "155b130; Clarification 1 in force; Clarification 2 "
+                "natF0-matched rerun in force, DR s15)",
         "date": datetime.now(timezone.utc).isoformat(),
         "governing_dr": DR,
         "repo_head_at_registration": "155b130",
+        "clarification_2_rerun": {
+            "natf0_targets_hz": dict(natf0),
+            "f0_source": "manifest v2 rank-1 paired cut f0_hz (asserted == "
+                         "registered NATF0_HZ at build; DR s15.2)",
+            "first_run": "INVALID per PR-8 — answers archived under "
+                         "rq_gt_pair/l6_jui01_archive/, no backfilling or "
+                         "remedial scoring",
+            "registered_framing": (
+                "In the INVALID first-run data, all three 都不是 responses "
+                "occurred for low-F0 natural stimuli, while none appeared "
+                "among the 10 DSS stimuli; this pattern suggests an "
+                "F0/realization confound and therefore triggers a "
+                "natF0-controlled rerun."),
+            "seed_decision": "retained 20261006+500000 (order never "
+                             "presented to any listener)"},
         "renderer": "FROZEN PATH REUSED — build_cv_trajectory + render_traj, "
                     "PCF-1 carrier 28542a8b3fdf6eac, FE-AE-01 "
-                    "post-remediation; no renderer code touched",
+                    "post-remediation; no renderer code touched (rerun "
+                    "changes the f0 ARGUMENT only, DR s15)",
         "clarification_1_core_sentence": CLARIFICATION_CORE,
         "n_units": 5, "n_dss_trials": 10, "n_natural_trials": 5,
         "n_catch_trials": 6, "n_trials": len(rows),

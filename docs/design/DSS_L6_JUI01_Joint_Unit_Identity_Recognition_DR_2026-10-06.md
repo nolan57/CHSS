@@ -1,7 +1,7 @@
 # DR — L6-JUI-01: Joint-Unit Identity Recognition (target-character recognition)
 
 - **Date:** 2026-10-06
-- **Status:** PRE-REGISTERED — frozen at registration; the builder (`build_l6_jui01_gate.py`) was executed only AFTER this document was written, per the Layer-6 discipline (*先写 DR → 冻结单位集/干扰字映射/判据 → 才生成刺激 → 才听测*). No human listening has occurred; no results are claimed.
+- **Status:** PRE-REGISTERED — frozen at registration; the builder (`build_l6_jui01_gate.py`) was executed only AFTER this document was written, per the Layer-6 discipline (*先写 DR → 冻结单位集/干扰字映射/判据 → 才生成刺激 → 才听测*). No human listening has occurred; no results are claimed. **Amendment (2026-10-06, §15 appended):** the first listening session HAS since occurred and was ruled **INVALID per PR-8**; §15 registers the natF0-matched rerun design. §1–§14 are preserved as the registration record; §15 supersedes them only where it explicitly says so.
 - **Registered by:** principal ruling establishing the JUI (Joint-Unit Identity) track alongside the DVI track; ruling text encoded verbatim in §1–§3, §8–§9.
 - **Repo head at registration:** 155b130
 - **Governing prior evidence:** PCF-1 adopted carrier (`pcf1_canonical_phonemes.json`, sha16 `28542a8b3fdf6eac`, adopted from `certified_realization_set.json`); the certified realization set (5 vowels, members a/i/u/e/o `_cand_00`); FE-AE-01 amplitude-envelope remediation (post-remediation render path = the existing path, reused unchanged); `verify_render_envelope_gate` (the envelope method reused here); natural CV-syllable manifest v2/v3 (`rq_gt_pair/real_syl/real_syl_manifest_v2.json`, `..._v3.json`); L6-DVI-01/02 dimension-isolation line (parent evidence for the DVI layer of the policy).
@@ -165,3 +165,56 @@ Two template-specific conflicts were measured on the frozen path during pre-regi
 - **L6-DVI-02** (P2/P3 extended-dimension localization, `DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md`) is **untouched** by this DR — the DVI layer's "why does it sound like another phoneme" instrument.
 - **N≥5 panel** is a **separate track** (formalization of both DVI localization and P-A acceptance); nothing in this DR pre-loads or constrains it beyond the registered P-A rule.
 - The three tracks run in parallel by ruling; Case A/B/C (§8) is the registered joint-reading frame at adjudication time.
+
+## 15. Clarification 2 / Rerun design (2026-10-06) — natF0-matched DSS rendering
+
+**Status: REGISTERED AMENDMENT (principal ruling, 2026-10-06), recorded BEFORE the rerun stimuli were (re)generated; repo head at amendment 3105136.** For the rerun package only, this section supersedes the §6 DSS-line field "register **385 Hz only**" and the §3 `executable_phoneme` register notes ("register 385 Hz" → per-unit natF0 per §15.2). Every other frozen element of this DR — §2 question/response format, §3 unit set and honesty registration, §4 Clarification 1, §5 distractor map, §6 session structure, §7 machine-gate list, §8 adjudication cases, §9 P-A/P-B/P-C, §10 scoring, §11 recalibrations, §13 exclusions — remains in force unchanged.
+
+### 15.1 Ruling (encoded verbatim)
+
+- "JUI-01 rerun: adopt natF0-matched DSS rendering. Each of the 5 certified units (ba/di/bu/de/bo) is rendered at the F0 of its paired natural reference cut (real_ba/di/bu/de/bo from manifest v2/v3 — read their recorded pyin F0: approximately ba 415, di 404-413, bu 260, de 262, bo 205 Hz — use the manifest's exact f0_hz values)."
+- "Natural references remain the existing certified cuts — NO re-selection."
+- "Neutral instructions (already restored — verify the sheet has no listener-behavior prompts like "果断选都不是")."
+- "The first run remains INVALID per PR-8 — no backfilling or remedial scoring; the archived first-session answers stay archived."
+- "The rerun resolves the identified F0/realization confound, NOT a post-hoc salvage of first-run results."
+- **Registered framing (corrects the earlier performance-claim wording):** "In the INVALID first-run data, all three 都不是 responses occurred for low-F0 natural stimuli, while none appeared among the 10 DSS stimuli; this pattern suggests an F0/realization confound and therefore triggers a natF0-controlled rerun." The sentence **"385 Hz DSS is more assignable than low-F0 natural slices" must NOT be recorded as a performance claim anywhere.**
+
+### 15.2 Unit → natF0 mapping
+
+The render F0 of each DSS unit = the recorded pyin F0 of **its paired natural reference cut** — the manifest v2 rank-1 entry that also supplies the natural-line stimulus (single source of truth; the builder reads `f0_hz` from the manifest at build time and asserts it equals this registered table, fail-closed):
+
+| unit | character | paired natural cut (manifest v2, rank 1) | cut sha16 | natF0 target (Hz) |
+|:--|:--|:--|:--|:--|
+| jui_ba | 爸 | real_ba | a7448cd1e3f46bd9 | **415.46** |
+| jui_di | 地 | real_di | f0bbbf1b6c8114fc | **413.06** |
+| jui_bu | 不 | real_bu | 2a4299d6544d7a66 | **260.21** |
+| jui_de | 得 | real_de | 1deb5fbaa20aaeb1 | **263.24** |
+| jui_bo | 波 | real_bo | 5a32d379f87a68a5 | **205.34** |
+
+Provenance of the numbers: `rq_gt_pair/real_syl/real_syl_manifest_v2.json` → `cuts[].f0_hz` (`librosa.pyin` median over the vowel span) for exactly the five paired cuts. The manifest-v3 anchors carry the same values for ba/bu/de/bo (415.46 / 260.21 / 263.24 / 205.34); the v3 di-line anchor `real_syl_v3_di_P2b` (403.63 Hz) is **not** the paired cut — the paired natural reference for di remains the v2 rank-1 `real_di` (413.06 Hz, sha16 f0bbbf1b6c8114fc), inside the ruling's stated 404–413 Hz window. The di rank-2 cut `real_di_2` (404.8 Hz) is a catch/cut variant, not the paired reference.
+
+### 15.3 What changes / what does not
+
+**Changes (rerun package only):**
+1. The DSS render F0: per-unit natF0 (§15.2) replaces the fixed 385 Hz register as the `build_cv_trajectory`/`render_traj` f0 argument. **No renderer code changes** — only the f0 argument value; the render path, carrier, geometry, and 265 ms template (clo 55 / rel 40 / vot 20 / vow 150) are untouched.
+2. The G2 F0 gate evaluates against the per-unit natF0 target instead of 385 Hz, and the G4(c) envelope ratio floor is recalibrated for the natF0 renders (0.85 → 0.83; §15.4 — measured, pre-listening, fail-closed; the §11.1 fixed-time form is unchanged and remains the substance carrier).
+3. Per-stimulus provenance records the render F0 next to the post-write sha16 (G6, augmented).
+4. The sheet export payload additionally carries the package **seed** (seed-marker precedent: `score_g1c_real_syl_120.py` Amendment-4 guard, DVI-02 sheet seed marker) so the scorer's seed-mismatch guard is functional end-to-end; the node-check harness asserts it.
+
+**Unchanged:** the unit set and characters (爸/地/不/得/波); the frozen distractor map (§5); the natural reference cuts (manifest v2 rank-1 — **no re-selection**) and the catch cuts (rank-2/3); the session structure (21 trials = 10 DSS × 2 byte-identical presentations + 5 natural + 6 catches, one randomized order); the neutral sheet instructions; the scoring rules and the formal P-A acceptance rule (§9/§10); the leak rules, hard-block export, node-checked JS, synthetic-responder self-test.
+
+**Session seed decision:** **RETAINED at 20261006+500000 (= 20761006).** That order has never been presented to any listener (the first session ran on the pre-bump package), so it is already a fresh order for the rerun listener; no further bump.
+
+### 15.4 Machine-gate additions for the rerun (per DSS stimulus; natural/catch checks unchanged)
+
+- **G2 (rerun form):** pyin median F0 within **|f0/natF0 − 1| ≤ 0.08** against the unit's **own natF0 target** (§15.2), not 385 Hz.
+- **G4(c) — registered recalibration for the natF0 renders (pre-listening, measured, fail-closed; DR §11 / DVI-02 §12 precedent; no renderer/template/decision-rule change):** the §11.1 ratio floor **0.85 was calibrated on the 385 Hz registration renders** (measured 0.8572 uniform there) and **does not transfer to the natF0 renders**: on the frozen path at the §15.2 F0s the instrument measures **0.8334 on ba/di/bu/de and 0.8810 on bo**. Mechanism (frame-exact, on the written stimuli): the below-(body-peak−20 dB) frames are exclusively the onset rise (55–80 ms — one 5 ms frame later than at 385 Hz, F0-regime-dependent LF pulse shape) and the final tail-fade frame (260 ms; absent on bo) — **no mid-vowel frame is below the floor** (85–255 ms continuously above), i.e. crossing-point bookkeeping, not an envelope defect; T_eff = T_nominal − 35 ms. **Registered recalibration (natF0 rerun renders only): ratio ≥ 0.83 AND the fixed-time form T_eff ≥ T_nominal − 40 ms (unchanged; passes 175/185 ms vs 170 ms).** The fixed-time form remains the substance carrier; the 0.85 registration-build value and the FE-AE-01 0.90 (375 ms template) stay on record. G4(a,b,d) as registered (§7, with the §11.2 RD form) — all pass on the natF0 renders (closure 18.9–48.8 dB below body; boundary jumps ≤ 8 dB; RD recalibrated form pass, carried 115 ms reading recorded-not-gated).
+- **G5 (unchanged):** RMS 0.10 matched across ALL stimuli (|20·log10(rms/0.10)| ≤ 0.1 dB), peak < 0.999.
+- **G6 (augmented):** provenance sha16 recorded POST-WRITE **with the render F0 recorded per stimulus** in the same gate block and in the separated keys.
+- G1 provenance chain (now: label → render call parameters **with the per-unit natF0** → carrier), G3 duration, G7 presentation byte-identity, sheet leak check = 0, self-test, node check: all as §7.
+
+### 15.5 First-run status (PR-8) and framing cautions
+
+The first session remains **INVALID per PR-8**: its answers stay archived under `rq_gt_pair/l6_jui01_archive/` and must not be backfilled, re-scored, or remedially scored; the rerun is a NEW listening round on the natF0 package. The registered framing of the motivating observation is §15.1's final bullet — an F0/realization confound trigger, not a performance result.
+
+Archive cautions (recorded so the archive is read correctly): (a) the first session's verdict of record is the README decision-log entry (catches 4/6 → NO_VERDICT_SESSIONS_INVALID); (b) the archived file `rq_gt_pair/l6_jui01_archive/score_l6_jui01_out_seed60601006.json` is a **misaligned scoring artifact, not the first session's verdict** — it was produced by scoring the archived first-session answers against the rebuilt seed-20761006 keys (its catch rows equal the rebuilt keys' catch map and its verdict, catches 2/6, contradicts the decision-log account); it stays in the archive as evidence of why the seed guard exists, and must not be cited as first-run scoring; (c) the rerun export payload's seed field makes this failure mode structurally impossible going forward.
