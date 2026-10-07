@@ -212,9 +212,15 @@ def main():
         }
 
     # ---- verdict per DR section 7 (curves under the resolved convention) ----
+    # PARTIAL-panel guard: missing sessions are skipped from the verdict; any
+    # missing session forces a non-terminal verdict (DR requires all core+reverse
+    # sessions for terminal states).
+    missing_sessions = sorted((set(CORE) | set(REVERSE)) - set(sessions))
     core_pass = {d: [] for d in DIMS}
     core_dir_detail = {}
     for sid in sorted(CORE):
+        if sid not in sessions:
+            continue
         s = sessions[sid]
         for dim in DIMS:
             ev = s["dims"][dim]
@@ -229,6 +235,8 @@ def main():
                 "dir_evaluable": ev["dir_evaluable"]}
     rev_pass = {d: [] for d in DIMS}
     for sid in sorted(REVERSE):
+        if sid not in sessions:
+            continue
         s = sessions[sid]
         for dim in DIMS:
             ev = s["dims"][dim]
@@ -238,13 +246,21 @@ def main():
 
     n_core_pass = {d: sum(core_pass[d]) for d in DIMS}
     localized = [d for d in DIMS if n_core_pass[d] >= 2]
-    per_direction = {sid: [d for d in DIMS if core_dir_detail[f"{sid}:{d}"]["pass"]]
+    per_direction = {sid: [d for d in DIMS if core_dir_detail.get(f"{sid}:{d}", {}).get("pass")]
                      for sid in sorted(CORE)}
     multi = any(len(v) >= 2 for v in per_direction.values())
     bias = any(sum(rev_pass[d]) >= 2 and n_core_pass[d] <= 1 for d in DIMS)
 
-    core_valid = all(sessions[s]["session_valid"] for s in sorted(CORE))
-    if not all_valid or not core_valid:
+    core_valid = all(sessions[s]["session_valid"] for s in sessions
+                     if s in CORE)
+    partial_panel = bool(missing_sessions) or not all_valid
+    if partial_panel:
+        # DR: terminal states require ALL core+reverse sessions present and
+        # valid; a partial panel emits per-session curves only.
+        verdict = (f"NO_VERDICT_PANEL_INCOMPLETE ({len(sessions)}/"
+                   f"{len(set(CORE) | set(REVERSE))} sessions; missing: "
+                   + ", ".join(missing_sessions) + ")")
+    elif not core_valid:
         # DR section 6 + Amendment 5: neither convention admissible -> session
         # INVALID; with core sessions invalid no terminal state may be issued
         # (PR-8 precedent: archived INVALID, no verdict, diagnosis + re-run).
