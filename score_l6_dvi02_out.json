@@ -1,12 +1,123 @@
 {
  "scorer": "L6-DVI-02 registered decision logic (DR section 7): per-pair ordered adjudication D5->D6->D7 with stop-at-localization keyed to the core session; bidirectional DIMENSION_LOCALIZED terminal; Amendment-5 dual-convention session validity carried",
- "date": "2026-10-07T04:52:10.468388+00:00",
+ "date": "2026-10-07T09:28:15.092011+00:00",
  "governing_dr": "docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md",
  "package_registered_at_head": "b0b75ac",
  "single_listener_pilot": "directional only (existing convention)",
- "sessions": {},
+ "sessions": {
+  "s01_p2_d5_i_to_e": {
+   "session": "s01_p2_d5_i_to_e",
+   "pair": "P2",
+   "dim": "D5",
+   "core": true,
+   "direction": "i_to_e",
+   "kind": "main",
+   "listener": "001",
+   "convention": "I",
+   "convention_S_catches": "8/10",
+   "convention_I_catches": "10/10",
+   "convention_I_detail": {
+    "foil_identity_catches": "5/5",
+    "target_identity_catches": "5/5",
+    "b_on_target_identity_catch": 0
+   },
+   "catch_threshold": 9,
+   "session_valid": true,
+   "n_answered": 51,
+   "n_trials": 51,
+   "registered_losses": [],
+   "construction_separability_status": "TESTABLE",
+   "dim_detail": {
+    "curve_kn": {
+     "0.0": "0/7",
+     "0.25": "0/7",
+     "0.5": "0/7",
+     "0.75": "0/7",
+     "1.0": "0/7"
+    },
+    "curve_p": {
+     "0.0": 0.0,
+     "0.25": 0.0,
+     "0.5": 0.0,
+     "0.75": 0.0,
+     "1.0": 0.0
+    },
+    "wilson": {
+     "0.0": [
+      0.0,
+      0.0,
+      0.3543
+     ],
+     "0.25": [
+      0.0,
+      0.0,
+      0.3543
+     ],
+     "0.5": [
+      0.0,
+      0.0,
+      0.3543
+     ],
+     "0.75": [
+      0.0,
+      0.0,
+      0.3543
+     ],
+     "1.0": [
+      0.0,
+      0.0,
+      0.3543
+     ]
+    },
+    "dir_evaluable": true,
+    "DIR1_dp": 0.0,
+    "DIR1_pass": false,
+    "DIR2_adjacent": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "DIR2_pass": true,
+    "DIR3_pass": true,
+    "endpoint_sanity_P0": 0.0,
+    "INVALID_PATH": false
+   },
+   "morph_foil_attribution_cells": [],
+   "natural_control": [
+    {
+     "lam": 0.0,
+     "foil_attribution": 0,
+     "answer_key": "a"
+    },
+    {
+     "lam": 0.0,
+     "foil_attribution": 0,
+     "answer_key": "b"
+    },
+    {
+     "lam": 1.0,
+     "foil_attribution": 0,
+     "answer_key": null
+    }
+   ],
+   "dss_probe_foil_attribution": [
+    {
+     "pitch": "120",
+     "foil_attribution": 1
+    },
+    {
+     "pitch": "385",
+     "foil_attribution": 1
+    },
+    {
+     "pitch": "natf0",
+     "foil_attribution": 1
+    }
+   ]
+  }
+ },
  "missing_answer_sessions": [
-  "s01_p2_d5_i_to_e",
   "s03_p2_d6_i_to_e",
   "s04_p2_d6_e_to_i",
   "s05_p2_d7_i_to_e",
@@ -49,10 +160,13 @@
   "P2": {
    "ordered_walk": {
     "D5": {
-     "core_session": null,
+     "core_session": "s01_p2_d5_i_to_e",
      "reverse_session": null,
-     "status": "NOT_EVALUABLE",
-     "reason": "core session missing from the package (degenerate package / registered loss)"
+     "core_pass": false,
+     "reverse_pass": null,
+     "reverse_evidence": "unavailable",
+     "status": "ADJUDICATED_NOT_LOCALIZING",
+     "reverse_note": "reverse session missing/invalid/degenerate — bidirectional evidence unavailable for this dim"
     },
     "D6": {
      "core_session": null,
@@ -98,5 +212,5 @@
   }
  },
  "cross_pair_synthesis": null,
- "verdict": "NO_VERDICT_PANEL_INCOMPLETE (0/11 adjudication sessions answered; missing: s01_p2_d5_i_to_e, s03_p2_d6_i_to_e, s04_p2_d6_e_to_i, s05_p2_d7_i_to_e, s06_p2_d7_e_to_i, s07_p3_d5_o_to_u, s08_p3_d5_u_to_o, s09_p3_d6_o_to_u, s10_p3_d6_u_to_o, s11_p3_d7_o_to_u, s12_p3_d7_u_to_o)"
+ "verdict": "NO_VERDICT_PANEL_INCOMPLETE (1/11 adjudication sessions answered; missing: s03_p2_d6_i_to_e, s04_p2_d6_e_to_i, s05_p2_d7_i_to_e, s06_p2_d7_e_to_i, s07_p3_d5_o_to_u, s08_p3_d5_u_to_o, s09_p3_d6_o_to_u, s10_p3_d6_u_to_o, s11_p3_d7_o_to_u, s12_p3_d7_u_to_o)"
 }
