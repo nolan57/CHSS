@@ -312,7 +312,18 @@ def main():
                                "round not yet performed"}
     else:
         answers = json.load(open(ANSWERS, encoding="utf-8"))
-        res = score_session(keys, answers)
+        # seed-mismatch guard (DVI-02 PACKAGE_SEED_MISMATCH precedent): answers
+        # from a different presentation order are not scorable against these keys
+        if keys.get("seed") is not None and answers.get("seed") is not None                 and keys["seed"] != answers["seed"]:
+            res = {"gate": "L6-JUI-01 scorer", "governing_dr": DR,
+                   "date": datetime.now(timezone.utc).isoformat(),
+                   "session": keys.get("session"),
+                   "verdict": "NO_VERDICT_SEED_MISMATCH",
+                   "verdict_note": f"answers seed {answers.get('seed')} != "
+                                   f"keys seed {keys.get('seed')} — archive "
+                                   "the answers file and re-run the current sheet"}
+        else:
+            res = score_session(keys, answers)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print("wrote", OUT)

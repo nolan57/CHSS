@@ -57,7 +57,7 @@ REG_PATH = os.path.join(BASE, "dA9_registry.json")
 MANIFEST_V2 = os.path.join(GT, "real_syl", "real_syl_manifest_v2.json")
 NAT_DIR = os.path.join(GT, "real_syl")
 
-SEED = 20261006 + 400000        # disjoint: DVI-01 +0/+1e5, DVI-02 +200000
+SEED = 20261006 + 500000        # disjoint: DVI-01 +0/+1e5, DVI-02 +200000
 REGISTER_HZ = 385.0
 CLO_MS, REL_MS, VOT_MS, VOW_MS = 55.0, 40.0, 20.0, 150.0   # frozen template
 TARGET_RMS = 0.10
@@ -275,7 +275,7 @@ audio{{display:block;margin-bottom:8px;}}
 <h1>L6-JUI-01 目标字识别听测</h1>
 <p><b>共 {len(trials)} 题</b> · 单次会话 · 导出文件名 g1c_l6_jui01_answers.json</p>
 <p><b>说明。</b>每题播放一段音频。请判断<b>你听到的是哪个字</b>：从两个备选字中
-选出你听到的那个字；如果听到的既不是这两个字，选<b>都不是</b>。凭第一印象作答；
+选出你听到的那个字；如果听到的既不是这两个字，选<b>都不是</b>。凭第一印象作答；</p><p><b>注意。</b><span style='color:#b00'>有若干题的正确答案就是<b>「都不是」</b>——如果你听到的声音不是任何备选字，请果断选择「都不是」，不要勉强归类到某个字。</span></p><p><b>说明续。</b>
 作答前可以重播。请一次性完成全部 {len(trials)} 题。</p>
 {''.join(rows)}
 <p><label>Your name / listener id: <input type='text' id='listener'></label>
