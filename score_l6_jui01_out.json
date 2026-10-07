@@ -1,8 +1,241 @@
 {
- "gate": "L6-JUI-01 scorer",
+ "gate": "L6-JUI-01 scorer (DR section 10 registered rules)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
- "date": "2026-10-07T10:33:46.118345+00:00",
+ "date": "2026-10-07T10:51:40.666461+00:00",
  "session": "l6_jui01",
- "verdict": "NO_RESULTS_YET",
- "verdict_note": "no answers file at rq_gt_pair\\l6_jui01\\g1c_l6_jui01_answers.json — listening round not yet performed"
+ "clarification_1_effective_n": 5,
+ "listener": "001",
+ "attested": true,
+ "catches": {
+  "n": 6,
+  "correct": 4,
+  "required": 5,
+  "rows": [
+   {
+    "trial_id": "l6_jui01_t04",
+    "unit_id": "jui_de",
+    "class": "other",
+    "correct": false
+   },
+   {
+    "trial_id": "l6_jui01_t05",
+    "unit_id": "jui_ba",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_t07",
+    "unit_id": "jui_bu",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_t09",
+    "unit_id": "jui_di",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_t11",
+    "unit_id": "jui_bo",
+    "class": "other",
+    "correct": false
+   },
+   {
+    "trial_id": "l6_jui01_t13",
+    "unit_id": "jui_ba",
+    "class": "target",
+    "correct": true
+   }
+  ]
+ },
+ "natural_reference": {
+  "per_unit": {
+   "jui_di": {
+    "class": "target",
+    "correct": true,
+    "presentations": 1,
+    "note": "single presentation on the natural line — the both-presentation strict rule degenerates to single-presentation correctness (registered)"
+   },
+   "jui_bu": {
+    "class": "target",
+    "correct": true,
+    "presentations": 1,
+    "note": "single presentation on the natural line — the both-presentation strict rule degenerates to single-presentation correctness (registered)"
+   },
+   "jui_ba": {
+    "class": "other",
+    "correct": false,
+    "presentations": 1,
+    "note": "single presentation on the natural line — the both-presentation strict rule degenerates to single-presentation correctness (registered)"
+   },
+   "jui_bo": {
+    "class": "target",
+    "correct": true,
+    "presentations": 1,
+    "note": "single presentation on the natural line — the both-presentation strict rule degenerates to single-presentation correctness (registered)"
+   },
+   "jui_de": {
+    "class": "other",
+    "correct": false,
+    "presentations": 1,
+    "note": "single presentation on the natural line — the both-presentation strict rule degenerates to single-presentation correctness (registered)"
+   }
+  },
+  "n_units": 5,
+  "units_correct": 3,
+  "rate": 0.6,
+  "wilson": {
+   "p": 0.6,
+   "lo": 0.2307,
+   "hi": 0.8824
+  },
+  "floor": 0.8
+ },
+ "dss_unit_level": {
+  "per_unit": {
+   "jui_ba": {
+    "character": "爸",
+    "pinyin": "ba",
+    "distractor_character": "得",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_bo": {
+    "character": "波",
+    "pinyin": "bo",
+    "distractor_character": "地",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_bu": {
+    "character": "不",
+    "pinyin": "bu",
+    "distractor_character": "地",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_de": {
+    "character": "得",
+    "pinyin": "de",
+    "distractor_character": "不",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_di": {
+    "character": "地",
+    "pinyin": "di",
+    "distractor_character": "爸",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "substitution",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "substitution",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 1.0,
+    "failure_rate": 0.0
+   }
+  },
+  "rule": "strict — both presentations answered target (Clarification 1: byte-identical presentations, effective N=5, no pseudoreplication)",
+  "n_units": 5,
+  "units_recognized": 4,
+  "rate": 0.8,
+  "wilson": {
+   "p": 0.8,
+   "lo": 0.3755,
+   "hi": 0.9638
+  },
+  "presentation_1_diagnostic": {
+   "n": 5,
+   "correct": 4,
+   "note": "diagnostic only — never substitutes the strict rule"
+  },
+  "presentation_2_diagnostic": {
+   "n": 5,
+   "correct": 4,
+   "note": "diagnostic only — never substitutes the strict rule"
+  }
+ },
+ "verdict": "NO_VERDICT_SESSIONS_INVALID",
+ "verdict_note": "catches 4/6 < 5/6",
+ "pilot_directional": null
 }
