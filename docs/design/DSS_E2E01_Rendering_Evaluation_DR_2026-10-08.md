@@ -216,4 +216,8 @@ Everything else in §7–§8 is unchanged (Q1/Q2, randomization seed 20261008, s
 
 The Amendment-1 re-run (launched 2026-10-08 ~14:33) **passed G1 (all checks, 15 targets, 2/2/1 per category) and passed G2 (byte-parity 3/3)**, then crashed in `build_package`'s bridge-interleaving with `IndexError: list index out of range` (`primary[9 + i]` assumed 18 primary trials). The crash occurred after the hard gates and before any package wav was written (package wavs = 0); the run wrote no out JSON (crash before the evidence write), which is itself being hardened — crash evidence will be written going forward. No stimulus exists from that run; nothing to remediate beyond the arithmetic fix.
 
+### A2.3 Verification-check fix record (q1_before_q2)
+
+The next full run generated the complete package (55 wavs) and evaluated **G1 ✓ G2 ✓ G3 ✓ G5 ✓** with G4 failing on the single check `q1_before_q2`. Evidence review of the generated sheet showed the **stimulus package is correct**: pair trials carry Q1 before Q2 (measured positions 247 < 451), bridge trials carry Q2 only with no Q1 (DR §6). The **check** was wrong: it demanded a Q1 marker in every `<fieldset>` block, including bridge blocks where DR §6 deliberately omits Q1. The check is corrected to be kind-aware (pair: Q1 present and before Q2; single: Q1 absent and Q2 present). No stimulus, question, or protocol change.
+
 

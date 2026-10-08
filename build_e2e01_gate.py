@@ -687,10 +687,16 @@ def evaluate_g4(entries, html):
     ids = [e["trial_id"] for e in entries]
     sheet_ids = re.findall(r'<fieldset id="([^"]+)"', html)
     blocks = html.split("<fieldset")[1:]
-    q_order = all(b.find('data-q1="1"') != -1
-                  and (b.find('data-qlabel="q2"') == -1
-                       or b.find('data-q1="1"') < b.find('data-qlabel="q2"'))
-                  for b in blocks)
+    # kind-aware (A2.3 fix): Q1 exists only on pair trials and precedes Q2
+    # there; bridge ("single") trials carry Q2 ONLY (DR s6) and must NOT
+    # carry Q1.
+    q_order = all(
+        (b.find('data-q1="1"') != -1
+         and b.find('data-q1="1"') < b.find('data-qlabel="q2"'))
+        if 'data-kind="pair"' in b
+        else (b.find('data-q1="1"') == -1
+              and b.find('data-qlabel="q2"') != -1)
+        for b in blocks)
     pkg_wavs = {f for f in os.listdir(PKG) if f.endswith(".wav")}
     key_wavs = {a["wav"] for e in entries for a in e["arms"].values()}
     ref_eq_nat = all(
