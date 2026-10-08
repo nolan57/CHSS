@@ -1,0 +1,357 @@
+{
+ "gate": "E2E-01 scorer (DR s8/s9)",
+ "date": "2026-10-08T12:12:32.085404+00:00",
+ "governing_dr": "docs/design/DSS_E2E01_Rendering_Evaluation_DR_2026-10-08.md",
+ "answers_file": "rq_gt_pair\\e2e01\\001\\e2e01_answers.json",
+ "answers_sheet_sha16": "CE804EC902B73430",
+ "listener": "001",
+ "validity": {
+  "completeness_ok": true,
+  "missing": [],
+  "attested": true,
+  "sentinel_detected": "3/3",
+  "sentinel_rows": [
+   {
+    "trial_id": "e2e01_t05",
+    "category": "known-residual",
+    "q1_preferred_role": "natural",
+    "q2_degraded": 1,
+    "detected": true
+   },
+   {
+    "trial_id": "e2e01_t10",
+    "category": "mixed",
+    "q1_preferred_role": "natural",
+    "q2_degraded": 1,
+    "detected": true
+   },
+   {
+    "trial_id": "e2e01_t12",
+    "category": "normal",
+    "q1_preferred_role": "natural",
+    "q2_degraded": 1,
+    "detected": true
+   }
+  ],
+  "session_valid": true
+ },
+ "conventions": {
+  "q2_readout": "per-trial Q2 = rating of the role named in keys q2_target_role (dss); blindness preserved on the sheet",
+  "sentinel_exclusion": "sentinel trials are excluded from category means (their DSS arm is the registered degradation, not a DSS rendering); they score validity only",
+  "results_language": "Targets were selected under the preregistered R1 residual-containing operational definition (Amendment 1 A1.6); E1 perception determines whether they exhibit different product-level quality. This output is NOT a statement that the residual is proven by selection."
+ },
+ "per_trial": [
+  {
+   "trial_id": "e2e01_t01",
+   "position": 1,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "normal",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t02",
+   "position": 2,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "known-residual",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t03",
+   "position": 3,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "mixed",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t04",
+   "position": 4,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "known-residual",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t05",
+   "position": 5,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "known-residual",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2e01_t06",
+   "position": 6,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "normal",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t07",
+   "position": 7,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "known-residual",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t08",
+   "position": 8,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "mixed",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t09",
+   "position": 9,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "mixed",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t10",
+   "position": 10,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "mixed",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2e01_t11",
+   "position": 11,
+   "kind": "bridge",
+   "q2": 5,
+   "bridge_role": "jui_natural"
+  },
+  {
+   "trial_id": "e2e01_t12",
+   "position": 12,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "normal",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2e01_t13",
+   "position": 13,
+   "kind": "bridge",
+   "q2": 5,
+   "bridge_role": "jui_natural"
+  },
+  {
+   "trial_id": "e2e01_t14",
+   "position": 14,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "known-residual",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t15",
+   "position": 15,
+   "kind": "bridge",
+   "q2": 4,
+   "bridge_role": "jui_dss"
+  },
+  {
+   "trial_id": "e2e01_t16",
+   "position": 16,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "mixed",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t17",
+   "position": 17,
+   "kind": "bridge",
+   "q2": 4,
+   "bridge_role": "jui_dss"
+  },
+  {
+   "trial_id": "e2e01_t18",
+   "position": 18,
+   "kind": "primary",
+   "q1": "b",
+   "q2_a": 1,
+   "q2_b": 5,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "normal",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t19",
+   "position": 19,
+   "kind": "bridge",
+   "q2": 4,
+   "bridge_role": "jui_dss"
+  },
+  {
+   "trial_id": "e2e01_t20",
+   "position": 20,
+   "kind": "primary",
+   "q1": "a",
+   "q2_a": 5,
+   "q2_b": 1,
+   "q1_preferred_role": "natural",
+   "q2_dss": 1,
+   "q2_natural": 5,
+   "category": "normal",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2e01_t21",
+   "position": 21,
+   "kind": "bridge",
+   "q2": 5,
+   "bridge_role": "jui_natural"
+  },
+  {
+   "trial_id": "e2e01_t22",
+   "position": 22,
+   "kind": "bridge",
+   "q2": 5,
+   "bridge_role": "jui_natural"
+  },
+  {
+   "trial_id": "e2e01_t23",
+   "position": 23,
+   "kind": "bridge",
+   "q2": 5,
+   "bridge_role": "jui_natural"
+  },
+  {
+   "trial_id": "e2e01_t24",
+   "position": 24,
+   "kind": "bridge",
+   "q2": 4,
+   "bridge_role": "jui_dss"
+  },
+  {
+   "trial_id": "e2e01_t25",
+   "position": 25,
+   "kind": "bridge",
+   "q2": 4,
+   "bridge_role": "jui_dss"
+  }
+ ],
+ "readout": {
+  "q2_means_excl_sentinels": {
+   "known-residual": {
+    "n": 4,
+    "mean_q2_dss": 1.0
+   },
+   "mixed": {
+    "n": 4,
+    "mean_q2_dss": 1.0
+   },
+   "normal": {
+    "n": 4,
+    "mean_q2_dss": 1.0
+   }
+  },
+  "delta_normal_minus_residual": 0.0,
+  "q1_corroboration": {
+   "known-residual": {
+    "n": 5,
+    "p_natural_preferred": 1.0
+   },
+   "mixed": {
+    "n": 5,
+    "p_natural_preferred": 1.0
+   },
+   "normal": {
+    "n": 5,
+    "p_natural_preferred": 1.0
+   }
+  },
+  "bridge_descriptive": {
+   "jui_dss": {
+    "n": 5,
+    "mean_q2": 4.0
+   },
+   "jui_natural": {
+    "n": 5,
+    "mean_q2": 5.0
+   }
+  },
+  "bands": {
+   "both_poor_max": 3.0,
+   "case_a_min_delta": 1.0,
+   "case_b_max_delta": 0.5
+  }
+ },
+ "verdict": "E2E1_CASE_C"
+}
