@@ -490,14 +490,17 @@ def build_package(targets):
         it = b_items[bi]
         bridge.append({"kind": "bridge", "item": it})
 
-    # DR s7 interleaving: first 9 primary, then alternate primary/bridge,
-    # leftover bridge appended (deterministic; recorded)
+    # DR s7 interleaving (Amendment 2: primary = 15): first 9 primary, then
+    # alternate primary/bridge over the remainder; leftover bridge appended
+    # (deterministic; recorded)
     final = primary[:9]
     rest = []
-    for i in range(9):
+    n_pair = min(9, len(primary) - 9, len(bridge))
+    for i in range(n_pair):
         rest.append(primary[9 + i])
         rest.append(bridge[i])
-    rest.append(bridge[9])
+    rest.extend(primary[9 + n_pair:])
+    rest.extend(bridge[n_pair:])
     final.extend(rest)
     return final, sentinel_keys
 
@@ -699,11 +702,11 @@ def evaluate_g4(entries, html):
         sorted([e["arms"]["a"]["role"], e["arms"]["b"]["role"]])
         == ["dss", "natural"] for e in primary)
     checks = {
-        "n_trials_28": len(entries) == 28,
-        "n_primary_18": len(primary) == 18,
+        "n_trials_25": len(entries) == 25,
+        "n_primary_15": len(primary) == 15,
         "n_bridge_10": len(bridge) == 10,
         "one_to_one_trial_key_sheet":
-            ids == sheet_ids == [f"e2e01_t{i:02d}" for i in range(1, 29)],
+            ids == sheet_ids == [f"e2e01_t{i:02d}" for i in range(1, 26)],
         "sentinels_exactly_3": sum(1 for e in primary if e["sentinel"]) == 3,
         "sentinel_one_per_category":
             sorted(e["category"] for e in primary if e["sentinel"])
@@ -713,7 +716,7 @@ def evaluate_g4(entries, html):
             for e in primary if e["sentinel"]),
         "bridge_positions_after_9": all(e["position"] > 9 for e in bridge),
         "q1_before_q2": bool(q_order),
-        "audio_count_64": html.count("<audio") == 64,
+        "audio_count_55": html.count("<audio") == 55,
         "no_sheet_leaks":
             not any(w in html.lower() for w in LEAK_WORDS),
         "wav_sets_identical": pkg_wavs == key_wavs,
@@ -858,7 +861,22 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        try:
+            with open(OUT, "w", encoding="utf-8") as f:
+                json.dump({"gate": "E2E-01 build (DR s10)",
+                           "date": datetime.now(timezone.utc).isoformat(),
+                           "verdict": "BUILDER_CRASH", "traceback": tb},
+                          f, ensure_ascii=False, indent=1)
+        finally:
+            print(tb)
+        sys.exit(3)
 
 
 

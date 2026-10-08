@@ -192,4 +192,28 @@ R1 does **not** "prove the /di/ residual". It defines only **which E1 utterances
 - **R0 + changed allocation** (residual = phrase+sentence only): rejected — deletes the word level from the residual category by decree instead of by measurement.
 - **Re-scan the 89 train shards for `didi`-type words**: rejected — tens of GB of search cost to sustain a sampling rule already falsified by measurement; no scientific gain. The experiment is not a corpus census.
 
+---
+
+## Amendment 2 (2026-10-08) — §7 arithmetic correction (trial counts) + crash record
+
+- **Type:** typo/consistency correction of §7 against the frozen §3 matrix. **No design change.** Registered before the builder fix and the re-run.
+
+### A2.1 Correction
+
+§7 as written said "Session = 18 primary trials + 10 bridge trials = 28 trials" and "Sentinels (3 of the 18 primary trials …)". This is arithmetically inconsistent with the frozen §3 matrix (**15 targets** = 5+5+5) and with §7's own sentinel wording ("the DSS arm is **replaced**" — sentinels are trials of the 15, not additional trials). Corrected specification:
+
+```text
+primary trials  = 15 (one per selected target; 3 of them are sentinel trials
+                     whose DSS arm is the registered degradation)
+bridge trials   = 10 (byte-frozen JUI-01 block, Q2 only)
+session         = 15 + 10 = 25 trials
+sheet audios    = 15 x 3 + 10 = 55 <audio> elements
+```
+
+Everything else in §7–§8 is unchanged (Q1/Q2, randomization seed 20261008, sentinel construction, validity rules, verdict strings). All dependent machine counts in G4 are corrected to match (25/15/10, audio 55, trial ids `e2e01_t01..t25`).
+
+### A2.2 Crash record (audit trail)
+
+The Amendment-1 re-run (launched 2026-10-08 ~14:33) **passed G1 (all checks, 15 targets, 2/2/1 per category) and passed G2 (byte-parity 3/3)**, then crashed in `build_package`'s bridge-interleaving with `IndexError: list index out of range` (`primary[9 + i]` assumed 18 primary trials). The crash occurred after the hard gates and before any package wav was written (package wavs = 0); the run wrote no out JSON (crash before the evidence write), which is itself being hardened — crash evidence will be written going forward. No stimulus exists from that run; nothing to remediate beyond the arithmetic fix.
+
 
