@@ -1,6 +1,6 @@
 {
  "gate": "E2E-01 build (DR s10)",
- "date": "2026-10-08T07:45:08.337270+00:00",
+ "date": "2026-10-08T11:12:39.271249+00:00",
  "governing_dr": "docs/design/DSS_E2E01_Rendering_Evaluation_DR_2026-10-08.md",
  "seed": 20261008,
  "gates": {
@@ -222,6 +222,7 @@
     "bridge_positions_after_9": true,
     "q1_before_q2": true,
     "audio_count_55": true,
+    "position_labels_present": true,
     "no_sheet_leaks": true,
     "wav_sets_identical": true,
     "arms_roles_registered_only": true,
@@ -853,5 +854,5 @@
   "n_wavs": 55
  },
  "verdict": "READY_TO_LISTEN",
- "runtime_s": 948.0
+ "runtime_s": 972.5
 }
