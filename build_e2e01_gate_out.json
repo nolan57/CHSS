@@ -1,37 +1,43 @@
 {
  "gate": "E2E-01 build (DR s10)",
- "date": "2026-10-08T04:18:21.374100+00:00",
+ "date": "2026-10-08T07:45:08.337270+00:00",
  "governing_dr": "docs/design/DSS_E2E01_Rendering_Evaluation_DR_2026-10-08.md",
  "seed": 20261008,
  "gates": {
   "G1_selection": {
-   "ok": false,
+   "ok": true,
    "checks": {
     "seed_is_20261008": true,
-    "n_targets_15": false,
+    "n_targets_15": true,
     "selection_rule_per_target": true,
-    "allocation_2_2_1_per_category": false,
-    "no_underfilled_cells": false,
-    "no_duplicate_chunks": false,
+    "allocation_2_2_1_per_category": true,
+    "no_underfilled_cells": true,
+    "no_duplicate_chunks": true,
     "segs_raw_length_consistency": true
    },
    "pools": {
     "known-residual/word": {
-     "eligible": 0,
+     "eligible": 4,
      "singer10": 0,
-     "overflow": 0,
-     "taken": []
+     "overflow": 4,
+     "taken": [
+      "acesinger_1#2001000016#0",
+      "acesinger_1#2010000357#1"
+     ]
     },
     "known-residual/phrase": {
-     "eligible": 0,
-     "singer10": 0,
-     "overflow": 0,
-     "taken": []
+     "eligible": 23,
+     "singer10": 1,
+     "overflow": 22,
+     "taken": [
+      "acesinger_10#2092003436#1",
+      "acesinger_1#2001000016#2"
+     ]
     },
     "known-residual/sentence": {
-     "eligible": 18,
+     "eligible": 20,
      "singer10": 1,
-     "overflow": 17,
+     "overflow": 19,
      "taken": [
       "acesinger_10#2086003186#0"
      ]
@@ -46,9 +52,9 @@
      ]
     },
     "mixed/phrase": {
-     "eligible": 504,
-     "singer10": 28,
-     "overflow": 476,
+     "eligible": 486,
+     "singer10": 27,
+     "overflow": 459,
      "taken": [
       "acesinger_10#2044001628#0",
       "acesinger_10#2044001634#0"
@@ -63,98 +69,107 @@
      ]
     },
     "normal/word": {
-     "eligible": 756,
+     "eligible": 761,
      "singer10": 42,
-     "overflow": 714,
+     "overflow": 719,
      "taken": [
       "acesinger_10#2044001628#3",
       "acesinger_10#2044001631#2"
      ]
     },
     "normal/phrase": {
-     "eligible": 1026,
+     "eligible": 1029,
      "singer10": 57,
-     "overflow": 969,
+     "overflow": 972,
      "taken": [
       "acesinger_10#2044001634#2",
       "acesinger_10#2044001635#1"
      ]
     },
     "normal/sentence": {
-     "eligible": 774,
+     "eligible": 776,
      "singer10": 43,
-     "overflow": 731,
+     "overflow": 733,
      "taken": [
       "acesinger_10#2044001641#2"
      ]
     }
    },
-   "underfilled": [
-    {
-     "cell": "known-residual/word",
-     "need": 2,
-     "got": 0
-    },
-    {
-     "cell": "known-residual/phrase",
-     "need": 2,
-     "got": 0
-    }
-   ],
+   "underfilled": [],
    "targets": [
     {
-     "key": "acesinger_10#2086003186#0",
+     "key": "acesinger_1#2001000016#0",
      "index": 1,
+     "cell": "known-residual/word"
+    },
+    {
+     "key": "acesinger_1#2010000357#1",
+     "index": 2,
+     "cell": "known-residual/word"
+    },
+    {
+     "key": "acesinger_10#2092003436#1",
+     "index": 3,
+     "cell": "known-residual/phrase"
+    },
+    {
+     "key": "acesinger_1#2001000016#2",
+     "index": 4,
+     "cell": "known-residual/phrase"
+    },
+    {
+     "key": "acesinger_10#2086003186#0",
+     "index": 5,
      "cell": "known-residual/sentence"
     },
     {
      "key": "acesinger_10#2044001667#0",
-     "index": 2,
+     "index": 6,
      "cell": "mixed/word"
     },
     {
      "key": "acesinger_10#2086003186#1",
-     "index": 3,
+     "index": 7,
      "cell": "mixed/word"
     },
     {
      "key": "acesinger_10#2044001628#0",
-     "index": 4,
+     "index": 8,
      "cell": "mixed/phrase"
     },
     {
      "key": "acesinger_10#2044001634#0",
-     "index": 5,
+     "index": 9,
      "cell": "mixed/phrase"
     },
     {
      "key": "acesinger_10#2044001629#1",
-     "index": 6,
+     "index": 10,
      "cell": "mixed/sentence"
     },
     {
      "key": "acesinger_10#2044001628#3",
-     "index": 7,
+     "index": 11,
      "cell": "normal/word"
     },
     {
      "key": "acesinger_10#2044001631#2",
-     "index": 8,
+     "index": 12,
      "cell": "normal/word"
     },
     {
      "key": "acesinger_10#2044001634#2",
-     "index": 9,
+     "index": 13,
      "cell": "normal/phrase"
     },
     {
      "key": "acesinger_10#2044001635#1",
-     "index": 10,
+     "index": 14,
      "cell": "normal/phrase"
     },
     {
      "key": "acesinger_10#2044001641#2",
-     "index": 11,
+     "index": 15,
      "cell": "normal/sentence"
     }
    ]
@@ -186,8 +201,657 @@
      "byte_identical": true
     }
    ]
+  },
+  "G3_provenance": {
+   "ok": true,
+   "n_wavs": 55,
+   "all_sha16_recorded_post_write": true,
+   "post_write_recheck_match": true,
+   "keys_sha16": "5a1238011ee516a7"
+  },
+  "G4_package_structure": {
+   "ok": true,
+   "checks": {
+    "n_trials_25": true,
+    "n_primary_15": true,
+    "n_bridge_10": true,
+    "one_to_one_trial_key_sheet": true,
+    "sentinels_exactly_3": true,
+    "sentinel_one_per_category": true,
+    "sentinel_type_ok": true,
+    "bridge_positions_after_9": true,
+    "q1_before_q2": true,
+    "audio_count_55": true,
+    "no_sheet_leaks": true,
+    "wav_sets_identical": true,
+    "arms_roles_registered_only": true,
+    "reference_equals_natural_arm_bytes": true
+   }
+  },
+  "G5_audio": {
+   "ok": true,
+   "n_rows": 55,
+   "fail_rows": [],
+   "rows": [
+    {
+     "trial": "e2e01_t01",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.46259,
+     "rms": 0.09997,
+     "rms_dev_db": -0.002,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t01",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.46259,
+     "rms": 0.09997,
+     "rms_dev_db": -0.002,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t01",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.45657,
+     "rms": 0.09763,
+     "rms_dev_db": -0.208,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t02",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.36472,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t02",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.36472,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t02",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.66263,
+     "rms": 0.09976,
+     "rms_dev_db": -0.021,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t03",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.52292,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t03",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.52292,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t03",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.56497,
+     "rms": 0.09954,
+     "rms_dev_db": -0.04,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t04",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.41214,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t04",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.43378,
+     "rms": 0.09873,
+     "rms_dev_db": -0.111,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t04",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.41214,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t05",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.3374,
+     "rms": 0.09969,
+     "rms_dev_db": -0.027,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t05",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.3374,
+     "rms": 0.09969,
+     "rms_dev_db": -0.027,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t05",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.43521,
+     "rms": 0.09897,
+     "rms_dev_db": -0.09,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t06",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.42905,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t06",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.51486,
+     "rms": 0.09767,
+     "rms_dev_db": -0.205,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t06",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.42905,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t07",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.32416,
+     "rms": 0.09998,
+     "rms_dev_db": -0.002,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t07",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.46149,
+     "rms": 0.09822,
+     "rms_dev_db": -0.156,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t07",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.32416,
+     "rms": 0.09998,
+     "rms_dev_db": -0.002,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t08",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.4754,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t08",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.55206,
+     "rms": 0.09931,
+     "rms_dev_db": -0.06,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t08",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.4754,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t09",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.34082,
+     "rms": 0.09986,
+     "rms_dev_db": -0.012,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t09",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.34082,
+     "rms": 0.09986,
+     "rms_dev_db": -0.012,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t09",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.50186,
+     "rms": 0.09968,
+     "rms_dev_db": -0.028,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t10",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.43103,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t10",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.5296,
+     "rms": 0.09937,
+     "rms_dev_db": -0.055,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t10",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.43103,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t11",
+     "slot": "x",
+     "role": "jui_natural",
+     "sr": 48000,
+     "peak": 0.33887,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t12",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.51947,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t12",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.51947,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t12",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.5423,
+     "rms": 0.09817,
+     "rms_dev_db": -0.161,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t13",
+     "slot": "x",
+     "role": "jui_natural",
+     "sr": 48000,
+     "peak": 0.36343,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t14",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.44992,
+     "rms": 0.09998,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t14",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.44992,
+     "rms": 0.09998,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t14",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.64236,
+     "rms": 0.09947,
+     "rms_dev_db": -0.046,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t15",
+     "slot": "x",
+     "role": "jui_dss",
+     "sr": 44100,
+     "peak": 0.34058,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t16",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.59827,
+     "rms": 0.0999,
+     "rms_dev_db": -0.009,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t16",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.59827,
+     "rms": 0.0999,
+     "rms_dev_db": -0.009,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t16",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.40778,
+     "rms": 0.09977,
+     "rms_dev_db": -0.02,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t17",
+     "slot": "x",
+     "role": "jui_dss",
+     "sr": 44100,
+     "peak": 0.30432,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t18",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.56171,
+     "rms": 0.09974,
+     "rms_dev_db": -0.022,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t18",
+     "slot": "a",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.62665,
+     "rms": 0.09934,
+     "rms_dev_db": -0.057,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t18",
+     "slot": "b",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.56171,
+     "rms": 0.09974,
+     "rms_dev_db": -0.022,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t19",
+     "slot": "x",
+     "role": "jui_dss",
+     "sr": 44100,
+     "peak": 0.32831,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t20",
+     "slot": "ref",
+     "role": "natural_reference",
+     "sr": 16000,
+     "peak": 0.42407,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t20",
+     "slot": "a",
+     "role": "natural",
+     "sr": 16000,
+     "peak": 0.42407,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t20",
+     "slot": "b",
+     "role": "dss",
+     "sr": 16000,
+     "peak": 0.41977,
+     "rms": 0.09863,
+     "rms_dev_db": -0.12,
+     "byte_frozen": false,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t21",
+     "slot": "x",
+     "role": "jui_natural",
+     "sr": 48000,
+     "peak": 0.29565,
+     "rms": 0.09998,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t22",
+     "slot": "x",
+     "role": "jui_natural",
+     "sr": 48000,
+     "peak": 0.32208,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t23",
+     "slot": "x",
+     "role": "jui_natural",
+     "sr": 48000,
+     "peak": 0.31537,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t24",
+     "slot": "x",
+     "role": "jui_dss",
+     "sr": 44100,
+     "peak": 0.30048,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    },
+    {
+     "trial": "e2e01_t25",
+     "slot": "x",
+     "role": "jui_dss",
+     "sr": 44100,
+     "peak": 0.27243,
+     "rms": 0.09999,
+     "rms_dev_db": -0.001,
+     "byte_frozen": true,
+     "ok": true
+    }
+   ]
   }
  },
- "verdict": "GATE_FAIL — HARD STOP before package generation",
- "runtime_s": 238.1
+ "sentinel_target_keys": [
+  "acesinger_1#2001000016#0",
+  "acesinger_10#2044001667#0",
+  "acesinger_10#2044001628#3"
+ ],
+ "package": {
+  "dir": "rq_gt_pair/e2e01",
+  "sheet": "g1c_e2e01.html",
+  "keys": "e2e01_keys/e2e01_keys.json",
+  "n_wavs": 55
+ },
+ "verdict": "READY_TO_LISTEN",
+ "runtime_s": 948.0
 }
