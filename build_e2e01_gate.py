@@ -595,8 +595,9 @@ def sheet_html(entries):
     for e in entries:
         if e["kind"] == "primary":
             b = [f'<fieldset id="{e["trial_id"]}" data-kind="pair">']
-            for slot in ("ref", "a", "b"):
-                b.append(f'<p><audio controls preload="auto" '
+            for slot, lbl in (("ref", "Reference"), ("a", "Sample A"),
+                              ("b", "Sample B")):
+                b.append(f'<p><b>{lbl}:</b> <audio controls preload="auto" '
                          f'src="{e["arms"][slot]["wav"]}"></audio></p>')
             b.append(f'<div data-qlabel="q1" data-q1="1"><b>Q1</b> closer '
                      f'to Reference: <label><input type="radio" '
@@ -610,17 +611,21 @@ def sheet_html(entries):
                     f'{e["trial_id"]}" value="{v}"> {v}</label> '
                     for v in range(1, 6))
                 b.append(f'<div data-qlabel="q2" data-q2="1"><b>Q2 {lbl}'
-                         f'</b> {opts}</div>')
+                         f'</b> — as the target word/phrase heard in the '
+                         f'Reference, does this rendering sound overall '
+                         f'correct and natural? {opts}</div>')
             b.append("</fieldset>")
             parts.append("\n".join(b))
         else:
             b = [f'<fieldset id="{e["trial_id"]}" data-kind="single">']
-            b.append(f'<p><audio controls preload="auto" '
+            b.append(f'<p><b>Rendering:</b> <audio controls preload="auto" '
                      f'src="{e["arms"]["x"]["wav"]}"></audio></p>')
             opts = "".join(
                 f'<label><input type="radio" name="q2_{e["trial_id"]}" '
                 f'value="{v}"> {v}</label> ' for v in range(1, 6))
-            b.append(f'<div data-qlabel="q2" data-q2="1"><b>Q2</b> {opts}'
+            b.append(f'<div data-qlabel="q2" data-q2="1"><b>Q2</b> — as the '
+                     f'target word/phrase heard in the Reference, does this '
+                     f'rendering sound overall correct and natural? {opts}'
                      f'</div>')
             b.append("</fieldset>")
             parts.append("\n".join(b))
@@ -723,6 +728,12 @@ def evaluate_g4(entries, html):
         "bridge_positions_after_9": all(e["position"] > 9 for e in bridge),
         "q1_before_q2": bool(q_order),
         "audio_count_55": html.count("<audio") == 55,
+        "position_labels_present":
+            (html.count("<b>Reference:</b>") == 15
+             and html.count("<b>Sample A:</b>") == 15
+             and html.count("<b>Sample B:</b>") == 15
+             and html.count("<b>Rendering:</b>") == 10
+             and html.count("as the target word/phrase") == 41),
         "no_sheet_leaks":
             not any(w in html.lower() for w in LEAK_WORDS),
         "wav_sets_identical": pkg_wavs == key_wavs,
