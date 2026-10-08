@@ -1,0 +1,561 @@
+{
+ "gate": "E2-01 scorer (DR s5/s6/s8/s9)",
+ "date": "2026-10-08T15:17:38.557086+00:00",
+ "governing_dr": "docs/design/DSS_E2-01_Local_DiDa_Verification_DR_2026-10-08.md",
+ "answers_file": "rq_gt_pair\\e2_01\\001\\e2_01_answers.json",
+ "answers_sheet_sha16": "85E574D664CE8BB4",
+ "listener": "001",
+ "validity": {
+  "completeness_ok": true,
+  "missing": [],
+  "attested": true,
+  "sentinels_detected": "3/4",
+  "sentinel_rows": [
+   {
+    "trial_id": "e2_01_t07",
+    "position": 7,
+    "block": "R",
+    "choice": "2",
+    "chosen_role": "anchor",
+    "target": "di",
+    "sentinel": true
+   },
+   {
+    "trial_id": "e2_01_t09",
+    "position": 9,
+    "block": "R",
+    "choice": "1",
+    "chosen_role": "anchor",
+    "target": "da",
+    "sentinel": true
+   },
+   {
+    "trial_id": "e2_01_t11",
+    "position": 11,
+    "block": "R",
+    "choice": "2",
+    "chosen_role": "anchor",
+    "target": "di",
+    "sentinel": true
+   },
+   {
+    "trial_id": "e2_01_t15",
+    "position": 15,
+    "block": "R",
+    "choice": "2",
+    "chosen_role": "dss_degraded",
+    "target": "da",
+    "sentinel": true
+   }
+  ],
+  "session_valid": true
+ },
+ "readout": {
+  "ab_block": {
+   "di": {
+    "n": 6,
+    "anchor_chosen": 6,
+    "dss_chosen": 0,
+    "p_anchor": 1.0
+   },
+   "da": {
+    "n": 6,
+    "anchor_chosen": 4,
+    "dss_chosen": 2,
+    "p_anchor": 0.667
+   }
+  },
+  "abx_block": {
+   "x_di": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "misclassification_rate": 0.0,
+    "wilson_95": [
+     0.757,
+     1.0
+    ]
+   },
+   "x_da": {
+    "n": 12,
+    "correct": 6,
+    "accuracy": 0.5,
+    "misclassification_rate": 0.5,
+    "wilson_95": [
+     0.254,
+     0.746
+    ]
+   }
+  },
+  "repeat_agreement": 1.0,
+  "mean_abx_accuracy": 0.75,
+  "stable_ab_preference": true
+ },
+ "synthesis_factors": {
+  "direction_consistency": {
+   "x_di_acc": 1.0,
+   "x_da_acc": 0.5
+  },
+  "above_chance_discrimination": {
+   "wilson_95_x_di": [
+    0.757,
+    1.0
+   ],
+   "wilson_95_x_da": [
+    0.254,
+    0.746
+   ]
+  },
+  "effect_magnitude": {
+   "misclassification_rates": {
+    "x_di": 0.0,
+    "x_da": 0.5
+   }
+  },
+  "cross_listener_consistency": "NOT COMPUTABLE (single listener; N>=5 = exploratory lower bound, never absence proof)",
+  "replication": {
+   "repeat_agreement": 1.0
+  }
+ },
+ "conventions": {
+  "verdict_nature": "taxonomy_candidate is a DESCRIPTIVE pilot mapping; the registered outcome is the DR s10 EVIDENCE SYNTHESIS (not gates; not 5/6 arithmetic)",
+  "sentinel_operationalization": "DR s8 froze no numeric bar; scorer uses >=3/4 detected (operationalization; recorded; amendable)",
+  "permitted_statement_abx_normal_with_preference": "No stable identity residual was demonstrated under ABX, although a local perceptual preference difference was observed. (never: /di/ identity proven normal)",
+  "abx_anomaly_never_implies_cause": true
+ },
+ "taxonomy_candidate": "E2-B_PREFERENCE_DIFFERENCE_ONLY",
+ "per_trial": [
+  {
+   "trial_id": "e2_01_t01",
+   "position": 1,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t02",
+   "position": 2,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t03",
+   "position": 3,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "dss",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t04",
+   "position": 4,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t05",
+   "position": 5,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t06",
+   "position": 6,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t07",
+   "position": 7,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2_01_t08",
+   "position": 8,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t09",
+   "position": 9,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "anchor",
+   "target": "da",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2_01_t10",
+   "position": 10,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t11",
+   "position": 11,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2_01_t12",
+   "position": 12,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t13",
+   "position": 13,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "dss",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t14",
+   "position": 14,
+   "block": "R",
+   "choice": "1",
+   "chosen_role": "anchor",
+   "target": "da",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t15",
+   "position": 15,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "dss_degraded",
+   "target": "da",
+   "sentinel": true
+  },
+  {
+   "trial_id": "e2_01_t16",
+   "position": 16,
+   "block": "R",
+   "choice": "2",
+   "chosen_role": "anchor",
+   "target": "di",
+   "sentinel": false
+  },
+  {
+   "trial_id": "e2_01_t17",
+   "position": 17,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 3,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t18",
+   "position": 18,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 2,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t19",
+   "position": 19,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 1,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t20",
+   "position": 20,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 3,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t21",
+   "position": 21,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 3,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t22",
+   "position": 22,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 1,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t23",
+   "position": 23,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 3,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t24",
+   "position": 24,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 1,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t25",
+   "position": 25,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 1,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  },
+  {
+   "trial_id": "e2_01_t26",
+   "position": 26,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 1,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t27",
+   "position": 27,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 3,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t28",
+   "position": 28,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 1,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  },
+  {
+   "trial_id": "e2_01_t29",
+   "position": 29,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 1,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t30",
+   "position": 30,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 2,
+   "frame_kind": "di",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t31",
+   "position": 31,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 2,
+   "pair": 2,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t32",
+   "position": 32,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 1,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t33",
+   "position": 33,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 3,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t34",
+   "position": 34,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 3,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  },
+  {
+   "trial_id": "e2_01_t35",
+   "position": 35,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 2,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t36",
+   "position": 36,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 2,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  },
+  {
+   "trial_id": "e2_01_t37",
+   "position": 37,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_di",
+   "repeat": 1,
+   "pair": 2,
+   "frame_kind": "da",
+   "correct_choice": "a",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t38",
+   "position": 38,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 3,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  },
+  {
+   "trial_id": "e2_01_t39",
+   "position": 39,
+   "block": "X",
+   "choice": "b",
+   "direction": "x_da",
+   "repeat": 1,
+   "pair": 2,
+   "frame_kind": "da",
+   "correct_choice": "b",
+   "correct": true
+  },
+  {
+   "trial_id": "e2_01_t40",
+   "position": 40,
+   "block": "X",
+   "choice": "a",
+   "direction": "x_da",
+   "repeat": 2,
+   "pair": 2,
+   "frame_kind": "di",
+   "correct_choice": "b",
+   "correct": false
+  }
+ ]
+}
