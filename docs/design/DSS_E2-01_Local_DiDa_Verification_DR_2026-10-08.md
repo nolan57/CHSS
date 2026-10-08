@@ -109,4 +109,36 @@ Builder `build_e2_01_gate.py` → `build_e2_01_gate_out.json` (G1 selection-rule
 
 Registered 2026-10-08 at repo head (before any stimulus; no E2-1 stimulus exists). Next: `build_e2_01_gate.py` (G2 first) → listening → `score_e2_01.py` → outcome taxonomy verdict.
 
+---
+
+## Amendment 1 (2026-10-08) — Re-evaluation of Sub-Finding C-1 (measurement validity)
+
+**Ruled by:** principal, after careful re-listening. **Status: C-1 RECLASSIFIED — measurement-validity review; NOT product-relevance adjudication as identity-assimilation evidence.** The E2-B primary verdict is unaffected. The original finding is **preserved** as a diagnostic observation.
+
+### A1.1 Observation (data + re-listening; no mechanism attributed)
+
+In the three cited cells (`e2_01_t25`/`t28`, `t36`/`t40`, `t34`/`t38`), the X token's phoneme identity is **severely degraded and difficult to distinguish at the segmental level**, while A and B remain clearly articulated. The response pattern: every X was classified with the anchor **whose source span it shares** (perfect consistency, agreement 1.0). Structural note: by construction each X build inherits its source frame's F0/prosodic contour, which is the **same contour as one anchor** (A = the `/di/` frame's natural cut; B = the `/da/` frame's cut) — so whole-utterance contour matching predicts the observed split exactly.
+
+### A1.2 Interpretation (inference — not listener report)
+
+The high ABX accuracy in these trials **is more directly explained by task-level prosodic fallback** than by context-conditioned phoneme identity assimilation: the response pattern is consistent with **whole-utterance template matching driven by global prosodic/melodic cues** once segmental cues in X collapse. Listeners **appear to have made** their ABX judgments by matching the global contour of X to whichever anchor it resembles, rather than by reliably identifying the phoneme in X. (No post-trial verbal reports were collected; nothing here is attributed as a listener *report*.) The C-1 pattern may therefore be a **measurement confound caused by synthesis-quality degradation**, not a phonological/contextual identity effect.
+
+### A1.3 Required validation (before any product-level ruling)
+
+Retest under conditions that remove or control the suspected prosodic confound:
+
+1. **neutralize or tightly match global F0/prosodic contours across A, B, and X;**
+2. **preserve the relevant segmental contrast while controlling utterance-level melody;**
+3. **test whether the C-1 pattern persists when suprasegmental cues can no longer drive the ABX decision.**
+
+If the effect survives these controls → substantially stronger evidence for genuine context-conditioned identity perception. If it disappears → the original C-1 result is a **prosodic template-matching artifact**, not phonological assimilation.
+
+### A1.4 Decision rule (frozen)
+
+> **C-1 currently demonstrates ABX discriminability, but does not yet demonstrate phoneme-level contextual assimilation.**
+
+### A1.5 Route change
+
+C-1 **does not proceed** to product-relevance adjudication (the previous route). It is flagged for **measurement-validity review** (the A1.3 retest) first. Wording discipline for all future reports: distinguish *observation* / *interpretation* / *required validation*; never write that listeners "reported" a strategy; use "appear to have made" / "the response pattern is consistent with". The /di/ residual branch (E2-B) remains **stopped**.
+
 
