@@ -41,6 +41,8 @@ from tract.source_interface import (          # noqa: E402
 )
 
 # ---- DR-frozen constants ---------------------------------------------------
+# Amendment 1 (2026-10-08, ruled): known-residual rule R0 -> R1 (precedence-
+# first) and sampling frame data02_out U data02_out_ext; allocation unchanged.
 SEED = 20261008
 TARGET_RMS = 0.10                # JUI-01 write_wav_rms convention
 RELEASE_FADE_S = 0.035           # DR s5
@@ -60,8 +62,10 @@ KEYS_DIR = os.path.join(PKG, "e2e01_keys")
 KEYS_PATH = os.path.join(KEYS_DIR, "e2e01_keys.json")
 SHEET_PATH = os.path.join(PKG, "g1c_e2e01.html")
 OUT = os.path.join(BASE, "build_e2e01_gate_out.json")
-ANN_DIR = os.path.join(BASE, "data_pipeline", "data02_out", "ann")
-REAL_DIR = os.path.join(BASE, "data_pipeline", "data02_out", "real")
+CORPUS_DIRS = [
+    os.path.join(BASE, "data_pipeline", "data02_out"),
+    os.path.join(BASE, "data_pipeline", "data02_out_ext"),   # Amendment 1
+]
 JUI_PKG = os.path.join(GT, "l6_jui01")
 JUI_KEYS = os.path.join(GT, "l6_jui01_keys", "l6_jui01_keys.json")
 
@@ -149,76 +153,79 @@ def load_chunks():
     (DR s3), derived from the frozen chain's own segs (from_opencpop_ann ->
     build_phn_timeline)."""
     chunks = []
-    for fp in sorted(glob.glob(os.path.join(ANN_DIR, "*.json"))):
-        d = json.load(open(fp, encoding="utf-8"))
-        ir = from_opencpop_ann(fp)
-        t_end = float(ir.phn[-1][2])
-        T_all = int(np.ceil(t_end * b4.FPS)) + 1
-        _ids, _tokens, segs_all = build_phn_timeline(ir, T_all, fps=b4.FPS)
-        # consistency: segs must carry the raw ann phone sequence
-        raw_toks = [str(t) for t in d["phn"]]
-        segs_toks = [str(s[2]) for s in segs_all]
-        runs, cur = [], []
-        for s, e, tok in segs_all:
-            if tok in ("SP", "AP"):
-                if cur:
-                    runs.append(cur)
-                    cur = []
-            else:
-                cur.append((float(s), float(e), str(tok)))
-        if cur:
-            runs.append(cur)
-        for ci, run in enumerate(runs):
-            t0, t1 = run[0][0], run[-1][1]
-            toks = [t for _, _, t in run]
-            n_nuclei = sum(1 for t in toks if t in FINALS)
-            pure_i = sum(1 for t in toks if t == "i")
-            di_adj = sum(1 for i in range(len(toks) - 1)
-                         if toks[i] == "d" and toks[i + 1] == "i")
-            dur = t1 - t0
-            if pure_i >= 2 and di_adj >= 1:
-                cat = "known-residual"
-            elif pure_i == 1:
-                cat = "mixed"
-            elif pure_i == 0:
-                cat = "normal"
-            else:
-                cat = None          # >=2 pure-i w/o d+i adjacency: outside rule
-            if n_nuclei in (2, 3):
-                length = "word"
-            elif 4 <= n_nuclei <= 6:
-                length = "phrase"
-            elif n_nuclei >= 7:
-                length = "sentence"
-            else:
-                length = None
-            eligible = (cat is not None and length is not None
-                        and DUR_MIN_S <= dur <= DUR_MAX_S)
-            chunks.append({
-                "key": f"{d['segment_id']}#{ci}",
-                "ann_file": os.path.basename(fp),
-                "ann_sha16": sha16_file(fp),
-                "segment_id": str(d["segment_id"]),
-                "singer": int(d["singer"]),
-                "chunk_index": ci,
-                "chunk_start_s": round(t0, 6),
-                "chunk_end_s": round(t1, 6),
-                "duration_s": round(dur, 6),
-                "phones": toks,
-                "n_phones": len(toks),
-                "n_nuclei": n_nuclei,
-                "pure_i_count": pure_i,
-                "d_i_adjacencies": di_adj,
-                "cat": cat,
-                "length": length,
-                "eligible": bool(eligible),
-                "segs": [(s - t0, e - t0, t) for (s, e, t) in run],
-                "notes": [[m, s, e] for (m, s, e)
-                          in zip(d["note_midi"], d["note_start_times"],
-                                 d["note_end_times"])
-                          if float(e) > t0 and float(s) < t1],
-                "_raw_len": (len(raw_toks), len(segs_toks)),
-            })
+    for cdir in CORPUS_DIRS:
+        for fp in sorted(glob.glob(os.path.join(cdir, "ann", "*.json"))):
+            d = json.load(open(fp, encoding="utf-8"))
+            ir = from_opencpop_ann(fp)
+            t_end = float(ir.phn[-1][2])
+            T_all = int(np.ceil(t_end * b4.FPS)) + 1
+            _ids, _tokens, segs_all = build_phn_timeline(ir, T_all,
+                                                         fps=b4.FPS)
+            raw_toks = [str(t) for t in d["phn"]]
+            segs_toks = [str(s[2]) for s in segs_all]
+            runs, cur = [], []
+            for s, e, tok in segs_all:
+                if tok in ("SP", "AP"):
+                    if cur:
+                        runs.append(cur)
+                        cur = []
+                else:
+                    cur.append((float(s), float(e), str(tok)))
+            if cur:
+                runs.append(cur)
+            for ci, run in enumerate(runs):
+                t0, t1 = run[0][0], run[-1][1]
+                toks = [t for _, _, t in run]
+                n_nuclei = sum(1 for t in toks if t in FINALS)
+                pure_i = sum(1 for t in toks if t == "i")
+                di_adj = sum(1 for i in range(len(toks) - 1)
+                             if toks[i] == "d" and toks[i + 1] == "i")
+                dur = t1 - t0
+                # Amendment 1: R1 precedence-first (mixed/normal unchanged)
+                if di_adj >= 1:
+                    cat = "known-residual"
+                elif pure_i == 1:
+                    cat = "mixed"
+                elif pure_i == 0:
+                    cat = "normal"
+                else:
+                    cat = None      # >=2 pure-i w/o d+i adjacency: outside
+                if n_nuclei in (2, 3):
+                    length = "word"
+                elif 4 <= n_nuclei <= 6:
+                    length = "phrase"
+                elif n_nuclei >= 7:
+                    length = "sentence"
+                else:
+                    length = None
+                eligible = (cat is not None and length is not None
+                            and DUR_MIN_S <= dur <= DUR_MAX_S)
+                chunks.append({
+                    "key": f"{d['segment_id']}#{ci}",
+                    "ann_file": os.path.basename(fp),
+                    "corpus_dir": os.path.basename(cdir),
+                    "ann_sha16": sha16_file(fp),
+                    "segment_id": str(d["segment_id"]),
+                    "singer": int(d["singer"]),
+                    "chunk_index": ci,
+                    "chunk_start_s": round(t0, 6),
+                    "chunk_end_s": round(t1, 6),
+                    "duration_s": round(dur, 6),
+                    "phones": toks,
+                    "n_phones": len(toks),
+                    "n_nuclei": n_nuclei,
+                    "pure_i_count": pure_i,
+                    "d_i_adjacencies": di_adj,
+                    "cat": cat,
+                    "length": length,
+                    "eligible": bool(eligible),
+                    "segs": [(s - t0, e - t0, t) for (s, e, t) in run],
+                    "notes": [[m, s, e] for (m, s, e)
+                              in zip(d["note_midi"], d["note_start_times"],
+                                     d["note_end_times"])
+                              if float(e) > t0 and float(s) < t1],
+                    "_raw_len": (len(raw_toks), len(segs_toks)),
+                })
     return chunks
 
 
@@ -364,7 +371,14 @@ def natural_arm(chunk):
     """DR s5: chunk's own take; 48 kHz -> 16 kHz (scipy resample_poly 1:3),
     then presentation chain."""
     seg = chunk["segment_id"].replace("#", "_")
-    wav = os.path.join(REAL_DIR, f"{seg}.wav")
+    wav = None
+    for cdir in CORPUS_DIRS:
+        p = os.path.join(cdir, "real", f"{seg}.wav")
+        if os.path.exists(p):
+            wav = p
+            break
+    if wav is None:
+        raise SystemExit(f"natural wav not found for {chunk['key']}")
     y, sr = read_wav(wav)
     i0 = int(round(chunk["chunk_start_s"] * sr))
     i1 = int(round(chunk["chunk_end_s"] * sr))
@@ -524,10 +538,10 @@ def write_trials(final):
                 "trial_id": tid, "position": pos, "kind": "primary",
                 "category": t["cat"], "length_class": t["length"],
                 "chunk": {k: t[k] for k in (
-                    "key", "ann_file", "ann_sha16", "segment_id", "singer",
-                    "chunk_start_s", "chunk_end_s", "duration_s", "phones",
-                    "n_phones", "n_nuclei", "pure_i_count", "d_i_adjacencies",
-                    "cell", "target_index")},
+                    "key", "ann_file", "corpus_dir", "ann_sha16", "segment_id",
+                    "singer", "chunk_start_s", "chunk_end_s", "duration_s",
+                    "phones", "n_phones", "n_nuclei", "pure_i_count",
+                    "d_i_adjacencies", "cell", "target_index")},
                 "render": tr["render"], "natural_f0_meta": tr["f0_meta"],
                 "natural_source": tr["nat_src"],
                 "sentinel": tr["sentinel"],
@@ -624,7 +638,7 @@ def evaluate_g1(chunks, targets, underfilled, pools):
     rule_ok = True
     for t in targets:
         cat_ok = ((t["cat"] == "known-residual"
-                   and t["pure_i_count"] >= 2 and t["d_i_adjacencies"] >= 1)
+                   and t["d_i_adjacencies"] >= 1)          # Amendment 1 (R1)
                   or (t["cat"] == "mixed" and t["pure_i_count"] == 1)
                   or (t["cat"] == "normal" and t["pure_i_count"] == 0))
         len_ok = ((t["length"] == "word" and t["n_nuclei"] in (2, 3))
@@ -786,6 +800,9 @@ def main():
             "docs/design/DSS_E2E01_Rendering_Evaluation_DR_2026-10-08.md",
         "registered_at_head": "716273d",
         "seed": SEED,
+        "amendments": ["Amendment 1 (2026-10-08): known-residual rule R0->R1 "
+                       "(precedence-first); sampling frame data02_out U "
+                       "data02_out_ext; allocation 2/2/1 unchanged"],
         "executor_principle": "mechanical executor of the frozen DR; no "
                               "reinterpretation; tie-break rules recorded",
         "presentation": {"sr": 16000, "target_rms": TARGET_RMS,

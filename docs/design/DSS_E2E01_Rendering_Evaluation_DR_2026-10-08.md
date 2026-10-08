@@ -141,4 +141,55 @@ Keys record per trial: chunk provenance (segment_id, bounds, wav sha16), categor
 
 Registered at head `716273d` (2026-10-08) before any stimulus. Next: `build_e2e01_gate.py` (E1-2) → listening (E1-3) → `score_e2e01.py` (E1-4) → route (E1-5).
 
+---
+
+## Amendment 1 (2026-10-08) — E1 corpus-selection amendment: R0 → R1 due to measured corpus infeasibility
+
+- **Ruled by:** principal (2026-10-08), on the build GATE_FAIL decision box. **Approved:** R1 + corpus extension + 2/2/1. **Rejected:** R0 + changed allocation; re-scanning the 89 train shards for `didi`-type structures to preserve R0.
+- **Registered BEFORE the builder patch and the re-run** (audit order: amendment → code → evidence).
+
+### A1.1 Trigger — measured infeasibility of the R0 word condition
+
+The build (`build_e2e01_gate_out.json`, commit `37e0748`) measured 0 eligible known-residual word and phrase chunks in the sampling frame then in force (test split = `data02_out`, 3,240 segments). Train-split measurement (`process_trackb_train.py count`, shard `train-00000-of-00089`, 1,130 rows):
+
+| rule | known-residual word / phrase / sentence | mixed w/p/s | normal w/p/s |
+|:--|:--|:--|:--|
+| R0 (original §3) | **0** / 5 / 14 | 158/338/166 | 411/349/134 |
+| R1 (this amendment) | **6** / 21 / 17 | 152/322/163 | 411/349/134 |
+
+R0's word condition (≥2 pure-i nuclei AND ≥1 `d`+`i` adjacency within a 2–3 nucleus chunk) is **infeasible as an operational sampling rule**: the `di` syllable already spends one pure-i nucleus, leaving only `didi`-type structures. Satisfying it would require reverse-engineering corpus search around an artificially imposed formal condition — corpus selection would dominate experimental design. R1 (≥1 literal `d`+`i` adjacent phoneme pair) directly encodes the intended class: **utterances containing the known /di/ residual**. Semantically cleaner, operationally feasible.
+
+### A1.2 Changes (ONLY these two)
+
+1. **known-residual selection rule: R0 → R1**, formulated with precedence for disjointness: `known-residual` = ≥1 `d`+`i` adjacent phoneme pair, **evaluated first**; chunks not in known-residual keep the ORIGINAL definitions (mixed = exactly 1 pure-i nucleus; normal = 0 pure-i). Chunks with ≥2 pure-i nuclei and no `d`+`i` adjacency remain outside the three categories, exactly as under R0. **mixed and normal definitions are textually unchanged.**
+2. **Sampling frame: `data02_out` → `data02_out ∪ data02_out_ext`** (`data_pipeline/data02_out_ext/` = train-split segments extracted in OpenCPOP ann/real schema, commit `8267a9b`).
+
+### A1.3 Explicitly NOT changed
+
+15-target total (5+5+5) · 2 word + 2 phrase + 1 sentence per category · normal/mixed definitions · seed `20261008` · Q1/Q2 · scoring · Case A/B/C routing · G1–G5 · renderer/render path · G2 parity · listening protocol.
+
+### A1.4 Record correction (prerequisite of this amendment)
+
+Extraction evidence `data02_out_ext/trackb_ext_extract_out.json` is reconciled as: **10 chunk items written (4 word + 4 phrase + 2 sentence — every requested cell filled)** spanning **9 unique segments**; segment `acesinger_1#2001000016` contributes two different chunks (chunk#0 word `z u g ou d i`; chunk#2 phrase `t ian x van d i zh uan`), so `ann/` and `real/` hold 9 files each (one per segment). The earlier prose "4+4+2 = 9 segments" conflated chunk items with segments — corrected here and in the registries.
+
+### A1.5 Frozen sampling specification (E1 known-residual corpus)
+
+```text
+sampling frame = data02_out ∪ data02_out_ext
+rule           = R1: ≥1 literal d+i adjacent phoneme pair (precedence-first)
+allocation     = 2 word + 2 phrase + 1 sentence
+total          = 5 known-residual targets
+selection      = deterministic; no post-hoc substitution
+if any cell cannot be filled: GATE_FAIL
+```
+
+### A1.6 Boundary (results-language rule)
+
+R1 does **not** "prove the /di/ residual". It defines only **which E1 utterances count as residual-containing**. The experimental question remains: *does this known residual cause product-level perceptual degradation within full utterances?* E1 results **must** be written as "targets selected under the preregistered R1 residual-containing operational definition; E1 perception determines whether they exhibit different product-level quality" — never as "R1 targets were selected, therefore they are the residual".
+
+### A1.7 Rejected alternatives (audited)
+
+- **R0 + changed allocation** (residual = phrase+sentence only): rejected — deletes the word level from the residual category by decree instead of by measurement.
+- **Re-scan the 89 train shards for `didi`-type words**: rejected — tens of GB of search cost to sustain a sampling rule already falsified by measurement; no scientific gain. The experiment is not a corpus census.
+
 

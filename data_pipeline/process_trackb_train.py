@@ -45,14 +45,19 @@ def classify_chunk(toks, rule="r0"):
     di_adj = sum(1 for i in range(len(toks) - 1)
                  if toks[i] == "d" and toks[i + 1] == "i")
     if rule == "r1":
-        # R1: known-residual = contains the literal /di/ residual syllable;
-        # mixed = i-content without /di/; normal = no i-content (disjoint)
+        # Amendment 1 (E2E-01 DR): known-residual = contains the literal /di/
+        # residual syllable (>=1 d+i adjacency), evaluated FIRST (precedence
+        # gives disjointness); everything else keeps the ORIGINAL definitions
+        # (mixed = exactly 1 pure-i; normal = 0 pure-i; >=2 pure-i without
+        # d+i adjacency remains outside the three categories, as under R0).
         if di_adj >= 1:
             cat = "known-residual"
-        elif pure_i >= 1:
+        elif pure_i == 1:
             cat = "mixed"
-        else:
+        elif pure_i == 0:
             cat = "normal"
+        else:
+            cat = None
     else:
         # R0: the E2E-01 DR s3 frozen rule
         if pure_i >= 2 and di_adj >= 1:
@@ -134,7 +139,7 @@ URL_FMT = ("https://huggingface.co/datasets/espnet/ace-opencpop-segments/"
 PHN_COLS = ["segment_id", "phn", "phn_start_time", "phn_end_time"]
 
 
-def count_mode(remote_n=0):
+def count_mode(remote_n=0, rule="r0"):
     import pandas as pd
     from collections import Counter
     sources = [("local", fp) for fp in load_shards()]
@@ -162,7 +167,7 @@ def count_mode(remote_n=0):
         n_rows = 0
         for row in df.itertuples(index=False):
             n_rows += 1
-            for c in iter_chunks(row):
+            for c in iter_chunks(row, rule=rule):
                 if c["eligible"]:
                     total[(c["cat"], c["length"])] += 1
                     if (c["cat"] == "known-residual" and c["length"] == "word"
@@ -255,9 +260,12 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "count"
     if mode == "count":
         rn = 0
+        rule = "r0"
         if "--remote" in sys.argv:
             rn = int(sys.argv[sys.argv.index("--remote") + 1])
-        return count_mode(rn)
+        if "--rule" in sys.argv:
+            rule = sys.argv[sys.argv.index("--rule") + 1]
+        return count_mode(rn, rule)
     if mode == "extract":
         spec = "known-residual/word=2,known-residual/phrase=2"
         rule = "r0"
