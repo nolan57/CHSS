@@ -1,0 +1,193 @@
+{
+ "gate": "E2E-01 build (DR s10)",
+ "date": "2026-10-08T04:18:21.374100+00:00",
+ "governing_dr": "docs/design/DSS_E2E01_Rendering_Evaluation_DR_2026-10-08.md",
+ "seed": 20261008,
+ "gates": {
+  "G1_selection": {
+   "ok": false,
+   "checks": {
+    "seed_is_20261008": true,
+    "n_targets_15": false,
+    "selection_rule_per_target": true,
+    "allocation_2_2_1_per_category": false,
+    "no_underfilled_cells": false,
+    "no_duplicate_chunks": false,
+    "segs_raw_length_consistency": true
+   },
+   "pools": {
+    "known-residual/word": {
+     "eligible": 0,
+     "singer10": 0,
+     "overflow": 0,
+     "taken": []
+    },
+    "known-residual/phrase": {
+     "eligible": 0,
+     "singer10": 0,
+     "overflow": 0,
+     "taken": []
+    },
+    "known-residual/sentence": {
+     "eligible": 18,
+     "singer10": 1,
+     "overflow": 17,
+     "taken": [
+      "acesinger_10#2086003186#0"
+     ]
+    },
+    "mixed/word": {
+     "eligible": 180,
+     "singer10": 10,
+     "overflow": 170,
+     "taken": [
+      "acesinger_10#2044001667#0",
+      "acesinger_10#2086003186#1"
+     ]
+    },
+    "mixed/phrase": {
+     "eligible": 504,
+     "singer10": 28,
+     "overflow": 476,
+     "taken": [
+      "acesinger_10#2044001628#0",
+      "acesinger_10#2044001634#0"
+     ]
+    },
+    "mixed/sentence": {
+     "eligible": 738,
+     "singer10": 41,
+     "overflow": 697,
+     "taken": [
+      "acesinger_10#2044001629#1"
+     ]
+    },
+    "normal/word": {
+     "eligible": 756,
+     "singer10": 42,
+     "overflow": 714,
+     "taken": [
+      "acesinger_10#2044001628#3",
+      "acesinger_10#2044001631#2"
+     ]
+    },
+    "normal/phrase": {
+     "eligible": 1026,
+     "singer10": 57,
+     "overflow": 969,
+     "taken": [
+      "acesinger_10#2044001634#2",
+      "acesinger_10#2044001635#1"
+     ]
+    },
+    "normal/sentence": {
+     "eligible": 774,
+     "singer10": 43,
+     "overflow": 731,
+     "taken": [
+      "acesinger_10#2044001641#2"
+     ]
+    }
+   },
+   "underfilled": [
+    {
+     "cell": "known-residual/word",
+     "need": 2,
+     "got": 0
+    },
+    {
+     "cell": "known-residual/phrase",
+     "need": 2,
+     "got": 0
+    }
+   ],
+   "targets": [
+    {
+     "key": "acesinger_10#2086003186#0",
+     "index": 1,
+     "cell": "known-residual/sentence"
+    },
+    {
+     "key": "acesinger_10#2044001667#0",
+     "index": 2,
+     "cell": "mixed/word"
+    },
+    {
+     "key": "acesinger_10#2086003186#1",
+     "index": 3,
+     "cell": "mixed/word"
+    },
+    {
+     "key": "acesinger_10#2044001628#0",
+     "index": 4,
+     "cell": "mixed/phrase"
+    },
+    {
+     "key": "acesinger_10#2044001634#0",
+     "index": 5,
+     "cell": "mixed/phrase"
+    },
+    {
+     "key": "acesinger_10#2044001629#1",
+     "index": 6,
+     "cell": "mixed/sentence"
+    },
+    {
+     "key": "acesinger_10#2044001628#3",
+     "index": 7,
+     "cell": "normal/word"
+    },
+    {
+     "key": "acesinger_10#2044001631#2",
+     "index": 8,
+     "cell": "normal/word"
+    },
+    {
+     "key": "acesinger_10#2044001634#2",
+     "index": 9,
+     "cell": "normal/phrase"
+    },
+    {
+     "key": "acesinger_10#2044001635#1",
+     "index": 10,
+     "cell": "normal/phrase"
+    },
+    {
+     "key": "acesinger_10#2044001641#2",
+     "index": 11,
+     "cell": "normal/sentence"
+    }
+   ]
+  },
+  "G2_byte_parity": {
+   "ok": true,
+   "probe_rule": "the sentence-class targets (one per category)",
+   "wrapper_F0": 200.0,
+   "probes": [
+    {
+     "probe": "acesinger_10#2086003186#0",
+     "n_frames": 276,
+     "sha16_render_transition_16k": "5a4cd49eb97c6209",
+     "sha16_builder_constant_f0": "5a4cd49eb97c6209",
+     "byte_identical": true
+    },
+    {
+     "probe": "acesinger_10#2044001629#1",
+     "n_frames": 260,
+     "sha16_render_transition_16k": "f57aa9fa690f0cd6",
+     "sha16_builder_constant_f0": "f57aa9fa690f0cd6",
+     "byte_identical": true
+    },
+    {
+     "probe": "acesinger_10#2044001641#2",
+     "n_frames": 242,
+     "sha16_render_transition_16k": "d2255f37f899bcb8",
+     "sha16_builder_constant_f0": "d2255f37f899bcb8",
+     "byte_identical": true
+    }
+   ]
+  }
+ },
+ "verdict": "GATE_FAIL — HARD STOP before package generation",
+ "runtime_s": 238.1
+}
