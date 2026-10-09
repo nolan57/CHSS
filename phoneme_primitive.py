@@ -47,6 +47,8 @@ import numpy as np
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
+from yue_identity import LEGACY_ZH_VOWELS, vowel_anchor  # noqa: E402  (D-YUE-01)
+
 SCHEMA = 1
 
 # ---------------------------------------------------------------------------
@@ -240,20 +242,45 @@ def _vowel(pid, ipa, tongue, lips, f1, f2, f3, a44=()):
 
 
 def default_l1_inventory() -> List[Mapping[str, Any]]:
-    """Phonological knowledge only — no audio, no corpus, no training."""
+    """Phonological knowledge (L1) — no corpus, no training.
+
+    L2 vowel anchors come from the yue identity registry (PolyU CLC
+    measurements, normative for the yue profile — decision D-YUE-01).
+    The geo-lib values below are the Step-7 frozen legacy seed and the
+    registry-missing fallback; they ARE the zh identity (resolve("zh", ...)).
+    """
     items: List[Mapping[str, Any]] = []
 
-    # Vowels (anchors from geo-lib formants_meas — identity authority)
+    # Vowels — phonological table; acoustic anchors seeded with the frozen
+    # legacy (zh) values, then overridden by the yue registry when available.
+    _L = LEGACY_ZH_VOWELS
     items += [
-        _vowel("a", "a", "low", "neutral", 645.0, 1494.0, 2651.0),
-        _vowel("i", "i", "front", "spread", 490.0, 1593.0, 2745.0),
-        _vowel("u", "u", "back", "rounded", 462.0, 1305.0, 2769.0),
-        _vowel("e", "ɛ", "front", "spread", 548.0, 1481.0, 2766.0),
-        _vowel("o", "ɔ", "back", "rounded", 580.0, 1329.0, 2709.0),
-        # PolyU 單韻母 extras (œ / y) — L1 phonology; L2 anchors from PolyU audio
-        _vowel("oe", "œ", "front", "rounded", 550.0, 1600.0, 2500.0),
-        _vowel("yu", "y", "front", "rounded", 300.0, 2100.0, 2800.0),
+        _vowel("a", "a", "low", "neutral", *_L["a"]),
+        _vowel("i", "i", "front", "spread", *_L["i"]),
+        _vowel("u", "u", "back", "rounded", *_L["u"]),
+        _vowel("e", "ɛ", "front", "spread", *_L["e"]),
+        _vowel("o", "ɔ", "back", "rounded", *_L["o"]),
+        _vowel("oe", "œ", "front", "rounded", *_L["oe"]),
+        _vowel("yu", "y", "front", "rounded", *_L["yu"]),
     ]
+    out: List[Mapping[str, Any]] = []
+    for raw in items:
+        if raw.get("phoneme_class") == "vowel":
+            a = vowel_anchor(raw["primitive_id"])
+            raw = dict(raw)
+            ac = dict(raw.get("acoustic", {}))
+            ac["f1_anchor_hz"] = a["f1"]
+            ac["f2_anchor_hz"] = a["f2"]
+            ac["f3_anchor_hz"] = a["f3"]
+            raw["acoustic"] = ac
+            raw["reference"] = {
+                "source": a["authority"],
+                "speaker": "M+F",
+                "token": a["entry_id"],
+                "note": "yue registry prototype median (PolyU reference)",
+            }
+        out.append(raw)
+    items = out
 
     # Cantonese / Mandarin-style initials (PolyU 20-initial phonological set)
     items += [
@@ -337,6 +364,19 @@ def build_primitive(raw: Mapping[str, Any]) -> PhonemePrimitive:
             identity_class=ac.get("identity_class", raw["ipa"]),
         ),
         duration=DurationModel(**dur) if dur else DurationModel(),
+        reference=_build_reference(raw.get("reference")),
+        language=raw.get("language", "yue"),
+    )
+
+
+def _build_reference(raw: Optional[Mapping[str, Any]]) -> ReferenceRealization:
+    if not raw:
+        return ReferenceRealization()
+    return ReferenceRealization(
+        source=raw.get("source", "phonological_knowledge"),
+        speaker=raw.get("speaker", ""),
+        token=raw.get("token", ""),
+        note=raw.get("note", "reference realization only"),
     )
 
 

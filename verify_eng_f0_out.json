@@ -1,6 +1,6 @@
 {
  "gate": "Engineering F0 closure — RTF(F0) + continuous F0(t) glide",
- "date": "2026-10-03T10:53:49Z",
+ "date": "2026-10-09T13:55:46Z",
  "renderer": "KLRenderer + lf_flow_f0t (phase-continuous)",
  "f0_grid": [
   80.0,
@@ -18,8 +18,8 @@
   "rows": [
    {
     "f0": 80.0,
-    "render_s": 8.619,
-    "rtf": 8.6186,
+    "render_s": 8.892,
+    "rtf": 8.8919,
     "finite": true,
     "clip": false,
     "f0_est": 80.08,
@@ -28,8 +28,8 @@
    },
    {
     "f0": 100.0,
-    "render_s": 8.637,
-    "rtf": 8.6366,
+    "render_s": 9.009,
+    "rtf": 9.0088,
     "finite": true,
     "clip": false,
     "f0_est": 99.77,
@@ -38,8 +38,8 @@
    },
    {
     "f0": 120.0,
-    "render_s": 8.604,
-    "rtf": 8.6045,
+    "render_s": 8.936,
+    "rtf": 8.936,
     "finite": true,
     "clip": false,
     "f0_est": 119.72,
@@ -48,8 +48,8 @@
    },
    {
     "f0": 150.0,
-    "render_s": 8.465,
-    "rtf": 8.465,
+    "render_s": 9.236,
+    "rtf": 9.2361,
     "finite": true,
     "clip": false,
     "f0_est": 149.96,
@@ -58,8 +58,8 @@
    },
    {
     "f0": 200.0,
-    "render_s": 8.483,
-    "rtf": 8.4832,
+    "render_s": 9.428,
+    "rtf": 9.4283,
     "finite": true,
     "clip": false,
     "f0_est": 200.32,
@@ -68,8 +68,8 @@
    },
    {
     "f0": 300.0,
-    "render_s": 8.541,
-    "rtf": 8.5411,
+    "render_s": 9.202,
+    "rtf": 9.2024,
     "finite": true,
     "clip": false,
     "f0_est": 299.49,
@@ -78,8 +78,8 @@
    },
    {
     "f0": 400.0,
-    "render_s": 8.608,
-    "rtf": 8.6075,
+    "render_s": 9.295,
+    "rtf": 9.2954,
     "finite": true,
     "clip": false,
     "f0_est": 400.07,
@@ -88,8 +88,8 @@
    },
    {
     "f0": 500.0,
-    "render_s": 8.486,
-    "rtf": 8.4858,
+    "render_s": 9.334,
+    "rtf": 9.334,
     "finite": true,
     "clip": false,
     "f0_est": 501.11,
@@ -98,8 +98,8 @@
    },
    {
     "f0": 600.0,
-    "render_s": 8.449,
-    "rtf": 8.4492,
+    "render_s": 9.502,
+    "rtf": 9.5018,
     "finite": true,
     "clip": false,
     "f0_est": 601.33,
@@ -108,8 +108,8 @@
    },
    {
     "f0": 700.0,
-    "render_s": 8.476,
-    "rtf": 8.4759,
+    "render_s": 9.487,
+    "rtf": 9.4866,
     "finite": true,
     "clip": false,
     "f0_est": 695.0,
@@ -118,7 +118,7 @@
    }
   ],
   "PASS": true,
-  "python_reference_RTF_mean": 8.537,
+  "python_reference_RTF_mean": 9.232,
   "bar_python_reference": "RTF < 20 (offline Python loop @86.5 kHz)",
   "bar_cpp_runtime": "OPEN — product RTF is a C++ runtime gate (target << 1)",
   "note": "Python forward_varying is a per-sample loop; ~8–9× real-time is expected and is NOT the C++ runtime contract bar."
@@ -135,7 +135,7 @@
     "max_rel_err": 0.185,
     "finite": true,
     "clip": false,
-    "render_s": 9.121,
+    "render_s": 10.166,
     "PASS": true
    },
    {
@@ -144,11 +144,11 @@
     "f0_b": 80.0,
     "n_track": 58,
     "octave_jumps": 0,
-    "mean_rel_err": 0.046,
+    "mean_rel_err": 0.05,
     "max_rel_err": 0.346,
     "finite": true,
     "clip": false,
-    "render_s": 9.126,
+    "render_s": 10.229,
     "PASS": true
    },
    {
@@ -161,7 +161,7 @@
     "max_rel_err": 0.085,
     "finite": true,
     "clip": false,
-    "render_s": 9.064,
+    "render_s": 10.482,
     "PASS": true
    }
   ],

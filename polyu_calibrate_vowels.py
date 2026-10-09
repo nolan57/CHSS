@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""polyu_calibrate_vowels: L2 formant anchors from PolyU simple vowels.
+"""polyu_calibrate_vowels: PolyU vowel measurements -> yue identity registry L2.
 
 Nucleus mid-50% of each syllable token → LPC formants + soft centroid.
-Calibration evidence only — formants_meas / geo-lib remain identity authority.
+Decision D-YUE-01: these measurements ARE the normative identity authority
+for the yue profile (registry prototype = median across M/F speakers);
+the geo-lib anchors remain the frozen zh identity only.
 
 Writes:
   data_pipeline/polyu_vowel/l2_anchors.json
@@ -160,7 +162,7 @@ def main() -> int:
             "principle": PRINCIPLE,
             "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": man.get("source"),
-            "identity_authority": "geo-lib formants_meas (unchanged)",
+            "identity_authority": "polyu_clc_reference_yue_v1 (D-YUE-01)",
             "n": len(anchors),
             "anchors": anchors,
         }, f, indent=1, ensure_ascii=False)
@@ -179,8 +181,9 @@ def main() -> int:
             cal = anchors[polyu]["calibration"]
             raw = dict(raw)
             ac = dict(raw.get("acoustic", {}))
-            # Keep existing F1/F2 anchors (geo-lib authority). Attach L2 as
-            # calibration ranges / provenance — do not overwrite identity.
+            # Inventory anchors already come from the yue registry (this
+            # file's measurements, D-YUE-01). Attach L2 ranges / provenance
+            # alongside; zh legacy anchors are reachable via resolve("zh", ..).
             ac["l2_source"] = "PolyU_Cantonese_vowels"
             ac["l2_token"] = anchors[polyu]["jyutping"]
             ac["l2_F1_typ"] = cal["F1_typ"]
@@ -192,7 +195,7 @@ def main() -> int:
                 "source": "PolyU_Cantonese_vowels",
                 "speaker": "M+F",
                 "token": anchors[polyu]["jyutping"],
-                "note": "nucleus calibration evidence only",
+                "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib",
             }
         prim = build_primitive(raw)
         prims[letter] = {
@@ -206,7 +209,7 @@ def main() -> int:
             "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "layers": "L1 phonological + L2 PolyU vowel nucleus anchors",
             "corpus_required": False,
-            "identity_authority": "geo-lib formants_meas",
+            "identity_authority": "polyu_clc_reference_yue_v1 (D-YUE-01)",
             "n": len(prims),
             "primitives": prims,
         }, f, indent=1, ensure_ascii=False)

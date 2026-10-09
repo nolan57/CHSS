@@ -1,0 +1,2498 @@
+{
+ "registry_version": "1.0",
+ "decision": "D-YUE-01",
+ "authority_yue": "polyu_clc_reference_yue_v1",
+ "authority_zh": "geo-lib formants_meas (frozen legacy)",
+ "default_language": "yue",
+ "sources": {
+  "vowels": "data_pipeline/polyu_vowel/l2_anchors.json",
+  "initials": "data_pipeline/polyu_initial/l2_anchors.json"
+ },
+ "missing_sources": [],
+ "tone_independence": "segment ids carry no tone digits (plan §10)",
+ "n_entries": 29,
+ "entries": {
+  "yue.vowel.aa": {
+   "id": "yue.vowel.aa",
+   "kind": "vowel",
+   "segment": "aa",
+   "ipa": "aː",
+   "inventory_id": "a",
+   "reference": {
+    "jyutping": "aa1",
+    "token": "呀",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 890.1273684398732,
+     "f2": 1327.913151318819,
+     "f3": 2598.6629237944035,
+     "duration_ms": 1049.7,
+     "spec_centroid_hz": 1531.5,
+     "file": "aa_呀M.mp3"
+    },
+    "female": {
+     "f1": 1183.8304025629564,
+     "f2": 1610.2461064278068,
+     "f3": 3233.017482932053,
+     "duration_ms": 995.6,
+     "spec_centroid_hz": 1681.6,
+     "file": "aa_呀F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 1036.9788855014149,
+     "p10": 919.4976718521815,
+     "p90": 1154.4600991506481,
+     "min": 890.1273684398732,
+     "max": 1183.8304025629564,
+     "n": 2
+    },
+    "f2": {
+     "median": 1469.079628873313,
+     "p10": 1356.146446829718,
+     "p90": 1582.012810916908,
+     "min": 1327.913151318819,
+     "max": 1610.2461064278068,
+     "n": 2
+    },
+    "f3": {
+     "median": 2915.8402033632283,
+     "p10": 2662.0983797081685,
+     "p90": 3169.582027018288,
+     "min": 2598.6629237944035,
+     "max": 3233.017482932053,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1022.6500000000001,
+     "p10": 1001.01,
+     "p90": 1044.29,
+     "min": 995.6,
+     "max": 1049.7,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1606.55,
+     "p10": 1546.51,
+     "p90": 1666.59,
+     "min": 1531.5,
+     "max": 1681.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.e": {
+   "id": "yue.vowel.e",
+   "kind": "vowel",
+   "segment": "e",
+   "ipa": "ɛː",
+   "inventory_id": "e",
+   "reference": {
+    "jyutping": "se1",
+    "token": "些",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 440.1069306246639,
+     "f2": 1806.6244007453183,
+     "f3": 2664.9035181738077,
+     "duration_ms": 1200.5,
+     "spec_centroid_hz": 5967.3,
+     "file": "e_些M.mp3"
+    },
+    "female": {
+     "f1": 844.1024698030878,
+     "f2": 1941.28938435277,
+     "f3": 3300.954435300027,
+     "duration_ms": 1141.3,
+     "spec_centroid_hz": 6378.1,
+     "file": "e_些F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 642.1047002138758,
+     "p10": 480.5064845425063,
+     "p90": 803.7029158852455,
+     "min": 440.1069306246639,
+     "max": 844.1024698030878,
+     "n": 2
+    },
+    "f2": {
+     "median": 1873.9568925490441,
+     "p10": 1820.0908991060635,
+     "p90": 1927.8228859920248,
+     "min": 1806.6244007453183,
+     "max": 1941.28938435277,
+     "n": 2
+    },
+    "f3": {
+     "median": 2982.9289767369173,
+     "p10": 2728.5086098864294,
+     "p90": 3237.349343587405,
+     "min": 2664.9035181738077,
+     "max": 3300.954435300027,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1170.9,
+     "p10": 1147.22,
+     "p90": 1194.58,
+     "min": 1141.3,
+     "max": 1200.5,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 6172.700000000001,
+     "p10": 6008.38,
+     "p90": 6337.02,
+     "min": 5967.3,
+     "max": 6378.1,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.i": {
+   "id": "yue.vowel.i",
+   "kind": "vowel",
+   "segment": "i",
+   "ipa": "iː",
+   "inventory_id": "i",
+   "reference": {
+    "jyutping": "ji1",
+    "token": "衣",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 242.68876824971633,
+     "f2": 2219.213091709974,
+     "f3": 3118.7402195354157,
+     "duration_ms": 1031.8,
+     "spec_centroid_hz": 1314.6,
+     "file": "i_衣M.mp3"
+    },
+    "female": {
+     "f1": 275.17617145691236,
+     "f2": 3120.808952054038,
+     "f3": NaN,
+     "duration_ms": 1090.2,
+     "spec_centroid_hz": 1635.7,
+     "file": "i_衣F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 258.93246985331433,
+     "p10": 245.93750857043594,
+     "p90": 271.92743113619275,
+     "min": 242.68876824971633,
+     "max": 275.17617145691236,
+     "n": 2
+    },
+    "f2": {
+     "median": 2670.011021882006,
+     "p10": 2309.3726777443803,
+     "p90": 3030.6493660196315,
+     "min": 2219.213091709974,
+     "max": 3120.808952054038,
+     "n": 2
+    },
+    "f3": {
+     "median": 3118.7402195354157,
+     "p10": 3118.7402195354157,
+     "p90": 3118.7402195354157,
+     "min": 3118.7402195354157,
+     "max": 3118.7402195354157,
+     "n": 1
+    },
+    "duration_ms": {
+     "median": 1061.0,
+     "p10": 1037.6399999999999,
+     "p90": 1084.3600000000001,
+     "min": 1031.8,
+     "max": 1090.2,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1475.15,
+     "p10": 1346.71,
+     "p90": 1603.5900000000001,
+     "min": 1314.6,
+     "max": 1635.7,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.m": {
+   "id": "yue.vowel.m",
+   "kind": "vowel",
+   "segment": "m",
+   "ipa": "m̩",
+   "inventory_id": "m_syllabic",
+   "reference": {
+    "jyutping": "m4",
+    "token": "唔",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 241.7228023206688,
+     "f2": 1290.637571895203,
+     "f3": 2383.259642705208,
+     "duration_ms": 1085.2,
+     "spec_centroid_hz": 1011.4,
+     "file": "m_唔M.mp3"
+    },
+    "female": {
+     "f1": 240.60870309197753,
+     "f2": 1603.7814214402538,
+     "f3": 3824.401789317879,
+     "duration_ms": 1104.4,
+     "spec_centroid_hz": 1077.6,
+     "file": "m_唔F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 241.16575270632316,
+     "p10": 240.72011301484665,
+     "p90": 241.61139239779968,
+     "min": 240.60870309197753,
+     "max": 241.7228023206688,
+     "n": 2
+    },
+    "f2": {
+     "median": 1447.2094966677284,
+     "p10": 1321.9519568497083,
+     "p90": 1572.4670364857486,
+     "min": 1290.637571895203,
+     "max": 1603.7814214402538,
+     "n": 2
+    },
+    "f3": {
+     "median": 3103.8307160115437,
+     "p10": 2527.373857366475,
+     "p90": 3680.287574656612,
+     "min": 2383.259642705208,
+     "max": 3824.401789317879,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1094.8000000000002,
+     "p10": 1087.1200000000001,
+     "p90": 1102.48,
+     "min": 1085.2,
+     "max": 1104.4,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1044.5,
+     "p10": 1018.02,
+     "p90": 1070.98,
+     "min": 1011.4,
+     "max": 1077.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.ng": {
+   "id": "yue.vowel.ng",
+   "kind": "vowel",
+   "segment": "ng",
+   "ipa": "ŋ̩",
+   "inventory_id": "ng_syllabic",
+   "reference": {
+    "jyutping": "ng5",
+    "token": "五",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 815.3449473744604,
+     "f2": 2461.839581945018,
+     "f3": 2988.0595327294227,
+     "duration_ms": 980.1,
+     "spec_centroid_hz": 922.2,
+     "file": "ng_五M.mp3"
+    },
+    "female": {
+     "f1": 237.9786407044926,
+     "f2": 1434.9790373802582,
+     "f3": 3426.159624041931,
+     "duration_ms": 993.6,
+     "spec_centroid_hz": 1204.0,
+     "file": "ng_五F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 526.6617940394765,
+     "p10": 295.7152713714894,
+     "p90": 757.6083167074636,
+     "min": 237.9786407044926,
+     "max": 815.3449473744604,
+     "n": 2
+    },
+    "f2": {
+     "median": 1948.409309662638,
+     "p10": 1537.665091836734,
+     "p90": 2359.153527488542,
+     "min": 1434.9790373802582,
+     "max": 2461.839581945018,
+     "n": 2
+    },
+    "f3": {
+     "median": 3207.1095783856767,
+     "p10": 3031.8695418606735,
+     "p90": 3382.34961491068,
+     "min": 2988.0595327294227,
+     "max": 3426.159624041931,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 986.85,
+     "p10": 981.45,
+     "p90": 992.25,
+     "min": 980.1,
+     "max": 993.6,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1063.1,
+     "p10": 950.38,
+     "p90": 1175.82,
+     "min": 922.2,
+     "max": 1204.0,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.o": {
+   "id": "yue.vowel.o",
+   "kind": "vowel",
+   "segment": "o",
+   "ipa": "ɔː",
+   "inventory_id": "o",
+   "reference": {
+    "jyutping": "o1",
+    "token": "柯",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 457.0105950842711,
+     "f2": 773.4121357769774,
+     "f3": 2682.8088695197225,
+     "duration_ms": 1084.6,
+     "spec_centroid_hz": 1145.5,
+     "file": "o_柯M.mp3"
+    },
+    "female": {
+     "f1": 738.1359932051479,
+     "f2": 1098.0982134477374,
+     "f3": 3275.9181647083465,
+     "duration_ms": 1000.0,
+     "spec_centroid_hz": 1374.9,
+     "file": "o_柯F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 597.5732941447095,
+     "p10": 485.12313489635875,
+     "p90": 710.0234533930602,
+     "min": 457.0105950842711,
+     "max": 738.1359932051479,
+     "n": 2
+    },
+    "f2": {
+     "median": 935.7551746123575,
+     "p10": 805.8807435440534,
+     "p90": 1065.6296056806614,
+     "min": 773.4121357769774,
+     "max": 1098.0982134477374,
+     "n": 2
+    },
+    "f3": {
+     "median": 2979.3635171140345,
+     "p10": 2742.119799038585,
+     "p90": 3216.607235189484,
+     "min": 2682.8088695197225,
+     "max": 3275.9181647083465,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1042.3,
+     "p10": 1008.46,
+     "p90": 1076.1399999999999,
+     "min": 1000.0,
+     "max": 1084.6,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1260.2,
+     "p10": 1168.44,
+     "p90": 1351.96,
+     "min": 1145.5,
+     "max": 1374.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.oe": {
+   "id": "yue.vowel.oe",
+   "kind": "vowel",
+   "segment": "oe",
+   "ipa": "œː",
+   "inventory_id": "oe",
+   "reference": {
+    "jyutping": "hoe1",
+    "token": "靴",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 477.84576577825527,
+     "f2": 1490.8198055684275,
+     "f3": 2368.1917077514254,
+     "duration_ms": 1149.4,
+     "spec_centroid_hz": 1080.4,
+     "file": "oe_靴M.mp3"
+    },
+    "female": {
+     "f1": 834.5933628643437,
+     "f2": 1696.0898790532024,
+     "f3": 2976.7587585957626,
+     "duration_ms": 1028.2,
+     "spec_centroid_hz": 2428.8,
+     "file": "oe_靴F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 656.2195643212995,
+     "p10": 513.5205254868641,
+     "p90": 798.9186031557349,
+     "min": 477.84576577825527,
+     "max": 834.5933628643437,
+     "n": 2
+    },
+    "f2": {
+     "median": 1593.454842310815,
+     "p10": 1511.346812916905,
+     "p90": 1675.5628717047248,
+     "min": 1490.8198055684275,
+     "max": 1696.0898790532024,
+     "n": 2
+    },
+    "f3": {
+     "median": 2672.475233173594,
+     "p10": 2429.048412835859,
+     "p90": 2915.902053511329,
+     "min": 2368.1917077514254,
+     "max": 2976.7587585957626,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1088.8000000000002,
+     "p10": 1040.3200000000002,
+     "p90": 1137.2800000000002,
+     "min": 1028.2,
+     "max": 1149.4,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1754.6000000000001,
+     "p10": 1215.24,
+     "p90": 2293.96,
+     "min": 1080.4,
+     "max": 2428.8,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.u": {
+   "id": "yue.vowel.u",
+   "kind": "vowel",
+   "segment": "u",
+   "ipa": "uː",
+   "inventory_id": "u",
+   "reference": {
+    "jyutping": "wu1",
+    "token": "烏",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 314.81557859008865,
+     "f2": 883.7890215972828,
+     "f3": 2579.713880482233,
+     "duration_ms": 1033.6,
+     "spec_centroid_hz": 428.0,
+     "file": "u_烏M.mp3"
+    },
+    "female": {
+     "f1": 311.0913394995762,
+     "f2": 859.4020083496923,
+     "f3": 3062.4800365715096,
+     "duration_ms": 911.2,
+     "spec_centroid_hz": 596.9,
+     "file": "u_烏F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 312.9534590448324,
+     "p10": 311.4637634086274,
+     "p90": 314.4431546810374,
+     "min": 311.0913394995762,
+     "max": 314.81557859008865,
+     "n": 2
+    },
+    "f2": {
+     "median": 871.5955149734875,
+     "p10": 861.8407096744513,
+     "p90": 881.3503202725238,
+     "min": 859.4020083496923,
+     "max": 883.7890215972828,
+     "n": 2
+    },
+    "f3": {
+     "median": 2821.0969585268713,
+     "p10": 2627.990496091161,
+     "p90": 3014.2034209625817,
+     "min": 2579.713880482233,
+     "max": 3062.4800365715096,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 972.4,
+     "p10": 923.44,
+     "p90": 1021.3599999999999,
+     "min": 911.2,
+     "max": 1033.6,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 512.45,
+     "p10": 444.89,
+     "p90": 580.01,
+     "min": 428.0,
+     "max": 596.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.vowel.yu": {
+   "id": "yue.vowel.yu",
+   "kind": "vowel",
+   "segment": "yu",
+   "ipa": "yː",
+   "inventory_id": "yu",
+   "reference": {
+    "jyutping": "jyu1",
+    "token": "於",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/vowel/recognizingVowel/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "f1": 253.63585640528422,
+     "f2": 1908.552554951534,
+     "f3": 2301.4030569900224,
+     "duration_ms": 1135.2,
+     "spec_centroid_hz": 1117.2,
+     "file": "yu_於M.mp3"
+    },
+    "female": {
+     "f1": 290.30998785860663,
+     "f2": 2266.298722498571,
+     "f3": 2822.987414672581,
+     "duration_ms": 976.6,
+     "spec_centroid_hz": 1183.7,
+     "file": "yu_於F.mp3"
+    }
+   },
+   "prototype": {
+    "f1": {
+     "median": 271.97292213194544,
+     "p10": 257.30326955061645,
+     "p90": 286.64257471327437,
+     "min": 253.63585640528422,
+     "max": 290.30998785860663,
+     "n": 2
+    },
+    "f2": {
+     "median": 2087.4256387250525,
+     "p10": 1944.3271717062376,
+     "p90": 2230.524105743867,
+     "min": 1908.552554951534,
+     "max": 2266.298722498571,
+     "n": 2
+    },
+    "f3": {
+     "median": 2562.195235831302,
+     "p10": 2353.5614927582783,
+     "p90": 2770.828978904325,
+     "min": 2301.4030569900224,
+     "max": 2822.987414672581,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1055.9,
+     "p10": 992.46,
+     "p90": 1119.3400000000001,
+     "min": 976.6,
+     "max": 1135.2,
+     "n": 2
+    },
+    "spec_centroid_hz": {
+     "median": 1150.45,
+     "p10": 1123.8500000000001,
+     "p90": 1177.05,
+     "min": 1117.2,
+     "max": 1183.7,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.b": {
+   "id": "yue.initial.b",
+   "kind": "initial",
+   "segment": "b",
+   "ipa": "p",
+   "inventory_id": "b",
+   "reference": {
+    "jyutping": "baa1",
+    "token": "爸",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1290.9,
+     "high_band_ratio": 0.1106,
+     "low_band_ratio": 0.4327,
+     "voicing_ac": 0.888,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 813.3,
+     "file": "b_p_爸M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1947.7,
+     "high_band_ratio": 0.1662,
+     "low_band_ratio": 0.3292,
+     "voicing_ac": 0.933,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 921.3,
+     "file": "b_p_爸F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1619.3000000000002,
+     "p10": 1356.5800000000002,
+     "p90": 1882.02,
+     "min": 1290.9,
+     "max": 1947.7,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.1384,
+     "p10": 0.11616,
+     "p90": 0.16063999999999998,
+     "min": 0.1106,
+     "max": 0.1662,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.38095,
+     "p10": 0.33955,
+     "p90": 0.42235,
+     "min": 0.3292,
+     "max": 0.4327,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.9105000000000001,
+     "p10": 0.8925000000000001,
+     "p90": 0.9285000000000001,
+     "min": 0.888,
+     "max": 0.933,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 867.3,
+     "p10": 824.0999999999999,
+     "p90": 910.5,
+     "min": 813.3,
+     "max": 921.3,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.c": {
+   "id": "yue.initial.c",
+   "kind": "initial",
+   "segment": "c",
+   "ipa": "tsʰ",
+   "inventory_id": "c",
+   "reference": {
+    "jyutping": "caa1",
+    "token": "叉",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 5414.1,
+     "high_band_ratio": 0.6979,
+     "low_band_ratio": 0.0523,
+     "voicing_ac": 0.672,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 902.8,
+     "file": "c_tsh_叉M.mp3"
+    },
+    "female": {
+     "centroid_hz": 6596.6,
+     "high_band_ratio": 0.3678,
+     "low_band_ratio": 0.0453,
+     "voicing_ac": 0.881,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1028.6,
+     "file": "c_tsh_叉F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 6005.35,
+     "p10": 5532.35,
+     "p90": 6478.35,
+     "min": 5414.1,
+     "max": 6596.6,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.53285,
+     "p10": 0.40081,
+     "p90": 0.66489,
+     "min": 0.3678,
+     "max": 0.6979,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.048799999999999996,
+     "p10": 0.046,
+     "p90": 0.0516,
+     "min": 0.0453,
+     "max": 0.0523,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.7765,
+     "p10": 0.6929000000000001,
+     "p90": 0.8601,
+     "min": 0.672,
+     "max": 0.881,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 965.6999999999999,
+     "p10": 915.38,
+     "p90": 1016.0199999999999,
+     "min": 902.8,
+     "max": 1028.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.d": {
+   "id": "yue.initial.d",
+   "kind": "initial",
+   "segment": "d",
+   "ipa": "t",
+   "inventory_id": "d",
+   "reference": {
+    "jyutping": "daa2",
+    "token": "打",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1254.7,
+     "high_band_ratio": 0.0941,
+     "low_band_ratio": 0.3846,
+     "voicing_ac": 0.259,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 793.9,
+     "file": "d_t_打M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1771.3,
+     "high_band_ratio": 0.1781,
+     "low_band_ratio": 0.2569,
+     "voicing_ac": 0.897,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 876.3,
+     "file": "d_t_打F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1513.0,
+     "p10": 1306.3600000000001,
+     "p90": 1719.6399999999999,
+     "min": 1254.7,
+     "max": 1771.3,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.1361,
+     "p10": 0.10250000000000001,
+     "p90": 0.16970000000000002,
+     "min": 0.0941,
+     "max": 0.1781,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.32075,
+     "p10": 0.26967,
+     "p90": 0.37183,
+     "min": 0.2569,
+     "max": 0.3846,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.5780000000000001,
+     "p10": 0.32280000000000003,
+     "p90": 0.8332,
+     "min": 0.259,
+     "max": 0.897,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 835.0999999999999,
+     "p10": 802.14,
+     "p90": 868.06,
+     "min": 793.9,
+     "max": 876.3,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.f": {
+   "id": "yue.initial.f",
+   "kind": "initial",
+   "segment": "f",
+   "ipa": "f",
+   "inventory_id": "f",
+   "reference": {
+    "jyutping": "faa1",
+    "token": "花",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1279.0,
+     "high_band_ratio": 0.1295,
+     "low_band_ratio": 0.4467,
+     "voicing_ac": 0.93,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1087.8,
+     "file": "f_f_花M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1954.4,
+     "high_band_ratio": 0.1544,
+     "low_band_ratio": 0.3686,
+     "voicing_ac": 0.918,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1099.0,
+     "file": "f_f_花F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1616.7,
+     "p10": 1346.54,
+     "p90": 1886.8600000000001,
+     "min": 1279.0,
+     "max": 1954.4,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.14195000000000002,
+     "p10": 0.13199,
+     "p90": 0.15191000000000002,
+     "min": 0.1295,
+     "max": 0.1544,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.40764999999999996,
+     "p10": 0.37640999999999997,
+     "p90": 0.43889,
+     "min": 0.3686,
+     "max": 0.4467,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.924,
+     "p10": 0.9192,
+     "p90": 0.9288000000000001,
+     "min": 0.918,
+     "max": 0.93,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1093.4,
+     "p10": 1088.92,
+     "p90": 1097.88,
+     "min": 1087.8,
+     "max": 1099.0,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.g": {
+   "id": "yue.initial.g",
+   "kind": "initial",
+   "segment": "g",
+   "ipa": "k",
+   "inventory_id": "g",
+   "reference": {
+    "jyutping": "gaa1",
+    "token": "家",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female"
+    ]
+   },
+   "speakers": {
+    "female": {
+     "centroid_hz": 2065.0,
+     "high_band_ratio": 0.263,
+     "low_band_ratio": 0.497,
+     "voicing_ac": 0.943,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 973.1,
+     "file": "g_k_家F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 2065.0,
+     "p10": 2065.0,
+     "p90": 2065.0,
+     "min": 2065.0,
+     "max": 2065.0,
+     "n": 1
+    },
+    "high_band_ratio": {
+     "median": 0.263,
+     "p10": 0.263,
+     "p90": 0.263,
+     "min": 0.263,
+     "max": 0.263,
+     "n": 1
+    },
+    "low_band_ratio": {
+     "median": 0.497,
+     "p10": 0.497,
+     "p90": 0.497,
+     "min": 0.497,
+     "max": 0.497,
+     "n": 1
+    },
+    "voicing_ac": {
+     "median": 0.943,
+     "p10": 0.943,
+     "p90": 0.943,
+     "min": 0.943,
+     "max": 0.943,
+     "n": 1
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 1
+    },
+    "duration_ms": {
+     "median": 973.1,
+     "p10": 973.1,
+     "p90": 973.1,
+     "min": 973.1,
+     "max": 973.1,
+     "n": 1
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.gw": {
+   "id": "yue.initial.gw",
+   "kind": "initial",
+   "segment": "gw",
+   "ipa": "kʷ",
+   "inventory_id": "gw",
+   "reference": {
+    "jyutping": "gwaa1",
+    "token": "瓜",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 641.0,
+     "high_band_ratio": 0.0521,
+     "low_band_ratio": 0.9243,
+     "voicing_ac": 0.909,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 980.0,
+     "file": "gw_kw_瓜M.mp3"
+    },
+    "female": {
+     "centroid_hz": 700.9,
+     "high_band_ratio": 0.032,
+     "low_band_ratio": 0.908,
+     "voicing_ac": 0.87,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 897.5,
+     "file": "gw_kw_瓜F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 670.95,
+     "p10": 646.99,
+     "p90": 694.91,
+     "min": 641.0,
+     "max": 700.9,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.042050000000000004,
+     "p10": 0.03401,
+     "p90": 0.05009,
+     "min": 0.032,
+     "max": 0.0521,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.91615,
+     "p10": 0.90963,
+     "p90": 0.92267,
+     "min": 0.908,
+     "max": 0.9243,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.8895,
+     "p10": 0.8739,
+     "p90": 0.9051,
+     "min": 0.87,
+     "max": 0.909,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 938.75,
+     "p10": 905.75,
+     "p90": 971.75,
+     "min": 897.5,
+     "max": 980.0,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.h": {
+   "id": "yue.initial.h",
+   "kind": "initial",
+   "segment": "h",
+   "ipa": "h",
+   "inventory_id": "h",
+   "reference": {
+    "jyutping": "haa1",
+    "token": "哈",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1271.4,
+     "high_band_ratio": 0.0806,
+     "low_band_ratio": 0.452,
+     "voicing_ac": 0.804,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1021.4,
+     "file": "h_h_哈M.mp3"
+    },
+    "female": {
+     "centroid_hz": 2262.0,
+     "high_band_ratio": 0.2442,
+     "low_band_ratio": 0.1776,
+     "voicing_ac": 0.91,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1036.9,
+     "file": "h_h_哈F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1766.7,
+     "p10": 1370.46,
+     "p90": 2162.94,
+     "min": 1271.4,
+     "max": 2262.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.1624,
+     "p10": 0.09696,
+     "p90": 0.22784000000000001,
+     "min": 0.0806,
+     "max": 0.2442,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.3148,
+     "p10": 0.20504,
+     "p90": 0.42456000000000005,
+     "min": 0.1776,
+     "max": 0.452,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.857,
+     "p10": 0.8146,
+     "p90": 0.8994000000000001,
+     "min": 0.804,
+     "max": 0.91,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1029.15,
+     "p10": 1022.95,
+     "p90": 1035.3500000000001,
+     "min": 1021.4,
+     "max": 1036.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.j": {
+   "id": "yue.initial.j",
+   "kind": "initial",
+   "segment": "j",
+   "ipa": "j",
+   "inventory_id": "j",
+   "reference": {
+    "jyutping": "jaa5",
+    "token": "也",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 880.1,
+     "high_band_ratio": 0.1162,
+     "low_band_ratio": 0.8446,
+     "voicing_ac": 0.362,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 909.4,
+     "file": "j_j_也M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1764.8,
+     "high_band_ratio": 0.1837,
+     "low_band_ratio": 0.723,
+     "voicing_ac": 0.763,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 946.8,
+     "file": "j_j_也F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1322.45,
+     "p10": 968.57,
+     "p90": 1676.33,
+     "min": 880.1,
+     "max": 1764.8,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.14995,
+     "p10": 0.12295,
+     "p90": 0.17695,
+     "min": 0.1162,
+     "max": 0.1837,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.7838,
+     "p10": 0.73516,
+     "p90": 0.8324400000000001,
+     "min": 0.723,
+     "max": 0.8446,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.5625,
+     "p10": 0.4021,
+     "p90": 0.7229,
+     "min": 0.362,
+     "max": 0.763,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 928.0999999999999,
+     "p10": 913.14,
+     "p90": 943.06,
+     "min": 909.4,
+     "max": 946.8,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.k": {
+   "id": "yue.initial.k",
+   "kind": "initial",
+   "segment": "k",
+   "ipa": "kʰ",
+   "inventory_id": "k",
+   "reference": {
+    "jyutping": "kaa1",
+    "token": "卡",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 2244.8,
+     "high_band_ratio": 0.3726,
+     "low_band_ratio": 0.2506,
+     "voicing_ac": 0.776,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 970.2,
+     "file": "k_kh_卡M.mp3"
+    },
+    "female": {
+     "centroid_hz": 2483.0,
+     "high_band_ratio": 0.2583,
+     "low_band_ratio": 0.2094,
+     "voicing_ac": 0.686,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1033.6,
+     "file": "k_kh_卡F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 2363.9,
+     "p10": 2268.6200000000003,
+     "p90": 2459.18,
+     "min": 2244.8,
+     "max": 2483.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.31545,
+     "p10": 0.26972999999999997,
+     "p90": 0.36117,
+     "min": 0.2583,
+     "max": 0.3726,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.22999999999999998,
+     "p10": 0.21352,
+     "p90": 0.24648,
+     "min": 0.2094,
+     "max": 0.2506,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.7310000000000001,
+     "p10": 0.6950000000000001,
+     "p90": 0.767,
+     "min": 0.686,
+     "max": 0.776,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1001.9,
+     "p10": 976.5400000000001,
+     "p90": 1027.26,
+     "min": 970.2,
+     "max": 1033.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.kw": {
+   "id": "yue.initial.kw",
+   "kind": "initial",
+   "segment": "kw",
+   "ipa": "kʷʰ",
+   "inventory_id": "kw",
+   "reference": {
+    "jyutping": "kwaa1",
+    "token": "誇",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 3647.0,
+     "high_band_ratio": 0.3537,
+     "low_band_ratio": 0.3876,
+     "voicing_ac": 0.833,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1142.9,
+     "file": "kw_kwh_誇M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1489.5,
+     "high_band_ratio": 0.12,
+     "low_band_ratio": 0.5792,
+     "voicing_ac": 0.883,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1013.5,
+     "file": "kw_kwh_誇F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 2568.25,
+     "p10": 1705.25,
+     "p90": 3431.25,
+     "min": 1489.5,
+     "max": 3647.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.23685,
+     "p10": 0.14337,
+     "p90": 0.33033,
+     "min": 0.12,
+     "max": 0.3537,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.48340000000000005,
+     "p10": 0.40676,
+     "p90": 0.5600400000000001,
+     "min": 0.3876,
+     "max": 0.5792,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.858,
+     "p10": 0.838,
+     "p90": 0.878,
+     "min": 0.833,
+     "max": 0.883,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1078.2,
+     "p10": 1026.44,
+     "p90": 1129.96,
+     "min": 1013.5,
+     "max": 1142.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.l": {
+   "id": "yue.initial.l",
+   "kind": "initial",
+   "segment": "l",
+   "ipa": "l",
+   "inventory_id": "l",
+   "reference": {
+    "jyutping": "laa1",
+    "token": "啦",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1053.0,
+     "high_band_ratio": 0.1668,
+     "low_band_ratio": 0.6636,
+     "voicing_ac": 0.928,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 896.7,
+     "file": "l_l_啦M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1117.2,
+     "high_band_ratio": 0.0576,
+     "low_band_ratio": 0.8444,
+     "voicing_ac": 0.905,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1049.7,
+     "file": "l_l_啦F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1085.1,
+     "p10": 1059.42,
+     "p90": 1110.78,
+     "min": 1053.0,
+     "max": 1117.2,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.1122,
+     "p10": 0.06852,
+     "p90": 0.15588000000000002,
+     "min": 0.0576,
+     "max": 0.1668,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.754,
+     "p10": 0.68168,
+     "p90": 0.82632,
+     "min": 0.6636,
+     "max": 0.8444,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.9165000000000001,
+     "p10": 0.9073,
+     "p90": 0.9257000000000001,
+     "min": 0.905,
+     "max": 0.928,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 973.2,
+     "p10": 912.0,
+     "p90": 1034.4,
+     "min": 896.7,
+     "max": 1049.7,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.m": {
+   "id": "yue.initial.m",
+   "kind": "initial",
+   "segment": "m",
+   "ipa": "m",
+   "inventory_id": "m",
+   "reference": {
+    "jyutping": "maa1",
+    "token": "媽",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 558.3,
+     "high_band_ratio": 0.069,
+     "low_band_ratio": 0.8596,
+     "voicing_ac": 0.912,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 897.0,
+     "file": "m_m_媽M.mp3"
+    },
+    "female": {
+     "centroid_hz": 534.9,
+     "high_band_ratio": 0.0239,
+     "low_band_ratio": 0.9111,
+     "voicing_ac": 0.946,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1009.4,
+     "file": "m_m_媽F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 546.5999999999999,
+     "p10": 537.24,
+     "p90": 555.9599999999999,
+     "min": 534.9,
+     "max": 558.3,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.046450000000000005,
+     "p10": 0.02841,
+     "p90": 0.06449,
+     "min": 0.0239,
+     "max": 0.069,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.8853500000000001,
+     "p10": 0.86475,
+     "p90": 0.90595,
+     "min": 0.8596,
+     "max": 0.9111,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.929,
+     "p10": 0.9154,
+     "p90": 0.9426,
+     "min": 0.912,
+     "max": 0.946,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 953.2,
+     "p10": 908.24,
+     "p90": 998.16,
+     "min": 897.0,
+     "max": 1009.4,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.n": {
+   "id": "yue.initial.n",
+   "kind": "initial",
+   "segment": "n",
+   "ipa": "n",
+   "inventory_id": "n",
+   "reference": {
+    "jyutping": "naa4",
+    "token": "拿",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 678.6,
+     "high_band_ratio": 0.1052,
+     "low_band_ratio": 0.8528,
+     "voicing_ac": 0.846,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1054.9,
+     "file": "n_n_拿M.mp3"
+    },
+    "female": {
+     "centroid_hz": 498.0,
+     "high_band_ratio": 0.0255,
+     "low_band_ratio": 0.9409,
+     "voicing_ac": 0.611,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1031.1,
+     "file": "n_n_拿F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 588.3,
+     "p10": 516.06,
+     "p90": 660.5400000000001,
+     "min": 498.0,
+     "max": 678.6,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.06535,
+     "p10": 0.03347,
+     "p90": 0.09723,
+     "min": 0.0255,
+     "max": 0.1052,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.8968499999999999,
+     "p10": 0.86161,
+     "p90": 0.93209,
+     "min": 0.8528,
+     "max": 0.9409,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.7284999999999999,
+     "p10": 0.6345,
+     "p90": 0.8225,
+     "min": 0.611,
+     "max": 0.846,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1043.0,
+     "p10": 1033.48,
+     "p90": 1052.52,
+     "min": 1031.1,
+     "max": 1054.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.ng": {
+   "id": "yue.initial.ng",
+   "kind": "initial",
+   "segment": "ng",
+   "ipa": "ŋ",
+   "inventory_id": "ng",
+   "reference": {
+    "jyutping": "ngaa4",
+    "token": "牙",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 797.2,
+     "high_band_ratio": 0.0977,
+     "low_band_ratio": 0.817,
+     "voicing_ac": 0.803,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1085.5,
+     "file": "ng_ng_牙M.mp3"
+    },
+    "female": {
+     "centroid_hz": 923.8,
+     "high_band_ratio": 0.0851,
+     "low_band_ratio": 0.8431,
+     "voicing_ac": 0.963,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1179.8,
+     "file": "ng_ng_牙F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 860.5,
+     "p10": 809.86,
+     "p90": 911.14,
+     "min": 797.2,
+     "max": 923.8,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.0914,
+     "p10": 0.08635999999999999,
+     "p90": 0.09644,
+     "min": 0.0851,
+     "max": 0.0977,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.83005,
+     "p10": 0.81961,
+     "p90": 0.84049,
+     "min": 0.817,
+     "max": 0.8431,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.883,
+     "p10": 0.8190000000000001,
+     "p90": 0.947,
+     "min": 0.803,
+     "max": 0.963,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1132.65,
+     "p10": 1094.93,
+     "p90": 1170.37,
+     "min": 1085.5,
+     "max": 1179.8,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.p": {
+   "id": "yue.initial.p",
+   "kind": "initial",
+   "segment": "p",
+   "ipa": "pʰ",
+   "inventory_id": "p",
+   "reference": {
+    "jyutping": "paa4",
+    "token": "爬",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 3867.0,
+     "high_band_ratio": 0.6162,
+     "low_band_ratio": 0.1207,
+     "voicing_ac": 0.087,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 983.9,
+     "file": "p_ph_爬M.mp3"
+    },
+    "female": {
+     "centroid_hz": 2001.6,
+     "high_band_ratio": 0.2104,
+     "low_band_ratio": 0.2866,
+     "voicing_ac": 0.213,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 988.3,
+     "file": "p_ph_爬F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 2934.3,
+     "p10": 2188.14,
+     "p90": 3680.46,
+     "min": 2001.6,
+     "max": 3867.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.4133,
+     "p10": 0.25098,
+     "p90": 0.57562,
+     "min": 0.2104,
+     "max": 0.6162,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.20365,
+     "p10": 0.13729,
+     "p90": 0.27001000000000003,
+     "min": 0.1207,
+     "max": 0.2866,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.15,
+     "p10": 0.0996,
+     "p90": 0.2004,
+     "min": 0.087,
+     "max": 0.213,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 986.0999999999999,
+     "p10": 984.3399999999999,
+     "p90": 987.86,
+     "min": 983.9,
+     "max": 988.3,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.s": {
+   "id": "yue.initial.s",
+   "kind": "initial",
+   "segment": "s",
+   "ipa": "s",
+   "inventory_id": "s",
+   "reference": {
+    "jyutping": "saa1",
+    "token": "沙",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 7485.1,
+     "high_band_ratio": 0.584,
+     "low_band_ratio": 0.0039,
+     "voicing_ac": 0.268,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 998.1,
+     "file": "s_s_沙M.mp3"
+    },
+    "female": {
+     "centroid_hz": 8671.5,
+     "high_band_ratio": 0.2198,
+     "low_band_ratio": 0.001,
+     "voicing_ac": 0.247,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1048.8,
+     "file": "s_s_沙F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 8078.3,
+     "p10": 7603.740000000001,
+     "p90": 8552.86,
+     "min": 7485.1,
+     "max": 8671.5,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.4019,
+     "p10": 0.25622,
+     "p90": 0.54758,
+     "min": 0.2198,
+     "max": 0.584,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.00245,
+     "p10": 0.00129,
+     "p90": 0.00361,
+     "min": 0.001,
+     "max": 0.0039,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.2575,
+     "p10": 0.2491,
+     "p90": 0.2659,
+     "min": 0.247,
+     "max": 0.268,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1023.45,
+     "p10": 1003.1700000000001,
+     "p90": 1043.73,
+     "min": 998.1,
+     "max": 1048.8,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.t": {
+   "id": "yue.initial.t",
+   "kind": "initial",
+   "segment": "t",
+   "ipa": "tʰ",
+   "inventory_id": "t",
+   "reference": {
+    "jyutping": "taa1",
+    "token": "他",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 3845.3,
+     "high_band_ratio": 0.6101,
+     "low_band_ratio": 0.0907,
+     "voicing_ac": 0.806,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 896.7,
+     "file": "t_th_他M.mp3"
+    },
+    "female": {
+     "centroid_hz": 1743.2,
+     "high_band_ratio": 0.1566,
+     "low_band_ratio": 0.3195,
+     "voicing_ac": 0.932,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1020.5,
+     "file": "t_th_他F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 2794.25,
+     "p10": 1953.41,
+     "p90": 3635.09,
+     "min": 1743.2,
+     "max": 3845.3,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.38334999999999997,
+     "p10": 0.20195,
+     "p90": 0.56475,
+     "min": 0.1566,
+     "max": 0.6101,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.2051,
+     "p10": 0.11358,
+     "p90": 0.29662,
+     "min": 0.0907,
+     "max": 0.3195,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.869,
+     "p10": 0.8186,
+     "p90": 0.9194000000000001,
+     "min": 0.806,
+     "max": 0.932,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 958.6,
+     "p10": 909.08,
+     "p90": 1008.12,
+     "min": 896.7,
+     "max": 1020.5,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.w": {
+   "id": "yue.initial.w",
+   "kind": "initial",
+   "segment": "w",
+   "ipa": "w",
+   "inventory_id": "w",
+   "reference": {
+    "jyutping": "waa1",
+    "token": "蛙",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 362.0,
+     "high_band_ratio": 0.0231,
+     "low_band_ratio": 0.9708,
+     "voicing_ac": 0.872,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1042.9,
+     "file": "w_w_蛙M.mp3"
+    },
+    "female": {
+     "centroid_hz": 491.0,
+     "high_band_ratio": 0.0108,
+     "low_band_ratio": 0.9515,
+     "voicing_ac": 0.959,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 993.3,
+     "file": "w_w_蛙F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 426.5,
+     "p10": 374.9,
+     "p90": 478.1,
+     "min": 362.0,
+     "max": 491.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.01695,
+     "p10": 0.01203,
+     "p90": 0.02187,
+     "min": 0.0108,
+     "max": 0.0231,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.96115,
+     "p10": 0.95343,
+     "p90": 0.96887,
+     "min": 0.9515,
+     "max": 0.9708,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.9155,
+     "p10": 0.8807,
+     "p90": 0.9502999999999999,
+     "min": 0.872,
+     "max": 0.959,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 1018.1,
+     "p10": 998.26,
+     "p90": 1037.94,
+     "min": 993.3,
+     "max": 1042.9,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.z": {
+   "id": "yue.initial.z",
+   "kind": "initial",
+   "segment": "z",
+   "ipa": "ts",
+   "inventory_id": "z",
+   "reference": {
+    "jyutping": "zaa1",
+    "token": "渣",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 5342.2,
+     "high_band_ratio": 0.5557,
+     "low_band_ratio": 0.1749,
+     "voicing_ac": 0.685,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 855.7,
+     "file": "z_ts_渣M.mp3"
+    },
+    "female": {
+     "centroid_hz": 8771.8,
+     "high_band_ratio": 0.1457,
+     "low_band_ratio": 0.012,
+     "voicing_ac": 0.881,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 1028.6,
+     "file": "z_ts_渣F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 7057.0,
+     "p10": 5685.16,
+     "p90": 8428.84,
+     "min": 5342.2,
+     "max": 8771.8,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.3507,
+     "p10": 0.1867,
+     "p90": 0.5146999999999999,
+     "min": 0.1457,
+     "max": 0.5557,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.09345,
+     "p10": 0.02829,
+     "p90": 0.15861,
+     "min": 0.012,
+     "max": 0.1749,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.783,
+     "p10": 0.7046,
+     "p90": 0.8614,
+     "min": 0.685,
+     "max": 0.881,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 942.15,
+     "p10": 872.99,
+     "p90": 1011.31,
+     "min": 855.7,
+     "max": 1028.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  },
+  "yue.initial.zero": {
+   "id": "yue.initial.zero",
+   "kind": "initial",
+   "segment": "zero",
+   "ipa": "∅",
+   "inventory_id": "zero",
+   "reference": {
+    "jyutping": "aa1",
+    "token": "丫",
+    "source": "https://www.polyu.edu.hk/clc/cantonese/phoneticKnowledge/initial/recognizingInitial/",
+    "speakers": [
+     "female",
+     "male"
+    ]
+   },
+   "speakers": {
+    "male": {
+     "centroid_hz": 1307.8,
+     "high_band_ratio": 0.1615,
+     "low_band_ratio": 0.4545,
+     "voicing_ac": 0.884,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 896.6,
+     "file": "zero_zero_丫M.mp3"
+    },
+    "female": {
+     "centroid_hz": 2057.0,
+     "high_band_ratio": 0.1756,
+     "low_band_ratio": 0.2004,
+     "voicing_ac": 0.92,
+     "onset_dur_ms": 80.0,
+     "duration_ms": 811.8,
+     "file": "zero_zero_丫F.mp3"
+    }
+   },
+   "prototype": {
+    "centroid_hz": {
+     "median": 1682.4,
+     "p10": 1382.72,
+     "p90": 1982.08,
+     "min": 1307.8,
+     "max": 2057.0,
+     "n": 2
+    },
+    "high_band_ratio": {
+     "median": 0.16855,
+     "p10": 0.16291,
+     "p90": 0.17419,
+     "min": 0.1615,
+     "max": 0.1756,
+     "n": 2
+    },
+    "low_band_ratio": {
+     "median": 0.32745,
+     "p10": 0.22581,
+     "p90": 0.42909,
+     "min": 0.2004,
+     "max": 0.4545,
+     "n": 2
+    },
+    "voicing_ac": {
+     "median": 0.902,
+     "p10": 0.8876000000000001,
+     "p90": 0.9164,
+     "min": 0.884,
+     "max": 0.92,
+     "n": 2
+    },
+    "onset_dur_ms": {
+     "median": 80.0,
+     "p10": 80.0,
+     "p90": 80.0,
+     "min": 80.0,
+     "max": 80.0,
+     "n": 2
+    },
+    "duration_ms": {
+     "median": 854.2,
+     "p10": 820.28,
+     "p90": 888.12,
+     "min": 811.8,
+     "max": 896.6,
+     "n": 2
+    }
+   },
+   "valid": true,
+   "authority": "polyu_clc_reference_yue_v1",
+   "decision": "D-YUE-01"
+  }
+ },
+ "generated": "2026-10-09T12:25:11Z"
+}

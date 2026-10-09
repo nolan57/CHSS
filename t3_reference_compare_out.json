@@ -1,0 +1,687 @@
+{
+ "decision": "T3-round1",
+ "role": "lyrics reference vs yue identity — measurement comparison",
+ "reference": {
+  "stem": "1988-2-04_000",
+  "lyrics": "<SP> 沉 寂 午 <SP> 午 夜 <SP> 沉 默 自 闭 <SP> 空 想 似 <SP> 似 无 谓 <SP> 离 别 别 你 后",
+  "sr": 44100,
+  "n_f0_frames": 1074
+ },
+ "authority": "polyu_clc_reference_yue_v1",
+ "date": "2026-10-09T13:09:59Z",
+ "r1_f0": {
+  "n_meta_track_frames": 521,
+  "n_voiced_frames_compared": 720,
+  "median_abs_cents": 9.7,
+  "p90_abs_cents": 79.7,
+  "note": "f0.npy (bundle extraction) vs metadata synthesis track, linear-interpolated onto the mel grid; signal-level self-consistency of the reference, not a tone-rule check",
+  "words": [
+   {
+    "word": "沉",
+    "window": [
+     0.97,
+     1.56
+    ],
+    "measured_median_f0": 213.4
+   },
+   {
+    "word": "寂",
+    "window": [
+     1.56,
+     1.92
+    ],
+    "measured_median_f0": 286.1
+   },
+   {
+    "word": "午",
+    "window": [
+     1.92,
+     2.14
+    ],
+    "measured_median_f0": 296.5
+   },
+   {
+    "word": "夜",
+    "window": [
+     2.14,
+     2.73
+    ],
+    "measured_median_f0": 295.7
+   },
+   {
+    "word": "沉",
+    "window": [
+     3.0,
+     3.63
+    ],
+    "measured_median_f0": 229.7
+   },
+   {
+    "word": "默",
+    "window": [
+     3.63,
+     4.01
+    ],
+    "measured_median_f0": 273.5
+   },
+   {
+    "word": "自",
+    "window": [
+     4.01,
+     4.35
+    ],
+    "measured_median_f0": 324.1
+   },
+   {
+    "word": "閉",
+    "window": [
+     4.35,
+     4.66
+    ],
+    "measured_median_f0": 336.8
+   },
+   {
+    "word": "空",
+    "window": [
+     5.14,
+     5.54
+    ],
+    "measured_median_f0": 331.4
+   },
+   {
+    "word": "想",
+    "window": [
+     5.54,
+     5.94
+    ],
+    "measured_median_f0": 300.8
+   },
+   {
+    "word": "似",
+    "window": [
+     5.94,
+     6.42
+    ],
+    "measured_median_f0": 235.9
+   },
+   {
+    "word": "無",
+    "window": [
+     6.42,
+     6.9
+    ],
+    "measured_median_f0": 193.1
+   },
+   {
+    "word": "謂",
+    "window": [
+     6.9,
+     7.78
+    ],
+    "measured_median_f0": 206.7
+   },
+   {
+    "word": "離",
+    "window": [
+     9.12,
+     9.7
+    ],
+    "measured_median_f0": 219.4
+   },
+   {
+    "word": "別",
+    "window": [
+     9.7,
+     9.95
+    ],
+    "measured_median_f0": 285.9
+   },
+   {
+    "word": "你",
+    "window": [
+     9.95,
+     10.47
+    ],
+    "measured_median_f0": 300.0
+   },
+   {
+    "word": "後",
+    "window": [
+     10.47,
+     10.8
+    ],
+    "measured_median_f0": 283.3
+   }
+  ]
+ },
+ "r2_vowels": {
+  "authority": "polyu_clc_reference_yue_v1",
+  "mapping": {
+   "ɐ": "a",
+   "a:": "a",
+   "ɛ:": "e",
+   "e": "e",
+   "i:": "i",
+   "ɪ": "i",
+   "ɔ:": "o",
+   "o": "o",
+   "ʊ": "u",
+   "œ:": "oe",
+   "y:": "yu",
+   "y": "yu",
+   "ɐi (diph_mid)": "a",
+   "ɐu (diph_mid)": "a",
+   "ei (diph_mid)": "e",
+   "ou (diph_mid)": "o",
+   "oi (diph_mid)": "o",
+   "au (diph_mid)": "a",
+   "ai (diph_mid)": "a",
+   "iu (diph_mid)": "i",
+   "ou2 (diph_mid)": "o"
+  },
+  "bias_notes": [
+   "registry 'a' = long aa from the vowel page; reference ɐ is short a",
+   "diphthongs measured at mid-60% only (trajectory not modelled round 1)",
+   "singer F0 155-204 Hz raises formant estimates vs the citation corpus (F0 bias)"
+  ],
+  "per_vowel": [
+   {
+    "vowel": "a",
+    "n_segments": 5,
+    "measured_f1_median": 590.5,
+    "measured_f2_median": 1578.2,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -446.5,
+    "delta_f2": 109.1,
+    "phones": [
+     "ɐ",
+     "ɐi",
+     "ɐu"
+    ]
+   },
+   {
+    "vowel": "e",
+    "n_segments": 3,
+    "measured_f1_median": 352.3,
+    "measured_f2_median": 2576.2,
+    "proto_f1": 642.1047002138758,
+    "proto_f2": 1873.9568925490441,
+    "delta_f1": -289.8,
+    "delta_f2": 702.2,
+    "phones": [
+     "ei",
+     "ɛ:"
+    ]
+   },
+   {
+    "vowel": "i",
+    "n_segments": 4,
+    "measured_f1_median": 322.2,
+    "measured_f2_median": 2249.3,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 63.3,
+    "delta_f2": -420.7,
+    "phones": [
+     "i:",
+     "ɪ"
+    ]
+   },
+   {
+    "vowel": "o",
+    "n_segments": 1,
+    "measured_f1_median": 389.9,
+    "measured_f2_median": 965.2,
+    "proto_f1": 597.5732941447095,
+    "proto_f2": 935.7551746123575,
+    "delta_f1": -207.7,
+    "delta_f2": 29.4,
+    "phones": [
+     "ou"
+    ]
+   },
+   {
+    "vowel": "oe",
+    "n_segments": 1,
+    "measured_f1_median": 644.8,
+    "measured_f2_median": 1719.6,
+    "proto_f1": 656.2195643212995,
+    "proto_f2": 1593.454842310815,
+    "delta_f1": -11.4,
+    "delta_f2": 126.1,
+    "phones": [
+     "œ:"
+    ]
+   },
+   {
+    "vowel": "u",
+    "n_segments": 1,
+    "measured_f1_median": 617.1,
+    "measured_f2_median": 1031.0,
+    "proto_f1": 312.9534590448324,
+    "proto_f2": 871.5955149734875,
+    "delta_f1": 304.1,
+    "delta_f2": 159.4,
+    "phones": [
+     "ʊ"
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "phone": "ɪ",
+    "kind": "pure",
+    "inventory_vowel": "i",
+    "window": [
+     1.65,
+     1.78
+    ],
+    "measured_f1": 387.9,
+    "measured_f2": 2340.7,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 129.0,
+    "delta_f2": -329.3,
+    "n_frames": 2
+   },
+   {
+    "phone": "ɛ:",
+    "kind": "pure",
+    "inventory_vowel": "e",
+    "window": [
+     2.43,
+     2.73
+    ],
+    "measured_f1": 321.2,
+    "measured_f2": 1899.1,
+    "proto_f1": 642.1047002138758,
+    "proto_f2": 1873.9568925490441,
+    "delta_f1": -320.9,
+    "delta_f2": 25.1,
+    "n_frames": 13
+   },
+   {
+    "phone": "ɐ",
+    "kind": "pure",
+    "inventory_vowel": "a",
+    "window": [
+     3.15,
+     3.24
+    ],
+    "measured_f1": 663.5,
+    "measured_f2": 1272.2,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -373.5,
+    "delta_f2": -196.9,
+    "n_frames": 1
+   },
+   {
+    "phone": "ɐ",
+    "kind": "pure",
+    "inventory_vowel": "a",
+    "window": [
+     3.65,
+     3.98
+    ],
+    "measured_f1": 613.9,
+    "measured_f2": 1578.2,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -423.1,
+    "delta_f2": 109.1,
+    "n_frames": 16
+   },
+   {
+    "phone": "i:",
+    "kind": "pure",
+    "inventory_vowel": "i",
+    "window": [
+     4.02,
+     4.35
+    ],
+    "measured_f1": 330.6,
+    "measured_f2": 2571.0,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 71.7,
+    "delta_f2": -99.1,
+    "n_frames": 16
+   },
+   {
+    "phone": "ɐi",
+    "kind": "diph_mid",
+    "inventory_vowel": "a",
+    "window": [
+     4.44,
+     4.66
+    ],
+    "measured_f1": 590.5,
+    "measured_f2": 1900.9,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -446.5,
+    "delta_f2": 431.8,
+    "n_frames": 8
+   },
+   {
+    "phone": "ʊ",
+    "kind": "pure",
+    "inventory_vowel": "u",
+    "window": [
+     5.24,
+     5.35
+    ],
+    "measured_f1": 617.1,
+    "measured_f2": 1031.0,
+    "proto_f1": 312.9534590448324,
+    "proto_f2": 871.5955149734875,
+    "delta_f1": 304.2,
+    "delta_f2": 159.4,
+    "n_frames": 1
+   },
+   {
+    "phone": "œ:",
+    "kind": "pure",
+    "inventory_vowel": "oe",
+    "window": [
+     5.71,
+     5.83
+    ],
+    "measured_f1": 644.8,
+    "measured_f2": 1719.6,
+    "proto_f1": 656.2195643212995,
+    "proto_f2": 1593.454842310815,
+    "delta_f1": -11.4,
+    "delta_f2": 126.1,
+    "n_frames": 1
+   },
+   {
+    "phone": "i:",
+    "kind": "pure",
+    "inventory_vowel": "i",
+    "window": [
+     6.08,
+     6.42
+    ],
+    "measured_f1": 311.8,
+    "measured_f2": 1886.7,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 52.9,
+    "delta_f2": -783.3,
+    "n_frames": 16
+   },
+   {
+    "phone": "ou",
+    "kind": "diph_mid",
+    "inventory_vowel": "o",
+    "window": [
+     6.59,
+     6.9
+    ],
+    "measured_f1": 389.9,
+    "measured_f2": 965.2,
+    "proto_f1": 597.5732941447095,
+    "proto_f2": 935.7551746123575,
+    "delta_f1": -207.7,
+    "delta_f2": 29.5,
+    "n_frames": 14
+   },
+   {
+    "phone": "ɐi",
+    "kind": "diph_mid",
+    "inventory_vowel": "a",
+    "window": [
+     7.15,
+     7.78
+    ],
+    "measured_f1": 441.6,
+    "measured_f2": 2093.9,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -595.3,
+    "delta_f2": 624.8,
+    "n_frames": 36
+   },
+   {
+    "phone": "ei",
+    "kind": "diph_mid",
+    "inventory_vowel": "e",
+    "window": [
+     9.27,
+     9.7
+    ],
+    "measured_f1": 359.4,
+    "measured_f2": 2576.2,
+    "proto_f1": 642.1047002138758,
+    "proto_f2": 1873.9568925490441,
+    "delta_f1": -282.7,
+    "delta_f2": 702.3,
+    "n_frames": 23
+   },
+   {
+    "phone": "i:",
+    "kind": "pure",
+    "inventory_vowel": "i",
+    "window": [
+     9.8,
+     9.93
+    ],
+    "measured_f1": 313.8,
+    "measured_f2": 2157.9,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 54.9,
+    "delta_f2": -512.1,
+    "n_frames": 2
+   },
+   {
+    "phone": "ei",
+    "kind": "diph_mid",
+    "inventory_vowel": "e",
+    "window": [
+     10.09,
+     10.47
+    ],
+    "measured_f1": 352.3,
+    "measured_f2": 2603.1,
+    "proto_f1": 642.1047002138758,
+    "proto_f2": 1873.9568925490441,
+    "delta_f1": -289.8,
+    "delta_f2": 729.1,
+    "n_frames": 19
+   },
+   {
+    "phone": "ɐu",
+    "kind": "diph_mid",
+    "inventory_vowel": "a",
+    "window": [
+     10.58,
+     10.8
+    ],
+    "measured_f1": 421.2,
+    "measured_f2": 957.7,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -615.8,
+    "delta_f2": -511.4,
+    "n_frames": 7
+   }
+  ],
+  "skipped": [
+   {
+    "phone": "tsʰ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ɐ",
+    "reason": "too_short_or_unvoiced"
+   },
+   {
+    "phone": "m",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ts",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "k",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ŋ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "j",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "tsʰ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "m",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "m",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "k",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ts",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "p",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "h",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ŋ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "s",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "ŋ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "tsʰ",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "m",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "w",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "l",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "p",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "t",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "n",
+    "reason": "unmapped"
+   },
+   {
+    "phone": "h",
+    "reason": "unmapped"
+   }
+  ]
+ },
+ "r3_durations": [
+  {
+   "word": "沉",
+   "dur_s": 0.589
+  },
+  {
+   "word": "寂",
+   "dur_s": 0.363
+  },
+  {
+   "word": "午",
+   "dur_s": 0.221
+  },
+  {
+   "word": "夜",
+   "dur_s": 0.589
+  },
+  {
+   "word": "沉",
+   "dur_s": 0.63
+  },
+  {
+   "word": "默",
+   "dur_s": 0.384
+  },
+  {
+   "word": "自",
+   "dur_s": 0.34
+  },
+  {
+   "word": "閉",
+   "dur_s": 0.307
+  },
+  {
+   "word": "空",
+   "dur_s": 0.4
+  },
+  {
+   "word": "想",
+   "dur_s": 0.403
+  },
+  {
+   "word": "似",
+   "dur_s": 0.476
+  },
+  {
+   "word": "無",
+   "dur_s": 0.485
+  },
+  {
+   "word": "謂",
+   "dur_s": 0.871
+  },
+  {
+   "word": "離",
+   "dur_s": 0.58
+  },
+  {
+   "word": "別",
+   "dur_s": 0.25
+  },
+  {
+   "word": "你",
+   "dur_s": 0.523
+  },
+  {
+   "word": "後",
+   "dur_s": 0.331
+  }
+ ],
+ "open_item": "full lyric RENDER blocked round 1: PCF-1 canonical set = a/e/i/o/u only (geo-lib authority); no oe/yu component for 想 [s œ:ŋ] etc. T3 round 2 = component expansion + Route-B render driver."
+}

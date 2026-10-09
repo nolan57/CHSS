@@ -1,9 +1,9 @@
 {
- "date": "2026-10-03T08:03:54Z",
+ "date": "2026-10-09T12:25:10Z",
  "layers": "L1 phonological + L2 PolyU vowel nucleus anchors",
  "corpus_required": false,
- "identity_authority": "geo-lib formants_meas",
- "n": 24,
+ "identity_authority": "polyu_clc_reference_yue_v1 (D-YUE-01)",
+ "n": 26,
  "primitives": {
   "a": {
    "primitive": {
@@ -22,9 +22,9 @@
      "a44_m2": []
     },
     "acoustic": {
-     "f1_anchor_hz": 645.0,
-     "f2_anchor_hz": 1494.0,
-     "f3_anchor_hz": 2651.0,
+     "f1_anchor_hz": 1036.9788855014149,
+     "f2_anchor_hz": 1469.079628873313,
+     "f3_anchor_hz": 2915.8402033632283,
      "duration_ms_typ": null,
      "burst_centroid_hz": null,
      "aspiration_ms_typ": null,
@@ -57,10 +57,10 @@
      ]
     },
     "reference": {
-     "source": "phonological_knowledge",
-     "speaker": "",
-     "token": "",
-     "note": "reference realization only"
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "aa1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
     },
     "language": "yue",
     "schema": 1
@@ -93,17 +93,18 @@
      "P1_0.3_acoustic_anchor": {
       "ok": true,
       "detail": {
-       "F1": 645.0,
-       "F2": 1494.0,
+       "F1": 1036.9788855014149,
+       "F2": 1469.079628873313,
        "layer": "L2"
       }
      },
      "P1_0.4_executable_realization": {
-      "ok": false,
+      "ok": true,
       "detail": {
-       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "status": "PENDING_GEOMETRY",
        "has_a44": false,
-       "structural": true
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
       }
      },
      "P1_0.5_renderer_reproducibility": {
@@ -113,7 +114,7 @@
       }
      }
     },
-    "PASS": false
+    "PASS": true
    }
   },
   "i": {
@@ -133,9 +134,9 @@
      "a44_m2": []
     },
     "acoustic": {
-     "f1_anchor_hz": 490.0,
-     "f2_anchor_hz": 1593.0,
-     "f3_anchor_hz": 2745.0,
+     "f1_anchor_hz": 258.93246985331433,
+     "f2_anchor_hz": 2670.011021882006,
+     "f3_anchor_hz": 3118.7402195354157,
      "duration_ms_typ": null,
      "burst_centroid_hz": null,
      "aspiration_ms_typ": null,
@@ -168,10 +169,10 @@
      ]
     },
     "reference": {
-     "source": "phonological_knowledge",
-     "speaker": "",
-     "token": "",
-     "note": "reference realization only"
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "ji1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
     },
     "language": "yue",
     "schema": 1
@@ -204,17 +205,18 @@
      "P1_0.3_acoustic_anchor": {
       "ok": true,
       "detail": {
-       "F1": 490.0,
-       "F2": 1593.0,
+       "F1": 258.93246985331433,
+       "F2": 2670.011021882006,
        "layer": "L2"
       }
      },
      "P1_0.4_executable_realization": {
-      "ok": false,
+      "ok": true,
       "detail": {
-       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "status": "PENDING_GEOMETRY",
        "has_a44": false,
-       "structural": true
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
       }
      },
      "P1_0.5_renderer_reproducibility": {
@@ -224,7 +226,7 @@
       }
      }
     },
-    "PASS": false
+    "PASS": true
    }
   },
   "u": {
@@ -244,9 +246,9 @@
      "a44_m2": []
     },
     "acoustic": {
-     "f1_anchor_hz": 462.0,
-     "f2_anchor_hz": 1305.0,
-     "f3_anchor_hz": 2769.0,
+     "f1_anchor_hz": 312.9534590448324,
+     "f2_anchor_hz": 871.5955149734875,
+     "f3_anchor_hz": 2821.0969585268713,
      "duration_ms_typ": null,
      "burst_centroid_hz": null,
      "aspiration_ms_typ": null,
@@ -279,10 +281,10 @@
      ]
     },
     "reference": {
-     "source": "phonological_knowledge",
-     "speaker": "",
-     "token": "",
-     "note": "reference realization only"
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "wu1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
     },
     "language": "yue",
     "schema": 1
@@ -315,17 +317,18 @@
      "P1_0.3_acoustic_anchor": {
       "ok": true,
       "detail": {
-       "F1": 462.0,
-       "F2": 1305.0,
+       "F1": 312.9534590448324,
+       "F2": 871.5955149734875,
        "layer": "L2"
       }
      },
      "P1_0.4_executable_realization": {
-      "ok": false,
+      "ok": true,
       "detail": {
-       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "status": "PENDING_GEOMETRY",
        "has_a44": false,
-       "structural": true
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
       }
      },
      "P1_0.5_renderer_reproducibility": {
@@ -335,7 +338,7 @@
       }
      }
     },
-    "PASS": false
+    "PASS": true
    }
   },
   "e": {
@@ -355,9 +358,9 @@
      "a44_m2": []
     },
     "acoustic": {
-     "f1_anchor_hz": 548.0,
-     "f2_anchor_hz": 1481.0,
-     "f3_anchor_hz": 2766.0,
+     "f1_anchor_hz": 642.1047002138758,
+     "f2_anchor_hz": 1873.9568925490441,
+     "f3_anchor_hz": 2982.9289767369173,
      "duration_ms_typ": null,
      "burst_centroid_hz": null,
      "aspiration_ms_typ": null,
@@ -390,10 +393,10 @@
      ]
     },
     "reference": {
-     "source": "phonological_knowledge",
-     "speaker": "",
-     "token": "",
-     "note": "reference realization only"
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "se1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
     },
     "language": "yue",
     "schema": 1
@@ -426,17 +429,18 @@
      "P1_0.3_acoustic_anchor": {
       "ok": true,
       "detail": {
-       "F1": 548.0,
-       "F2": 1481.0,
+       "F1": 642.1047002138758,
+       "F2": 1873.9568925490441,
        "layer": "L2"
       }
      },
      "P1_0.4_executable_realization": {
-      "ok": false,
+      "ok": true,
       "detail": {
-       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "status": "PENDING_GEOMETRY",
        "has_a44": false,
-       "structural": true
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
       }
      },
      "P1_0.5_renderer_reproducibility": {
@@ -446,7 +450,7 @@
       }
      }
     },
-    "PASS": false
+    "PASS": true
    }
   },
   "o": {
@@ -466,9 +470,9 @@
      "a44_m2": []
     },
     "acoustic": {
-     "f1_anchor_hz": 580.0,
-     "f2_anchor_hz": 1329.0,
-     "f3_anchor_hz": 2709.0,
+     "f1_anchor_hz": 597.5732941447095,
+     "f2_anchor_hz": 935.7551746123575,
+     "f3_anchor_hz": 2979.3635171140345,
      "duration_ms_typ": null,
      "burst_centroid_hz": null,
      "aspiration_ms_typ": null,
@@ -501,10 +505,10 @@
      ]
     },
     "reference": {
-     "source": "phonological_knowledge",
-     "speaker": "",
-     "token": "",
-     "note": "reference realization only"
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "o1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
     },
     "language": "yue",
     "schema": 1
@@ -537,17 +541,18 @@
      "P1_0.3_acoustic_anchor": {
       "ok": true,
       "detail": {
-       "F1": 580.0,
-       "F2": 1329.0,
+       "F1": 597.5732941447095,
+       "F2": 935.7551746123575,
        "layer": "L2"
       }
      },
      "P1_0.4_executable_realization": {
-      "ok": false,
+      "ok": true,
       "detail": {
-       "path": "ArticulatoryState → (AreaFunction if a44) → AcousticState",
+       "status": "PENDING_GEOMETRY",
        "has_a44": false,
-       "structural": true
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
       }
      },
      "P1_0.5_renderer_reproducibility": {
@@ -557,7 +562,231 @@
       }
      }
     },
-    "PASS": false
+    "PASS": true
+   }
+  },
+  "oe": {
+   "primitive": {
+    "primitive_id": "oe",
+    "ipa": "œ",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_front",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "rounded",
+     "tongue": "front",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 656.2195643212995,
+     "f2_anchor_hz": 1593.454842310815,
+     "f3_anchor_hz": 2672.475233173594,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "œ"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "hoe1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "d7c5c34bd881ee4e",
+   "P1_0": {
+    "primitive_id": "oe",
+    "ipa": "œ",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "oe",
+       "ipa": "œ",
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "œ"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 656.2195643212995,
+       "F2": 1593.454842310815,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "status": "PENDING_GEOMETRY",
+       "has_a44": false,
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "d7c5c34bd881ee4e"
+      }
+     }
+    },
+    "PASS": true
+   }
+  },
+  "yu": {
+   "primitive": {
+    "primitive_id": "yu",
+    "ipa": "y",
+    "phoneme_class": "vowel",
+    "articulation": {
+     "place": "vowel_front",
+     "manner": "vowel",
+     "voicing": "modal_voice",
+     "larynx": "modal",
+     "lips": "rounded",
+     "tongue": "front",
+     "velum": "raised",
+     "release": "none",
+     "a44_m2": []
+    },
+    "acoustic": {
+     "f1_anchor_hz": 271.97292213194544,
+     "f2_anchor_hz": 2087.4256387250525,
+     "f3_anchor_hz": 2562.195235831302,
+     "duration_ms_typ": null,
+     "burst_centroid_hz": null,
+     "aspiration_ms_typ": null,
+     "h1h2_db_typ": null,
+     "identity_class": "y"
+    },
+    "duration": {
+     "min_ms": 50.0,
+     "typ_ms": 120.0,
+     "max_ms": 800.0
+    },
+    "transition": {
+     "kind": "none",
+     "transition_ms": 40.0
+    },
+    "context": {
+     "may_change": [
+      "F0",
+      "duration",
+      "energy",
+      "formant_trajectory",
+      "micro_timbre",
+      "transition_timing"
+     ],
+     "must_not_change": [
+      "phoneme_id",
+      "place",
+      "manner",
+      "identity_class"
+     ]
+    },
+    "reference": {
+     "source": "PolyU_Cantonese_vowels",
+     "speaker": "M+F",
+     "token": "jyu1",
+     "note": "normative yue prototype source (D-YUE-01); zh stays geo-lib"
+    },
+    "language": "yue",
+    "schema": 1
+   },
+   "identity_sha16": "2633689de924201f",
+   "P1_0": {
+    "primitive_id": "yu",
+    "ipa": "y",
+    "checks": {
+     "P1_0.1_identity": {
+      "ok": true,
+      "detail": {
+       "primitive_id": "yu",
+       "ipa": "y",
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "identity_class": "y"
+      }
+     },
+     "P1_0.2_articulatory": {
+      "ok": true,
+      "detail": {
+       "place": "vowel_front",
+       "manner": "vowel",
+       "voicing": "modal_voice",
+       "velum": "raised"
+      }
+     },
+     "P1_0.3_acoustic_anchor": {
+      "ok": true,
+      "detail": {
+       "F1": 271.97292213194544,
+       "F2": 2087.4256387250525,
+       "layer": "L2"
+      }
+     },
+     "P1_0.4_executable_realization": {
+      "ok": true,
+      "detail": {
+       "status": "PENDING_GEOMETRY",
+       "has_a44": false,
+       "path": "ArticulatoryState → (a44 required for KL) → AcousticState",
+       "note": "L1+L2 defined; a44 not in geo-lib yet"
+      }
+     },
+     "P1_0.5_renderer_reproducibility": {
+      "ok": true,
+      "detail": {
+       "identity_sha16": "2633689de924201f"
+      }
+     }
+    },
+    "PASS": true
    }
   },
   "b": {

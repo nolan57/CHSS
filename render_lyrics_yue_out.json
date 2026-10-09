@@ -1,0 +1,881 @@
+{
+ "decision": "T3-round3",
+ "role": "full-chain 44.1 kHz Cantonese lyric render + comparison vs reference",
+ "chain": "ScoreIR -> build_phn_timeline -> schedule_19_yue (OE/YU from pcf1_cantonese_ext) -> up44 -> 88.2k lattice waveguide (f0t + aspiration + E0 events) -> x2 decimation -> 44.1k WAV",
+ "render": {
+  "wav": "audio_demos\\t3_render_yue_44k.wav",
+  "sr": 44100,
+  "T_frames": 1125,
+  "duration_s": 11.25,
+  "a19_finite": true,
+  "a19_min_m2": 1.02561e-05,
+  "a19_max_m2": 0.0008080529038147091,
+  "render_finite": true,
+  "render_rms": 0.1066,
+  "aspiration": 0.05,
+  "event_gain": 0.0003,
+  "gain_scale": 1.4,
+  "n_event_frames": 55,
+  "n_voiceless_frames": 132,
+  "tokens": [
+   "SP",
+   "c",
+   "am",
+   "z",
+   "ik",
+   "ng",
+   "j",
+   "e",
+   "m",
+   "ak",
+   "i",
+   "b",
+   "ai",
+   "h",
+   "ung",
+   "s",
+   "oeng",
+   "ou",
+   "w",
+   "it",
+   "n",
+   "ei",
+   "au"
+  ]
+ },
+ "c1_f0": {
+  "n_frames_estimated": 1088,
+  "n_voiced_target": 1088,
+  "median_cents_error": 5.1,
+  "median_abs_cents_error": 14.2,
+  "p90_abs_cents_error": 1071.8
+ },
+ "c2_formants": {
+  "n_phones": 40,
+  "n_measured": 31,
+  "median_abs_delta_f1": 99.9,
+  "median_abs_delta_f2": 388.5,
+  "vowel_only": {
+   "n": 13,
+   "median_abs_delta_f1": 69.0,
+   "median_abs_delta_f2": 388.5
+  },
+  "segments": [
+   {
+    "phone": "tsʰ",
+    "window": [
+     0.97,
+     1.15
+    ],
+    "measured": true,
+    "ref_f1": 956.5,
+    "ref_f2": 1757.9,
+    "out_f1": 473.3,
+    "out_f2": 1595.9,
+    "delta_f1": -483.2,
+    "delta_f2": -162.1
+   },
+   {
+    "phone": "ɐ",
+    "window": [
+     1.15,
+     1.18
+    ],
+    "measured": false
+   },
+   {
+    "phone": "m",
+    "window": [
+     1.18,
+     1.56
+    ],
+    "measured": false
+   },
+   {
+    "phone": "ts",
+    "window": [
+     1.56,
+     1.65
+    ],
+    "measured": false
+   },
+   {
+    "phone": "ɪ",
+    "window": [
+     1.65,
+     1.78
+    ],
+    "measured": true,
+    "ref_f1": 387.9,
+    "ref_f2": 2340.7,
+    "out_f1": 293.2,
+    "out_f2": 1750.5,
+    "delta_f1": -94.7,
+    "delta_f2": -590.2
+   },
+   {
+    "phone": "k",
+    "window": [
+     1.78,
+     1.92
+    ],
+    "measured": true,
+    "ref_f1": 286.4,
+    "ref_f2": 1115.3,
+    "out_f1": 386.3,
+    "out_f2": 1303.5,
+    "delta_f1": 99.9,
+    "delta_f2": 188.2
+   },
+   {
+    "phone": "ŋ",
+    "window": [
+     1.92,
+     2.14
+    ],
+    "measured": true,
+    "ref_f1": 296.4,
+    "ref_f2": 882.8,
+    "out_f1": 399.5,
+    "out_f2": 1715.8,
+    "delta_f1": 103.1,
+    "delta_f2": 833.1
+   },
+   {
+    "phone": "j",
+    "window": [
+     2.14,
+     2.43
+    ],
+    "measured": true,
+    "ref_f1": 325.0,
+    "ref_f2": 972.9,
+    "out_f1": 413.9,
+    "out_f2": 1517.0,
+    "delta_f1": 88.9,
+    "delta_f2": 544.2
+   },
+   {
+    "phone": "ɛ:",
+    "window": [
+     2.43,
+     2.73
+    ],
+    "measured": true,
+    "ref_f1": 321.2,
+    "ref_f2": 1899.1,
+    "out_f1": 408.5,
+    "out_f2": 1510.6,
+    "delta_f1": 87.3,
+    "delta_f2": -388.5
+   },
+   {
+    "phone": "tsʰ",
+    "window": [
+     3.0,
+     3.15
+    ],
+    "measured": false
+   },
+   {
+    "phone": "ɐ",
+    "window": [
+     3.15,
+     3.24
+    ],
+    "measured": true,
+    "ref_f1": 663.5,
+    "ref_f2": 1272.2,
+    "out_f1": 411.4,
+    "out_f2": 1468.5,
+    "delta_f1": -252.1,
+    "delta_f2": 196.3
+   },
+   {
+    "phone": "m",
+    "window": [
+     3.24,
+     3.63
+    ],
+    "measured": true,
+    "ref_f1": 244.6,
+    "ref_f2": 1475.8,
+    "out_f1": 408.7,
+    "out_f2": 1514.0,
+    "delta_f1": 164.1,
+    "delta_f2": 38.3
+   },
+   {
+    "phone": "m",
+    "window": [
+     3.63,
+     3.65
+    ],
+    "measured": false
+   },
+   {
+    "phone": "ɐ",
+    "window": [
+     3.65,
+     3.98
+    ],
+    "measured": true,
+    "ref_f1": 613.9,
+    "ref_f2": 1578.2,
+    "out_f1": 568.1,
+    "out_f2": 1772.1,
+    "delta_f1": -45.8,
+    "delta_f2": 193.9
+   },
+   {
+    "phone": "k",
+    "window": [
+     3.98,
+     4.01
+    ],
+    "measured": false
+   },
+   {
+    "phone": "ts",
+    "window": [
+     4.01,
+     4.02
+    ],
+    "measured": false
+   },
+   {
+    "phone": "i:",
+    "window": [
+     4.02,
+     4.35
+    ],
+    "measured": false
+   },
+   {
+    "phone": "p",
+    "window": [
+     4.35,
+     4.44
+    ],
+    "measured": true,
+    "ref_f1": 325.6,
+    "ref_f2": 2435.9,
+    "out_f1": 349.9,
+    "out_f2": 1702.7,
+    "delta_f1": 24.3,
+    "delta_f2": -733.2
+   },
+   {
+    "phone": "ɐi",
+    "window": [
+     4.44,
+     4.66
+    ],
+    "measured": true,
+    "ref_f1": 590.5,
+    "ref_f2": 1900.9,
+    "out_f1": 350.0,
+    "out_f2": 2097.1,
+    "delta_f1": -240.4,
+    "delta_f2": 196.2
+   },
+   {
+    "phone": "h",
+    "window": [
+     5.14,
+     5.24
+    ],
+    "measured": true,
+    "ref_f1": 971.4,
+    "ref_f2": 1344.4,
+    "out_f1": 395.8,
+    "out_f2": 1530.3,
+    "delta_f1": -575.6,
+    "delta_f2": 185.9
+   },
+   {
+    "phone": "ʊ",
+    "window": [
+     5.24,
+     5.35
+    ],
+    "measured": true,
+    "ref_f1": 617.1,
+    "ref_f2": 1031.0,
+    "out_f1": 397.9,
+    "out_f2": 1505.5,
+    "delta_f1": -219.2,
+    "delta_f2": 474.6
+   },
+   {
+    "phone": "ŋ",
+    "window": [
+     5.35,
+     5.54
+    ],
+    "measured": true,
+    "ref_f1": 344.0,
+    "ref_f2": 1174.1,
+    "out_f1": 397.6,
+    "out_f2": 1506.1,
+    "delta_f1": 53.5,
+    "delta_f2": 332.1
+   },
+   {
+    "phone": "s",
+    "window": [
+     5.54,
+     5.71
+    ],
+    "measured": true,
+    "ref_f1": 463.7,
+    "ref_f2": 1334.4,
+    "out_f1": 243.0,
+    "out_f2": 1689.7,
+    "delta_f1": -220.8,
+    "delta_f2": 355.4
+   },
+   {
+    "phone": "œ:",
+    "window": [
+     5.71,
+     5.83
+    ],
+    "measured": true,
+    "ref_f1": 644.8,
+    "ref_f2": 1719.6,
+    "out_f1": 291.2,
+    "out_f2": 1549.7,
+    "delta_f1": -353.7,
+    "delta_f2": -169.9
+   },
+   {
+    "phone": "ŋ",
+    "window": [
+     5.83,
+     5.94
+    ],
+    "measured": true,
+    "ref_f1": 340.9,
+    "ref_f2": 1752.3,
+    "out_f1": 295.2,
+    "out_f2": 1650.9,
+    "delta_f1": -45.7,
+    "delta_f2": -101.4
+   },
+   {
+    "phone": "tsʰ",
+    "window": [
+     5.94,
+     6.08
+    ],
+    "measured": true,
+    "ref_f1": 514.5,
+    "ref_f2": 2256.9,
+    "out_f1": 288.2,
+    "out_f2": 1651.9,
+    "delta_f1": -226.3,
+    "delta_f2": -605.0
+   },
+   {
+    "phone": "i:",
+    "window": [
+     6.08,
+     6.42
+    ],
+    "measured": true,
+    "ref_f1": 311.8,
+    "ref_f2": 1886.7,
+    "out_f1": 295.9,
+    "out_f2": 1707.8,
+    "delta_f1": -15.9,
+    "delta_f2": -178.9
+   },
+   {
+    "phone": "m",
+    "window": [
+     6.42,
+     6.59
+    ],
+    "measured": true,
+    "ref_f1": 249.2,
+    "ref_f2": 2073.5,
+    "out_f1": 415.7,
+    "out_f2": 1566.0,
+    "delta_f1": 166.5,
+    "delta_f2": -507.5
+   },
+   {
+    "phone": "ou",
+    "window": [
+     6.59,
+     6.9
+    ],
+    "measured": true,
+    "ref_f1": 389.9,
+    "ref_f2": 965.2,
+    "out_f1": 458.9,
+    "out_f2": 1752.2,
+    "delta_f1": 69.0,
+    "delta_f2": 786.9
+   },
+   {
+    "phone": "w",
+    "window": [
+     6.9,
+     7.15
+    ],
+    "measured": true,
+    "ref_f1": 372.6,
+    "ref_f2": 850.2,
+    "out_f1": 224.3,
+    "out_f2": 1697.8,
+    "delta_f1": -148.3,
+    "delta_f2": 847.6
+   },
+   {
+    "phone": "ɐi",
+    "window": [
+     7.15,
+     7.78
+    ],
+    "measured": true,
+    "ref_f1": 441.6,
+    "ref_f2": 2093.9,
+    "out_f1": 404.3,
+    "out_f2": 1524.6,
+    "delta_f1": -37.3,
+    "delta_f2": -569.3
+   },
+   {
+    "phone": "l",
+    "window": [
+     9.12,
+     9.27
+    ],
+    "measured": true,
+    "ref_f1": 373.6,
+    "ref_f2": 1876.4,
+    "out_f1": 450.9,
+    "out_f2": 1532.2,
+    "delta_f1": 77.2,
+    "delta_f2": -344.2
+   },
+   {
+    "phone": "ei",
+    "window": [
+     9.27,
+     9.7
+    ],
+    "measured": true,
+    "ref_f1": 359.4,
+    "ref_f2": 2576.2,
+    "out_f1": 409.9,
+    "out_f2": 1572.1,
+    "delta_f1": 50.5,
+    "delta_f2": -1004.1
+   },
+   {
+    "phone": "p",
+    "window": [
+     9.7,
+     9.8
+    ],
+    "measured": true,
+    "ref_f1": 372.4,
+    "ref_f2": 2545.5,
+    "out_f1": 478.5,
+    "out_f2": 1510.1,
+    "delta_f1": 106.2,
+    "delta_f2": -1035.5
+   },
+   {
+    "phone": "i:",
+    "window": [
+     9.8,
+     9.93
+    ],
+    "measured": true,
+    "ref_f1": 313.8,
+    "ref_f2": 2157.9,
+    "out_f1": 276.2,
+    "out_f2": 2336.3,
+    "delta_f1": -37.6,
+    "delta_f2": 178.4
+   },
+   {
+    "phone": "t",
+    "window": [
+     9.93,
+     9.95
+    ],
+    "measured": false
+   },
+   {
+    "phone": "n",
+    "window": [
+     9.95,
+     10.09
+    ],
+    "measured": true,
+    "ref_f1": 296.1,
+    "ref_f2": 1217.1,
+    "out_f1": 263.9,
+    "out_f2": 2197.7,
+    "delta_f1": -32.3,
+    "delta_f2": 980.6
+   },
+   {
+    "phone": "ei",
+    "window": [
+     10.09,
+     10.47
+    ],
+    "measured": true,
+    "ref_f1": 352.3,
+    "ref_f2": 2603.1,
+    "out_f1": 335.7,
+    "out_f2": 1839.7,
+    "delta_f1": -16.6,
+    "delta_f2": -763.4
+   },
+   {
+    "phone": "h",
+    "window": [
+     10.47,
+     10.58
+    ],
+    "measured": true,
+    "ref_f1": 218.7,
+    "ref_f2": 2039.7,
+    "out_f1": 329.1,
+    "out_f2": 1984.2,
+    "delta_f1": 110.4,
+    "delta_f2": -55.5
+   },
+   {
+    "phone": "ɐu",
+    "window": [
+     10.58,
+     10.8
+    ],
+    "measured": true,
+    "ref_f1": 421.2,
+    "ref_f2": 957.7,
+    "out_f1": 531.8,
+    "out_f2": 1824.7,
+    "delta_f1": 110.6,
+    "delta_f2": 867.0
+   }
+  ]
+ },
+ "c3_mel_lsd": {
+  "n_words": 17,
+  "mean_lsd_db": 40.51,
+  "median_lsd_db": 39.49,
+  "max_lsd_db": 53.24,
+  "words": [
+   {
+    "word": "沉",
+    "window": [
+     0.97,
+     1.56
+    ],
+    "lsd_db": 50.66
+   },
+   {
+    "word": "寂",
+    "window": [
+     1.56,
+     1.92
+    ],
+    "lsd_db": 42.31
+   },
+   {
+    "word": "午",
+    "window": [
+     1.92,
+     2.14
+    ],
+    "lsd_db": 53.24
+   },
+   {
+    "word": "夜",
+    "window": [
+     2.14,
+     2.73
+    ],
+    "lsd_db": 45.58
+   },
+   {
+    "word": "沉",
+    "window": [
+     3.0,
+     3.63
+    ],
+    "lsd_db": 41.06
+   },
+   {
+    "word": "默",
+    "window": [
+     3.63,
+     4.01
+    ],
+    "lsd_db": 32.97
+   },
+   {
+    "word": "自",
+    "window": [
+     4.01,
+     4.35
+    ],
+    "lsd_db": 49.45
+   },
+   {
+    "word": "閉",
+    "window": [
+     4.35,
+     4.66
+    ],
+    "lsd_db": 37.78
+   },
+   {
+    "word": "空",
+    "window": [
+     5.14,
+     5.54
+    ],
+    "lsd_db": 36.23
+   },
+   {
+    "word": "想",
+    "window": [
+     5.54,
+     5.94
+    ],
+    "lsd_db": 38.77
+   },
+   {
+    "word": "似",
+    "window": [
+     5.94,
+     6.42
+    ],
+    "lsd_db": 39.73
+   },
+   {
+    "word": "無",
+    "window": [
+     6.42,
+     6.9
+    ],
+    "lsd_db": 44.17
+   },
+   {
+    "word": "謂",
+    "window": [
+     6.9,
+     7.78
+    ],
+    "lsd_db": 39.49
+   },
+   {
+    "word": "離",
+    "window": [
+     9.12,
+     9.7
+    ],
+    "lsd_db": 38.8
+   },
+   {
+    "word": "別",
+    "window": [
+     9.7,
+     9.95
+    ],
+    "lsd_db": 36.13
+   },
+   {
+    "word": "你",
+    "window": [
+     9.95,
+     10.47
+    ],
+    "lsd_db": 31.94
+   },
+   {
+    "word": "後",
+    "window": [
+     10.47,
+     10.8
+    ],
+    "lsd_db": 30.42
+   }
+  ]
+ },
+ "c4_cons_band": {
+  "n_segments": 13,
+  "median_abs_delta_db": 10.7,
+  "segments": [
+   {
+    "token": "c",
+    "cls": "affr",
+    "window": [
+     1.14,
+     1.26
+    ],
+    "ref_band_db": -47.0,
+    "out_band_db": -52.5,
+    "delta_db": -5.5
+   },
+   {
+    "token": "z",
+    "cls": "affr",
+    "window": [
+     1.62,
+     1.66
+    ],
+    "ref_band_db": -44.0,
+    "out_band_db": -59.2,
+    "delta_db": -15.2
+   },
+   {
+    "token": "c",
+    "cls": "affr",
+    "window": [
+     3.62,
+     3.68
+    ],
+    "ref_band_db": -38.4,
+    "out_band_db": -49.0,
+    "delta_db": -10.6
+   },
+   {
+    "token": "z",
+    "cls": "affr",
+    "window": [
+     4.02,
+     4.24
+    ],
+    "ref_band_db": -36.0,
+    "out_band_db": -67.1,
+    "delta_db": -31.2
+   },
+   {
+    "token": "b",
+    "cls": "stop",
+    "window": [
+     4.88,
+     4.95
+    ],
+    "ref_band_db": -53.0,
+    "out_band_db": -33.9,
+    "delta_db": 19.1
+   },
+   {
+    "token": "h",
+    "cls": "fric",
+    "window": [
+     5.54,
+     5.64
+    ],
+    "ref_band_db": -35.6,
+    "out_band_db": -49.5,
+    "delta_db": -14.0
+   },
+   {
+    "token": "s",
+    "cls": "fric",
+    "window": [
+     5.94,
+     5.98
+    ],
+    "ref_band_db": -44.6,
+    "out_band_db": -25.8,
+    "delta_db": 18.8
+   },
+   {
+    "token": "c",
+    "cls": "affr",
+    "window": [
+     6.1,
+     6.15
+    ],
+    "ref_band_db": -40.7,
+    "out_band_db": -33.5,
+    "delta_db": 7.3
+   },
+   {
+    "token": "c",
+    "cls": "affr",
+    "window": [
+     6.68,
+     6.82
+    ],
+    "ref_band_db": -39.3,
+    "out_band_db": -55.5,
+    "delta_db": -16.1
+   },
+   {
+    "token": "c",
+    "cls": "affr",
+    "window": [
+     9.78,
+     9.82
+    ],
+    "ref_band_db": -40.3,
+    "out_band_db": -51.0,
+    "delta_db": -10.7
+   },
+   {
+    "token": "b",
+    "cls": "stop",
+    "window": [
+     9.94,
+     10.01
+    ],
+    "ref_band_db": -39.5,
+    "out_band_db": -33.8,
+    "delta_db": 5.7
+   },
+   {
+    "token": "b",
+    "cls": "stop",
+    "window": [
+     10.23,
+     10.3
+    ],
+    "ref_band_db": -33.5,
+    "out_band_db": -34.7,
+    "delta_db": -1.1
+   },
+   {
+    "token": "h",
+    "cls": "fric",
+    "window": [
+     11.08,
+     11.12
+    ],
+    "ref_band_db": -55.9,
+    "out_band_db": -46.1,
+    "delta_db": 9.8
+   }
+  ]
+ },
+ "supersedes_16k": {
+  "wav": "audio_demos/t3_render_yue.wav",
+  "c1_med_abs_cents": 10.0,
+  "c3_mean_lsd_db": 35.08,
+  "c2_med_abs_delta_f1": 95.4,
+  "c2_med_abs_delta_f2": 313.7,
+  "note": "16 kHz round-2 render (bridge-only consonants, no aspiration)"
+ },
+ "simplifications": [
+  "per-syllable onset always present (no melisma onset-suppression)",
+  "diphthong finals -> first-element nucleus (V1 rule)",
+  "syllabic m/ng -> REST posture (no nasal branch in B-b L3 chain)",
+  "consonant closure/checked-coda AREA constriction not applied (events only)",
+  "consonant min-dur enforcement not applied (E0 min 45 ms)"
+ ],
+ "elapsed_s": 5.0
+}

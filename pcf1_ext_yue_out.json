@@ -1,0 +1,61 @@
+{
+ "component": "PCF-1 Cantonese derived extension (OE/YU)",
+ "decision": "D-YUE-01 / T3-r2",
+ "date": "2026-10-09T15:22:19Z",
+ "checks": {
+  "oe_X1_weights": true,
+  "oe_X2_determinism": true,
+  "oe_X3_adapter_valid": true,
+  "oe_X4_hull": true,
+  "oe_X5_registry": true,
+  "yu_X1_weights": true,
+  "yu_X2_determinism": true,
+  "yu_X3_adapter_valid": true,
+  "yu_X4_hull": true,
+  "yu_X5_registry": true,
+  "X6_frozen_pcf1_recorded": true
+ },
+ "detail": {
+  "oe": {
+   "weights": {
+    "e": 0.5,
+    "o": 0.5
+   },
+   "parents": [
+    "e",
+    "o"
+   ],
+   "a19_min": 1.0256108219612055e-05,
+   "a19_max": 0.0005055568460547213,
+   "a44_finite": true,
+   "adapter_validity": 1.0,
+   "prototype": {
+    "f1_median": 656.2195643212995,
+    "f2_median": 1593.454842310815,
+    "authority": "polyu_clc_reference_yue_v1"
+   }
+  },
+  "yu": {
+   "weights": {
+    "i": 0.5,
+    "u": 0.5
+   },
+   "parents": [
+    "i",
+    "u"
+   ],
+   "a19_min": 6.016607738154565e-05,
+   "a19_max": 0.0006142721187392269,
+   "a44_finite": true,
+   "adapter_validity": 1.0,
+   "prototype": {
+    "f1_median": 271.97292213194544,
+    "f2_median": 2087.4256387250525,
+    "authority": "polyu_clc_reference_yue_v1"
+   }
+  }
+ },
+ "pcf1_sha256_16": "28542a8b3fdf6eac",
+ "ext_file": "pcf1_cantonese_ext.json",
+ "pass": true
+}

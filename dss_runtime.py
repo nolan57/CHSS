@@ -57,7 +57,7 @@ class RuntimeContext:
     """Read-only environment for a single run (not mutable audio state)."""
     sample_rate: int = 44100
     audio_format: str = "f32_mono"
-    target_language: str = "zh"
+    target_language: str = "yue"  # Cantonese-primary default (D-YUE-01); zh via explicit request
     speaker_id: str = "canonical"
     style_id: str = "modal"
     renderer_id: str = "kl44"

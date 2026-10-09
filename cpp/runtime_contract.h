@@ -126,7 +126,7 @@ DSS_DEFINE_MEMBER_TRAIT(context)
 struct RuntimeContext {
   int sample_rate = 44100;
   std::string audio_format = "f32_mono";
-  std::string target_language = "zh";
+  std::string target_language = "yue";  // Cantonese-primary default (D-YUE-01)
   std::string speaker_id = "canonical";
   std::string style_id = "modal";
   std::string renderer_id = "kl44";

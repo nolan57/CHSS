@@ -1,0 +1,3415 @@
+{
+ "decision": "T2",
+ "role": "standard-pronunciation benchmark vs PolyU CLC daily pages (reference readout)",
+ "authority": "polyu_clc_reference_yue_v1",
+ "date": "2026-10-09T13:00:43Z",
+ "b1_decode": {
+  "n_items": 255,
+  "n_ok": 255,
+  "pass": true
+ },
+ "b2_jyutping": {
+  "n_ok": 255,
+  "n_placeholders": 2,
+  "placeholder_files": [
+   "vocab_tab6_010.mp3",
+   "sentence_tab1_019.mp3"
+  ],
+  "fail_files": [
+   "vocab_tab6_010.mp3",
+   "sentence_tab1_019.mp3"
+  ],
+  "unknown_nuclei": [],
+  "clips_per_vowel": {
+   "a": 157,
+   "e": 102,
+   "i": 133,
+   "m": 11,
+   "ng": 1,
+   "o": 82,
+   "oe": 19,
+   "u": 35,
+   "yu": 8
+  },
+  "pass": true
+ },
+ "b3_acoustic": {
+  "method": "kmeans k=7 seed=20261009 on log(F1),log(F2); labels post-hoc nearest prototype (non-circular)",
+  "n_frames_total": 24515,
+  "clusters": [
+   {
+    "vowel": "a",
+    "n_frames": 3229,
+    "measured_f1_median": 922.3,
+    "measured_f2_median": 1485.8,
+    "proto_f1": 1036.9788855014149,
+    "proto_f2": 1469.079628873313,
+    "delta_f1": -114.6,
+    "delta_f2": 16.7,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "e",
+    "n_frames": 4189,
+    "measured_f1_median": 919.5,
+    "measured_f2_median": 2182.0,
+    "proto_f1": 642.1047002138758,
+    "proto_f2": 1873.9568925490441,
+    "delta_f1": 277.4,
+    "delta_f2": 308.0,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "i",
+    "n_frames": 5635,
+    "measured_f1_median": 357.4,
+    "measured_f2_median": 2766.1,
+    "proto_f1": 258.93246985331433,
+    "proto_f2": 2670.011021882006,
+    "delta_f1": 98.4,
+    "delta_f2": 96.0,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "m_syllabic",
+    "n_frames": 3926,
+    "measured_f1_median": 273.6,
+    "measured_f2_median": 1421.4,
+    "proto_f1": 241.16575270632316,
+    "proto_f2": 1447.2094966677284,
+    "delta_f1": 32.4,
+    "delta_f2": -25.8,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "ng_syllabic",
+    "n_frames": 2064,
+    "measured_f1_median": 453.7,
+    "measured_f2_median": 1719.1,
+    "proto_f1": 526.6617940394765,
+    "proto_f2": 1948.409309662638,
+    "delta_f1": -72.9,
+    "delta_f2": -229.3,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "o",
+    "n_frames": 2652,
+    "measured_f1_median": 765.1,
+    "measured_f2_median": 1096.3,
+    "proto_f1": 597.5732941447095,
+    "proto_f2": 935.7551746123575,
+    "delta_f1": 167.5,
+    "delta_f2": 160.6,
+    "evidence_floor_n300": true
+   },
+   {
+    "vowel": "u",
+    "n_frames": 2820,
+    "measured_f1_median": 381.5,
+    "measured_f2_median": 888.2,
+    "proto_f1": 312.9534590448324,
+    "proto_f2": 871.5955149734875,
+    "delta_f1": 68.5,
+    "delta_f2": 16.6,
+    "evidence_floor_n300": true
+   }
+  ],
+  "verdict_inputs": {
+   "median_abs_delta_f1": 98.4,
+   "median_abs_delta_f2": 96.0,
+   "all_clusters_n_ge_300": true
+  }
+ },
+ "items": [
+  {
+   "file": "vocab_tab1_001.mp3",
+   "text": "早晨",
+   "jyutping": "zou2 san4",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "vocab_tab1_002.mp3",
+   "text": "早唞",
+   "jyutping": "zou2 tau2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 84
+  },
+  {
+   "file": "vocab_tab1_003.mp3",
+   "text": "唔該",
+   "jyutping": "m4 goi1",
+   "decode_ok": true,
+   "nuclei": [
+    "m",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 108
+  },
+  {
+   "file": "vocab_tab1_004.mp3",
+   "text": "多謝",
+   "jyutping": "do1 ze6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 105
+  },
+  {
+   "file": "vocab_tab1_005.mp3",
+   "text": "對唔住",
+   "jyutping": "deoi3 m4 zyu6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "m",
+    "yu"
+   ],
+   "placeholder": false,
+   "n_frames": 130
+  },
+  {
+   "file": "vocab_tab1_006.mp3",
+   "text": "冇問題",
+   "jyutping": "mou5 man6 tai4",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 96
+  },
+  {
+   "file": "vocab_tab1_007.mp3",
+   "text": "唔緊要",
+   "jyutping": "m4 gan2 jiu3",
+   "decode_ok": true,
+   "nuclei": [
+    "m",
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 169
+  },
+  {
+   "file": "vocab_tab1_008.mp3",
+   "text": "唔好意思",
+   "jyutping": "m4 hou2 ji3 si3",
+   "decode_ok": true,
+   "nuclei": [
+    "m",
+    "o",
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 149
+  },
+  {
+   "file": "vocab_tab1_009.mp3",
+   "text": "唔使客氣",
+   "jyutping": "m4 sai2 haak3 hei3",
+   "decode_ok": true,
+   "nuclei": [
+    "m",
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 126
+  },
+  {
+   "file": "vocab_tab1_010.mp3",
+   "text": "好耐冇見",
+   "jyutping": "hou2 noi6 mou5 gin3",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 193
+  },
+  {
+   "file": "vocab_tab1_011.mp3",
+   "text": "食咗飯未",
+   "jyutping": "sik6 zo2 faan6 mei6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "o",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 173
+  },
+  {
+   "file": "vocab_tab2_001.mp3",
+   "text": "你",
+   "jyutping": "nei5",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 68
+  },
+  {
+   "file": "vocab_tab2_002.mp3",
+   "text": "我",
+   "jyutping": "ngo5",
+   "decode_ok": true,
+   "nuclei": [
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 36
+  },
+  {
+   "file": "vocab_tab2_003.mp3",
+   "text": "佢",
+   "jyutping": "keoi5",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 57
+  },
+  {
+   "file": "vocab_tab2_004.mp3",
+   "text": "我哋",
+   "jyutping": "ngo5 dei6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 93
+  },
+  {
+   "file": "vocab_tab2_005.mp3",
+   "text": "你哋",
+   "jyutping": "nei5 dei6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 119
+  },
+  {
+   "file": "vocab_tab2_006.mp3",
+   "text": "佢哋",
+   "jyutping": "keoi5 dei6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 111
+  },
+  {
+   "file": "vocab_tab2_007.mp3",
+   "text": "呢位",
+   "jyutping": "nei1 wai2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 80
+  },
+  {
+   "file": "vocab_tab2_008.mp3",
+   "text": "嗰位",
+   "jyutping": "go2 wai2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 93
+  },
+  {
+   "file": "vocab_tab2_009.mp3",
+   "text": "先生",
+   "jyutping": "sin1 saang1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab2_010.mp3",
+   "text": "小姐",
+   "jyutping": "siu2 ze2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 98
+  },
+  {
+   "file": "vocab_tab2_011.mp3",
+   "text": "太太",
+   "jyutping": "taai3 taai2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 48
+  },
+  {
+   "file": "vocab_tab2_012.mp3",
+   "text": "大家",
+   "jyutping": "daai6 gaa1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 42
+  },
+  {
+   "file": "vocab_tab3_001.mp3",
+   "text": "琴日／尋日",
+   "jyutping": "kam4／cam4 jat6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 123
+  },
+  {
+   "file": "vocab_tab3_002.mp3",
+   "text": "今日",
+   "jyutping": "gam1 jat6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 84
+  },
+  {
+   "file": "vocab_tab3_003.mp3",
+   "text": "聽日",
+   "jyutping": "ting1 jat6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 70
+  },
+  {
+   "file": "vocab_tab3_004.mp3",
+   "text": "舊年",
+   "jyutping": "gau6 nin4/2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 66
+  },
+  {
+   "file": "vocab_tab3_005.mp3",
+   "text": "今年",
+   "jyutping": "gam1 nin4/2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 94
+  },
+  {
+   "file": "vocab_tab3_006.mp3",
+   "text": "出年",
+   "jyutping": "ceot1 nin4/2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 62
+  },
+  {
+   "file": "vocab_tab3_007.mp3",
+   "text": "朝頭早／朝早",
+   "jyutping": "ziu1 tau4 zou2／ziu1 zou2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a",
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 238
+  },
+  {
+   "file": "vocab_tab3_008.mp3",
+   "text": "晏晝",
+   "jyutping": "aan3 zau3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 66
+  },
+  {
+   "file": "vocab_tab3_009.mp3",
+   "text": "夜晚",
+   "jyutping": "je6 maan5",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 55
+  },
+  {
+   "file": "vocab_tab3_010.mp3",
+   "text": "上晝",
+   "jyutping": "soeng6 zau3",
+   "decode_ok": true,
+   "nuclei": [
+    "oe",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 80
+  },
+  {
+   "file": "vocab_tab3_011.mp3",
+   "text": "下晝",
+   "jyutping": "haa6 zau3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab3_012.mp3",
+   "text": "而家",
+   "jyutping": "ji4 gaa1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 53
+  },
+  {
+   "file": "vocab_tab3_013.mp3",
+   "text": "禮拜",
+   "jyutping": "lai5 baai3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "vocab_tab3_014.mp3",
+   "text": "一個字",
+   "jyutping": "jat1 go3 zi6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 80
+  },
+  {
+   "file": "vocab_tab3_015.mp3",
+   "text": "一個鐘",
+   "jyutping": "jat1 go3 zung1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 96
+  },
+  {
+   "file": "vocab_tab4_001.mp3",
+   "text": "零",
+   "jyutping": "ling4",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 55
+  },
+  {
+   "file": "vocab_tab4_002.mp3",
+   "text": "一",
+   "jyutping": "jat1",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 24
+  },
+  {
+   "file": "vocab_tab4_003.mp3",
+   "text": "二",
+   "jyutping": "ji6",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 18
+  },
+  {
+   "file": "vocab_tab4_004.mp3",
+   "text": "三",
+   "jyutping": "saam1",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 25
+  },
+  {
+   "file": "vocab_tab4_005.mp3",
+   "text": "四",
+   "jyutping": "sei3",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 24
+  },
+  {
+   "file": "vocab_tab4_006.mp3",
+   "text": "五",
+   "jyutping": "ng5",
+   "decode_ok": true,
+   "nuclei": [
+    "ng"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "vocab_tab4_007.mp3",
+   "text": "六",
+   "jyutping": "luk6",
+   "decode_ok": true,
+   "nuclei": [
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 45
+  },
+  {
+   "file": "vocab_tab4_008.mp3",
+   "text": "七",
+   "jyutping": "cat1",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 14
+  },
+  {
+   "file": "vocab_tab4_009.mp3",
+   "text": "八",
+   "jyutping": "baat3",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 4
+  },
+  {
+   "file": "vocab_tab4_010.mp3",
+   "text": "九",
+   "jyutping": "gau2",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 60
+  },
+  {
+   "file": "vocab_tab4_011.mp3",
+   "text": "十",
+   "jyutping": "sap6",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 16
+  },
+  {
+   "file": "vocab_tab4_012.mp3",
+   "text": "廿",
+   "jyutping": "jaa6",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 23
+  },
+  {
+   "file": "vocab_tab4_013.mp3",
+   "text": "百",
+   "jyutping": "baak3",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 8
+  },
+  {
+   "file": "vocab_tab4_014.mp3",
+   "text": "千",
+   "jyutping": "cin1",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 31
+  },
+  {
+   "file": "vocab_tab4_015.mp3",
+   "text": "萬",
+   "jyutping": "maan6",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "vocab_tab4_016.mp3",
+   "text": "一蚊",
+   "jyutping": "jat1 man1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 77
+  },
+  {
+   "file": "vocab_tab4_017.mp3",
+   "text": "一毫",
+   "jyutping": "jat1 hou4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "vocab_tab4_018.mp3",
+   "text": "個半",
+   "jyutping": "go3 bun3",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 94
+  },
+  {
+   "file": "vocab_tab5_001.mp3",
+   "text": "一個人",
+   "jyutping": "jat1 go3 jan4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "vocab_tab5_002.mp3",
+   "text": "一件衫",
+   "jyutping": "jat1 gin6 saam1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "vocab_tab5_003.mp3",
+   "text": "一對鞋",
+   "jyutping": "jat1 deoi3 haai4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "vocab_tab5_004.mp3",
+   "text": "一架車",
+   "jyutping": "jat1 gaa3 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 90
+  },
+  {
+   "file": "vocab_tab5_005.mp3",
+   "text": "一間屋",
+   "jyutping": "jat1 gaan1 uk1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 90
+  },
+  {
+   "file": "vocab_tab5_006.mp3",
+   "text": "一本書",
+   "jyutping": "jat1 bun2 syu1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "u",
+    "yu"
+   ],
+   "placeholder": false,
+   "n_frames": 92
+  },
+  {
+   "file": "vocab_tab5_007.mp3",
+   "text": "一隻狗",
+   "jyutping": "jat1 zek3 gau2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 109
+  },
+  {
+   "file": "vocab_tab5_008.mp3",
+   "text": "一條褲",
+   "jyutping": "jat1 tiu4 fu3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 109
+  },
+  {
+   "file": "vocab_tab5_009.mp3",
+   "text": "一碗飯",
+   "jyutping": "jat1 wun2 faan6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "u",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 96
+  },
+  {
+   "file": "vocab_tab5_010.mp3",
+   "text": "一杯水",
+   "jyutping": "jat1 bui1 seoi2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 101
+  },
+  {
+   "file": "vocab_tab5_011.mp3",
+   "text": "一張紙",
+   "jyutping": "jat1 zoeng1 zi2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "oe",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 70
+  },
+  {
+   "file": "vocab_tab5_012.mp3",
+   "text": "一枝筆",
+   "jyutping": "jat1 zi1 bat1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 53
+  },
+  {
+   "file": "vocab_tab5_013.mp3",
+   "text": "個",
+   "jyutping": "go3",
+   "decode_ok": true,
+   "nuclei": [
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 55
+  },
+  {
+   "file": "vocab_tab5_014.mp3",
+   "text": "件",
+   "jyutping": "gin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 30
+  },
+  {
+   "file": "vocab_tab5_015.mp3",
+   "text": "對",
+   "jyutping": "deoi3",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 52
+  },
+  {
+   "file": "vocab_tab5_016.mp3",
+   "text": "架",
+   "jyutping": "gaa3",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 13
+  },
+  {
+   "file": "vocab_tab5_017.mp3",
+   "text": "間",
+   "jyutping": "gaan1",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 60
+  },
+  {
+   "file": "vocab_tab5_018.mp3",
+   "text": "本",
+   "jyutping": "bun2",
+   "decode_ok": true,
+   "nuclei": [
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 48
+  },
+  {
+   "file": "vocab_tab5_019.mp3",
+   "text": "隻",
+   "jyutping": "zek3",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "vocab_tab5_020.mp3",
+   "text": "條",
+   "jyutping": "tiu4",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "vocab_tab5_021.mp3",
+   "text": "碗",
+   "jyutping": "wun2",
+   "decode_ok": true,
+   "nuclei": [
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 45
+  },
+  {
+   "file": "vocab_tab5_022.mp3",
+   "text": "杯",
+   "jyutping": "bui1",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 70
+  },
+  {
+   "file": "vocab_tab5_023.mp3",
+   "text": "張",
+   "jyutping": "zoeng1",
+   "decode_ok": true,
+   "nuclei": [
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "vocab_tab5_024.mp3",
+   "text": "枝",
+   "jyutping": "zi1",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "vocab_tab6_001.mp3",
+   "text": "邊個",
+   "jyutping": "bin1 go3",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "vocab_tab6_002.mp3",
+   "text": "邊度",
+   "jyutping": "bin1 dou6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 102
+  },
+  {
+   "file": "vocab_tab6_003.mp3",
+   "text": "點樣",
+   "jyutping": "dim2 joeng2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 72
+  },
+  {
+   "file": "vocab_tab6_004.mp3",
+   "text": "點解",
+   "jyutping": "dim2 gaai2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 56
+  },
+  {
+   "file": "vocab_tab6_005.mp3",
+   "text": "幾時",
+   "jyutping": "gei2 si4",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "vocab_tab6_006.mp3",
+   "text": "幾耐",
+   "jyutping": "gei2 noi6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 85
+  },
+  {
+   "file": "vocab_tab6_007.mp3",
+   "text": "幾多",
+   "jyutping": "gei2 do1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 110
+  },
+  {
+   "file": "vocab_tab6_008.mp3",
+   "text": "乜嘢",
+   "jyutping": "mat1 je5",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 86
+  },
+  {
+   "file": "vocab_tab6_009.mp3",
+   "text": "有冇",
+   "jyutping": "jau5 mou5",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 93
+  },
+  {
+   "file": "vocab_tab6_010.mp3",
+   "text": "X唔X",
+   "jyutping": "X m4 X",
+   "decode_ok": true,
+   "nuclei": [],
+   "placeholder": true,
+   "n_frames": 68
+  },
+  {
+   "file": "vocab_tab7_001.mp3",
+   "text": "小巴",
+   "jyutping": "siu2 baa1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab7_002.mp3",
+   "text": "地鐵",
+   "jyutping": "dei6 tit3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 59
+  },
+  {
+   "file": "vocab_tab7_003.mp3",
+   "text": "巴士",
+   "jyutping": "baa1 si2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 15
+  },
+  {
+   "file": "vocab_tab7_004.mp3",
+   "text": "電車",
+   "jyutping": "din6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "vocab_tab7_005.mp3",
+   "text": "的士",
+   "jyutping": "dik1 si2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "vocab_tab7_006.mp3",
+   "text": "船",
+   "jyutping": "syun4",
+   "decode_ok": true,
+   "nuclei": [
+    "yu"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "vocab_tab7_007.mp3",
+   "text": "纜車",
+   "jyutping": "laam6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 68
+  },
+  {
+   "file": "vocab_tab7_008.mp3",
+   "text": "火車",
+   "jyutping": "fo2 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 85
+  },
+  {
+   "file": "vocab_tab7_009.mp3",
+   "text": "搭車",
+   "jyutping": "daap3 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 69
+  },
+  {
+   "file": "vocab_tab7_010.mp3",
+   "text": "上車",
+   "jyutping": "soeng5 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "oe",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 83
+  },
+  {
+   "file": "vocab_tab7_011.mp3",
+   "text": "落車",
+   "jyutping": "lok6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 78
+  },
+  {
+   "file": "vocab_tab7_012.mp3",
+   "text": "撳鐘",
+   "jyutping": "gam6 zung1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 39
+  },
+  {
+   "file": "vocab_tab7_013.mp3",
+   "text": "有落",
+   "jyutping": "jau5 lok6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 79
+  },
+  {
+   "file": "vocab_tab7_014.mp3",
+   "text": "買飛",
+   "jyutping": "maai5 fei1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "vocab_tab8_001.mp3",
+   "text": "上便",
+   "jyutping": "soeng6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "oe",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 53
+  },
+  {
+   "file": "vocab_tab8_002.mp3",
+   "text": "下便",
+   "jyutping": "haa6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 27
+  },
+  {
+   "file": "vocab_tab8_003.mp3",
+   "text": "左便",
+   "jyutping": "zo2 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 74
+  },
+  {
+   "file": "vocab_tab8_004.mp3",
+   "text": "右便",
+   "jyutping": "jau6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab8_005.mp3",
+   "text": "前便",
+   "jyutping": "cin4 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "vocab_tab8_006.mp3",
+   "text": "後便",
+   "jyutping": "hau6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 81
+  },
+  {
+   "file": "vocab_tab8_007.mp3",
+   "text": "裡便",
+   "jyutping": "leoi5 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "vocab_tab8_008.mp3",
+   "text": "外便",
+   "jyutping": "ngoi6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab8_009.mp3",
+   "text": "出便",
+   "jyutping": "ceot1 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 68
+  },
+  {
+   "file": "vocab_tab8_010.mp3",
+   "text": "入便",
+   "jyutping": "jap6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 74
+  },
+  {
+   "file": "vocab_tab8_011.mp3",
+   "text": "開便",
+   "jyutping": "hoi1 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 92
+  },
+  {
+   "file": "vocab_tab8_012.mp3",
+   "text": "埋便",
+   "jyutping": "maai4 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "vocab_tab9_001.mp3",
+   "text": "中菜",
+   "jyutping": "zung1 coi3",
+   "decode_ok": true,
+   "nuclei": [
+    "u",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "vocab_tab9_002.mp3",
+   "text": "西餐",
+   "jyutping": "sai1 caan1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 48
+  },
+  {
+   "file": "vocab_tab9_003.mp3",
+   "text": "茶餐廳",
+   "jyutping": "caa4 caan1 teng1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "vocab_tab9_004.mp3",
+   "text": "飲茶",
+   "jyutping": "jam2 caa4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 39
+  },
+  {
+   "file": "vocab_tab9_005.mp3",
+   "text": "點心",
+   "jyutping": "dim2 sam1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 44
+  },
+  {
+   "file": "vocab_tab9_006.mp3",
+   "text": "糖水",
+   "jyutping": "tong4 seoi2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "vocab_tab9_007.mp3",
+   "text": "甜品",
+   "jyutping": "tim4 ban2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "vocab_tab9_008.mp3",
+   "text": "好食",
+   "jyutping": "hou2 sik6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 77
+  },
+  {
+   "file": "vocab_tab9_009.mp3",
+   "text": "好飲",
+   "jyutping": "hou2 jam2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 76
+  },
+  {
+   "file": "vocab_tab9_010.mp3",
+   "text": "熱",
+   "jyutping": "jit6",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 13
+  },
+  {
+   "file": "vocab_tab9_011.mp3",
+   "text": "凍",
+   "jyutping": "dung3",
+   "decode_ok": true,
+   "nuclei": [
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 33
+  },
+  {
+   "file": "vocab_tab9_012.mp3",
+   "text": "香",
+   "jyutping": "hoeng1",
+   "decode_ok": true,
+   "nuclei": [
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 69
+  },
+  {
+   "file": "vocab_tab9_013.mp3",
+   "text": "埋單",
+   "jyutping": "maai4 daan1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 28
+  },
+  {
+   "file": "vocab_tab10_001.mp3",
+   "text": "牌子",
+   "jyutping": "paai4 zi2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 32
+  },
+  {
+   "file": "vocab_tab10_002.mp3",
+   "text": "尺碼",
+   "jyutping": "cek3 maa5",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "vocab_tab10_003.mp3",
+   "text": "顏色",
+   "jyutping": "ngaan4 sik1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "vocab_tab10_004.mp3",
+   "text": "折",
+   "jyutping": "zit3",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 19
+  },
+  {
+   "file": "vocab_tab10_005.mp3",
+   "text": "大減價",
+   "jyutping": "daai6 gaam2 gaa3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "vocab_tab10_006.mp3",
+   "text": "靚",
+   "jyutping": "leng3",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "vocab_tab10_007.mp3",
+   "text": "平",
+   "jyutping": "peng4",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "vocab_tab10_008.mp3",
+   "text": "貴",
+   "jyutping": "gwai3",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 54
+  },
+  {
+   "file": "vocab_tab10_009.mp3",
+   "text": "抵",
+   "jyutping": "dai2",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "sentence_tab1_001.mp3",
+   "text": "邊個",
+   "jyutping": "bin1 go3",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "sentence_tab1_002.mp3",
+   "text": "你係邊個？",
+   "jyutping": "nei5 hai6 bin1 go3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 146
+  },
+  {
+   "file": "sentence_tab1_003.mp3",
+   "text": "邊度",
+   "jyutping": "bin1 dou6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 102
+  },
+  {
+   "file": "sentence_tab1_004.mp3",
+   "text": "你喺邊度？",
+   "jyutping": "nei5 hai2 bin1 dou6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "i",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 158
+  },
+  {
+   "file": "sentence_tab1_005.mp3",
+   "text": "點樣",
+   "jyutping": "dim2 joeng2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 72
+  },
+  {
+   "file": "sentence_tab1_006.mp3",
+   "text": "你個名點樣寫？",
+   "jyutping": "nei5 go3 meng2 dim2 joeng2 se2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "o",
+    "e",
+    "i",
+    "oe",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 172
+  },
+  {
+   "file": "sentence_tab1_007.mp3",
+   "text": "點解",
+   "jyutping": "dim2 gaai2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 56
+  },
+  {
+   "file": "sentence_tab1_008.mp3",
+   "text": "你點解想學廣東話？",
+   "jyutping": "nei5 dim2 gaai2 soeng2 hok6 gwong2 dung1 waa2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "a",
+    "oe",
+    "o",
+    "o",
+    "u",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 275
+  },
+  {
+   "file": "sentence_tab1_009.mp3",
+   "text": "幾時",
+   "jyutping": "gei2 si4",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "sentence_tab1_010.mp3",
+   "text": "你幾時食飯？",
+   "jyutping": "nei5 gei2 si4 sik6 faan6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "i",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 120
+  },
+  {
+   "file": "sentence_tab1_011.mp3",
+   "text": "幾耐",
+   "jyutping": "gei2 noi6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 85
+  },
+  {
+   "file": "sentence_tab1_012.mp3",
+   "text": "你等咗幾耐？",
+   "jyutping": "nei5 dang2 zo2 gei2 noi6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "o",
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 189
+  },
+  {
+   "file": "sentence_tab1_013.mp3",
+   "text": "幾多",
+   "jyutping": "gei2 do1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 110
+  },
+  {
+   "file": "sentence_tab1_014.mp3",
+   "text": "你要幾多錢？",
+   "jyutping": "nei5 jiu3 gei2 do1 cin2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "e",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 191
+  },
+  {
+   "file": "sentence_tab1_015.mp3",
+   "text": "乜嘢",
+   "jyutping": "mat1 je5",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 86
+  },
+  {
+   "file": "sentence_tab1_016.mp3",
+   "text": "你叫乜嘢名？",
+   "jyutping": "nei5 giu3 mat1 je5 meng2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "a",
+    "e",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 160
+  },
+  {
+   "file": "sentence_tab1_017.mp3",
+   "text": "有冇",
+   "jyutping": "jau5 mou5",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 93
+  },
+  {
+   "file": "sentence_tab1_018.mp3",
+   "text": "你有冇學廣東話？",
+   "jyutping": "nei5 jau5 mou5 hok6 gwong2 dung1 waa2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "o",
+    "o",
+    "o",
+    "u",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 295
+  },
+  {
+   "file": "sentence_tab1_019.mp3",
+   "text": "X唔X",
+   "jyutping": "X m4 X",
+   "decode_ok": true,
+   "nuclei": [],
+   "placeholder": true,
+   "n_frames": 68
+  },
+  {
+   "file": "sentence_tab1_020.mp3",
+   "text": "你係唔係香港理工大學嘅學生？",
+   "jyutping": "nei5 hai6 m4 hai6 hoeng1 gong2 lei5 gung1 daai6 hok6 ge3 hok6 saang1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "m",
+    "a",
+    "oe",
+    "o",
+    "e",
+    "u",
+    "a",
+    "o",
+    "e",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 434
+  },
+  {
+   "file": "sentence_tab2_001.mp3",
+   "text": "小巴",
+   "jyutping": "siu2 baa1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "sentence_tab2_002.mp3",
+   "text": "我搭小巴去旺角。",
+   "jyutping": "ngo5 daap3 siu2 baa1 heoi3 wong6 gok3",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a",
+    "i",
+    "a",
+    "e",
+    "o",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 235
+  },
+  {
+   "file": "sentence_tab2_003.mp3",
+   "text": "地鐵",
+   "jyutping": "dei6 tit3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 59
+  },
+  {
+   "file": "sentence_tab2_004.mp3",
+   "text": "佢坐地鐵去佐敦。",
+   "jyutping": "keoi5 co5 dei6 tit3 heoi3 zo2 deon1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "o",
+    "e",
+    "i",
+    "e",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 311
+  },
+  {
+   "file": "sentence_tab2_005.mp3",
+   "text": "巴士",
+   "jyutping": "baa1 si2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 15
+  },
+  {
+   "file": "sentence_tab2_006.mp3",
+   "text": "我坐巴士去中環。",
+   "jyutping": "ngo5 co5 baa1 si2 heoi3 zung1 waan4",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "o",
+    "a",
+    "i",
+    "e",
+    "u",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 259
+  },
+  {
+   "file": "sentence_tab2_007.mp3",
+   "text": "電車",
+   "jyutping": "din6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "sentence_tab2_008.mp3",
+   "text": "你搭電車去銅鑼灣。",
+   "jyutping": "nei5 daap3 din6 ce1 heoi3 tung4 lo4 waan1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "i",
+    "e",
+    "e",
+    "u",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 290
+  },
+  {
+   "file": "sentence_tab2_009.mp3",
+   "text": "的士",
+   "jyutping": "dik1 si2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "sentence_tab2_010.mp3",
+   "text": "我坐的士去理工。",
+   "jyutping": "ngo5 co5 dik1 si2 heoi3 lei5 gung1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "o",
+    "i",
+    "i",
+    "e",
+    "e",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 324
+  },
+  {
+   "file": "sentence_tab2_011.mp3",
+   "text": "船",
+   "jyutping": "syun4",
+   "decode_ok": true,
+   "nuclei": [
+    "yu"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "sentence_tab2_012.mp3",
+   "text": "佢去尖沙咀搭船。",
+   "jyutping": "keoi5 heoi3 zim1 saa1 zeoi2 daap3 syun4",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "i",
+    "a",
+    "e",
+    "a",
+    "yu"
+   ],
+   "placeholder": false,
+   "n_frames": 225
+  },
+  {
+   "file": "sentence_tab2_013.mp3",
+   "text": "纜車",
+   "jyutping": "laam6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 68
+  },
+  {
+   "file": "sentence_tab2_014.mp3",
+   "text": "大家坐纜車上山頂。",
+   "jyutping": "daai6 gaa1 co5 laam6 ce1 soeng5 saan1 deng2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "o",
+    "a",
+    "e",
+    "oe",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 221
+  },
+  {
+   "file": "sentence_tab2_015.mp3",
+   "text": "火車",
+   "jyutping": "fo2 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 85
+  },
+  {
+   "file": "sentence_tab2_016.mp3",
+   "text": "我去紅磡搭火車。",
+   "jyutping": "ngo5 heoi3 hung4 ham3 daap3 fo2 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e",
+    "u",
+    "a",
+    "a",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 282
+  },
+  {
+   "file": "sentence_tab2_017.mp3",
+   "text": "搭車",
+   "jyutping": "daap3 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 69
+  },
+  {
+   "file": "sentence_tab2_018.mp3",
+   "text": "我喺巴士站搭車。",
+   "jyutping": "ngo5 hai2 baa4 si2 zaam6 daap3 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a",
+    "a",
+    "i",
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 169
+  },
+  {
+   "file": "sentence_tab2_019.mp3",
+   "text": "上車",
+   "jyutping": "soeng5 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "oe",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 83
+  },
+  {
+   "file": "sentence_tab2_020.mp3",
+   "text": "佢喺九龍塘上車。",
+   "jyutping": "keoi5 hai2 gau2 lung4 tong4 soeng5 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "a",
+    "u",
+    "o",
+    "oe",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 241
+  },
+  {
+   "file": "sentence_tab2_021.mp3",
+   "text": "落車",
+   "jyutping": "lok6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 78
+  },
+  {
+   "file": "sentence_tab2_022.mp3",
+   "text": "佢喺紅磡落車。",
+   "jyutping": "keoi5 hai2 hung4 ham3 lok6 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a",
+    "u",
+    "a",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 191
+  },
+  {
+   "file": "sentence_tab2_023.mp3",
+   "text": "撳鐘",
+   "jyutping": "gam6 zung1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 39
+  },
+  {
+   "file": "sentence_tab2_024.mp3",
+   "text": "落車要撳鐘。",
+   "jyutping": "lok6 ce1 jiu3 gam6 zung1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e",
+    "i",
+    "a",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 187
+  },
+  {
+   "file": "sentence_tab2_025.mp3",
+   "text": "有落",
+   "jyutping": "jau5 lok6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 79
+  },
+  {
+   "file": "sentence_tab2_026.mp3",
+   "text": "唔該有落！",
+   "jyutping": "m4 goi1 jau5 lok6",
+   "decode_ok": true,
+   "nuclei": [
+    "m",
+    "i",
+    "a",
+    "o"
+   ],
+   "placeholder": false,
+   "n_frames": 135
+  },
+  {
+   "file": "sentence_tab2_027.mp3",
+   "text": "有落，唔該！",
+   "jyutping": "jau5 lok6 m4 goi1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "m",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 152
+  },
+  {
+   "file": "sentence_tab2_028.mp3",
+   "text": "買飛",
+   "jyutping": "maai5 fei1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "sentence_tab2_029.mp3",
+   "text": "搭車要買飛。",
+   "jyutping": "daap3 ce1 jiu3 maai5 fei1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e",
+    "i",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 128
+  },
+  {
+   "file": "sentence_tab3_001.mp3",
+   "text": "上便",
+   "jyutping": "soeng6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "oe",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 53
+  },
+  {
+   "file": "sentence_tab3_002.mp3",
+   "text": "廣東話書喺上便。",
+   "jyutping": "gwong2 dung1 waa2 syu1 hai2 soeng6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "u",
+    "a",
+    "yu",
+    "a",
+    "oe",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 188
+  },
+  {
+   "file": "sentence_tab3_003.mp3",
+   "text": "下便",
+   "jyutping": "haa6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 27
+  },
+  {
+   "file": "sentence_tab3_004.mp3",
+   "text": "普通話書喺下便。",
+   "jyutping": "pou2 tung1 waa2 syu1 hai2 haa6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "u",
+    "a",
+    "yu",
+    "a",
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 206
+  },
+  {
+   "file": "sentence_tab3_005.mp3",
+   "text": "左便",
+   "jyutping": "zo2 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 74
+  },
+  {
+   "file": "sentence_tab3_006.mp3",
+   "text": "左便寫中文名。",
+   "jyutping": "zo2 bin6 se2 zung1 man4 meng2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "e",
+    "u",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 201
+  },
+  {
+   "file": "sentence_tab3_007.mp3",
+   "text": "右便",
+   "jyutping": "jau6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "sentence_tab3_008.mp3",
+   "text": "右便寫英文名。",
+   "jyutping": "jau6 bin6 se2 jing1 man4 meng2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "e",
+    "i",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 175
+  },
+  {
+   "file": "sentence_tab3_009.mp3",
+   "text": "前便",
+   "jyutping": "cin4 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "sentence_tab3_010.mp3",
+   "text": "阿爸喺我前便買褲。",
+   "jyutping": "aa3 baa4 hai2 ngo5 cin4 bin6 maai5 fu3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a",
+    "o",
+    "i",
+    "i",
+    "a",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 170
+  },
+  {
+   "file": "sentence_tab3_011.mp3",
+   "text": "後便",
+   "jyutping": "hau6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 81
+  },
+  {
+   "file": "sentence_tab3_012.mp3",
+   "text": "阿媽喺我後便買衫。",
+   "jyutping": "aa3 maa1 hai2 ngo5 hau6 bin6 maai5 saam1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a",
+    "o",
+    "a",
+    "i",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 164
+  },
+  {
+   "file": "sentence_tab3_013.mp3",
+   "text": "裡便",
+   "jyutping": "leoi5 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "sentence_tab3_014.mp3",
+   "text": "家姐喺裡便買裙。",
+   "jyutping": "gaa1 ze1 hai2 leoi5 bin6 maai5 kwan4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e",
+    "a",
+    "e",
+    "i",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 170
+  },
+  {
+   "file": "sentence_tab3_015.mp3",
+   "text": "外便",
+   "jyutping": "ngoi6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "sentence_tab3_016.mp3",
+   "text": "細妹喺茶餐廳外便搭車。",
+   "jyutping": "sai3 mui2 hai2 caa4 caan1 teng1 ngoi6 bin6 daap3 ce1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "a",
+    "a",
+    "a",
+    "e",
+    "i",
+    "i",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 237
+  },
+  {
+   "file": "sentence_tab3_017.mp3",
+   "text": "出便",
+   "jyutping": "ceot1 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 68
+  },
+  {
+   "file": "sentence_tab3_018.mp3",
+   "text": "阿哥喺茶餐廳出便。",
+   "jyutping": "aa3 go1 hai2 caa4 caan1 teng1 ceot1 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "a",
+    "a",
+    "a",
+    "e",
+    "e",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 141
+  },
+  {
+   "file": "sentence_tab3_019.mp3",
+   "text": "入便",
+   "jyutping": "jap6 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 74
+  },
+  {
+   "file": "sentence_tab3_020.mp3",
+   "text": "細佬喺入便買鞋。",
+   "jyutping": "sai3 lou2 hai2 jap6 bin6 maai5 haai4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "o",
+    "a",
+    "a",
+    "i",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 148
+  },
+  {
+   "file": "sentence_tab3_021.mp3",
+   "text": "開便",
+   "jyutping": "hoi1 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 92
+  },
+  {
+   "file": "sentence_tab3_022.mp3",
+   "text": "公公喺開便食飯。",
+   "jyutping": "gung4 gung1 hai2 hoi1 bin6 sik6 faan6",
+   "decode_ok": true,
+   "nuclei": [
+    "u",
+    "u",
+    "a",
+    "i",
+    "i",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 207
+  },
+  {
+   "file": "sentence_tab3_023.mp3",
+   "text": "埋便",
+   "jyutping": "maai4 bin6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "sentence_tab3_024.mp3",
+   "text": "婆婆喺埋便飲水。",
+   "jyutping": "po4 po2 hai2 maai4 bin6 jam2 seoi2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "o",
+    "a",
+    "a",
+    "i",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 218
+  },
+  {
+   "file": "sentence_tab4_001.mp3",
+   "text": "中菜",
+   "jyutping": "zung1 coi3",
+   "decode_ok": true,
+   "nuclei": [
+    "u",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "sentence_tab4_002.mp3",
+   "text": "你食唔食中菜？",
+   "jyutping": "nei5 sik6 m4 sik6 zung1 coi3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "m",
+    "i",
+    "u",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 163
+  },
+  {
+   "file": "sentence_tab4_003.mp3",
+   "text": "西餐",
+   "jyutping": "sai1 caan1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 48
+  },
+  {
+   "file": "sentence_tab4_004.mp3",
+   "text": "你食唔食西餐？",
+   "jyutping": "nei5 sik6 m4 sik6 sai1 caan1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "m",
+    "i",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 161
+  },
+  {
+   "file": "sentence_tab4_005.mp3",
+   "text": "茶餐廳",
+   "jyutping": "caa4 caan1 teng1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "sentence_tab4_006.mp3",
+   "text": "你去唔去茶餐廳？",
+   "jyutping": "nei5 heoi3 m4 heoi3 caa4 caan1 teng1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "m",
+    "e",
+    "a",
+    "a",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 182
+  },
+  {
+   "file": "sentence_tab4_007.mp3",
+   "text": "飲茶",
+   "jyutping": "jam2 caa4",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 39
+  },
+  {
+   "file": "sentence_tab4_008.mp3",
+   "text": "佢哋去飲茶。",
+   "jyutping": "keoi5 dei6 heoi3 jam2 caa4",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "e",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 163
+  },
+  {
+   "file": "sentence_tab4_009.mp3",
+   "text": "點心",
+   "jyutping": "dim2 sam1",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 44
+  },
+  {
+   "file": "sentence_tab4_010.mp3",
+   "text": "你食乜嘢點心？",
+   "jyutping": "nei5 sik6 mat1 je5 dim2 sam1",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "a",
+    "e",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 164
+  },
+  {
+   "file": "sentence_tab4_011.mp3",
+   "text": "糖水",
+   "jyutping": "tong4 seoi2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 82
+  },
+  {
+   "file": "sentence_tab4_012.mp3",
+   "text": "我食中式糖水。",
+   "jyutping": "ngo5 sik6 zung1 sik1 tong4 seoi2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "u",
+    "i",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 204
+  },
+  {
+   "file": "sentence_tab4_013.mp3",
+   "text": "甜品",
+   "jyutping": "tim4 ban2",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 63
+  },
+  {
+   "file": "sentence_tab4_014.mp3",
+   "text": "佢食西式甜品。",
+   "jyutping": "keoi5 sik6 sai1 sik1 tim4 ban2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "a",
+    "i",
+    "i",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 145
+  },
+  {
+   "file": "sentence_tab4_015.mp3",
+   "text": "好食",
+   "jyutping": "hou2 sik6",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 77
+  },
+  {
+   "file": "sentence_tab4_016.mp3",
+   "text": "叉燒飯好食。",
+   "jyutping": "caa1 siu1 faan6 hou2 sik6",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i",
+    "a",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 106
+  },
+  {
+   "file": "sentence_tab4_017.mp3",
+   "text": "好飲",
+   "jyutping": "hou2 jam2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 76
+  },
+  {
+   "file": "sentence_tab4_018.mp3",
+   "text": "奶茶好飲。",
+   "jyutping": "naai5 caa4 hou2 jam2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 97
+  },
+  {
+   "file": "sentence_tab4_019.mp3",
+   "text": "熱",
+   "jyutping": "jit6",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 13
+  },
+  {
+   "file": "sentence_tab4_020.mp3",
+   "text": "鴛鴦好熱。",
+   "jyutping": "jyun1 joeng1 hou2 jit6",
+   "decode_ok": true,
+   "nuclei": [
+    "yu",
+    "oe",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 145
+  },
+  {
+   "file": "sentence_tab4_021.mp3",
+   "text": "凍",
+   "jyutping": "dung3",
+   "decode_ok": true,
+   "nuclei": [
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 33
+  },
+  {
+   "file": "sentence_tab4_022.mp3",
+   "text": "檸檬茶好凍。",
+   "jyutping": "ning4 mung1 caa4 hou2 dung3",
+   "decode_ok": true,
+   "nuclei": [
+    "i",
+    "u",
+    "a",
+    "o",
+    "u"
+   ],
+   "placeholder": false,
+   "n_frames": 139
+  },
+  {
+   "file": "sentence_tab4_023.mp3",
+   "text": "香",
+   "jyutping": "hoeng1",
+   "decode_ok": true,
+   "nuclei": [
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 69
+  },
+  {
+   "file": "sentence_tab4_024.mp3",
+   "text": "咖啡好香。",
+   "jyutping": "gaa3 fe1 hou2 hoeng1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "e",
+    "o",
+    "oe"
+   ],
+   "placeholder": false,
+   "n_frames": 147
+  },
+  {
+   "file": "sentence_tab4_025.mp3",
+   "text": "埋單",
+   "jyutping": "maai4 daan1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 28
+  },
+  {
+   "file": "sentence_tab4_026.mp3",
+   "text": "我去埋單。",
+   "jyutping": "ngo5 heoi3 maai4 daan1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "e",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 115
+  },
+  {
+   "file": "sentence_tab5_001.mp3",
+   "text": "牌子",
+   "jyutping": "paai4 zi2",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 32
+  },
+  {
+   "file": "sentence_tab5_002.mp3",
+   "text": "呢條褲係乜嘢牌子？",
+   "jyutping": "nei1 tiu4 fu3 hai6 mat1 je5 paai4 zi2",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "u",
+    "a",
+    "a",
+    "e",
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 264
+  },
+  {
+   "file": "sentence_tab5_003.mp3",
+   "text": "尺碼",
+   "jyutping": "cek3 maa5",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 46
+  },
+  {
+   "file": "sentence_tab5_004.mp3",
+   "text": "呢對鞋有乜嘢尺碼？",
+   "jyutping": "nei1 deoi3 haai4 jau5 mat1 je5 cek3 maa5",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "a",
+    "a",
+    "a",
+    "e",
+    "e",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 211
+  },
+  {
+   "file": "sentence_tab5_005.mp3",
+   "text": "顏色",
+   "jyutping": "ngaan4 sik1",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 43
+  },
+  {
+   "file": "sentence_tab5_006.mp3",
+   "text": "嗰件衫有乜嘢顏色？",
+   "jyutping": "go2 gin6 saam1 jau5 mat1 je5 ngaan4 sik1",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "a",
+    "a",
+    "a",
+    "e",
+    "a",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 236
+  },
+  {
+   "file": "sentence_tab5_007.mp3",
+   "text": "折",
+   "jyutping": "zit3",
+   "decode_ok": true,
+   "nuclei": [
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 19
+  },
+  {
+   "file": "sentence_tab5_008.mp3",
+   "text": "今日有冇折？",
+   "jyutping": "gam1 jat6 jau5 mou5 zit3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a",
+    "o",
+    "i"
+   ],
+   "placeholder": false,
+   "n_frames": 152
+  },
+  {
+   "file": "sentence_tab5_009.mp3",
+   "text": "大減價",
+   "jyutping": "daai6 gaam2 gaa3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 58
+  },
+  {
+   "file": "sentence_tab5_010.mp3",
+   "text": "今日有冇大減價？",
+   "jyutping": "gam1 jat6 jau5 mou5 daai6 gaam2 gaa3",
+   "decode_ok": true,
+   "nuclei": [
+    "a",
+    "a",
+    "a",
+    "o",
+    "a",
+    "a",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 195
+  },
+  {
+   "file": "sentence_tab5_011.mp3",
+   "text": "靚",
+   "jyutping": "leng3",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 64
+  },
+  {
+   "file": "sentence_tab5_012.mp3",
+   "text": "呢件衫好靚。",
+   "jyutping": "nei1 gin6 saam1 hou2 leng3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "i",
+    "a",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 172
+  },
+  {
+   "file": "sentence_tab5_013.mp3",
+   "text": "平",
+   "jyutping": "peng4",
+   "decode_ok": true,
+   "nuclei": [
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "sentence_tab5_014.mp3",
+   "text": "嗰條褲好平。",
+   "jyutping": "go2 tiu4 fu3 hou2 peng4",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "u",
+    "o",
+    "e"
+   ],
+   "placeholder": false,
+   "n_frames": 183
+  },
+  {
+   "file": "sentence_tab5_015.mp3",
+   "text": "貴",
+   "jyutping": "gwai3",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 54
+  },
+  {
+   "file": "sentence_tab5_016.mp3",
+   "text": "呢對鞋好貴。",
+   "jyutping": "nei1 deoi3 haai4 hou2 gwai3",
+   "decode_ok": true,
+   "nuclei": [
+    "e",
+    "e",
+    "a",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 212
+  },
+  {
+   "file": "sentence_tab5_017.mp3",
+   "text": "抵",
+   "jyutping": "dai2",
+   "decode_ok": true,
+   "nuclei": [
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 34
+  },
+  {
+   "file": "sentence_tab5_018.mp3",
+   "text": "嗰條裙好抵。",
+   "jyutping": "go2 tiu4 kwan4 hou2 dai2",
+   "decode_ok": true,
+   "nuclei": [
+    "o",
+    "i",
+    "a",
+    "o",
+    "a"
+   ],
+   "placeholder": false,
+   "n_frames": 213
+  }
+ ]
+}

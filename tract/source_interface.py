@@ -66,11 +66,18 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
 
 
 def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
-                tension=0.5, airflow=0.4, omega=0.5, larynx_r=0.5, attack=0.3):
+                tension=0.5, airflow=0.4, omega=0.5, larynx_r=0.5, attack=0.3,
+                aspiration=0.0, noise_seed=123):
     """Phase-continuous glottal flow from F0(t) — no period reset.
 
     Used for continuous glide (Engineering F0(t) gate). Rosenberg-like pulse
     keyed by integrated phase; F0(t) linearly resampled to n_out samples.
+
+    `aspiration` (default 0.0 — bit-identical to the gated path): adds a
+    band-limited breath-noise floor on the voiced parts of the pulse train
+    (std-matched white noise scaled by `aspiration`; seeded for determinism).
+    Closes the registered open item "F0(t) glide noise parameter" without
+    touching the default behaviour of verify_eng_f0.
 
     Returns (B=1, n_out) tensor at `sample_rate`.
     """
@@ -83,6 +90,7 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     x_src = np.linspace(0.0, 1.0, f0.size)
     x_dst = np.linspace(0.0, 1.0, int(n_out))
     f0_n = np.interp(x_dst, x_src, f0)
+    voiced_m = f0_n > 0.0                # pre-clip: 0 Hz = unvoiced marker
     f0_n = np.clip(f0_n, 40.0, 2000.0)
     # integrated phase (continuous — no reset)
     phase = np.cumsum(2.0 * np.pi * f0_n / float(sample_rate))
@@ -98,6 +106,13 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     u[close_m] = 0.5 * (1.0 + np.cos(np.pi * (t[close_m] - peak) / oq))
     # light amplitude from controls (keep scale similar to lf_flow output)
     u = u * float(0.5 + 0.5 * airflow)
+    if aspiration:
+        rng = np.random.RandomState(int(noise_seed))
+        noise = rng.standard_normal(u.shape)
+        # high-pass-ish: difference of successive samples (~+6 dB/oct tilt)
+        noise = np.diff(noise, prepend=noise[:1])
+        noise = noise / (noise.std() + 1e-12)
+        u = np.where(voiced_m, u + float(aspiration) * noise * (u.std() + 1e-12), u)
     return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 
 

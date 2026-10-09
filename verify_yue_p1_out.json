@@ -1,0 +1,164 @@
+{
+ "gate": "YUE-P1 Cantonese Reference Identity Gate",
+ "decision": "D-YUE-01",
+ "date": "2026-10-09T15:22:17Z",
+ "registry_version": "1.0",
+ "default_language": "yue",
+ "authority_yue": "polyu_clc_reference_yue_v1",
+ "authority_zh": "geo-lib formants_meas (frozen legacy)",
+ "n_registry_entries": 29,
+ "checks": {
+  "registry_build": {
+   "ok": true,
+   "detail": {
+    "n_entries": 29,
+    "sources": {
+     "vowels": "data_pipeline/polyu_vowel/l2_anchors.json",
+     "initials": "data_pipeline/polyu_initial/l2_anchors.json"
+    },
+    "missing": [],
+    "version": "1.0"
+   }
+  },
+  "yue_p1_measure_first": {
+   "ok": true,
+   "detail": {
+    "vowels_with_M_and_F": 9,
+    "bad": []
+   }
+  },
+  "yue_p2_distribution": {
+   "ok": true,
+   "detail": {
+    "checked": 27,
+    "bad": [],
+    "f3_n_lt2": [
+     "yue.vowel.i"
+    ]
+   }
+  },
+  "coverage_inventory": {
+   "ok": true,
+   "detail": {
+    "vowel_entries": [
+     "yue.vowel.aa",
+     "yue.vowel.e",
+     "yue.vowel.i",
+     "yue.vowel.m",
+     "yue.vowel.ng",
+     "yue.vowel.o",
+     "yue.vowel.oe",
+     "yue.vowel.u",
+     "yue.vowel.yu"
+    ],
+    "n_initials": 20,
+    "missing_vowels": [],
+    "missing_initials": []
+   }
+  },
+  "coverage_validity": {
+   "ok": true,
+   "detail": {
+    "all_7_valid": true
+   }
+  },
+  "tone_independence": {
+   "ok": true,
+   "detail": {
+    "fused_ids": [],
+    "tone_stored_in_reference": true,
+    "rule": "segment ids carry no tone digits (plan §10)"
+   }
+  },
+  "step5_scoped_resolver": {
+   "ok": true,
+   "detail": {
+    "yue_aa": "yue.vowel.aa",
+    "yue_b": "yue.initial.b",
+    "errors": []
+   }
+  },
+  "step7_zh_frozen_regression": {
+   "ok": true,
+   "detail": {
+    "oracle": {
+     "a": [
+      645.0,
+      1494.0,
+      2651.0
+     ],
+     "i": [
+      490.0,
+      1593.0,
+      2745.0
+     ],
+     "u": [
+      462.0,
+      1305.0,
+      2769.0
+     ],
+     "e": [
+      548.0,
+      1481.0,
+      2766.0
+     ],
+     "o": [
+      580.0,
+      1329.0,
+      2709.0
+     ],
+     "oe": [
+      550.0,
+      1600.0,
+      2500.0
+     ],
+     "yu": [
+      300.0,
+      2100.0,
+      2800.0
+     ]
+    },
+    "bad": [],
+    "aliases": [
+     "cantonese",
+     "chinese",
+     "cmn",
+     "mandarin",
+     "yue",
+     "yuе",
+     "zh",
+     "zho"
+    ]
+   }
+  },
+  "inventory_consistency": {
+   "ok": true,
+   "detail": {
+    "bad": [],
+    "authority": "polyu_clc_reference_yue_v1"
+   }
+  },
+  "determinism": {
+   "ok": true,
+   "detail": {
+    "sha16_a": "aefbe933aaacb2b0",
+    "sha16_b": "aefbe933aaacb2b0"
+   }
+  },
+  "committed_registry_evidence": {
+   "ok": true,
+   "detail": {
+    "path": "data_pipeline\\yue_identity_registry.json",
+    "sha16": "c80bd89c2e0a8c31"
+   }
+  },
+  "p1_0_suite_green": {
+   "ok": true,
+   "detail": {
+    "n_pass": 26,
+    "n": 26
+   }
+  }
+ },
+ "PASS": true
+}
