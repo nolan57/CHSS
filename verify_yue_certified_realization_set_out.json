@@ -1,0 +1,167 @@
+{
+ "phase": "Yue certified-realization-set pilot gate — Stage-1 (D-YUE-02; offline; production read-only)",
+ "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
+ "date": "2026-10-09T15:21:59Z",
+ "artifact": "D:\\Docs\\SS\\DSS_project\\yue_certified_realization_set_pilot.json",
+ "checks": {
+  "G1_artifact_loadable": {
+   "ok": true,
+   "computed": true,
+   "detail": "D:\\Docs\\SS\\DSS_project\\yue_certified_realization_set_pilot.json"
+  },
+  "G1_schema_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": "missing_top=[] missing_vowel_fields=[] dr_match=True"
+  },
+  "G2_selected_members_certified": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "oe": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "yue.oe_cand_00",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.008557,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00788365958244388,
+       "f3f2_rel": 0.0012446493195246667,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.e_cand_02",
+       "min": 0.9,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 5.6809992e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    },
+    "e": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "yue.e_cand_01",
+     "counts_ok": true,
+     "selected_passes_C1_C5": true,
+     "criteria": {
+      "C1": {
+       "value": 0.007245,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.001170132780051146,
+       "f3f2_rel": 0.0011319946079986116,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.oe_cand_02",
+       "min": 0.9,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.341424e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.0518882e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     }
+    }
+   }
+  },
+  "G3_counts_consistent": {
+   "ok": true,
+   "computed": true,
+   "detail": "candidates>=1, certified>=1, member ids consistent, rationale present per vowel"
+  },
+  "G4_oe_e_improvement": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "selected_pair": {
+     "candidate_oe": "yue.oe_cand_00",
+     "candidate_e": "yue.e_cand_01",
+     "ratio": 0.99821
+    },
+    "registered_ratio_recomputed_live": 2.7807,
+    "registered_ratio_expected": null,
+    "registered_ratio_note": "first-run pilot: baseline recorded live only, no expected-value pin (DR §4)",
+    "authority_hz": 280.5,
+    "min": 0.9
+   }
+  },
+  "G5_read_only_invariants": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "live": {
+     "yue_identity_registry": "e787dd9ef39bb074",
+     "pcf1_cantonese_ext": "50c24fd6d5546851",
+     "pcf1_mandarin": "28542a8b3fdf6eac"
+    },
+    "freeze_at_dr": {
+     "yue_identity_registry": "e787dd9ef39bb074",
+     "pcf1_cantonese_ext": "50c24fd6d5546851",
+     "pcf1_mandarin": "28542a8b3fdf6eac"
+    },
+    "artifact_at_build": {
+     "yue_identity_registry": "e787dd9ef39bb074",
+     "pcf1_cantonese_ext": "50c24fd6d5546851",
+     "pcf1_mandarin": "28542a8b3fdf6eac"
+    }
+   }
+  },
+  "G6_provenance_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "oe": {
+     "missing": []
+    },
+    "e": {
+     "missing": []
+    }
+   }
+  },
+  "G7_determinism_rebuild_identical": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "strip_fields": [
+     "built_at_utc",
+     "runtime_s"
+    ],
+    "identical": true,
+    "note": "compared canonical JSON of the stripped artifact (sort_keys); bit-identical modulo wall-clock fields = C5 PASS"
+   }
+  }
+ },
+ "n_checks": 8,
+ "n_pass": 8,
+ "verdict": "PASS",
+ "scope_note": "Stage-1 offline pilot (oe, e): certification only; no production wiring, no registry adoption, render behavior unchanged; adoption is Stage 2 (separate DR)",
+ "runtime_s": 202.6
+}

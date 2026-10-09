@@ -1,0 +1,712 @@
+{
+ "schema": "yue-certified-realization-set-pilot-v0",
+ "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
+ "dr_protocol_authority": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+ "external_evidence_classification": "R2 borrow-and-fix (in-repo Mandarin closed-loop protocol, minimal-difference transplant: authority swap only; External Evidence Strategy 2026-10-09 §2)",
+ "g1_g4_admission": {
+  "G1": "PolyU prototypes fixed authority; reverse-write forbidden; registry sha pinned",
+  "G2": "identity_ref / start carrier / certified members separated; fault attribution by contract layer",
+  "G3": "machine gates d_id + C1-C5 ratio-class only; no naturalness claim",
+  "G4": "Stage-1 offline; production read-only (G5 shas); no renderer/registry/D6 change"
+ },
+ "stage": "1 (offline pilot certification; production untouched; adoption is Stage 2, separate DR)",
+ "built_at_utc": "2026-10-09T15:18:26Z",
+ "determinism_strip_fields": [
+  "built_at_utc",
+  "runtime_s"
+ ],
+ "baseline_oe_e_separation": {
+  "authority_hz": 280.5,
+  "authority": "polyu_clc_reference_yue_v1 (data_pipeline/yue_identity_registry.json)",
+  "registered_separation_hz": 780.0,
+  "registered_ratio_recomputed_live": 2.7807,
+  "registered_ratio_expected": null,
+  "registered_ratio_note": "first-run pilot: baseline recorded live only, no expected-value pin (DR §4)",
+  "selected_pair": {
+   "candidate_oe": "yue.oe_cand_00",
+   "candidate_e": "yue.e_cand_01",
+   "ratio": 0.99821
+  },
+  "improvement_gate": "selected pair ratio >= 0.90 (DR §5.4)"
+ },
+ "solver_evals": {
+  "n_frames_evaluated": 2977,
+  "n_cache_hits": 7
+ },
+ "refit_protocol": {
+  "population": 12,
+  "generations": 45,
+  "n_starts": 3,
+  "bounds_m2": [
+   5e-06,
+   0.002
+  ],
+  "w_smooth": 0.0001,
+  "closed_floor_m2": 5e-05,
+  "seed_base": 20261005,
+  "seed_rule": "SEED_BASE + crc32('normative-closed-loop|<label>|<start>') with yue labels yue.oe / yue.e",
+  "amendment_a1": {
+   "x_bounds_log": [
+    -10.414313175,
+    -6.214608098
+   ],
+   "x_bounds_m2": [
+    3e-05,
+    0.002
+   ],
+   "rule": "ES log-controls clamped to the C4-certifiable region at every use (init, perturbation, candidates, selection, final a19)",
+   "bars_unchanged": true,
+   "evidence": "yue_certified_realization_set_pilot_s1a_c4_finding.json (Stage-1a: 0/6 certified, oe min_area 3.46e-6..8.74e-6 < 0.3e-4 floor)",
+   "mandarin_path_bit_exact": "rederive_vowel default x_bounds=None (no behavior change for the Mandarin protocol)"
+  }
+ },
+ "certification_thresholds": {
+  "C1_d_id_max": 0.1,
+  "C2_spacing_rel_max": 0.05,
+  "C3_pair_ratio_min": 0.9,
+  "C4_area_floor": 3e-05,
+  "C5": "rebuild bit-identical modulo built_at_utc, runtime_s"
+ },
+ "read_only_baselines_sha16": {
+  "yue_identity_registry": "e787dd9ef39bb074",
+  "pcf1_cantonese_ext": "50c24fd6d5546851",
+  "pcf1_mandarin": "28542a8b3fdf6eac"
+ },
+ "vowels": {
+  "oe": {
+   "identity_ref": {
+    "authority": "polyu_clc_reference_yue_v1 (data_pipeline/yue_identity_registry.json)",
+    "prototype_hz": [
+     656.2,
+     1593.5,
+     2672.5
+    ],
+    "yue_registry_sha16": "e787dd9ef39bb074",
+    "pcf1_cantonese_ext_sha16": "50c24fd6d5546851",
+    "pcf1_sha16": "28542a8b3fdf6eac",
+    "reference_register_hz": 385.0,
+    "register_note": "waveguide impulse instrument is F0-independent by construction; register recorded for provenance only"
+   },
+   "start_carrier": {
+    "a19": [
+     3.50947e-05,
+     5.56217e-05,
+     8.46246e-05,
+     0.0001887514,
+     0.0003205054,
+     0.0004204913,
+     0.0005055568,
+     0.0004682554,
+     0.0003939752,
+     0.0002812411,
+     0.0001551914,
+     1.02561e-05,
+     3.1191e-05,
+     2.87769e-05,
+     4.8173e-05,
+     6.57694e-05,
+     8.38519e-05,
+     8.80675e-05,
+     8.9965e-05
+    ],
+    "source": "pcf1_cantonese_ext.json components.oe.a19_cm2 (0.5e+0.5o posture blend; the T3-r3 render carrier)",
+    "start_kind": "ext_blend",
+    "note": "yue has NO registered geometry carrier — start 0 is the current de-facto carrier for diff only (DR §3)"
+   },
+   "candidates": [
+    {
+     "candidate_id": "yue.oe_cand_00",
+     "source": {
+      "starts": [
+       {
+        "start_index": 0,
+        "start_kind": "ext_blend",
+        "seed": 3849293351,
+        "obj_final": 1.7407e-05
+       }
+      ],
+      "obj_init": 0.211211434,
+      "obj_final": 1.7407e-05,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      9.993535511280685e-05,
+      8.551546886923673e-05,
+      3.000000002999998e-05,
+      7.757093054957287e-05,
+      0.00021152767241323795,
+      3.49552412386293e-05,
+      0.000125757733547207,
+      4.428991236011772e-05,
+      7.58091566572377e-05,
+      0.0001098161962449668,
+      0.0002446670120889682,
+      4.020268359562205e-05,
+      0.000288560971702827,
+      3.1941539086857285e-05,
+      0.0004385952024187993,
+      5.040578788867842e-05,
+      0.001926703593995302,
+      0.00016491198150425337,
+      0.000522623905894906
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      660.0,
+      1590.0,
+      2670.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.008557,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00788365958244388,
+       "f3f2_rel": 0.0012446493195246667,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 5.6809992e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.e_cand_02",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    },
+    {
+     "candidate_id": "yue.oe_cand_01",
+     "source": {
+      "starts": [
+       {
+        "start_index": 1,
+        "start_kind": "perturbed_s1",
+        "seed": 2490531225,
+        "obj_final": 1.4978e-05
+       }
+      ],
+      "obj_init": 0.197198857,
+      "obj_final": 1.4978e-05,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      9.721742793081761e-05,
+      5.8221041241527876e-05,
+      0.0001276141322933793,
+      6.482407906664085e-05,
+      0.00023513980604841195,
+      0.00010684057403468411,
+      0.00031413218112013637,
+      4.6105153881370326e-05,
+      0.0003376202736518028,
+      3.105462563749635e-05,
+      0.000595487745117727,
+      4.5308541800749e-05,
+      0.0004881285079261954,
+      0.00016704912378175585,
+      0.0003706306140563272,
+      0.0005075707217369258,
+      0.0003815843447450171,
+      0.0005006033762753564,
+      0.0012576187795561317
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      660.0,
+      1590.0,
+      2670.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.008557,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00788365958244388,
+       "f3f2_rel": 0.0012446493195246667,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.1054626e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 4.6623731e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.e_cand_02",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    },
+    {
+     "candidate_id": "yue.oe_cand_02",
+     "source": {
+      "starts": [
+       {
+        "start_index": 2,
+        "start_kind": "perturbed_s2",
+        "seed": 191442243,
+        "obj_final": 3.7979e-05
+       }
+      ],
+      "obj_init": 0.207697617,
+      "obj_final": 3.7979e-05,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      5.4700816162837395e-05,
+      5.1254294028938134e-05,
+      0.00010207978655004726,
+      0.00010807868964157055,
+      3.9873947379255424e-05,
+      0.00018790920027443939,
+      6.911445465815196e-05,
+      0.0002432115307234496,
+      0.00011280087268344376,
+      6.25423113694069e-05,
+      0.000554673551222151,
+      7.057720945158441e-05,
+      0.00023662467570175662,
+      0.00014472985513525413,
+      3.483509597350341e-05,
+      0.0009445048138862635,
+      0.0001978093013456819,
+      0.0015638960031082061,
+      0.0005102996647674881
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      650.0,
+      1590.0,
+      2670.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.011402,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.007379668731672412,
+       "f3f2_rel": 0.0012446493195246667,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.4835096e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 5.9618984e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.e_cand_02",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    }
+   ],
+   "certified_members": [
+    "yue.oe_cand_00",
+    "yue.oe_cand_01",
+    "yue.oe_cand_02"
+   ],
+   "selected_member": {
+    "candidate_id": "yue.oe_cand_00",
+    "rationale": "member of the max-separation certified (oe,e) pair with yue.e_cand_01: ratio 0.99821 >= 0.9 (the yue named residual, DR §4); d_id oe=0.008557, e=0.007245",
+    "paired_with": "yue.e_cand_01"
+   },
+   "provenance": {
+    "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+    "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
+    "dr_protocol_authority": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+    "rederive_label": "yue.oe",
+    "registered_a19": [
+     3.50947e-05,
+     5.56217e-05,
+     8.46246e-05,
+     0.0001887514,
+     0.0003205054,
+     0.0004204913,
+     0.0005055568,
+     0.0004682554,
+     0.0003939752,
+     0.0002812411,
+     0.0001551914,
+     1.02561e-05,
+     3.1191e-05,
+     2.87769e-05,
+     4.8173e-05,
+     6.57694e-05,
+     8.38519e-05,
+     8.80675e-05,
+     8.9965e-05
+    ],
+    "registered_solver_picks_hz": [
+     230.0,
+     2260.0,
+     2660.0
+    ],
+    "registered_d_id": 1.028756,
+    "selected_solver_picks_hz": [
+     660.0,
+     1590.0,
+     2670.0
+    ],
+    "carrier_note": "registered_* fields = start-0 carrier for diff only (Stage-1); adoption is Stage 2"
+   }
+  },
+  "e": {
+   "identity_ref": {
+    "authority": "polyu_clc_reference_yue_v1 (data_pipeline/yue_identity_registry.json)",
+    "prototype_hz": [
+     642.1,
+     1874.0,
+     2982.9
+    ],
+    "yue_registry_sha16": "e787dd9ef39bb074",
+    "pcf1_cantonese_ext_sha16": "50c24fd6d5546851",
+    "pcf1_sha16": "28542a8b3fdf6eac",
+    "reference_register_hz": 385.0,
+    "register_note": "waveguide impulse instrument is F0-independent by construction; register recorded for provenance only"
+   },
+   "start_carrier": {
+    "a19": [
+     0.00013803496206262234,
+     0.0001182311980517003,
+     0.00013332125398246553,
+     0.00017756814842377654,
+     0.00031089357810383457,
+     0.00013719328337976225,
+     0.00012729609754304075,
+     0.00012177345118154159,
+     0.0001519793081174484,
+     0.00020638889543196778,
+     0.00015437231124791297,
+     0.0002790964656610242,
+     0.00022757938833540582,
+     0.00014109633632671637,
+     0.00021545506500631481,
+     0.00025376792054256666,
+     0.00046045366360455807,
+     0.0003971474375450375,
+     0.0004016642263518339
+    ],
+    "source": "pcf1_canonical_phonemes.json components.e.geometry.a19_cm2 (Mandarin adopted carrier; nearest in-repo prior, NOT a yue registration)",
+    "start_kind": "pcf1_prior",
+    "note": "yue has NO registered geometry carrier — start 0 is the current de-facto carrier for diff only (DR §3)"
+   },
+   "candidates": [
+    {
+     "candidate_id": "yue.e_cand_00",
+     "source": {
+      "starts": [
+       {
+        "start_index": 0,
+        "start_kind": "pcf1_prior",
+        "seed": 3547523452,
+        "obj_final": 9.0722e-05
+       }
+      ],
+      "obj_init": 0.023288911,
+      "obj_final": 9.0722e-05,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      4.95308855211164e-05,
+      5.34061506418717e-05,
+      5.1479110651066854e-05,
+      7.718991384677921e-05,
+      0.00019272499705487027,
+      0.0002214447726296872,
+      0.00035381050251783537,
+      8.613857106466056e-05,
+      0.0002432919364572936,
+      0.0003708566745547432,
+      8.301768495123512e-05,
+      0.0004378936989504709,
+      8.926213861495464e-05,
+      0.00016377152001662343,
+      0.0004028362040566859,
+      0.0002080803618133853,
+      0.0020000000000000005,
+      0.0001461537855305488,
+      0.0020000000000000005
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      640.0,
+      1860.0,
+      2950.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.032531,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.004183718197382283,
+       "f3f2_rel": 0.0036182708639993654,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.9530886e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 7.6608731e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.96256,
+       "pair_with": "yue.oe_cand_00",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    },
+    {
+     "candidate_id": "yue.e_cand_01",
+     "source": {
+      "starts": [
+       {
+        "start_index": 1,
+        "start_kind": "perturbed_s1",
+        "seed": 2792364294,
+        "obj_final": 5.604e-06
+       }
+      ],
+      "obj_init": 0.02719148,
+      "obj_final": 5.604e-06,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.007245,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.001170132780051146,
+       "f3f2_rel": 0.0011319946079986116,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.341424e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.0518882e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.oe_cand_02",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    },
+    {
+     "candidate_id": "yue.e_cand_02",
+     "source": {
+      "starts": [
+       {
+        "start_index": 2,
+        "start_kind": "perturbed_s2",
+        "seed": 1030277712,
+        "obj_final": 7.566e-06
+       }
+      ],
+      "obj_init": 0.018247381,
+      "obj_final": 7.566e-06,
+      "generations": 45,
+      "population": 12,
+      "waveguide_evals": 541
+     },
+     "a19": [
+      6.184024611581553e-05,
+      3.936395548987525e-05,
+      8.3806946638286e-05,
+      6.343503997966677e-05,
+      0.0002193050716864486,
+      0.00021902915245647069,
+      0.00013830497241181793,
+      0.00020350915740319434,
+      0.00017145112671752637,
+      0.00013542565803296422,
+      0.00024305332039114397,
+      0.00017923452218710295,
+      0.0001468583962581704,
+      0.00014461493948445035,
+      0.00033314100130806055,
+      0.00017502586658050713,
+      0.0018958767977745145,
+      0.0010829143047370686,
+      0.0015545323167188783
+     ],
+     "bspline_roundtrip_max_abs_m2": 0.0,
+     "solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.007245,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.001170132780051146,
+       "f3f2_rel": 0.0011319946079986116,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.9363955e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.7368917e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": true,
+       "best_pair_ratio": 0.99821,
+       "pair_with": "yue.oe_cand_02",
+       "min": 0.9,
+       "pass": true
+      }
+     },
+     "certified": true
+    }
+   ],
+   "certified_members": [
+    "yue.e_cand_00",
+    "yue.e_cand_01",
+    "yue.e_cand_02"
+   ],
+   "selected_member": {
+    "candidate_id": "yue.e_cand_01",
+    "rationale": "member of the max-separation certified (oe,e) pair with yue.oe_cand_00: ratio 0.99821 >= 0.9 (the yue named residual, DR §4); d_id oe=0.008557, e=0.007245",
+    "paired_with": "yue.oe_cand_00"
+   },
+   "provenance": {
+    "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+    "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
+    "dr_protocol_authority": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+    "rederive_label": "yue.e",
+    "registered_a19": [
+     0.00013803496206262234,
+     0.0001182311980517003,
+     0.00013332125398246553,
+     0.00017756814842377654,
+     0.00031089357810383457,
+     0.00013719328337976225,
+     0.00012729609754304075,
+     0.00012177345118154159,
+     0.0001519793081174484,
+     0.00020638889543196778,
+     0.00015437231124791297,
+     0.0002790964656610242,
+     0.00022757938833540582,
+     0.00014109633632671637,
+     0.00021545506500631481,
+     0.00025376792054256666,
+     0.00046045366360455807,
+     0.0003971474375450375,
+     0.0004016642263518339
+    ],
+    "registered_solver_picks_hz": [
+     550.0,
+     1480.0,
+     2770.0
+    ],
+    "registered_d_id": 0.538386,
+    "selected_solver_picks_hz": [
+     640.0,
+     1870.0,
+     2980.0
+    ],
+    "carrier_note": "registered_* fields = start-0 carrier for diff only (Stage-1); adoption is Stage 2"
+   }
+  }
+ },
+ "runtime_s": 201.0
+}

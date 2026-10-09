@@ -50,22 +50,37 @@ def seed_for(vowel: str, start: int) -> int:
 
 
 def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
-                   tgt: Sequence[float], vowel: str) -> Dict[str, Any]:
+                   tgt: Sequence[float], vowel: str,
+                   x_bounds=None) -> Dict[str, Any]:
     """Multi-start re-derivation for one vowel.
 
     solver: _WaveguideFormantSolver (shared instance -> geometry cache).
     B: (44, 19) B-spline projection matrix from GeometryAdapter.
     a19_registered: registered a19 (start-0 init; kept read-only).
     tgt: authority formants_meas (F1, F2, F3).
+    x_bounds: optional (x_lo, x_hi) clamp on the log-area controls applied
+        at EVERY use of x (init, perturbation, population candidates,
+        selection). Default None = original Mandarin protocol, bit-exact.
+        D-YUE-02 Amendment A1 (yue pilot): x_bounds=(log(C4 floor)+eps,
+        log(AREA_MAX)) restricts the search to the C4-certifiable region;
+        certification bars are unchanged.
 
     Returns dict with `candidates` (one per start) — NOT yet deduplicated
     or certified (certify.py's job).
     """
     tgt = np.asarray(tgt, dtype=np.float64)
     B = np.asarray(B, dtype=np.float64)
+    x_lo = None if x_bounds is None else float(x_bounds[0])
+    x_hi = None if x_bounds is None else float(x_bounds[1])
+
+    def clamp_x(x: np.ndarray) -> np.ndarray:
+        if x_lo is None:
+            return x
+        return np.clip(x, x_lo, x_hi)
 
     def project(x: np.ndarray) -> np.ndarray:
-        return np.clip(B @ np.exp(np.asarray(x, dtype=np.float64)),
+        return np.clip(B @ np.exp(clamp_x(np.asarray(x,
+                                                     dtype=np.float64))),
                        AREA_MIN, AREA_MAX)
 
     def obj(a44: np.ndarray, picks) -> float:
@@ -85,6 +100,7 @@ def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
                            AREA_MIN, AREA_MAX))
         if start > 0:
             x = x + PERTURB_SIGMA * rng.randn(19)
+        x = clamp_x(x)
         sigma = 0.05
         a_best = project(x)
         picks = solver.formants(tuple(float(v) for v in a_best))
@@ -100,14 +116,14 @@ def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
             n_evals += len(areas)
             i = int(np.argmin(objs))
             if objs[i] < f_best - 1e-9:
-                x = cand[i]
+                x = clamp_x(cand[i])
                 f_best = objs[i]
                 a_best = areas[i]
                 sigma = min(sigma * 1.25, 0.3)
             else:
                 sigma = max(sigma * 0.7, 1e-3)
             hist.append(round(f_best, 6))
-        a19 = np.exp(np.asarray(x, dtype=np.float64))
+        a19 = np.exp(clamp_x(np.asarray(x, dtype=np.float64)))
         roundtrip = float(np.abs(B @ a19 - a_best).max())
         d2 = np.diff(a_best, 2)
         candidates.append({
