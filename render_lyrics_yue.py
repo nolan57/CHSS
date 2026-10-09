@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
-"""render_lyrics_yue — T3 round 3: full-chain 44.1 kHz Cantonese lyric render.
+"""render_lyrics_yue — D-YUE-02 Stage-2: full-chain 44.1 kHz Cantonese
+lyric render with the CERTIFIED carrier pair (mirror of the Mandarin
+Amendment-1 unified path).
 
 Chain (B-b-04 geometry core + E0-validated consonant events + f0t aspiration):
   metadata (jyutping + note MIDI + durations)
     -> ScoreIR (Cantonese initial/final tokens, 25% onset split)
     -> build_phn_timeline (score_interpreter, fps=100)
-    -> schedule_19_yue (anchors from the PCF-1 family incl. the DERIVED
-       Cantonese components in pcf1_cantonese_ext.json: OE = 0.5e+0.5o,
-       YU = 0.5i+0.5u; syllabic m/ng -> REST)
+    -> schedule_19_yue (anchors from load_anchors(): certified OE + e from
+       pcf1_yue.json — D-YUE-02 Stage-2 adoption, owner sign-off 2026-10-09;
+       YU from the pcf1_cantonese_ext.json blend; a/e/o/i/u/v/er from the
+       B-b-04 archetype blends; syllabic m/ng -> REST)
     -> GeometryAdapter 19->44 (D7 chain)
-    -> per-frame TractWaveguide @ lattice rate 88.2 kHz with:
+    -> per-frame TractWaveguide @ lattice rate 86491 Hz with:
          * phase-continuous F0(t) glottal source + aspiration noise
            (lf_flow_f0t aspiration param — the closed "F0(t) glide noise
            parameter" open item; default 0 verified bit-identical in
@@ -18,8 +21,9 @@ Chain (B-b-04 geometry core + E0-validated consonant events + f0t aspiration):
            (EVENT_GAIN=3e-4, gain_scale=1.4; nodes 19/30/33/41; band-noise
            300-7500 Hz seeded per frame) for stops/affricates/fricatives,
            with the glottal source muted through voiceless spans
-    -> per-frame decimation 88.2k -> 44.1k (exact x2)
-    -> peak-normalized 44.1 kHz WAV   (supersedes the 16 kHz round-2 render)
+    -> scipy.signal.resample to 44.1 kHz
+    -> peak-normalized 44.1 kHz WAV   (supersedes the T3-r3 pre-adoption
+       render t3_render_yue_44k.wav, kept as history)
 
 Comparison vs the ORIGINAL 44.1 kHz reference (no resampling):
   C1 f0        render frame f0 vs score target (cents stats)
@@ -30,7 +34,9 @@ Comparison vs the ORIGINAL 44.1 kHz reference (no resampling):
 Registered simplifications: per-syllable onset always present; diphthong
 finals -> first-element nucleus; nasal codas no velum branch; checked-coda
 closure constriction NOT applied (events only); consonant min-dur not
-enforced. Output: audio_demos/t3_render_yue_44k.wav + render_lyrics_yue_out.json
+enforced; uncertified yue vowels keep archetype/ext carriers (D-YUE-02
+coverage limitation). Output: audio_demos/t3_render_yue_44k_s2.wav +
+render_lyrics_yue_out.json
 Run:    python -X utf8 render_lyrics_yue.py
 """
 from __future__ import annotations
@@ -51,9 +57,11 @@ from tract.source_interface import lf_flow_f0t
 
 OUT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "render_lyrics_yue_out.json")
-WAV_OUT = os.path.join("audio_demos", "t3_render_yue_44k.wav")
+WAV_OUT = os.path.join("audio_demos", "t3_render_yue_44k_s2.wav")
 EXT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "pcf1_cantonese_ext.json")
+PCF1_YUE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "pcf1_yue.json")   # D-YUE-02 Stage-2 certified carrier
 REF_DIR = r"D:\docs\output\prompt"
 STEM = "1988-2-04_000"
 
@@ -126,12 +134,29 @@ def final_nucleus_yue(tok: str):
 
 
 def load_anchors():
-    """A_19 anchors: PCF-1 parents + DERIVED OE/YU from the extension file."""
+    """A_19 anchors (D-YUE-02 Stage-2): certified OE/e from pcf1_yue.json
+    (owner sign-off 2026-10-09 — unified render consumes certified
+    carriers, mirror of Mandarin Amendment 1); other nuclei keep their
+    prior carriers (registered limitation): a/e/o/i/u/v/er from the
+    B-b-04 archetype blends, YU from the ext blend.
+
+    NOTE: the certified 'e' overrides the archetype-blend 'e' (the pilot
+    pair must realize the PolyU oe-e separation); uncertified vowels
+    stay on their previous carriers.
+    """
     anc = {nuc: b4.anchor19(nuc)
            for nuc in ("a", "e", "o", "i", "u", "v", "er", "REST")}
     ext = json.load(io.open(EXT_JSON, encoding="utf-8"))
     for key, name in (("OE", "oe"), ("YU", "yu")):
         a19 = np.asarray(ext["components"][name]["a19_cm2"], dtype=np.float64)
+        anc[key] = a19
+    # D-YUE-02 Stage-2 adoption: certified pair overrides (fail-closed —
+    # the carrier package must exist; adoption is DR-authorized)
+    pkg = json.load(io.open(PCF1_YUE, encoding="utf-8"))
+    for key, name in (("OE", "oe"), ("e", "e")):
+        a19 = np.asarray(pkg["components"][name]["a19_cm2"],
+                         dtype=np.float64)
+        assert np.isfinite(a19).all() and a19.shape == (19,)
         anc[key] = a19
     return anc
 
@@ -415,11 +440,28 @@ def main() -> int:
           "segments": c4_rows}
 
     out = {
-        "decision": "T3-round3",
-        "role": "full-chain 44.1 kHz Cantonese lyric render + comparison vs reference",
-        "chain": "ScoreIR -> build_phn_timeline -> schedule_19_yue (OE/YU from "
-                 "pcf1_cantonese_ext) -> up44 -> 88.2k lattice waveguide "
-                 "(f0t + aspiration + E0 events) -> x2 decimation -> 44.1k WAV",
+        "decision": "D-YUE-02-Stage2",
+        "role": "full-chain 44.1 kHz Cantonese lyric render + comparison "
+                "vs reference (certified-carrier unified path)",
+        "chain": "ScoreIR -> build_phn_timeline -> schedule_19_yue "
+                 "(OE + e from pcf1_yue certified carriers; YU from "
+                 "pcf1_cantonese_ext; other nuclei archetype blends) -> "
+                 "up44 -> 86.5k lattice waveguide "
+                 "(f0t + aspiration + E0 events) -> resample -> 44.1k WAV",
+        "certified_carriers": {
+            "package": "pcf1_yue.json",
+            "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_"
+                  "DR_2026-10-09.md §10",
+            "pair": ["OE", "e"],
+        },
+        "supersedes_s1": {
+            "wav": "audio_demos/t3_render_yue_44k.wav",
+            "carrier": "OE from pcf1_cantonese_ext blend, e from "
+                       "B-b-04 archetype blend (pre-adoption)",
+            "note": "T3-round3 render kept as history; Stage-2 swaps the "
+                    "OE/e anchors to the D-YUE-02 certified carriers "
+                    "(renderer algorithm otherwise unchanged)",
+        },
         "render": {"wav": WAV_OUT, "sr": SR_OUT,
                    "T_frames": T, "duration_s": round(T / si.FPS, 3),
                    "a19_finite": bool(np.isfinite(a19).all()),

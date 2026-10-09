@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""verify_yue_certified_realization_set: Stage-1 gate for the yue
-closed-loop pilot artifact (D-YUE-02).
+"""verify_yue_certified_realization_set: gate for the yue closed-loop
+certification pilot artifact (D-YUE-02).
 
-DR (PRE-REGISTERED, §5):
+DR (PRE-REGISTERED §5 + Stage-2 sign-off §10):
 docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md
 
 Fail-closed gates:
@@ -16,18 +16,22 @@ Fail-closed gates:
   G4  pair improvement: registered baseline ratio recorded live (not
       None, first-run: no expected-value pin) AND selected pair ratio
       >= 0.90
-  G5  Stage-1 read-only invariants: live sha256_16 of
-      yue_identity_registry.json == e787dd9ef39bb074,
-      pcf1_cantonese_ext.json == 50c24fd6d5546851,
-      pcf1_canonical_phonemes.json (Mandarin PCF-1) == 28542a8b3fdf6eac
-      (all three unchanged since DR time — production untouched)
+  G5  Stage-2 ADOPTION SEMANTICS (DR §10, mirror of the Mandarin
+      post-adoption gate): live pcf1_yue.json per-component a19_cm2 ==
+      the certified set's selected members (fail-closed value
+      comparison) AND the certified-set sha recorded in the carrier
+      package matches the live artifact AND the three frozen read-only
+      baselines (yue registry e787dd9ef39bb074 / pcf1_cantonese_ext
+      50c24fd6d5546851 / Mandarin PCF-1 28542a8b3fdf6eac) are unchanged
+      since DR time — adoption wrote only pcf1_yue.json
   G6  provenance complete (instrument, DR ref, registered carriers + live
       baseline picks + registered d_id, authority)
   G7  determinism: full rebuild bit-identical modulo the declared
       determinism_strip_fields (built_at_utc, runtime_s)
 
-Stage-1 scope: offline pilot certification only; nothing wired into
-production; adoption is Stage 2 (separate DR).
+Post-Stage-2 scope: certification + adoption locked together; the
+production carrier (pcf1_yue.json) must equal the certified selected
+members (DR-sanctioned adoption, owner authorization 2026-10-09).
 
 Run:  python -X utf8 verify_yue_certified_realization_set.py
 Out:  verify_yue_certified_realization_set_out.json
@@ -56,6 +60,7 @@ EXT_JSON = os.path.join(BASE, "pcf1_cantonese_ext.json")
 EXT_SHA16_FREEZE = "50c24fd6d5546851"
 PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
 PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
+PCF1_YUE = os.path.join(BASE, "pcf1_yue.json")   # Stage-2 adopted carrier
 
 VOWELS = ("oe", "e")
 SEL_PAIR_RATIO_MIN = 0.90
@@ -175,7 +180,8 @@ def main() -> int:
           "authority_hz": bl.get("authority_hz"),
           "min": SEL_PAIR_RATIO_MIN})
 
-    # ---- G5 Stage-1 read-only invariants (three frozen shas) --------------
+    # ---- G5 Stage-2 adoption semantics (DR §10) + read-only invariants ------
+    # (a) three frozen baselines unchanged (adoption wrote only pcf1_yue.json)
     live = {"yue_identity_registry": _sha16_file(YUE_REG),
             "pcf1_cantonese_ext": _sha16_file(EXT_JSON),
             "pcf1_mandarin": _sha16_file(PCF1)}
@@ -183,9 +189,42 @@ def main() -> int:
               "pcf1_cantonese_ext": EXT_SHA16_FREEZE,
               "pcf1_mandarin": PCF1_SHA16_FREEZE}
     art_ro = art.get("read_only_baselines_sha16", {})
-    g5_ok = all(live[k] == freeze[k] == art_ro.get(k) for k in freeze)
-    gate("G5_read_only_invariants", g5_ok,
-         {"live": live, "freeze_at_dr": freeze, "artifact_at_build": art_ro})
+    g5_ro = all(live[k] == freeze[k] == art_ro.get(k) for k in freeze)
+    # (b) carrier package == certified selected members (value comparison)
+    g5_rows, g5_carrier = {}, False
+    try:
+        pkg = json.load(open(PCF1_YUE, encoding="utf-8"))
+    except (OSError, ValueError):
+        pkg = None
+    if pkg is not None:
+        g5_carrier = (
+            pkg.get("schema") == "pcf1-yue/1.0"
+            and pkg.get("dr") == DR
+            and pkg.get("certified_set", {}).get("sha16") == _sha16_file(
+                ARTIFACT))
+        for v in VOWELS:
+            sel_id = (vowels.get(v, {}).get("selected_member", {})
+                      .get("candidate_id"))
+            sel_cand = next(
+                (c for c in vowels.get(v, {}).get("candidates", [])
+                 if c.get("candidate_id") == sel_id), None)
+            comp = pkg.get("components", {}).get(v, {})
+            live_a19 = [float(x) for x in comp.get("a19_cm2", [])]
+            sel_a19 = ([float(x) for x in sel_cand.get("a19", [])]
+                       if sel_cand else None)
+            ok = (sel_a19 is not None
+                  and len(live_a19) == len(sel_a19) == 19
+                  and live_a19 == sel_a19)
+            g5_rows[v] = {"selected": sel_id, "candidate_id":
+                          comp.get("candidate_id"), "match": bool(ok)}
+            g5_carrier &= ok
+    g5_ok = bool(g5_ro and g5_carrier)
+    gate("G5_adoption_and_read_only_invariants", g5_ok,
+         {"carrier_package": str(PCF1_YUE),
+          "carrier_equals_selected_members": g5_carrier,
+          "per_vowel": g5_rows,
+          "read_only": {"live": live, "freeze_at_dr": freeze,
+                        "artifact_at_build": art_ro, "ok": g5_ro}})
 
     # ---- G6 provenance --------------------------------------------------------
     prov_ok, prov_detail = True, {}
@@ -256,18 +295,24 @@ def main() -> int:
 
 def _finalize(t0, checks, verdict):
     report = {
-        "phase": "Yue certified-realization-set pilot gate — Stage-1 "
-                 "(D-YUE-02; offline; production read-only)",
+        "phase": "Yue certified-realization-set gate — Stage-2 adoption "
+                 "semantics (G5: pcf1_yue live a19 == selected members "
+                 "+ three frozen read-only shas)",
         "dr": DR,
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "artifact": ARTIFACT,
+        "carrier_package": PCF1_YUE,
         "checks": checks,
         "n_checks": len(checks),
         "n_pass": sum(1 for c in checks.values() if c["ok"]),
         "verdict": verdict,
-        "scope_note": "Stage-1 offline pilot (oe, e): certification only; "
-                      "no production wiring, no registry adoption, render "
-                      "behavior unchanged; adoption is Stage 2 (separate DR)",
+        "scope_note": "post-adoption (DR §10, owner authorization "
+                      "2026-10-09): the production yue carrier "
+                      "(pcf1_yue.json) must equal the certified set's "
+                      "selected members for the pilot pair (oe, e); "
+                      "registry/ext/Mandarin-PCF-1 stay read-only; "
+                      "uncertified yue vowels keep their prior carriers "
+                      "(registered limitation)",
         "runtime_s": round(time.time() - t0, 1),
     }
     with open(OUT, "w", encoding="utf-8") as f:

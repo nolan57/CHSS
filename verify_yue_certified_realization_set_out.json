@@ -1,8 +1,9 @@
 {
- "phase": "Yue certified-realization-set pilot gate — Stage-1 (D-YUE-02; offline; production read-only)",
+ "phase": "Yue certified-realization-set gate — Stage-2 adoption semantics (G5: pcf1_yue live a19 == selected members + three frozen read-only shas)",
  "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
- "date": "2026-10-09T15:21:59Z",
+ "date": "2026-10-09T16:14:17Z",
  "artifact": "D:\\Docs\\SS\\DSS_project\\yue_certified_realization_set_pilot.json",
+ "carrier_package": "D:\\Docs\\SS\\DSS_project\\pcf1_yue.json",
  "checks": {
   "G1_artifact_loadable": {
    "ok": true,
@@ -113,24 +114,41 @@
     "min": 0.9
    }
   },
-  "G5_read_only_invariants": {
+  "G5_adoption_and_read_only_invariants": {
    "ok": true,
    "computed": true,
    "detail": {
-    "live": {
-     "yue_identity_registry": "e787dd9ef39bb074",
-     "pcf1_cantonese_ext": "50c24fd6d5546851",
-     "pcf1_mandarin": "28542a8b3fdf6eac"
+    "carrier_package": "D:\\Docs\\SS\\DSS_project\\pcf1_yue.json",
+    "carrier_equals_selected_members": true,
+    "per_vowel": {
+     "oe": {
+      "selected": "yue.oe_cand_00",
+      "candidate_id": "yue.oe_cand_00",
+      "match": true
+     },
+     "e": {
+      "selected": "yue.e_cand_01",
+      "candidate_id": "yue.e_cand_01",
+      "match": true
+     }
     },
-    "freeze_at_dr": {
-     "yue_identity_registry": "e787dd9ef39bb074",
-     "pcf1_cantonese_ext": "50c24fd6d5546851",
-     "pcf1_mandarin": "28542a8b3fdf6eac"
-    },
-    "artifact_at_build": {
-     "yue_identity_registry": "e787dd9ef39bb074",
-     "pcf1_cantonese_ext": "50c24fd6d5546851",
-     "pcf1_mandarin": "28542a8b3fdf6eac"
+    "read_only": {
+     "live": {
+      "yue_identity_registry": "e787dd9ef39bb074",
+      "pcf1_cantonese_ext": "50c24fd6d5546851",
+      "pcf1_mandarin": "28542a8b3fdf6eac"
+     },
+     "freeze_at_dr": {
+      "yue_identity_registry": "e787dd9ef39bb074",
+      "pcf1_cantonese_ext": "50c24fd6d5546851",
+      "pcf1_mandarin": "28542a8b3fdf6eac"
+     },
+     "artifact_at_build": {
+      "yue_identity_registry": "e787dd9ef39bb074",
+      "pcf1_cantonese_ext": "50c24fd6d5546851",
+      "pcf1_mandarin": "28542a8b3fdf6eac"
+     },
+     "ok": true
     }
    }
   },
@@ -162,6 +180,6 @@
  "n_checks": 8,
  "n_pass": 8,
  "verdict": "PASS",
- "scope_note": "Stage-1 offline pilot (oe, e): certification only; no production wiring, no registry adoption, render behavior unchanged; adoption is Stage 2 (separate DR)",
- "runtime_s": 202.6
+ "scope_note": "post-adoption (DR §10, owner authorization 2026-10-09): the production yue carrier (pcf1_yue.json) must equal the certified set's selected members for the pilot pair (oe, e); registry/ext/Mandarin-PCF-1 stay read-only; uncertified yue vowels keep their prior carriers (registered limitation)",
+ "runtime_s": 208.4
 }

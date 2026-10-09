@@ -1,17 +1,30 @@
 {
- "decision": "T3-round3",
- "role": "full-chain 44.1 kHz Cantonese lyric render + comparison vs reference",
- "chain": "ScoreIR -> build_phn_timeline -> schedule_19_yue (OE/YU from pcf1_cantonese_ext) -> up44 -> 88.2k lattice waveguide (f0t + aspiration + E0 events) -> x2 decimation -> 44.1k WAV",
+ "decision": "D-YUE-02-Stage2",
+ "role": "full-chain 44.1 kHz Cantonese lyric render + comparison vs reference (certified-carrier unified path)",
+ "chain": "ScoreIR -> build_phn_timeline -> schedule_19_yue (OE + e from pcf1_yue certified carriers; YU from pcf1_cantonese_ext; other nuclei archetype blends) -> up44 -> 86.5k lattice waveguide (f0t + aspiration + E0 events) -> resample -> 44.1k WAV",
+ "certified_carriers": {
+  "package": "pcf1_yue.json",
+  "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md §10",
+  "pair": [
+   "OE",
+   "e"
+  ]
+ },
+ "supersedes_s1": {
+  "wav": "audio_demos/t3_render_yue_44k.wav",
+  "carrier": "OE from pcf1_cantonese_ext blend, e from B-b-04 archetype blend (pre-adoption)",
+  "note": "T3-round3 render kept as history; Stage-2 swaps the OE/e anchors to the D-YUE-02 certified carriers (renderer algorithm otherwise unchanged)"
+ },
  "render": {
-  "wav": "audio_demos\\t3_render_yue_44k.wav",
+  "wav": "audio_demos\\t3_render_yue_44k_s2.wav",
   "sr": 44100,
   "T_frames": 1125,
   "duration_s": 11.25,
   "a19_finite": true,
-  "a19_min_m2": 1.02561e-05,
-  "a19_max_m2": 0.0008080529038147091,
+  "a19_min_m2": 1.0256108219612054e-05,
+  "a19_max_m2": 0.001926703593995302,
   "render_finite": true,
-  "render_rms": 0.1066,
+  "render_rms": 0.1044,
   "aspiration": 0.05,
   "event_gain": 0.0003,
   "gain_scale": 1.4,
@@ -46,14 +59,14 @@
  "c1_f0": {
   "n_frames_estimated": 1088,
   "n_voiced_target": 1088,
-  "median_cents_error": 5.1,
+  "median_cents_error": 4.5,
   "median_abs_cents_error": 14.2,
-  "p90_abs_cents_error": 1071.8
+  "p90_abs_cents_error": 1115.3
  },
  "c2_formants": {
   "n_phones": 40,
   "n_measured": 31,
-  "median_abs_delta_f1": 99.9,
+  "median_abs_delta_f1": 94.7,
   "median_abs_delta_f2": 388.5,
   "vowel_only": {
    "n": 13,
@@ -372,10 +385,10 @@
     "measured": true,
     "ref_f1": 514.5,
     "ref_f2": 2256.9,
-    "out_f1": 288.2,
-    "out_f2": 1651.9,
-    "delta_f1": -226.3,
-    "delta_f2": -605.0
+    "out_f1": 517.4,
+    "out_f2": 1598.4,
+    "delta_f1": 2.9,
+    "delta_f2": -658.5
    },
    {
     "phone": "i:",
@@ -548,10 +561,10 @@
     "measured": true,
     "ref_f1": 218.7,
     "ref_f2": 2039.7,
-    "out_f1": 329.1,
-    "out_f2": 1984.2,
-    "delta_f1": 110.4,
-    "delta_f2": -55.5
+    "out_f1": 348.3,
+    "out_f2": 1979.0,
+    "delta_f1": 129.6,
+    "delta_f2": -60.7
    },
    {
     "phone": "ɐu",
@@ -562,17 +575,17 @@
     "measured": true,
     "ref_f1": 421.2,
     "ref_f2": 957.7,
-    "out_f1": 531.8,
-    "out_f2": 1824.7,
-    "delta_f1": 110.6,
-    "delta_f2": 867.0
+    "out_f1": 534.9,
+    "out_f2": 1881.8,
+    "delta_f1": 113.7,
+    "delta_f2": 924.1
    }
   ]
  },
  "c3_mel_lsd": {
   "n_words": 17,
-  "mean_lsd_db": 40.51,
-  "median_lsd_db": 39.49,
+  "mean_lsd_db": 40.09,
+  "median_lsd_db": 38.87,
   "max_lsd_db": 53.24,
   "words": [
    {
@@ -613,7 +626,7 @@
      3.0,
      3.63
     ],
-    "lsd_db": 41.06
+    "lsd_db": 39.21
    },
    {
     "word": "默",
@@ -661,7 +674,7 @@
      5.94,
      6.42
     ],
-    "lsd_db": 39.73
+    "lsd_db": 38.87
    },
    {
     "word": "無",
@@ -709,13 +722,13 @@
      10.47,
      10.8
     ],
-    "lsd_db": 30.42
+    "lsd_db": 25.89
    }
   ]
  },
  "c4_cons_band": {
   "n_segments": 13,
-  "median_abs_delta_db": 10.7,
+  "median_abs_delta_db": 14.0,
   "segments": [
    {
     "token": "c",
@@ -802,8 +815,8 @@
      6.15
     ],
     "ref_band_db": -40.7,
-    "out_band_db": -33.5,
-    "delta_db": 7.3
+    "out_band_db": -60.2,
+    "delta_db": -19.5
    },
    {
     "token": "c",
@@ -857,8 +870,8 @@
      11.12
     ],
     "ref_band_db": -55.9,
-    "out_band_db": -46.1,
-    "delta_db": 9.8
+    "out_band_db": -60.2,
+    "delta_db": -4.3
    }
   ]
  },
@@ -877,5 +890,5 @@
   "consonant closure/checked-coda AREA constriction not applied (events only)",
   "consonant min-dur enforcement not applied (E0 min 45 ms)"
  ],
- "elapsed_s": 5.0
+ "elapsed_s": 7.2
 }
