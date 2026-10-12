@@ -1,0 +1,1070 @@
+{
+  "version": "1.0",
+  "component": "E2B-1",
+  "plan": "docs/design/DSS_E2_Boundary_Terms_Attribution_Plan_2026-10-10.md (section 11 pre-registration)",
+  "authorization": "owner directive 2026-10-13 '按建议顺序执行' (registered order item 4: E2B-1 authorization); grid/metrics/stopping pinned 2026-10-10",
+  "run_info": {
+    "elapsed_s": 128.91,
+    "date": "2026-10-13",
+    "torch_threads": 1,
+    "zero_production_writes": true
+  },
+  "inputs": {
+    "profiles": {
+      "a": {
+        "sha16": "b1b4cfc91b7df42f",
+        "matches_e2b0": true
+      },
+      "i": {
+        "sha16": "328b21f46669e26e",
+        "matches_e2b0": true
+      },
+      "u": {
+        "sha16": "07bd2a504c1c525d",
+        "matches_e2b0": true
+      }
+    },
+    "baseline_reproduction_vs_e2b0": {
+      "a": {
+        "render_sha16": "7dd7f6eca380b7f4",
+        "matches_e2b0_sha16": true,
+        "f1_hz": 610.2
+      },
+      "i": {
+        "render_sha16": "d89f46e55851bca1",
+        "matches_e2b0_sha16": true,
+        "f1_hz": 200.1
+      },
+      "u": {
+        "render_sha16": "777ec92c394067bc",
+        "matches_e2b0_sha16": true,
+        "f1_hz": 200.4
+      }
+    },
+    "baseline_all_match": true,
+    "explicit_damping05_parity": {
+      "vowel": "a",
+      "explicit_array_vs_production_bit_identical": true,
+      "note": "damping arm baseline point is ROUTED THROUGH THE PRODUCTION path (damping=None) so section 11's baseline-reproduces-E2B-0 bit-identically bar is met by construction; the explicit float32 tensor path is recorded here as an instrument note (scalar math.exp vs torch.exp may differ in the last bits)"
+    },
+    "grid": {
+      "damping": [
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "radiation": [
+        -0.99,
+        -0.975,
+        -0.95,
+        -0.9,
+        -0.75
+      ]
+    }
+  },
+  "p0_placeholder_checks": {
+    "rule": "plan section 5.1: an existing interface does not prove wiring - a perturbed damping array / perturbed r_lip must change the output (nonzero envelope bandnorm-LSD vs baseline render)",
+    "a_damping_array": {
+      "value": 2.0,
+      "lsd_vs_baseline_db": 1.9268,
+      "nonzero": true,
+      "pass": true
+    },
+    "b_r_lip": {
+      "value": -0.75,
+      "lsd_vs_baseline_db": 1.1817,
+      "nonzero": true,
+      "pass": true
+    },
+    "restored_r_lip": -0.95,
+    "pass": true
+  },
+  "arms": {
+    "R2_B_damping": {
+      "arm": "R2-B damping (LOSS_ALPHA)",
+      "grid": [
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "baseline_index": 2,
+      "parameter_held_at_baseline": "r_lip = -0.95 (production)",
+      "points": [
+        {
+          "alpha": 0.1,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "89cd7f2270b982eb",
+              "lsd_vs_baseline_db": 0.7724,
+              "f1_hz": 615.1,
+              "signed_df1_hz": 4.9,
+              "abs_df1_hz": 4.9,
+              "lsd_vs_webster_db_informational": 4.0865,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 33.173683166503906,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 9.631802522153311,
+                "frame_rms_last5_mean": 9.181405270376468,
+                "frame_rms_median_steady": 9.231482982105067,
+                "max_over_steady_median": 1.197014169932779,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "4efcada41a62ccba",
+              "lsd_vs_baseline_db": 1.627,
+              "f1_hz": 200.3,
+              "signed_df1_hz": 0.1,
+              "abs_df1_hz": 0.1,
+              "lsd_vs_webster_db_informational": 8.6212,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 124.6951904296875,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 38.85316769608078,
+                "frame_rms_last5_mean": 39.46722581476028,
+                "frame_rms_median_steady": 38.19018449386589,
+                "max_over_steady_median": 1.1729630944899503,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "e59a0da50e6acd3c",
+              "lsd_vs_baseline_db": 0.7286,
+              "f1_hz": 200.7,
+              "signed_df1_hz": 0.3,
+              "abs_df1_hz": 0.3,
+              "lsd_vs_webster_db_informational": 5.5073,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 213.16062927246094,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 77.23186446837437,
+                "frame_rms_last5_mean": 81.57290551183482,
+                "frame_rms_median_steady": 77.42649455338365,
+                "max_over_steady_median": 1.184123200942918,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 1.0426,
+          "max_lsd_vs_baseline_db": 1.627,
+          "mean_abs_df1_hz": 1.8,
+          "mean_signed_df1_hz": 1.8,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": 0.25,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "3adfdbd0cf1f7ae2",
+              "lsd_vs_baseline_db": 0.4689,
+              "f1_hz": 611.4,
+              "signed_df1_hz": 1.2,
+              "abs_df1_hz": 1.2,
+              "lsd_vs_webster_db_informational": 4.1495,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 29.67864990234375,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 8.844441981481193,
+                "frame_rms_last5_mean": 8.423624501667634,
+                "frame_rms_median_steady": 8.453042496563492,
+                "max_over_steady_median": 1.1961077640484885,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "a667c78b1746f62a",
+              "lsd_vs_baseline_db": 1.0112,
+              "f1_hz": 200.2,
+              "signed_df1_hz": 0.1,
+              "abs_df1_hz": 0.1,
+              "lsd_vs_webster_db_informational": 8.1052,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 114.5686264038086,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 34.84156053325522,
+                "frame_rms_last5_mean": 35.33942528115409,
+                "frame_rms_median_steady": 34.48489179423047,
+                "max_over_steady_median": 1.1473518351929972,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "8bd2509de51c3448",
+              "lsd_vs_baseline_db": 0.4338,
+              "f1_hz": 200.6,
+              "signed_df1_hz": 0.2,
+              "abs_df1_hz": 0.2,
+              "lsd_vs_webster_db_informational": 5.5646,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 202.70477294921875,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 73.73405110272103,
+                "frame_rms_last5_mean": 77.75682313483148,
+                "frame_rms_median_steady": 74.01708465818825,
+                "max_over_steady_median": 1.1723430304245115,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.638,
+          "max_lsd_vs_baseline_db": 1.0112,
+          "mean_abs_df1_hz": 0.5,
+          "mean_signed_df1_hz": 0.5,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": 0.5,
+          "is_baseline_point": true,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "7dd7f6eca380b7f4",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 610.2,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 4.2876,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 26.566070556640625,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 7.8779159635745915,
+                "frame_rms_last5_mean": 7.489041682845958,
+                "frame_rms_median_steady": 7.500888922936459,
+                "max_over_steady_median": 1.199113579891814,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "d89f46e55851bca1",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 200.1,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 7.3021,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 100.1402359008789,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 30.015712641420656,
+                "frame_rms_last5_mean": 30.379099943950145,
+                "frame_rms_median_steady": 29.863722603846455,
+                "max_over_steady_median": 1.1190044103891907,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "777ec92c394067bc",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 200.4,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 5.6385,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 186.5928955078125,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 68.5815297307013,
+                "frame_rms_last5_mean": 72.15921645908793,
+                "frame_rms_median_steady": 69.39915044727655,
+                "max_over_steady_median": 1.150588944750023,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.0,
+          "max_lsd_vs_baseline_db": 0.0,
+          "mean_abs_df1_hz": 0.0,
+          "mean_signed_df1_hz": 0.0,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": 1.0,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "f676f67c43482a65",
+              "lsd_vs_baseline_db": 0.7909,
+              "f1_hz": 200.4,
+              "signed_df1_hz": -409.8,
+              "abs_df1_hz": 409.8,
+              "lsd_vs_webster_db_informational": 4.6199,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 22.675933837890625,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 6.648336931010033,
+                "frame_rms_last5_mean": 6.297562171302599,
+                "frame_rms_median_steady": 6.32741694252772,
+                "max_over_steady_median": 1.193656231452688,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "cc68bfdde0f709c5",
+              "lsd_vs_baseline_db": 1.6429,
+              "f1_hz": 200.0,
+              "signed_df1_hz": -0.1,
+              "abs_df1_hz": 0.1,
+              "lsd_vs_webster_db_informational": 6.2193,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 78.50513458251953,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 23.98712139098479,
+                "frame_rms_last5_mean": 24.224770635248834,
+                "frame_rms_median_steady": 23.900236511567282,
+                "max_over_steady_median": 1.0962688757210288,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "a71aec18ce49029b",
+              "lsd_vs_baseline_db": 0.7481,
+              "f1_hz": 200.2,
+              "signed_df1_hz": -0.2,
+              "abs_df1_hz": 0.2,
+              "lsd_vs_webster_db_informational": 5.7747,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 158.68002319335938,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 59.99362766815726,
+                "frame_rms_last5_mean": 62.927679546530975,
+                "frame_rms_median_steady": 61.069285533442184,
+                "max_over_steady_median": 1.145125318422836,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 1.0606,
+          "max_lsd_vs_baseline_db": 1.6429,
+          "mean_abs_df1_hz": 136.7,
+          "mean_signed_df1_hz": -136.7,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": 2.0,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "8c49d6236b1760d4",
+              "lsd_vs_baseline_db": 1.9268,
+              "f1_hz": 200.2,
+              "signed_df1_hz": -410.1,
+              "abs_df1_hz": 410.1,
+              "lsd_vs_webster_db_informational": 5.2733,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 19.244186401367188,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 5.304793080310977,
+                "frame_rms_last5_mean": 5.018998704468546,
+                "frame_rms_median_steady": 5.102867751911028,
+                "max_over_steady_median": 1.1607687526262243,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "4ebbd6d266fbccca",
+              "lsd_vs_baseline_db": 2.5582,
+              "f1_hz": 199.9,
+              "signed_df1_hz": -0.3,
+              "abs_df1_hz": 0.3,
+              "lsd_vs_webster_db_informational": 6.211,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 52.390380859375,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 17.284729677327128,
+                "frame_rms_last5_mean": 17.432257749952765,
+                "frame_rms_median_steady": 17.203821653174625,
+                "max_over_steady_median": 1.106680633733521,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "364f58db70db7d99",
+              "lsd_vs_baseline_db": 1.9708,
+              "f1_hz": 200.0,
+              "signed_df1_hz": -0.4,
+              "abs_df1_hz": 0.4,
+              "lsd_vs_webster_db_informational": 6.1387,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 116.29721069335938,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 46.822982810993295,
+                "frame_rms_last5_mean": 48.98948374148288,
+                "frame_rms_median_steady": 47.94344058454902,
+                "max_over_steady_median": 1.1413808792056086,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 2.1519,
+          "max_lsd_vs_baseline_db": 2.5582,
+          "mean_abs_df1_hz": 136.9,
+          "mean_signed_df1_hz": -136.9,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        }
+      ],
+      "curves": {
+        "mean_lsd_vs_baseline_db": [
+          1.0426,
+          0.638,
+          0.0,
+          1.0606,
+          2.1519
+        ],
+        "mean_signed_df1_hz": [
+          1.8,
+          0.5,
+          0.0,
+          -136.7,
+          -136.9
+        ],
+        "mean_abs_df1_hz": [
+          1.8,
+          0.5,
+          0.0,
+          136.7,
+          136.9
+        ]
+      },
+      "monotonicity": {
+        "interpretation_note": "signed dF1 checked for sign-consistent neighboring deltas over the FULL grid; LSD-magnitude (0 at baseline) checked per wing OUTWARD from the baseline point - a V-shape with its minimum at baseline is the expected signature of a genuine response (recorded, not silent)",
+        "signed_df1_full_grid_sign_consistent": true,
+        "signed_df1_deltas": [
+          -1.3,
+          -0.5,
+          -136.7,
+          -0.2
+        ],
+        "lsd_wing_low_monotone": true,
+        "lsd_wing_high_monotone": true
+      },
+      "points_ok": "5/5",
+      "baseline_point_flagged": true,
+      "flat": false,
+      "arm_interpretable": true
+    },
+    "R2_A_radiation": {
+      "arm": "R2-A radiation (r_lip)",
+      "grid": [
+        -0.99,
+        -0.975,
+        -0.95,
+        -0.9,
+        -0.75
+      ],
+      "baseline_index": 2,
+      "parameter_held_at_baseline": "damping = production path (damping=None)",
+      "points": [
+        {
+          "alpha": -0.99,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "de863504686b97bc",
+              "lsd_vs_baseline_db": 0.257,
+              "f1_hz": 610.7,
+              "signed_df1_hz": 0.5,
+              "abs_df1_hz": 0.5,
+              "lsd_vs_webster_db_informational": 4.2347,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 5.465808868408203,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 1.6396790344687253,
+                "frame_rms_last5_mean": 1.5604794120750216,
+                "frame_rms_median_steady": 1.5662762628773936,
+                "max_over_steady_median": 1.1944591994232987,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "2633359f1242bbcf",
+              "lsd_vs_baseline_db": 0.3249,
+              "f1_hz": 200.2,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 7.4805,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 20.683631896972656,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 6.165545942657081,
+                "frame_rms_last5_mean": 6.212243037543134,
+                "frame_rms_median_steady": 6.095497592967382,
+                "max_over_steady_median": 1.12383834331494,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "e7f4a5f4fe9d3a88",
+              "lsd_vs_baseline_db": 0.6008,
+              "f1_hz": 200.7,
+              "signed_df1_hz": 0.3,
+              "abs_df1_hz": 0.3,
+              "lsd_vs_webster_db_informational": 6.033,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 40.95417022705078,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 15.077890412718313,
+                "frame_rms_last5_mean": 15.90628209595532,
+                "frame_rms_median_steady": 15.01783116092189,
+                "max_over_steady_median": 1.1956240867352592,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.3942,
+          "max_lsd_vs_baseline_db": 0.6008,
+          "mean_abs_df1_hz": 0.3,
+          "mean_signed_df1_hz": 0.3,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": -0.975,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "b9c4fb2e93ad3f72",
+              "lsd_vs_baseline_db": 0.1599,
+              "f1_hz": 610.5,
+              "signed_df1_hz": 0.3,
+              "abs_df1_hz": 0.3,
+              "lsd_vs_webster_db_informational": 4.2524,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 13.520295143127441,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 4.035101622133858,
+                "frame_rms_last5_mean": 3.8386506388659556,
+                "frame_rms_median_steady": 3.8495750565189555,
+                "max_over_steady_median": 1.1963132604746982,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "069a444be6caacd6",
+              "lsd_vs_baseline_db": 0.2024,
+              "f1_hz": 200.1,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 7.4139,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 51.083534240722656,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 15.252937670362064,
+                "frame_rms_last5_mean": 15.39692190807738,
+                "frame_rms_median_steady": 15.119915268534964,
+                "max_over_steady_median": 1.1219221666701664,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "c1effdcd2e35a757",
+              "lsd_vs_baseline_db": 0.3488,
+              "f1_hz": 200.6,
+              "signed_df1_hz": 0.2,
+              "abs_df1_hz": 0.2,
+              "lsd_vs_webster_db_informational": 5.8741,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 98.79813385009766,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 36.27647497237026,
+                "frame_rms_last5_mean": 38.235945324531215,
+                "frame_rms_median_steady": 36.313395389682775,
+                "max_over_steady_median": 1.1775929682235384,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.237,
+          "max_lsd_vs_baseline_db": 0.3488,
+          "mean_abs_df1_hz": 0.2,
+          "mean_signed_df1_hz": 0.2,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": -0.95,
+          "is_baseline_point": true,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "7dd7f6eca380b7f4",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 610.2,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 4.2876,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 26.566070556640625,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 7.8779159635745915,
+                "frame_rms_last5_mean": 7.489041682845958,
+                "frame_rms_median_steady": 7.500888922936459,
+                "max_over_steady_median": 1.199113579891814,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "d89f46e55851bca1",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 200.1,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 7.3021,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 100.1402359008789,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 30.015712641420656,
+                "frame_rms_last5_mean": 30.379099943950145,
+                "frame_rms_median_steady": 29.863722603846455,
+                "max_over_steady_median": 1.1190044103891907,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "777ec92c394067bc",
+              "lsd_vs_baseline_db": 0.0,
+              "f1_hz": 200.4,
+              "signed_df1_hz": 0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 5.6385,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 186.5928955078125,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 68.5815297307013,
+                "frame_rms_last5_mean": 72.15921645908793,
+                "frame_rms_median_steady": 69.39915044727655,
+                "max_over_steady_median": 1.150588944750023,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.0,
+          "max_lsd_vs_baseline_db": 0.0,
+          "mean_abs_df1_hz": 0.0,
+          "mean_signed_df1_hz": 0.0,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": -0.9,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "43a620dbd5f55f66",
+              "lsd_vs_baseline_db": 0.3116,
+              "f1_hz": 561.9,
+              "signed_df1_hz": -48.4,
+              "abs_df1_hz": 48.4,
+              "lsd_vs_webster_db_informational": 4.3753,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 51.28186798095703,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 15.12021839473116,
+                "frame_rms_last5_mean": 14.351706288416093,
+                "frame_rms_median_steady": 14.346900103074919,
+                "max_over_steady_median": 1.2035922738214624,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "61601659b6099bab",
+              "lsd_vs_baseline_db": 0.3981,
+              "f1_hz": 200.1,
+              "signed_df1_hz": -0.0,
+              "abs_df1_hz": 0.0,
+              "lsd_vs_webster_db_informational": 7.0797,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 192.65353393554688,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 58.355820895768225,
+                "frame_rms_last5_mean": 59.296564039900545,
+                "frame_rms_median_steady": 58.361629950644165,
+                "max_over_steady_median": 1.1140158369446769,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "dd758a961a4c13b4",
+              "lsd_vs_baseline_db": 0.5805,
+              "f1_hz": 200.2,
+              "signed_df1_hz": -0.2,
+              "abs_df1_hz": 0.2,
+              "lsd_vs_webster_db_informational": 5.2502,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 335.299072265625,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 125.17725259857272,
+                "frame_rms_last5_mean": 131.298200845046,
+                "frame_rms_median_steady": 127.49373735697105,
+                "max_over_steady_median": 1.1417976361321525,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 0.43,
+          "max_lsd_vs_baseline_db": 0.5805,
+          "mean_abs_df1_hz": 16.2,
+          "mean_signed_df1_hz": -16.2,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        },
+        {
+          "alpha": -0.75,
+          "is_baseline_point": false,
+          "repeatable": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "per_vowel": {
+            "a": {
+              "render_sha16": "06cdcc2bacb6a372",
+              "lsd_vs_baseline_db": 1.1817,
+              "f1_hz": 200.1,
+              "signed_df1_hz": -410.1,
+              "abs_df1_hz": 410.1,
+              "lsd_vs_webster_db_informational": 4.7274,
+              "webster_sha16": "55b4f11ac1ca3967",
+              "bounded": {
+                "finite": true,
+                "max_abs": 121.95113372802734,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 34.84024638073815,
+                "frame_rms_last5_mean": 32.91714706561878,
+                "frame_rms_median_steady": 33.24830408263283,
+                "max_over_steady_median": 1.1922029438179063,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "i": {
+              "render_sha16": "a3d2c40fffb46335",
+              "lsd_vs_baseline_db": 1.5286,
+              "f1_hz": 200.0,
+              "signed_df1_hz": -0.1,
+              "abs_df1_hz": 0.1,
+              "lsd_vs_webster_db_informational": 6.4949,
+              "webster_sha16": "080fd38b3471a6f3",
+              "bounded": {
+                "finite": true,
+                "max_abs": 433.1278076171875,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 137.27736661648123,
+                "frame_rms_last5_mean": 140.29893455455917,
+                "frame_rms_median_steady": 138.076935030874,
+                "max_over_steady_median": 1.1057970739569167,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            },
+            "u": {
+              "render_sha16": "ea8405facef76c7e",
+              "lsd_vs_baseline_db": 2.0613,
+              "f1_hz": 199.8,
+              "signed_df1_hz": -0.6,
+              "abs_df1_hz": 0.6,
+              "lsd_vs_webster_db_informational": 4.6841,
+              "webster_sha16": "2f7cca7deebc09c7",
+              "bounded": {
+                "finite": true,
+                "max_abs": 639.616455078125,
+                "n_frames": 26,
+                "frame_rms_first5_mean": 263.5159780314419,
+                "frame_rms_last5_mean": 275.61530475613614,
+                "frame_rms_median_steady": 267.13001074772035,
+                "max_over_steady_median": 1.1462910096076266,
+                "explosive": false,
+                "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)"
+              },
+              "envelope_floor_fraction": 0.0
+            }
+          },
+          "webster_reference_const": {
+            "a": true,
+            "i": true,
+            "u": true
+          },
+          "mean_lsd_vs_baseline_db": 1.5906,
+          "max_lsd_vs_baseline_db": 2.0613,
+          "mean_abs_df1_hz": 136.9,
+          "mean_signed_df1_hz": -136.9,
+          "bounded_pass": true,
+          "repeatable_pass": true,
+          "point_ok": true
+        }
+      ],
+      "curves": {
+        "mean_lsd_vs_baseline_db": [
+          0.3942,
+          0.237,
+          0.0,
+          0.43,
+          1.5906
+        ],
+        "mean_signed_df1_hz": [
+          0.3,
+          0.2,
+          0.0,
+          -16.2,
+          -136.9
+        ],
+        "mean_abs_df1_hz": [
+          0.3,
+          0.2,
+          0.0,
+          16.2,
+          136.9
+        ]
+      },
+      "monotonicity": {
+        "interpretation_note": "signed dF1 checked for sign-consistent neighboring deltas over the FULL grid; LSD-magnitude (0 at baseline) checked per wing OUTWARD from the baseline point - a V-shape with its minimum at baseline is the expected signature of a genuine response (recorded, not silent)",
+        "signed_df1_full_grid_sign_consistent": true,
+        "signed_df1_deltas": [
+          -0.1,
+          -0.2,
+          -16.2,
+          -120.7
+        ],
+        "lsd_wing_low_monotone": true,
+        "lsd_wing_high_monotone": true
+      },
+      "points_ok": "5/5",
+      "baseline_point_flagged": true,
+      "flat": false,
+      "arm_interpretable": true
+    }
+  },
+  "boundedness_operationalization": {
+    "rule": "finite AND max frame RMS <= 3.0 x median of steady frames (frames[5:]); operationalization recorded, bar not pre-pinned by plan section 11)",
+    "note": "recorded here because plan section 11 pins the metric family, not the numeric bar"
+  },
+  "stopping": {
+    "stop_condition": "STOP-PASS",
+    "why": "P0 PASS + both arms smooth/bounded/repeatable over >=4/5 points with monotone responses",
+    "any_nonrepeatable": false,
+    "any_nonfinite_or_explosive": false,
+    "flat_both_arms": false,
+    "registered_logic": "plan section 11 stopping conditions (verbatim families)"
+  },
+  "verdict": {
+    "pass": true,
+    "phase": "E2-1 (E2B- namespace execution)",
+    "next": "E2-1 PASS -> E2-2 pre-registration next (E2-2/E2-3 still unpinned and unauthorized until their own section 9 pre-registration)",
+    "non_conflation": "never consonant-modeling PASS; never authorizes differentiable acoustics in L3 production training (plan section 11)"
+  }
+}
