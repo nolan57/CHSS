@@ -1,0 +1,172 @@
+{
+  "version": "1.0",
+  "component": "E2B-0",
+  "plan": "docs/design/DSS_E2_Boundary_Terms_Attribution_Plan_2026-10-10.md (section 10 pre-registration)",
+  "run_info": {
+    "elapsed_s": 31.38,
+    "torch_threads": 1,
+    "date": "2026-10-10"
+  },
+  "baseline_terms": {
+    "r_lip": -0.95,
+    "module_r_lip": -0.95,
+    "loss_alpha": 0.5,
+    "radiated_gain": 0.050000000000000044,
+    "note": "flat lip radiation (frequency-independent); fixed wall damping"
+  },
+  "inputs": {
+    "profiles": {
+      "a": {
+        "sha16": "b1b4cfc91b7df42f",
+        "n_seg": 44,
+        "min_m2": 7.500000000000001e-05,
+        "max_m2": 0.0006931162790697675,
+        "source": "verify_b_b02.canonical_areas (code constants)"
+      },
+      "i": {
+        "sha16": "328b21f46669e26e",
+        "n_seg": 44,
+        "min_m2": 2.5e-05,
+        "max_m2": 0.0005,
+        "source": "verify_b_b02.canonical_areas (code constants)"
+      },
+      "u": {
+        "sha16": "07bd2a504c1c525d",
+        "n_seg": 44,
+        "min_m2": 3e-05,
+        "max_m2": 0.0007425249169435216,
+        "source": "verify_b_b02.canonical_areas (code constants)"
+      }
+    },
+    "excitation": {
+      "f0_hz": 200.0,
+      "frames": 26,
+      "frame_s": 0.01,
+      "speech": {
+        "tension": 0.5,
+        "airflow": 0.4,
+        "omega": 0.5,
+        "larynx_r": 0.5,
+        "attack": 0.3
+      },
+      "seeds": "torch.manual_seed(0); LF noise generator seed 123 (source_interface)"
+    }
+  },
+  "reference": {
+    "primary": "Webster-LIP transfer chain (tract/webster_pinn.webster_lip_transfer) via verify_b_b02 Q3 machinery",
+    "secondary": "time-domain Webster FDTD (verify_v40_c4_fdtd_webster.solve_vowel)"
+  },
+  "gates": {
+    "t1_reproducibility": {
+      "pass": true,
+      "rule": "render + impulse envelope rerun bit-identical (np.array_equal), per vowel",
+      "per_vowel": {
+        "a": {
+          "render_bit_identical": true,
+          "impulse_env_bit_identical": true,
+          "render_sha16": "7dd7f6eca380b7f4",
+          "render_finite": true,
+          "env_finite": true,
+          "n_samples_16k": 4160
+        },
+        "i": {
+          "render_bit_identical": true,
+          "impulse_env_bit_identical": true,
+          "render_sha16": "d89f46e55851bca1",
+          "render_finite": true,
+          "env_finite": true,
+          "n_samples_16k": 4160
+        },
+        "u": {
+          "render_bit_identical": true,
+          "impulse_env_bit_identical": true,
+          "render_sha16": "777ec92c394067bc",
+          "render_finite": true,
+          "env_finite": true,
+          "n_samples_16k": 4160
+        }
+      }
+    },
+    "t2_reference_agreement": {
+      "pass": true,
+      "rule": "max bandnorm-LSD < 3.0 dB AND mean abs dF1 < 100 Hz (inherited Q3)",
+      "lsd_max_db": 2.039,
+      "lsd_per_vowel_db": {
+        "a": 0.769,
+        "i": 2.039,
+        "u": 1.78
+      },
+      "df1_mean_hz": 15.6,
+      "tolerances": {
+        "lsd_max_db": 3.0,
+        "df1_mean_max_hz": 100.0
+      },
+      "per_vowel": {
+        "a": {
+          "lsd_db": 0.769,
+          "f1_l3_hz": 676.2,
+          "f1_webster_hz": 674.7,
+          "abs_df1_hz": 1.5
+        },
+        "i": {
+          "lsd_db": 2.039,
+          "f1_l3_hz": 230.6,
+          "f1_webster_hz": 230.2,
+          "abs_df1_hz": 0.3
+        },
+        "u": {
+          "lsd_db": 1.78,
+          "f1_l3_hz": 271.9,
+          "f1_webster_hz": 226.9,
+          "abs_df1_hz": 44.9
+        }
+      }
+    },
+    "t3_finiteness": {
+      "pass": true,
+      "rule": "all outputs finite"
+    }
+  },
+  "details": {
+    "fdtd_secondary": {
+      "a": {
+        "band_lsd_200_3300_db": 3.74,
+        "fdtd_formants_hz": [
+          667.4,
+          5.6,
+          1573.5
+        ],
+        "l3_f1_softpeak_hz": 676.2,
+        "finite": true,
+        "status": "informational; G4-style floor-relative gate deferred to E2-3"
+      },
+      "i": {
+        "band_lsd_200_3300_db": 5.957,
+        "fdtd_formants_hz": [
+          234.0,
+          20.0,
+          2219.3
+        ],
+        "l3_f1_softpeak_hz": 230.6,
+        "finite": true,
+        "status": "informational; G4-style floor-relative gate deferred to E2-3"
+      },
+      "u": {
+        "band_lsd_200_3300_db": 4.619,
+        "fdtd_formants_hz": [
+          229.2,
+          13.3,
+          1030.8
+        ],
+        "l3_f1_softpeak_hz": 271.9,
+        "finite": true,
+        "status": "informational; G4-style floor-relative gate deferred to E2-3"
+      }
+    }
+  },
+  "verdict": {
+    "pass": true,
+    "phase": "E2B-0 (plan phase E2-0)",
+    "next": "E2B-0 PASS unlocks E2-1 (separate radiation/damping scans)"
+  }
+}

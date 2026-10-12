@@ -1,6 +1,6 @@
 """Bio-Latent-VAE v2 (Project Causality M5) — structured biological latent space.
 
-Implements the FINAL spec: M5_Architecture_Design_Document_v2.0.md, on top of
+Implements the FINAL spec: docs/modules/M5_BioLatent/M5_Architecture_Design_Document_v2.0.md, on top of
 the M3.2 assets already delivered (dss_adapter_causal.py: CausalGraph / A_bio /
 VJP Jacobian machinery).
 

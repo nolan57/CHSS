@@ -1,0 +1,273 @@
+{
+ "component": "P7-1 instrument validity (real-vs-real group-CV) (Path-7 phoneme-intelligibility plan)",
+ "plan": "docs/design/DSS_Path7_Phoneme_Intelligibility_Plan_2026-10-10.md",
+ "protocol": {
+  "seed": 20261010,
+  "folds": 5,
+  "knn_k": 3,
+  "scaling": "per-dim z-score on train fold",
+  "dist": "squared Euclidean",
+  "cv_groups": "segment_id (utterance-disjoint)",
+  "caps": {
+   "tier_f": 600,
+   "tier_i": 500
+  },
+  "thresholds": {
+   "P7-1-F": 0.7,
+   "P7-1-I": 0.55,
+   "P7-1-D": {
+    "min_total": 3000,
+    "min_per_class": 300
+   }
+  },
+  "features": {
+   "tier_f": "mid-40% voiced span, LPC order 16, log10 (F1..F3) — verify_p7_asr_gate:66-76",
+   "tier_i": "80 ms window [t0-45,+35 ms], mel 24 bins, n_fft 512, hop 160, sr 16000, mean log-mel"
+  }
+ },
+ "data": {
+  "n_ann": 3240,
+  "candidates": {
+   "tier_f": 10962,
+   "tier_i": 34398
+  },
+  "candidates_per_class": {
+   "tier_f": {
+    "a": 648,
+    "i": 3834,
+    "u": 1134,
+    "e": 3132,
+    "o": 1692,
+    "v": 522
+   },
+   "tier_i": {
+    "labial": 3456,
+    "alveolar": 9216,
+    "retroflex": 6300,
+    "palatal": 3654,
+    "velar": 3420,
+    "glide": 4950,
+    "zero": 3402
+   }
+  },
+  "selected": {
+   "tier_f": 3522,
+   "tier_i": 3500
+  },
+  "dropped_feature_fail": {
+   "tier_f": 317,
+   "tier_i": 0
+  },
+  "n_per_class": {
+   "tier_f": {
+    "a": 556,
+    "i": 567,
+    "u": 579,
+    "e": 506,
+    "o": 511,
+    "v": 486
+   },
+   "tier_i": {
+    "labial": 500,
+    "alveolar": 500,
+    "retroflex": 500,
+    "palatal": 500,
+    "velar": 500,
+    "glide": 500,
+    "zero": 500
+   }
+  },
+  "n_unique_groups": {
+   "tier_f": 2090,
+   "tier_i": 2185
+  }
+ },
+ "tiers": {
+  "tier_f_nucleus": {
+   "classes": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o",
+    "v"
+   ],
+   "chance": 0.1667,
+   "cv_acc": 0.2493,
+   "n": 3205,
+   "per_class_recall": {
+    "a": 0.4496,
+    "i": 0.2963,
+    "u": 0.2539,
+    "e": 0.1146,
+    "o": 0.1115,
+    "v": 0.2449
+   },
+   "confusion_rows_true": [
+    [
+     250,
+     81,
+     60,
+     62,
+     38,
+     65
+    ],
+    [
+     151,
+     168,
+     87,
+     43,
+     20,
+     98
+    ],
+    [
+     144,
+     125,
+     147,
+     40,
+     51,
+     72
+    ],
+    [
+     173,
+     105,
+     74,
+     58,
+     41,
+     55
+    ],
+    [
+     151,
+     96,
+     102,
+     44,
+     57,
+     61
+    ],
+    [
+     120,
+     128,
+     62,
+     33,
+     24,
+     119
+    ]
+   ]
+  },
+  "tier_i_inigroup": {
+   "classes": [
+    "labial",
+    "alveolar",
+    "retroflex",
+    "palatal",
+    "velar",
+    "glide",
+    "zero"
+   ],
+   "chance": 0.1429,
+   "cv_acc": 0.2974,
+   "n": 3500,
+   "per_class_recall": {
+    "labial": 0.438,
+    "alveolar": 0.322,
+    "retroflex": 0.326,
+    "palatal": 0.328,
+    "velar": 0.212,
+    "glide": 0.22,
+    "zero": 0.236
+   },
+   "confusion_rows_true": [
+    [
+     219,
+     77,
+     44,
+     31,
+     59,
+     40,
+     30
+    ],
+    [
+     119,
+     161,
+     56,
+     54,
+     36,
+     41,
+     33
+    ],
+    [
+     95,
+     105,
+     163,
+     48,
+     37,
+     28,
+     24
+    ],
+    [
+     89,
+     104,
+     69,
+     164,
+     20,
+     25,
+     29
+    ],
+    [
+     163,
+     99,
+     55,
+     30,
+     106,
+     26,
+     21
+    ],
+    [
+     126,
+     95,
+     58,
+     50,
+     36,
+     110,
+     25
+    ],
+    [
+     116,
+     93,
+     52,
+     61,
+     33,
+     27,
+     118
+    ]
+   ]
+  }
+ },
+ "gates": {
+  "P7-1-D_data_sufficiency": true,
+  "P7-1-F_nucleus_cv": false,
+  "P7-1-I_inigroup_cv": false
+ },
+ "details": {
+  "P7-1-D_data_sufficiency": {
+   "pass": true,
+   "detail": "n_F 3205 n_I 3500 (>= 3000 each), per-class min F 486 I 500 (>= 300)"
+  },
+  "P7-1-F_nucleus_cv": {
+   "pass": false,
+   "detail": "acc 0.249 >= 0.7 (chance 0.167, precedent 0.714)"
+  },
+  "P7-1-I_inigroup_cv": {
+   "pass": false,
+   "detail": "acc 0.297 >= 0.55 (chance 0.143)"
+  }
+ },
+ "supersedes": "p7_recogniser_upgrade.json (CV 0.714, no producing script — history, not evidence)",
+ "verdict": {
+  "pass": false,
+  "phase": "P7-1",
+  "state": "FAIL",
+  "next": "P7-1 FAIL -> instrument invalid, P7-2 prohibited; repair loop per plan §6 (feature/CV revision, re-pin, single re-run)"
+ },
+ "elapsed_s": 18.78
+}

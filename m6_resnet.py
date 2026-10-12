@@ -1,6 +1,6 @@
 """M6.0 — DSS-ResNet v2 residual renderer (hook implementation).
 
-Architecture per DSS_Architecture_v3.0.md §8 (M6.0-01/02/03):
+Architecture per docs/architecture/DSS_Architecture_v3.0.md §8 (M6.0-01/02/03):
 
     y_dsp [B,1,N] --CausalConv1D encoder--> h [B,N,C]
                         |

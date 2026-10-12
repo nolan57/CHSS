@@ -2,7 +2,7 @@
 """VAN-01 — identity input-chain diagnosis (principal ruling, queue step 1).
 
 Independent diagnosis of the corpus token `van`, per
-`docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md` ("Immediate action:
+`docs/rulings/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md` ("Immediate action:
 van coverage gap"): 5 verification steps + per-token/per-path mapping table.
 
 Binding scope: Rev 2's 144x figure is re-counted from the official annotation
@@ -570,7 +570,7 @@ def main():
 
     payload = {
         "component": "VAN-01 identity input-chain diagnosis (queue step 1)",
-        "ruling": "docs/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
+        "ruling": "docs/rulings/Principal_Ruling_Rev2_Execution_Order_2026-10-06.md",
         "scope": "diagnosis only — no code, corpus, gate, threshold, PHN_DIM or "
                  "renderer change; van->e recorded as CURRENT BEHAVIOR only",
         "source_of_record": sor,

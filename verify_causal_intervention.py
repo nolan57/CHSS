@@ -1,6 +1,6 @@
 """P2-05 — Causal intervention testing (do-calculus) on the trained CGA.
 
-Action Guide (Project_Causality_Action_Guide_v1.0.md) §9 "Intervention Test
+Action Guide (docs/architecture/Project_Causality_Action_Guide_v1.0.md) §9 "Intervention Test
 Criteria", executed on the trained CausalRouting checkpoint. The do-operator
 sets a control to base + 20% of its range (Pearl do(): independent setting,
 not a conditional shift) and compares adapter outputs against the baseline.

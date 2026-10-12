@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """pcf21_p3b_b2_v1: P3-B B2 v1 — preregistered bars + speaker-disjoint set.
 
-Bars frozen in P3-B_B2_Stats_v1.md BEFORE this run.
+Bars frozen in docs/design/P3-B_B2_Stats_v1.md BEFORE this run.
 Speakers: s11 dev, s14 prior holdout, plus s15+ disjoint holdouts
 (singers with enough a/i/u windows).
 
@@ -27,7 +27,7 @@ from pcf7d_p13_ig3_instrument import ig3_f1_new, ig3_r1_r2
 
 OUT = os.path.join(BASE, "pcf21_p3b_b2_v1_out.json")
 
-# ── PREREGISTERED (P3-B_B2_Stats_v1.md) — do not edit after run ─────
+# ── PREREGISTERED (docs/design/P3-B_B2_Stats_v1.md) — do not edit after run ─────
 BAR_F1_MEAN = 15.0
 BAR_ENV = 0.10
 BAR_LOUDNESS_ONLY = 0
@@ -166,7 +166,7 @@ def main():
     hold = [r for r in scored if r["label"] == "holdout"]
     out = {
         "gate": "P3-B B2 v1 preregistered bars + speaker-disjoint set",
-        "prereg": "P3-B_B2_Stats_v1.md (frozen before this run)",
+        "prereg": "docs/design/P3-B_B2_Stats_v1.md (frozen before this run)",
         "bars": {
             "F1_mean": BAR_F1_MEAN, "env": BAR_ENV,
             "loudness_only": BAR_LOUDNESS_ONLY,

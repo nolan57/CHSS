@@ -2,7 +2,7 @@
 """Append hierarchical singing realization sections to V3/V4 architecture docs."""
 from pathlib import Path
 
-V3 = Path(r"D:/Docs/SS/Architecture_and_Design/DSS_Architecture_v3.0.md")
+V3 = Path(r"D:/Docs/SS/docs/architecture/DSS_Architecture_v3.0.md")
 V4 = Path(r"D:/Docs/SS/docs/design/DSS_Architecture_v4.0_Plan.md")
 
 ADD3 = """

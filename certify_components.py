@@ -265,7 +265,7 @@ def build_certificate(phoneme: str, raw: dict, evidence: dict) -> ComponentCerti
                         obs.get("summary"), "P1.3 vs A5 disagreement"),
             EvidenceRef("pcf5_d0_out.json", "verdict.F2_order", False,
                         "F2 instrument-limited — not claimed"),
-            EvidenceRef("D3-R0_EXISTENCE_REPORT.md", "R0.2",
+            EvidenceRef("docs/reports/D3-R0_EXISTENCE_REPORT.md", "R0.2",
                         "CLOSED / OBSERVABLE-REGIME", "frozen"),
         ),
     )

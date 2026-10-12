@@ -1,0 +1,66 @@
+{
+ "component": "P7-0 per-character test set freeze (Path-7 phoneme-intelligibility plan)",
+ "plan": "docs/design/DSS_Path7_Phoneme_Intelligibility_Plan_2026-10-10.md",
+ "testset_file": "p7_testset.json",
+ "n_dev": 502,
+ "n_holdout": 512,
+ "n_holdout_scored": 509,
+ "n_unparseable": 1,
+ "ini_group_cov_holdout": {
+  "labial": 78,
+  "alveolar": 137,
+  "retroflex": 85,
+  "palatal": 85,
+  "velar": 61,
+  "glide": 58,
+  "zero": 5
+ },
+ "nucleus_cov_holdout": {
+  "a": 102,
+  "i": 100,
+  "u": 100,
+  "e": 100,
+  "o": 102,
+  "v": 5
+ },
+ "gates": {
+  "G1_dev_holdout_disjoint": true,
+  "G2_all_rows_parse": true,
+  "G3_holdout_scored_ge_400": true,
+  "G4_ini_group_coverage": false,
+  "G5_nucleus_coverage": true,
+  "G6_pool_provenance": true
+ },
+ "details": {
+  "G1_dev_holdout_disjoint": {
+   "pass": true,
+   "detail": "dev 502 hold 512 overlap 0"
+  },
+  "G2_all_rows_parse": {
+   "pass": true,
+   "detail": "1014 rows, unparseable pool chars 1"
+  },
+  "G3_holdout_scored_ge_400": {
+   "pass": true,
+   "detail": "holdout scored 509"
+  },
+  "G4_ini_group_coverage": {
+   "pass": false,
+   "detail": "{'labial': 78, 'alveolar': 137, 'retroflex': 85, 'palatal': 85, 'velar': 61, 'glide': 58, 'zero': 5}"
+  },
+  "G5_nucleus_coverage": {
+   "pass": true,
+   "detail": "{'a': 102, 'i': 100, 'u': 100, 'e': 100, 'o': 102, 'v': 5}"
+  },
+  "G6_pool_provenance": {
+   "pass": true,
+   "detail": "pool_sha16 117a040710ccae86, n_ann 42352"
+  }
+ },
+ "verdict": {
+  "pass": false,
+  "phase": "P7-0",
+  "next": "P7-0 FAIL -> fix labeling/split before any P7-1 run"
+ },
+ "elapsed_s": 46.32
+}

@@ -1,6 +1,6 @@
 """M6.0 — Discriminator for adversarial residual training.
 
-Architecture per DSS_Architecture_v3.0.md §8 (M6.0-04):
+Architecture per docs/architecture/DSS_Architecture_v3.0.md §8 (M6.0-04):
 
     input [B, 1, N] y_real or y_fake
         |

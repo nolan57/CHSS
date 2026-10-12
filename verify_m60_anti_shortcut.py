@@ -11,7 +11,7 @@ to correct DSS engine output. It implements four key tests:
 4. Conditional Independence Test: Detects if residual is conditionally 
    independent of Zbio given (dss_output, ground_truth)
 
-From Project_Causality_M5_M6_Execution_Checklist.md (M6.0-08):
+From docs/checklists/Project_Causality_M5_M6_Execution_Checklist.md (M6.0-08):
 "anti-shortcut mechanism validation — the residual renderer must learn genuine
 residual features, not shortcuts that copy the DSS output or ignore Zbio context."
 

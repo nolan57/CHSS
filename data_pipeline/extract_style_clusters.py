@@ -2,7 +2,7 @@
 
 Replaces the speaker-ID-as-style supervision that collapsed the style axis
 (verify 20/23, C-category FAILs). Per the approved plan
-(`docs/Solutions for Unverified Bio Latent Checks.md` + user decision log):
+(`docs/design/Solutions for Unverified Bio Latent Checks.md` + user decision log):
 
   1. Extract per-sequence style features from the measured corpus
      (bio/aco/control statistics — the pragmatic subset of the doc's feature

@@ -2,7 +2,7 @@
 """data03_stg2_real_geo: Route-B improvement path (1)+(5) — REAL-geometry
 targets for Stage-2, inverted from real OpenCPOP sung audio.
 
-Re-target per `Architecture_and_Design/DSS Route-B Improvement Guidance —
+Re-target per `docs/architecture/DSS Route-B Improvement Guidance —
 Lifting the Geometry Ceiling to Intelligible Lyrics.md` (D-1): the terminated
 `stg2_cloud_prep.py` target was the 3-archetype train-free prior
 (`schedule_19`); this builder replaces the Stage-2 training target with

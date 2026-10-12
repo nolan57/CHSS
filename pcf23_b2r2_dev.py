@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """pcf23_b2r2_dev: R2-DEV continuous-F0 × speaker interaction.
 
-Design: P3-B_B2-R2_ContinuousF0_SpeakerInteraction_DEV.md
+Design: docs/design/P3-B_B2-R2_ContinuousF0_SpeakerInteraction_DEV.md
 DEV speakers s11, s25 only. Bars frozen. Not a holdout / not GO.
 
 R2: a44(F0) = continuous blend of per-bin speaker geometry
@@ -225,7 +225,7 @@ def main():
 
     out = {
         "gate": "B2-R2-DEV continuous-F0 × speaker interaction",
-        "design": "P3-B_B2-R2_ContinuousF0_SpeakerInteraction_DEV.md",
+        "design": "docs/design/P3-B_B2-R2_ContinuousF0_SpeakerInteraction_DEV.md",
         "DEV_only": True,
         "holdout_used": False,
         "bars_frozen": True,

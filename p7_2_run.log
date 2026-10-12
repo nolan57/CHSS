@@ -1,0 +1,20 @@
+[p7-2] precondition OK: P7-1 PASS (F 0.7392 / I 0.6386)
+[p7-2] instrument: Tier-F 3497 / Tier-I 3500 (ties P7-1 evidence)
+[p7-2] rendered 50/517 (153s)
+[p7-2] rendered 100/517 (281s)
+[p7-2] rendered 150/517 (406s)
+[p7-2] rendered 200/517 (537s)
+[p7-2] rendered 250/517 (663s)
+[p7-2] rendered 300/517 (788s)
+[p7-2] rendered 350/517 (912s)
+[p7-2] rendered 400/517 (1031s)
+[p7-2] rendered 450/517 (1150s)
+[p7-2] rendered 500/517 (1278s)
+[p7-2] scored 514 scorable 514 (1.000) oos 3
+[p7-2] acc nucleus 0.119 inigroup 0.099 joint 0.014
+[p7-2] determinism: 8 checked, 0 mismatch -> PASS
+[p7-2] PASS P7-2-S_scorable: 514/514 = 1.000 (>= 0.9); render_fail 0
+[p7-2] PASS P7-2-R_determinism: 8 subset rows re-rendered, 0 bit-mismatch
+[p7-2] PASS P7-2-C_coverage: holdout 517 = scored 514 + OUT_OF_SCOPE_NUC 3; rendered+scorable 514 recorded
+{"pass": true, "phase": "P7-2", "state": "PASS", "next": "baseline recorded — acceptance thresholds are P7-3 (owner-set); P7-H listening / P7-S CER / P7-T tone / P7-F full-final remain registered-open"}
+[p7-2] evidence -> D:\Docs\SS\DSS_project\verify_p7_2_rendered_out.json (1339.58 s)

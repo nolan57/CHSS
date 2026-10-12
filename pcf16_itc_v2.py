@@ -17,7 +17,7 @@ Guards: G1 endpoint identity · G2 geometry continuity · G3 assignment
 validity · G4 sequence cost/confidence · G5 no silent low-conf accept.
 
 Run:  python -X utf8 pcf16_itc_v2.py
-Writes pcf16_itc_v2_out.json + ITC-v2_candidate.md
+Writes pcf16_itc_v2_out.json + docs/design/ITC-v2_candidate.md
 """
 import json
 import os
@@ -34,7 +34,7 @@ from pcf13_f1track_holdout import (
 from pcf7d_p13_ig3_instrument import F1_WIN
 
 OUT = os.path.join(BASE, "pcf16_itc_v2_out.json")
-OUT_MD = os.path.join(BASE, "ITC-v2_candidate.md")
+OUT_MD = os.path.join(BASE, "..", "docs", "design", "ITC-v2_candidate.md")
 GEO_LIB = os.path.join(BASE, "data_pipeline", "dA9_vowel_geo_lib.npz")
 A2_CKPT = os.path.join(BASE, "pcf3c_a2_lam10_renderer.pt")
 

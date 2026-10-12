@@ -182,3 +182,9 @@ data_pipeline/polyu_daily/audio/*.mp3
 
 # Real-singing benchmark clips (regeneratable)
 real_singing_bench/clips/
+
+# E2E-01 residual material wavs (local-only, re-extractable via process_trackb_train.py)
+data_pipeline/data02_out_ext/real/
+
+# Path-7 rendered char wavs (local listening dumps; regenerate via render_characters.py)
+render_characters_out/

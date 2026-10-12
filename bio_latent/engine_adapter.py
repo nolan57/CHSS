@@ -1,6 +1,6 @@
 """M5.5-02/03 — Zbio ↔ DSS engine integration (per protocol §3).
 
-Implements the interface contract from `docs/DSS_M5.5_Interface_Protocol_v1.0.md`:
+Implements the interface contract from `docs/design/DSS_M5.5_Interface_Protocol_v1.0.md`:
 
   M5.5-02  dynamic mapping layer: Head B bio_aux [T,4] + controls [T,6]
            → per-frame engine physical parameters. Latency gate < 5 ms

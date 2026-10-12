@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """pcf20_p3b_b2: P3-B B2 personalization-effect measurement.
 
-Contract: P3-B_Production_Contract_v1.md (frozen).
+Contract: docs/design/P3-B_Production_Contract_v1.md (frozen).
   B1 — IG-3 identity safety (inherit; no redefinition)
   B2 — target-side personalization effect (strict):
        * speaker-target side only (canonical → speaker)
@@ -255,7 +255,7 @@ def main():
 
     out = {
         "gate": "P3-B B2/B3 first speaker set",
-        "contract": "P3-B_Production_Contract_v1.md",
+        "contract": "docs/design/P3-B_Production_Contract_v1.md",
         "B1_rule": "IG-3 inherit; any FAIL = ABORT that cell",
         "B2_rule": "target-side; exclude loudness/tilt/F0-only/texture; "
                    "report magnitude + identity; repeatability",

@@ -14,7 +14,7 @@ Failure classification (P4-B v1):
 No universal "tracked jumps = 0" bar (holdout had 8 residual @120).
 
 Run:  python -X utf8 pcf14_p4b_itc_v1.py
-Writes pcf14_p4b_itc_out.json + P4-B-ITC_v1.md
+Writes pcf14_p4b_itc_out.json + docs/design/P4-B-ITC_v1.md
 """
 import json
 import os
@@ -31,7 +31,7 @@ from pcf13_f1track_holdout import (  # frozen tracker
     render_path, smoothstep)
 
 OUT_JSON = os.path.join(BASE, "pcf14_p4b_itc_out.json")
-OUT_MD = os.path.join(BASE, "P4-B-ITC_v1.md")
+OUT_MD = os.path.join(BASE, "..", "docs", "design", "P4-B-ITC_v1.md")
 GEO_LIB = os.path.join(BASE, "data_pipeline", "dA9_vowel_geo_lib.npz")
 A2_CKPT = os.path.join(BASE, "pcf3c_a2_lam10_renderer.pt")
 

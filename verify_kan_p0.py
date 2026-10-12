@@ -1,6 +1,6 @@
 """verify_kan_p0: KAN-INV-IMP Phase 0 — error decomposition & data-pipeline
 audit of the V4.2-A2 KAN 19-node inversion (docs/
-V4.2-KAN-19-Inversion-Improvement-Experiment-Plan.md v1.1, registered
+docs/design/V4.2-KAN-19-Inversion-Improvement-Experiment-Plan.md v1.1, registered
 2026-09-18 with the Rev.2 erratum: dominant term = KAN inversion error).
 
 READ-ONLY diagnostics; no model is modified. Outputs kan_p0_out.json with:

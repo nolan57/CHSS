@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """(1)-b idx_map CALL-CHAIN AUDIT — ruling queue step 1-b (READ-ONLY).
 
-Authority: docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md
+Authority: docs/rulings/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md
   "complete the call-chain audit FIRST, then classify 'contract that must be
   fixed' vs 'historical artifact inconsistent with the actual indexing
   system'; no premature conclusions."
@@ -325,7 +325,7 @@ def main():
     n_pass = sum(1 for c in checks if c["ok"])
     out = {
         "component": "V4.2 queue step 1-b: idx_map CALL-CHAIN AUDIT (read-only)",
-        "authority": "docs/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
+        "authority": "docs/rulings/Principal_Ruling_VAN01_Status_Separation_2026-10-06.md",
         "started": t_start,
         "mode": "read-only; no mapping/vocabulary/gate/runtime/contract change",
         "checks": checks,

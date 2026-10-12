@@ -1,0 +1,274 @@
+{
+ "component": "P7-1 instrument validity (real-vs-real group-CV) (Path-7 phoneme-intelligibility plan)",
+ "plan": "docs/design/DSS_Path7_Phoneme_Intelligibility_Plan_2026-10-10.md",
+ "protocol": {
+  "plan_revision": "R5",
+  "seed": 20261010,
+  "folds": 5,
+  "knn_k": 3,
+  "scaling": "per-dim z-score on train fold",
+  "dist": "squared Euclidean",
+  "cv_groups": "segment_id (utterance-disjoint)",
+  "caps": {
+   "tier_f": 600,
+   "tier_i": 500
+  },
+  "thresholds": {
+   "P7-1-F": 0.7,
+   "P7-1-I": 0.55,
+   "P7-1-D": {
+    "min_total": 3000,
+    "min_per_class": 300
+   }
+  },
+  "features": {
+   "tier_f": "R5: concat(mfcc13 mean+std, mel48 mean+std) over mid-40% voiced span; mel n_fft 512, hop 160; mfcc librosa defaults; acceptance = LPC-valid filter (run-1 population)",
+   "tier_i": "R5: 200 ms window [t0-140,+60 ms]; concat(mel40 mean+std, mfcc13 mean+std, mel40 delta mean [zero-pad <9 frames])"
+  }
+ },
+ "data": {
+  "n_ann": 3240,
+  "candidates": {
+   "tier_f": 10962,
+   "tier_i": 34398
+  },
+  "candidates_per_class": {
+   "tier_f": {
+    "a": 648,
+    "i": 3834,
+    "u": 1134,
+    "e": 3132,
+    "o": 1692,
+    "v": 522
+   },
+   "tier_i": {
+    "labial": 3456,
+    "alveolar": 9216,
+    "retroflex": 6300,
+    "palatal": 3654,
+    "velar": 3420,
+    "glide": 4950,
+    "zero": 3402
+   }
+  },
+  "selected": {
+   "tier_f": 3522,
+   "tier_i": 3500
+  },
+  "dropped_feature_fail": {
+   "tier_f": 317,
+   "tier_i": 0
+  },
+  "n_per_class": {
+   "tier_f": {
+    "a": 556,
+    "i": 567,
+    "u": 579,
+    "e": 506,
+    "o": 511,
+    "v": 486
+   },
+   "tier_i": {
+    "labial": 500,
+    "alveolar": 500,
+    "retroflex": 500,
+    "palatal": 500,
+    "velar": 500,
+    "glide": 500,
+    "zero": 500
+   }
+  },
+  "n_unique_groups": {
+   "tier_f": 2090,
+   "tier_i": 2185
+  }
+ },
+ "tiers": {
+  "tier_f_nucleus": {
+   "classes": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o",
+    "v"
+   ],
+   "chance": 0.1667,
+   "cv_acc": 0.7392,
+   "n": 3205,
+   "per_class_recall": {
+    "a": 0.8903,
+    "i": 0.6667,
+    "u": 0.8307,
+    "e": 0.5771,
+    "o": 0.6517,
+    "v": 0.8025
+   },
+   "confusion_rows_true": [
+    [
+     495,
+     7,
+     5,
+     21,
+     26,
+     2
+    ],
+    [
+     30,
+     378,
+     21,
+     25,
+     15,
+     98
+    ],
+    [
+     33,
+     30,
+     481,
+     8,
+     18,
+     9
+    ],
+    [
+     88,
+     53,
+     28,
+     292,
+     30,
+     15
+    ],
+    [
+     60,
+     39,
+     42,
+     31,
+     333,
+     6
+    ],
+    [
+     10,
+     65,
+     12,
+     3,
+     6,
+     390
+    ]
+   ]
+  },
+  "tier_i_inigroup": {
+   "classes": [
+    "labial",
+    "alveolar",
+    "retroflex",
+    "palatal",
+    "velar",
+    "glide",
+    "zero"
+   ],
+   "chance": 0.1429,
+   "cv_acc": 0.6386,
+   "n": 3500,
+   "per_class_recall": {
+    "labial": 0.736,
+    "alveolar": 0.482,
+    "retroflex": 0.644,
+    "palatal": 0.7,
+    "velar": 0.698,
+    "glide": 0.552,
+    "zero": 0.658
+   },
+   "confusion_rows_true": [
+    [
+     368,
+     51,
+     10,
+     4,
+     37,
+     18,
+     12
+    ],
+    [
+     95,
+     241,
+     26,
+     35,
+     43,
+     32,
+     28
+    ],
+    [
+     32,
+     42,
+     322,
+     70,
+     9,
+     11,
+     14
+    ],
+    [
+     8,
+     44,
+     67,
+     350,
+     0,
+     18,
+     13
+    ],
+    [
+     67,
+     44,
+     12,
+     7,
+     349,
+     15,
+     6
+    ],
+    [
+     67,
+     63,
+     17,
+     34,
+     22,
+     276,
+     21
+    ],
+    [
+     59,
+     36,
+     19,
+     26,
+     15,
+     16,
+     329
+    ]
+   ]
+  }
+ },
+ "gates": {
+  "P7-1-D_data_sufficiency": true,
+  "P7-1-F_nucleus_cv": true,
+  "P7-1-I_inigroup_cv": true
+ },
+ "details": {
+  "P7-1-D_data_sufficiency": {
+   "pass": true,
+   "detail": "n_F 3205 n_I 3500 (>= 3000 each), per-class min F 486 I 500 (>= 300)"
+  },
+  "P7-1-F_nucleus_cv": {
+   "pass": true,
+   "detail": "acc 0.739 >= 0.7 (chance 0.167, R5 purpose-set bar)"
+  },
+  "P7-1-I_inigroup_cv": {
+   "pass": true,
+   "detail": "acc 0.639 >= 0.55 (chance 0.143)"
+  }
+ },
+ "supersedes": "p7_recogniser_upgrade.json (CV 0.714, no producing script — history, not evidence)",
+ "verdict": {
+  "pass": true,
+  "phase": "P7-1",
+  "state": "PASS",
+  "next": "P7-1 PASS unlocks P7-2 rendered per-character measurement (verify_p7_2_rendered.py)"
+ },
+ "elapsed_s": 41.75
+}

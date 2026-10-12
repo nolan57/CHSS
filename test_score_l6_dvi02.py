@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Unit tests for score_l6_dvi02.py — the registered decision logic of DR
-DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md section 7, exercised on
+docs/design/DSS_L6_DVI02_P2P3_Extended_Dimension_DR_2026-10-06.md section 7, exercised on
 SYNTHETIC answers against the real package keys. No real listening data is
 touched (scoring real answers happens only after the listening round).
 

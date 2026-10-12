@@ -1,7 +1,7 @@
 """DSS Adapter v3 (Project Causality) — Causal Graph Adapter (M3.2 root fix).
 
-Implements the Action Guide (Project_Causality_Action_Guide_v1.0.md) §5 spec
-on top of the prototype from "The ultimate solution to M3.2.md", with the
+Implements the Action Guide (docs/architecture/Project_Causality_Action_Guide_v1.0.md) §5 spec
+on top of the prototype from "docs/modules/M3.2_SpeechSynthesis/The ultimate solution to M3.2.md", with the
 third-party review refinements adopted as decisions D-02/D-04/D-05:
 
   P1-01 CausalGraph          — learnable 6x6 adjacency, biological prior,

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Unit tests for score_l6_jui01.py — the registered scoring rules of DR
-DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md (section 10),
+docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md (section 10),
 exercised on SYNTHETIC answers against the real package keys. No real
 listening data is touched (scoring real answers happens only after the
 listening round).

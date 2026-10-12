@@ -1,0 +1,257 @@
+{
+ "component": "P7-2 rendered per-character measurement (Path-7 phoneme-intelligibility plan)",
+ "plan": "docs/design/DSS_Path7_Phoneme_Intelligibility_Plan_2026-10-10.md",
+ "protocol": {
+  "plan_revision": "R6",
+  "render": "CLI-equivalent render_characters in-process; citation tones, f0 200 Hz, vow-dur 220 ms, seed 20261010 per render; DC-removed, peak 0.85; 140 ms silence prefix; resample 44100->16000",
+  "window_rule": "t0 = 0.140 s (zero) / 0.255 s (initial); [t0-0.140, t0+0.060] clamped",
+  "instrument": "P7-1 populations + R5 v2 features, kNN k=3, z-score fit on real only, no refit on rendered",
+  "knn_k": 3,
+  "thresholds": {
+   "P7-2-S": 0.9,
+   "P7-2-R": "bit-identical subset",
+   "P7-2-C": "coverage recorded"
+  }
+ },
+ "precondition": {
+  "p7_1_evidence": "verify_p7_1_instrument_out.json",
+  "p7_1_pass": true,
+  "p7_1_cv": {
+   "tier_f": 0.7392,
+   "tier_i": 0.6386,
+   "n_f": 3205,
+   "n_i": 3500
+  }
+ },
+ "data": {
+  "n_holdout": 517,
+  "n_scored": 514,
+  "n_out_of_scope_nuc": 3,
+  "n_render_fail": 0,
+  "n_unscored": 74,
+  "n_scorable": 440,
+  "scorable_rate": 0.856,
+  "rendered_chars": "专中丽举之书买了亏井交产享仇今仔仙以价伊位低余例侏侠侧侵俊修倥停偬偶偷儒充兼兽冢冬冻凶出刑刚初到刺前力励匹区升午历原厢厦去叔变古可右吐启吸呆呜周味咒咖响哥哦哽啊喔喜嘱嘴嚼园土坡坷垂基堤堵壁声夏失奏套女妥姓娱娶婆孔孜完宛宝室寇寓射就居屋屏屐岛崇左巨巫已师帮庄庆底庭延弄弩弱录彷彼徐徒忍志忙怕急总恐恶恻恼悄悲情惭想愈愕慰战扑扛执抖抢披抵抹拼按捏捞排接控措搏搜摘摸撇撕撩擦攀支收敞敬数料旅旧旭映昨晕晴晶暧曾机杯松枯柳柿栏框梳棘榈榴檀武殊比毕氢永汹波泰泳泼洗洛流浊浓润涧淤淹温渺湃溢溯潇潋激濡灵炉点炽烛烬熊燕犹狗狱猝猪率玉玻珀珍珑球瑟甜用由畅疏疮痴瘠皮盈盹省眯睁睬瞧矗知碌碎磅磊礴示社祖祥秃秤积稍究空窦笆笼筋策筝筹签简篝籍粗粹粼紫纯纵纶线统综绿缄缱置羔群羽翠耍肿背胭脉脏脸腰腾臭臾舒般芜芦苦苹茫荣莹菩萎落著蓦蔓蔚蕩薇藉虏虚虽蜒蠢裙裸规触誓讪记设诀诈语诮说谅谋谬豆赎赐赖赤趣跃距跟踩蹁蹄轩输迅适速逻遇邮酊配酒酬重野量钢锡间闷阳陌降陪隅隆雕雨雷霭露面须领颐饱饼馁驭驶骤鬓魄魔鱼鸟鸠鸥鸭鹿黎齐齿",
+  "determinism_subset": "专中丽举之乎书买",
+  "determinism_fail": []
+ },
+ "metrics": {
+  "note": "baseline measurement — no acceptance threshold in v1",
+  "acc_nucleus": 0.1091,
+  "acc_ini_group": 0.1023,
+  "acc_joint": 0.0227,
+  "per_class_recall_nucleus": {
+   "a": 0.1209,
+   "i": 0.0659,
+   "u": 0.4079,
+   "e": 0.0,
+   "o": 0.0,
+   "v": 0.0
+  },
+  "per_class_recall_inigroup": {
+   "labial": 0.0,
+   "alveolar": 0.175,
+   "retroflex": 0.0,
+   "palatal": 0.0,
+   "velar": 1.0,
+   "glide": 0.0,
+   "zero": 0.0
+  },
+  "confusion_nucleus_rows_true": [
+   [
+    11,
+    11,
+    61,
+    8,
+    0,
+    0
+   ],
+   [
+    6,
+    6,
+    78,
+    0,
+    0,
+    1
+   ],
+   [
+    20,
+    25,
+    31,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    25,
+    51,
+    0,
+    1,
+    0
+   ],
+   [
+    14,
+    6,
+    74,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ]
+  ],
+  "confusion_inigroup_rows_true": [
+   [
+    0,
+    5,
+    0,
+    0,
+    53,
+    0,
+    0
+   ],
+   [
+    0,
+    21,
+    0,
+    0,
+    99,
+    0,
+    0
+   ],
+   [
+    0,
+    31,
+    0,
+    0,
+    54,
+    0,
+    0
+   ],
+   [
+    0,
+    19,
+    0,
+    0,
+    66,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+   ],
+   [
+    0,
+    25,
+    0,
+    0,
+    33,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0
+   ]
+  ],
+  "classes": {
+   "nucleus": [
+    "a",
+    "i",
+    "u",
+    "e",
+    "o",
+    "v"
+   ],
+   "ini_group": [
+    "labial",
+    "alveolar",
+    "retroflex",
+    "palatal",
+    "velar",
+    "glide",
+    "zero"
+   ]
+  }
+ },
+ "taxonomy_counts": {
+  "INIT_SUB_retroflex->alveolar": 31,
+  "NUC_ONLY_OK": 38,
+  "NUC_SUB_o->u": 74,
+  "INIT_SUB_retroflex->velar": 54,
+  "BOTH_WRONG": 357,
+  "NUC_SUB_i->u": 78,
+  "INIT_SUB_alveolar->velar": 99,
+  "INIT_SUB_palatal->alveolar": 19,
+  "UNSCORED": 74,
+  "NUC_SUB_u->a": 20,
+  "NUC_SUB_a->u": 61,
+  "INIT_SUB_labial->velar": 53,
+  "NUC_SUB_e->a": 6,
+  "NUC_SUB_e->i": 25,
+  "INIT_ONLY_OK": 35,
+  "INIT_SUB_palatal->velar": 66,
+  "NUC_SUB_e->u": 51,
+  "INIT_SUB_glide->velar": 33,
+  "NUC_SUB_i->a": 6,
+  "INIT_SUB_glide->alveolar": 25,
+  "NUC_SUB_o->a": 14,
+  "INIT_SUB_zero->velar": 10,
+  "OUT_OF_SCOPE_NUC": 3,
+  "JOINT_OK": 10,
+  "NUC_SUB_u->i": 25,
+  "NUC_SUB_a->i": 11,
+  "NUC_SUB_o->i": 6,
+  "NUC_SUB_v->u": 5,
+  "INIT_SUB_labial->alveolar": 5,
+  "NUC_SUB_a->e": 8,
+  "NUC_SUB_i->v": 1,
+  "NUC_SUB_e->o": 1,
+  "TONE_NOT_MEASURED": 514
+ },
+ "tone_slot": "not_measured",
+ "gates": {
+  "P7-2-S_scorable": false,
+  "P7-2-R_determinism": true,
+  "P7-2-C_coverage": true
+ },
+ "details": {
+  "P7-2-S_scorable": {
+   "pass": false,
+   "detail": "440/514 = 0.856 (>= 0.9); render_fail 0"
+  },
+  "P7-2-R_determinism": {
+   "pass": true,
+   "detail": "8 subset rows re-rendered, 0 bit-mismatch"
+  },
+  "P7-2-C_coverage": {
+   "pass": true,
+   "detail": "holdout 517 = scored 514 + OUT_OF_SCOPE_NUC 3; rendered+scorable 440 recorded"
+  }
+ },
+ "verdict": {
+  "pass": false,
+  "phase": "P7-2",
+  "state": "FAIL",
+  "next": "P7-2 instrumentation FAIL -> baseline void, repair loop per plan §6"
+ },
+ "elapsed_s": 1314.82
+}

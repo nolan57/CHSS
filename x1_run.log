@@ -1,0 +1,26 @@
+[x1] V1 instrument OK: sha abd80cc6cef48383; cv F 0.7392 / I 0.6386
+[x1] V2 sample-map OK: testset sha 7df45416cad4b806 (pin 7df45416cad4b806); holdout 517 scored 514; label-mapping re-derivation mismatches 0
+[x1] V3 contract OK: rc sha 08bf7a6f294170a8; dss_runtime sha aa0a696f8b08527b
+[x1] instrument: Tier-F 3497 / Tier-I 3500 (ties P7-1 evidence)
+[x1] rendered 50/517 (155s)
+[x1] rendered 100/517 (283s)
+[x1] rendered 150/517 (409s)
+[x1] rendered 200/517 (541s)
+[x1] rendered 250/517 (668s)
+[x1] rendered 300/517 (794s)
+[x1] rendered 350/517 (918s)
+[x1] rendered 400/517 (1038s)
+[x1] rendered 450/517 (1159s)
+[x1] rendered 500/517 (1288s)
+[x1] scored 514 scorable 514 (1.000); acc nuc 0.119 ini 0.099 joint 0.014
+[x1] PASS V1_frozen_instrument: sha abd80cc6cef48383; cv F 0.7392 / I 0.6386
+[x1] PASS V2_frozen_sample_mapping: testset sha 7df45416cad4b806 (pin 7df45416cad4b806); holdout 517 scored 514; label-mapping re-derivation mismatches 0
+[x1] PASS V3_runtime_contract: rc sha 08bf7a6f294170a8; dss_runtime sha aa0a696f8b08527b
+[x1] PASS X1-S_scorable: 514/514 = 1.000 (>= 0.9)
+[x1] PASS X1-R_determinism: 8 rows, 0 mismatch
+[x1] PASS X1-C_dump_completeness: 514 rows == scorable 514
+[x1] PASS X1-D_reproduction: acc == P7-2 (0.1187/0.0992 vs 0.1187/0.0992); conf_i ==; conf_f ==
+{"pass": true, "phase": "X1", "state": "PASS", "next": "branch = H3_confirmed_event_quality_or_domain_shift_dominant — X2 decision is owner's per consonant plan s8 (X2/X3/X4 stay LOCKED)"}
+[x1] subsets covered {'n': 209, 'init_recall': 0.1435, 'nuc_recall': 0.1914} fallback {'n': 295, 'init_recall': 0.0712, 'nuc_recall': 0.0678} zero {'n': 10, 'init_recall': 0.0, 'nuc_recall': 0.1} delta 0.0723
+[x1] marginals {'labial': 0, 'alveolar': 146, 'retroflex': 0, 'palatal': 0, 'velar': 368, 'glide': 0, 'zero': 0}; never-predicted ['labial', 'retroflex', 'palatal', 'glide', 'zero']
+[x1] evidence -> D:\Docs\SS\DSS_project\verify_p7_2s_perchar_out.json (1349.2 s)

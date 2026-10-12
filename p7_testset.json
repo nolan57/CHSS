@@ -1,0 +1,9222 @@
+{
+ "schema": "p7-testset/1.0",
+ "created": "2026-10-10",
+ "plan": "docs/design/DSS_Path7_Phoneme_Intelligibility_Plan_2026-10-10.md",
+ "seed": 20261010,
+ "authority": {
+  "initial_final": "render_characters.split_pinyin (pypinyin TONE3)",
+  "nucleus": "verify_b_b04.final_nucleus (NUCLEUS table)",
+  "ini_group_table": "plan §3 (7 classes)"
+ },
+ "source": {
+  "pool_dir": "data_pipeline/data02_out_opensinger/ann",
+  "n_ann": 42352,
+  "n_lyric_chars": 346017,
+  "n_unique_han": 2644,
+  "pool_sha16": "117a040710ccae86",
+  "n_unparseable": 1
+ },
+ "caps": {
+  "per_nucleus": {
+   "dev": 100,
+   "holdout": 100
+  },
+  "unscored": {
+   "dev": 40,
+   "holdout": 40
+  }
+ },
+ "dev": [
+  {
+   "char": "一",
+   "py": "yi1",
+   "ini": "y",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "丁",
+   "py": "ding1",
+   "ini": "d",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "不",
+   "py": "bu4",
+   "ini": "b",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "丘",
+   "py": "qiu1",
+   "ini": "q",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "业",
+   "py": "ye4",
+   "ini": "y",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "东",
+   "py": "dong1",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "主",
+   "py": "zhu3",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "乌",
+   "py": "wu1",
+   "ini": "w",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "乒",
+   "py": "ping1",
+   "ini": "p",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "乘",
+   "py": "cheng2",
+   "ini": "ch",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "乞",
+   "py": "qi3",
+   "ini": "q",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "争",
+   "py": "zheng1",
+   "ini": "zh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "二",
+   "py": "er4",
+   "ini": "",
+   "fin": "er",
+   "tone": 4,
+   "nucleus": "UNSCORED",
+   "ini_group": "zero"
+  },
+  {
+   "char": "于",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "五",
+   "py": "wu3",
+   "ini": "w",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "亦",
+   "py": "yi4",
+   "ini": "y",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "亭",
+   "py": "ting2",
+   "ini": "t",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "亮",
+   "py": "liang4",
+   "ini": "l",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "人",
+   "py": "ren2",
+   "ini": "r",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "仍",
+   "py": "reng2",
+   "ini": "r",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "任",
+   "py": "ren4",
+   "ini": "r",
+   "fin": "en",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "企",
+   "py": "qi3",
+   "ini": "q",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "伏",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "休",
+   "py": "xiu1",
+   "ini": "x",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "众",
+   "py": "zhong4",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "伯",
+   "py": "bo2",
+   "ini": "b",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "佻",
+   "py": "tiao1",
+   "ini": "t",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "供",
+   "py": "gong1",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "侬",
+   "py": "nong2",
+   "ini": "n",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "倔",
+   "py": "jue2",
+   "ini": "j",
+   "fin": "ue",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "候",
+   "py": "hou4",
+   "ini": "h",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "倾",
+   "py": "qing1",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "傅",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "傍",
+   "py": "bang4",
+   "ini": "b",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "入",
+   "py": "ru4",
+   "ini": "r",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "六",
+   "py": "liu4",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "兮",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "共",
+   "py": "gong4",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "关",
+   "py": "guan1",
+   "ini": "g",
+   "fin": "uan",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "其",
+   "py": "qi2",
+   "ini": "q",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "具",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "冀",
+   "py": "ji4",
+   "ini": "j",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "冲",
+   "py": "chong1",
+   "ini": "ch",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "况",
+   "py": "kuang4",
+   "ini": "k",
+   "fin": "uang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "冽",
+   "py": "lie4",
+   "ini": "l",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "凌",
+   "py": "ling2",
+   "ini": "l",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "刃",
+   "py": "ren4",
+   "ini": "r",
+   "fin": "en",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "切",
+   "py": "qie4",
+   "ini": "q",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "判",
+   "py": "pan4",
+   "ini": "p",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "刷",
+   "py": "shua1",
+   "ini": "sh",
+   "fin": "ua",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "剔",
+   "py": "ti1",
+   "ini": "t",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "剥",
+   "py": "bo1",
+   "ini": "b",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "剧",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "副",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "劝",
+   "py": "quan4",
+   "ini": "q",
+   "fin": "uan",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "功",
+   "py": "gong1",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "动",
+   "py": "dong4",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "助",
+   "py": "zhu4",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "劲",
+   "py": "jin4",
+   "ini": "j",
+   "fin": "in",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "勉",
+   "py": "mian3",
+   "ini": "m",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "匙",
+   "py": "shi",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 0,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "卑",
+   "py": "bei1",
+   "ini": "b",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "南",
+   "py": "nan2",
+   "ini": "n",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "博",
+   "py": "bo2",
+   "ini": "b",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "印",
+   "py": "yin4",
+   "ini": "y",
+   "fin": "in",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "危",
+   "py": "wei1",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "即",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "却",
+   "py": "que4",
+   "ini": "q",
+   "fin": "ue",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "卸",
+   "py": "xie4",
+   "ini": "x",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "厅",
+   "py": "ting1",
+   "ini": "t",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "厚",
+   "py": "hou4",
+   "ini": "h",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "参",
+   "py": "can1",
+   "ini": "c",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "又",
+   "py": "you4",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "友",
+   "py": "you3",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "双",
+   "py": "shuang1",
+   "ini": "sh",
+   "fin": "uang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "取",
+   "py": "qu3",
+   "ini": "q",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "叙",
+   "py": "xu4",
+   "ini": "x",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "句",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "叩",
+   "py": "kou4",
+   "ini": "k",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "吃",
+   "py": "chi1",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "向",
+   "py": "xiang4",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "吵",
+   "py": "chao3",
+   "ini": "ch",
+   "fin": "ao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "吾",
+   "py": "wu2",
+   "ini": "w",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "呀",
+   "py": "ya",
+   "ini": "y",
+   "fin": "a",
+   "tone": 0,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "呐",
+   "py": "na4",
+   "ini": "n",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "呢",
+   "py": "ne",
+   "ini": "n",
+   "fin": "e",
+   "tone": 0,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "命",
+   "py": "ming4",
+   "ini": "m",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "哀",
+   "py": "ai1",
+   "ini": "",
+   "fin": "ai",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "哟",
+   "py": "yo1",
+   "ini": "y",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "哭",
+   "py": "ku1",
+   "ini": "k",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "唇",
+   "py": "chun2",
+   "ini": "ch",
+   "fin": "un",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "啤",
+   "py": "pi2",
+   "ini": "p",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "喘",
+   "py": "chuan3",
+   "ini": "ch",
+   "fin": "uan",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "喻",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "嗅",
+   "py": "xiu4",
+   "ini": "x",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "嗽",
+   "py": "sou4",
+   "ini": "s",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "嘘",
+   "py": "xu1",
+   "ini": "x",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "嘟",
+   "py": "du1",
+   "ini": "d",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "器",
+   "py": "qi4",
+   "ini": "q",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "嚏",
+   "py": "ti4",
+   "ini": "t",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "围",
+   "py": "wei2",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "地",
+   "py": "di4",
+   "ini": "d",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "坎",
+   "py": "kan3",
+   "ini": "k",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "坟",
+   "py": "fen2",
+   "ini": "f",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "坦",
+   "py": "tan3",
+   "ini": "t",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "垣",
+   "py": "yuan2",
+   "ini": "y",
+   "fin": "uan",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "墓",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "墨",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "壮",
+   "py": "zhuang4",
+   "ini": "zh",
+   "fin": "uang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "备",
+   "py": "bei4",
+   "ini": "b",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "复",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "多",
+   "py": "duo1",
+   "ini": "d",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "够",
+   "py": "gou4",
+   "ini": "g",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "夫",
+   "py": "fu1",
+   "ini": "f",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "奢",
+   "py": "she1",
+   "ini": "sh",
+   "fin": "e",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "妖",
+   "py": "yao1",
+   "ini": "y",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "妞",
+   "py": "niu1",
+   "ini": "n",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "妻",
+   "py": "qi1",
+   "ini": "q",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "始",
+   "py": "shi3",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "姑",
+   "py": "gu1",
+   "ini": "g",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "姨",
+   "py": "yi2",
+   "ini": "y",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "娇",
+   "py": "jiao1",
+   "ini": "j",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "媚",
+   "py": "mei4",
+   "ini": "m",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "嫩",
+   "py": "nen4",
+   "ini": "n",
+   "fin": "en",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "嬉",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "子",
+   "py": "zi",
+   "ini": "z",
+   "fin": "i",
+   "tone": 0,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "字",
+   "py": "zi4",
+   "ini": "z",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "孵",
+   "py": "fu1",
+   "ini": "f",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "宇",
+   "py": "yu3",
+   "ini": "y",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "守",
+   "py": "shou3",
+   "ini": "sh",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "宙",
+   "py": "zhou4",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "实",
+   "py": "shi2",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "宫",
+   "py": "gong1",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "宴",
+   "py": "yan4",
+   "ini": "y",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "容",
+   "py": "rong2",
+   "ini": "r",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "宿",
+   "py": "su4",
+   "ini": "s",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "寞",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "寸",
+   "py": "cun4",
+   "ini": "c",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "尽",
+   "py": "jin3",
+   "ini": "j",
+   "fin": "in",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "属",
+   "py": "shu3",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "岔",
+   "py": "cha4",
+   "ini": "ch",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "峭",
+   "py": "qiao4",
+   "ini": "q",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "州",
+   "py": "zhou1",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "工",
+   "py": "gong1",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "巷",
+   "py": "xiang4",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "布",
+   "py": "bu4",
+   "ini": "b",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "幕",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "幻",
+   "py": "huan4",
+   "ini": "h",
+   "fin": "uan",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "幼",
+   "py": "you4",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "幽",
+   "py": "you1",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "店",
+   "py": "dian4",
+   "ini": "d",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "康",
+   "py": "kang1",
+   "ini": "k",
+   "fin": "ang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "廉",
+   "py": "lian2",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "廊",
+   "py": "lang2",
+   "ini": "l",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "弃",
+   "py": "qi4",
+   "ini": "q",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "式",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "径",
+   "py": "jing4",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "很",
+   "py": "hen3",
+   "ini": "h",
+   "fin": "en",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "律",
+   "py": "lv4",
+   "ini": "n",
+   "fin": "v",
+   "tone": 4,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "必",
+   "py": "bi4",
+   "ini": "b",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "忐",
+   "py": "tan3",
+   "ini": "t",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "怀",
+   "py": "huai2",
+   "ini": "h",
+   "fin": "uai",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "怒",
+   "py": "nu4",
+   "ini": "n",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "怪",
+   "py": "guai4",
+   "ini": "g",
+   "fin": "uai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "怯",
+   "py": "qie4",
+   "ini": "q",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "恒",
+   "py": "heng2",
+   "ini": "h",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "息",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "悟",
+   "py": "wu4",
+   "ini": "w",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "悠",
+   "py": "you1",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "悬",
+   "py": "xuan2",
+   "ini": "x",
+   "fin": "uan",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "惆",
+   "py": "chou2",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "愧",
+   "py": "kui4",
+   "ini": "k",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "愫",
+   "py": "su4",
+   "ini": "s",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "慈",
+   "py": "ci2",
+   "ini": "c",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "慕",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "憧",
+   "py": "chong1",
+   "ini": "ch",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "戏",
+   "py": "xi4",
+   "ini": "x",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "所",
+   "py": "suo3",
+   "ini": "s",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "扉",
+   "py": "fei1",
+   "ini": "f",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "才",
+   "py": "cai2",
+   "ini": "c",
+   "fin": "ai",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "托",
+   "py": "tuo1",
+   "ini": "t",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "扭",
+   "py": "niu3",
+   "ini": "n",
+   "fin": "iu",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "抒",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "抚",
+   "py": "fu3",
+   "ini": "f",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "护",
+   "py": "hu4",
+   "ini": "h",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "拂",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "担",
+   "py": "dan1",
+   "ini": "d",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "拐",
+   "py": "guai3",
+   "ini": "g",
+   "fin": "uai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "拙",
+   "py": "zhuo1",
+   "ini": "zh",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "拢",
+   "py": "long3",
+   "ini": "l",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "拨",
+   "py": "bo1",
+   "ini": "b",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "拱",
+   "py": "gong3",
+   "ini": "g",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "指",
+   "py": "zhi3",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "挤",
+   "py": "ji3",
+   "ini": "j",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "挺",
+   "py": "ting3",
+   "ini": "t",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "捉",
+   "py": "zhuo1",
+   "ini": "zh",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "捍",
+   "py": "han4",
+   "ini": "h",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "捕",
+   "py": "bu3",
+   "ini": "b",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "捧",
+   "py": "peng3",
+   "ini": "p",
+   "fin": "eng",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "揉",
+   "py": "rou2",
+   "ini": "r",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "插",
+   "py": "cha1",
+   "ini": "ch",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "搦",
+   "py": "nuo4",
+   "ini": "n",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "播",
+   "py": "bo1",
+   "ini": "b",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "敲",
+   "py": "qiao1",
+   "ini": "q",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "敷",
+   "py": "fu1",
+   "ini": "f",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "文",
+   "py": "wen2",
+   "ini": "w",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "斗",
+   "py": "dou4",
+   "ini": "d",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "无",
+   "py": "wu2",
+   "ini": "w",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "日",
+   "py": "ri4",
+   "ini": "r",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "星",
+   "py": "xing1",
+   "ini": "x",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "春",
+   "py": "chun1",
+   "ini": "ch",
+   "fin": "un",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "是",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "昼",
+   "py": "zhou4",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "曙",
+   "py": "shu3",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "月",
+   "py": "yue4",
+   "ini": "y",
+   "fin": "ue",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "服",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "木",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "本",
+   "py": "ben3",
+   "ini": "b",
+   "fin": "en",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "术",
+   "py": "shu4",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "朱",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "杀",
+   "py": "sha1",
+   "ini": "sh",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "村",
+   "py": "cun1",
+   "ini": "c",
+   "fin": "un",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "杜",
+   "py": "du4",
+   "ini": "d",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "束",
+   "py": "shu4",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "杰",
+   "py": "jie2",
+   "ini": "j",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "构",
+   "py": "gou4",
+   "ini": "g",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "某",
+   "py": "mou3",
+   "ini": "m",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "栋",
+   "py": "dong4",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "校",
+   "py": "xiao4",
+   "ini": "x",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "桠",
+   "py": "ya1",
+   "ini": "y",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "桦",
+   "py": "hua4",
+   "ini": "h",
+   "fin": "ua",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "桨",
+   "py": "jiang3",
+   "ini": "j",
+   "fin": "iang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "梨",
+   "py": "li2",
+   "ini": "l",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "梯",
+   "py": "ti1",
+   "ini": "t",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "梵",
+   "py": "fan4",
+   "ini": "f",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "棂",
+   "py": "ling2",
+   "ini": "l",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "棕",
+   "py": "zong1",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "森",
+   "py": "sen1",
+   "ini": "s",
+   "fin": "en",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "椅",
+   "py": "yi3",
+   "ini": "y",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "楂",
+   "py": "zha1",
+   "ini": "zh",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "楚",
+   "py": "chu3",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "模",
+   "py": "mo2",
+   "ini": "m",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "橱",
+   "py": "chu2",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "欲",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "歇",
+   "py": "xie1",
+   "ini": "x",
+   "fin": "ie",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "步",
+   "py": "bu4",
+   "ini": "b",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "死",
+   "py": "si3",
+   "ini": "s",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "残",
+   "py": "can2",
+   "ini": "c",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "殓",
+   "py": "lian4",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "毁",
+   "py": "hui3",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "求",
+   "py": "qiu2",
+   "ini": "q",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "汐",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "污",
+   "py": "wu1",
+   "ini": "w",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "沃",
+   "py": "wo4",
+   "ini": "w",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "沉",
+   "py": "chen2",
+   "ini": "ch",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "沒",
+   "py": "mei2",
+   "ini": "m",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "沙",
+   "py": "sha1",
+   "ini": "sh",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "沧",
+   "py": "cang1",
+   "ini": "c",
+   "fin": "ang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "沫",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "沮",
+   "py": "ju3",
+   "ini": "j",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "沱",
+   "py": "tuo2",
+   "ini": "t",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "河",
+   "py": "he2",
+   "ini": "h",
+   "fin": "e",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "治",
+   "py": "zhi4",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "泊",
+   "py": "po1",
+   "ini": "p",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "泓",
+   "py": "hong2",
+   "ini": "h",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "泣",
+   "py": "qi4",
+   "ini": "q",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "泥",
+   "py": "ni2",
+   "ini": "n",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "泻",
+   "py": "xie4",
+   "ini": "x",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "洁",
+   "py": "jie2",
+   "ini": "j",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "洞",
+   "py": "dong4",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "洲",
+   "py": "zhou1",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "派",
+   "py": "pai4",
+   "ini": "p",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "测",
+   "py": "ce4",
+   "ini": "c",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "浴",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "涉",
+   "py": "she4",
+   "ini": "sh",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "淇",
+   "py": "qi2",
+   "ini": "q",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "添",
+   "py": "tian1",
+   "ini": "t",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "清",
+   "py": "qing1",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "渊",
+   "py": "yuan1",
+   "ini": "y",
+   "fin": "uan",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "渔",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "渝",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "游",
+   "py": "you2",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "湿",
+   "py": "shi1",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "溅",
+   "py": "jian4",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "溜",
+   "py": "liu1",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "溺",
+   "py": "ni4",
+   "ini": "n",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "滋",
+   "py": "zi1",
+   "ini": "z",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "滚",
+   "py": "gun3",
+   "ini": "g",
+   "fin": "un",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "漏",
+   "py": "lou4",
+   "ini": "l",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "漫",
+   "py": "man4",
+   "ini": "m",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "潜",
+   "py": "qian2",
+   "ini": "q",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "潢",
+   "py": "huang2",
+   "ini": "h",
+   "fin": "uang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "灌",
+   "py": "guan4",
+   "ini": "g",
+   "fin": "uan",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "炎",
+   "py": "yan2",
+   "ini": "y",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "炙",
+   "py": "zhi4",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "炬",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "炼",
+   "py": "lian4",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "然",
+   "py": "ran2",
+   "ini": "r",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "煎",
+   "py": "jian1",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "照",
+   "py": "zhao4",
+   "ini": "zh",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "熟",
+   "py": "shu2",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "牡",
+   "py": "mu3",
+   "ini": "m",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "物",
+   "py": "wu4",
+   "ini": "w",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "牺",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "玫",
+   "py": "mei2",
+   "ini": "m",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "现",
+   "py": "xian4",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "玲",
+   "py": "ling2",
+   "ini": "l",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "珠",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "班",
+   "py": "ban1",
+   "ini": "b",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "琉",
+   "py": "liu2",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "瑰",
+   "py": "gui1",
+   "ini": "g",
+   "fin": "ui",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "璃",
+   "py": "li2",
+   "ini": "l",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "瓦",
+   "py": "wa3",
+   "ini": "w",
+   "fin": "a",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "田",
+   "py": "tian2",
+   "ini": "t",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "疆",
+   "py": "jiang1",
+   "ini": "j",
+   "fin": "iang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "疗",
+   "py": "liao2",
+   "ini": "l",
+   "fin": "iao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "痂",
+   "py": "jia1",
+   "ini": "j",
+   "fin": "ia",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "痕",
+   "py": "hen2",
+   "ini": "h",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "癯",
+   "py": "qu2",
+   "ini": "q",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "登",
+   "py": "deng1",
+   "ini": "d",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "的",
+   "py": "de",
+   "ini": "d",
+   "fin": "e",
+   "tone": 0,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "皇",
+   "py": "huang2",
+   "ini": "h",
+   "fin": "uang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "皓",
+   "py": "hao4",
+   "ini": "h",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "皱",
+   "py": "zhou4",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "盘",
+   "py": "pan2",
+   "ini": "p",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "目",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "盲",
+   "py": "mang2",
+   "ini": "m",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "盾",
+   "py": "dun4",
+   "ini": "d",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "眠",
+   "py": "mian2",
+   "ini": "m",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "眺",
+   "py": "tiao4",
+   "ini": "t",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "瞅",
+   "py": "chou3",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "瞬",
+   "py": "shun4",
+   "ini": "sh",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "矮",
+   "py": "ai3",
+   "ini": "",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "磷",
+   "py": "lin2",
+   "ini": "l",
+   "fin": "in",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "离",
+   "py": "li2",
+   "ini": "l",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "秀",
+   "py": "xiu4",
+   "ini": "x",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "科",
+   "py": "ke1",
+   "ini": "k",
+   "fin": "e",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "穗",
+   "py": "sui4",
+   "ini": "s",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "窝",
+   "py": "wo1",
+   "ini": "w",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "竖",
+   "py": "shu4",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "童",
+   "py": "tong2",
+   "ini": "t",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "竭",
+   "py": "jie2",
+   "ini": "j",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "竹",
+   "py": "zhu2",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "笃",
+   "py": "du3",
+   "ini": "d",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "笔",
+   "py": "bi3",
+   "ini": "b",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "筑",
+   "py": "zhu4",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "管",
+   "py": "guan3",
+   "ini": "g",
+   "fin": "uan",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "箱",
+   "py": "xiang1",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "粉",
+   "py": "fen3",
+   "ini": "f",
+   "fin": "en",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "糕",
+   "py": "gao1",
+   "ini": "g",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "給",
+   "py": "gei3",
+   "ini": "g",
+   "fin": "ei",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "絮",
+   "py": "xu4",
+   "ini": "x",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "红",
+   "py": "hong2",
+   "ini": "h",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "约",
+   "py": "yue1",
+   "ini": "y",
+   "fin": "ue",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "纬",
+   "py": "wei3",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "纷",
+   "py": "fen1",
+   "ini": "f",
+   "fin": "en",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "纺",
+   "py": "fang3",
+   "ini": "f",
+   "fin": "ang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "练",
+   "py": "lian4",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "织",
+   "py": "zhi1",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "终",
+   "py": "zhong1",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "结",
+   "py": "jie2",
+   "ini": "j",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "络",
+   "py": "luo4",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "继",
+   "py": "ji4",
+   "ini": "j",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "绪",
+   "py": "xu4",
+   "ini": "x",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "续",
+   "py": "xu4",
+   "ini": "x",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "缕",
+   "py": "lv3",
+   "ini": "n",
+   "fin": "v",
+   "tone": 3,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "缠",
+   "py": "chan2",
+   "ini": "ch",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "缤",
+   "py": "bin1",
+   "ini": "b",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "罗",
+   "py": "luo2",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "罚",
+   "py": "fa2",
+   "ini": "f",
+   "fin": "a",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "罢",
+   "py": "ba4",
+   "ini": "b",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "罩",
+   "py": "zhao4",
+   "ini": "zh",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "而",
+   "py": "er2",
+   "ini": "",
+   "fin": "er",
+   "tone": 2,
+   "nucleus": "UNSCORED",
+   "ini_group": "zero"
+  },
+  {
+   "char": "耶",
+   "py": "ye2",
+   "ini": "y",
+   "fin": "e",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "聊",
+   "py": "liao2",
+   "ini": "l",
+   "fin": "iao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "职",
+   "py": "zhi2",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "肚",
+   "py": "du4",
+   "ini": "d",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "股",
+   "py": "gu3",
+   "ini": "g",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "肺",
+   "py": "fei4",
+   "ini": "f",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "胶",
+   "py": "jiao1",
+   "ini": "j",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "胸",
+   "py": "xiong1",
+   "ini": "x",
+   "fin": "iong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "脱",
+   "py": "tuo1",
+   "ini": "t",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "腊",
+   "py": "la4",
+   "ini": "l",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "腿",
+   "py": "tui3",
+   "ini": "t",
+   "fin": "ui",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "臂",
+   "py": "bi4",
+   "ini": "b",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "至",
+   "py": "zhi4",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "舞",
+   "py": "wu3",
+   "ini": "w",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "舟",
+   "py": "zhou1",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "航",
+   "py": "hang2",
+   "ini": "h",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "花",
+   "py": "hua1",
+   "ini": "h",
+   "fin": "ua",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "苇",
+   "py": "wei3",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "英",
+   "py": "ying1",
+   "ini": "y",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "茧",
+   "py": "jian3",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "茵",
+   "py": "yin1",
+   "ini": "y",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "荡",
+   "py": "dang4",
+   "ini": "d",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "莉",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "莫",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "萧",
+   "py": "xiao1",
+   "ini": "x",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "蒙",
+   "py": "meng2",
+   "ini": "m",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "蒸",
+   "py": "zheng1",
+   "ini": "zh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "蒹",
+   "py": "jian1",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "薄",
+   "py": "bao2",
+   "ini": "b",
+   "fin": "ao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "藓",
+   "py": "xian3",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "虑",
+   "py": "lv4",
+   "ini": "n",
+   "fin": "v",
+   "tone": 4,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "虫",
+   "py": "chong2",
+   "ini": "ch",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "蚓",
+   "py": "yin3",
+   "ini": "y",
+   "fin": "in",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "蚕",
+   "py": "can2",
+   "ini": "c",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "蚯",
+   "py": "qiu1",
+   "ini": "q",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "蛛",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "蜜",
+   "py": "mi4",
+   "ini": "m",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "蝴",
+   "py": "hu2",
+   "ini": "h",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "螂",
+   "py": "lang2",
+   "ini": "l",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "衔",
+   "py": "xian2",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "补",
+   "py": "bu3",
+   "ini": "b",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "表",
+   "py": "biao3",
+   "ini": "b",
+   "fin": "iao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "衷",
+   "py": "zhong1",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "袍",
+   "py": "pao2",
+   "ini": "p",
+   "fin": "ao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "袱",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "裳",
+   "py": "shang",
+   "ini": "sh",
+   "fin": "ang",
+   "tone": 0,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "褛",
+   "py": "lv3",
+   "ini": "n",
+   "fin": "v",
+   "tone": 3,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "覆",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "觉",
+   "py": "jue2",
+   "ini": "j",
+   "fin": "ue",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "警",
+   "py": "jing3",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "计",
+   "py": "ji4",
+   "ini": "j",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "讯",
+   "py": "xun4",
+   "ini": "x",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "诅",
+   "py": "zu3",
+   "ini": "z",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "诉",
+   "py": "su4",
+   "ini": "s",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "试",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "误",
+   "py": "wu4",
+   "ini": "w",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "诸",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "诺",
+   "py": "nuo4",
+   "ini": "n",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "谍",
+   "py": "die2",
+   "ini": "d",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "谢",
+   "py": "xie4",
+   "ini": "x",
+   "fin": "ie",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "谱",
+   "py": "pu3",
+   "ini": "p",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "谲",
+   "py": "jue2",
+   "ini": "j",
+   "fin": "ue",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "谷",
+   "py": "gu3",
+   "ini": "g",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "责",
+   "py": "ze2",
+   "ini": "z",
+   "fin": "e",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "货",
+   "py": "huo4",
+   "ini": "h",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "贱",
+   "py": "jian4",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "费",
+   "py": "fei4",
+   "ini": "f",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "资",
+   "py": "zi1",
+   "ini": "z",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "赧",
+   "py": "nan3",
+   "ini": "n",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "赴",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "赶",
+   "py": "gan3",
+   "ini": "g",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "起",
+   "py": "qi3",
+   "ini": "q",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "足",
+   "py": "zu2",
+   "ini": "z",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "跎",
+   "py": "tuo2",
+   "ini": "t",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "路",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "跹",
+   "py": "xian1",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "踪",
+   "py": "zong1",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "踮",
+   "py": "dian3",
+   "ini": "d",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "躲",
+   "py": "duo3",
+   "ini": "d",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "轰",
+   "py": "hong1",
+   "ini": "h",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "轴",
+   "py": "zhou2",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "较",
+   "py": "jiao4",
+   "ini": "j",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "辜",
+   "py": "gu1",
+   "ini": "g",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "辩",
+   "py": "bian4",
+   "ini": "b",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "逅",
+   "py": "hou4",
+   "ini": "h",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "逆",
+   "py": "ni4",
+   "ini": "n",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "逝",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "遍",
+   "py": "bian4",
+   "ini": "b",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "遥",
+   "py": "yao2",
+   "ini": "y",
+   "fin": "ao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "避",
+   "py": "bi4",
+   "ini": "b",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "郁",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "都",
+   "py": "dou1",
+   "ini": "d",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "醒",
+   "py": "xing3",
+   "ini": "x",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "里",
+   "py": "li3",
+   "ini": "l",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "金",
+   "py": "jin1",
+   "ini": "j",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "钟",
+   "py": "zhong1",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "钻",
+   "py": "zuan1",
+   "ini": "z",
+   "fin": "uan",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "铭",
+   "py": "ming2",
+   "ini": "m",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "铸",
+   "py": "zhu4",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "铺",
+   "py": "pu4",
+   "ini": "p",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "锈",
+   "py": "xiu4",
+   "ini": "x",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "锦",
+   "py": "jin3",
+   "ini": "j",
+   "fin": "in",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "镜",
+   "py": "jing4",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "闲",
+   "py": "xian2",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "闻",
+   "py": "wen2",
+   "ini": "w",
+   "fin": "en",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "阻",
+   "py": "zu3",
+   "ini": "z",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "附",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "陆",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "除",
+   "py": "chu2",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "隐",
+   "py": "yin3",
+   "ini": "y",
+   "fin": "in",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "隙",
+   "py": "xi4",
+   "ini": "x",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "雾",
+   "py": "wu4",
+   "ini": "w",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "需",
+   "py": "xu1",
+   "ini": "x",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "霓",
+   "py": "ni2",
+   "ini": "n",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "靠",
+   "py": "kao4",
+   "ini": "k",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "顶",
+   "py": "ding3",
+   "ini": "d",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "饮",
+   "py": "yin3",
+   "ini": "y",
+   "fin": "in",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "首",
+   "py": "shou3",
+   "ini": "sh",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "驯",
+   "py": "xun4",
+   "ini": "x",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "驰",
+   "py": "chi2",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "驳",
+   "py": "bo2",
+   "ini": "b",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "驾",
+   "py": "jia4",
+   "ini": "j",
+   "fin": "ia",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "骄",
+   "py": "jiao1",
+   "ini": "j",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "骑",
+   "py": "qi2",
+   "ini": "q",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "骨",
+   "py": "gu3",
+   "ini": "g",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "鳞",
+   "py": "lin2",
+   "ini": "l",
+   "fin": "in",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "鸿",
+   "py": "hong2",
+   "ini": "h",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "麋",
+   "py": "mi2",
+   "ini": "m",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "麦",
+   "py": "mai4",
+   "ini": "m",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "鼓",
+   "py": "gu3",
+   "ini": "g",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "鼾",
+   "py": "han1",
+   "ini": "h",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  }
+ ],
+ "holdout": [
+  {
+   "char": "专",
+   "py": "zhuan1",
+   "ini": "zh",
+   "fin": "uan",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "中",
+   "py": "zhong1",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "丽",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "举",
+   "py": "ju3",
+   "ini": "j",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "之",
+   "py": "zhi1",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "乎",
+   "py": "hu1",
+   "ini": "h",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "书",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "买",
+   "py": "mai3",
+   "ini": "m",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "了",
+   "py": "le",
+   "ini": "l",
+   "fin": "e",
+   "tone": 0,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "亏",
+   "py": "kui1",
+   "ini": "k",
+   "fin": "ui",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "井",
+   "py": "jing3",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "交",
+   "py": "jiao1",
+   "ini": "j",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "产",
+   "py": "chan3",
+   "ini": "ch",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "享",
+   "py": "xiang3",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "仇",
+   "py": "chou2",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "今",
+   "py": "jin1",
+   "ini": "j",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "仔",
+   "py": "zai3",
+   "ini": "z",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "付",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "仙",
+   "py": "xian1",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "以",
+   "py": "yi3",
+   "ini": "y",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "们",
+   "py": "men",
+   "ini": "m",
+   "fin": "en",
+   "tone": 0,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "价",
+   "py": "jia4",
+   "ini": "j",
+   "fin": "ia",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "伊",
+   "py": "yi1",
+   "ini": "y",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "伐",
+   "py": "fa2",
+   "ini": "f",
+   "fin": "a",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "伙",
+   "py": "huo3",
+   "ini": "h",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "会",
+   "py": "hui4",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "位",
+   "py": "wei4",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "低",
+   "py": "di1",
+   "ini": "d",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "何",
+   "py": "he2",
+   "ini": "h",
+   "fin": "e",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "余",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "佛",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "例",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "侏",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "侠",
+   "py": "xia2",
+   "ini": "x",
+   "fin": "ia",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "侧",
+   "py": "ce4",
+   "ini": "c",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "侵",
+   "py": "qin1",
+   "ini": "q",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "俊",
+   "py": "jun4",
+   "ini": "j",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "俘",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "修",
+   "py": "xiu1",
+   "ini": "x",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "倥",
+   "py": "kong1",
+   "ini": "k",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "停",
+   "py": "ting2",
+   "ini": "t",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "偬",
+   "py": "zong3",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "偶",
+   "py": "ou3",
+   "ini": "",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "zero"
+  },
+  {
+   "char": "偷",
+   "py": "tou1",
+   "ini": "t",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "儒",
+   "py": "ru2",
+   "ini": "r",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "儿",
+   "py": "er2",
+   "ini": "",
+   "fin": "er",
+   "tone": 2,
+   "nucleus": "UNSCORED",
+   "ini_group": "zero"
+  },
+  {
+   "char": "充",
+   "py": "chong1",
+   "ini": "ch",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "兼",
+   "py": "jian1",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "兽",
+   "py": "shou4",
+   "ini": "sh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "冢",
+   "py": "zhong3",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "冬",
+   "py": "dong1",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "冻",
+   "py": "dong4",
+   "ini": "d",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "凝",
+   "py": "ning2",
+   "ini": "n",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "凶",
+   "py": "xiong1",
+   "ini": "x",
+   "fin": "iong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "出",
+   "py": "chu1",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "刑",
+   "py": "xing2",
+   "ini": "x",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "刚",
+   "py": "gang1",
+   "ini": "g",
+   "fin": "ang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "初",
+   "py": "chu1",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "到",
+   "py": "dao4",
+   "ini": "d",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "刺",
+   "py": "ci4",
+   "ini": "c",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "前",
+   "py": "qian2",
+   "ini": "q",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "力",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "励",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "匹",
+   "py": "pi3",
+   "ini": "p",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "区",
+   "py": "qu1",
+   "ini": "q",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "升",
+   "py": "sheng1",
+   "ini": "sh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "午",
+   "py": "wu3",
+   "ini": "w",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "华",
+   "py": "hua2",
+   "ini": "h",
+   "fin": "ua",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "历",
+   "py": "li4",
+   "ini": "l",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "原",
+   "py": "yuan2",
+   "ini": "y",
+   "fin": "uan",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "厢",
+   "py": "xiang1",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "厦",
+   "py": "sha4",
+   "ini": "sh",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "去",
+   "py": "qu4",
+   "ini": "q",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "反",
+   "py": "fan3",
+   "ini": "f",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "叔",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "变",
+   "py": "bian4",
+   "ini": "b",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "古",
+   "py": "gu3",
+   "ini": "g",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "可",
+   "py": "ke3",
+   "ini": "k",
+   "fin": "e",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "右",
+   "py": "you4",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "合",
+   "py": "he2",
+   "ini": "h",
+   "fin": "e",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "吐",
+   "py": "tu3",
+   "ini": "t",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "否",
+   "py": "fou3",
+   "ini": "f",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "启",
+   "py": "qi3",
+   "ini": "q",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "吸",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "呆",
+   "py": "dai1",
+   "ini": "d",
+   "fin": "ai",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "呜",
+   "py": "wu1",
+   "ini": "w",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "周",
+   "py": "zhou1",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "味",
+   "py": "wei4",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "呵",
+   "py": "he1",
+   "ini": "h",
+   "fin": "e",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "呼",
+   "py": "hu1",
+   "ini": "h",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "咐",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "咒",
+   "py": "zhou4",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "咖",
+   "py": "ka1",
+   "ini": "k",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "哄",
+   "py": "hong3",
+   "ini": "h",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "响",
+   "py": "xiang3",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "哥",
+   "py": "ge1",
+   "ini": "g",
+   "fin": "e",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "哦",
+   "py": "o2",
+   "ini": "",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "zero"
+  },
+  {
+   "char": "哽",
+   "py": "geng3",
+   "ini": "g",
+   "fin": "eng",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "啊",
+   "py": "a",
+   "ini": "",
+   "fin": "a",
+   "tone": 0,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "喉",
+   "py": "hou2",
+   "ini": "h",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "喔",
+   "py": "o1",
+   "ini": "",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "zero"
+  },
+  {
+   "char": "喜",
+   "py": "xi3",
+   "ini": "x",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "嘱",
+   "py": "zhu3",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "嘴",
+   "py": "zui3",
+   "ini": "z",
+   "fin": "ui",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "嚼",
+   "py": "jue2",
+   "ini": "j",
+   "fin": "ue",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "园",
+   "py": "yuan2",
+   "ini": "y",
+   "fin": "uan",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "固",
+   "py": "gu4",
+   "ini": "g",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "土",
+   "py": "tu3",
+   "ini": "t",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "坡",
+   "py": "po1",
+   "ini": "p",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "坷",
+   "py": "ke3",
+   "ini": "k",
+   "fin": "e",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "垂",
+   "py": "chui2",
+   "ini": "ch",
+   "fin": "ui",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "基",
+   "py": "ji1",
+   "ini": "j",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "堤",
+   "py": "di1",
+   "ini": "d",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "堵",
+   "py": "du3",
+   "ini": "d",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "壁",
+   "py": "bi4",
+   "ini": "b",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "声",
+   "py": "sheng1",
+   "ini": "sh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "夏",
+   "py": "xia4",
+   "ini": "x",
+   "fin": "ia",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "失",
+   "py": "shi1",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "夺",
+   "py": "duo2",
+   "ini": "d",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "奏",
+   "py": "zou4",
+   "ini": "z",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "套",
+   "py": "tao4",
+   "ini": "t",
+   "fin": "ao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "女",
+   "py": "nv3",
+   "ini": "n",
+   "fin": "v",
+   "tone": 3,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "妒",
+   "py": "du4",
+   "ini": "d",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "妥",
+   "py": "tuo3",
+   "ini": "t",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "姓",
+   "py": "xing4",
+   "ini": "x",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "娱",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "娶",
+   "py": "qu3",
+   "ini": "q",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "婆",
+   "py": "po2",
+   "ini": "p",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "孔",
+   "py": "kong3",
+   "ini": "k",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "孜",
+   "py": "zi1",
+   "ini": "z",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "宁",
+   "py": "ning2",
+   "ini": "n",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "完",
+   "py": "wan2",
+   "ini": "w",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "宛",
+   "py": "wan3",
+   "ini": "w",
+   "fin": "an",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "宝",
+   "py": "bao3",
+   "ini": "b",
+   "fin": "ao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "室",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "寇",
+   "py": "kou4",
+   "ini": "k",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "寒",
+   "py": "han2",
+   "ini": "h",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "寓",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "对",
+   "py": "dui4",
+   "ini": "d",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "射",
+   "py": "she4",
+   "ini": "sh",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "尔",
+   "py": "er3",
+   "ini": "",
+   "fin": "er",
+   "tone": 3,
+   "nucleus": "UNSCORED",
+   "ini_group": "zero"
+  },
+  {
+   "char": "就",
+   "py": "jiu4",
+   "ini": "j",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "居",
+   "py": "ju1",
+   "ini": "j",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "屋",
+   "py": "wu1",
+   "ini": "w",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "屏",
+   "py": "ping2",
+   "ini": "p",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "屐",
+   "py": "ji1",
+   "ini": "j",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "岛",
+   "py": "dao3",
+   "ini": "d",
+   "fin": "ao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "崇",
+   "py": "chong2",
+   "ini": "ch",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "左",
+   "py": "zuo3",
+   "ini": "z",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "巨",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "巫",
+   "py": "wu1",
+   "ini": "w",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "已",
+   "py": "yi3",
+   "ini": "y",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "师",
+   "py": "shi1",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "帮",
+   "py": "bang1",
+   "ini": "b",
+   "fin": "ang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "庄",
+   "py": "zhuang1",
+   "ini": "zh",
+   "fin": "uang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "庆",
+   "py": "qing4",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "底",
+   "py": "di3",
+   "ini": "d",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "度",
+   "py": "du4",
+   "ini": "d",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "庭",
+   "py": "ting2",
+   "ini": "t",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "延",
+   "py": "yan2",
+   "ini": "y",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "弄",
+   "py": "nong4",
+   "ini": "n",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "弥",
+   "py": "mi2",
+   "ini": "m",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "弧",
+   "py": "hu2",
+   "ini": "h",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "弩",
+   "py": "nu3",
+   "ini": "n",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "弱",
+   "py": "ruo4",
+   "ini": "r",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "录",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "彷",
+   "py": "pang2",
+   "ini": "p",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "彼",
+   "py": "bi3",
+   "ini": "b",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "徐",
+   "py": "xu2",
+   "ini": "x",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "徒",
+   "py": "tu2",
+   "ini": "t",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "忍",
+   "py": "ren3",
+   "ini": "r",
+   "fin": "en",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "志",
+   "py": "zhi4",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "忙",
+   "py": "mang2",
+   "ini": "m",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "忽",
+   "py": "hu1",
+   "ini": "h",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "怕",
+   "py": "pa4",
+   "ini": "p",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "急",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "总",
+   "py": "zong3",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "恍",
+   "py": "huang3",
+   "ini": "h",
+   "fin": "uang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "恐",
+   "py": "kong3",
+   "ini": "k",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "恢",
+   "py": "hui1",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "恶",
+   "py": "e4",
+   "ini": "",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "zero"
+  },
+  {
+   "char": "恻",
+   "py": "ce4",
+   "ini": "c",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "恼",
+   "py": "nao3",
+   "ini": "n",
+   "fin": "ao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "悄",
+   "py": "qiao1",
+   "ini": "q",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "悔",
+   "py": "hui3",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "悲",
+   "py": "bei1",
+   "ini": "b",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "情",
+   "py": "qing2",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "惠",
+   "py": "hui4",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "惭",
+   "py": "can2",
+   "ini": "c",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "想",
+   "py": "xiang3",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "愈",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "愕",
+   "py": "e4",
+   "ini": "",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "zero"
+  },
+  {
+   "char": "慰",
+   "py": "wei4",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "懦",
+   "py": "nuo4",
+   "ini": "n",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "战",
+   "py": "zhan4",
+   "ini": "zh",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "扑",
+   "py": "pu1",
+   "ini": "p",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "扛",
+   "py": "kang2",
+   "ini": "k",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "执",
+   "py": "zhi2",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "抖",
+   "py": "dou3",
+   "ini": "d",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "抢",
+   "py": "qiang3",
+   "ini": "q",
+   "fin": "iang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "披",
+   "py": "pi1",
+   "ini": "p",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "抵",
+   "py": "di3",
+   "ini": "d",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "抹",
+   "py": "mo3",
+   "ini": "m",
+   "fin": "o",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "拼",
+   "py": "pin1",
+   "ini": "p",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "按",
+   "py": "an4",
+   "ini": "",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "捏",
+   "py": "nie1",
+   "ini": "n",
+   "fin": "ie",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "捞",
+   "py": "lao1",
+   "ini": "l",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "排",
+   "py": "pai2",
+   "ini": "p",
+   "fin": "ai",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "接",
+   "py": "jie1",
+   "ini": "j",
+   "fin": "ie",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "控",
+   "py": "kong4",
+   "ini": "k",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "措",
+   "py": "cuo4",
+   "ini": "c",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "搏",
+   "py": "bo2",
+   "ini": "b",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "搜",
+   "py": "sou1",
+   "ini": "s",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "摘",
+   "py": "zhai1",
+   "ini": "zh",
+   "fin": "ai",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "摸",
+   "py": "mo1",
+   "ini": "m",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "撇",
+   "py": "pie1",
+   "ini": "p",
+   "fin": "ie",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "撕",
+   "py": "si1",
+   "ini": "s",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "撩",
+   "py": "liao1",
+   "ini": "l",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "撼",
+   "py": "han4",
+   "ini": "h",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "擦",
+   "py": "ca1",
+   "ini": "c",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "攀",
+   "py": "pan1",
+   "ini": "p",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "支",
+   "py": "zhi1",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "收",
+   "py": "shou1",
+   "ini": "sh",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "故",
+   "py": "gu4",
+   "ini": "g",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "敞",
+   "py": "chang3",
+   "ini": "ch",
+   "fin": "ang",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "敬",
+   "py": "jing4",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "数",
+   "py": "shu4",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "料",
+   "py": "liao4",
+   "ini": "l",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "旅",
+   "py": "lv3",
+   "ini": "n",
+   "fin": "v",
+   "tone": 3,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "旧",
+   "py": "jiu4",
+   "ini": "j",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "旭",
+   "py": "xu4",
+   "ini": "x",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "映",
+   "py": "ying4",
+   "ini": "y",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "昨",
+   "py": "zuo2",
+   "ini": "z",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "晕",
+   "py": "yun1",
+   "ini": "y",
+   "fin": "un",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "晦",
+   "py": "hui4",
+   "ini": "h",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "晴",
+   "py": "qing2",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "晶",
+   "py": "jing1",
+   "ini": "j",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "暧",
+   "py": "ai4",
+   "ini": "",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "曾",
+   "py": "ceng2",
+   "ini": "c",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "替",
+   "py": "ti4",
+   "ini": "t",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "机",
+   "py": "ji1",
+   "ini": "j",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "杯",
+   "py": "bei1",
+   "ini": "b",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "松",
+   "py": "song1",
+   "ini": "s",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "枯",
+   "py": "ku1",
+   "ini": "k",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "柳",
+   "py": "liu3",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "柿",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "栏",
+   "py": "lan2",
+   "ini": "l",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "框",
+   "py": "kuang1",
+   "ini": "k",
+   "fin": "uang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "梅",
+   "py": "mei2",
+   "ini": "m",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "梳",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "棘",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "榈",
+   "py": "lv2",
+   "ini": "n",
+   "fin": "v",
+   "tone": 2,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "榴",
+   "py": "liu2",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "檀",
+   "py": "tan2",
+   "ini": "t",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "武",
+   "py": "wu3",
+   "ini": "w",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "殊",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "殿",
+   "py": "dian4",
+   "ini": "d",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "比",
+   "py": "bi3",
+   "ini": "b",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "毕",
+   "py": "bi4",
+   "ini": "b",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "毫",
+   "py": "hao2",
+   "ini": "h",
+   "fin": "ao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "氢",
+   "py": "qing1",
+   "ini": "q",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "永",
+   "py": "yong3",
+   "ini": "y",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "汹",
+   "py": "xiong1",
+   "ini": "x",
+   "fin": "iong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "沸",
+   "py": "fei4",
+   "ini": "f",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "泞",
+   "py": "ning4",
+   "ini": "n",
+   "fin": "ing",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "波",
+   "py": "bo1",
+   "ini": "b",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "泰",
+   "py": "tai4",
+   "ini": "t",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "泳",
+   "py": "yong3",
+   "ini": "y",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "泼",
+   "py": "po1",
+   "ini": "p",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "洗",
+   "py": "xi3",
+   "ini": "x",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "洛",
+   "py": "luo4",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "流",
+   "py": "liu2",
+   "ini": "l",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "浊",
+   "py": "zhuo2",
+   "ini": "zh",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "浓",
+   "py": "nong2",
+   "ini": "n",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "涤",
+   "py": "di2",
+   "ini": "d",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "润",
+   "py": "run4",
+   "ini": "r",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "涧",
+   "py": "jian4",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "淤",
+   "py": "yu1",
+   "ini": "y",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "淹",
+   "py": "yan1",
+   "ini": "y",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "温",
+   "py": "wen1",
+   "ini": "w",
+   "fin": "en",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "渺",
+   "py": "miao3",
+   "ini": "m",
+   "fin": "iao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "湃",
+   "py": "pai4",
+   "ini": "p",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "湖",
+   "py": "hu2",
+   "ini": "h",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "溃",
+   "py": "kui4",
+   "ini": "k",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "溢",
+   "py": "yi4",
+   "ini": "y",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "溯",
+   "py": "su4",
+   "ini": "s",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "潇",
+   "py": "xiao1",
+   "ini": "x",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "潋",
+   "py": "lian4",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "激",
+   "py": "ji1",
+   "ini": "j",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "濡",
+   "py": "ru2",
+   "ini": "r",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "火",
+   "py": "huo3",
+   "ini": "h",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "灵",
+   "py": "ling2",
+   "ini": "l",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "炉",
+   "py": "lu2",
+   "ini": "l",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "点",
+   "py": "dian3",
+   "ini": "d",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "炽",
+   "py": "chi4",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "烛",
+   "py": "zhu2",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "烦",
+   "py": "fan2",
+   "ini": "f",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "烬",
+   "py": "jin4",
+   "ini": "j",
+   "fin": "in",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "熊",
+   "py": "xiong2",
+   "ini": "x",
+   "fin": "iong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "燕",
+   "py": "yan4",
+   "ini": "y",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "牛",
+   "py": "niu2",
+   "ini": "n",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "牧",
+   "py": "mu4",
+   "ini": "m",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "犯",
+   "py": "fan4",
+   "ini": "f",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "犹",
+   "py": "you2",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "狗",
+   "py": "gou3",
+   "ini": "g",
+   "fin": "ou",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "独",
+   "py": "du2",
+   "ini": "d",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "狱",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "猝",
+   "py": "cu4",
+   "ini": "c",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "猪",
+   "py": "zhu1",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "率",
+   "py": "lv4",
+   "ini": "n",
+   "fin": "v",
+   "tone": 4,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "玉",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "玻",
+   "py": "bo1",
+   "ini": "b",
+   "fin": "o",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "珀",
+   "py": "po4",
+   "ini": "p",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "珍",
+   "py": "zhen1",
+   "ini": "zh",
+   "fin": "en",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "珑",
+   "py": "long2",
+   "ini": "l",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "球",
+   "py": "qiu2",
+   "ini": "q",
+   "fin": "iu",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "琥",
+   "py": "hu3",
+   "ini": "h",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "瑟",
+   "py": "se4",
+   "ini": "s",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "甜",
+   "py": "tian2",
+   "ini": "t",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "用",
+   "py": "yong4",
+   "ini": "y",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "由",
+   "py": "you2",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "畅",
+   "py": "chang4",
+   "ini": "ch",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "疏",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "疮",
+   "py": "chuang1",
+   "ini": "ch",
+   "fin": "uang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "痴",
+   "py": "chi1",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "瘠",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "皮",
+   "py": "pi2",
+   "ini": "p",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "盈",
+   "py": "ying2",
+   "ini": "y",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "盹",
+   "py": "dun3",
+   "ini": "d",
+   "fin": "un",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "省",
+   "py": "sheng3",
+   "ini": "sh",
+   "fin": "eng",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "眯",
+   "py": "mi1",
+   "ini": "m",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "睁",
+   "py": "zheng1",
+   "ini": "zh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "睬",
+   "py": "cai3",
+   "ini": "c",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "瞧",
+   "py": "qiao2",
+   "ini": "q",
+   "fin": "iao",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "矗",
+   "py": "chu4",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "知",
+   "py": "zhi1",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "碌",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "碎",
+   "py": "sui4",
+   "ini": "s",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "磅",
+   "py": "bang4",
+   "ini": "b",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "磊",
+   "py": "lei3",
+   "ini": "l",
+   "fin": "ei",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "礴",
+   "py": "bo2",
+   "ini": "b",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "示",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "社",
+   "py": "she4",
+   "ini": "sh",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "祖",
+   "py": "zu3",
+   "ini": "z",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "祥",
+   "py": "xiang2",
+   "ini": "x",
+   "fin": "iang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "祸",
+   "py": "huo4",
+   "ini": "h",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "福",
+   "py": "fu2",
+   "ini": "f",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "秃",
+   "py": "tu1",
+   "ini": "t",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "秤",
+   "py": "cheng4",
+   "ini": "ch",
+   "fin": "eng",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "积",
+   "py": "ji1",
+   "ini": "j",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "稍",
+   "py": "shao1",
+   "ini": "sh",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "究",
+   "py": "jiu1",
+   "ini": "j",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "空",
+   "py": "kong1",
+   "ini": "k",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "窦",
+   "py": "dou4",
+   "ini": "d",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "笆",
+   "py": "ba1",
+   "ini": "b",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "第",
+   "py": "di4",
+   "ini": "d",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "笼",
+   "py": "long2",
+   "ini": "l",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "筋",
+   "py": "jin1",
+   "ini": "j",
+   "fin": "in",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "策",
+   "py": "ce4",
+   "ini": "c",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "筝",
+   "py": "zheng1",
+   "ini": "zh",
+   "fin": "eng",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "筹",
+   "py": "chou2",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "签",
+   "py": "qian1",
+   "ini": "q",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "简",
+   "py": "jian3",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "篝",
+   "py": "gou1",
+   "ini": "g",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "籍",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "粗",
+   "py": "cu1",
+   "ini": "c",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "粹",
+   "py": "cui4",
+   "ini": "c",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "粼",
+   "py": "lin2",
+   "ini": "l",
+   "fin": "in",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "糊",
+   "py": "hu2",
+   "ini": "h",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "糜",
+   "py": "mi2",
+   "ini": "m",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "紫",
+   "py": "zi3",
+   "ini": "z",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "纯",
+   "py": "chun2",
+   "ini": "ch",
+   "fin": "un",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "纵",
+   "py": "zong4",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "纶",
+   "py": "lun2",
+   "ini": "l",
+   "fin": "un",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "线",
+   "py": "xian4",
+   "ini": "x",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "统",
+   "py": "tong3",
+   "ini": "t",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "综",
+   "py": "zong1",
+   "ini": "z",
+   "fin": "ong",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "绿",
+   "py": "lv4",
+   "ini": "n",
+   "fin": "v",
+   "tone": 4,
+   "nucleus": "v",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "缄",
+   "py": "jian1",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "缱",
+   "py": "qian3",
+   "ini": "q",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "置",
+   "py": "zhi4",
+   "ini": "zh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "羔",
+   "py": "gao1",
+   "ini": "g",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "群",
+   "py": "qun2",
+   "ini": "q",
+   "fin": "un",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "羽",
+   "py": "yu3",
+   "ini": "y",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "翠",
+   "py": "cui4",
+   "ini": "c",
+   "fin": "ui",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "耍",
+   "py": "shua3",
+   "ini": "sh",
+   "fin": "ua",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "耳",
+   "py": "er3",
+   "ini": "",
+   "fin": "er",
+   "tone": 3,
+   "nucleus": "UNSCORED",
+   "ini_group": "zero"
+  },
+  {
+   "char": "肿",
+   "py": "zhong3",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "背",
+   "py": "bei4",
+   "ini": "b",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "胡",
+   "py": "hu2",
+   "ini": "h",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "胭",
+   "py": "yan1",
+   "ini": "y",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "脉",
+   "py": "mai4",
+   "ini": "m",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "脏",
+   "py": "zang4",
+   "ini": "z",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "脸",
+   "py": "lian3",
+   "ini": "l",
+   "fin": "ian",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "腰",
+   "py": "yao1",
+   "ini": "y",
+   "fin": "ao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "腾",
+   "py": "teng2",
+   "ini": "t",
+   "fin": "eng",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "臭",
+   "py": "chou4",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "臾",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "舒",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "般",
+   "py": "ban1",
+   "ini": "b",
+   "fin": "an",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "芜",
+   "py": "wu2",
+   "ini": "w",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "芦",
+   "py": "lu2",
+   "ini": "l",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "苦",
+   "py": "ku3",
+   "ini": "k",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "苹",
+   "py": "ping2",
+   "ini": "p",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "茫",
+   "py": "mang2",
+   "ini": "m",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "荒",
+   "py": "huang1",
+   "ini": "h",
+   "fin": "uang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "荣",
+   "py": "rong2",
+   "ini": "r",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "莹",
+   "py": "ying2",
+   "ini": "y",
+   "fin": "ing",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "菩",
+   "py": "pu2",
+   "ini": "p",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "萎",
+   "py": "wei1",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "落",
+   "py": "luo4",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "著",
+   "py": "zhu4",
+   "ini": "zh",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "蓦",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "蔓",
+   "py": "man4",
+   "ini": "m",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "蔚",
+   "py": "wei4",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "蕩",
+   "py": "dang4",
+   "ini": "d",
+   "fin": "ang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "薇",
+   "py": "wei1",
+   "ini": "w",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "藉",
+   "py": "ji2",
+   "ini": "j",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "虎",
+   "py": "hu3",
+   "ini": "h",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "虏",
+   "py": "lu3",
+   "ini": "l",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "虚",
+   "py": "xu1",
+   "ini": "x",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "虽",
+   "py": "sui1",
+   "ini": "s",
+   "fin": "ui",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "蜒",
+   "py": "yan2",
+   "ini": "y",
+   "fin": "an",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "蠢",
+   "py": "chun3",
+   "ini": "ch",
+   "fin": "un",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "裙",
+   "py": "qun2",
+   "ini": "q",
+   "fin": "un",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "裸",
+   "py": "luo3",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "规",
+   "py": "gui1",
+   "ini": "g",
+   "fin": "ui",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "触",
+   "py": "chu4",
+   "ini": "ch",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "誓",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "讪",
+   "py": "shan4",
+   "ini": "sh",
+   "fin": "an",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "记",
+   "py": "ji4",
+   "ini": "j",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "设",
+   "py": "she4",
+   "ini": "sh",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "诀",
+   "py": "jue2",
+   "ini": "j",
+   "fin": "ue",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "诈",
+   "py": "zha4",
+   "ini": "zh",
+   "fin": "a",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "语",
+   "py": "yu3",
+   "ini": "y",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "诮",
+   "py": "qiao4",
+   "ini": "q",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "说",
+   "py": "shuo1",
+   "ini": "sh",
+   "fin": "uo",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "谅",
+   "py": "liang4",
+   "ini": "l",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "谋",
+   "py": "mou2",
+   "ini": "m",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "谬",
+   "py": "miu4",
+   "ini": "m",
+   "fin": "iu",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "豆",
+   "py": "dou4",
+   "ini": "d",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "负",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "赋",
+   "py": "fu4",
+   "ini": "f",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "labial"
+  },
+  {
+   "char": "赎",
+   "py": "shu2",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "赐",
+   "py": "ci4",
+   "ini": "c",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "赖",
+   "py": "lai4",
+   "ini": "l",
+   "fin": "ai",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "赤",
+   "py": "chi4",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "趣",
+   "py": "qu4",
+   "ini": "q",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "跃",
+   "py": "yue4",
+   "ini": "y",
+   "fin": "ue",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "距",
+   "py": "ju4",
+   "ini": "j",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "跟",
+   "py": "gen1",
+   "ini": "g",
+   "fin": "en",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "跳",
+   "py": "tiao4",
+   "ini": "t",
+   "fin": "iao",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "踩",
+   "py": "cai3",
+   "ini": "c",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "蹁",
+   "py": "pian2",
+   "ini": "p",
+   "fin": "ian",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "蹄",
+   "py": "ti2",
+   "ini": "t",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "轩",
+   "py": "xuan1",
+   "ini": "x",
+   "fin": "uan",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "输",
+   "py": "shu1",
+   "ini": "sh",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "迅",
+   "py": "xun4",
+   "ini": "x",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "过",
+   "py": "guo4",
+   "ini": "g",
+   "fin": "uo",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "velar"
+  },
+  {
+   "char": "迭",
+   "py": "die2",
+   "ini": "d",
+   "fin": "ie",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "迷",
+   "py": "mi2",
+   "ini": "m",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "适",
+   "py": "shi4",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "速",
+   "py": "su4",
+   "ini": "s",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "逻",
+   "py": "luo2",
+   "ini": "l",
+   "fin": "uo",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "遇",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "邮",
+   "py": "you2",
+   "ini": "y",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "glide"
+  },
+  {
+   "char": "酊",
+   "py": "ding1",
+   "ini": "d",
+   "fin": "ing",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "配",
+   "py": "pei4",
+   "ini": "p",
+   "fin": "ei",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "酒",
+   "py": "jiu3",
+   "ini": "j",
+   "fin": "iu",
+   "tone": 3,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "酬",
+   "py": "chou2",
+   "ini": "ch",
+   "fin": "ou",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "酷",
+   "py": "ku4",
+   "ini": "k",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "重",
+   "py": "zhong4",
+   "ini": "zh",
+   "fin": "ong",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "野",
+   "py": "ye3",
+   "ini": "y",
+   "fin": "e",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "glide"
+  },
+  {
+   "char": "量",
+   "py": "liang4",
+   "ini": "l",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "钝",
+   "py": "dun4",
+   "ini": "d",
+   "fin": "un",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "钢",
+   "py": "gang1",
+   "ini": "g",
+   "fin": "ang",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "锡",
+   "py": "xi1",
+   "ini": "x",
+   "fin": "i",
+   "tone": 1,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "间",
+   "py": "jian1",
+   "ini": "j",
+   "fin": "ian",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "闷",
+   "py": "men4",
+   "ini": "m",
+   "fin": "en",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "阳",
+   "py": "yang2",
+   "ini": "y",
+   "fin": "ang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "陌",
+   "py": "mo4",
+   "ini": "m",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "降",
+   "py": "jiang4",
+   "ini": "j",
+   "fin": "iang",
+   "tone": 4,
+   "nucleus": "a",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "陪",
+   "py": "pei2",
+   "ini": "p",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "隅",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "隆",
+   "py": "long2",
+   "ini": "l",
+   "fin": "ong",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "雕",
+   "py": "diao1",
+   "ini": "d",
+   "fin": "iao",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "雨",
+   "py": "yu3",
+   "ini": "y",
+   "fin": "u",
+   "tone": 3,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "雷",
+   "py": "lei2",
+   "ini": "l",
+   "fin": "ei",
+   "tone": 2,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "霭",
+   "py": "ai3",
+   "ini": "",
+   "fin": "ai",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "zero"
+  },
+  {
+   "char": "露",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "面",
+   "py": "mian4",
+   "ini": "m",
+   "fin": "ian",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "须",
+   "py": "xu1",
+   "ini": "x",
+   "fin": "u",
+   "tone": 1,
+   "nucleus": "u",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "顾",
+   "py": "gu4",
+   "ini": "g",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "velar"
+  },
+  {
+   "char": "领",
+   "py": "ling3",
+   "ini": "l",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "颐",
+   "py": "yi2",
+   "ini": "y",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "glide"
+  },
+  {
+   "char": "飞",
+   "py": "fei1",
+   "ini": "f",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "labial"
+  },
+  {
+   "char": "饱",
+   "py": "bao3",
+   "ini": "b",
+   "fin": "ao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "labial"
+  },
+  {
+   "char": "饼",
+   "py": "bing3",
+   "ini": "b",
+   "fin": "ing",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "馁",
+   "py": "nei3",
+   "ini": "n",
+   "fin": "ei",
+   "tone": 3,
+   "nucleus": "e",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "驭",
+   "py": "yu4",
+   "ini": "y",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "驶",
+   "py": "shi3",
+   "ini": "sh",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "骤",
+   "py": "zhou4",
+   "ini": "zh",
+   "fin": "ou",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "retroflex"
+  },
+  {
+   "char": "鬓",
+   "py": "bin4",
+   "ini": "b",
+   "fin": "in",
+   "tone": 4,
+   "nucleus": "i",
+   "ini_group": "labial"
+  },
+  {
+   "char": "魄",
+   "py": "po4",
+   "ini": "p",
+   "fin": "o",
+   "tone": 4,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "魔",
+   "py": "mo2",
+   "ini": "m",
+   "fin": "o",
+   "tone": 2,
+   "nucleus": "o",
+   "ini_group": "labial"
+  },
+  {
+   "char": "鱼",
+   "py": "yu2",
+   "ini": "y",
+   "fin": "u",
+   "tone": 2,
+   "nucleus": "u",
+   "ini_group": "glide"
+  },
+  {
+   "char": "鸟",
+   "py": "niao3",
+   "ini": "n",
+   "fin": "iao",
+   "tone": 3,
+   "nucleus": "a",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "鸠",
+   "py": "jiu1",
+   "ini": "j",
+   "fin": "iu",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "鸥",
+   "py": "ou1",
+   "ini": "",
+   "fin": "ou",
+   "tone": 1,
+   "nucleus": "o",
+   "ini_group": "zero"
+  },
+  {
+   "char": "鸭",
+   "py": "ya1",
+   "ini": "y",
+   "fin": "a",
+   "tone": 1,
+   "nucleus": "a",
+   "ini_group": "glide"
+  },
+  {
+   "char": "鹤",
+   "py": "he4",
+   "ini": "h",
+   "fin": "e",
+   "tone": 4,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "鹿",
+   "py": "lu4",
+   "ini": "l",
+   "fin": "u",
+   "tone": 4,
+   "nucleus": "u",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "黄",
+   "py": "huang2",
+   "ini": "h",
+   "fin": "uang",
+   "tone": 2,
+   "nucleus": "a",
+   "ini_group": "velar"
+  },
+  {
+   "char": "黎",
+   "py": "li2",
+   "ini": "l",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "alveolar"
+  },
+  {
+   "char": "黑",
+   "py": "hei1",
+   "ini": "h",
+   "fin": "ei",
+   "tone": 1,
+   "nucleus": "e",
+   "ini_group": "velar"
+  },
+  {
+   "char": "齐",
+   "py": "qi2",
+   "ini": "q",
+   "fin": "i",
+   "tone": 2,
+   "nucleus": "i",
+   "ini_group": "palatal"
+  },
+  {
+   "char": "齿",
+   "py": "chi3",
+   "ini": "ch",
+   "fin": "i",
+   "tone": 3,
+   "nucleus": "i",
+   "ini_group": "retroflex"
+  }
+ ]
+}
