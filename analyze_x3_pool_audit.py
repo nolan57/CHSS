@@ -20,7 +20,12 @@ import statistics
 from collections import Counter, defaultdict
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-LY = r"D:\Docs\Clips-Lyrics"
+# Pool relocated 2026-10-13: the B-b-06 Cantonese pool moved from
+# D:\Docs\Clips-Lyrics to D:\Docs\CLS (lyric-confirm expansion + SOFA
+# re-alignment, 576 -> 1657 TextGrids). Old path kept as fallback.
+LY = r"D:\Docs\CLS"
+if not os.path.isdir(LY):
+    LY = r"D:\Docs\Clips-Lyrics"
 OUT = os.path.join(BASE, "analyze_x3_pool_audit_out.json")
 SEED = 20261010
 REF_CAP = 400          # upper bound, not a minimum (owner ruling)
@@ -241,8 +246,10 @@ def main():
     out = {
         "component": "X3 phase-1 real-corpus pool pre-signature audit "
                      "(B-b-06 target-singer Cantonese singing)",
-        "source": "D:/Docs/Clips-Lyrics */alignment/*.TextGrid "
-                  "(SOFA Cantonese, cv19 dict)",
+        "source": LY.replace("\\", "/") + " */alignment/*.TextGrid "
+                  "(SOFA Cantonese, cv19 dict; pool relocated + expanded "
+                  "2026-10-11..12, prior audit kept as "
+                  "analyze_x3_pool_audit_out_r1_576tg.json)",
         "seed": SEED,
         "caps_note": "reference 400 / hold-out 100 are UPPER BOUNDS, "
                      "not minimums (owner ruling 2026-10-10)",
