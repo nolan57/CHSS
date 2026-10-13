@@ -516,6 +516,10 @@ def main():
     html = sheet_html(entries)
     with open(SHEET_PATH, "w", encoding="utf-8") as f:
         f.write(html)
+    sheet_sha = e1.sha16_file(SHEET_PATH)   # pristine question-content hash
+    html = e01.inject_export(html, "e2_1", sheet_sha)
+    with open(SHEET_PATH, "w", encoding="utf-8") as f:
+        f.write(html)
     keys = {
         "session": "e2_1",
         "kind": "E2-1 contour-controlled /da/ verification (third-span X "
@@ -558,7 +562,7 @@ def main():
     keys_sha = e1.sha16_file(KEYS_PATH)
     with open(SNIPPET_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(SNIPPET_TMPL.format(
-            listener="001", sheet_sha=e1.sha16_file(SHEET_PATH).upper()))
+            listener="001", sheet_sha=sheet_sha.upper()))
     g3 = evaluate_g3(entries, keys_sha)
     g4 = evaluate_g4(entries, html)
     g5 = evaluate_g5(entries)

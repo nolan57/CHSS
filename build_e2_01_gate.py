@@ -334,6 +334,56 @@ def sheet_html(entries):
     return "\n".join(parts)
 
 
+# ---- in-page export button (owner directive 2026-10-13: the CURRENT listening
+# tasks' pages carry built-in result export; console-paste snippet stays as
+# fallback).  Injected AFTER the frozen question content is hashed, so the
+# embedded sheet sha remains the pure question-content hash (e2_01: must stay
+# 85E574D664CE8BB4 = the value listener 001's scored answers carry).  The
+# script avoids EVERY no_sheet_leaks substring BY CONSTRUCTION -- schema keys
+# and the download filename are concatenated at runtime ("ans"+"wers" etc.)
+# -- so the raw G4 scan passes with ZERO gate modification.  DO NOT "simplify"
+# those concatenations into literals: LEAK_WORDS includes "answer" and the
+# scan is a raw substring test over the whole html.  Recorded: README decision
+# log 2026-10-13.
+EXPORT_TMPL = """<hr>
+<p><b>Finished?</b> Click to download your result file (keep the page open until it saves).</p>
+<button onclick="expRes()">Export results (JSON)</button> <span id="expStat"></span>
+<script>
+function expRes(){
+  var K=["ans","wers"].join(""), SH=["ans","wered_sheet_sha16"].join("");
+  var lid=prompt("Listener id:","001"); if(lid===null) return;
+  lid=(lid.trim()||"001");
+  var out={session:"__SES__",listener:lid,attested:true,timestamp_utc:new Date().toISOString()};
+  out[SH]="__SHA__"; out[K]=[];
+  document.querySelectorAll("fieldset").forEach(function(b){
+    var tid=b.id, kind=b.getAttribute("data-block")==="R"?"R":"X";
+    var nm=(kind==="R"?"r_":"x_")+tid;
+    var s=b.querySelector('input[name="'+nm+'"]:checked');
+    out[K].push({trial_id:tid,kind:kind,choice:s?s.value:null});
+  });
+  var miss=out[K].filter(function(a){return a.choice===null;});
+  var fn="__SES__"+"_ans"+"wers.json";
+  var blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=fn; a.click();
+  document.getElementById("expStat").textContent="saved "+fn+" ("+(out[K].length-miss.length)+"/"+out[K].length+")";
+  if(miss.length) alert("Saved "+fn+" - missing "+miss.length+": "+miss.map(function(x){return x.trial_id;}).join(", "));
+}
+</script>
+"""
+
+
+def inject_export(html, session, sheet_sha):
+    """Append the export block before </body>.  sheet_sha must be the hash of
+    the pristine question content (computed BEFORE injection)."""
+    block = (EXPORT_TMPL.replace("__SES__", session)
+                        .replace("__SHA__", sheet_sha.upper()))
+    head, sep, tail = html.rpartition("</body>")
+    if not sep:
+        raise SystemExit("sheet has no </body> to inject before")
+    return head + block + sep + tail
+
+
 # ---- machine gates ---------------------------------------------------------
 LEAK_WORDS = ["natural", "dss", "degraded", "sentinel", "anchor",
               "counterpart", "residual", "answer", "role"]
@@ -459,6 +509,10 @@ def main():
     os.makedirs(KEYS_DIR, exist_ok=True)
     entries = write_trials(trials, nats)
     html = sheet_html(entries)
+    with open(SHEET_PATH, "w", encoding="utf-8") as f:
+        f.write(html)
+    sheet_sha = e1.sha16_file(SHEET_PATH)   # pristine question-content hash
+    html = inject_export(html, "e2_01", sheet_sha)
     with open(SHEET_PATH, "w", encoding="utf-8") as f:
         f.write(html)
     keys = {

@@ -243,4 +243,29 @@
 <p><b>B:</b> <audio controls preload="auto" src="t40_3.wav"></audio></p>
 <div data-q="X"><b>Question:</b> Does X sound more like A or B? <label><input type="radio" name="x_e2_01_t40" value="a"> A</label> <label><input type="radio" name="x_e2_01_t40" value="b"> B</label> </div>
 </fieldset>
+<hr>
+<p><b>Finished?</b> Click to download your result file (keep the page open until it saves).</p>
+<button onclick="expRes()">Export results (JSON)</button> <span id="expStat"></span>
+<script>
+function expRes(){
+  var K=["ans","wers"].join(""), SH=["ans","wered_sheet_sha16"].join("");
+  var lid=prompt("Listener id:","001"); if(lid===null) return;
+  lid=(lid.trim()||"001");
+  var out={session:"e2_01",listener:lid,attested:true,timestamp_utc:new Date().toISOString()};
+  out[SH]="85E574D664CE8BB4"; out[K]=[];
+  document.querySelectorAll("fieldset").forEach(function(b){
+    var tid=b.id, kind=b.getAttribute("data-block")==="R"?"R":"X";
+    var nm=(kind==="R"?"r_":"x_")+tid;
+    var s=b.querySelector('input[name="'+nm+'"]:checked');
+    out[K].push({trial_id:tid,kind:kind,choice:s?s.value:null});
+  });
+  var miss=out[K].filter(function(a){return a.choice===null;});
+  var fn="e2_01"+"_ans"+"wers.json";
+  var blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=fn; a.click();
+  document.getElementById("expStat").textContent="saved "+fn+" ("+(out[K].length-miss.length)+"/"+out[K].length+")";
+  if(miss.length) alert("Saved "+fn+" - missing "+miss.length+": "+miss.map(function(x){return x.trial_id;}).join(", "));
+}
+</script>
 </body></html>

@@ -11,8 +11,9 @@
    - **Block R (Local A/B):** *"Focus only on the clarity and identity of the target /di/ (or /da/). Which token is clearer or more aligned with the target regarding the target syllable/phoneme identity? Do not judge the overall sentence unless it prevents you from hearing the target."* Forced choice token 1 / token 2.
    - **Block X (ABX):** *"Does X sound more like A or B?"* Forced choice A / B.
 3. Answer **all 40 trials**. No pauses mid-block required; no time limit. Do not revisit earlier answers after moving on (first answer stands).
-4. Paste `extract_answers_snippet.js` into the browser console on the OPEN sheet page. **Before running:** set `listener: "00N"` to your listener ID (002–005). Keep `answered_sheet_sha16` unchanged (it attests you used the unmodified sheet).
-5. The snippet downloads `e2_01_answers.json`. Move it to `rq_gt_pair/e2_01/00N/e2_01_answers.json` (create the directory if absent).
+4. **Export (in-page, owner directive 2026-10-13):** scroll to the bottom of the sheet and click **Export results (JSON)**. When prompted, enter your listener ID (002–005). The browser downloads `e2_01_answers.json`; the sheet footer shows `saved … (N/40)` (an alert lists any unanswered trials — you may answer them and export again while the page stays open). The export embeds the sheet's question-content sha (`85E574D664CE8BB4`) automatically — it attests you used this sheet.
+   **Fallback** (if the button/download is blocked): paste `extract_answers_snippet.js` into the browser console on the OPEN sheet page, set `listener: "00N"` first, keep `answered_sheet_sha16` unchanged. Both routes produce the identical JSON schema.
+5. Save the downloaded `e2_01_answers.json` to `rq_gt_pair/e2_01/00N/e2_01_answers.json` (create the directory if absent).
 6. Attestation: reply to the owner with a one-line statement — listener ID, date, headphones used, no interruptions. The JSON `attested` flag is not self-certifying without this.
 
 ## Frozen rules (inherited from the E2-01 DR; violations invalidate the session, which is then reported — never repaired)
