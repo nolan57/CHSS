@@ -1,0 +1,332 @@
+{
+ "audit": "E2-1 token acoustics (descriptive; no thresholds, no PASS/FAIL -- audit-first, feeds E2-2 design focus)",
+ "date": "2026-10-13T06:49:53.437109+00:00",
+ "question_under_test": "owner reading 2026-10-13: render-chain SNR buries /da/ discriminating features ('cannot hear clearly', not 'wrong pronunciation')",
+ "source": "presented wavs (16 kHz / RMS-matched / release-faded, exactly as heard); sentinels excluded; dedup by sha16",
+ "metrics": {
+  "hnr_db": "autocorr-at-pitch-lag harmonic-to-noise, voiced-frame median",
+  "flatness": "spectral flatness (geo/arith), voiced median; higher = more noise-like",
+  "hf_ratio": "4-8 kHz energy share of 0-8 kHz"
+ },
+ "groups": {
+  "nat_da": {
+   "39fd39820ec86a51": {
+    "duration_s": 0.659,
+    "hnr_db_median": 4.1,
+    "flatness_median": 0.0022,
+    "hf_ratio": 0.0041,
+    "voiced_frames": 47,
+    "label": "natural /da/ cut"
+   },
+   "4c81a39cb97e9046": {
+    "duration_s": 0.49,
+    "hnr_db_median": 3.96,
+    "flatness_median": 0.0033,
+    "hf_ratio": 0.0074,
+    "voiced_frames": 34,
+    "label": "natural /da/ cut"
+   },
+   "669d11df84966b95": {
+    "duration_s": 0.451,
+    "hnr_db_median": 5.67,
+    "flatness_median": 0.001,
+    "hf_ratio": 0.0011,
+    "voiced_frames": 31,
+    "label": "natural /da/ cut"
+   },
+   "e40b8b490f60b8cb": {
+    "duration_s": 0.479,
+    "hnr_db_median": 6.34,
+    "flatness_median": 0.001,
+    "hf_ratio": 0.0016,
+    "voiced_frames": 33,
+    "label": "natural /da/ cut"
+   }
+  },
+  "nat_di": {
+   "4667e128a39b19ef": {
+    "duration_s": 0.685,
+    "hnr_db_median": 6.89,
+    "flatness_median": 0.0007,
+    "hf_ratio": 0.0109,
+    "voiced_frames": 49,
+    "label": "natural /di/ cut"
+   },
+   "50f2b9e39df43fdc": {
+    "duration_s": 1.029,
+    "hnr_db_median": 5.0,
+    "flatness_median": 0.0008,
+    "hf_ratio": 0.0052,
+    "voiced_frames": 75,
+    "label": "natural /di/ cut"
+   },
+   "b362d61830c24fc9": {
+    "duration_s": 0.682,
+    "hnr_db_median": 3.81,
+    "flatness_median": 0.0014,
+    "hf_ratio": 0.0049,
+    "voiced_frames": 49,
+    "label": "natural /di/ cut"
+   },
+   "b5dc89730054c70b": {
+    "duration_s": 0.693,
+    "hnr_db_median": 3.87,
+    "flatness_median": 0.0022,
+    "hf_ratio": 0.015,
+    "voiced_frames": 50,
+    "label": "natural /di/ cut"
+   }
+  },
+  "dss_da_anchor": {
+   "07b2a92a4991c375": {
+    "duration_s": 0.67,
+    "hnr_db_median": -10.84,
+    "flatness_median": 0.2149,
+    "hf_ratio": 0.1514,
+    "voiced_frames": 48,
+    "label": "DSS /da/ identity build (A-span)"
+   },
+   "3ca36ea871a235d3": {
+    "duration_s": 0.47,
+    "hnr_db_median": -10.49,
+    "flatness_median": 0.1859,
+    "hf_ratio": 0.1367,
+    "voiced_frames": 33,
+    "label": "DSS /da/ identity build (A-span)"
+   },
+   "4da18f65e3e86dd6": {
+    "duration_s": 0.49,
+    "hnr_db_median": -8.35,
+    "flatness_median": 0.1708,
+    "hf_ratio": 0.1227,
+    "voiced_frames": 34,
+    "label": "DSS /da/ identity build (A-span)"
+   },
+   "8b5cdc4beece6ac6": {
+    "duration_s": 0.5,
+    "hnr_db_median": -7.89,
+    "flatness_median": 0.158,
+    "hf_ratio": 0.1192,
+    "voiced_frames": 35,
+    "label": "DSS /da/ identity build (A-span)"
+   }
+  },
+  "dss_da_third": {
+   "189c95d505567ed7": {
+    "duration_s": 0.48,
+    "hnr_db_median": -11.65,
+    "flatness_median": 0.1975,
+    "hf_ratio": 0.1434,
+    "voiced_frames": 33,
+    "label": "X build on third span (x_da)"
+   },
+   "22c8ee9fe908f7e6": {
+    "duration_s": 0.5,
+    "hnr_db_median": -11.47,
+    "flatness_median": 0.1995,
+    "hf_ratio": 0.1426,
+    "voiced_frames": 35,
+    "label": "X build on third span (x_da)"
+   },
+   "3ca36ea871a235d3": {
+    "duration_s": 0.47,
+    "hnr_db_median": -10.49,
+    "flatness_median": 0.1859,
+    "hf_ratio": 0.1367,
+    "voiced_frames": 33,
+    "label": "X build on third span (x_da)"
+   },
+   "a91d3f75eb36cfcc": {
+    "duration_s": 0.54,
+    "hnr_db_median": -10.82,
+    "flatness_median": 0.1957,
+    "hf_ratio": 0.1411,
+    "voiced_frames": 38,
+    "label": "X build on third span (x_da)"
+   }
+  },
+  "dss_di_third": {
+   "64de79cab2227902": {
+    "duration_s": 0.61,
+    "hnr_db_median": -12.23,
+    "flatness_median": 0.2237,
+    "hf_ratio": 0.2684,
+    "voiced_frames": 43,
+    "label": "X build on third span (x_di)"
+   },
+   "d63f5d7eae7d4b26": {
+    "duration_s": 0.78,
+    "hnr_db_median": -4.28,
+    "flatness_median": 0.0675,
+    "hf_ratio": 0.0791,
+    "voiced_frames": 56,
+    "label": "X build on third span (x_di)"
+   }
+  }
+ },
+ "stats": {
+  "nat_da": {
+   "hnr_db_median": {
+    "n": 4,
+    "median": 4.885,
+    "q1": 4.065,
+    "q3": 5.8375
+   },
+   "flatness_median": {
+    "n": 4,
+    "median": 0.0016,
+    "q1": 0.001,
+    "q3": 0.0025
+   },
+   "hf_ratio": {
+    "n": 4,
+    "median": 0.0029,
+    "q1": 0.0015,
+    "q3": 0.0049
+   }
+  },
+  "nat_di": {
+   "hnr_db_median": {
+    "n": 4,
+    "median": 4.435,
+    "q1": 3.855,
+    "q3": 5.4725
+   },
+   "flatness_median": {
+    "n": 4,
+    "median": 0.0011,
+    "q1": 0.0008,
+    "q3": 0.0016
+   },
+   "hf_ratio": {
+    "n": 4,
+    "median": 0.008,
+    "q1": 0.0051,
+    "q3": 0.0119
+   }
+  },
+  "dss_da_anchor": {
+   "hnr_db_median": {
+    "n": 4,
+    "median": -9.42,
+    "q1": -10.5775,
+    "q3": -8.235
+   },
+   "flatness_median": {
+    "n": 4,
+    "median": 0.1784,
+    "q1": 0.1676,
+    "q3": 0.1932
+   },
+   "hf_ratio": {
+    "n": 4,
+    "median": 0.1297,
+    "q1": 0.1218,
+    "q3": 0.1404
+   }
+  },
+  "dss_da_third": {
+   "hnr_db_median": {
+    "n": 4,
+    "median": -11.145,
+    "q1": -11.515,
+    "q3": -10.7375
+   },
+   "flatness_median": {
+    "n": 4,
+    "median": 0.1966,
+    "q1": 0.1933,
+    "q3": 0.198
+   },
+   "hf_ratio": {
+    "n": 4,
+    "median": 0.1419,
+    "q1": 0.14,
+    "q3": 0.1428
+   }
+  },
+  "dss_di_third": {
+   "hnr_db_median": {
+    "n": 2,
+    "median": -8.255,
+    "q1": -10.2425,
+    "q3": -6.2675
+   },
+   "flatness_median": {
+    "n": 2,
+    "median": 0.1456,
+    "q1": 0.1066,
+    "q3": 0.1847
+   },
+   "hf_ratio": {
+    "n": 2,
+    "median": 0.1738,
+    "q1": 0.1264,
+    "q3": 0.2211
+   }
+  }
+ },
+ "dedup_findings": {
+  "x_di": {
+   "expected_unique_spans": 4,
+   "actual_unique_sha16": 2,
+   "sha16_to_pairs": {
+    "64de79cab222": [
+     2,
+     3,
+     4
+    ],
+    "d63f5d7eae7d": [
+     1
+    ]
+   },
+   "duplicate_content_sha16": {
+    "64de79cab222": [
+     2,
+     3,
+     4
+    ]
+   },
+   "limitation": "IDENTICAL X content across 3 pairs -- effective stimulus base smaller than the trial count suggests"
+  },
+  "x_da": {
+   "expected_unique_spans": 4,
+   "actual_unique_sha16": 4,
+   "sha16_to_pairs": {
+    "189c95d50556": [
+     2
+    ],
+    "3ca36ea871a2": [
+     3
+    ],
+    "22c8ee9fe908": [
+     1
+    ],
+    "a91d3f75eb36": [
+     4
+    ]
+   },
+   "duplicate_content_sha16": {},
+   "limitation": "no duplicate content"
+  }
+ },
+ "comparisons": {
+  "KEY_dss_da_third_vs_dss_di_third": {
+   "hnr_db_delta": -2.89,
+   "flatness_delta": 0.051,
+   "hf_ratio_delta": -0.0319,
+   "reading": "negative HNR delta / positive flatness-hf deltas = /da/ third-span builds noisier than /di/ third-span builds (supports asymmetric degradation); ~0 = noise is symmetric across arms and cannot explain the x_da/x_di accuracy asymmetry. CAVEAT: rests on 4 vs 2 unique tokens (see dedup_findings) -- directional only, and the hf_ratio delta sign is REVERSED, so no consistent /da/-specific noise deficit is established"
+  },
+  "nat_da_vs_nat_di": {
+   "hnr_db_delta": 0.45,
+   "flatness_delta": 0.0005,
+   "hf_ratio_delta": -0.0051,
+   "reading": "content asymmetry present in NATURAL tokens too? (control for the DSS-vs-natural delta)"
+  },
+  "dss_vs_nat_within_da": {
+   "hnr_db_delta_anchor_builds": -14.305,
+   "hnr_db_delta_third_builds": -16.03,
+   "reading": "render-vs-natural noise delta within /da/"
+  }
+ }
+}
