@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "component": "E2-1 pool audit (melody-matched anchor selection)",
+  "date": "2026-10-13",
+  "elapsed_s": 0.876,
+  "inputs": {
+    "span_extraction": "reused build_e2_01_gate.find_spans (frozen E2-01 rule)",
+    "n_di": 23,
+    "n_da": 144
+  },
+  "match_tiers": {
+    "T1_identical_midi_sequence": {
+      "n_pairs": 0,
+      "n_same_segment_T1c": 0,
+      "pairs": []
+    },
+    "T2_identical_contour_shape": {
+      "n_pairs": 72
+    },
+    "T3_near_contour_80pct": {
+      "n_pairs": 72
+    },
+    "T3SPAN_third_span_X_design": {
+      "rationale": "T1=0 kills matched-anchor design; X is built on a THIRD da-span with melody distinct from BOTH anchor melodies -> X contour matches neither anchor, neutralizing C-1 prosodic template-matching (frozen rule A1.3 option 1)",
+      "n_eligible_anchor_pairs": 920,
+      "example": {
+        "anchor_di": {
+          "segment_id": "acesinger_1#2001000016",
+          "start_s": 3.248,
+          "phones": [
+            "van",
+            "d",
+            "i",
+            "zh"
+          ],
+          "nucleus": "i",
+          "midi": [
+            59,
+            59,
+            66
+          ],
+          "dur_s": 1.029,
+          "notes_n": 3
+        },
+        "anchor_da": {
+          "segment_id": "acesinger_1#2086003186",
+          "start_s": 0.731,
+          "phones": [
+            "ao",
+            "d",
+            "a",
+            "m"
+          ],
+          "nucleus": "a",
+          "midi": [
+            62,
+            62,
+            62
+          ],
+          "dur_s": 0.451,
+          "notes_n": 3
+        },
+        "eligible_x_spans": 126
+      }
+    }
+  },
+  "verdict": "FEASIBLE_T3SPAN",
+  "feasible_for_n_pairs": {
+    "4": true,
+    "3": true,
+    "2": true
+  },
+  "note": "Audit only - no stimulus.  DR pins the selection tier + seed from these counts before any E2-1 material is built (pre-registration discipline)."
+}
