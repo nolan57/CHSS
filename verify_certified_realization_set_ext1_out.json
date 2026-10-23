@@ -1,0 +1,618 @@
+{
+ "phase": "CertifiedRealizationSet Extension Wave 1 gate — CV-only JUI units (DR Amendment 8; principal ruling (B))",
+ "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+ "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+ "date": "2026-10-23T23:27:58Z",
+ "artifact": "D:\\Docs\\SS\\DSS_project\\certified_realization_set.json",
+ "section": "extension_wave_1",
+ "checks": {
+  "E1_section_present": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "schema": "certified-realization-set-extension-wave-1-v0",
+    "dr_match": true,
+    "amendment_match": true,
+    "n_units": 10,
+    "expected": 10,
+    "ids_match_frozen_cv_set": true,
+    "missing_unit_fields": []
+   }
+  },
+  "E2_selected_members_certified": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "jui_侶_leoi": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_侶_leoi_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.005037,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.005412839184019028,
+       "f3f2_rel": 0.0016031236007802811,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 6.5437848e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.4154352e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_做_zou": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_做_zou_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.009593,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.010923021173059896,
+       "f3f2_rel": 0.0038279687495200057,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 4.9353348e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.0579017e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_優_jau": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_優_jau_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.007689,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.005184507471790164,
+       "f3f2_rel": 0.0011253009525802814,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 3.3321155e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 4.0855479e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_兆_siu": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_兆_siu_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.002453,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0008928571428571563,
+       "f3f2_rel": 0.0009056945545113933,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 3.0710237e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.2820342e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_再_zoi": {
+     "n_candidates": 3,
+     "n_certified": 0,
+     "selected": null,
+     "status": "CERTIFICATION_FAILED",
+     "selected_passes": null
+    },
+    "jui_唏_hei": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_唏_hei_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.011395,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00969186551701086,
+       "f3f2_rel": 4.010266281695094e-05,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 4.0478567e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 4.7579586e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_唯_wai": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_唯_wai_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.00417,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0030075396385407984,
+       "f3f2_rel": 0.002392398093956645,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 4.9932364e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.6414256e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_回_wui": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_回_wui_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.007767,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.002716124995007202,
+       "f3f2_rel": 0.003324696439016742,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 3.3955427e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.7378006e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    },
+    "jui_太_taai": {
+     "n_candidates": 3,
+     "n_certified": 0,
+     "selected": null,
+     "status": "CERTIFICATION_FAILED",
+     "selected_passes": null
+    },
+    "jui_拋_paau": {
+     "n_candidates": 3,
+     "n_certified": 3,
+     "selected": "ext1.jui_拋_paau_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.01137,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00819413479677577,
+       "f3f2_rel": 0.001872287466647681,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 3.7010413e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.0346669e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
+    }
+   }
+  },
+  "E3_selection_rule_consistent": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "jui_侶_leoi": {
+     "selected": "ext1.jui_侶_leoi_cand_00",
+     "rule_expected": "ext1.jui_侶_leoi_cand_00",
+     "ok": true
+    },
+    "jui_做_zou": {
+     "selected": "ext1.jui_做_zou_cand_00",
+     "rule_expected": "ext1.jui_做_zou_cand_00",
+     "ok": true
+    },
+    "jui_優_jau": {
+     "selected": "ext1.jui_優_jau_cand_00",
+     "rule_expected": "ext1.jui_優_jau_cand_00",
+     "ok": true
+    },
+    "jui_兆_siu": {
+     "selected": "ext1.jui_兆_siu_cand_00",
+     "rule_expected": "ext1.jui_兆_siu_cand_00",
+     "ok": true
+    },
+    "jui_再_zoi": {
+     "selected": null,
+     "rule_expected": null,
+     "ok": true,
+     "status": "CERTIFICATION_FAILED"
+    },
+    "jui_唏_hei": {
+     "selected": "ext1.jui_唏_hei_cand_00",
+     "rule_expected": "ext1.jui_唏_hei_cand_00",
+     "ok": true
+    },
+    "jui_唯_wai": {
+     "selected": "ext1.jui_唯_wai_cand_00",
+     "rule_expected": "ext1.jui_唯_wai_cand_00",
+     "ok": true
+    },
+    "jui_回_wui": {
+     "selected": "ext1.jui_回_wui_cand_00",
+     "rule_expected": "ext1.jui_回_wui_cand_00",
+     "ok": true
+    },
+    "jui_太_taai": {
+     "selected": null,
+     "rule_expected": null,
+     "ok": true,
+     "status": "CERTIFICATION_FAILED"
+    },
+    "jui_拋_paau": {
+     "selected": "ext1.jui_拋_paau_cand_00",
+     "rule_expected": "ext1.jui_拋_paau_cand_00",
+     "ok": true
+    }
+   }
+  },
+  "E4_base_untouched": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "vowels_subtree_sha16_recorded": "f1175d7c28c0baa7",
+    "vowels_subtree_sha16_live": "f1175d7c28c0baa7",
+    "pcf1_live_sha16": "28542a8b3fdf6eac",
+    "pcf1_stage1_freeze_unchanged": true,
+    "inputs_match": true,
+    "pcf1_per_vowel_live_a19_equals_base_selected": {
+     "a": {
+      "match": true
+     },
+     "i": {
+      "match": true
+     },
+     "u": {
+      "match": true
+     },
+     "e": {
+      "match": true
+     },
+     "o": {
+      "match": true
+     }
+    },
+    "wave1_units_in_pcf1": false,
+    "note": "wave-1 units are NOT in PCF-1 — per-unit registry adoption PENDING (separate step); the base 5-vowel entries and the pcf1 sha record are unchanged"
+   }
+  },
+  "E5_provenance_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "jui_侶_leoi": {
+     "missing": []
+    },
+    "jui_做_zou": {
+     "missing": []
+    },
+    "jui_優_jau": {
+     "missing": []
+    },
+    "jui_兆_siu": {
+     "missing": []
+    },
+    "jui_再_zoi": {
+     "missing": []
+    },
+    "jui_唏_hei": {
+     "missing": []
+    },
+    "jui_唯_wai": {
+     "missing": []
+    },
+    "jui_回_wui": {
+     "missing": []
+    },
+    "jui_太_taai": {
+     "missing": []
+    },
+    "jui_拋_paau": {
+     "missing": []
+    }
+   }
+  },
+  "E6_measured_median_authority": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "jui_侶_leoi": {
+     "ok": true,
+     "median_recomputed": [
+      432.0,
+      1978.5,
+      3072.6
+     ],
+     "median_registered": [
+      432.0,
+      1978.5,
+      3072.6
+     ],
+     "n_tokens_match": true
+    },
+    "jui_做_zou": {
+     "ok": true,
+     "median_recomputed": [
+      466.0,
+      1233.0,
+      3175.6
+     ],
+     "median_registered": [
+      466.0,
+      1233.0,
+      3175.6
+     ],
+     "n_tokens_match": true
+    },
+    "jui_優_jau": {
+     "ok": true,
+     "median_recomputed": [
+      824.0,
+      1639.5,
+      3145.5
+     ],
+     "median_registered": [
+      824.0,
+      1639.5,
+      3145.5
+     ],
+     "n_tokens_match": true
+    },
+    "jui_兆_siu": {
+     "ok": true,
+     "median_recomputed": [
+      560.5,
+      1810.0,
+      3533.2
+     ],
+     "median_registered": [
+      560.5,
+      1810.0,
+      3533.2
+     ],
+     "n_tokens_match": true
+    },
+    "jui_再_zoi": {
+     "ok": true,
+     "median_recomputed": [
+      612.0,
+      1951.5,
+      3270.0
+     ],
+     "median_registered": [
+      612.0,
+      1951.5,
+      3270.0
+     ],
+     "n_tokens_match": true
+    },
+    "jui_唏_hei": {
+     "ok": true,
+     "median_recomputed": [
+      455.0,
+      2493.5,
+      3324.8
+     ],
+     "median_registered": [
+      455.0,
+      2493.5,
+      3324.8
+     ],
+     "n_tokens_match": true
+    },
+    "jui_唯_wai": {
+     "ok": true,
+     "median_recomputed": [
+      580.5,
+      1866.0,
+      3150.8
+     ],
+     "median_registered": [
+      580.5,
+      1866.0,
+      3150.8
+     ],
+     "n_tokens_match": true
+    },
+    "jui_回_wui": {
+     "ok": true,
+     "median_recomputed": [
+      593.0,
+      1273.0,
+      3436.7
+     ],
+     "median_registered": [
+      593.0,
+      1273.0,
+      3436.7
+     ],
+     "n_tokens_match": true
+    },
+    "jui_太_taai": {
+     "ok": true,
+     "median_recomputed": [
+      1016.0,
+      1707.0,
+      3571.5
+     ],
+     "median_registered": [
+      1016.0,
+      1707.0,
+      3571.5
+     ],
+     "n_tokens_match": true
+    },
+    "jui_拋_paau": {
+     "ok": true,
+     "median_recomputed": [
+      845.5,
+      1715.0,
+      3623.8
+     ],
+     "median_registered": [
+      845.5,
+      1715.0,
+      3623.8
+     ],
+     "n_tokens_match": true
+    }
+   }
+  },
+  "E7_determinism_section_rebuild_identical": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "strip_fields": [
+     "built_at_utc",
+     "runtime_s"
+    ],
+    "identical": true,
+    "note": "compared canonical JSON of the stripped section (sort_keys); bit-identical modulo built_at_utc/runtime_s = C5 PASS"
+   }
+  }
+ },
+ "n_checks": 7,
+ "n_pass": 7,
+ "verdict": "PASS_WITH_UNIT_FAILURES(jui_再_zoi:CERTIFICATION_FAILED; jui_太_taai:CERTIFICATION_FAILED)",
+ "scope_note": "wave 1 = 10 CV-only units, all DIPHTHONG nuclei; certification is geometry-level readiness (static measured-median targets); renderer FROZEN; diphthong glide trajectory + coda units + registry adoption registered as deferrals",
+ "runtime_s": 922.7
+}

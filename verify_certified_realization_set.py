@@ -22,7 +22,11 @@ Fail-closed gates:
   G6  provenance complete (instrument, DR ref, registered values, authority)
   G7  determinism: full rebuild bit-identical modulo the declared
       determinism_strip_fields (built_at_utc, runtime_s, and the
-      post-adoption volatile pcf1_sha16_at_build provenance field)
+      post-adoption volatile pcf1_sha16_at_build provenance field).
+      Extension sections (DR Amendment 8 'extension_wave_1' and any
+      future 'extension_*') are excluded here — add-only content
+      managed and determinism-gated by the ext1 gate
+      (verify_certified_realization_set_ext1.py).
 
 Stage-2 scope: PCF-1 carries the adopted certified geometry (DR-sanctioned
 change to the frozen artifact); this gate certifies that the production
@@ -239,6 +243,18 @@ def main() -> int:
             else:
                 with open(out2, encoding="utf-8") as f:
                     art2 = json.load(f)
+                # Extension Wave 1 (DR Amendment 8): 'extension_wave_1' is
+                # an ADD-ONLY section managed by
+                # build_certified_realization_set_ext1.py /
+                # verify_certified_realization_set_ext1.py. The base builder
+                # does not produce it — exclude it (and any other
+                # extension_* sections) from the base-rebuild comparison;
+                # its own determinism is gated by the ext1 gate.
+                ext1 = art.pop("extension_wave_1", None)
+                art2.pop("extension_wave_1", None)
+                for k in [k for k in art if k.startswith("extension_")]:
+                    art.pop(k)
+                    art2.pop(k, None)
                 fields = set(art.get("determinism_strip_fields", [])) | \
                     set(art2.get("determinism_strip_fields", []))
                 s1 = _strip(art, fields)

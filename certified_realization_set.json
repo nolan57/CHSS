@@ -1468,5 +1468,3464 @@
    }
   }
  },
- "runtime_s": 454.9
+ "runtime_s": 454.9,
+ "extension_wave_1": {
+  "schema": "certified-realization-set-extension-wave-1-v0",
+  "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+  "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+  "ruling": "(B) principal ruling: first extension wave = the 10 CV-only units of the frozen JUI test set (coda == 'none'); coda units (61) deferred — the render path has NO coda support",
+  "stage": "1 (offline geometry-level certification; production untouched; renderer FROZEN; registry adoption is a separate later step)",
+  "built_at_utc": "2026-10-23T22:37:14Z",
+  "determinism_strip_fields": [
+   "built_at_utc",
+   "runtime_s"
+  ],
+  "wave_enumeration": {
+   "source": "jui_testset_frozen_v1.json units with coda == 'none'",
+   "testset_sha16": "4ed3f65ea612bd4e",
+   "n_units": 10,
+   "n_simplex": 0,
+   "n_diphthong": 10,
+   "n_zero_onset": 0,
+   "n_onset_registry_capable": 4,
+   "structural_finding": "ALL 10 CV-only units carry DIPHTHONG nuclei — the 'simplex nucleus' class is EMPTY; the certification executed is the static-target variant (targets = each unit's median measured formants; geometry-level readiness), with diphthong glide-trajectory rendering DEFERRED to a future ruling",
+   "units": [
+    {
+     "target_unit_id": "jui_侶_leoi",
+     "character": "侶",
+     "phonological_form": "l ɵy",
+     "nucleus": "ɵy",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "l",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      432.0,
+      1978.5,
+      3072.6
+     ]
+    },
+    {
+     "target_unit_id": "jui_做_zou",
+     "character": "做",
+     "phonological_form": "ts ou",
+     "nucleus": "ou",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "ts",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 7,
+     "measured_median_hz": [
+      466.0,
+      1233.0,
+      3175.6
+     ]
+    },
+    {
+     "target_unit_id": "jui_優_jau",
+     "character": "優",
+     "phonological_form": "j ɐu",
+     "nucleus": "ɐu",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "j",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      824.0,
+      1639.5,
+      3145.5
+     ]
+    },
+    {
+     "target_unit_id": "jui_兆_siu",
+     "character": "兆",
+     "phonological_form": "s i:u",
+     "nucleus": "i:u",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "s",
+     "onset_registry_id": "s",
+     "render_onset_capable": true,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      560.5,
+      1810.0,
+      3533.2
+     ]
+    },
+    {
+     "target_unit_id": "jui_再_zoi",
+     "character": "再",
+     "phonological_form": "ts ɔ:i",
+     "nucleus": "ɔ:i",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "ts",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      612.0,
+      1951.5,
+      3270.0
+     ]
+    },
+    {
+     "target_unit_id": "jui_唏_hei",
+     "character": "唏",
+     "phonological_form": "h ei",
+     "nucleus": "ei",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "h",
+     "onset_registry_id": "h",
+     "render_onset_capable": true,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      455.0,
+      2493.5,
+      3324.8
+     ]
+    },
+    {
+     "target_unit_id": "jui_唯_wai",
+     "character": "唯",
+     "phonological_form": "w ɐi",
+     "nucleus": "ɐi",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "w",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      580.5,
+      1866.0,
+      3150.8
+     ]
+    },
+    {
+     "target_unit_id": "jui_回_wui",
+     "character": "回",
+     "phonological_form": "w u:i",
+     "nucleus": "u:i",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "w",
+     "onset_registry_id": null,
+     "render_onset_capable": false,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      593.0,
+      1273.0,
+      3436.7
+     ]
+    },
+    {
+     "target_unit_id": "jui_太_taai",
+     "character": "太",
+     "phonological_form": "tʰ a:i",
+     "nucleus": "a:i",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "tʰ",
+     "onset_registry_id": "t",
+     "render_onset_capable": true,
+     "coda": "none",
+     "n_tokens": 12,
+     "measured_median_hz": [
+      1016.0,
+      1707.0,
+      3571.5
+     ]
+    },
+    {
+     "target_unit_id": "jui_拋_paau",
+     "character": "拋",
+     "phonological_form": "pʰ a:u",
+     "nucleus": "a:u",
+     "nucleus_type": "DIPHTHONG",
+     "onset": "pʰ",
+     "onset_registry_id": "p",
+     "render_onset_capable": true,
+     "coda": "none",
+     "n_tokens": 2,
+     "measured_median_hz": [
+      845.5,
+      1715.0,
+      3623.8
+     ]
+    }
+   ]
+  },
+  "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+  "identity_invariance": "measured medians are the FIXED normative identity per unit; reverse-write forbidden (EP-00); the loop re-derives geometry candidates only",
+  "c3_note": "C3 (e-o pair rule) NOT APPLICABLE for every wave-1 unit: no e-o-style pair exists within the wave (10 distinct nuclei) — per Amendment 8 the rule applies only where a pair exists",
+  "read_only_inputs_sha16": {
+   "jui_testset_frozen_v1.json": "4ed3f65ea612bd4e",
+   "jui_identity_measurements_raw.json": "8ed9ce702f960041",
+   "pcf1_canonical_phonemes.json": "28542a8b3fdf6eac",
+   "pcf1_yue.json": "ef7ee42e2272e0db"
+  },
+  "base_untouched": {
+   "vowels_subtree_sha16": "f1175d7c28c0baa7",
+   "note": "the existing 5 PCF-1 vowel entries + pcf1 sha record are UNTOUCHED; the gate re-verifies this sha16. Wave-1 units are NOT in PCF-1 — per-unit registry adoption PENDING (separate step)"
+  },
+  "refit_protocol": {
+   "population": 12,
+   "generations": 45,
+   "n_starts": 3,
+   "bounds_m2": [
+    5e-06,
+    0.002
+   ],
+   "w_smooth": 0.0001,
+   "closed_floor_m2": 5e-05,
+   "seed_base": 20261005,
+   "seed_rule": "SEED_BASE + crc32('normative-closed-loop|ext1.<target_unit_id>|<start>')",
+   "amendment_a1_bounds": {
+    "x_bounds_log": [
+     -10.414313175,
+     -6.214608098
+    ],
+    "rule": "D-YUE-02 Amendment A1 clamp (existing optional x_bounds parameter; bars unchanged; Mandarin path bit-exact default)"
+   }
+  },
+  "certification_thresholds": {
+   "C1_d_id_max": 0.1,
+   "C2_spacing_rel_max": 0.05,
+   "C3_pair_ratio_min": 0.9,
+   "C3_applicability": "pair-specific: n/a in wave 1 (no pair)",
+   "C4_area_floor": 3e-05,
+   "C5": "section rebuild bit-identical modulo built_at_utc / runtime_s"
+  },
+  "selection_rule": "lowest C1 d_id among certified members (tie-breaks: C2 residual sum, candidate_id) — the Mandarin a/i/u rule, per Amendment 8",
+  "units": [
+   {
+    "target_unit_id": "jui_侶_leoi",
+    "character": "侶",
+    "phonological_form": "l ɵy",
+    "jyutping_default": "leoi5",
+    "tone": "5",
+    "nucleus": "ɵy",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "l",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      432.0,
+      1978.5,
+      3072.6
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.382336,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_侶_leoi_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 551158154,
+         "obj_final": 9.25e-06
+        }
+       ],
+       "obj_init": 0.078580231,
+       "obj_final": 9.25e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       7.983715691531977e-05,
+       9.367564486815005e-05,
+       8.589374957902695e-05,
+       0.0004955833675691656,
+       0.0005000927060915493,
+       0.00016968619824367427,
+       0.00025888561086699407,
+       6.54378479342639e-05,
+       8.374521488581146e-05,
+       8.268900078633776e-05,
+       7.898745818601862e-05,
+       0.00011110908467989573,
+       0.0001689974818827366,
+       0.00013832629514915466,
+       0.0001959510217729547,
+       0.00069725591069647,
+       0.0016487844004150303,
+       0.0010808068189155553,
+       0.001666515383125748
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.005037,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.005412839184019028,
+        "f3f2_rel": 0.0016031236007802811,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 6.5437848e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.4154352e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_侶_leoi_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 1775833336,
+         "obj_final": 9.244e-06
+        }
+       ],
+       "obj_init": 0.064860034,
+       "obj_final": 9.244e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.676036150004465e-05,
+       8.216875256533442e-05,
+       3.433244268221303e-05,
+       0.00016226548474956138,
+       0.00020517996801113582,
+       0.0002722672289102797,
+       0.0013107531227537221,
+       6.410530384989675e-05,
+       5.980747305347727e-05,
+       9.566792987688539e-05,
+       9.672889553316157e-05,
+       0.0001799046459028687,
+       0.0001516149119610952,
+       0.00010375054865644456,
+       0.0007776248971548539,
+       0.000648482319883369,
+       0.0012686417956241593,
+       0.001120951203333969,
+       0.0009970176039972537
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.005037,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.005412839184019028,
+        "f3f2_rel": 0.0016031236007802811,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.4332443e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 4.5940172e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_侶_leoi_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 4074758750,
+         "obj_final": 8.286e-06
+        }
+       ],
+       "obj_init": 0.058727744,
+       "obj_final": 8.286e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       0.00013568678783532588,
+       0.00022258765834893277,
+       4.240937261114121e-05,
+       0.0004085356229840811,
+       0.0005037407772809257,
+       0.0006274768723848229,
+       0.0005667349162143545,
+       5.162505517226578e-05,
+       0.00020268463296216287,
+       0.00017975554625105473,
+       3.270969263525342e-05,
+       0.00031300959031902576,
+       5.181479272734418e-05,
+       0.0001754982377392744,
+       0.00041614063448563955,
+       0.0003656545430448959,
+       0.0015836558408485826,
+       0.0017407482141814984,
+       0.0020000000000000005
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.005037,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.005412839184019028,
+        "f3f2_rel": 0.0016031236007802811,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.2709693e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.6060715e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_侶_leoi_cand_00",
+     "ext1.jui_侶_leoi_cand_01",
+     "ext1.jui_侶_leoi_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_侶_leoi_cand_00",
+     "rationale": "lowest C1 d_id (0.005037) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_侶_leoi_cand_01', 'ext1.jui_侶_leoi_cand_02']",
+     "solver_picks_hz": [
+      430.0,
+      1980.0,
+      3070.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.005037,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.005412839184019028,
+       "f3f2_rel": 0.0016031236007802811,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 6.5437848e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.4154352e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_侶_leoi",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_做_zou",
+    "character": "做",
+    "phonological_form": "ts ou",
+    "jyutping_default": "zou6",
+    "tone": "6",
+    "nucleus": "ou",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "ts",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      466.0,
+      1233.0,
+      3175.6
+     ],
+     "n_tokens": 7,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      0.0002578629429248637,
+      0.0002055323028109949,
+      0.00034236458409662356,
+      0.0002549427190101407,
+      0.000224348789666619,
+      0.0002485717202706659,
+      0.00015552486738232497,
+      7.657804135622691e-05,
+      9.447902894453737e-05,
+      0.00020966892028361208,
+      0.0002501632854222545,
+      0.00027577921287412526,
+      0.00018465103399525106,
+      0.00014260048199250317,
+      0.00018119285284955768,
+      0.00019752980335976364,
+      0.0002925681144370108,
+      0.00017046393637691346,
+      0.000257909049720493
+     ],
+     "source": "pcf1.u",
+     "start_kind": "carrier_prior:pcf1.u",
+     "registered_d_id": 0.303871,
+     "registered_solver_picks_hz": [
+      460.0,
+      1310.0,
+      2770.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_做_zou_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1.u",
+         "seed": 3976123261,
+         "obj_final": 2.7707e-05
+        }
+       ],
+       "obj_init": 0.006793117,
+       "obj_final": 2.7707e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       0.00012337119370990196,
+       0.00011665935980969913,
+       0.00033857854485954585,
+       0.00027150953991658173,
+       0.0006815176661855962,
+       9.16595125381877e-05,
+       0.00027158367900658066,
+       4.9353348057213395e-05,
+       0.00013100061470824805,
+       0.00011760039220229721,
+       0.00018886861160968387,
+       0.0006302061280021687,
+       0.00040490173218901107,
+       0.0002349566527122517,
+       0.0001443993738214177,
+       0.000208411353909967,
+       0.0005202338025468612,
+       0.00066589143649543,
+       0.0005648401864792349
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       470.0,
+       1230.0,
+       3180.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.009593,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.010923021173059896,
+        "f3f2_rel": 0.0038279687495200057,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.9353348e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.0579017e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_做_zou_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 2651046643,
+         "obj_final": 2.7862e-05
+        }
+       ],
+       "obj_init": 0.007738538,
+       "obj_final": 2.7862e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       0.00013572290086853514,
+       0.00013764184320270173,
+       0.0001877240644858312,
+       0.00022274440425173477,
+       0.00017095899406940042,
+       0.00051089872474981,
+       0.00010365952549025659,
+       4.45785251816209e-05,
+       5.2865075023070665e-05,
+       5.2934856091423824e-05,
+       0.00016860284971894254,
+       0.0005465729424885792,
+       0.0003006767085087183,
+       0.00014650565046347392,
+       0.00038311011017501124,
+       0.00019790852143965098,
+       0.000657450579962076,
+       0.00018139266972147896,
+       0.0003828840613009222
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       470.0,
+       1230.0,
+       3180.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.009593,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.010923021173059896,
+        "f3f2_rel": 0.0038279687495200057,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.4578525e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.0862828e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_做_zou_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 117240937,
+         "obj_final": 2.7424e-05
+        }
+       ],
+       "obj_init": 0.015286677,
+       "obj_final": 2.7424e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       7.280679049341592e-05,
+       7.992306778241785e-05,
+       6.0055406549194375e-05,
+       0.0003168755463866501,
+       0.00013882377005784772,
+       0.00019612008266493413,
+       5.722871662986853e-05,
+       4.553951751574768e-05,
+       7.01170956809694e-05,
+       0.00022903267530247407,
+       0.00039181304904579593,
+       0.00016779397982538265,
+       6.776530751603424e-05,
+       6.8139760295671e-05,
+       0.00016185337960924616,
+       6.370692342508045e-05,
+       0.00037168405768845086,
+       0.00039236823284420126,
+       0.0006551072758526924
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       470.0,
+       1230.0,
+       3180.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.009593,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.010923021173059896,
+        "f3f2_rel": 0.0038279687495200057,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.5539518e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 1.9334367e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_做_zou_cand_00",
+     "ext1.jui_做_zou_cand_01",
+     "ext1.jui_做_zou_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_做_zou_cand_00",
+     "rationale": "lowest C1 d_id (0.009593) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_做_zou_cand_01', 'ext1.jui_做_zou_cand_02']",
+     "solver_picks_hz": [
+      470.0,
+      1230.0,
+      3180.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.009593,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.010923021173059896,
+       "f3f2_rel": 0.0038279687495200057,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.9353348e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.0579017e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_做_zou",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_優_jau",
+    "character": "優",
+    "phonological_form": "j ɐu",
+    "jyutping_default": "jau1",
+    "tone": "1",
+    "nucleus": "ɐu",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "j",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      824.0,
+      1639.5,
+      3145.5
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.491348,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_優_jau_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 2360019460,
+         "obj_final": 1.0441e-05
+        }
+       ],
+       "obj_init": 0.024132767,
+       "obj_final": 1.0441e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.149013259828292e-05,
+       5.9543319932556876e-05,
+       6.25308981006414e-05,
+       5.475115066068182e-05,
+       8.176349316782922e-05,
+       0.00010496211999272473,
+       0.00024970670386817727,
+       3.3321155360409035e-05,
+       0.0001634144511327483,
+       0.00015115561399891585,
+       0.00015295258617839167,
+       0.0006371907483851775,
+       0.0001332263587224125,
+       0.0005272197177463008,
+       0.0003497335304868215,
+       0.0010273940882051763,
+       0.001417887640128296,
+       0.00069303907322679,
+       0.0011590390659251715
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.007689,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.005184507471790164,
+        "f3f2_rel": 0.0011253009525802814,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.3321155e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 4.0855479e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_優_jau_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 4255644270,
+         "obj_final": 1.0471e-05
+        }
+       ],
+       "obj_init": 0.019996606,
+       "obj_final": 1.0471e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.5402459901836255e-05,
+       5.293941029051254e-05,
+       6.0965372239032495e-05,
+       5.3465342714165685e-05,
+       7.415500919517934e-05,
+       7.585664380420203e-05,
+       0.00034439284018546217,
+       4.685746577571416e-05,
+       5.757562214644091e-05,
+       0.00023913409422671373,
+       8.188689194943655e-05,
+       0.0003424486889220671,
+       0.001053318318210986,
+       7.701013859566528e-05,
+       0.0005401139709339157,
+       0.00196869257399789,
+       0.0019116634550942254,
+       0.0018230022167956585,
+       0.0019286340458044698
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.007689,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.005184507471790164,
+        "f3f2_rel": 0.0011253009525802814,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.6857466e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 5.0325373e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_優_jau_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 1722853608,
+         "obj_final": 0.00058743
+        }
+       ],
+       "obj_init": 0.024353175,
+       "obj_final": 0.00058743,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.7234169266080645e-05,
+       7.246000433864383e-05,
+       3.1296419450827526e-05,
+       9.481669063511456e-05,
+       0.00011322072699370779,
+       8.740215356747677e-05,
+       0.0003277391397918583,
+       3.76523337643068e-05,
+       0.00012768017848731675,
+       0.0004638338460567113,
+       0.00011056282624968554,
+       0.0006742517445709438,
+       0.00027142726036287625,
+       0.0001874838017843213,
+       0.0006309987190195284,
+       0.001095624930371799,
+       0.0010721604223029365,
+       0.0014346695358595297,
+       0.0014415240552132014
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       790.0,
+       1630.0,
+       3130.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.056153,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.036994143784188534,
+        "f3f2_rel": 0.0008718268282764306,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.1296419e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.4029913e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_優_jau_cand_00",
+     "ext1.jui_優_jau_cand_01",
+     "ext1.jui_優_jau_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_優_jau_cand_00",
+     "rationale": "lowest C1 d_id (0.007689) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_優_jau_cand_01', 'ext1.jui_優_jau_cand_02']",
+     "solver_picks_hz": [
+      820.0,
+      1640.0,
+      3150.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.007689,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.005184507471790164,
+       "f3f2_rel": 0.0011253009525802814,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.3321155e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 4.0855479e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_優_jau",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_兆_siu",
+    "character": "兆",
+    "phonological_form": "s i:u",
+    "jyutping_default": "siu6",
+    "tone": "6",
+    "nucleus": "i:u",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "s",
+    "onset_registry_id": "s",
+    "render_onset_capable": true,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      560.5,
+      1810.0,
+      3533.2
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.462526,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_兆_siu_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 3904608170,
+         "obj_final": 8.41e-07
+        }
+       ],
+       "obj_init": 0.015244068,
+       "obj_final": 8.41e-07,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.39195957019407e-05,
+       4.2279144159124436e-05,
+       6.465251530264106e-05,
+       0.00013018315155757673,
+       0.00023100254565372344,
+       0.00016826989965913197,
+       0.00048295728076069166,
+       3.071023688739648e-05,
+       9.421215423242278e-05,
+       0.00013541890706592999,
+       5.848326308752039e-05,
+       0.0002923551396945872,
+       0.00016342263509161434,
+       0.00014372030536919842,
+       0.0001566515794084414,
+       0.0006494485328522626,
+       0.0012087038017782944,
+       0.0014216188341921038,
+       0.0014593516762053539
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       560.0,
+       1810.0,
+       3530.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.002453,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0008928571428571563,
+        "f3f2_rel": 0.0009056945545113933,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.0710237e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.2820342e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_兆_siu_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 2444658712,
+         "obj_final": 1.047e-06
+        }
+       ],
+       "obj_init": 0.025911314,
+       "obj_final": 1.047e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       8.431611974026933e-05,
+       6.926123623982261e-05,
+       5.592250242495101e-05,
+       9.427231416236219e-05,
+       0.00044991261900400627,
+       0.0002447656308364549,
+       0.00033722927853773366,
+       8.179460821929597e-05,
+       0.0001008087725157178,
+       0.00012565187733558242,
+       0.00011557882373012497,
+       0.00023021333830661506,
+       0.00033921731841983277,
+       0.00017161733846885174,
+       0.00011293952965160718,
+       0.0010646345571177212,
+       0.00183591100243645,
+       0.001895851814809703,
+       0.0019898896849189886
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       560.0,
+       1810.0,
+       3530.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.002453,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0008928571428571563,
+        "f3f2_rel": 0.0009056945545113933,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 5.5922502e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.7013485e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_兆_siu_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 180172478,
+         "obj_final": 1.553e-06
+        }
+       ],
+       "obj_init": 0.015155285,
+       "obj_final": 1.553e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.675085686551422e-05,
+       7.31148888416657e-05,
+       3.5189792590381576e-05,
+       7.70708817958165e-05,
+       0.00042482259208310774,
+       5.173722762598666e-05,
+       0.0003447292820459498,
+       4.6870077742009746e-05,
+       0.00011696813826898213,
+       0.00010313152356515854,
+       9.62562521892421e-05,
+       0.0002803396893929135,
+       7.834398085655618e-05,
+       0.00012868950244096142,
+       0.00028868611936415373,
+       0.00045846087271724656,
+       0.0005558038702957556,
+       0.001745465127515682,
+       0.0017814862499422662
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       560.0,
+       1810.0,
+       3530.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.002453,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0008928571428571563,
+        "f3f2_rel": 0.0009056945545113933,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.5189793e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.3442014e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_兆_siu_cand_00",
+     "ext1.jui_兆_siu_cand_01",
+     "ext1.jui_兆_siu_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_兆_siu_cand_00",
+     "rationale": "lowest C1 d_id (0.002453) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_兆_siu_cand_01', 'ext1.jui_兆_siu_cand_02']",
+     "solver_picks_hz": [
+      560.0,
+      1810.0,
+      3530.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.002453,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0008928571428571563,
+       "f3f2_rel": 0.0009056945545113933,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.0710237e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.2820342e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_兆_siu",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_再_zoi",
+    "character": "再",
+    "phonological_form": "ts ɔ:i",
+    "jyutping_default": "zoi3",
+    "tone": "3",
+    "nucleus": "ɔ:i",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "ts",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      612.0,
+      1951.5,
+      3270.0
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.265463,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_再_zoi_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 1467909194,
+         "obj_final": 0.000591037
+        }
+       ],
+       "obj_init": 0.003901005,
+       "obj_final": 0.000591037,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.0519029402892104e-05,
+       5.699208834247244e-05,
+       3.0770872797661976e-05,
+       0.00013037354911562036,
+       0.00027570832613318144,
+       0.0002013644975370124,
+       0.0002953812909124308,
+       6.726919633542591e-05,
+       6.857237168574641e-05,
+       0.00015353495408523482,
+       8.386668255516789e-05,
+       0.00024292024713285098,
+       0.0001659526242299958,
+       0.000129619989498887,
+       0.000421289169340768,
+       0.0005923967607161115,
+       0.001748226661212174,
+       0.001916064783613392,
+       0.0020000000000000005
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       600.0,
+       1910.0,
+       3170.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.104623,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0016910069177557057,
+        "f3f2_rel": 0.009517748210769103,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.0770873e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.3341788e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     },
+     {
+      "candidate_id": "ext1.jui_再_zoi_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 579048376,
+         "obj_final": 0.002175908
+        }
+       ],
+       "obj_init": 0.003940113,
+       "obj_final": 0.002175908,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.285733532347698e-05,
+       5.96488185160457e-05,
+       3.71484223444006e-05,
+       0.00015025774779741635,
+       0.00022816902666800696,
+       0.0001766853990809329,
+       0.0003897403964632386,
+       5.038963051716407e-05,
+       0.00011068393530880131,
+       0.0002381845421854211,
+       0.00010788365881260661,
+       0.0002574500039211747,
+       0.00024227348138019457,
+       0.00014134218264737542,
+       0.0003425139438649444,
+       0.0007467084382732381,
+       0.0015516893417483232,
+       0.0018711156154424323,
+       0.001417104404695481
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       630.0,
+       1840.0,
+       3430.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.201351,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.08407452143040163,
+        "f3f2_rel": 0.1124925209413641,
+        "max": 0.05,
+        "pass": false
+       },
+       "C4": {
+        "min_area": 3.7148422e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.2105677e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     },
+     {
+      "candidate_id": "ext1.jui_再_zoi_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 3111936798,
+         "obj_final": 0.000656527
+        }
+       ],
+       "obj_init": 0.007951144,
+       "obj_final": 0.000656527,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.035296072483025e-05,
+       5.918210479628841e-05,
+       3.375977168767807e-05,
+       9.747677471517554e-05,
+       0.00027910528003292337,
+       0.00023249951537547306,
+       0.00023655856400206336,
+       3.0317778083202674e-05,
+       8.708497373870005e-05,
+       0.00015315060604394385,
+       8.234686566624069e-05,
+       0.0001920143758552951,
+       0.0001468153247291608,
+       0.00023180303993764056,
+       0.0002581268399634366,
+       0.0006509645534839768,
+       0.0018484521699453887,
+       0.0018769087771012814,
+       0.00199784142107228
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       600.0,
+       1910.0,
+       3160.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.110459,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0016910069177557057,
+        "f3f2_rel": 0.012642297900955923,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.0317778e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.2514973e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     }
+    ],
+    "certified_members": [],
+    "certified": false,
+    "selected_member": {
+     "candidate_id": null,
+     "rationale": "CERTIFICATION FINDING: no candidate passed C1-C5 (recorded, not forced; Amendment 8)",
+     "solver_picks_hz": null,
+     "criteria": null
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_再_zoi",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_唏_hei",
+    "character": "唏",
+    "phonological_form": "h ei",
+    "jyutping_default": "hei1",
+    "tone": "1",
+    "nucleus": "ei",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "h",
+    "onset_registry_id": "h",
+    "render_onset_capable": true,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      455.0,
+      2493.5,
+      3324.8
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.90396,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_唏_hei_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 2349498577,
+         "obj_final": 4.3386e-05
+        }
+       ],
+       "obj_init": 0.079532913,
+       "obj_final": 4.3386e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       0.0001559329765193845,
+       6.75459298003916e-05,
+       4.047856723438885e-05,
+       6.179478558796649e-05,
+       0.00023499050059216868,
+       0.00025808194395852865,
+       0.0011747998941859226,
+       0.0001079864236165356,
+       0.0002721003240615246,
+       0.00013813491972402084,
+       6.183746761335644e-05,
+       0.00010995669544983818,
+       0.00017016747969694448,
+       0.00010542227829936388,
+       0.0002165577645841458,
+       0.0011203635132549794,
+       0.001463156721120223,
+       0.0012680508601944258,
+       0.0016963205848583834
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       450.0,
+       2490.0,
+       3320.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.011395,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.00969186551701086,
+        "f3f2_rel": 4.010266281695094e-05,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.0478567e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 4.7579586e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_唏_hei_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 4278686047,
+         "obj_final": 4.2742e-05
+        }
+       ],
+       "obj_init": 0.0538635,
+       "obj_final": 4.2742e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       8.227137603546252e-05,
+       5.219340424041211e-05,
+       0.00020720721662834948,
+       4.38177145976633e-05,
+       0.00017080023730809505,
+       0.0002671627302937696,
+       0.0009712893199084262,
+       0.0004159618612633148,
+       6.538559505497236e-05,
+       0.00016856444794075232,
+       7.35191259615568e-05,
+       5.8945285792699855e-05,
+       0.0002822959713976288,
+       7.81542303312013e-05,
+       0.0002411520237748262,
+       0.0015938549686233211,
+       0.0019841976991489987,
+       0.001966112633456464,
+       0.0019744085167916416
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       460.0,
+       2490.0,
+       3320.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.011406,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.012257957646402468,
+        "f3f2_rel": 4.010266281695094e-05,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.3817715e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 4.4187118e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_唏_hei_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 1712349685,
+         "obj_final": 4.387e-05
+        }
+       ],
+       "obj_init": 0.065702039,
+       "obj_final": 4.387e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       0.00012211653573075242,
+       0.00018027260817809123,
+       3.538746008884767e-05,
+       9.665519954275437e-05,
+       0.00018075025763506514,
+       0.0001117079440901499,
+       0.0008759347397644177,
+       6.064582048203259e-05,
+       0.0003784407551563319,
+       7.709812883554263e-05,
+       3.127651553734003e-05,
+       0.00013569375385461604,
+       3.593848622662201e-05,
+       0.00024332695890973377,
+       9.7611129871468e-05,
+       0.0019549388531994514,
+       0.0015115906855201026,
+       0.001553248878053503,
+       0.001556458757259294
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       460.0,
+       2490.0,
+       3320.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.011406,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.012257957646402468,
+        "f3f2_rel": 4.010266281695094e-05,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.1276516e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 5.380741e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_唏_hei_cand_00",
+     "ext1.jui_唏_hei_cand_01",
+     "ext1.jui_唏_hei_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_唏_hei_cand_00",
+     "rationale": "lowest C1 d_id (0.011395) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_唏_hei_cand_01', 'ext1.jui_唏_hei_cand_02']",
+     "solver_picks_hz": [
+      450.0,
+      2490.0,
+      3320.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.011395,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00969186551701086,
+       "f3f2_rel": 4.010266281695094e-05,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.0478567e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 4.7579586e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_唏_hei",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_唯_wai",
+    "character": "唯",
+    "phonological_form": "w ɐi",
+    "jyutping_default": "wai2",
+    "tone": "2",
+    "nucleus": "ɐi",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "w",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      580.5,
+      1866.0,
+      3150.8
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.172428,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_唯_wai_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 703602537,
+         "obj_final": 1.942e-06
+        }
+       ],
+       "obj_init": 0.004483202,
+       "obj_final": 1.942e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.4775128973651796e-05,
+       4.9932364163667885e-05,
+       5.102440658353454e-05,
+       0.00011345752715027056,
+       0.0003438518378075362,
+       0.00020643262374719551,
+       0.0003220938705234463,
+       6.110292496455063e-05,
+       9.110333612108872e-05,
+       0.00010228807384163935,
+       9.744677987861636e-05,
+       0.00019422355269077532,
+       0.00031641357102865734,
+       0.00015522022146336083,
+       0.0003565372212317308,
+       0.0006867935291115051,
+       0.0012760812689480037,
+       0.001617539145041448,
+       0.0017833053383881166
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.00417,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0030075396385407984,
+        "f3f2_rel": 0.002392398093956645,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.9932364e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 1.6414256e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_唯_wai_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 1626533591,
+         "obj_final": 2.192e-06
+        }
+       ],
+       "obj_init": 0.001297964,
+       "obj_final": 2.192e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.12308029861997e-05,
+       5.7960386493138885e-05,
+       3.154837861642847e-05,
+       0.00013563380250787194,
+       0.0003724435074444513,
+       0.00012389874048273603,
+       0.00042242053882401406,
+       5.780022456797704e-05,
+       9.32109788055884e-05,
+       0.00020898995327330006,
+       0.00011636485210088173,
+       0.00020401624991233847,
+       0.0001848720084443036,
+       0.00015721335102681844,
+       0.00022711585605106205,
+       0.0006156300163727715,
+       0.0016149956502063878,
+       0.001762055372360842,
+       0.0019345978648161398
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.00417,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0030075396385407984,
+        "f3f2_rel": 0.002392398093956645,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.1548379e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.5800604e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_唯_wai_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 3353985149,
+         "obj_final": 2.084e-06
+        }
+       ],
+       "obj_init": 0.004620925,
+       "obj_final": 2.084e-06,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.01817163264399e-05,
+       4.5204302920475e-05,
+       6.894881777564796e-05,
+       0.0001052452012107007,
+       0.000322596979264411,
+       0.00019352897043489587,
+       0.0004100028052497193,
+       4.455352781903658e-05,
+       7.343325770065411e-05,
+       0.0001879418968696786,
+       5.3902872480970846e-05,
+       0.0002857420978015272,
+       0.00017136261333399431,
+       0.0001678041905147086,
+       0.0002975071027930684,
+       0.0007648378145732937,
+       0.0014184919829099444,
+       0.0016304217134248677,
+       0.0019284868932106275
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.00417,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0030075396385407984,
+        "f3f2_rel": 0.002392398093956645,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.4553528e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.3593057e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_唯_wai_cand_00",
+     "ext1.jui_唯_wai_cand_01",
+     "ext1.jui_唯_wai_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_唯_wai_cand_00",
+     "rationale": "lowest C1 d_id (0.00417) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_唯_wai_cand_01', 'ext1.jui_唯_wai_cand_02']",
+     "solver_picks_hz": [
+      580.0,
+      1870.0,
+      3150.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.00417,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.0030075396385407984,
+       "f3f2_rel": 0.002392398093956645,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 4.9932364e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.6414256e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_唯_wai",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_回_wui",
+    "character": "回",
+    "phonological_form": "w u:i",
+    "jyutping_default": "wui4",
+    "tone": "4",
+    "nucleus": "u:i",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "w",
+    "onset_registry_id": null,
+    "render_onset_capable": false,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      593.0,
+      1273.0,
+      3436.7
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      0.00015245365006267016,
+      0.00012094822505134875,
+      8.728410521383141e-05,
+      0.00013549973684450395,
+      0.00010346537397444704,
+      0.0002227462874818582,
+      9.676887471528045e-05,
+      7.56156220221842e-05,
+      0.00017724604434703783,
+      0.0001460668557015064,
+      0.0002531597706736915,
+      0.00035354321835129874,
+      0.00031418129176833044,
+      0.0002086754224369532,
+      0.00019140304796631425,
+      0.00022520482952459494,
+      0.00017362096864736965,
+      0.00033309361459316343,
+      0.0003681045453179277
+     ],
+     "source": "pcf1.o",
+     "start_kind": "carrier_prior:pcf1.o",
+     "registered_d_id": 0.483849,
+     "registered_solver_picks_hz": [
+      580.0,
+      1330.0,
+      2710.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_回_wui_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1.o",
+         "seed": 573223659,
+         "obj_final": 1.3479e-05
+        }
+       ],
+       "obj_init": 0.015732653,
+       "obj_final": 1.3479e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.6474165521385615e-05,
+       6.1818354784509e-05,
+       5.989554994258211e-05,
+       0.0001900682394269255,
+       0.00018272743719850555,
+       0.00029684212223355896,
+       3.395542742098505e-05,
+       9.290458236338129e-05,
+       9.49712233678656e-05,
+       0.00014431196281738636,
+       0.00045158295677262756,
+       0.0006121444113556313,
+       0.00022647619819322955,
+       0.0001500602855340205,
+       0.00013466612958692968,
+       0.0003543255551970662,
+       0.0008194472108577654,
+       0.000536795319022014,
+       0.00151365415908612
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       590.0,
+       1270.0,
+       3440.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.007767,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.002716124995007202,
+        "f3f2_rel": 0.003324696439016742,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.3955427e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.7378006e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_回_wui_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 1495786325,
+         "obj_final": 1.097e-05
+        }
+       ],
+       "obj_init": 0.014291507,
+       "obj_final": 1.097e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       7.563270464026471e-05,
+       4.919387604027529e-05,
+       7.284051074104563e-05,
+       0.00015832344418279177,
+       8.126674098019765e-05,
+       0.00027104397552078384,
+       0.00016190133555101766,
+       6.69988261093868e-05,
+       8.18232981381447e-05,
+       0.0001629055849462293,
+       0.0006161122967782763,
+       0.0004454065445980354,
+       0.00033046499265397794,
+       0.0002463680182929725,
+       0.00011907245307373626,
+       0.00024186629706647825,
+       0.00041002712639915615,
+       0.00033969822186127435,
+       0.000551477308123316
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       590.0,
+       1270.0,
+       3440.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.007767,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.002716124995007202,
+        "f3f2_rel": 0.003324696439016742,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.9193876e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 1.9936366e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_回_wui_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 3492877311,
+         "obj_final": 1.1183e-05
+        }
+       ],
+       "obj_init": 0.020881493,
+       "obj_final": 1.1183e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.0662238135927e-05,
+       6.201089756402085e-05,
+       4.077613885428761e-05,
+       9.139254980475359e-05,
+       0.000142293399274807,
+       0.000301936578476669,
+       5.103471278944559e-05,
+       0.00019113267099428135,
+       6.687056372316028e-05,
+       3.1465862066565354e-05,
+       0.00028384298035966473,
+       0.0008343144947315408,
+       0.00018280586483964792,
+       0.00016591250275101873,
+       8.800307110821081e-05,
+       0.0004250221061534999,
+       0.0003784981965334103,
+       0.0006097834142099329,
+       0.0006446332332230122
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       590.0,
+       1270.0,
+       3440.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.007767,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.002716124995007202,
+        "f3f2_rel": 0.003324696439016742,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.1465862e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.7517975e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_回_wui_cand_00",
+     "ext1.jui_回_wui_cand_01",
+     "ext1.jui_回_wui_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_回_wui_cand_00",
+     "rationale": "lowest C1 d_id (0.007767) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_回_wui_cand_01', 'ext1.jui_回_wui_cand_02']",
+     "solver_picks_hz": [
+      590.0,
+      1270.0,
+      3440.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.007767,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.002716124995007202,
+       "f3f2_rel": 0.003324696439016742,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.3955427e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 3.7378006e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_回_wui",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_太_taai",
+    "character": "太",
+    "phonological_form": "tʰ a:i",
+    "jyutping_default": "taai3",
+    "tone": "3",
+    "nucleus": "a:i",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "tʰ",
+    "onset_registry_id": "t",
+    "render_onset_capable": true,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      1016.0,
+      1707.0,
+      3571.5
+     ],
+     "n_tokens": 12,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.911667,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_太_taai_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 427505370,
+         "obj_final": 0.0022887
+        }
+       ],
+       "obj_init": 0.057835329,
+       "obj_final": 0.0022887,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.191514842192357e-05,
+       4.7136949973136136e-05,
+       4.9799245405597626e-05,
+       4.82417900647405e-05,
+       5.5357100836277905e-05,
+       0.00010313289855433813,
+       0.0001812652852935304,
+       7.290656149245279e-05,
+       0.00025782656324193585,
+       0.0002356996833584955,
+       0.00014781352466137996,
+       0.0004458354367507736,
+       0.0013353493634200757,
+       0.00011975066092984031,
+       0.001869448366281899,
+       0.0009421572441927099,
+       0.0018210513606916072,
+       0.0020000000000000005,
+       0.0014760056263541255
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       970.0,
+       1620.0,
+       3420.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.209725,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0059609008388744,
+        "f3f2_rel": 0.009006486536936031,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.713695e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 7.0321972e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     },
+     {
+      "candidate_id": "ext1.jui_太_taai_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 1886807912,
+         "obj_final": 0.002367761
+        }
+       ],
+       "obj_init": 0.069081326,
+       "obj_final": 0.002367761,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       7.130297213948941e-05,
+       5.611133380881799e-05,
+       4.359121770668028e-05,
+       5.0852169764032645e-05,
+       4.3037775987687804e-05,
+       7.308373755993453e-05,
+       0.0001994511088105142,
+       0.00011420826968165303,
+       0.00023529921842788443,
+       0.0002475308297221518,
+       0.00014512587372741894,
+       0.00026696595250473516,
+       0.0004892182613823394,
+       0.0008624623022530165,
+       0.0018073262119583265,
+       0.0018061116462668525,
+       0.0018958304980692762,
+       0.001996159020044719,
+       0.001063331850146671
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       950.0,
+       1670.0,
+       3450.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.176724,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.046292356550427044,
+        "f3f2_rel": 0.012617352443370127,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.3037776e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 3.560354e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     },
+     {
+      "candidate_id": "ext1.jui_太_taai_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 4152203246,
+         "obj_final": 0.003127528
+        }
+       ],
+       "obj_init": 0.065187999,
+       "obj_final": 0.003127528,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.086814101895359e-05,
+       5.617631425530964e-05,
+       4.073537984547704e-05,
+       6.250613048257749e-05,
+       6.984311954978052e-05,
+       0.00011514170704676803,
+       0.00015680524903695768,
+       0.00015052167235965637,
+       4.206401347309006e-05,
+       0.00036274698988597966,
+       9.679286209527713e-05,
+       0.0007428034453381394,
+       0.00028089562978605157,
+       0.0010858316344910118,
+       0.0005549316019033497,
+       0.0012261360864873523,
+       0.0020000000000000005,
+       0.0020000000000000005,
+       0.0019405451888782036
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       940.0,
+       1660.0,
+       3390.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.231187,
+        "max": 0.1,
+        "pass": false,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.05109125129317335,
+        "f3f2_rel": 0.023944581349336753,
+        "max": 0.05,
+        "pass": false
+       },
+       "C4": {
+        "min_area": 4.073538e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 4.0471823e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": false
+     }
+    ],
+    "certified_members": [],
+    "certified": false,
+    "selected_member": {
+     "candidate_id": null,
+     "rationale": "CERTIFICATION FINDING: no candidate passed C1-C5 (recorded, not forced; Amendment 8)",
+     "solver_picks_hz": null,
+     "criteria": null
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_太_taai",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   },
+   {
+    "target_unit_id": "jui_拋_paau",
+    "character": "拋",
+    "phonological_form": "pʰ a:u",
+    "jyutping_default": "paau1",
+    "tone": "1",
+    "nucleus": "a:u",
+    "nucleus_type": "DIPHTHONG",
+    "onset": "pʰ",
+    "onset_registry_id": "p",
+    "render_onset_capable": true,
+    "identity_ref": {
+     "authority": "jui_identity_measurements_raw.json per-unit median measured formants (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+     "formants_meas_median_hz": [
+      845.5,
+      1715.0,
+      3623.8
+     ],
+     "n_tokens": 2,
+     "measurements_sha16": "8ed9ce702f960041"
+    },
+    "start_carrier": {
+     "a19": [
+      5.486551842844206e-05,
+      4.893244544985625e-05,
+      4.3414239772773306e-05,
+      0.00015796681335657537,
+      0.0002330808141542388,
+      0.00013535510555678508,
+      0.0003588142702412882,
+      5.916096671767842e-05,
+      0.00010392159000768935,
+      0.00018803919388071853,
+      9.573362343533153e-05,
+      0.00025778281919734144,
+      0.00023081154489962055,
+      0.0001560617533728432,
+      0.0003462101554273786,
+      0.0009508217559296359,
+      0.0014868764925399015,
+      0.0016656168969127229,
+      0.0017147771535346397
+     ],
+     "source": "pcf1_yue.e",
+     "start_kind": "carrier_prior:pcf1_yue.e",
+     "registered_d_id": 0.736785,
+     "registered_solver_picks_hz": [
+      640.0,
+      1870.0,
+      2980.0
+     ],
+     "note": "nearest registered carrier by d_id vs the unit's measured median (start 0 for diff only; wave-1 units have NO registered geometry)"
+    },
+    "candidates": [
+     {
+      "candidate_id": "ext1.jui_拋_paau_cand_00",
+      "source": {
+       "starts": [
+        {
+         "start_index": 0,
+         "start_kind": "carrier_prior:pcf1_yue.e",
+         "seed": 377334659,
+         "obj_final": 1.2857e-05
+        }
+       ],
+       "obj_init": 0.032935223,
+       "obj_final": 1.2857e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.157616280280029e-05,
+       4.837033430508962e-05,
+       6.194829957956238e-05,
+       3.701041260331923e-05,
+       0.00016435976147410064,
+       5.0636038031705194e-05,
+       0.0002835856358419873,
+       4.408345960287316e-05,
+       0.0002418159767430813,
+       0.000178579403253944,
+       4.224212087862653e-05,
+       0.0004480613699025192,
+       0.0006772875013399155,
+       0.0006363305993382127,
+       0.0007592605242592844,
+       0.0010973495698737693,
+       0.0014927037906866984,
+       0.0017462574191964236,
+       0.0018044765029032388
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       850.0,
+       1710.0,
+       3620.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.01137,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.00819413479677577,
+        "f3f2_rel": 0.001872287466647681,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.7010413e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.0346669e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_拋_paau_cand_01",
+      "source": {
+       "starts": [
+        {
+         "start_index": 1,
+         "start_kind": "perturbed_s1",
+         "seed": 1669651181,
+         "obj_final": 0.000402444
+        }
+       ],
+       "obj_init": 0.038228764,
+       "obj_final": 0.000402444,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       6.123162455090071e-05,
+       4.888722354052523e-05,
+       5.226977700359294e-05,
+       4.713456299240855e-05,
+       8.212629419222087e-05,
+       7.978461682485232e-05,
+       0.00018717916900974938,
+       6.174652184241383e-05,
+       0.00010778206892210532,
+       0.0001378595934394429,
+       0.0001356164400431128,
+       0.0003162837785681697,
+       0.0004087409098312984,
+       0.00028523603734100287,
+       0.00016557598842694866,
+       0.0009956795710780965,
+       0.0014037427707145255,
+       0.0018799936728108046,
+       0.0020000000000000005
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       820.0,
+       1700.0,
+       3570.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.07284,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.02207921496124596,
+        "f3f2_rel": 0.006153761245101766,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 4.7134563e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 1.6978584e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     },
+     {
+      "candidate_id": "ext1.jui_拋_paau_cand_02",
+      "source": {
+       "starts": [
+        {
+         "start_index": 2,
+         "start_kind": "perturbed_s2",
+         "seed": 4235988071,
+         "obj_final": 3.2743e-05
+        }
+       ],
+       "obj_init": 0.039178747,
+       "obj_final": 3.2743e-05,
+       "generations": 45,
+       "population": 12,
+       "waveguide_evals": 541
+      },
+      "a19": [
+       5.513603863011549e-05,
+       4.656031720188381e-05,
+       5.3969394896629114e-05,
+       4.513440090592913e-05,
+       0.00010934882795238413,
+       7.8971698744051e-05,
+       0.0002783715055737614,
+       3.490745337701844e-05,
+       0.00027593305557435454,
+       8.401502822499732e-05,
+       0.0002173072404334845,
+       0.00042289656463142145,
+       0.00040267834433112715,
+       0.0005348620383302479,
+       0.00048688180669420123,
+       0.0006240912015895436,
+       0.0010747633821825233,
+       0.001728913112494204,
+       0.0019184038781398698
+      ],
+      "bspline_roundtrip_max_abs_m2": 0.0,
+      "solver_picks_hz": [
+       840.0,
+       1710.0,
+       3600.0
+      ],
+      "criteria": {
+       "C1": {
+        "value": 0.024198,
+        "max": 0.1,
+        "pass": true,
+        "nondetection": false
+       },
+       "C2": {
+        "f2f1_rel": 0.0036130778842149523,
+        "f3f2_rel": 0.0036629185414555018,
+        "max": 0.05,
+        "pass": true
+       },
+       "C4": {
+        "min_area": 3.4907453e-05,
+        "floor": 3e-05,
+        "all_finite": true,
+        "mean_abs_d2": 2.1175211e-05,
+        "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+        "pass": true
+       },
+       "C3": {
+        "applicable": false,
+        "pass": true,
+        "min": 0.9,
+        "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+       }
+      },
+      "certified": true
+     }
+    ],
+    "certified_members": [
+     "ext1.jui_拋_paau_cand_00",
+     "ext1.jui_拋_paau_cand_01",
+     "ext1.jui_拋_paau_cand_02"
+    ],
+    "certified": true,
+    "selected_member": {
+     "candidate_id": "ext1.jui_拋_paau_cand_00",
+     "rationale": "lowest C1 d_id (0.01137) among 3 certified member(s); tie-breaks: C2 residual sum, candidate_id; not selected: ['ext1.jui_拋_paau_cand_01', 'ext1.jui_拋_paau_cand_02']",
+     "solver_picks_hz": [
+      850.0,
+      1710.0,
+      3620.0
+     ],
+     "criteria": {
+      "C1": {
+       "value": 0.01137,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.00819413479677577,
+       "f3f2_rel": 0.001872287466647681,
+       "max": 0.05,
+       "pass": true
+      },
+      "C4": {
+       "min_area": 3.7010413e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 2.0346669e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      }
+     }
+    },
+    "provenance": {
+     "instrument": "dynamic_coarticulation.transition_model._WaveguideFormantSolver (runtime KL waveguide, impulse transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)",
+     "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
+     "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
+     "rederive_label": "ext1.jui_拋_paau",
+     "carrier_note": "start_carrier.* = start-0 prior for diff only (Stage-1 geometry-level readiness); per-unit registry adoption PENDING (separate step)",
+     "render_note": "renderer FROZEN: this certification is geometry-level readiness only — diphthong glide trajectory deferred to a future ruling"
+    }
+   }
+  ],
+  "runtime_s": 903.3
+ }
 }
