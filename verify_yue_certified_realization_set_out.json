@@ -1,7 +1,7 @@
 {
  "phase": "Yue certified-realization-set gate — Stage-2 adoption semantics (G5: pcf1_yue live a19 == selected members + three frozen read-only shas)",
  "dr": "docs/design/DSS_YUE02_Normative_Closed_Loop_Pilot_DR_2026-10-09.md",
- "date": "2026-10-09T16:14:17Z",
+ "date": "2026-10-23T13:32:39Z",
  "artifact": "D:\\Docs\\SS\\DSS_project\\yue_certified_realization_set_pilot.json",
  "carrier_package": "D:\\Docs\\SS\\DSS_project\\pcf1_yue.json",
  "checks": {
@@ -181,5 +181,5 @@
  "n_pass": 8,
  "verdict": "PASS",
  "scope_note": "post-adoption (DR §10, owner authorization 2026-10-09): the production yue carrier (pcf1_yue.json) must equal the certified set's selected members for the pilot pair (oe, e); registry/ext/Mandarin-PCF-1 stay read-only; uncertified yue vowels keep their prior carriers (registered limitation)",
- "runtime_s": 208.4
+ "runtime_s": 215.1
 }
