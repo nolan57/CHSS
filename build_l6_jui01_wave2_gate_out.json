@@ -1,0 +1,3699 @@
+{
+ "gate": "L6-JUI-01 WAVE 2 — stimulus construction + machine gate + sheet package (DR s16 amendment, registered before build; base package byte-untouched)",
+ "date": "2026-10-24T06:12:42.841545+00:00",
+ "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
+ "governing_amendment": "s16 (JUI unit-set wave 2, 2026-10-24)",
+ "repo_head_at_registration": "3616f32",
+ "renderer": "FROZEN PATH REUSED — build_cv_trajectory + render_traj, PCF-1 v2 carrier 61a2cc3b5a2fbb58 (FE-W1R-01 glide template + onset inventory as adopted); 再 zoi renders its certified static target via the Amendment-1 carrier projection (DR s16.1); no renderer code touched",
+ "render_f0_register_hz": 385.0,
+ "render_f0_note": "DR s16.2 — median sung-token F0 not executable (measurements are F1/F2/F3 only); natF0 matching deferred (FE-W1R-01 s3)",
+ "n_units": 9,
+ "n_dss_trials": 18,
+ "n_catch_trials": 6,
+ "n_trials": 24,
+ "distractor_map_frozen_jyutping": {
+  "hei1": "paau1",
+  "wai2": "zou6",
+  "wui4": "hei1",
+  "paau1": "zou6",
+  "leoi5": "paau1",
+  "zou6": "hei1",
+  "jau1": "hei1",
+  "siu6": "zou6",
+  "zoi3": "wui4"
+ },
+ "distractor_map_distances": {
+  "jui_唏_hei": 1.0444,
+  "jui_唯_wai": 0.6766,
+  "jui_回_wui": 1.0425,
+  "jui_拋_paau": 0.9825,
+  "jui_侶_leoi": 0.9905,
+  "jui_做_zou": 1.0166,
+  "jui_優_jau": 1.0488,
+  "jui_兆_siu": 0.6146,
+  "jui_再_zoi": 0.618
+ },
+ "distractor_map_total_distance": 8.0345,
+ "catches_registered_choice": "base session catches REUSED (DR s16.6)",
+ "provenance_units": {
+  "jui_唏_hei": {
+   "render_source": "PCF-1 v2 component 'ei'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_唏_hei_cand_00"
+  },
+  "jui_唯_wai": {
+   "render_source": "PCF-1 v2 component 'ai'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_唯_wai_cand_00"
+  },
+  "jui_回_wui": {
+   "render_source": "PCF-1 v2 component 'ui'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_回_wui_cand_00"
+  },
+  "jui_拋_paau": {
+   "render_source": "PCF-1 v2 component 'aau'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_拋_paau_cand_00"
+  },
+  "jui_侶_leoi": {
+   "render_source": "PCF-1 v2 component 'eoi'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_侶_leoi_cand_00"
+  },
+  "jui_做_zou": {
+   "render_source": "PCF-1 v2 component 'ou'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_做_zou_cand_00"
+  },
+  "jui_優_jau": {
+   "render_source": "PCF-1 v2 component 'au'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_優_jau_cand_00"
+  },
+  "jui_兆_siu": {
+   "render_source": "PCF-1 v2 component 'iu'",
+   "pcf1_a19_match_certified_member": true,
+   "selected_member": "ext1.jui_兆_siu_cand_00"
+  },
+  "jui_再_zoi": {
+   "render_source": "certified_realization_set.json selected member ext1r.jui_再_zoi_cand_00 -> Amendment-1 carrier projection (static fallback, FE-W1R-01 s4 / DR s16.1)",
+   "certified_set_sha16": "5170f68af543218d",
+   "selected_member": "ext1r.jui_再_zoi_cand_00"
+  }
+ },
+ "machine_gate_summary": {
+  "w2_dss_01.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 387.64,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.0068,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -12.49,
+    "body_peak_db": -36.23,
+    "closure_minus_body_db": 23.75,
+    "body_peak_t_ms": 205.0,
+    "global_max_t_ms": 40.0,
+    "global_max_db": -12.49,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 6.31,
+    "outside_jump_db": 0.22,
+    "onset_class": "aspirate",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3798,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "d9f18040832a7031",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "e",
+     "i"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     548.6,
+     1495.0,
+     2762.9
+    ],
+    "third3_pick_f1f2f3": [
+     499.3,
+     1584.3,
+     2740.0
+    ],
+    "d_id_third1_vs_V1": 0.013,
+    "d_id_third3_vs_V1": 0.1528,
+    "d_id_third1_vs_V2": 0.1555,
+    "d_id_third3_vs_V2": 0.0205,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": 1.0,
+    "f2_sweep_direction_pick": 1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       550.0,
+       1510.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       540.0,
+       1510.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       540.0,
+       1530.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       540.0,
+       1530.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       530.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       520.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       520.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       520.0,
+       1560.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       520.0,
+       1560.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       520.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       510.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      495.37527426210636,
+      1441.361126657756,
+      2766.291696939349
+     ],
+     "last_third": [
+      416.843640165617,
+      1468.4924934750409,
+      2745.8560584953966
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0092,
+    "d_id_quarter4_vs_V2": 0.0147,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_02.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 383.18,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.0047,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -18.0,
+    "body_peak_db": -19.56,
+    "closure_minus_body_db": 1.56,
+    "body_peak_t_ms": 125.0,
+    "global_max_t_ms": 0.0,
+    "global_max_db": -18.0,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 0.38,
+    "outside_jump_db": 0.23,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.277,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "26828ebe719f011f",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     580.0,
+     1870.0,
+     3150.0
+    ],
+    "authority_f1f2f3": [
+     580.5,
+     1866.0,
+     3150.8
+    ],
+    "d_id": 0.0042,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      584.0465434262686,
+      1877.1180847918727,
+      3234.3994572878814
+     ],
+     "last_third": [
+      579.7614219957517,
+      1886.5035843885682,
+      3251.0718892468976
+     ]
+    }
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_03.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -14.55,
+    "body_peak_db": -21.91,
+    "closure_minus_body_db": 7.36,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.55,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.17,
+    "outside_jump_db": 0.4,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3571,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "8cdd540b55b056ba",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "u",
+     "i"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     465.7,
+     1344.3,
+     2760.7
+    ],
+    "third3_pick_f1f2f3": [
+     490.0,
+     1572.1,
+     2735.7
+    ],
+    "d_id_third1_vs_V1": 0.0395,
+    "d_id_third3_vs_V1": 0.26,
+    "d_id_third1_vs_V2": 0.2315,
+    "d_id_third3_vs_V2": 0.0216,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": 1.0,
+    "f2_sweep_direction_pick": 1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       470.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       470.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       470.0,
+       1360.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       470.0,
+       1370.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       470.0,
+       1380.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       470.0,
+       1390.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       480.0,
+       1400.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       480.0,
+       1410.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       480.0,
+       1420.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       480.0,
+       1430.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       480.0,
+       1440.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       480.0,
+       1450.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       480.0,
+       1460.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       490.0,
+       1470.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       490.0,
+       1480.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       490.0,
+       1490.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       490.0,
+       1510.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       490.0,
+       1520.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       490.0,
+       1530.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       490.0,
+       1550.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       490.0,
+       1570.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      395.0253118415122,
+      1160.648714705607,
+      2786.091249486896
+     ],
+     "last_third": [
+      408.5997590031147,
+      1500.9948716919384,
+      2742.870439122576
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0256,
+    "d_id_quarter4_vs_V2": 0.0145,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_04.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -39.44,
+    "body_peak_db": -13.9,
+    "closure_minus_body_db": -25.54,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -13.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 6.9,
+    "outside_jump_db": 0.56,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.393,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "acb35118bb5b12e9",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "a",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     619.3,
+     1477.9,
+     2658.6
+    ],
+    "third3_pick_f1f2f3": [
+     473.6,
+     1328.6,
+     2763.6
+    ],
+    "d_id_third1_vs_V1": 0.0467,
+    "d_id_third3_vs_V1": 0.3945,
+    "d_id_third1_vs_V2": 0.3825,
+    "d_id_third3_vs_V2": 0.0347,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       610.0,
+       1470.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       610.0,
+       1470.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       600.0,
+       1460.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       590.0,
+       1460.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       590.0,
+       1450.0,
+       2680.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       580.0,
+       1450.0,
+       2680.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       580.0,
+       1440.0,
+       2690.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       570.0,
+       1430.0,
+       2690.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       560.0,
+       1430.0,
+       2700.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       560.0,
+       1420.0,
+       2700.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       550.0,
+       1410.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       550.0,
+       1410.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       540.0,
+       1400.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       530.0,
+       1400.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       530.0,
+       1390.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       520.0,
+       1380.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       520.0,
+       1380.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       510.0,
+       1370.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       500.0,
+       1360.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       500.0,
+       1360.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       490.0,
+       1350.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       490.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       480.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       480.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       480.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       470.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       470.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      605.8436011392075,
+      2670.1801113812116,
+      3462.770132535283
+     ],
+     "last_third": [
+      396.62282658865774,
+      1113.915122406338,
+      2760.8542404632335
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0316,
+    "d_id_quarter4_vs_V2": 0.0215,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_05.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -17.36,
+    "body_peak_db": -19.92,
+    "closure_minus_body_db": 2.56,
+    "body_peak_t_ms": 140.0,
+    "global_max_t_ms": 55.0,
+    "global_max_db": -14.58,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.18,
+    "outside_jump_db": 0.3,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.391,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "735bc67741ac7777",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     430.0,
+     1980.0,
+     3070.0
+    ],
+    "authority_f1f2f3": [
+     432.0,
+     1978.5,
+     3072.6
+    ],
+    "d_id": 0.005,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      413.1779300575507,
+      1951.6288335034105,
+      3074.2516352414914
+     ],
+     "last_third": [
+      387.42718231102515,
+      1939.3801971746932,
+      3087.6637646709855
+     ]
+    }
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_06.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -55.74,
+    "body_peak_db": -15.32,
+    "closure_minus_body_db": -40.42,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -15.32,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.94,
+    "outside_jump_db": 0.38,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3386,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "c6c437665be80b45",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "o",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     570.0,
+     1326.4,
+     2722.9
+    ],
+    "third3_pick_f1f2f3": [
+     469.3,
+     1310.0,
+     2772.9
+    ],
+    "d_id_third1_vs_V1": 0.0217,
+    "d_id_third3_vs_V1": 0.1816,
+    "d_id_third1_vs_V2": 0.1697,
+    "d_id_third3_vs_V2": 0.014,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       570.0,
+       1320.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       560.0,
+       1320.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       560.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       540.0,
+       1320.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       540.0,
+       1320.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       530.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       530.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       520.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       520.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       500.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       500.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      438.1160316983243,
+      1058.1252519888633,
+      2738.827489797332
+     ],
+     "last_third": [
+      392.86554400452866,
+      1091.4912731194866,
+      2779.5109605899797
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0123,
+    "d_id_quarter4_vs_V2": 0.0084,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_07.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -21.57,
+    "body_peak_db": -18.68,
+    "closure_minus_body_db": -2.9,
+    "body_peak_t_ms": 210.0,
+    "global_max_t_ms": 60.0,
+    "global_max_db": -18.24,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 1.49,
+    "outside_jump_db": 0.31,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.2795,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "dd3e448a286411c0",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     820.0,
+     1640.0,
+     3150.0
+    ],
+    "authority_f1f2f3": [
+     824.0,
+     1639.5,
+     3145.5
+    ],
+    "d_id": 0.0077,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": null,
+     "last_third": null
+    }
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_08.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -14.02,
+    "body_peak_db": -20.75,
+    "closure_minus_body_db": 6.73,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.02,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.21,
+    "t_eff_ratio": 1.0001,
+    "boundary_jump_db": 3.54,
+    "outside_jump_db": 0.55,
+    "onset_class": "fricative",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.4378,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "f9cd15feb78f5ff4",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "i",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     490.0,
+     1572.1,
+     2735.7
+    ],
+    "third3_pick_f1f2f3": [
+     465.7,
+     1344.3,
+     2760.7
+    ],
+    "d_id_third1_vs_V1": 0.0216,
+    "d_id_third3_vs_V1": 0.2315,
+    "d_id_third1_vs_V2": 0.26,
+    "d_id_third3_vs_V2": 0.0395,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       490.0,
+       1570.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       490.0,
+       1550.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       490.0,
+       1530.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       490.0,
+       1520.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       490.0,
+       1510.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       490.0,
+       1490.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       490.0,
+       1480.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       490.0,
+       1470.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       480.0,
+       1460.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       480.0,
+       1450.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       480.0,
+       1440.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       480.0,
+       1430.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       480.0,
+       1420.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       480.0,
+       1410.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       480.0,
+       1400.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       470.0,
+       1390.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       470.0,
+       1380.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       470.0,
+       1370.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       470.0,
+       1360.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       470.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      433.8367882208349,
+      1494.0393890653502,
+      2737.0768599537837
+     ],
+     "last_third": [
+      392.10656091973163,
+      1089.1218936584503,
+      2752.8216375668835
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0145,
+    "d_id_quarter4_vs_V2": 0.0256,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_dss_09.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -49.63,
+    "body_peak_db": -16.9,
+    "closure_minus_body_db": -32.73,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -16.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.87,
+    "outside_jump_db": 0.76,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.37,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "14605572b92786f6",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     610.0,
+     1950.0,
+     3270.0
+    ],
+    "authority_f1f2f3": [
+     612.0,
+     1951.5,
+     3270.0
+    ],
+    "d_id": 0.0035,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      661.2336370125684,
+      1951.5762009709385,
+      3086.846338953633
+     ],
+     "last_third": [
+      646.0522479479603,
+      1945.0648265841144,
+      3262.184306717453
+     ]
+    }
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_01.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 417.86,
+    "manifest_f0_hz": 415.46,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 14543,
+    "dur_s": 0.303,
+    "manifest_cut_dur_s": 0.303,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -20.1,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.57,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 160.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.56,
+    "outside_jump_db": 6.58,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3213,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "38544bea9f268ce9",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_02.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 405.97,
+    "manifest_f0_hz": 404.8,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 34058,
+    "dur_s": 0.7095,
+    "manifest_cut_dur_s": 0.7095,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -17.7,
+    "body_peak_db": -17.69,
+    "closure_minus_body_db": -0.02,
+    "body_peak_t_ms": 450.0,
+    "global_max_t_ms": 450.0,
+    "global_max_db": -17.69,
+    "t_nominal_s": null,
+    "t_eff_s": 0.495,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.29,
+    "outside_jump_db": 5.87,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3334,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "f35da88260b46c94",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_03.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "manifest_f0_hz": 260.21,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15600,
+    "dur_s": 0.325,
+    "manifest_cut_dur_s": 0.325,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -19.81,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.28,
+    "body_peak_t_ms": 250.0,
+    "global_max_t_ms": 250.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 0.53,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.286,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "6af2fbbb8eae1700",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_04.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "manifest_f0_hz": 259.47,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 25978,
+    "dur_s": 0.5412,
+    "manifest_cut_dur_s": 0.5412,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -19.79,
+    "body_peak_db": -14.54,
+    "closure_minus_body_db": -5.25,
+    "body_peak_t_ms": 330.0,
+    "global_max_t_ms": 330.0,
+    "global_max_db": -14.54,
+    "t_nominal_s": null,
+    "t_eff_s": 0.335,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.5,
+    "outside_jump_db": 5.43,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.4706,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "780a02b5cbb536b0",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_05.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 206.53,
+    "manifest_f0_hz": 207.73,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15648,
+    "dur_s": 0.326,
+    "manifest_cut_dur_s": 0.326,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -21.22,
+    "body_peak_db": -17.32,
+    "closure_minus_body_db": -3.9,
+    "body_peak_t_ms": 235.0,
+    "global_max_t_ms": 235.0,
+    "global_max_db": -17.32,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.73,
+    "outside_jump_db": 1.95,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3503,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "942ba7238480bc9d",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  },
+  "w2_catch_06.wav": {
+   "G2_f0": {
+    "f0_pyin_hz": 415.46,
+    "manifest_f0_hz": 415.46,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 14543,
+    "dur_s": 0.303,
+    "manifest_cut_dur_s": 0.303,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -16.18,
+    "body_peak_db": -19.24,
+    "closure_minus_body_db": 3.06,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 30.0,
+    "global_max_db": -16.18,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 2.53,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3655,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "517836d2654ffd99",
+    "pass": true
+   },
+   "pass_all": true,
+   "G1_pass": true
+  }
+ },
+ "level_matched_all_stimuli": true,
+ "sheet_leaks": [],
+ "node_check": {
+  "pass": true,
+  "stage": "behavior",
+  "stdout": "{\"pass\":true,\"checks\":{\"export_runs_when_complete\":true,\"payload_parses\":true,\"answers_len_ok\":true,\"answers_all_answered\":true,\"indices_complete\":true,\"semantic\":true,\"session\":true,\"seed_carried\":true,\"listener_carried\":true,\"ts_present\":true,\"hard_block_on_missing\":true,\"hard_block_on_no_listener\":true},\"parseErr\":null}\n",
+  "stderr": ""
+ },
+ "selftest": {
+  "identity_perfect": {
+   "catches_correct": 6,
+   "of": 6,
+   "admissible": true
+  },
+  "always_p1": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_p2": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_other": {
+   "catches_correct": 0,
+   "of": 6,
+   "admissible": false
+  },
+  "pass": true
+ },
+ "counterbalance": {
+  "n_trials": 24,
+  "target_left": 12,
+  "target_right": 12,
+  "catch_target_left": 3,
+  "catch_target_right": 3,
+  "both_option_orders_exercised": true
+ },
+ "verdict": "READY_FOR_HUMAN_LISTENING"
+}

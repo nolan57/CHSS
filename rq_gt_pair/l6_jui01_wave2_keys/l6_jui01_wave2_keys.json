@@ -1,0 +1,5514 @@
+{
+ "session": "l6_jui01_wave2",
+ "kind": "wave2_single_session",
+ "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
+ "governing_amendment": "DR s16 (wave 2, 2026-10-24) — registered BEFORE this builder ran",
+ "registered_at_head": "3616f32",
+ "seed": 20761024,
+ "wave2_unit_set": {
+  "n_units": 9,
+  "characters_source": "jui_testset_frozen_v1.json (v1.2) — verified present for all 9; no ambiguity",
+  "certification": "PCF-1 v2 sha16 61a2cc3b5a2fbb58 (FE-W1R-01 append, 8 components) + 再 zoi certified by targeted re-derivation at 3616f32 (ext1r merged section); 太 taai CERTIFICATION_FAILED — excluded",
+  "units": [
+   {
+    "target_unit_id": "jui_唏_hei",
+    "language": "yue-Hant-HK",
+    "character": "唏",
+    "phonological_form": "hei1",
+    "tone": "1",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ei",
+    "render_source": "PCF-1 v2 component 'ei'",
+    "mode": "glide_e->i",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_唯_wai",
+    "language": "yue-Hant-HK",
+    "character": "唯",
+    "phonological_form": "wai2",
+    "tone": "2",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ɐi",
+    "render_source": "PCF-1 v2 component 'ai'",
+    "mode": "static_fallback",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_回_wui",
+    "language": "yue-Hant-HK",
+    "character": "回",
+    "phonological_form": "wui4",
+    "tone": "4",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "u:i",
+    "render_source": "PCF-1 v2 component 'ui'",
+    "mode": "glide_u->i",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_拋_paau",
+    "language": "yue-Hant-HK",
+    "character": "拋",
+    "phonological_form": "paau1",
+    "tone": "1",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "a:u",
+    "render_source": "PCF-1 v2 component 'aau'",
+    "mode": "glide_a->u",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_侶_leoi",
+    "language": "yue-Hant-HK",
+    "character": "侶",
+    "phonological_form": "leoi5",
+    "tone": "5",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ɵy",
+    "render_source": "PCF-1 v2 component 'eoi'",
+    "mode": "static_fallback",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_做_zou",
+    "language": "yue-Hant-HK",
+    "character": "做",
+    "phonological_form": "zou6",
+    "tone": "6",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ou",
+    "render_source": "PCF-1 v2 component 'ou'",
+    "mode": "glide_o->u",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_優_jau",
+    "language": "yue-Hant-HK",
+    "character": "優",
+    "phonological_form": "jau1",
+    "tone": "1",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ɐu",
+    "render_source": "PCF-1 v2 component 'au'",
+    "mode": "static_fallback",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_兆_siu",
+    "language": "yue-Hant-HK",
+    "character": "兆",
+    "phonological_form": "siu6",
+    "tone": "6",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "i:u",
+    "render_source": "PCF-1 v2 component 'iu'",
+    "mode": "glide_i->u",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   },
+   {
+    "target_unit_id": "jui_再_zoi",
+    "language": "yue-Hant-HK",
+    "character": "再",
+    "phonological_form": "zoi3",
+    "tone": "3",
+    "tone_note": "flat — tone contour not modeled in current executable units",
+    "nucleus": "ɔ:i",
+    "render_source": "certified member ext1r.jui_再_zoi_cand_00 (static fallback)",
+    "mode": "static_fallback",
+    "render_f0_hz": 385.0,
+    "f0_registered_choice": "385.0 Hz — DR s16.2: the 'median sung-token F0' intent is not executable (measurements carry F1/F2/F3 only; sung_freq is a corpus count) and no paired natural cuts exist; the FE-W1R-01 s3 registered 385 register applies"
+   }
+  ]
+ },
+ "presentations": {
+  "per_unit": 2,
+  "byte_identical": true,
+  "strict_rule": "a unit is recognized iff BOTH presentations were answered with the target character",
+  "effective_n": 9,
+  "no_pseudoreplication": true
+ },
+ "natural_reference_line": {
+  "present": false,
+  "registered_limitation": "no paired natural cuts for wave-2 units (DR s16.5); session validity = catches >= 5/6 only; the base 5-unit natural line remains the registered natural ceiling reference for the BASE units, not re-run"
+ },
+ "catches": {
+  "n": 6,
+  "registered_choice": "BASE session catch cuts + option pairs REUSED (DR s16.6 — no wave-2-unit natural cuts)",
+  "defs": [
+   {
+    "name": "w2_catch_01.wav",
+    "base_wav": "catch_01.wav",
+    "source_cut_id": "real_ba_2",
+    "manifest_rank": 2,
+    "unit_id": "jui_ba",
+    "pinyin": "ba",
+    "target_char": "爸",
+    "distractor_char": "得",
+    "target_pos": "p1"
+   },
+   {
+    "name": "w2_catch_02.wav",
+    "base_wav": "catch_02.wav",
+    "source_cut_id": "real_di_2",
+    "manifest_rank": 2,
+    "unit_id": "jui_di",
+    "pinyin": "di",
+    "target_char": "地",
+    "distractor_char": "爸",
+    "target_pos": "p2"
+   },
+   {
+    "name": "w2_catch_03.wav",
+    "base_wav": "catch_03.wav",
+    "source_cut_id": "real_bu_2",
+    "manifest_rank": 2,
+    "unit_id": "jui_bu",
+    "pinyin": "bu",
+    "target_char": "不",
+    "distractor_char": "地",
+    "target_pos": "p1"
+   },
+   {
+    "name": "w2_catch_04.wav",
+    "base_wav": "catch_04.wav",
+    "source_cut_id": "real_de_2",
+    "manifest_rank": 2,
+    "unit_id": "jui_de",
+    "pinyin": "de",
+    "target_char": "得",
+    "distractor_char": "不",
+    "target_pos": "p2"
+   },
+   {
+    "name": "w2_catch_05.wav",
+    "base_wav": "catch_05.wav",
+    "source_cut_id": "real_bo_2",
+    "manifest_rank": 2,
+    "unit_id": "jui_bo",
+    "pinyin": "bo",
+    "target_char": "波",
+    "distractor_char": "地",
+    "target_pos": "p1"
+   },
+   {
+    "name": "w2_catch_06.wav",
+    "base_wav": "catch_06.wav",
+    "source_cut_id": "real_ba_3",
+    "manifest_rank": 3,
+    "unit_id": "jui_ba",
+    "pinyin": "ba",
+    "target_char": "爸",
+    "distractor_char": "得",
+    "target_pos": "p2"
+   }
+  ]
+ },
+ "distractor_map": {
+  "distance_metric": "sqrt((log2 F1 ratio)^2 + (log2 F2 ratio)^2) on the units' certified identity_ref formants_meas_median_hz (extension_wave_1; zoi merged ext1r section)",
+  "certified_formants_f1_f2_hz": {
+   "jui_唏_hei": [
+    455.0,
+    2493.5
+   ],
+   "jui_唯_wai": [
+    580.5,
+    1866.0
+   ],
+   "jui_回_wui": [
+    593.0,
+    1273.0
+   ],
+   "jui_拋_paau": [
+    845.5,
+    1715.0
+   ],
+   "jui_侶_leoi": [
+    432.0,
+    1978.5
+   ],
+   "jui_做_zou": [
+    466.0,
+    1233.0
+   ],
+   "jui_優_jau": [
+    824.0,
+    1639.5
+   ],
+   "jui_兆_siu": [
+    560.5,
+    1810.0
+   ],
+   "jui_再_zoi": [
+    612.0,
+    1951.5
+   ]
+  },
+  "pair_vowel_distances_oct": {
+   "jui_唏_hei-jui_唯_wai": 0.5463,
+   "jui_唏_hei-jui_回_wui": 1.0425,
+   "jui_唏_hei-jui_拋_paau": 1.0444,
+   "jui_唏_hei-jui_侶_leoi": 0.3421,
+   "jui_唏_hei-jui_做_zou": 1.0166,
+   "jui_唏_hei-jui_優_jau": 1.0488,
+   "jui_唏_hei-jui_兆_siu": 0.5515,
+   "jui_唏_hei-jui_再_zoi": 0.5549,
+   "jui_唯_wai-jui_回_wui": 0.5526,
+   "jui_唯_wai-jui_拋_paau": 0.556,
+   "jui_唯_wai-jui_侶_leoi": 0.4346,
+   "jui_唯_wai-jui_做_zou": 0.6766,
+   "jui_唯_wai-jui_優_jau": 0.5387,
+   "jui_唯_wai-jui_兆_siu": 0.067,
+   "jui_唯_wai-jui_再_zoi": 0.0999,
+   "jui_回_wui-jui_拋_paau": 0.6684,
+   "jui_回_wui-jui_侶_leoi": 0.7833,
+   "jui_回_wui-jui_做_zou": 0.3507,
+   "jui_回_wui-jui_優_jau": 0.5987,
+   "jui_回_wui-jui_兆_siu": 0.5142,
+   "jui_回_wui-jui_再_zoi": 0.618,
+   "jui_拋_paau-jui_侶_leoi": 0.9905,
+   "jui_拋_paau-jui_做_zou": 0.9825,
+   "jui_拋_paau-jui_優_jau": 0.0748,
+   "jui_拋_paau-jui_兆_siu": 0.5982,
+   "jui_拋_paau-jui_再_zoi": 0.5021,
+   "jui_侶_leoi-jui_做_zou": 0.6909,
+   "jui_侶_leoi-jui_優_jau": 0.9703,
+   "jui_侶_leoi-jui_兆_siu": 0.397,
+   "jui_侶_leoi-jui_再_zoi": 0.5029,
+   "jui_做_zou-jui_優_jau": 0.9193,
+   "jui_做_zou-jui_兆_siu": 0.6146,
+   "jui_做_zou-jui_再_zoi": 0.7703,
+   "jui_優_jau-jui_兆_siu": 0.574,
+   "jui_優_jau-jui_再_zoi": 0.4973,
+   "jui_兆_siu-jui_再_zoi": 0.167
+  },
+  "onset_contrast_rule": "different dA9 registry id (h/w/p/l/ts/j/s; wai-wui share w, zou-zoi share ts and are mutually forbidden as distractors)",
+  "allowed_distractors": {
+   "jui_唏_hei": [
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_唯_wai": [
+    "jui_唏_hei",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_回_wui": [
+    "jui_唏_hei",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_拋_paau": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_侶_leoi": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_做_zou": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_優_jau",
+    "jui_兆_siu"
+   ],
+   "jui_優_jau": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_兆_siu",
+    "jui_再_zoi"
+   ],
+   "jui_兆_siu": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_做_zou",
+    "jui_優_jau",
+    "jui_再_zoi"
+   ],
+   "jui_再_zoi": [
+    "jui_唏_hei",
+    "jui_唯_wai",
+    "jui_回_wui",
+    "jui_拋_paau",
+    "jui_侶_leoi",
+    "jui_優_jau",
+    "jui_兆_siu"
+   ]
+  },
+  "n_constraint_satisfying_maps": "enumerated via branch-and-bound DFS (all assignments, non-mutual)",
+  "max_total_distance": 8.0345,
+  "n_tied_max_maps": 2,
+  "tied_maps": [
+   {
+    "jui_唏_hei": "jui_拋_paau",
+    "jui_唯_wai": "jui_做_zou",
+    "jui_回_wui": "jui_唏_hei",
+    "jui_拋_paau": "jui_做_zou",
+    "jui_侶_leoi": "jui_拋_paau",
+    "jui_做_zou": "jui_唏_hei",
+    "jui_優_jau": "jui_唏_hei",
+    "jui_兆_siu": "jui_做_zou",
+    "jui_再_zoi": "jui_回_wui"
+   },
+   {
+    "jui_唏_hei": "jui_做_zou",
+    "jui_唯_wai": "jui_做_zou",
+    "jui_回_wui": "jui_唏_hei",
+    "jui_拋_paau": "jui_唏_hei",
+    "jui_侶_leoi": "jui_拋_paau",
+    "jui_做_zou": "jui_拋_paau",
+    "jui_優_jau": "jui_唏_hei",
+    "jui_兆_siu": "jui_做_zou",
+    "jui_再_zoi": "jui_回_wui"
+   }
+  ],
+  "tie_break": "lexicographically smallest distractor-jyutping sequence in registered unit order (hei, wai, wui, paau, leoi, zou, jau, siu, zoi)",
+  "frozen_map": {
+   "jui_唏_hei": "jui_拋_paau",
+   "jui_唯_wai": "jui_做_zou",
+   "jui_回_wui": "jui_唏_hei",
+   "jui_拋_paau": "jui_做_zou",
+   "jui_侶_leoi": "jui_拋_paau",
+   "jui_做_zou": "jui_唏_hei",
+   "jui_優_jau": "jui_唏_hei",
+   "jui_兆_siu": "jui_做_zou",
+   "jui_再_zoi": "jui_回_wui"
+  },
+  "frozen_map_distances": {
+   "jui_唏_hei": 1.0444,
+   "jui_唯_wai": 0.6766,
+   "jui_回_wui": 1.0425,
+   "jui_拋_paau": 0.9825,
+   "jui_侶_leoi": 0.9905,
+   "jui_做_zou": 1.0166,
+   "jui_優_jau": 1.0488,
+   "jui_兆_siu": 0.6146,
+   "jui_再_zoi": 0.618
+  },
+  "frozen_total_distance": 8.0345,
+  "near_pairs_avoided_note": "near-vowel pairs excluded by the maximization (wai-siu 0.067, paau-jau 0.075, siu-zoi 0.167 oct) — DR s2 near-vowel prohibition"
+ },
+ "listener_exclusion_rules": [
+  "missing listener id -> UNATTESTED (must not be cited)",
+  "incomplete answer set -> invalid (sheet hard-blocks export)",
+  "catches < 5/6 -> NO_VERDICT_SESSIONS_INVALID",
+  "natural-reference guard NOT EVALUABLE in this session (no wave-2 natural line — DR s16.5)"
+ ],
+ "stimuli": {
+  "w2_dss_01.wav": {
+   "kind": "dss",
+   "unit_id": "jui_唏_hei",
+   "jyutping": "hei1",
+   "character": "唏",
+   "mode": "glide_e->i",
+   "sha16": "d9f18040832a7031",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 387.64,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -12.49,
+    "body_peak_db": -36.23,
+    "closure_minus_body_db": 23.75,
+    "body_peak_t_ms": 205.0,
+    "global_max_t_ms": 40.0,
+    "global_max_db": -12.49,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 6.31,
+    "outside_jump_db": 0.22
+   },
+   "gate_pass": true
+  },
+  "w2_dss_02.wav": {
+   "kind": "dss",
+   "unit_id": "jui_唯_wai",
+   "jyutping": "wai2",
+   "character": "唯",
+   "mode": "static_fallback",
+   "sha16": "26828ebe719f011f",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 383.18,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -18.0,
+    "body_peak_db": -19.56,
+    "closure_minus_body_db": 1.56,
+    "body_peak_t_ms": 125.0,
+    "global_max_t_ms": 0.0,
+    "global_max_db": -18.0,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 0.38,
+    "outside_jump_db": 0.23
+   },
+   "gate_pass": true
+  },
+  "w2_dss_03.wav": {
+   "kind": "dss",
+   "unit_id": "jui_回_wui",
+   "jyutping": "wui4",
+   "character": "回",
+   "mode": "glide_u->i",
+   "sha16": "8cdd540b55b056ba",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -14.55,
+    "body_peak_db": -21.91,
+    "closure_minus_body_db": 7.36,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.55,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.17,
+    "outside_jump_db": 0.4
+   },
+   "gate_pass": true
+  },
+  "w2_dss_04.wav": {
+   "kind": "dss",
+   "unit_id": "jui_拋_paau",
+   "jyutping": "paau1",
+   "character": "拋",
+   "mode": "glide_a->u",
+   "sha16": "acb35118bb5b12e9",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -39.44,
+    "body_peak_db": -13.9,
+    "closure_minus_body_db": -25.54,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -13.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 6.9,
+    "outside_jump_db": 0.56
+   },
+   "gate_pass": true
+  },
+  "w2_dss_05.wav": {
+   "kind": "dss",
+   "unit_id": "jui_侶_leoi",
+   "jyutping": "leoi5",
+   "character": "侶",
+   "mode": "static_fallback",
+   "sha16": "735bc67741ac7777",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -17.36,
+    "body_peak_db": -19.92,
+    "closure_minus_body_db": 2.56,
+    "body_peak_t_ms": 140.0,
+    "global_max_t_ms": 55.0,
+    "global_max_db": -14.58,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.18,
+    "outside_jump_db": 0.3
+   },
+   "gate_pass": true
+  },
+  "w2_dss_06.wav": {
+   "kind": "dss",
+   "unit_id": "jui_做_zou",
+   "jyutping": "zou6",
+   "character": "做",
+   "mode": "glide_o->u",
+   "sha16": "c6c437665be80b45",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -55.74,
+    "body_peak_db": -15.32,
+    "closure_minus_body_db": -40.42,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -15.32,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.94,
+    "outside_jump_db": 0.38
+   },
+   "gate_pass": true
+  },
+  "w2_dss_07.wav": {
+   "kind": "dss",
+   "unit_id": "jui_優_jau",
+   "jyutping": "jau1",
+   "character": "優",
+   "mode": "static_fallback",
+   "sha16": "dd3e448a286411c0",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -21.57,
+    "body_peak_db": -18.68,
+    "closure_minus_body_db": -2.9,
+    "body_peak_t_ms": 210.0,
+    "global_max_t_ms": 60.0,
+    "global_max_db": -18.24,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 1.49,
+    "outside_jump_db": 0.31
+   },
+   "gate_pass": true
+  },
+  "w2_dss_08.wav": {
+   "kind": "dss",
+   "unit_id": "jui_兆_siu",
+   "jyutping": "siu6",
+   "character": "兆",
+   "mode": "glide_i->u",
+   "sha16": "f9cd15feb78f5ff4",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -14.02,
+    "body_peak_db": -20.75,
+    "closure_minus_body_db": 6.73,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.02,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.21,
+    "t_eff_ratio": 1.0001,
+    "boundary_jump_db": 3.54,
+    "outside_jump_db": 0.55
+   },
+   "gate_pass": true
+  },
+  "w2_dss_09.wav": {
+   "kind": "dss",
+   "unit_id": "jui_再_zoi",
+   "jyutping": "zoi3",
+   "character": "再",
+   "mode": "static_fallback",
+   "sha16": "14605572b92786f6",
+   "render_f0_hz": 385.0,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -49.63,
+    "body_peak_db": -16.9,
+    "closure_minus_body_db": -32.73,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -16.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.87,
+    "outside_jump_db": 0.76
+   },
+   "gate_pass": true
+  },
+  "w2_catch_01.wav": {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "jyutping": "ba",
+   "character": "爸",
+   "source_cut_id": "real_ba_2",
+   "manifest_rank": 2,
+   "source_sha16": "a39bfccca514445d",
+   "sha16": "38544bea9f268ce9",
+   "n_samples": 14543,
+   "sr": 48000,
+   "f0_pyin_hz": 417.86,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -20.1,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.57,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 160.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.56,
+    "outside_jump_db": 6.58
+   },
+   "gate_pass": true
+  },
+  "w2_catch_02.wav": {
+   "kind": "catch",
+   "unit_id": "jui_di",
+   "jyutping": "di",
+   "character": "地",
+   "source_cut_id": "real_di_2",
+   "manifest_rank": 2,
+   "source_sha16": "04306d9ff486c62c",
+   "sha16": "f35da88260b46c94",
+   "n_samples": 34058,
+   "sr": 48000,
+   "f0_pyin_hz": 405.97,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -17.7,
+    "body_peak_db": -17.69,
+    "closure_minus_body_db": -0.02,
+    "body_peak_t_ms": 450.0,
+    "global_max_t_ms": 450.0,
+    "global_max_db": -17.69,
+    "t_nominal_s": null,
+    "t_eff_s": 0.495,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.29,
+    "outside_jump_db": 5.87
+   },
+   "gate_pass": true
+  },
+  "w2_catch_03.wav": {
+   "kind": "catch",
+   "unit_id": "jui_bu",
+   "jyutping": "bu",
+   "character": "不",
+   "source_cut_id": "real_bu_2",
+   "manifest_rank": 2,
+   "source_sha16": "c4e1c7c1edbe2dad",
+   "sha16": "6af2fbbb8eae1700",
+   "n_samples": 15600,
+   "sr": 48000,
+   "f0_pyin_hz": 260.21,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -19.81,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.28,
+    "body_peak_t_ms": 250.0,
+    "global_max_t_ms": 250.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 0.53
+   },
+   "gate_pass": true
+  },
+  "w2_catch_04.wav": {
+   "kind": "catch",
+   "unit_id": "jui_de",
+   "jyutping": "de",
+   "character": "得",
+   "source_cut_id": "real_de_2",
+   "manifest_rank": 2,
+   "source_sha16": "6946fe55c6bc9caa",
+   "sha16": "780a02b5cbb536b0",
+   "n_samples": 25978,
+   "sr": 48000,
+   "f0_pyin_hz": 260.21,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -19.79,
+    "body_peak_db": -14.54,
+    "closure_minus_body_db": -5.25,
+    "body_peak_t_ms": 330.0,
+    "global_max_t_ms": 330.0,
+    "global_max_db": -14.54,
+    "t_nominal_s": null,
+    "t_eff_s": 0.335,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.5,
+    "outside_jump_db": 5.43
+   },
+   "gate_pass": true
+  },
+  "w2_catch_05.wav": {
+   "kind": "catch",
+   "unit_id": "jui_bo",
+   "jyutping": "bo",
+   "character": "波",
+   "source_cut_id": "real_bo_2",
+   "manifest_rank": 2,
+   "source_sha16": "cd9cc51dabf59028",
+   "sha16": "942ba7238480bc9d",
+   "n_samples": 15648,
+   "sr": 48000,
+   "f0_pyin_hz": 206.53,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -21.22,
+    "body_peak_db": -17.32,
+    "closure_minus_body_db": -3.9,
+    "body_peak_t_ms": 235.0,
+    "global_max_t_ms": 235.0,
+    "global_max_db": -17.32,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.73,
+    "outside_jump_db": 1.95
+   },
+   "gate_pass": true
+  },
+  "w2_catch_06.wav": {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "jyutping": "ba",
+   "character": "爸",
+   "source_cut_id": "real_ba_3",
+   "manifest_rank": 3,
+   "source_sha16": "83b27dde0005045f",
+   "sha16": "517836d2654ffd99",
+   "n_samples": 14543,
+   "sr": 48000,
+   "f0_pyin_hz": 415.46,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -16.18,
+    "body_peak_db": -19.24,
+    "closure_minus_body_db": 3.06,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 30.0,
+    "global_max_db": -16.18,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 2.53
+   },
+   "gate_pass": true
+  }
+ },
+ "machine_gate": {
+  "w2_dss_01.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_唏_hei",
+    "character": "唏",
+    "jyutping": "hei1",
+    "tone": "1",
+    "nucleus": "ei",
+    "onset_registry_id": "h",
+    "onset_class": "aspirate",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'ei'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_唏_hei_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": [
+      "e",
+      "i"
+     ]
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 387.64,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.0068,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -12.49,
+    "body_peak_db": -36.23,
+    "closure_minus_body_db": 23.75,
+    "body_peak_t_ms": 205.0,
+    "global_max_t_ms": 40.0,
+    "global_max_db": -12.49,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 6.31,
+    "outside_jump_db": 0.22,
+    "onset_class": "aspirate",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3798,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "d9f18040832a7031",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "e",
+     "i"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     548.6,
+     1495.0,
+     2762.9
+    ],
+    "third3_pick_f1f2f3": [
+     499.3,
+     1584.3,
+     2740.0
+    ],
+    "d_id_third1_vs_V1": 0.013,
+    "d_id_third3_vs_V1": 0.1528,
+    "d_id_third1_vs_V2": 0.1555,
+    "d_id_third3_vs_V2": 0.0205,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": 1.0,
+    "f2_sweep_direction_pick": 1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       550.0,
+       1480.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       550.0,
+       1490.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       550.0,
+       1500.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       550.0,
+       1510.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       540.0,
+       1510.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       540.0,
+       1520.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       540.0,
+       1530.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       540.0,
+       1530.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       530.0,
+       1540.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       530.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       520.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       520.0,
+       1550.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       520.0,
+       1560.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       520.0,
+       1560.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       520.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       510.0,
+       1570.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       510.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       500.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       500.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      495.37527426210636,
+      1441.361126657756,
+      2766.291696939349
+     ],
+     "last_third": [
+      416.843640165617,
+      1468.4924934750409,
+      2745.8560584953966
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0092,
+    "d_id_quarter4_vs_V2": 0.0147,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true
+  },
+  "w2_dss_02.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_唯_wai",
+    "character": "唯",
+    "jyutping": "wai2",
+    "tone": "2",
+    "nucleus": "ɐi",
+    "onset_registry_id": "w",
+    "onset_class": "glide",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'ai'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_唯_wai_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": null
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 383.18,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.0047,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -18.0,
+    "body_peak_db": -19.56,
+    "closure_minus_body_db": 1.56,
+    "body_peak_t_ms": 125.0,
+    "global_max_t_ms": 0.0,
+    "global_max_db": -18.0,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 0.38,
+    "outside_jump_db": 0.23,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.277,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "26828ebe719f011f",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       580.0,
+       1870.0,
+       3150.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     580.0,
+     1870.0,
+     3150.0
+    ],
+    "authority_f1f2f3": [
+     580.5,
+     1866.0,
+     3150.8
+    ],
+    "d_id": 0.0042,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      584.0465434262686,
+      1877.1180847918727,
+      3234.3994572878814
+     ],
+     "last_third": [
+      579.7614219957517,
+      1886.5035843885682,
+      3251.0718892468976
+     ]
+    }
+   },
+   "pass_all": true
+  },
+  "w2_dss_03.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_回_wui",
+    "character": "回",
+    "jyutping": "wui4",
+    "tone": "4",
+    "nucleus": "u:i",
+    "onset_registry_id": "w",
+    "onset_class": "glide",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'ui'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_回_wui_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": [
+      "u",
+      "i"
+     ]
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -14.55,
+    "body_peak_db": -21.91,
+    "closure_minus_body_db": 7.36,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.55,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.17,
+    "outside_jump_db": 0.4,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3571,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "8cdd540b55b056ba",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "u",
+     "i"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     465.7,
+     1344.3,
+     2760.7
+    ],
+    "third3_pick_f1f2f3": [
+     490.0,
+     1572.1,
+     2735.7
+    ],
+    "d_id_third1_vs_V1": 0.0395,
+    "d_id_third3_vs_V1": 0.26,
+    "d_id_third1_vs_V2": 0.2315,
+    "d_id_third3_vs_V2": 0.0216,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": 1.0,
+    "f2_sweep_direction_pick": 1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       470.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       470.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       470.0,
+       1360.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       470.0,
+       1370.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       470.0,
+       1380.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       470.0,
+       1390.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       480.0,
+       1400.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       480.0,
+       1410.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       480.0,
+       1420.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       480.0,
+       1430.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       480.0,
+       1440.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       480.0,
+       1450.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       480.0,
+       1460.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       490.0,
+       1470.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       490.0,
+       1480.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       490.0,
+       1490.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       490.0,
+       1510.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       490.0,
+       1520.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       490.0,
+       1530.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       490.0,
+       1550.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       490.0,
+       1570.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      395.0253118415122,
+      1160.648714705607,
+      2786.091249486896
+     ],
+     "last_third": [
+      408.5997590031147,
+      1500.9948716919384,
+      2742.870439122576
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0256,
+    "d_id_quarter4_vs_V2": 0.0145,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true
+  },
+  "w2_dss_04.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_拋_paau",
+    "character": "拋",
+    "jyutping": "paau1",
+    "tone": "1",
+    "nucleus": "a:u",
+    "onset_registry_id": "p",
+    "onset_class": "stop",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'aau'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_拋_paau_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": [
+      "a",
+      "u"
+     ]
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -39.44,
+    "body_peak_db": -13.9,
+    "closure_minus_body_db": -25.54,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -13.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 6.9,
+    "outside_jump_db": 0.56,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.393,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "acb35118bb5b12e9",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "a",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     619.3,
+     1477.9,
+     2658.6
+    ],
+    "third3_pick_f1f2f3": [
+     473.6,
+     1328.6,
+     2763.6
+    ],
+    "d_id_third1_vs_V1": 0.0467,
+    "d_id_third3_vs_V1": 0.3945,
+    "d_id_third1_vs_V2": 0.3825,
+    "d_id_third3_vs_V2": 0.0347,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       640.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       630.0,
+       1490.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2650.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       620.0,
+       1480.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       610.0,
+       1470.0,
+       2660.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       610.0,
+       1470.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       600.0,
+       1460.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       590.0,
+       1460.0,
+       2670.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       590.0,
+       1450.0,
+       2680.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       580.0,
+       1450.0,
+       2680.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       580.0,
+       1440.0,
+       2690.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       570.0,
+       1430.0,
+       2690.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       560.0,
+       1430.0,
+       2700.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       560.0,
+       1420.0,
+       2700.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       550.0,
+       1410.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       550.0,
+       1410.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       540.0,
+       1400.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       530.0,
+       1400.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       530.0,
+       1390.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       520.0,
+       1380.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       520.0,
+       1380.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       510.0,
+       1370.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       500.0,
+       1360.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       500.0,
+       1360.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       490.0,
+       1350.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       490.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       480.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       480.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       480.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       470.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       470.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      605.8436011392075,
+      2670.1801113812116,
+      3462.770132535283
+     ],
+     "last_third": [
+      396.62282658865774,
+      1113.915122406338,
+      2760.8542404632335
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0316,
+    "d_id_quarter4_vs_V2": 0.0215,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true
+  },
+  "w2_dss_05.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_侶_leoi",
+    "character": "侶",
+    "jyutping": "leoi5",
+    "tone": "5",
+    "nucleus": "ɵy",
+    "onset_registry_id": "l",
+    "onset_class": "glide",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'eoi'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_侶_leoi_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": null
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -17.36,
+    "body_peak_db": -19.92,
+    "closure_minus_body_db": 2.56,
+    "body_peak_t_ms": 140.0,
+    "global_max_t_ms": 55.0,
+    "global_max_db": -14.58,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 2.18,
+    "outside_jump_db": 0.3,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.391,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "735bc67741ac7777",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       430.0,
+       1980.0,
+       3070.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     430.0,
+     1980.0,
+     3070.0
+    ],
+    "authority_f1f2f3": [
+     432.0,
+     1978.5,
+     3072.6
+    ],
+    "d_id": 0.005,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      413.1779300575507,
+      1951.6288335034105,
+      3074.2516352414914
+     ],
+     "last_third": [
+      387.42718231102515,
+      1939.3801971746932,
+      3087.6637646709855
+     ]
+    }
+   },
+   "pass_all": true
+  },
+  "w2_dss_06.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_做_zou",
+    "character": "做",
+    "jyutping": "zou6",
+    "tone": "6",
+    "nucleus": "ou",
+    "onset_registry_id": "ts",
+    "onset_class": "stop",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'ou'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_做_zou_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": [
+      "o",
+      "u"
+     ]
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -55.74,
+    "body_peak_db": -15.32,
+    "closure_minus_body_db": -40.42,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 230.0,
+    "global_max_db": -15.32,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.94,
+    "outside_jump_db": 0.38,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3386,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "c6c437665be80b45",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "o",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     570.0,
+     1326.4,
+     2722.9
+    ],
+    "third3_pick_f1f2f3": [
+     469.3,
+     1310.0,
+     2772.9
+    ],
+    "d_id_third1_vs_V1": 0.0217,
+    "d_id_third3_vs_V1": 0.1816,
+    "d_id_third1_vs_V2": 0.1697,
+    "d_id_third3_vs_V2": 0.014,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2710.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       580.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2720.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       570.0,
+       1330.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       570.0,
+       1320.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       560.0,
+       1320.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       560.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       550.0,
+       1320.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       540.0,
+       1320.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       540.0,
+       1320.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       530.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       530.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       520.0,
+       1310.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       520.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       510.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       500.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       500.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       490.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       480.0,
+       1310.0,
+       2780.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       470.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      438.1160316983243,
+      1058.1252519888633,
+      2738.827489797332
+     ],
+     "last_third": [
+      392.86554400452866,
+      1091.4912731194866,
+      2779.5109605899797
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0123,
+    "d_id_quarter4_vs_V2": 0.0084,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true
+  },
+  "w2_dss_07.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_優_jau",
+    "character": "優",
+    "jyutping": "jau1",
+    "tone": "1",
+    "nucleus": "ɐu",
+    "onset_registry_id": "j",
+    "onset_class": "glide",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'au'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_優_jau_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": null
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -21.57,
+    "body_peak_db": -18.68,
+    "closure_minus_body_db": -2.9,
+    "body_peak_t_ms": 210.0,
+    "global_max_t_ms": 60.0,
+    "global_max_db": -18.24,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.205,
+    "t_eff_ratio": 0.9762,
+    "boundary_jump_db": 1.49,
+    "outside_jump_db": 0.31,
+    "onset_class": "glide",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.2795,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "dd3e448a286411c0",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       820.0,
+       1640.0,
+       3150.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     820.0,
+     1640.0,
+     3150.0
+    ],
+    "authority_f1f2f3": [
+     824.0,
+     1639.5,
+     3145.5
+    ],
+    "d_id": 0.0077,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": null,
+     "last_third": null
+    }
+   },
+   "pass_all": true
+  },
+  "w2_dss_08.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_兆_siu",
+    "character": "兆",
+    "jyutping": "siu6",
+    "tone": "6",
+    "nucleus": "i:u",
+    "onset_registry_id": "s",
+    "onset_class": "fricative",
+    "render_f0_hz": 385.0,
+    "render_source": "PCF-1 v2 component 'iu'",
+    "pcf1_a19_match_certified_member": true,
+    "selected_member": "ext1.jui_兆_siu_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": [
+      "i",
+      "u"
+     ]
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -14.02,
+    "body_peak_db": -20.75,
+    "closure_minus_body_db": 6.73,
+    "body_peak_t_ms": 230.0,
+    "global_max_t_ms": 50.0,
+    "global_max_db": -14.02,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.21,
+    "t_eff_ratio": 1.0001,
+    "boundary_jump_db": 3.54,
+    "outside_jump_db": 0.55,
+    "onset_class": "fricative",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.4378,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "f9cd15feb78f5ff4",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "instrument": "_WaveguideFormantSolver on rendered frame geometries (FE-W1R-01 amendments A1+A2)",
+    "endpoints": [
+     "i",
+     "u"
+    ],
+    "glide_thirds_ms": [
+     [
+      55.0,
+      125.0
+     ],
+     [
+      195.0,
+      265.0
+     ]
+    ],
+    "third1_pick_f1f2f3": [
+     490.0,
+     1572.1,
+     2735.7
+    ],
+    "third3_pick_f1f2f3": [
+     465.7,
+     1344.3,
+     2760.7
+    ],
+    "d_id_third1_vs_V1": 0.0216,
+    "d_id_third3_vs_V1": 0.2315,
+    "d_id_third1_vs_V2": 0.26,
+    "d_id_third3_vs_V2": 0.0395,
+    "moves_away_from_V1_toward_V2": true,
+    "f2_sweep_direction_auth": -1.0,
+    "f2_sweep_direction_pick": -1.0,
+    "f2_direction_ok": true,
+    "gate_type": "directional (the glide evidence is the sweep itself)",
+    "sweep": [
+     {
+      "t_ms": 57.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 62.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 67.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 72.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 77.5,
+      "F1F2F3_hz": [
+       490.0,
+       1590.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 82.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 87.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 92.5,
+      "F1F2F3_hz": [
+       490.0,
+       1580.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 97.5,
+      "F1F2F3_hz": [
+       490.0,
+       1570.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 102.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 107.5,
+      "F1F2F3_hz": [
+       490.0,
+       1560.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 112.5,
+      "F1F2F3_hz": [
+       490.0,
+       1550.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 117.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       490.0,
+       1540.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       490.0,
+       1530.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       490.0,
+       1520.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       490.0,
+       1510.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       490.0,
+       1500.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       490.0,
+       1490.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       490.0,
+       1480.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       490.0,
+       1470.0,
+       2730.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       480.0,
+       1460.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       480.0,
+       1450.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       480.0,
+       1440.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       480.0,
+       1430.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       480.0,
+       1420.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       480.0,
+       1410.0,
+       2740.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       480.0,
+       1400.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       470.0,
+       1390.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       470.0,
+       1380.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       470.0,
+       1370.0,
+       2750.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       470.0,
+       1360.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       470.0,
+       1350.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       470.0,
+       1340.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 232.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 237.5,
+      "F1F2F3_hz": [
+       460.0,
+       1330.0,
+       2760.0
+      ]
+     },
+     {
+      "t_ms": 242.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 247.5,
+      "F1F2F3_hz": [
+       460.0,
+       1320.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 252.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 257.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     },
+     {
+      "t_ms": 262.5,
+      "F1F2F3_hz": [
+       460.0,
+       1310.0,
+       2770.0
+      ]
+     }
+    ],
+    "audio_lpc_informational": {
+     "first_third": [
+      433.8367882208349,
+      1494.0393890653502,
+      2737.0768599537837
+     ],
+     "last_third": [
+      392.10656091973163,
+      1089.1218936584503,
+      2752.8216375668835
+     ]
+    },
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (endpoint quarters, A2)",
+    "d_id_quarter1_vs_V1": 0.0145,
+    "d_id_quarter4_vs_V2": 0.0256,
+    "bar": 0.1,
+    "ok": true
+   },
+   "pass_all": true
+  },
+  "w2_dss_09.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_再_zoi",
+    "character": "再",
+    "jyutping": "zoi3",
+    "tone": "3",
+    "nucleus": "ɔ:i",
+    "onset_registry_id": "ts",
+    "onset_class": "stop",
+    "render_f0_hz": 385.0,
+    "render_source": "certified_realization_set.json selected member ext1r.jui_再_zoi_cand_00 -> Amendment-1 carrier projection (static fallback, FE-W1R-01 s4 / DR s16.1)",
+    "certified_set_sha16": "5170f68af543218d",
+    "selected_member": "ext1r.jui_再_zoi_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-W1R-01 glide template + onset inventory consumed as adopted; renderer FROZEN)",
+    "render_params": {
+     "f0_hz": 385.0,
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0,
+     "glide_endpoints": null
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 385.4,
+    "target_hz": 385.0,
+    "target_source": "fixed registration register 385 Hz (DR s16.2; no paired natural cuts — natF0 matching deferred per FE-W1R-01 s3)",
+    "rel_dev": 0.001,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -49.63,
+    "body_peak_db": -16.9,
+    "closure_minus_body_db": -32.73,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -16.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.87,
+    "outside_jump_db": 0.76,
+    "onset_class": "stop",
+    "ratio_floor_385": 0.85,
+    "fixed_time_margin_s": 0.04,
+    "ratio_or_fixed_ok": true,
+    "closure_body_check_pass": true,
+    "body_dominance_check_pass": true,
+    "applicability": "stop: R-B 3 dB + strict RD; glide: A4 8.0 dB bound; aspirate/fricative: record-only (FE-W1R-01 A3/A4, DR s16.8)",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.37,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "14605572b92786f6",
+    "render_f0_hz": 385.0,
+    "note": "sha16 recorded POST-WRITE with the render F0 (G6-augmented form)",
+    "pass": true
+   },
+   "G_GLIDE": {
+    "mode": "N/A (static_fallback)",
+    "reason": "nucleus component not certified (no registered geometry); static fallback per FE-W1R-01 s4 / DR s16.1 — synthesizing an endpoint would be prohibited re-derivation",
+    "per_frame_sweep_recorded": [
+     {
+      "t_ms": 122.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 127.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 132.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 137.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 142.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 147.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 152.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 157.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 162.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 167.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 172.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 177.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 182.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 187.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 192.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 197.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 202.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 207.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 212.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 217.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 222.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     },
+     {
+      "t_ms": 227.5,
+      "F1F2F3_hz": [
+       610.0,
+       1950.0,
+       3270.0
+      ]
+     }
+    ],
+    "ok": true
+   },
+   "G_ID": {
+    "instrument": "waveguide solver (static body window)",
+    "static_window_ms": [
+     120.0,
+     230.0
+    ],
+    "pick_f1f2f3": [
+     610.0,
+     1950.0,
+     3270.0
+    ],
+    "authority_f1f2f3": [
+     612.0,
+     1951.5,
+     3270.0
+    ],
+    "d_id": 0.0035,
+    "bar": 0.1,
+    "ok": true,
+    "audio_lpc_informational": {
+     "first_third": [
+      661.2336370125684,
+      1951.5762009709385,
+      3086.846338953633
+     ],
+     "last_third": [
+      646.0522479479603,
+      1945.0648265841144,
+      3262.184306717453
+     ]
+    }
+   },
+   "pass_all": true
+  },
+  "w2_catch_01.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "jyutping": "ba",
+    "character": "爸",
+    "source_cut_id": "real_ba_2",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 2,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_ba_2.wav",
+    "source_sha16": "a39bfccca514445d",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_01.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 417.86,
+    "manifest_f0_hz": 415.46,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 14543,
+    "dur_s": 0.303,
+    "manifest_cut_dur_s": 0.303,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -20.1,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.57,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 160.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.56,
+    "outside_jump_db": 6.58,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3213,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "38544bea9f268ce9",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "w2_catch_02.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_di",
+    "jyutping": "di",
+    "character": "地",
+    "source_cut_id": "real_di_2",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 2,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_di_2.wav",
+    "source_sha16": "04306d9ff486c62c",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_02.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 405.97,
+    "manifest_f0_hz": 404.8,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 34058,
+    "dur_s": 0.7095,
+    "manifest_cut_dur_s": 0.7095,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -17.7,
+    "body_peak_db": -17.69,
+    "closure_minus_body_db": -0.02,
+    "body_peak_t_ms": 450.0,
+    "global_max_t_ms": 450.0,
+    "global_max_db": -17.69,
+    "t_nominal_s": null,
+    "t_eff_s": 0.495,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.29,
+    "outside_jump_db": 5.87,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3334,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "f35da88260b46c94",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "w2_catch_03.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bu",
+    "jyutping": "bu",
+    "character": "不",
+    "source_cut_id": "real_bu_2",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 2,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_bu_2.wav",
+    "source_sha16": "c4e1c7c1edbe2dad",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_03.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "manifest_f0_hz": 260.21,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15600,
+    "dur_s": 0.325,
+    "manifest_cut_dur_s": 0.325,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -19.81,
+    "body_peak_db": -17.53,
+    "closure_minus_body_db": -2.28,
+    "body_peak_t_ms": 250.0,
+    "global_max_t_ms": 250.0,
+    "global_max_db": -17.53,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 0.53,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.286,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "6af2fbbb8eae1700",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "w2_catch_04.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_de",
+    "jyutping": "de",
+    "character": "得",
+    "source_cut_id": "real_de_2",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 2,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_de_2.wav",
+    "source_sha16": "6946fe55c6bc9caa",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_04.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "manifest_f0_hz": 259.47,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 25978,
+    "dur_s": 0.5412,
+    "manifest_cut_dur_s": 0.5412,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -19.79,
+    "body_peak_db": -14.54,
+    "closure_minus_body_db": -5.25,
+    "body_peak_t_ms": 330.0,
+    "global_max_t_ms": 330.0,
+    "global_max_db": -14.54,
+    "t_nominal_s": null,
+    "t_eff_s": 0.335,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.5,
+    "outside_jump_db": 5.43,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.4706,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "780a02b5cbb536b0",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "w2_catch_05.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bo",
+    "jyutping": "bo",
+    "character": "波",
+    "source_cut_id": "real_bo_2",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 2,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_bo_2.wav",
+    "source_sha16": "cd9cc51dabf59028",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_05.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 206.53,
+    "manifest_f0_hz": 207.73,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15648,
+    "dur_s": 0.326,
+    "manifest_cut_dur_s": 0.326,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -21.22,
+    "body_peak_db": -17.32,
+    "closure_minus_body_db": -3.9,
+    "body_peak_t_ms": 235.0,
+    "global_max_t_ms": 235.0,
+    "global_max_db": -17.32,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.73,
+    "outside_jump_db": 1.95,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3503,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "942ba7238480bc9d",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "w2_catch_06.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "jyutping": "ba",
+    "character": "爸",
+    "source_cut_id": "real_ba_3",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 3,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_ba_3.wav",
+    "source_sha16": "83b27dde0005045f",
+    "manifest_sha_match": true,
+    "reuse": "BASE session catch cut + option pair REUSED (DR s16.6 — no wave-2-unit natural cuts exist)",
+    "base_wav": "catch_06.wav",
+    "base_keys": "rq_gt_pair\\l6_jui01_keys\\l6_jui01_keys.json",
+    "modification": "scale-only RMS normalization to 0.10; no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 415.46,
+    "manifest_f0_hz": 415.46,
+    "gated": false,
+    "note": "natural cut carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 14543,
+    "dur_s": 0.303,
+    "manifest_cut_dur_s": 0.303,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -16.18,
+    "body_peak_db": -19.24,
+    "closure_minus_body_db": 3.06,
+    "body_peak_t_ms": 160.0,
+    "global_max_t_ms": 30.0,
+    "global_max_db": -16.18,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.42,
+    "outside_jump_db": 2.53,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3655,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "517836d2654ffd99",
+    "pass": true
+   },
+   "pass_all": true
+  }
+ },
+ "level_matched_all_stimuli": {
+  "pass": true,
+  "max_abs_dev_db": 0.0017
+ },
+ "trials": [
+  {
+   "kind": "dss",
+   "unit_id": "jui_拋_paau",
+   "jyutping": "paau1",
+   "target_char": "拋",
+   "distractor_char": "做",
+   "wav": "w2_dss_04.wav",
+   "target_pos": "p1",
+   "option_p1_char": "拋",
+   "option_p2_char": "做",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t01",
+   "trial_index": 0,
+   "option_chars": {
+    "p1": "拋",
+    "p2": "做",
+    "p3": "都不是"
+   },
+   "answer_key_char": "拋",
+   "provenance": {
+    "sha16": "acb35118bb5b12e9",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_a->u",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_di",
+   "jyutping": "di",
+   "target_char": "地",
+   "distractor_char": "爸",
+   "wav": "w2_catch_02.wav",
+   "target_pos": "p2",
+   "option_p1_char": "爸",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t02",
+   "trial_index": 1,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "地",
+   "provenance": {
+    "sha16": "f35da88260b46c94",
+    "f0_pyin_hz": 405.97,
+    "rms": 0.09999,
+    "kind": "catch",
+    "source_cut_id": "real_di_2",
+    "manifest_rank": 2
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_兆_siu",
+   "jyutping": "siu6",
+   "target_char": "兆",
+   "distractor_char": "做",
+   "wav": "w2_dss_08.wav",
+   "target_pos": "p2",
+   "option_p1_char": "做",
+   "option_p2_char": "兆",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t03",
+   "trial_index": 2,
+   "option_chars": {
+    "p1": "做",
+    "p2": "兆",
+    "p3": "都不是"
+   },
+   "answer_key_char": "兆",
+   "provenance": {
+    "sha16": "f9cd15feb78f5ff4",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_i->u",
+    "envelope_t_eff_ratio": 1.0001
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_唯_wai",
+   "jyutping": "wai2",
+   "target_char": "唯",
+   "distractor_char": "做",
+   "wav": "w2_dss_02.wav",
+   "target_pos": "p1",
+   "option_p1_char": "唯",
+   "option_p2_char": "做",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t04",
+   "trial_index": 3,
+   "option_chars": {
+    "p1": "唯",
+    "p2": "做",
+    "p3": "都不是"
+   },
+   "answer_key_char": "唯",
+   "provenance": {
+    "sha16": "26828ebe719f011f",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 383.18,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_bo",
+   "jyutping": "bo",
+   "target_char": "波",
+   "distractor_char": "地",
+   "wav": "w2_catch_05.wav",
+   "target_pos": "p1",
+   "option_p1_char": "波",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t05",
+   "trial_index": 4,
+   "option_chars": {
+    "p1": "波",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "波",
+   "provenance": {
+    "sha16": "942ba7238480bc9d",
+    "f0_pyin_hz": 206.53,
+    "rms": 0.09998,
+    "kind": "catch",
+    "source_cut_id": "real_bo_2",
+    "manifest_rank": 2
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_de",
+   "jyutping": "de",
+   "target_char": "得",
+   "distractor_char": "不",
+   "wav": "w2_catch_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "不",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t06",
+   "trial_index": 5,
+   "option_chars": {
+    "p1": "不",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "得",
+   "provenance": {
+    "sha16": "780a02b5cbb536b0",
+    "f0_pyin_hz": 260.21,
+    "rms": 0.09999,
+    "kind": "catch",
+    "source_cut_id": "real_de_2",
+    "manifest_rank": 2
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_優_jau",
+   "jyutping": "jau1",
+   "target_char": "優",
+   "distractor_char": "唏",
+   "wav": "w2_dss_07.wav",
+   "target_pos": "p2",
+   "option_p1_char": "唏",
+   "option_p2_char": "優",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t07",
+   "trial_index": 6,
+   "option_chars": {
+    "p1": "唏",
+    "p2": "優",
+    "p3": "都不是"
+   },
+   "answer_key_char": "優",
+   "provenance": {
+    "sha16": "dd3e448a286411c0",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_唏_hei",
+   "jyutping": "hei1",
+   "target_char": "唏",
+   "distractor_char": "拋",
+   "wav": "w2_dss_01.wav",
+   "target_pos": "p2",
+   "option_p1_char": "拋",
+   "option_p2_char": "唏",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t08",
+   "trial_index": 7,
+   "option_chars": {
+    "p1": "拋",
+    "p2": "唏",
+    "p3": "都不是"
+   },
+   "answer_key_char": "唏",
+   "provenance": {
+    "sha16": "d9f18040832a7031",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 387.64,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_e->i",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_唯_wai",
+   "jyutping": "wai2",
+   "target_char": "唯",
+   "distractor_char": "做",
+   "wav": "w2_dss_02.wav",
+   "target_pos": "p1",
+   "option_p1_char": "唯",
+   "option_p2_char": "做",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t09",
+   "trial_index": 8,
+   "option_chars": {
+    "p1": "唯",
+    "p2": "做",
+    "p3": "都不是"
+   },
+   "answer_key_char": "唯",
+   "provenance": {
+    "sha16": "26828ebe719f011f",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 383.18,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_侶_leoi",
+   "jyutping": "leoi5",
+   "target_char": "侶",
+   "distractor_char": "拋",
+   "wav": "w2_dss_05.wav",
+   "target_pos": "p2",
+   "option_p1_char": "拋",
+   "option_p2_char": "侶",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t10",
+   "trial_index": 9,
+   "option_chars": {
+    "p1": "拋",
+    "p2": "侶",
+    "p3": "都不是"
+   },
+   "answer_key_char": "侶",
+   "provenance": {
+    "sha16": "735bc67741ac7777",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_唏_hei",
+   "jyutping": "hei1",
+   "target_char": "唏",
+   "distractor_char": "拋",
+   "wav": "w2_dss_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "唏",
+   "option_p2_char": "拋",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t11",
+   "trial_index": 10,
+   "option_chars": {
+    "p1": "唏",
+    "p2": "拋",
+    "p3": "都不是"
+   },
+   "answer_key_char": "唏",
+   "provenance": {
+    "sha16": "d9f18040832a7031",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 387.64,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_e->i",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_優_jau",
+   "jyutping": "jau1",
+   "target_char": "優",
+   "distractor_char": "唏",
+   "wav": "w2_dss_07.wav",
+   "target_pos": "p2",
+   "option_p1_char": "唏",
+   "option_p2_char": "優",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t12",
+   "trial_index": 11,
+   "option_chars": {
+    "p1": "唏",
+    "p2": "優",
+    "p3": "都不是"
+   },
+   "answer_key_char": "優",
+   "provenance": {
+    "sha16": "dd3e448a286411c0",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_侶_leoi",
+   "jyutping": "leoi5",
+   "target_char": "侶",
+   "distractor_char": "拋",
+   "wav": "w2_dss_05.wav",
+   "target_pos": "p2",
+   "option_p1_char": "拋",
+   "option_p2_char": "侶",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t13",
+   "trial_index": 12,
+   "option_chars": {
+    "p1": "拋",
+    "p2": "侶",
+    "p3": "都不是"
+   },
+   "answer_key_char": "侶",
+   "provenance": {
+    "sha16": "735bc67741ac7777",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_拋_paau",
+   "jyutping": "paau1",
+   "target_char": "拋",
+   "distractor_char": "做",
+   "wav": "w2_dss_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "做",
+   "option_p2_char": "拋",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t14",
+   "trial_index": 13,
+   "option_chars": {
+    "p1": "做",
+    "p2": "拋",
+    "p3": "都不是"
+   },
+   "answer_key_char": "拋",
+   "provenance": {
+    "sha16": "acb35118bb5b12e9",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_a->u",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_兆_siu",
+   "jyutping": "siu6",
+   "target_char": "兆",
+   "distractor_char": "做",
+   "wav": "w2_dss_08.wav",
+   "target_pos": "p2",
+   "option_p1_char": "做",
+   "option_p2_char": "兆",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t15",
+   "trial_index": 14,
+   "option_chars": {
+    "p1": "做",
+    "p2": "兆",
+    "p3": "都不是"
+   },
+   "answer_key_char": "兆",
+   "provenance": {
+    "sha16": "f9cd15feb78f5ff4",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_i->u",
+    "envelope_t_eff_ratio": 1.0001
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_再_zoi",
+   "jyutping": "zoi3",
+   "target_char": "再",
+   "distractor_char": "回",
+   "wav": "w2_dss_09.wav",
+   "target_pos": "p1",
+   "option_p1_char": "再",
+   "option_p2_char": "回",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t16",
+   "trial_index": 15,
+   "option_chars": {
+    "p1": "再",
+    "p2": "回",
+    "p3": "都不是"
+   },
+   "answer_key_char": "再",
+   "provenance": {
+    "sha16": "14605572b92786f6",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.8572
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_回_wui",
+   "jyutping": "wui4",
+   "target_char": "回",
+   "distractor_char": "唏",
+   "wav": "w2_dss_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "回",
+   "option_p2_char": "唏",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t17",
+   "trial_index": 16,
+   "option_chars": {
+    "p1": "回",
+    "p2": "唏",
+    "p3": "都不是"
+   },
+   "answer_key_char": "回",
+   "provenance": {
+    "sha16": "8cdd540b55b056ba",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_u->i",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_bu",
+   "jyutping": "bu",
+   "target_char": "不",
+   "distractor_char": "地",
+   "wav": "w2_catch_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "不",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t18",
+   "trial_index": 17,
+   "option_chars": {
+    "p1": "不",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "不",
+   "provenance": {
+    "sha16": "6af2fbbb8eae1700",
+    "f0_pyin_hz": 260.21,
+    "rms": 0.09998,
+    "kind": "catch",
+    "source_cut_id": "real_bu_2",
+    "manifest_rank": 2
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_做_zou",
+   "jyutping": "zou6",
+   "target_char": "做",
+   "distractor_char": "唏",
+   "wav": "w2_dss_06.wav",
+   "target_pos": "p1",
+   "option_p1_char": "做",
+   "option_p2_char": "唏",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t19",
+   "trial_index": 18,
+   "option_chars": {
+    "p1": "做",
+    "p2": "唏",
+    "p3": "都不是"
+   },
+   "answer_key_char": "做",
+   "provenance": {
+    "sha16": "c6c437665be80b45",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_o->u",
+    "envelope_t_eff_ratio": 0.8572
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_再_zoi",
+   "jyutping": "zoi3",
+   "target_char": "再",
+   "distractor_char": "回",
+   "wav": "w2_dss_09.wav",
+   "target_pos": "p1",
+   "option_p1_char": "再",
+   "option_p2_char": "回",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t20",
+   "trial_index": 19,
+   "option_chars": {
+    "p1": "再",
+    "p2": "回",
+    "p3": "都不是"
+   },
+   "answer_key_char": "再",
+   "provenance": {
+    "sha16": "14605572b92786f6",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "static_fallback",
+    "envelope_t_eff_ratio": 0.8572
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "jyutping": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "w2_catch_06.wav",
+   "target_pos": "p2",
+   "option_p1_char": "得",
+   "option_p2_char": "爸",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t21",
+   "trial_index": 20,
+   "option_chars": {
+    "p1": "得",
+    "p2": "爸",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "517836d2654ffd99",
+    "f0_pyin_hz": 415.46,
+    "rms": 0.09999,
+    "kind": "catch",
+    "source_cut_id": "real_ba_3",
+    "manifest_rank": 3
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_做_zou",
+   "jyutping": "zou6",
+   "target_char": "做",
+   "distractor_char": "唏",
+   "wav": "w2_dss_06.wav",
+   "target_pos": "p2",
+   "option_p1_char": "唏",
+   "option_p2_char": "做",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t22",
+   "trial_index": 21,
+   "option_chars": {
+    "p1": "唏",
+    "p2": "做",
+    "p3": "都不是"
+   },
+   "answer_key_char": "做",
+   "provenance": {
+    "sha16": "c6c437665be80b45",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_o->u",
+    "envelope_t_eff_ratio": 0.8572
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "jyutping": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "w2_catch_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "爸",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_w2_t23",
+   "trial_index": 22,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "38544bea9f268ce9",
+    "f0_pyin_hz": 417.86,
+    "rms": 0.09999,
+    "kind": "catch",
+    "source_cut_id": "real_ba_2",
+    "manifest_rank": 2
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_回_wui",
+   "jyutping": "wui4",
+   "target_char": "回",
+   "distractor_char": "唏",
+   "wav": "w2_dss_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "回",
+   "option_p2_char": "唏",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_w2_t24",
+   "trial_index": 23,
+   "option_chars": {
+    "p1": "回",
+    "p2": "唏",
+    "p3": "都不是"
+   },
+   "answer_key_char": "回",
+   "provenance": {
+    "sha16": "8cdd540b55b056ba",
+    "render_f0_hz": 385.0,
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09999,
+    "kind": "dss",
+    "mode": "glide_u->i",
+    "envelope_t_eff_ratio": 0.9762
+   }
+  }
+ ],
+ "counterbalance": {
+  "n_trials": 24,
+  "target_left": 12,
+  "target_right": 12,
+  "catch_target_left": 3,
+  "catch_target_right": 3,
+  "both_option_orders_exercised": true
+ },
+ "selftest": {
+  "identity_perfect": {
+   "catches_correct": 6,
+   "of": 6,
+   "admissible": true
+  },
+  "always_p1": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_p2": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_other": {
+   "catches_correct": 0,
+   "of": 6,
+   "admissible": false
+  },
+  "pass": true
+ },
+ "sheet_leaks": [],
+ "node_check": {
+  "pass": true,
+  "stage": "behavior",
+  "stdout": "{\"pass\":true,\"checks\":{\"export_runs_when_complete\":true,\"payload_parses\":true,\"answers_len_ok\":true,\"answers_all_answered\":true,\"indices_complete\":true,\"semantic\":true,\"session\":true,\"seed_carried\":true,\"listener_carried\":true,\"ts_present\":true,\"hard_block_on_missing\":true,\"hard_block_on_no_listener\":true},\"parseErr\":null}\n",
+  "stderr": ""
+ },
+ "export_contract": {
+  "semantic": "L6_JUI01_RUN",
+  "session": "l6_jui01_wave2",
+  "answers_file": "g1c_l6_jui01_wave2_answers.json",
+  "answer_values": [
+   "p1",
+   "p2",
+   "p3"
+  ],
+  "p3_meaning": "都不是 (Other)",
+  "seed_field": 20761024,
+  "seed_field_note": "export payload carries the package seed — scorer seed guard functional (DR s15.3 form, wave-2 keys)"
+ }
+}
