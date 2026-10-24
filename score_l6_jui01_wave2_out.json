@@ -2,7 +2,7 @@
  "gate": "L6-JUI-01 WAVE 2 scorer (DR s16 amendment + section 10 machinery)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
  "governing_amendment": "s16 (wave-2 unit set; directional pilot until N>=5; no natural line — s16.5/s16.7)",
- "date": "2026-10-24T13:19:10.377506+00:00",
+ "date": "2026-10-24T13:58:06.361984+00:00",
  "session": "l6_jui01_wave2",
  "effective_n": 9,
  "listener": "001",
@@ -14,44 +14,44 @@
   "rows": [
    {
     "trial_id": "l6_jui01_w2_t02",
-    "unit_id": "jui_di",
-    "class": "other",
-    "correct": false,
-    "catch_class": "target_identity"
-   },
-   {
-    "trial_id": "l6_jui01_w2_t05",
     "unit_id": "jui_bo",
     "class": "target",
     "correct": true,
     "catch_class": "target_identity"
    },
    {
-    "trial_id": "l6_jui01_w2_t06",
-    "unit_id": "jui_de",
-    "class": "other",
-    "correct": false,
-    "catch_class": "target_identity"
-   },
-   {
-    "trial_id": "l6_jui01_w2_t18",
+    "trial_id": "l6_jui01_w2_t09",
     "unit_id": "jui_bu",
     "class": "target",
     "correct": true,
     "catch_class": "target_identity"
    },
    {
-    "trial_id": "l6_jui01_w2_t21",
+    "trial_id": "l6_jui01_w2_t16",
     "unit_id": "jui_ba",
     "class": "target",
     "correct": true,
     "catch_class": "target_identity"
    },
    {
-    "trial_id": "l6_jui01_w2_t23",
+    "trial_id": "l6_jui01_w2_t17",
     "unit_id": "jui_ba",
     "class": "target",
     "correct": true,
+    "catch_class": "target_identity"
+   },
+   {
+    "trial_id": "l6_jui01_w2_t20",
+    "unit_id": "jui_de",
+    "class": "other",
+    "correct": false,
+    "catch_class": "target_identity"
+   },
+   {
+    "trial_id": "l6_jui01_w2_t21",
+    "unit_id": "jui_di",
+    "class": "substitution",
+    "correct": false,
     "catch_class": "target_identity"
    }
   ],
@@ -79,8 +79,8 @@
     "presentations": [
      {
       "presentation_index": 1,
-      "class": "substitution",
-      "correct": false
+      "class": "target",
+      "correct": true
      },
      {
       "presentation_index": 2,
@@ -89,11 +89,11 @@
      }
     ],
     "n_presentations": 2,
-    "n_correct": 1,
-    "recognized_strict": false,
-    "per_presentation_correct_rate": 0.5,
-    "presentation_consistency": "inconsistent_second_target_first_non_target",
-    "substitution_rate": 0.5,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
     "failure_rate": 0.0
    },
    "jui_做_zou": {
@@ -103,22 +103,22 @@
     "presentations": [
      {
       "presentation_index": 1,
-      "class": "other",
-      "correct": false
+      "class": "target",
+      "correct": true
      },
      {
       "presentation_index": 2,
-      "class": "other",
-      "correct": false
+      "class": "target",
+      "correct": true
      }
     ],
     "n_presentations": 2,
-    "n_correct": 0,
-    "recognized_strict": false,
-    "per_presentation_correct_rate": 0.0,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
     "presentation_consistency": "consistent",
     "substitution_rate": 0.0,
-    "failure_rate": 1.0
+    "failure_rate": 0.0
    },
    "jui_優_jau": {
     "character": "優",
@@ -151,6 +151,30 @@
     "presentations": [
      {
       "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "other",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_再_zoi": {
+    "character": "再",
+    "jyutping": "zoi3",
+    "distractor_character": "回",
+    "presentations": [
+     {
+      "presentation_index": 1,
       "class": "target",
       "correct": true
      },
@@ -168,10 +192,10 @@
     "substitution_rate": 0.0,
     "failure_rate": 0.0
    },
-   "jui_再_zoi": {
-    "character": "再",
-    "jyutping": "zoi3",
-    "distractor_character": "回",
+   "jui_唏_hei": {
+    "character": "唏",
+    "jyutping": "hei1",
+    "distractor_character": "拋",
     "presentations": [
      {
       "presentation_index": 1,
@@ -192,30 +216,6 @@
     "substitution_rate": 0.0,
     "failure_rate": 1.0
    },
-   "jui_唏_hei": {
-    "character": "唏",
-    "jyutping": "hei1",
-    "distractor_character": "拋",
-    "presentations": [
-     {
-      "presentation_index": 1,
-      "class": "substitution",
-      "correct": false
-     },
-     {
-      "presentation_index": 2,
-      "class": "substitution",
-      "correct": false
-     }
-    ],
-    "n_presentations": 2,
-    "n_correct": 0,
-    "recognized_strict": false,
-    "per_presentation_correct_rate": 0.0,
-    "presentation_consistency": "consistent",
-    "substitution_rate": 1.0,
-    "failure_rate": 0.0
-   },
    "jui_唯_wai": {
     "character": "唯",
     "jyutping": "wai2",
@@ -228,17 +228,17 @@
      },
      {
       "presentation_index": 2,
-      "class": "target",
-      "correct": true
+      "class": "other",
+      "correct": false
      }
     ],
     "n_presentations": 2,
-    "n_correct": 1,
+    "n_correct": 0,
     "recognized_strict": false,
-    "per_presentation_correct_rate": 0.5,
-    "presentation_consistency": "inconsistent_second_target_first_non_target",
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
     "substitution_rate": 0.0,
-    "failure_rate": 0.5
+    "failure_rate": 1.0
    },
    "jui_回_wui": {
     "character": "回",
@@ -291,16 +291,16 @@
   },
   "rule": "strict — both presentations answered target (DR s16.4: byte-identical presentations, effective N=9, no pseudoreplication)",
   "n_units": 9,
-  "units_recognized": 2,
-  "rate": 0.2222,
+  "units_recognized": 4,
+  "rate": 0.4444,
   "wilson": {
-   "p": 0.2222,
-   "lo": 0.0632,
-   "hi": 0.5474
+   "p": 0.4444,
+   "lo": 0.1888,
+   "hi": 0.7333
   },
   "presentation_1_diagnostic": {
    "n": 9,
-   "correct": 2,
+   "correct": 4,
    "note": "diagnostic only — never substitutes the strict rule"
   },
   "presentation_2_diagnostic": {
