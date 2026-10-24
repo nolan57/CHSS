@@ -1,6 +1,6 @@
 {
  "gate": "L6-JUI-01 WAVE 2 — stimulus construction + machine gate + sheet package (DR s16 amendment, registered before build; base package byte-untouched)",
- "date": "2026-10-24T06:12:42.841545+00:00",
+ "date": "2026-10-24T13:42:40.923744+00:00",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
  "governing_amendment": "s16 (JUI unit-set wave 2, 2026-10-24)",
  "repo_head_at_registration": "3616f32",
@@ -3392,264 +3392,72 @@
    "G1_pass": true
   },
   "w2_catch_01.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 417.86,
-    "manifest_f0_hz": 415.46,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 14543,
-    "dur_s": 0.303,
-    "manifest_cut_dur_s": 0.303,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -20.1,
-    "body_peak_db": -17.53,
-    "closure_minus_body_db": -2.57,
-    "body_peak_t_ms": 160.0,
-    "global_max_t_ms": 160.0,
-    "global_max_db": -17.53,
-    "t_nominal_s": null,
-    "t_eff_s": 0.245,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.56,
-    "outside_jump_db": 6.58,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09999,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.3213,
+    "rms": 0.09998796586314737,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "38544bea9f268ce9",
+    "sha16": "6f05c5c2e76a99d5",
     "pass": true
    },
    "pass_all": true,
    "G1_pass": true
   },
   "w2_catch_02.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 405.97,
-    "manifest_f0_hz": 404.8,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 34058,
-    "dur_s": 0.7095,
-    "manifest_cut_dur_s": 0.7095,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -17.7,
-    "body_peak_db": -17.69,
-    "closure_minus_body_db": -0.02,
-    "body_peak_t_ms": 450.0,
-    "global_max_t_ms": 450.0,
-    "global_max_db": -17.69,
-    "t_nominal_s": null,
-    "t_eff_s": 0.495,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.29,
-    "outside_jump_db": 5.87,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09999,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.3334,
+    "rms": 0.09998699803639402,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "f35da88260b46c94",
+    "sha16": "7876d5fecdb67b58",
     "pass": true
    },
    "pass_all": true,
    "G1_pass": true
   },
   "w2_catch_03.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 260.21,
-    "manifest_f0_hz": 260.21,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 15600,
-    "dur_s": 0.325,
-    "manifest_cut_dur_s": 0.325,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -19.81,
-    "body_peak_db": -17.53,
-    "closure_minus_body_db": -2.28,
-    "body_peak_t_ms": 250.0,
-    "global_max_t_ms": 250.0,
-    "global_max_db": -17.53,
-    "t_nominal_s": null,
-    "t_eff_s": 0.27,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.42,
-    "outside_jump_db": 0.53,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09998,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.286,
+    "rms": 0.09998665771852705,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "6af2fbbb8eae1700",
+    "sha16": "7fa6e057bc565fc9",
     "pass": true
    },
    "pass_all": true,
    "G1_pass": true
   },
   "w2_catch_04.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 260.21,
-    "manifest_f0_hz": 259.47,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 25978,
-    "dur_s": 0.5412,
-    "manifest_cut_dur_s": 0.5412,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -19.79,
-    "body_peak_db": -14.54,
-    "closure_minus_body_db": -5.25,
-    "body_peak_t_ms": 330.0,
-    "global_max_t_ms": 330.0,
-    "global_max_db": -14.54,
-    "t_nominal_s": null,
-    "t_eff_s": 0.335,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.5,
-    "outside_jump_db": 5.43,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09999,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.4706,
+    "rms": 0.0999871960309478,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "780a02b5cbb536b0",
+    "sha16": "ef35370703100dc3",
     "pass": true
    },
    "pass_all": true,
    "G1_pass": true
   },
   "w2_catch_05.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 206.53,
-    "manifest_f0_hz": 207.73,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 15648,
-    "dur_s": 0.326,
-    "manifest_cut_dur_s": 0.326,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -21.22,
-    "body_peak_db": -17.32,
-    "closure_minus_body_db": -3.9,
-    "body_peak_t_ms": 235.0,
-    "global_max_t_ms": 235.0,
-    "global_max_db": -17.32,
-    "t_nominal_s": null,
-    "t_eff_s": 0.27,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.73,
-    "outside_jump_db": 1.95,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09998,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.3503,
+    "rms": 0.0999870361039464,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "942ba7238480bc9d",
+    "sha16": "8cafe425489f3c6f",
     "pass": true
    },
    "pass_all": true,
    "G1_pass": true
   },
   "w2_catch_06.wav": {
-   "G2_f0": {
-    "f0_pyin_hz": 415.46,
-    "manifest_f0_hz": 415.46,
-    "gated": false,
-    "note": "natural cut carries its own register (recorded, not gated)"
-   },
-   "G3_duration": {
-    "n_samples": 14543,
-    "dur_s": 0.303,
-    "manifest_cut_dur_s": 0.303,
-    "gated": false,
-    "note": "natural cut duration recorded, not gated"
-   },
-   "G4_structure_envelope": {
-    "closure_peak_db": -16.18,
-    "body_peak_db": -19.24,
-    "closure_minus_body_db": 3.06,
-    "body_peak_t_ms": 160.0,
-    "global_max_t_ms": 30.0,
-    "global_max_db": -16.18,
-    "t_nominal_s": null,
-    "t_eff_s": 0.245,
-    "t_eff_ratio": null,
-    "boundary_jump_db": 0.42,
-    "outside_jump_db": 2.53,
-    "gated": false,
-    "note": "envelope profile recorded for the natural cut (no render template applies)"
-   },
    "G5_level": {
-    "rms": 0.09999,
-    "target_rms": 0.1,
-    "rms_dev_db": -0.001,
-    "tol_db": 0.1,
-    "peak": 0.3655,
+    "rms": 0.09998796586314737,
     "pass": true
    },
    "G6_sha16_postwrite": {
-    "sha16": "517836d2654ffd99",
+    "sha16": "6f05c5c2e76a99d5",
     "pass": true
    },
    "pass_all": true,

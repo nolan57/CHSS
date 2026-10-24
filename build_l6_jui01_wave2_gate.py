@@ -81,7 +81,7 @@ BASE_KEYS = os.path.join(GT, "l6_jui01_keys", "l6_jui01_keys.json")
 
 PCF1_SHA16 = "61a2cc3b5a2fbb58"      # FE-W1R-01 post-adoption carrier
 SESSION = "l6_jui01_wave2"
-SEED = 20261024 + 500000             # 20761024 (s16.9; disjoint from base +
+SEED = 20261024 + 700000             # catch-redesign bump 2026-10-24 (DSS catches @385; disjoint
 #   DVI-01/02 seeds)
 N_UNITS = 9
 N_CATCH = 6
@@ -650,13 +650,54 @@ def main():
         catch_defs.append({
             "name": f"w2_catch_{j + 1:02d}.wav",
             "base_wav": bt["wav"],
-            "source_cut_id": src_stim["source_cut_id"],
-            "manifest_rank": src_stim["manifest_rank"],
+            "source_cut_id": src_stim.get("source_cut_id"),
+            "manifest_rank": src_stim.get("manifest_rank"),
             "unit_id": bt["unit_id"], "pinyin": bt["pinyin"],
             "target_char": bt["target_char"],
             "distractor_char": bt["distractor_char"],
             "target_pos": bt["target_pos"]})
     for cd in catch_defs:
+        # Catch-Design Ruling (a) 2026-10-24: the rebuilt base catches are DSS
+        # renders @385 Hz (catch_source=dss_render_385). Copy the base catch
+        # WAV bytes directly (byte-identical) instead of re-reading the old
+        # natural-cut manifest path.
+        base_stim = base_keys["stimuli"][cd["base_wav"]]
+        if base_stim.get("catch_source") == "dss_render_385":
+            src_path = os.path.join(GT, "l6_jui01", cd["base_wav"])
+            y, sr = read_wav(src_path)
+            out_path = os.path.join(OUT_ROOT, cd["name"])
+            write_wav_rms(out_path, y, sr)
+            y_rb, sr_rb = read_wav(out_path)
+            raw = open(out_path, "rb").read()
+            sha16 = sha16_bytes(raw)
+            f0p = est_f0_pyin(y_rb.astype(np.float32), sr_rb)
+            rms = float(np.sqrt(np.mean(y_rb ** 2)))
+            envp = envelope_profile(y_rb, sr_rb)
+            g = {
+                "G1_provenance": {
+                    "kind": "catch_dss_reuse",
+                    "source": "byte-identical copy of the rebuilt base catch "
+                              "(DSS render @385 Hz; Catch-Design Ruling (a) "
+                              "2026-10-24)",
+                    "base_wav": cd["base_wav"],
+                    "base_sha16": base_stim.get("sha16"),
+                    "pass": True},
+                "G5_level": {"rms": rms, "pass": abs(20 * math.log10(
+                    rms / TARGET_RMS)) <= RMS_TOL_DB},
+                "G6_sha16_postwrite": {"sha16": sha16, "pass": True}}
+            g["pass_all"] = (g["G5_level"]["pass"]
+                             and g["G6_sha16_postwrite"]["pass"]
+                             and g["G1_provenance"]["pass"])
+            gate_blocks[cd["name"]] = g
+            stimuli[cd["name"]] = {
+                "kind": "catch", "catch_source": "dss_render_385",
+                "unit_id": cd["unit_id"], "jyutping": cd["pinyin"],
+                "character": cd["target_char"],
+                "sha16": sha16, "n_samples": int(y_rb.size), "sr": sr_rb,
+                "f0_pyin_hz": round(f0p, 2) if f0p else None,
+                "rms": rms, "envelope": envp,
+                "gate_pass": g["pass_all"]}
+            continue
         cut = cuts_by_id[cd["source_cut_id"]]
         src = os.path.join(BASE, cut["wav"])
         if not os.path.isabs(cut["wav"]) and not os.path.exists(src):

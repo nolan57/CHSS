@@ -73,7 +73,7 @@ REG_PATH = os.path.join(BASE, "dA9_registry.json")
 MANIFEST_V2 = os.path.join(GT, "real_syl", "real_syl_manifest_v2.json")
 NAT_DIR = os.path.join(GT, "real_syl")
 
-SEED = 20261006 + 500000        # disjoint: DVI-01 +0/+1e5, DVI-02 +200000
+SEED = 20261006 + 600000        # catch-redesign bump 2026-10-24 (DSS catches @385)
 # Clarification 2 (DR s15): SEED RETAINED for the natF0 rerun — the seed-
 # 20761006 order was never presented to any listener (first session ran on
 # the pre-bump package), so it is already a fresh order for the rerun.
@@ -133,6 +133,7 @@ CATCH_CUTS = [   # (cut_id, unit_pinyin) — 3 target-left / 3 target-right
     ("real_ba_2", "ba"), ("real_di_2", "di"), ("real_bu_2", "bu"),
     ("real_de_2", "de"), ("real_bo_2", "bo"), ("real_ba_3", "ba"),
 ]
+G6_CATCH = {}
 CATCH_TARGET_POS = ["p1", "p2", "p1", "p2", "p1", "p2"]   # both orders exercised
 
 LEAK_TOKENS = ("f1", "f2", "f3", "d5", "d6", "d7", "formant", "共振峰", "维度",
@@ -649,11 +650,62 @@ def main():
     for py, cut_id in NAT_CUTS.items():
         nat_rows.append((f"nat_{len(nat_rows) + 1:02d}.wav", cut_id,
                          unit_by_pinyin[py], "natural_reference", 1))
+    # Catch-Design Ruling (a) 2026-10-24: catches are DSS RENDERS @385 Hz,
+    # same source/register as the main DSS stimuli (target-identity class
+    # preserved; the low-F0 natural-cut attribution decline is thereby
+    # removed from the validity gate). Units/positions per CATCH_CUTS order.
     for j, (cut_id, py) in enumerate(CATCH_CUTS):
-        nat_rows.append((f"catch_{j + 1:02d}.wav", cut_id,
-                         unit_by_pinyin[py], "catch",
-                         2 if not cut_id.endswith("_3") else 3))
+        nat_rows.append((f"catch_{j + 1:02d}.wav", py,
+                         unit_by_pinyin[py], "catch_dss", j + 1))
     for name, cut_id, unit, kind, rank in nat_rows:
+        if kind == "catch_dss":
+            # Catch-Design Ruling (a): render the catch unit at 385 Hz via the
+            # standard path (same source as the main stimuli); RMS-match; the
+            # trial rows below record provenance as DSS-catch.
+            py = cut_id
+            _uid, _py, _ch, vowel, onset, _m = next(
+                u for u in UNITS if u[1] == py)
+            traj = build_cv_trajectory(
+                specs[onset], np.asarray(a44[vowel], dtype=np.float64),
+                f0=385.0, clo_ms=CLO_MS, rel_ms=REL_MS, vot_ms=VOT_MS,
+                vow_ms=VOW_MS)
+            yc, _buf, _rs = render_traj(traj, f0_regime="385")
+            path = os.path.join(OUT_ROOT, name)
+            peak = write_wav_rms(path, yc.astype(np.float32), 44100)
+            raw = open(path, "rb").read()
+            y_rb, sr_rb = read_wav(path)
+            f0p = est_f0_pyin(y_rb.astype(np.float32), sr_rb)
+            rms = float(np.sqrt(np.mean(y_rb ** 2)))
+            envp = envelope_profile(y_rb, sr_rb)
+            G6_CATCH[str(cut_id) + "#" + name] = {
+                "kind": "catch_dss", "render_f0_hz": 385.0,
+                "f0_pyin_hz": round(f0p, 2) if f0p else None,
+                "rms": rms, "n_samples": int(y_rb.size),
+                "sha16_postwrite": sha16_bytes(raw),
+                "envelope": envp}
+            gate_blocks[name] = {
+                "G1_provenance": {
+                    "unit_id": unit[0], "pinyin": py, "character": unit[2],
+                    "source": "DSS render @385 Hz (Catch-Design Ruling (a) "
+                              "2026-10-24; same source/register as the main "
+                              "stimuli; target-identity catch)",
+                    "sha16": sha16_bytes(raw), "pass": True},
+                "G5_level": {"rms": rms, "pass": abs(20 * math.log10(
+                    rms / TARGET_RMS)) <= RMS_TOL_DB},
+                "G6_sha16_postwrite": {"sha16": sha16_bytes(raw),
+                                       "pass": True}}
+            gate_blocks[name]["pass_all"] = (
+                gate_blocks[name]["G5_level"]["pass"]
+                and gate_blocks[name]["G6_sha16_postwrite"]["pass"])
+            stimuli[name] = {
+                "kind": "catch",  # scorer contract: kind stays "catch"
+                "catch_source": "dss_render_385",
+                "unit_id": unit[0], "pinyin": py, "character": unit[2],
+                "sha16": sha16_bytes(raw), "n_samples": int(y_rb.size),
+                "sr": sr_rb, "f0_pyin_hz": round(f0p, 2) if f0p else None,
+                "rms": rms, "envelope": envp,
+                "gate_pass": gate_blocks[name]["pass_all"]}
+            continue
         cut = cuts_by_id[cut_id]
         src = os.path.join(BASE, cut["wav"])
         if not os.path.isabs(cut["wav"]) and not os.path.exists(src):
@@ -723,7 +775,7 @@ def main():
 
     # ---- session assembly (21 trials) --------------------------------------
     catch_names = [name for (name, _cid, _u, kind, _rk) in nat_rows
-                   if kind == "catch"]
+                   if kind in ("catch", "catch_dss")]
     nat_names = [name for (name, _cid, _u, kind, _rk) in nat_rows
                  if kind == "natural_reference"]
 
