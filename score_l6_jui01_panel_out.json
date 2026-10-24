@@ -1,6 +1,6 @@
 {
  "gate": "L6-JUI-01 N>=5 panel scorer",
- "date": "2026-10-24T15:34:04.833819+00:00",
+ "date": "2026-10-24T23:53:42.773396+00:00",
  "listeners_found": [
   "001",
   "002",
@@ -65,34 +65,210 @@
   },
   "002": {
    "base": {
-    "status": "MISSING"
+    "valid": true,
+    "catches": "4/6",
+    "units": {
+     "jui_bo": true,
+     "jui_ba": true,
+     "jui_di": false,
+     "jui_bu": true,
+     "jui_de": false
+    },
+    "mode": {
+     "jui_bo": "recognized",
+     "jui_ba": "recognized",
+     "jui_di": "substitution",
+     "jui_bu": "recognized",
+     "jui_de": "substitution"
+    },
+    "attested": true,
+    "listener_id": "002",
+    "ts": "2026-10-24T23:43:22.981Z"
    },
    "wave2": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "2/6",
+    "units": {
+     "jui_兆_siu": false,
+     "jui_拋_paau": false,
+     "jui_再_zoi": true,
+     "jui_唯_wai": false,
+     "jui_回_wui": false,
+     "jui_做_zou": true,
+     "jui_優_jau": false,
+     "jui_侶_leoi": true,
+     "jui_唏_hei": true
+    },
+    "mode": {
+     "jui_兆_siu": "substitution",
+     "jui_拋_paau": "substitution",
+     "jui_再_zoi": "recognized",
+     "jui_唯_wai": "substitution",
+     "jui_回_wui": "substitution",
+     "jui_做_zou": "recognized",
+     "jui_優_jau": "substitution",
+     "jui_侶_leoi": "recognized",
+     "jui_唏_hei": "recognized"
+    },
+    "attested": true,
+    "listener_id": "002",
+    "ts": "2026-10-24T23:41:21.500Z"
    }
   },
   "003": {
    "base": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "2/6",
+    "units": {
+     "jui_di": false,
+     "jui_ba": false,
+     "jui_bo": false,
+     "jui_bu": false,
+     "jui_de": false
+    },
+    "mode": {
+     "jui_di": "substitution",
+     "jui_ba": "substitution",
+     "jui_bo": "substitution",
+     "jui_bu": "substitution",
+     "jui_de": "substitution"
+    },
+    "attested": true,
+    "listener_id": "003",
+    "ts": "2026-10-24T23:46:09.164Z"
    },
    "wave2": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "2/6",
+    "units": {
+     "jui_回_wui": false,
+     "jui_拋_paau": false,
+     "jui_做_zou": false,
+     "jui_唏_hei": true,
+     "jui_兆_siu": true,
+     "jui_侶_leoi": false,
+     "jui_再_zoi": false,
+     "jui_唯_wai": false,
+     "jui_優_jau": false
+    },
+    "mode": {
+     "jui_回_wui": "substitution",
+     "jui_拋_paau": "substitution",
+     "jui_做_zou": "substitution",
+     "jui_唏_hei": "recognized",
+     "jui_兆_siu": "recognized",
+     "jui_侶_leoi": "substitution",
+     "jui_再_zoi": "substitution",
+     "jui_唯_wai": "substitution",
+     "jui_優_jau": "substitution"
+    },
+    "attested": true,
+    "listener_id": "003",
+    "ts": "2026-10-24T23:45:03.693Z"
    }
   },
   "004": {
    "base": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "3/6",
+    "units": {
+     "jui_bo": false,
+     "jui_de": false,
+     "jui_bu": false,
+     "jui_ba": false,
+     "jui_di": false
+    },
+    "mode": {
+     "jui_bo": "substitution",
+     "jui_de": "substitution",
+     "jui_bu": "substitution",
+     "jui_ba": "substitution",
+     "jui_di": "substitution"
+    },
+    "attested": true,
+    "listener_id": "004",
+    "ts": "2026-10-24T23:49:24.677Z"
    },
    "wave2": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "3/6",
+    "units": {
+     "jui_做_zou": false,
+     "jui_唏_hei": false,
+     "jui_回_wui": true,
+     "jui_拋_paau": false,
+     "jui_侶_leoi": false,
+     "jui_兆_siu": false,
+     "jui_優_jau": false,
+     "jui_再_zoi": false,
+     "jui_唯_wai": false
+    },
+    "mode": {
+     "jui_做_zou": "substitution",
+     "jui_唏_hei": "substitution",
+     "jui_回_wui": "recognized",
+     "jui_拋_paau": "substitution",
+     "jui_侶_leoi": "substitution",
+     "jui_兆_siu": "substitution",
+     "jui_優_jau": "substitution",
+     "jui_再_zoi": "substitution",
+     "jui_唯_wai": "substitution"
+    },
+    "attested": true,
+    "listener_id": "004",
+    "ts": "2026-10-24T23:48:01.820Z"
    }
   },
   "005": {
    "base": {
-    "status": "MISSING"
+    "valid": false,
+    "catches": "3/6",
+    "units": {
+     "jui_ba": false,
+     "jui_de": false,
+     "jui_di": false,
+     "jui_bu": true,
+     "jui_bo": false
+    },
+    "mode": {
+     "jui_ba": "substitution",
+     "jui_de": "substitution",
+     "jui_di": "substitution",
+     "jui_bu": "recognized",
+     "jui_bo": "substitution"
+    },
+    "attested": true,
+    "listener_id": "005",
+    "ts": "2026-10-24T23:52:43.684Z"
    },
    "wave2": {
-    "status": "MISSING"
+    "valid": true,
+    "catches": "4/6",
+    "units": {
+     "jui_再_zoi": false,
+     "jui_兆_siu": false,
+     "jui_拋_paau": false,
+     "jui_唏_hei": false,
+     "jui_唯_wai": false,
+     "jui_侶_leoi": false,
+     "jui_優_jau": false,
+     "jui_做_zou": false,
+     "jui_回_wui": true
+    },
+    "mode": {
+     "jui_再_zoi": "substitution",
+     "jui_兆_siu": "substitution",
+     "jui_拋_paau": "substitution",
+     "jui_唏_hei": "substitution",
+     "jui_唯_wai": "substitution",
+     "jui_侶_leoi": "substitution",
+     "jui_優_jau": "substitution",
+     "jui_做_zou": "substitution",
+     "jui_回_wui": "recognized"
+    },
+    "attested": true,
+    "listener_id": "005",
+    "ts": "2026-10-24T23:51:19.428Z"
    }
   }
  },
