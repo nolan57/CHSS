@@ -1,8 +1,296 @@
 {
- "gate": "L6-JUI-01 WAVE 2 scorer",
+ "gate": "L6-JUI-01 WAVE 2 scorer (DR s16 amendment + section 10 machinery)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
- "date": "2026-10-24T06:16:45.672515+00:00",
+ "governing_amendment": "s16 (wave-2 unit set; directional pilot until N>=5; no natural line — s16.5/s16.7)",
+ "date": "2026-10-24T06:24:37.508355+00:00",
  "session": "l6_jui01_wave2",
- "verdict": "NO_RESULTS_YET",
- "verdict_note": "no answers file at rq_gt_pair\\l6_jui01_wave2\\g1c_l6_jui01_wave2_answers.json — listening round not yet performed"
+ "effective_n": 9,
+ "listener": "001",
+ "attested": true,
+ "catches": {
+  "n": 6,
+  "correct": 4,
+  "required": 5,
+  "rows": [
+   {
+    "trial_id": "l6_jui01_w2_t02",
+    "unit_id": "jui_di",
+    "class": "other",
+    "correct": false
+   },
+   {
+    "trial_id": "l6_jui01_w2_t05",
+    "unit_id": "jui_bo",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_w2_t06",
+    "unit_id": "jui_de",
+    "class": "other",
+    "correct": false
+   },
+   {
+    "trial_id": "l6_jui01_w2_t18",
+    "unit_id": "jui_bu",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_w2_t21",
+    "unit_id": "jui_ba",
+    "class": "target",
+    "correct": true
+   },
+   {
+    "trial_id": "l6_jui01_w2_t23",
+    "unit_id": "jui_ba",
+    "class": "target",
+    "correct": true
+   }
+  ],
+  "registered_choice": "base session catch cuts + option pairs REUSED (DR s16.6)"
+ },
+ "dss_unit_level": {
+  "per_unit": {
+   "jui_侶_leoi": {
+    "character": "侶",
+    "jyutping": "leoi5",
+    "distractor_character": "拋",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "substitution",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 1,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.5,
+    "presentation_consistency": "inconsistent_second_target_first_non_target",
+    "substitution_rate": 0.5,
+    "failure_rate": 0.0
+   },
+   "jui_做_zou": {
+    "character": "做",
+    "jyutping": "zou6",
+    "distractor_character": "唏",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "other",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_優_jau": {
+    "character": "優",
+    "jyutping": "jau1",
+    "distractor_character": "唏",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "other",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_兆_siu": {
+    "character": "兆",
+    "jyutping": "siu6",
+    "distractor_character": "做",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_再_zoi": {
+    "character": "再",
+    "jyutping": "zoi3",
+    "distractor_character": "回",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "other",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_唏_hei": {
+    "character": "唏",
+    "jyutping": "hei1",
+    "distractor_character": "拋",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "substitution",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "substitution",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 1.0,
+    "failure_rate": 0.0
+   },
+   "jui_唯_wai": {
+    "character": "唯",
+    "jyutping": "wai2",
+    "distractor_character": "做",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 1,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.5,
+    "presentation_consistency": "inconsistent_second_target_first_non_target",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.5
+   },
+   "jui_回_wui": {
+    "character": "回",
+    "jyutping": "wui4",
+    "distractor_character": "唏",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "other",
+      "correct": false
+     },
+     {
+      "presentation_index": 2,
+      "class": "other",
+      "correct": false
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 0,
+    "recognized_strict": false,
+    "per_presentation_correct_rate": 0.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_拋_paau": {
+    "character": "拋",
+    "jyutping": "paau1",
+    "distractor_character": "做",
+    "presentations": [
+     {
+      "presentation_index": 1,
+      "class": "target",
+      "correct": true
+     },
+     {
+      "presentation_index": 2,
+      "class": "target",
+      "correct": true
+     }
+    ],
+    "n_presentations": 2,
+    "n_correct": 2,
+    "recognized_strict": true,
+    "per_presentation_correct_rate": 1.0,
+    "presentation_consistency": "consistent",
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   }
+  },
+  "rule": "strict — both presentations answered target (DR s16.4: byte-identical presentations, effective N=9, no pseudoreplication)",
+  "n_units": 9,
+  "units_recognized": 2,
+  "rate": 0.2222,
+  "wilson": {
+   "p": 0.2222,
+   "lo": 0.0632,
+   "hi": 0.5474
+  },
+  "presentation_1_diagnostic": {
+   "n": 9,
+   "correct": 2,
+   "note": "diagnostic only — never substitutes the strict rule"
+  },
+  "presentation_2_diagnostic": {
+   "n": 9,
+   "correct": 4,
+   "note": "diagnostic only — never substitutes the strict rule"
+  }
+ },
+ "verdict": "NO_VERDICT_SESSIONS_INVALID",
+ "verdict_note": "catches 4/6 < 5/6",
+ "pilot_directional": null
 }
