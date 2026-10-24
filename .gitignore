@@ -188,3 +188,8 @@ data_pipeline/data02_out_ext/real/
 
 # Path-7 rendered char wavs (local listening dumps; regenerate via render_characters.py)
 render_characters_out/
+
+# Source-Filter Rendering Quality Audit A1 stimulus wavs (local listening dumps;
+# re-extractable from the registered sources via analyze_a1_acoustic_baseline.py;
+# evidence a0/a1 JSONs ARE committed)
+sf_audit_a1/

@@ -1,0 +1,159 @@
+{
+  "audit": "A0 implementation audit — DSS Source-Filter Rendering Quality Audit Study (DR docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md)",
+  "date": "2026-10-24",
+  "repo_head": "2524769",
+  "renderer_frozen": true,
+  "read_only": true,
+  "scope": "Production render path traceability: render_audition_runtime.py -> kl_renderer.py -> tract/waveguide.py (+ tract/source_interface.py, differentiable/diff_glottal.py, phoneme_executable.py). Every key configuration traced to file:line. No code executed for the audit; static reading only.",
+  "chain": "PhonemePrimitive -> ExecutablePhoneme.execute (finals) / build_cv_trajectory (CV) -> PhonemeTrajectory (frames @5-10 ms) -> KLRenderer.render -> TractWaveguide.forward_varying (lattice) -> linear resample to engine rate -> AudioBuffer",
+  "configuration": {
+    "sample_rate": {
+      "lattice_hz": 86491.42857142858,
+      "lattice_definition": "SR_LATTICE = N_SEG * C / TRACT_LEN (one sample of delay per segment)",
+      "trace": ["tract/waveguide.py:60 (SR_LATTICE)", "tract/waveguide.py:114 (self.sample_rate)"],
+      "engine_rate_hz": 44100,
+      "engine_trace": ["render_audition_runtime.py:49 (TARGET_SR=44100)", "kl_renderer.py:220 (AudioBuffer at ctx.sample_rate)"],
+      "internal_engine_16k_note": "TractConstants.engine_rate=16000 exists (tract/waveguide.py:74) and source_interface.py:27 ENGINE_RATE=16000 — the LF source synthesizes at 16 kHz then linear-resamples to the lattice (kl_renderer.py:155-158); a legacy of the A5 interface",
+      "resampling": "linear interpolation (F.interpolate mode=linear) BOTH directions: 16k->lattice (kl_renderer.py:156-158) and lattice->44.1k (kl_renderer.py:211-214); also source_interface.py:119-121",
+      "flag": "resampling is NOT band-limited — aliasing/imaging possible at both interfaces; candidate defect-class item for later arms (recorded, not judged)"
+    },
+    "segment_count": {
+      "n_seg": 44,
+      "tract_len_m": 0.175,
+      "dx_m": 0.0039772727272727275,
+      "trace": ["tract/waveguide.py:55 (N_SEG=44)", "tract/waveguide.py:56 (TRACT_LEN=0.175)", "tract/waveguide.py:72 (dx)"]
+    },
+    "reflection_coefficients": {
+      "formula": "r_j = (A_{j-1} - A_j) / (A_{j-1} + A_j + eps); t_f = 1 + r_j; t_b = 1 - r_j",
+      "static_path_trace": ["tract/waveguide.py:154-156"],
+      "time_varying_path_trace": ["tract/waveguide.py:279-283 (refresh())", "tract/waveguide.py:287-289 (refresh every update_every)"],
+      "update_every_lattice_samples": 64,
+      "update_trace": ["kl_renderer.py:204-210 (forward_varying(update_every=64))"],
+      "approx_update_period_ms": 0.7398,
+      "geometry_to_lattice_expansion": "5/10 ms frame geometries linearly interpolated onto the lattice timeline (kl_renderer.py:181-189); single-frame case repeats (kl_renderer.py:183)",
+      "geometry_clamp_m2": 3.0e-05,
+      "clamp_trace": ["kl_renderer.py:190 (np.clip(areas_lat, 0.3e-4, None))", "render_audition_runtime.py:120 (a_v clip same bound)"],
+      "coefficient_clamp_in_refresh": "areas clamped min=1e-9 inside refresh (tract/waveguide.py:280)"
+    },
+    "losses": {
+      "viscous": "ABSENT",
+      "thermal": "ABSENT",
+      "wall_absorption": {
+        "model": "uniform per-segment traversal multiplier exp(-loss_alpha * dx), applied to BOTH f and b waves each step",
+        "trace": ["tract/waveguide.py:115 (_loss = exp(-alpha*dx))", "tract/waveguide.py:235-236 (forward)", "tract/waveguide.py:304-305 (forward_varying)"],
+        "module_default_loss_alpha": 0.5,
+        "production_loss_alpha": 0.15,
+        "production_trace": ["kl_renderer.py:54 (DEFAULT_PARAMS loss_alpha=0.15)", "kl_renderer.py:87-92 (prepare passes it to TractWaveguide)"],
+        "flag": "config divergence: module default 0.5 (waveguide.py:58) vs production 0.15 — both traceable, but the Q documented in waveguide.py:41 (Q~5-20) is calibrated for 0.5, not the production 0.15"
+      },
+      "optional_spatial_damping": "forward() accepts a (B,N) damping profile (tract/waveguide.py:171-173) but forward_varying() — the ONLY path KLRenderer uses (kl_renderer.py:204-210) — has NO damping parameter; production cannot render spatially-varying losses"
+    },
+    "boundary_conditions": {
+      "glottal_coupling": {
+        "model": "flow source behind shunt impedance Z_g = rho*c/a_glottis; p+ = Rg*p- + K*U_s; Rg=(Z_g-Z_c0)/(Z_g+Z_c0), K=rho*c/(A_0+a_glottis)",
+        "trace": ["tract/waveguide.py:123-129 (_glottal_params)", "tract/waveguide.py:233 (forward input)", "tract/waveguide.py:302 (forward_varying input)"],
+        "a_glottis_module_default_m2": 5.0e-06,
+        "a_glottis_production_m2": 8.0e-06,
+        "production_trace": ["kl_renderer.py:56 (DEFAULT_PARAMS a_glottis=8e-6)"],
+        "flag": "module default 5e-6 (waveguide.py:57) vs production 8e-6; Rg ~ +1 (near velocity-node) constant — glottal coupling does NOT vary with phonation/F0/open quotient"
+      },
+      "lip_termination": {
+        "r_lip": -0.95,
+        "trace": ["tract/waveguide.py:59 (R_LIP)", "kl_renderer.py:55 (production r_lip=-0.95)", "tract/waveguide.py:234,305 (b_last = r_lip * f[-1])"]
+      },
+      "radiation_model": {
+        "model": "scalar pressure output p_out = (1 + r_lip) * f_plus_at_lips = 0.05 * incident pressure; NO radiation filter / differentiator characteristic",
+        "trace": ["tract/waveguide.py:238 (forward)", "tract/waveguide.py:306 (forward_varying)"],
+        "flag": "radiation is a bare scalar; real lip radiation is roughly a differentiator above ~1 kHz — absent differentiated radiation is a candidate spectral-tilt defect source (recorded, not judged)"
+      },
+      "nasal_coupling": {
+        "production_path": "UNAVAILABLE: forward_varying() has no nasal_areas/velum_idx parameters (tract/waveguide.py:245-307); the 3-way velar junction exists only in forward() (tract/waveguide.py:200-231, velum_idx default 22 line 131)",
+        "flag": "KLRenderer path cannot render nasal coupling at all; nasal branch is dead code on the production path"
+      }
+    },
+    "event_burst_path": {
+      "event_gain": 0.0003,
+      "trace": ["render_audition_runtime.py:50 (EVENT_GAIN=3e-4)"],
+      "construction": "constant-amplitude burst block at lattice rate: 12 ms at EVENT_GAIN from release start; aspirated adds 30 ms at 0.35*EVENT_GAIN; fricative adds pre-closure 0.8*EVENT_GAIN; glide class gets NO event",
+      "trace": ["render_audition_runtime.py:164-181", "render_audition_runtime.py:175 (cls != glide gate)"],
+      "injection": "meta['event_source'] + meta['event_node'] -> KLRenderer (kl_renderer.py:192-201,208-209) -> junction injection delta = rho*c*U/(A_k + A_{k+1}) into BOTH outgoing waves at the junction",
+      "injection_trace": ["tract/waveguide.py:295-300 (forward_varying)", "tract/waveguide.py:189-198 (forward)"],
+      "event_node": "(place_band_lo + place_band_hi) // 2, clamped to [1, 42]",
+      "node_trace": ["render_audition_runtime.py:211"],
+      "fe_ae_01_shaping": "stop onsets: source_gain_t attenuates voiced source AND burst (ev = ev * sg) with floor 0.005 and 48 ms log-linear ramp",
+      "fe_ae_01_trace": ["render_audition_runtime.py:61-62 (ONSET_SOURCE_GAIN, SOURCE_RAMP_MS)", "render_audition_runtime.py:192-209", "kl_renderer.py:160-177"]
+    },
+    "aspiration_noise_path": {
+      "f0_regime_map": {
+        "noise_beta_120": -4.4,
+        "noise_beta_350": -2.3,
+        "trace": ["kl_renderer.py:57-58 (DEFAULT_PARAMS)", "kl_renderer.py:94-110 (_noise_bias: linear interpolation between anchors at 120/350 Hz, clamped to [120,500] Hz; flat diagnostic override via params['noise_bias'])"],
+        "provenance": "DR docs/design/DSS_Renderer_Production_Aspiration_DR_2026-10-04 §5 rev 2 (cited kl_renderer.py:46-52)"
+      },
+      "entry": "_noise_bias(f0) -> lf_flow(noise_bias=...) (kl_renderer.py:149-154) -> DifferentiableGlottalModel.noise_bias",
+      "entry_trace": ["kl_renderer.py:153", "tract/source_interface.py:58-60"],
+      "mix": "softmax over [harmonic_logit=4-2*attack-2*airflow+harmonic_bias, noise_logit=2*attack+2*airflow+noise_bias] — noise_bias shifts the harmonic/noise mix logits",
+      "mix_trace": ["differentiable/diff_glottal.py:110-122"],
+      "noise_generator": "seeded (torch.Generator manual_seed(123)) white noise -> EMA one-pole lowpass, cutoff 4000 Hz",
+      "generator_trace": ["differentiable/diff_glottal.py:83-96", "differentiable/diff_glottal.py:27 (noise_lowpass_cutoff=4000)", "tract/source_interface.py:57 (seed)"],
+      "glide_f0t_path_flag": "when F0 varies across frames (glides), the renderer switches to lf_flow_f0t — a Rosenberg-like phase-integrated pulse (peak 0.4, oq 0.4), NOT the LF model; aspiration defaults 0.0 and the F0-regime noise map does NOT apply",
+      "glide_trace": ["kl_renderer.py:129-147", "tract/source_interface.py:68-116 (pulse at 99-106, aspiration at 109-115)"]
+    },
+    "lf_source": {
+      "controls_production": {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3},
+      "controls_trace": ["kl_renderer.py:79-84 (lf_controls defaults)", "render_audition_runtime.py:63 (LF dict, passed at kl_renderer.py:84)"],
+      "parameter_maps": {
+        "tension->Ra": "[0.1, 0.5] (differentiable/diff_glottal.py:43-44)",
+        "omega->Re": "[0.05, 0.95] (differentiable/diff_glottal.py:46-49)",
+        "larynx_r->Rk": "[0.1, 0.4] (differentiable/diff_glottal.py:51-52)",
+        "airflow->A0": "[0.5, 1.0] (differentiable/diff_glottal.py:54-55)"
+      },
+      "pulse": "sample-level LF-variant pulse: OPEN = A0*sin(pi/2 * t_n)^(1+alpha) (alpha=Re/(1-Re)), CLOSE = A0*exp(-Rk*t_n)*(1-t_n); continuous phase cumsum",
+      "pulse_trace": ["differentiable/diff_glottal.py:58-80", "differentiable/diff_glottal.py:5-15 (DEV-1/2/3 documented deviations)"],
+      "entry_into_tract": "u_g at engine rate -> GLOTTAL_FLOW_GAIN=5e-4 m^3/s scale (tract/source_interface.py:30) at kl_renderer.py:158 -> TractWaveguide glottal K*U_s injection (tract/waveguide.py:233/302)",
+      "fixedness_flag": "LF controls are CONSTANT across F0, vowel, register and phonation — the only F0-dependent source quantity is the aspiration noise bias; this is the study's primary Phase-B target (group B)",
+      "physical_gain": "GLOTTAL_FLOW_GAIN 5e-4 m^3/s peak flow (tract/source_interface.py:29-30)"
+    },
+    "frame_stepping": {
+      "finals_frame_ms": 10.0,
+      "finals_trace": ["phoneme_executable.py:134 (ExecutablePhoneme frame_ms=10.0)", "render_audition_runtime.py:247 (450 ms finals via execute->plan)"],
+      "cv_frame_ms": 5.0,
+      "cv_trace": ["render_audition_runtime.py:129 (frame_ms=5.0 in build_cv_trajectory)"],
+      "finals_energy_ramp": "onset/offset 15% energy ramps are PhonemeState metadata; KLRenderer does not consume frame energy (verified: FE-AE-01 DR 'proven acoustically inert') — final renders are constant-geometry constant-source holds",
+      "finals_ramp_trace": ["phoneme_executable.py:177-195"]
+    },
+    "f0_handling": {
+      "constant_case": "median of trajectory f0 series, single F0 for the utterance (kl_renderer.py:124)",
+      "varying_case": "phase-continuous f0(t) via lf_flow_f0t (kl_renderer.py:129-147)",
+      "note": "vibrato/micro-prosody fields exist on ExecutionContext (phoneme_executable.py:172-173) but the KL render path does not consume them for the finals path"
+    },
+    "output_normalization": {
+      "klrenderer_peak": 0.8,
+      "klrenderer_trace": ["kl_renderer.py:216-218"],
+      "write_wav_peak": 0.85,
+      "write_wav_trace": ["render_audition_runtime.py:70-72"],
+      "gate_rms": "wave-1 gate path RMS-matches to 0.10 post-write (FE-W1R-01 DR §8 G-RMS) — applied per stimulus in A1 measurement, not in the renderer"
+    },
+    "release_fade": "35 ms linear fade appended post-render in the audition path (render_audition_runtime.py:89-93)"
+  },
+  "findings": {
+    "untraceable": [],
+    "traceability_verdict": "PASS — every key configuration (sample rate, segment count, reflection coefficients, losses, boundary conditions, event path, aspiration path, LF entry, radiation) traced to file:line. Exit condition for A0 met.",
+    "anomalies_flags": [
+      "LOSS FAMILY INCOMPLETE: no viscous or thermal losses; only uniform wall absorption (one scalar per segment traversal). Proposal Phase-B arm C (controllable bandwidth/tilt/loss) directly targets this.",
+      "CONFIG DIVERGENCE: production loss_alpha=0.15 vs module-documented Q-calibration alpha=0.5 (waveguide.py:41); production a_glottis=8e-6 vs module default 5e-6. Both frozen production values, traceable; recorded because they change formant bandwidths vs the validated solver configuration.",
+      "NASAL COUPLING DEAD ON PRODUCTION PATH: forward_varying lacks nasal/velum support; only forward() has the 3-way junction.",
+      "RADIATION MODEL MINIMAL: scalar (1+r_lip) output, no radiation filter; candidate contributor to spectral-tilt / HF deficit.",
+      "RESAMPLING NOT BAND-LIMITED: linear F.interpolate at 16k->86.49k and 86.49k->44.1k.",
+      "GLIDE PATH BYPASSES LF: variable-F0 renders use a Rosenberg-like pulse (peak 0.4, oq 0.4), not the LF model; LF parameters and the aspiration map do not apply there.",
+      "LF CONTROLS FROZEN AT DEFAULTS: tension/airflow/omega/larynx_r/attack constant for all registers and vowels — the fixed-source defect named in the proposal (Priority 1).",
+      "GLOTTAL COUPLING CONSTANT: Rg~+1 via fixed a_glottis; no phonation-dependent coupling."
+    ]
+  },
+  "exit_condition": "A0 exit condition (DR §4) MET: all key configurations traceable; untraceable items: none.",
+  "metric_instruments_reused_in_a1": {
+    "rms_match_0.10": "FE-W1R-01 G-RMS convention",
+    "f0_385_register": "registration register (JUI-01 s11.1)",
+    "lpc_formant_caveat": "harmonic-locking at high F0 pre-declared (FE-W1R-01 Amendment A1); A1 uses Praat Burg formants uniformly across groups with the caveat recorded"
+  }
+}
