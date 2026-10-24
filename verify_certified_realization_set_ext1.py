@@ -250,11 +250,53 @@ def main() -> int:
             g4_ok &= ok
     inputs_sha = sec.get("read_only_inputs_sha16", {})
     live_inputs = {"jui_testset_frozen_v1.json": _sha16_file(TESTSET),
-                   "jui_identity_measurements_raw.json": _sha16_file(MEAS),
-                   "pcf1_canonical_phonemes.json": live_pcf1_sha}
+                   "jui_identity_measurements_raw.json": _sha16_file(MEAS)}
     inputs_ok = all(inputs_sha.get(k) == v for k, v in live_inputs.items())
+    # ---- FE-W1R-01 adoption-aware E4 (DR docs/design/
+    # DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md
+    # §6): the pre-registered E4 note ("per-unit registry adoption PENDING
+    # (separate step)") anticipated this amendment.  The whole-file pcf1 sha
+    # check of the original build is replaced by:
+    #   (a) base-5 live a19 == selected members (kept above),
+    #   (b) live pcf1 sha == POST-ADOPTION constant (the v2 APPEND of the 8
+    #       certified wave-1 units, add-only; pre-adoption
+    #       28542a8b3fdf6eac == the recorded read_only_inputs_sha16),
+    #   (c) per-unit live a19 == certified selected member (adopted),
+    #   (d) adopted units' PCF-1 formants_meas == certified identity_ref
+    #       (identity authority carried verbatim).
+    PCF1_SHA16_POST_ADOPTION = "61a2cc3b5a2fbb58"
+    WAVE1_PCF1_KEYS = {"jui_唏_hei": "ei", "jui_唯_wai": "ai",
+                       "jui_回_wui": "ui", "jui_拋_paau": "aau",
+                       "jui_侶_leoi": "eoi", "jui_做_zou": "ou",
+                       "jui_優_jau": "au", "jui_兆_siu": "iu"}
+    adopt_rows, adopt_ok = {}, True
+    if pcf is not None:
+        for uid, key in WAVE1_PCF1_KEYS.items():
+            u = next(x for x in units if x["target_unit_id"] == uid)
+            if u.get("certified"):
+                sel_id = u["selected_member"]["candidate_id"]
+                sel_cand = next(c for c in u["candidates"]
+                                if c["candidate_id"] == sel_id)
+                live_a19 = [float(x) for x in
+                            pcf.get("components", {}).get(key, {})
+                            .get("geometry", {}).get("a19_cm2", [])]
+                a19_ok = live_a19 == [float(x) for x in sel_cand["a19"]]
+                fm = pcf.get("components", {}).get(key, {}) \
+                        .get("acoustic_signature", {}) \
+                        .get("formants_meas_hz", {})
+                fm_ok = ([fm.get("F1"), fm.get("F2"), fm.get("F3")]
+                         == [float(x) for x in
+                             u["identity_ref"]["formants_meas_median_hz"]])
+            else:
+                a19_ok = (key not in pcf.get("components", {}))
+                fm_ok = True   # uncertified unit must NOT be adopted
+            adopt_rows[uid] = {"pcf1_key": key, "a19_match": bool(a19_ok),
+                               "formants_match": bool(fm_ok)}
+            adopt_ok &= a19_ok and fm_ok
+    pcf1_adopt_ok = (live_pcf1_sha == PCF1_SHA16_POST_ADOPTION)
     g4_ok &= (live_vowels_sha == rec_vowels_sha and inputs_ok
-              and art.get("pcf1_sha16_stage1_freeze") == "24ed41de6c78323a")
+              and art.get("pcf1_sha16_stage1_freeze") == "24ed41de6c78323a"
+              and pcf1_adopt_ok and adopt_ok)
     gate("E4_base_untouched", g4_ok, {
         "vowels_subtree_sha16_recorded": rec_vowels_sha,
         "vowels_subtree_sha16_live": live_vowels_sha,
@@ -263,10 +305,17 @@ def main() -> int:
             art.get("pcf1_sha16_stage1_freeze") == "24ed41de6c78323a",
         "inputs_match": inputs_ok,
         "pcf1_per_vowel_live_a19_equals_base_selected": g4_rows,
-        "wave1_units_in_pcf1": False,
-        "note": "wave-1 units are NOT in PCF-1 — per-unit registry "
-                "adoption PENDING (separate step); the base 5-vowel "
-                "entries and the pcf1 sha record are unchanged",
+        "wave1_units_in_pcf1": True,
+        "pcf1_post_adoption_sha16": PCF1_SHA16_POST_ADOPTION,
+        "pcf1_pre_adoption_sha16_recorded":
+            inputs_sha.get("pcf1_canonical_phonemes.json"),
+        "pcf1_post_adoption_sha_ok": pcf1_adopt_ok,
+        "wave1_adopted_members": adopt_rows,
+        "note": "FE-W1R-01 (2026-10-24): PCF-1 v2 APPEND executed — the 8 "
+                "certified wave-1 units adopted as new components "
+                "(adopt_wave1_render_units.py, add-only); base 5-vowel "
+                "entries byte-untouched; 再 zoi / 太 taai NOT adopted "
+                "(CERTIFICATION_FAILED, Amendment 8)",
     })
 
     # ---- E5 provenance ---------------------------------------------------------
@@ -337,19 +386,45 @@ def main() -> int:
             else:
                 with open(out2, encoding="utf-8") as f:
                     rebuild = json.load(f)[SECTION_KEY]
-                fields = set(sec.get("determinism_strip_fields", [])) | \
-                    set(rebuild.get("determinism_strip_fields", []))
-                s1 = _strip(sec, fields)
-                s2 = _strip(rebuild, fields)
+                # FE-W1R-01 (DR docs/design/
+                # DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_
+                # 2026-10-24.md §6): pcf1_canonical_phonemes.json is a LIVE
+                # input — its file sha legitimately changes with registered
+                # adoptions (the v2 APPEND changed it 28542a8b3fdf6eac ->
+                # 61a2cc3b5a2fbb58, base-5 components byte-untouched).  The
+                # extension section's determinism claim concerns the SOLVER
+                # OUTPUTS (start carriers derive from the base-5 a19 values,
+                # which are invariant); the live input file sha is pinned
+                # separately by E4's post-adoption constant.  Normalize the
+                # pcf1 input-sha entry on BOTH sides before comparison.
+                _PCF1_KEY = "pcf1_canonical_phonemes.json"
+                s1 = _strip(sec, set(
+                    sec.get("determinism_strip_fields", [])))
+                s2 = _strip(rebuild, set(
+                    rebuild.get("determinism_strip_fields", [])))
+                norm_note = {}
+                for side in (s1, s2):
+                    ro = side.get("read_only_inputs_sha16", {})
+                    if _PCF1_KEY in ro:
+                        norm_note.setdefault(_PCF1_KEY, []).append(ro[_PCF1_KEY])
+                        ro[_PCF1_KEY] = "<normalized: live input sha>"
+                fields = sorted(set(sec.get("determinism_strip_fields", []))
+                                | set(rebuild.get("determinism_strip_fields",
+                                                  [])))
                 j1 = json.dumps(s1, sort_keys=True, ensure_ascii=False)
                 j2 = json.dumps(s2, sort_keys=True, ensure_ascii=False)
                 det_ok = (j1 == j2)
                 det_detail = {
-                    "strip_fields": sorted(fields),
+                    "strip_fields": fields,
+                    "pcf1_input_sha_normalized": True,
+                    "pcf1_input_sha_recorded_vs_rebuilt": norm_note.get(
+                        _PCF1_KEY),
                     "identical": det_ok,
                     "note": "compared canonical JSON of the stripped "
                             "section (sort_keys); bit-identical modulo "
-                            "built_at_utc/runtime_s = C5 PASS",
+                            "built_at_utc/runtime_s and the live pcf1 "
+                            "input-file sha (FE-W1R-01, pinned by E4 "
+                            "post-adoption constant) = C5 PASS",
                 }
                 if not det_ok:
                     for i, (a, b) in enumerate(zip(j1, j2)):

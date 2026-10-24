@@ -750,6 +750,1214 @@
     "script": "pcf1_canonical_freeze.py",
     "freeze_record": "docs/reports/DSS_Phoneme_Component_Architecture_Freeze_and_Execution_Reset.md"
    }
+  },
+  "ei": {
+   "component_id": "canon::ei::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "ei",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     0.0001559329765193845,
+     6.75459298003916e-05,
+     4.047856723438885e-05,
+     6.179478558796649e-05,
+     0.00023499050059216868,
+     0.00025808194395852865,
+     0.0011747998941859226,
+     0.0001079864236165356,
+     0.0002721003240615246,
+     0.00013813491972402084,
+     6.183746761335644e-05,
+     0.00010995669544983818,
+     0.00017016747969694448,
+     0.00010542227829936388,
+     0.0002165577645841458,
+     0.0011203635132549794,
+     0.001463156721120223,
+     0.0012680508601944258,
+     0.0016963205848583834
+    ],
+    "a44_cm2": [
+     0.0001559329765193845,
+     8.503528856590899e-05,
+     5.63713552673639e-05,
+     5.011907972900211e-05,
+     5.521888894031674e-05,
+     7.497381274693884e-05,
+     0.00011319696805707071,
+     0.0001625480527749318,
+     0.0002076477317562858,
+     0.0002424569410834592,
+     0.0003068908211867098,
+     0.0004541900296083112,
+     0.0006739649384899442,
+     0.00083220435819584,
+     0.0007899910823833011,
+     0.000570666212065942,
+     0.00033544166573818476,
+     0.00022264434828762962,
+     0.00021128019169870964,
+     0.0002227671635325282,
+     0.0002051036722671087,
+     0.00016793038535606813,
+     0.00012926423058956516,
+     9.99902246276471e-05,
+     8.385757768949e-05,
+     8.348095187811715e-05,
+     9.561954578523417e-05,
+     0.0001144965689083178,
+     0.00013402472648927816,
+     0.00014728620538061502,
+     0.0001475350774044527,
+     0.0001379296726321775,
+     0.0001332976838758136,
+     0.00015027996106154395,
+     0.0002154761724096396,
+     0.00036061423881278865,
+     0.0005972077539412146,
+     0.0008694757087709509,
+     0.0011082609666694136,
+     0.0012706234987183164,
+     0.0013500421126341538,
+     0.0013534460193127735,
+     0.001404053938011293,
+     0.0016961147471858558
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_唏_hei_cand_00",
+     "selected_c1_d_id": 0.011395,
+     "unit_id": "jui_唏_hei",
+     "character": "唏",
+     "jyutping": "hei1",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 455.0,
+     "F2": 2493.5,
+     "F3": 3324.8
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "ai": {
+   "component_id": "canon::ai::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "ai",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     5.4775128973651796e-05,
+     4.9932364163667885e-05,
+     5.102440658353454e-05,
+     0.00011345752715027056,
+     0.0003438518378075362,
+     0.00020643262374719551,
+     0.0003220938705234463,
+     6.110292496455063e-05,
+     9.110333612108872e-05,
+     0.00010228807384163935,
+     9.744677987861636e-05,
+     0.00019422355269077532,
+     0.00031641357102865734,
+     0.00015522022146336083,
+     0.0003565372212317308,
+     0.0006867935291115051,
+     0.0012760812689480037,
+     0.001617539145041448,
+     0.0017833053383881166
+    ],
+    "a44_cm2": [
+     5.4775128973651796e-05,
+     5.185192741025164e-05,
+     5.487145950313385e-05,
+     6.532062131108548e-05,
+     8.613158327580559e-05,
+     0.0001226055035634073,
+     0.0001789157800931307,
+     0.00024093997029982217,
+     0.0002813685080421817,
+     0.0002807812440678156,
+     0.0002592567105610848,
+     0.00024861079901131037,
+     0.0002603651995366127,
+     0.0002666105960231751,
+     0.00023688692021404354,
+     0.00017529136656518714,
+     0.00011528456728946686,
+     8.564169481493035e-05,
+     8.230783803460238e-05,
+     8.935707813245057e-05,
+     9.526881696789779e-05,
+     9.874614151329856e-05,
+     0.00010005588227265426,
+     0.00010229920119590974,
+     0.00011141322962687554,
+     0.0001325665722478759,
+     0.00016458924674779982,
+     0.00020356259974768995,
+     0.0002427311314002577,
+     0.0002675259527544078,
+     0.00026272417662771797,
+     0.00023469647687147623,
+     0.00021525549870820936,
+     0.00023449356149883195,
+     0.00029478231493807025,
+     0.00038420834566648505,
+     0.0004944782578356892,
+     0.0006297178260307366,
+     0.000796419173754637,
+     0.0009915174160732136,
+     0.0011986754915923078,
+     0.0014016451981157555,
+     0.0015957162268266463,
+     0.0017832256311363889
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_唯_wai_cand_00",
+     "selected_c1_d_id": 0.00417,
+     "unit_id": "jui_唯_wai",
+     "character": "唯",
+     "jyutping": "wai2",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 580.5,
+     "F2": 1866.0,
+     "F3": 3150.8
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "ui": {
+   "component_id": "canon::ui::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "ui",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     5.6474165521385615e-05,
+     6.1818354784509e-05,
+     5.989554994258211e-05,
+     0.0001900682394269255,
+     0.00018272743719850555,
+     0.00029684212223355896,
+     3.395542742098505e-05,
+     9.290458236338129e-05,
+     9.49712233678656e-05,
+     0.00014431196281738636,
+     0.00045158295677262756,
+     0.0006121444113556313,
+     0.00022647619819322955,
+     0.0001500602855340205,
+     0.00013466612958692968,
+     0.0003543255551970662,
+     0.0008194472108577654,
+     0.000536795319022014,
+     0.00151365415908612
+    ],
+    "a44_cm2": [
+     5.6474165521385615e-05,
+     6.128794497578592e-05,
+     6.966722196884518e-05,
+     9.029995179309585e-05,
+     0.0001237671661939771,
+     0.00015736202251552262,
+     0.00017825556394606405,
+     0.0001886875705274245,
+     0.00020175925559351546,
+     0.00022545447886540988,
+     0.00024189218040551578,
+     0.0002255558818406587,
+     0.00017035874015025961,
+     0.00010796328253043119,
+     7.272533941414056e-05,
+     7.029843219149896e-05,
+     8.194806181036245e-05,
+     9.09401138253486e-05,
+     9.675902768494578e-05,
+     0.0001047684015153416,
+     0.00012184643978698622,
+     0.00015835447952790294,
+     0.0002244851695883346,
+     0.0003152469925504924,
+     0.00041045577094064466,
+     0.0004892896456855295,
+     0.000531094199097749,
+     0.0005153082930804863,
+     0.00043661905258531443,
+     0.0003318721108026391,
+     0.0002443465934175744,
+     0.0001923567853658096,
+     0.00016480441620073892,
+     0.00015042917749875394,
+     0.00015128045530997207,
+     0.00017626648664375053,
+     0.00023267025413087873,
+     0.00032218656312694364,
+     0.000444835282580316,
+     0.0005771679888717822,
+     0.0006631411045173478,
+     0.0006686283306203894,
+     0.0008222655422553483,
+     0.0015131846898354883
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_回_wui_cand_00",
+     "selected_c1_d_id": 0.007767,
+     "unit_id": "jui_回_wui",
+     "character": "回",
+     "jyutping": "wui4",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 593.0,
+     "F2": 1273.0,
+     "F3": 3436.7
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "aau": {
+   "component_id": "canon::aau::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "aau",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     5.157616280280029e-05,
+     4.837033430508962e-05,
+     6.194829957956238e-05,
+     3.701041260331923e-05,
+     0.00016435976147410064,
+     5.0636038031705194e-05,
+     0.0002835856358419873,
+     4.408345960287316e-05,
+     0.0002418159767430813,
+     0.000178579403253944,
+     4.224212087862653e-05,
+     0.0004480613699025192,
+     0.0006772875013399155,
+     0.0006363305993382127,
+     0.0007592605242592844,
+     0.0010973495698737693,
+     0.0014927037906866984,
+     0.0017462574191964236,
+     0.0018044765029032388
+    ],
+    "a44_cm2": [
+     5.157616280280029e-05,
+     5.124508320768129e-05,
+     5.3793438575261236e-05,
+     5.38773076189865e-05,
+     5.1714510139918427e-05,
+     5.663908594045676e-05,
+     7.759175112693452e-05,
+     0.00010669683089249256,
+     0.0001239577492545192,
+     0.00011604930915379194,
+     0.00010314973085048785,
+     0.0001153467400109588,
+     0.00015989769985710322,
+     0.000199702767872919,
+     0.00019520393004288756,
+     0.00015289240779186013,
+     0.00011838738342588122,
+     0.00012930885215910927,
+     0.00016927186668174062,
+     0.00020238483358844085,
+     0.00020526288758563197,
+     0.0001835006840474372,
+     0.00014723457707965584,
+     0.00011714787469671218,
+     0.00012447687584734617,
+     0.00019477908690198015,
+     0.00030999180688430386,
+     0.0004331741178202452,
+     0.0005349048694760104,
+     0.0006067634664779825,
+     0.0006443070543318016,
+     0.0006550279034405753,
+     0.0006604799214026693,
+     0.0006816397613385429,
+     0.0007274183526960341,
+     0.0008005082733503088,
+     0.000901400078105156,
+     0.0010234408250730633,
+     0.0011585358442258182,
+     0.0013003438683889669,
+     0.0014449611342401353,
+     0.0015877611798579398,
+     0.0017143675445813735,
+     0.0018044484831029402
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_拋_paau_cand_00",
+     "selected_c1_d_id": 0.01137,
+     "unit_id": "jui_拋_paau",
+     "character": "拋",
+     "jyutping": "paau1",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 845.5,
+     "F2": 1715.0,
+     "F3": 3623.8
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "eoi": {
+   "component_id": "canon::eoi::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "eoi",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     7.983715691531977e-05,
+     9.367564486815005e-05,
+     8.589374957902695e-05,
+     0.0004955833675691656,
+     0.0005000927060915493,
+     0.00016968619824367427,
+     0.00025888561086699407,
+     6.54378479342639e-05,
+     8.374521488581146e-05,
+     8.268900078633776e-05,
+     7.898745818601862e-05,
+     0.00011110908467989573,
+     0.0001689974818827366,
+     0.00013832629514915466,
+     0.0001959510217729547,
+     0.00069725591069647,
+     0.0016487844004150303,
+     0.0010808068189155553,
+     0.001666515383125748
+    ],
+    "a44_cm2": [
+     7.983715691531977e-05,
+     9.245184083916468e-05,
+     0.00011752558747442377,
+     0.00018189063481223976,
+     0.0002875094199080483,
+     0.0003955807775810297,
+     0.00046540398665240727,
+     0.00048179812484629636,
+     0.00044797682220089406,
+     0.00037239930619183126,
+     0.0002868914238587366,
+     0.00023012632484755753,
+     0.00021713644694592942,
+     0.00021702355257005628,
+     0.0001954377882665097,
+     0.00014990377395772414,
+     0.00010502993629463301,
+     8.21150399422457e-05,
+     7.808944157671366e-05,
+     8.107303718041902e-05,
+     8.267922563224889e-05,
+     8.262709226493338e-05,
+     8.180121720371657e-05,
+     8.162290769763929e-05,
+     8.405053966739103e-05,
+     9.084257848112006e-05,
+     0.00010217079893593609,
+     0.0001175181383348946,
+     0.0001350979790184249,
+     0.00014962098518169303,
+     0.00015540644738228863,
+     0.00015335978313537528,
+     0.00015214620749377664,
+     0.0001615224177694759,
+     0.00019687233240621384,
+     0.00027647917817972303,
+     0.00041506402299332755,
+     0.0006154340354564615,
+     0.0008769071331475657,
+     0.0011524727755977571,
+     0.0013307750864550252,
+     0.0013215446277791442,
+     0.001313601308586143,
+     0.001666233899181968
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_侶_leoi_cand_00",
+     "selected_c1_d_id": 0.005037,
+     "unit_id": "jui_侶_leoi",
+     "character": "侶",
+     "jyutping": "leoi5",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 432.0,
+     "F2": 1978.5,
+     "F3": 3072.6
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "ou": {
+   "component_id": "canon::ou::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "ou",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     0.00012337119370990196,
+     0.00011665935980969913,
+     0.00033857854485954585,
+     0.00027150953991658173,
+     0.0006815176661855962,
+     9.16595125381877e-05,
+     0.00027158367900658066,
+     4.9353348057213395e-05,
+     0.00013100061470824805,
+     0.00011760039220229721,
+     0.00018886861160968387,
+     0.0006302061280021687,
+     0.00040490173218901107,
+     0.0002349566527122517,
+     0.0001443993738214177,
+     0.000208411353909967,
+     0.0005202338025468612,
+     0.00066589143649543,
+     0.0005648401864792349
+    ],
+    "a44_cm2": [
+     0.00012337119370990196,
+     0.000155258084966767,
+     0.00022791952069282256,
+     0.0002848996094590518,
+     0.0003061577751953998,
+     0.0003313415285057915,
+     0.0004006985440209731,
+     0.00048749100398457195,
+     0.0005166992954296249,
+     0.00043519961012281646,
+     0.0003007348166498122,
+     0.00020406889909906214,
+     0.00018823322871096,
+     0.0002035139839820556,
+     0.00019240548584132462,
+     0.00014742430017759838,
+     0.00010359083107332954,
+     9.09248674422534e-05,
+     0.00010233349445485003,
+     0.00011731694484366155,
+     0.0001235419037106933,
+     0.00012759989243796396,
+     0.0001388624448511893,
+     0.0001693091361206656,
+     0.0002335291031968179,
+     0.00034014171382520285,
+     0.00045453508102509803,
+     0.0005234063745701378,
+     0.0005147454678663593,
+     0.0004556216226580109,
+     0.0003827287164399736,
+     0.0003169730582920056,
+     0.00026066100281250037,
+     0.00021521540926104573,
+     0.00018367149910180776,
+     0.00016989550313198582,
+     0.00017794613644740617,
+     0.00021249877750881564,
+     0.00027816094462651834,
+     0.000370636575571113,
+     0.0004732634183251777,
+     0.0005667714137908295,
+     0.0006135722465567623,
+     0.0005648887337274207
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_做_zou_cand_00",
+     "selected_c1_d_id": 0.009593,
+     "unit_id": "jui_做_zou",
+     "character": "做",
+     "jyutping": "zou6",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 466.0,
+     "F2": 1233.0,
+     "F3": 3175.6
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "au": {
+   "component_id": "canon::au::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "au",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     5.149013259828292e-05,
+     5.9543319932556876e-05,
+     6.25308981006414e-05,
+     5.475115066068182e-05,
+     8.176349316782922e-05,
+     0.00010496211999272473,
+     0.00024970670386817727,
+     3.3321155360409035e-05,
+     0.0001634144511327483,
+     0.00015115561399891585,
+     0.00015295258617839167,
+     0.0006371907483851775,
+     0.0001332263587224125,
+     0.0005272197177463008,
+     0.0003497335304868215,
+     0.0010273940882051763,
+     0.001417887640128296,
+     0.00069303907322679,
+     0.0011590390659251715
+    ],
+    "a44_cm2": [
+     5.149013259828292e-05,
+     5.798783688471104e-05,
+     6.043245997967818e-05,
+     6.0225083279239685e-05,
+     5.913326927769791e-05,
+     5.9525321315765604e-05,
+     6.364571772122405e-05,
+     7.13013817671874e-05,
+     8.054232555702713e-05,
+     9.053941225516182e-05,
+     0.00010606269957685974,
+     0.00013348840414596338,
+     0.00016932512516156051,
+     0.00019091071045304595,
+     0.0001751972981175573,
+     0.00013084182081466938,
+     9.344082294934047e-05,
+     9.25694142556299e-05,
+     0.00011761732895015395,
+     0.0001434584983822026,
+     0.00015407384968169844,
+     0.00015454723281594718,
+     0.00015327057078899097,
+     0.00016633466229352506,
+     0.0002175335819035643,
+     0.0003220747488634104,
+     0.00043176197325012547,
+     0.0004709996536827494,
+     0.0004048660035619922,
+     0.0003112025030148028,
+     0.00028476858919018934,
+     0.0003444252156826118,
+     0.0004196090697101698,
+     0.00044509722259286237,
+     0.0004469505118480599,
+     0.0004982677331345357,
+     0.0006461283726268577,
+     0.0008498791340719851,
+     0.0010506521122671053,
+     0.0011885878309992812,
+     0.0012024528416419223,
+     0.0010521875545907145,
+     0.0009275810806657625,
+     0.0011588151257832771
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_優_jau_cand_00",
+     "selected_c1_d_id": 0.007689,
+     "unit_id": "jui_優_jau",
+     "character": "優",
+     "jyutping": "jau1",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 824.0,
+     "F2": 1639.5,
+     "F3": 3145.5
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
+  },
+  "iu": {
+   "component_id": "canon::iu::pcf1-wave1-adopt-2026-10-24",
+   "phoneme_id": "iu",
+   "language_id": "yue-Hant-HK",
+   "speaker_id": "canonical",
+   "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+   "identity_source": {
+    "authority": "certified_realization_set.json extension_wave_1",
+    "path": "certified_realization_set.json#extension_wave_1",
+    "upstream": "jui_identity_measurements_raw.json (1984 sung corpus, <=12 tokens/unit, LPC nucleus instrument per polyu_calibrate_vowels; median-aggregated)",
+    "forbidden_authority": "CoreArtic conditional-mean targets",
+    "coreartic_role": "estimator_only"
+   },
+   "geometry": {
+    "contract": "D6/D7 19-node B-spline -> GeometryAdapter 44-seg",
+    "a19_cm2": [
+     6.39195957019407e-05,
+     4.2279144159124436e-05,
+     6.465251530264106e-05,
+     0.00013018315155757673,
+     0.00023100254565372344,
+     0.00016826989965913197,
+     0.00048295728076069166,
+     3.071023688739648e-05,
+     9.421215423242278e-05,
+     0.00013541890706592999,
+     5.848326308752039e-05,
+     0.0002923551396945872,
+     0.00016342263509161434,
+     0.00014372030536919842,
+     0.0001566515794084414,
+     0.0006494485328522626,
+     0.0012087038017782944,
+     0.0014216188341921038,
+     0.0014593516762053539
+    ],
+    "a44_cm2": [
+     6.39195957019407e-05,
+     5.198123280159383e-05,
+     5.8812722202904e-05,
+     7.59584418538516e-05,
+     9.805355668507525e-05,
+     0.0001247993690383446,
+     0.00015594316859817385,
+     0.00018547949100931047,
+     0.00020325651757225255,
+     0.00020426326805448816,
+     0.00020875236088429666,
+     0.0002443651049129133,
+     0.00031139282339173605,
+     0.0003569902154685084,
+     0.0003259110450246624,
+     0.00022755639997738594,
+     0.00012625827732486047,
+     7.762842597487481e-05,
+     7.612497490244713e-05,
+     9.40856453496667e-05,
+     0.00011007255990785668,
+     0.00011711015133257868,
+     0.00011082328136775222,
+     9.978762134033208e-05,
+     0.00010553698408597673,
+     0.00014509600450536184,
+     0.00019943704766125272,
+     0.00023394004727743931,
+     0.00022784151315953912,
+     0.00019886300580981224,
+     0.00017092819761163315,
+     0.00015555138971313882,
+     0.00014962644733508432,
+     0.00015110237430315208,
+     0.00017443922839312839,
+     0.00024260430700720454,
+     0.0003697878687878736,
+     0.0005407878695629036,
+     0.0007343565693484161,
+     0.000931439171411327,
+     0.0011160294309106287,
+     0.0012727187678793367,
+     0.0013901267829284022,
+     0.001459333509149628
+    ],
+    "adoption": {
+     "adopted_from": "certified_realization_set.json#extension_wave_1",
+     "adopted_from_sha16": "dbfb11a32f9a725a",
+     "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+     "freeze_exception": "FE-W1R-01",
+     "date_utc": "2026-10-24",
+     "selected_candidate_id": "ext1.jui_兆_siu_cand_00",
+     "selected_c1_d_id": 0.002453,
+     "unit_id": "jui_兆_siu",
+     "character": "兆",
+     "jyutping": "siu6",
+     "note": "FE-W1R-01 per-unit registry adoption (PCF-1 v2 APPEND, one-carrier principle); identity authority (formants_meas) carried verbatim; geometry is the certified selected member, NOT re-derived"
+    }
+   },
+   "acoustic_signature": {
+    "formants_meas_hz": {
+     "F1": 560.5,
+     "F2": 1810.0,
+     "F3": 3533.2
+    },
+    "units": "Hz",
+    "formants_source": "extension_wave_1 identity_ref.formants_meas_median_hz (certified measured authority, carried verbatim)",
+    "relative_targets": {},
+    "n_windows": 0
+   },
+   "renderer_binding": {
+    "status": "bound",
+    "backend": "kl44",
+    "binding": "a19_cm2 -> clip(GeometryAdapter.B @ a19, 5e-6, 2e-3) -> build_cv_trajectory (CV render path)",
+    "note": "FE-W1R-01: renderable via render_audition_runtime.build_cv_trajectory (+ a44_vowel_end glide); no coda phase (CV-only unit)"
+   },
+   "identity_gates_required": {
+    "G1-A": "routing only — never sufficient",
+    "G1-B": "F1/F2 + physical signature in basin",
+    "G1-C": "production ABX (PCF-5)"
+   },
+   "identity_guard": {
+    "required": true,
+    "candidates": [
+     "IG-1",
+     "IG-2",
+     "IG-3",
+     "IG-4"
+    ],
+    "policy": "ABORT if identity_degradation > threshold"
+   },
+   "context_policy": {
+    "may_change": [
+     "F0",
+     "duration",
+     "energy",
+     "formant_trajectory",
+     "articulation_trajectory",
+     "transition_timing",
+     "micro_timbre"
+    ],
+    "must_not_change": [
+     "phoneme_id",
+     "canonical_identity_class",
+     "fundamental_acoustic_identity",
+     "articulation_constraints"
+    ]
+   },
+   "provenance": {
+    "built_at": "2026-10-24T01:26:51Z",
+    "script": "adopt_wave1_render_units.py",
+    "freeze_record": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md"
+   }
   }
  },
  "speaker_delta": {
@@ -784,6 +1992,56 @@
    "e": "e_cand_00",
    "o": "o_cand_00"
   },
-  "a44_derivation": "a44_cm2 = clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3) (same projection as build_certified_realization_set.py)"
+  "a44_derivation": "a44_cm2 = clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3) (same projection as build_certified_realization_set.py)",
+  "extensions": [
+   {
+    "schema": "pcf1-adoption-extension-v0",
+    "freeze_exception": "FE-W1R-01",
+    "dr": "docs/design/DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md",
+    "date_utc": "2026-10-24",
+    "mode": "APPEND_ONLY (existing components byte-untouched)",
+    "previous_pcf1_sha16": "28542a8b3fdf6eac",
+    "canonical_version": "pcf1-wave1-adopt-2026-10-24",
+    "units": {
+     "jui_唏_hei": {
+      "key": "ei",
+      "candidate_id": "ext1.jui_唏_hei_cand_00"
+     },
+     "jui_唯_wai": {
+      "key": "ai",
+      "candidate_id": "ext1.jui_唯_wai_cand_00"
+     },
+     "jui_回_wui": {
+      "key": "ui",
+      "candidate_id": "ext1.jui_回_wui_cand_00"
+     },
+     "jui_拋_paau": {
+      "key": "aau",
+      "candidate_id": "ext1.jui_拋_paau_cand_00"
+     },
+     "jui_侶_leoi": {
+      "key": "eoi",
+      "candidate_id": "ext1.jui_侶_leoi_cand_00"
+     },
+     "jui_做_zou": {
+      "key": "ou",
+      "candidate_id": "ext1.jui_做_zou_cand_00"
+     },
+     "jui_優_jau": {
+      "key": "au",
+      "candidate_id": "ext1.jui_優_jau_cand_00"
+     },
+     "jui_兆_siu": {
+      "key": "iu",
+      "candidate_id": "ext1.jui_兆_siu_cand_00"
+     }
+    },
+    "a44_derivation": "a44_cm2 = clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3) (Amendment-1 unified-carrier projection)",
+    "not_adopted": {
+     "jui_再_zoi": "CERTIFICATION_FAILED (Amendment 8)",
+     "jui_太_taai": "CERTIFICATION_FAILED (Amendment 8)"
+    }
+   }
+  ]
  }
 }

@@ -32,7 +32,7 @@
   "instrument": "TractWaveguide impulse (8192 samples, float64) → rfft → 80–8000 Hz / 10 Hz grid → envelope-maxima picker n=3 (EP-11 H_wg_live family); tract.waveguide is runtime EXECUTE-side physics (EP-12-allowed import)",
   "unique_frames_evaluated": 283,
   "cache_hits": 525,
-  "runtime_s": 30.7
+  "runtime_s": 36.73
  },
  "coverage": {
   "min": 1.0,
@@ -4442,7 +4442,7 @@
   "F0": "realization/observation only (120 vs 385)",
   "isolated_vowel_120": "retained as diagnostic only (REGISTER_TASK_SIDE)"
  },
- "pcf1_sha16": "28542a8b3fdf6eac",
+ "pcf1_sha16": "61a2cc3b5a2fbb58",
  "summary": "EP-09 PASS — 60 trajectories, model TransitionModel-v2-geometry-derived; worst vowel endpoint d_id=0.008586909732647478 (bar 0.8); formant coverage min=1.0; real gates = endpoint d_id + continuity/no-cliff + F0-invariance + determinism.",
  "next": [
   "Expand VC / CVC / CCV with the same TransitionModel v2",

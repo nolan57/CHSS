@@ -483,7 +483,12 @@ def main():
 
     # ---- provenance: carrier + registry + manifest ------------------------
     pcf1_sha = sha16_bytes(open(PCF1, "rb").read())
-    if pcf1_sha != "28542a8b3fdf6eac":
+    # FE-W1R-01 (DR docs/design/DSS_Renderer_Freeze_Exception_Registry_
+    # Adoption_Glides_DR_2026-10-24.md): PCF-1 v2 APPEND of the 8 certified
+    # wave-1 units — add-only, the 5 base vowels byte-untouched, so the
+    # JUI-01 render path (5 base vowels) is unchanged.  Pre-adoption carrier
+    # (historical, for traceability): 28542a8b3fdf6eac.
+    if pcf1_sha != "61a2cc3b5a2fbb58":
         raise SystemExit(f"PCF-1 carrier sha mismatch: {pcf1_sha}")
     reg_sha = sha16_bytes(open(REG_PATH, "rb").read())
     reg = json.load(open(REG_PATH, encoding="utf-8"))
@@ -944,9 +949,11 @@ def main():
             "seed_decision": "retained 20261006+500000 (order never "
                              "presented to any listener)"},
         "renderer": "FROZEN PATH REUSED — build_cv_trajectory + render_traj, "
-                    "PCF-1 carrier 28542a8b3fdf6eac, FE-AE-01 "
-                    "post-remediation; no renderer code touched (rerun "
-                    "changes the f0 ARGUMENT only, DR s15)",
+                    "PCF-1 carrier 61a2cc3b5a2fbb58 (FE-W1R-01 wave-1 append; "
+                    "pre-adoption carrier 28542a8b3fdf6eac, FE-AE-01 "
+                    "post-remediation — the 5 base vowels' geometry is "
+                    "byte-identical across the append); no renderer code "
+                    "touched (rerun changes the f0 ARGUMENT only, DR s15)",
         "clarification_1_core_sentence": CLARIFICATION_CORE,
         "n_units": 5, "n_dss_trials": 10, "n_natural_trials": 5,
         "n_catch_trials": 6, "n_trials": len(rows),

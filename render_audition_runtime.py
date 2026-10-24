@@ -95,10 +95,19 @@ def render_traj(traj, f0_regime="120"):
 
 
 def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
-                        clo_ms=55.0, rel_ms=40.0, vot_ms=20.0, vow_ms=260.0):
+                        clo_ms=55.0, rel_ms=40.0, vot_ms=20.0, vow_ms=260.0,
+                        a44_vowel_end=None):
     """PhonemeTrajectory for C+V (closure → release → vowel).
 
     AreaFunction frames: constriction at place_band, then vowel a44.
+    With a44_vowel_end (FE-W1R-01, DR docs/design/
+    DSS_Renderer_Freeze_Exception_Registry_Adoption_Glides_DR_2026-10-24.md):
+    the post-closure frames carry a diphthong GLIDE from a44_vowel to
+    a44_vowel_end — smoothstep s(u)=3u^2-2u^3 over the post-closure frame
+    span (zero end-velocities, C1-continuous at the closure->release
+    boundary).  a44_vowel_end=None (default) keeps the path byte-identical
+    to the pre-FE-W1R-01 behavior (verified: prefix render hashes).
+
     event_source in meta drives the burst through KLRenderer.
     """
     place = ini_spec.get("place", "labial")
@@ -109,12 +118,27 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
     }.get(place, [33, 38])
     lo, hi = int(band[0]), int(band[1])
     a_v = np.clip(np.asarray(a44_vowel, dtype=np.float64), 0.3e-4, None)
+    a_end = (None if a44_vowel_end is None else
+             np.clip(np.asarray(a44_vowel_end, dtype=np.float64),
+                     0.3e-4, None))
+    if a_end is not None and a_end.shape != a_v.shape:
+        raise ValueError("a44_vowel_end shape mismatch")
     a_c = a_v.copy()
     a_c[lo:hi + 1] = 0.3e-4 if cls == "stop" else 0.5e-4
 
     frame_ms = 5.0
     def nfr(ms):
         return max(1, int(round(ms / frame_ms)))
+
+    n_post = nfr(rel_ms) + nfr(vot_ms + vow_ms)   # post-closure frame count
+
+    def vowel_geom(i):
+        # i in [0, n_post): smoothstep blend a_v -> a_end (FE-W1R-01)
+        if a_end is None:
+            return a_v
+        u = i / max(1, n_post - 1)
+        s = u * u * (3.0 - 2.0 * u)
+        return a_v + s * (a_end - a_v)
 
     frames = []
     t = 0.0
@@ -131,8 +155,10 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
             t += frame_ms
 
     add(a_c, Phase.ONSET, clo_ms, 0.15)
-    add(a_v, Phase.TRANSITION, rel_ms, 0.5)
-    add(a_v, Phase.STABLE, vot_ms + vow_ms, 0.85)
+    for i in range(nfr(rel_ms)):
+        add(vowel_geom(i), Phase.TRANSITION, frame_ms, 0.5)
+    for i in range(nfr(rel_ms), n_post):
+        add(vowel_geom(i), Phase.STABLE, frame_ms, 0.85)
 
     # event_source at lattice rate inside KLRenderer
     duration_s = t / 1000.0
@@ -143,7 +169,11 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
     lat_rate = 44 * 344.0 / 0.175
     b0 = int(round(clo_s * lat_rate))
     b1 = min(ev.size, b0 + max(1, int(0.012 * 86500)))
-    ev[b0:b1] = EVENT_GAIN
+    # FE-W1R-01: the release burst is a stop/fricative event.  Glide onsets
+    # (class "glide", dA9_registry FE-W1R-01 additions j/w/l) are voiced
+    # continuous approximants -- no burst, no aspiration, no frication.
+    if cls != "glide":
+        ev[b0:b1] = EVENT_GAIN
     if aspirated:
         b2 = min(ev.size, b1 + int(0.03 * 86500))
         ev[b1:b2] = EVENT_GAIN * 0.35

@@ -46,7 +46,12 @@ RC = os.path.join(BASE, "runtime_contract.py")
 # DR_2026-10-05.md, 2026-10-05): geometry carrier updated to the
 # CertifiedRealizationSet selected members; prior freeze anchor was
 # "24ed41de6c78323a" (commit a85fc67 era) — kept here for traceability.
-PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
+# FE-W1R-01 (DR docs/design/DSS_Renderer_Freeze_Exception_Registry_
+# Adoption_Glides_DR_2026-10-24.md): PCF-1 v2 APPEND of the 8 certified
+# wave-1 units (adopt_wave1_render_units.py; add-only, base 5 vowels
+# byte-untouched).  Previous freeze for traceability: 28542a8b3fdf6eac (2026-10-05
+# normative-closed-loop adoption; itself from 24ed41de6c78323a).
+PCF1_SHA16_FREEZE = "61a2cc3b5a2fbb58"
 
 # Freeze anchor (audit R8, 2026-10-05): sha256_16 over the canonical JSON of
 # the contract's semantic core {schema, invariants, read_set, execute_set,

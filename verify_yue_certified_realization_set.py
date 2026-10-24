@@ -59,7 +59,12 @@ YUE_REG_SHA16_FREEZE = "e787dd9ef39bb074"
 EXT_JSON = os.path.join(BASE, "pcf1_cantonese_ext.json")
 EXT_SHA16_FREEZE = "50c24fd6d5546851"
 PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
-PCF1_SHA16_FREEZE = "28542a8b3fdf6eac"
+# FE-W1R-01 (DR docs/design/DSS_Renderer_Freeze_Exception_Registry_
+# Adoption_Glides_DR_2026-10-24.md): PCF-1 v2 APPEND of the 8 certified
+# wave-1 units (adopt_wave1_render_units.py; add-only, base 5 vowels
+# byte-untouched).  Previous freeze for traceability: 28542a8b3fdf6eac (2026-10-05
+# normative-closed-loop adoption; itself from 24ed41de6c78323a).
+PCF1_SHA16_FREEZE = "61a2cc3b5a2fbb58"
 PCF1_YUE = os.path.join(BASE, "pcf1_yue.json")   # Stage-2 adopted carrier
 
 VOWELS = ("oe", "e")

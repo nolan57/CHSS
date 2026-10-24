@@ -234,6 +234,67 @@
     "aspiration"
    ],
    "fric_gain": 0.4
+  },
+  "ts": {
+   "class": "stop",
+   "place": "alveolar",
+   "place_band": [
+    31,
+    36
+   ],
+   "aspirated": false,
+   "min_dur": 0.045,
+   "events": [
+    "closure",
+    "burst"
+   ],
+   "pred_burst_centroid_hz": [
+    2500,
+    4500
+   ],
+   "fe_w1r_01_note": "Jyutping ts = alveolar sibilant affricate; rendered as unaspirated alveolar stop release (affrication simplification, DR §7); band identical to registered d/t/s alveolar constriction"
+  },
+  "l": {
+   "class": "glide",
+   "place": "alveolar",
+   "place_band": [
+    31,
+    36
+   ],
+   "voiced": true,
+   "min_dur": 0.04,
+   "events": [
+    "onset"
+   ],
+   "fe_w1r_01_note": "voiced lateral approximant; partial constriction (non-stop branch), no closure source attenuation, no burst (DR §7)"
+  },
+  "j": {
+   "class": "glide",
+   "place": "palatal",
+   "place_band": [
+    29,
+    34
+   ],
+   "voiced": true,
+   "min_dur": 0.04,
+   "events": [
+    "onset"
+   ],
+   "fe_w1r_01_note": "voiced palatal glide; band grounded on the certified i geometry (oral constriction band segs 29-34 of live PCF-1 i a44, min area at 31-32); DR §7"
+  },
+  "w": {
+   "class": "glide",
+   "place": "labial_velar",
+   "place_band": [
+    16,
+    22
+   ],
+   "voiced": true,
+   "min_dur": 0.04,
+   "events": [
+    "onset"
+   ],
+   "fe_w1r_01_note": "voiced labial-velar glide; band = registered velar band, grounded on the certified u geometry (u constriction IS 16-22); lip rounding arrives with the vowel geometry; DR §7"
   }
  },
  "codas": {

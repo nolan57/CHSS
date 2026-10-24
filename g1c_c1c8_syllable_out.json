@@ -1353,7 +1353,7 @@
    "h_scale_note": "the raw KL-family H carries the model's glottal-coupling scale (~+110 dB, shared by H_wg and H_kl_ss; the Webster family is the unit-normalized one), so the literal '|H| <= 0 dB' is evaluated on the junction reflection coefficients — the physically meaningful passivity condition — and the raw H range is recorded here"
   }
  },
- "pcf1_sha16": "28542a8b3fdf6eac",
+ "pcf1_sha16": "61a2cc3b5a2fbb58",
  "nucleus_carrier": {
   "amendment": "Amendment 1 (DR docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md) — unified carrier: syllable render path sources nucleus a44 from PCF-1 (the registry); stale dA9 geo-lib a44_lib copy eliminated; geo-lib npz untouched (measured archive)",
   "source": "PCF-1 components[v].geometry.a19_cm2 -> clip(B @ a19, 5e-6, 2e-3) via GeometryAdapter (certified-set build path), cross-checked against stored a44_cm2",
@@ -1365,12 +1365,12 @@
    "o": 0.0
   }
  },
- "runtime_s": 89.81,
+ "runtime_s": 119.18,
  "solver": {
   "unique_frames_evaluated": 60,
   "cache_hits": 310
  },
- "summary": "G1-C C1-C8 syllable suite PASS — C1 worst d_id=0.008586909732647478 (bar 0.8); C2 pyin in-tolerance 10/10; C5 worst LSD=0.0113 dB (bar 2.0); C6 max jump=50.0 Hz (bar 80); C8 passivity max|r|=-4.0020 dB; 89.8s",
+ "summary": "G1-C C1-C8 syllable suite PASS — C1 worst d_id=0.008586909732647478 (bar 0.8); C2 pyin in-tolerance 10/10; C5 worst LSD=0.0113 dB (bar 2.0); C6 max jump=50.0 Hz (bar 80); C8 passivity max|r|=-4.0020 dB; 119.2s",
  "refs": [
   "docs/design/DSS_G1C_Syllable_Level_Gate_Semantics_DR_2026-10-05.md §4",
   "docs/design/DSS_G1C_C3_Semantic_Revision_Articulation_vs_Realism_2026-10-03.md §2.1",
