@@ -1,0 +1,234 @@
+{
+ "gate": "C1-A ablation A0-A3 (diagnostic; pre-registered)",
+ "f0": 385.0,
+ "dur_ms": 450,
+ "bw_default_hz": 80.0,
+ "per_vowel": {
+  "a": {
+   "confounds": {
+    "A0": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A1": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A2": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999999,
+     "dur_s": 0.45
+    },
+    "A3": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999999,
+     "dur_s": 0.45
+    }
+   },
+   "D": {
+    "A0": 10.384,
+    "A1": 10.443,
+    "A2": 17.204,
+    "A3": 17.292
+   },
+   "dD": {
+    "A1": 0.059,
+    "A2": 6.82,
+    "A3": 6.908
+   },
+   "I": 0.029
+  },
+  "i": {
+   "confounds": {
+    "A0": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.09999999999999999,
+     "dur_s": 0.45
+    },
+    "A1": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A2": {
+     "f0_pyin_hz": 398.9941901485381,
+     "rms": 0.09999999999999996,
+     "dur_s": 0.45
+    },
+    "A3": {
+     "f0_pyin_hz": 398.9941901485381,
+     "rms": 0.09999999999999998,
+     "dur_s": 0.45
+    }
+   },
+   "D": {
+    "A0": 9.844,
+    "A1": 9.542,
+    "A2": 20.68,
+    "A3": 20.442
+   },
+   "dD": {
+    "A1": -0.302,
+    "A2": 10.836,
+    "A3": 10.598
+   },
+   "I": 0.064
+  },
+  "u": {
+   "confounds": {
+    "A0": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A1": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A2": {
+     "f0_pyin_hz": 413.06468987727845,
+     "rms": 0.09999999999999996,
+     "dur_s": 0.45
+    },
+    "A3": {
+     "f0_pyin_hz": 413.06468987727845,
+     "rms": 0.09999999999999998,
+     "dur_s": 0.45
+    }
+   },
+   "D": {
+    "A0": 7.766,
+    "A1": 7.87,
+    "A2": 17.219,
+    "A3": 16.992
+   },
+   "dD": {
+    "A1": 0.104,
+    "A2": 9.453,
+    "A3": 9.226
+   },
+   "I": -0.331
+  },
+  "e": {
+   "confounds": {
+    "A0": {
+     "f0_pyin_hz": 387.6356000640202,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A1": {
+     "f0_pyin_hz": 387.6356000640202,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A2": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999996,
+     "dur_s": 0.45
+    },
+    "A3": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999998,
+     "dur_s": 0.45
+    }
+   },
+   "D": {
+    "A0": 14.011,
+    "A1": 14.123,
+    "A2": 15.166,
+    "A3": 15.096
+   },
+   "dD": {
+    "A1": 0.112,
+    "A2": 1.155,
+    "A3": 1.085
+   },
+   "I": -0.182
+  },
+  "o": {
+   "confounds": {
+    "A0": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A1": {
+     "f0_pyin_hz": 385.4029832944207,
+     "rms": 0.1,
+     "dur_s": 0.45
+    },
+    "A2": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999996,
+     "dur_s": 0.45
+    },
+    "A3": {
+     "f0_pyin_hz": null,
+     "rms": 0.09999999999999996,
+     "dur_s": 0.45
+    }
+   },
+   "D": {
+    "A0": 8.546,
+    "A1": 8.353,
+    "A2": 18.8,
+    "A3": 18.664
+   },
+   "dD": {
+    "A1": -0.193,
+    "A2": 10.254,
+    "A3": 10.118
+   },
+   "I": 0.057
+  }
+ },
+ "notes": [
+  "A2/A3 replace the waveguide with a Klatt-style cascade — the synthesis mechanism differs BY DESIGN (tract-response counterfactual); this is a diagnostic, not a production variant.",
+  "ΔD sign: negative = closer to natural. LOWERING ≠ ATTRIBUTION (pre-registration watch-point 2).",
+  "I computable: S2 and T3 both judged COMPARABLE in Phase 1."
+ ],
+ "default_path_bit_exact": [
+  {
+   "vowel": "a",
+   "bit_identical": true
+  },
+  {
+   "vowel": "i",
+   "bit_identical": true
+  },
+  {
+   "vowel": "u",
+   "bit_identical": true
+  },
+  {
+   "vowel": "e",
+   "bit_identical": true
+  },
+  {
+   "vowel": "o",
+   "bit_identical": true
+  }
+ ],
+ "moves_mean_dD": {
+  "A1": -0.044,
+  "A2": 7.704,
+  "A3": 7.587
+ },
+ "I_mean": -0.073,
+ "reading": "CANNOT-ATTRIBUTE (no cell moved D materially; |ΔD_mean| < 1 dB)",
+ "reading_v2": {
+  "label": "SOURCE_INSENSITIVE__TRACT_COUNTERFACTUAL_FARTHER",
+  "basis": {
+   "A1_within_family_source_swap_dD_mean": -0.044,
+   "interpretation": "|I| 0.07 dB — no interaction; the two swaps are additive/independent",
+   "A2_certified_formant_cascade_dD_mean": 7.704,
+   "A3_both_dD_mean": 7.587,
+   "I_mean": -0.073
+  },
+  "implication": "the remaining envelope-distance deficit (7.5-14 dB vs natural, cross-speaker caveat) is carried by what the waveguide and the cascade SHARE (the harmonic excitation line structure + the cross-speaker reference) rather than by source-family spectrum or formant placement — candidate carriers: harmonic-vs-natural spectral fine structure, the cross-speaker confound itself, or envelope-shape details outside F1-F3 (valleys/BW) that neither synthesis path models",
+  "note": "per the pre-registered anti-bias rule this is a DIAGNOSTIC reading, not a production conclusion; C1-B remains NOT approved"
+ }
+}

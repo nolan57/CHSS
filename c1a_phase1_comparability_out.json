@@ -1,0 +1,175 @@
+{
+ "gate": "C1-A Phase 1b tract comparability (formant positions vs certified)",
+ "per_vowel": {
+  "a": {
+   "T1_WORLD": {
+    "F1": 258,
+    "F2": 861
+   },
+   "T2_LPC": {
+    "F1": 333,
+    "F2": 1051
+   },
+   "T3_certified_bank": {
+    "F1": 640,
+    "F2": 1490,
+    "note": "by construction"
+   },
+   "dev_vs_certified": {
+    "T1_dF1": -382,
+    "T1_dF2": -629,
+    "T2_dF1": -307,
+    "T2_dF2": -439
+   }
+  },
+  "i": {
+   "T1_WORLD": {
+    "F1": 215,
+    "F2": 2649
+   },
+   "T2_LPC": {
+    "F1": 304,
+    "F2": 2598
+   },
+   "T3_certified_bank": {
+    "F1": 490,
+    "F2": 1590,
+    "note": "by construction"
+   },
+   "dev_vs_certified": {
+    "T1_dF1": -275,
+    "T1_dF2": 1059,
+    "T2_dF1": -186,
+    "T2_dF2": 1008
+   }
+  },
+  "u": {
+   "T1_WORLD": {
+    "F1": 345,
+    "F2": 818
+   },
+   "T2_LPC": {
+    "F1": 385,
+    "F2": 773
+   },
+   "T3_certified_bank": {
+    "F1": 460,
+    "F2": 1310,
+    "note": "by construction"
+   },
+   "dev_vs_certified": {
+    "T1_dF1": -115,
+    "T1_dF2": -492,
+    "T2_dF1": -75,
+    "T2_dF2": -537
+   }
+  },
+  "e": {
+   "T1_WORLD": {
+    "F1": 280,
+    "F2": 818
+   },
+   "T2_LPC": {
+    "F1": 296,
+    "F2": 748
+   },
+   "T3_certified_bank": {
+    "F1": 550,
+    "F2": 1480,
+    "note": "by construction"
+   },
+   "dev_vs_certified": {
+    "T1_dF1": -270,
+    "T1_dF2": -662,
+    "T2_dF1": -254,
+    "T2_dF2": -732
+   }
+  },
+  "o": {
+   "T1_WORLD": {
+    "F1": 280,
+    "F2": 818
+   },
+   "T2_LPC": {
+    "F1": 304,
+    "F2": 865
+   },
+   "T3_certified_bank": {
+    "F1": 580,
+    "F2": 1330,
+    "note": "by construction"
+   },
+   "dev_vs_certified": {
+    "T1_dF1": -300,
+    "T1_dF2": -512,
+    "T2_dF1": -276,
+    "T2_dF2": -465
+   }
+  }
+ },
+ "verdicts": {
+  "T1_WORLD": "PARTIALLY_COMPARABLE (mean |dF1| 268 Hz, |dF2| 671 Hz vs certified; cross-speaker caveat carried)",
+  "T2_LPC": "NOT_COMPARABLE at these F0s (harmonic-locked LPC picker — registered Track-A limitation)",
+  "T3_certified_bank": "COMPARABLE (formant positions certified by construction; resonator cascade implementable)"
+ },
+ "choice": {
+  "A1_reference_source": "S2 fitted LF (Phase 1a: COMPARABLE, 0.82 dB from default, same engine family, seam-renderable)",
+  "A2_reference_tract": "T3 certified formant bank (T1 stratified secondary; T2 excluded)"
+ },
+ "phase1a_source": {
+  "gate": "C1-A Phase 1a source comparability @385 Hz",
+  "rows": [
+   {
+    "f": 200,
+    "default": -3.0,
+    "fitted": -2.4,
+    "rosenberg": -4.0
+   },
+   {
+    "f": 500,
+    "default": -3.0,
+    "fitted": -2.4,
+    "rosenberg": -4.0
+   },
+   {
+    "f": 1000,
+    "default": -17.0,
+    "fitted": -14.2,
+    "rosenberg": -31.4
+   },
+   {
+    "f": 2000,
+    "default": -13.7,
+    "fitted": -14.4,
+    "rosenberg": -53.1
+   },
+   {
+    "f": 3000,
+    "default": -27.7,
+    "fitted": -27.6,
+    "rosenberg": -65.5
+   },
+   {
+    "f": 4000,
+    "default": -28.8,
+    "fitted": -29.4,
+    "rosenberg": -75.0
+   },
+   {
+    "f": 5000,
+    "default": -28.7,
+    "fitted": -29.0,
+    "rosenberg": -78.7
+   }
+  ],
+  "fitted_minus_default_meanabs_db": 0.82,
+  "rosenberg_minus_default_meanabs_db": 30.52,
+  "verdicts": {
+   "S2_fitted": "COMPARABLE (same engine family lf_flow, control distance bounded)",
+   "S3_rosenberg": "PARTIALLY_COMPARABLE (contrast family)"
+  },
+  "choice": {
+   "A1_reference_source": "S2 fitted (via existing seam — renderable by construction)"
+  }
+ }
+}
