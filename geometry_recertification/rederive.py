@@ -51,7 +51,7 @@ def seed_for(vowel: str, start: int) -> int:
 
 def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
                    tgt: Sequence[float], vowel: str,
-                   x_bounds=None) -> Dict[str, Any]:
+                   x_bounds=None, n_starts: int = None) -> Dict[str, Any]:
     """Multi-start re-derivation for one vowel.
 
     solver: _WaveguideFormantSolver (shared instance -> geometry cache).
@@ -64,12 +64,21 @@ def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
         D-YUE-02 Amendment A1 (yue pilot): x_bounds=(log(C4 floor)+eps,
         log(AREA_MAX)) restricts the search to the C4-certifiable region;
         certification bars are unchanged.
+    n_starts: optional override of the registered start count (default
+        None = N_STARTS = 3, bit-exact for every existing caller). Used by
+        the DR "Targeted re-derivation (Step 1 of 3a-2-1)" phase
+        (n_starts=8, widened x_bounds, ext1r seed-label namespace) for the
+        two wave-1 CERTIFICATION_FAILED units only; seeds remain
+        SEED_BASE + crc32("<label>|<start_index>") per start, so any
+        n_starts value extends deterministically. Starts beyond
+        len(START_KINDS) are labelled f"start_{index}".
 
     Returns dict with `candidates` (one per start) — NOT yet deduplicated
     or certified (certify.py's job).
     """
     tgt = np.asarray(tgt, dtype=np.float64)
     B = np.asarray(B, dtype=np.float64)
+    n_starts_eff = N_STARTS if n_starts is None else int(n_starts)
     x_lo = None if x_bounds is None else float(x_bounds[0])
     x_hi = None if x_bounds is None else float(x_bounds[1])
 
@@ -93,7 +102,7 @@ def rederive_vowel(solver, B: np.ndarray, a19_registered: np.ndarray,
         return l_form + W_SMOOTH * float(np.mean(d2 ** 2)) + 0.15 * l_closed
 
     candidates: List[Dict[str, Any]] = []
-    for start in range(N_STARTS):
+    for start in range(n_starts_eff):
         seed = seed_for(vowel, start)
         rng = np.random.RandomState(seed)
         x = np.log(np.clip(np.asarray(a19_registered, dtype=np.float64),

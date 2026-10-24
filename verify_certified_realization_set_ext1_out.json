@@ -2,7 +2,7 @@
  "phase": "CertifiedRealizationSet Extension Wave 1 gate — CV-only JUI units (DR Amendment 8; principal ruling (B))",
  "dr": "docs/design/DSS_Normative_Closed_Loop_Certification_DR_2026-10-05.md",
  "amendment": "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only units)",
- "date": "2026-10-23T23:27:58Z",
+ "date": "2026-10-24T05:33:07Z",
  "artifact": "D:\\Docs\\SS\\DSS_project\\certified_realization_set.json",
  "section": "extension_wave_1",
  "checks": {
@@ -168,11 +168,40 @@
      "in_certified_members": true
     },
     "jui_再_zoi": {
-     "n_candidates": 3,
-     "n_certified": 0,
-     "selected": null,
-     "status": "CERTIFICATION_FAILED",
-     "selected_passes": null
+     "n_candidates": 11,
+     "n_certified": 5,
+     "selected": "ext1r.jui_再_zoi_cand_00",
+     "counts_ok": true,
+     "selected_passes": true,
+     "criteria": {
+      "C1": {
+       "value": 0.003507,
+       "max": 0.1,
+       "pass": true,
+       "nondetection": false
+      },
+      "C2": {
+       "f2f1_rel": 0.002507528886984791,
+       "f3f2_rel": 0.0007692307692307449,
+       "max": 0.05,
+       "pass": true
+      },
+      "C3": {
+       "applicable": false,
+       "pass": true,
+       "min": 0.9,
+       "note": "not_applicable: no e-o-style pair exists within extension wave 1 (10 distinct nuclei; Amendment 8)"
+      },
+      "C4": {
+       "min_area": 4.1815674e-05,
+       "floor": 3e-05,
+       "all_finite": true,
+       "mean_abs_d2": 1.8224564e-05,
+       "smoothness_term": "W_SMOOTH=1e-4 2nd-difference (A2 objective)",
+       "pass": true
+      }
+     },
+     "in_certified_members": true
     },
     "jui_唏_hei": {
      "n_candidates": 3,
@@ -283,7 +312,7 @@
      "in_certified_members": true
     },
     "jui_太_taai": {
-     "n_candidates": 3,
+     "n_candidates": 11,
      "n_certified": 0,
      "selected": null,
      "status": "CERTIFICATION_FAILED",
@@ -352,10 +381,9 @@
      "ok": true
     },
     "jui_再_zoi": {
-     "selected": null,
-     "rule_expected": null,
-     "ok": true,
-     "status": "CERTIFICATION_FAILED"
+     "selected": "ext1r.jui_再_zoi_cand_00",
+     "rule_expected": "ext1r.jui_再_zoi_cand_00",
+     "ok": true
     },
     "jui_唏_hei": {
      "selected": "ext1.jui_唏_hei_cand_00",
@@ -391,7 +419,7 @@
    "detail": {
     "vowels_subtree_sha16_recorded": "f1175d7c28c0baa7",
     "vowels_subtree_sha16_live": "f1175d7c28c0baa7",
-    "pcf1_live_sha16": "28542a8b3fdf6eac",
+    "pcf1_live_sha16": "61a2cc3b5a2fbb58",
     "pcf1_stage1_freeze_unchanged": true,
     "inputs_match": true,
     "pcf1_per_vowel_live_a19_equals_base_selected": {
@@ -411,8 +439,53 @@
       "match": true
      }
     },
-    "wave1_units_in_pcf1": false,
-    "note": "wave-1 units are NOT in PCF-1 — per-unit registry adoption PENDING (separate step); the base 5-vowel entries and the pcf1 sha record are unchanged"
+    "wave1_units_in_pcf1": true,
+    "pcf1_post_adoption_sha16": "61a2cc3b5a2fbb58",
+    "pcf1_pre_adoption_sha16_recorded": "61a2cc3b5a2fbb58",
+    "pcf1_post_adoption_sha_ok": true,
+    "wave1_adopted_members": {
+     "jui_唏_hei": {
+      "pcf1_key": "ei",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_唯_wai": {
+      "pcf1_key": "ai",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_回_wui": {
+      "pcf1_key": "ui",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_拋_paau": {
+      "pcf1_key": "aau",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_侶_leoi": {
+      "pcf1_key": "eoi",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_做_zou": {
+      "pcf1_key": "ou",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_優_jau": {
+      "pcf1_key": "au",
+      "a19_match": true,
+      "formants_match": true
+     },
+     "jui_兆_siu": {
+      "pcf1_key": "iu",
+      "a19_match": true,
+      "formants_match": true
+     }
+    },
+    "note": "FE-W1R-01 (2026-10-24): PCF-1 v2 APPEND executed — the 8 certified wave-1 units adopted as new components (adopt_wave1_render_units.py, add-only); base 5-vowel entries byte-untouched; 再 zoi / 太 taai NOT adopted (CERTIFICATION_FAILED, Amendment 8)"
    }
   },
   "E5_provenance_complete": {
@@ -605,14 +678,19 @@
      "built_at_utc",
      "runtime_s"
     ],
+    "pcf1_input_sha_normalized": true,
+    "pcf1_input_sha_recorded_vs_rebuilt": [
+     "61a2cc3b5a2fbb58",
+     "61a2cc3b5a2fbb58"
+    ],
     "identical": true,
-    "note": "compared canonical JSON of the stripped section (sort_keys); bit-identical modulo built_at_utc/runtime_s = C5 PASS"
+    "note": "compared canonical JSON of the stripped section (sort_keys); bit-identical modulo built_at_utc/runtime_s and the live pcf1 input-file sha (FE-W1R-01, pinned by E4 post-adoption constant) = C5 PASS"
    }
   }
  },
  "n_checks": 7,
  "n_pass": 7,
- "verdict": "PASS_WITH_UNIT_FAILURES(jui_再_zoi:CERTIFICATION_FAILED; jui_太_taai:CERTIFICATION_FAILED)",
+ "verdict": "PASS_WITH_UNIT_FAILURES(jui_太_taai:CERTIFICATION_FAILED)",
  "scope_note": "wave 1 = 10 CV-only units, all DIPHTHONG nuclei; certification is geometry-level readiness (static measured-median targets); renderer FROZEN; diphthong glide trajectory + coda units + registry adoption registered as deferrals",
- "runtime_s": 922.7
+ "runtime_s": 1855.0
 }

@@ -30,6 +30,18 @@ the C4-certifiable region; bars unchanged; Mandarin path bit-exact default).
 Seeds: SEED_BASE + crc32('normative-closed-loop|ext1.<unit_id>|<start>') —
 no collision with the Mandarin or yue-pilot label namespaces.
 
+TARGETED RE-DERIVATION (Step 1 of principal order 3a-2-1; DR section
+"Targeted re-derivation (Step 1 of 3a-2-1) — 再 (zoi) / 太 (taai)"
+pre-registered 2026-10-23 BEFORE execution): the two wave-1
+CERTIFICATION_FAILED units (jui_再_zoi, jui_太_taai) get a registered
+second phase per unit — 8 starts (3 -> 8) under WIDENED search bounds
+(x_lo log(0.3e-4) -> log(5.0e-6), the D6 physical window floor, factor 6;
+x_hi unchanged) with seed labels 'normative-closed-loop|ext1r.<unit>|
+<start>'. Acceptance bars UNCHANGED (C1<=0.10, C2<=0.05, C3 n/a, C4);
+selection rule unchanged over the merged ext1+ext1r candidate set;
+measured-median targets UNCHANGED (no re-medianing; per-token spread
+diagnostic recorded per targeted unit). The other 8 units are bit-exact.
+
 Start-0 carrier per unit (honest labels — wave-1 units have NO registered
 geometry; that is what this wave produces): the nearest registered carrier
 by d_id of solver picks vs the unit's measured median, among the 7 in-repo
@@ -82,6 +94,31 @@ AMENDMENT = "Amendment 8 — CertifiedRealizationSet extension wave 1 (CV-only u
 SECTION_KEY = "extension_wave_1"
 SECTION_SCHEMA = "certified-realization-set-extension-wave-1-v0"
 
+# ---- Targeted re-derivation (Step 1 of 3a-2-1; pre-registered in the DR
+# BEFORE execution) ----------------------------------------------------------
+TARGETED_DR_SECTION = ("Targeted re-derivation (Step 1 of 3a-2-1) — "
+                       "再 (zoi) / 太 (taai) (pre-registered 2026-10-23, "
+                       "BEFORE execution)")
+TARGETED_UNITS = ("jui_再_zoi", "jui_太_taai")
+TARGETED_N_STARTS = 8
+TARGETED_LABEL_PREFIX = "ext1r"
+# Registered findings (DR targeted-re-derivation §4: spread diagnostic is a
+# FINDING, never a silent re-medianing; numbers deterministic against the
+# sha-pinned jui_identity_measurements_raw.json).
+TARGETED_FINDINGS = {
+    "jui_再_zoi": (
+        "DIFFUSE-TARGET FINDING (registered, not repaired): per-token F1/F2 "
+        "spread is huge (rel IQR ~41/40%) and F2 is bimodal (6/6 token "
+        "split: cluster A F2 ~1.6 kHz with F1 ~0.8 kHz vs cluster B F2 "
+        "~2.4 kHz with F1 ~0.5 kHz); the median [612.0, 1951.5, 3270.0] "
+        "sits in the inter-mode valley — the median REMAINS the authority "
+        "(no re-medianing)"),
+    "jui_太_taai": (
+        "target TIGHT (rel IQR ~1.3/4.7/5.2%): the wave-1 failure is "
+        "search-side, not target-side — the median is a well-defined "
+        "formant triplet"),
+}
+
 INSTRUMENT = ("dynamic_coarticulation.transition_model."
               "_WaveguideFormantSolver (runtime KL waveguide, impulse "
               "transfer, 80-8000 Hz / 10 Hz grid, envelope-maxima picker n=3)")
@@ -127,6 +164,27 @@ def _nucleus_type(nucleus: str) -> str:
     return "DIPHTHONG" if len(letters) > 1 else "SIMPLEX"
 
 
+def _spread_diag(rows) -> Dict[str, Any]:
+    """Per-token spread diagnostic for a unit's measured target (diagnostic
+    only — the median stays the authority; DR targeted-re-derivation §4)."""
+    a = np.asarray(rows, dtype=np.float64)
+    med = np.median(a, axis=0)
+    q1, q3 = np.percentile(a, [25, 75], axis=0)
+    return {
+        "n_tokens": int(a.shape[0]),
+        "median_hz": [round(float(x), 1) for x in med],
+        "min_hz": [round(float(x), 1) for x in a.min(axis=0)],
+        "max_hz": [round(float(x), 1) for x in a.max(axis=0)],
+        "std_hz_ddof1": [round(float(x), 1) for x in a.std(axis=0, ddof=1)],
+        "iqr_hz": [round(float(x), 1) for x in (q3 - q1)],
+        "rel_iqr_pct": [round(float(x), 1)
+                        for x in (q3 - q1) / med * 100.0],
+        "rel_range_pct": [round(float(x), 1)
+                          for x in (a.max(axis=0) - a.min(axis=0))
+                          / med * 100.0],
+    }
+
+
 def _load_units() -> List[Dict[str, Any]]:
     ts = json.load(open(TESTSET, encoding="utf-8"))
     units = [u for u in ts["units"] if u.get("coda") == "none"]
@@ -159,6 +217,10 @@ def main() -> int:
                     help="write the extension_wave_1 SECTION ONLY to PATH "
                          "(determinism rebuild); default patches "
                          "certified_realization_set.json in place")
+    ap.add_argument("--targeted-rerun", action="store_true",
+                    help="registered re-run (DR 'Targeted re-derivation "
+                         "(Step 1 of 3a-2-1)'): replace the existing "
+                         "extension_wave_1 section with the merged rebuild")
     args = ap.parse_args()
 
     import torch  # noqa: F401  (adapter + waveguide are torch-backed)
@@ -206,6 +268,11 @@ def main() -> int:
     # D-YUE-02 Amendment A1 search bounds (bars unchanged)
     x_lo = float(np.log(cert.C4_AREA_FLOOR) + 1e-9)
     x_hi = float(np.log(rederive.AREA_MAX))
+    # Targeted re-derivation widened bounds (Step 1 of 3a-2-1; DR section
+    # pre-registered 2026-10-23 BEFORE execution): control floor lowered to
+    # the D6 physical window floor (factor 6 in area); x_hi unchanged.
+    # Bounds are search-space only — acceptance bars UNCHANGED.
+    x_lo_wide = float(np.log(rederive.AREA_MIN))
 
     # ---- carrier prior picks (shared solver cache) -------------------------
     carrier_picks: Dict[str, Any] = {}
@@ -234,56 +301,69 @@ def main() -> int:
                 best_k, best_d = k, d
         a19_start = carriers[best_k]
 
-        rd = rederive.rederive_vowel(solver, B, a19_start, tgt, label,
-                                     x_bounds=(x_lo, x_hi))
-        uniq: dict = {}
-        order: list = []
-        for c in rd["candidates"]:
-            k = _dedup_key(c["a19"])
-            if k not in uniq:
-                uniq[k] = {"rec": c, "sources": []}
-                order.append(k)
-            uniq[k]["sources"].append({
-                "start_index": c["start_index"],
-                "start_kind": c["start_kind"],
-                "seed": c["seed"],
-                "obj_final": c["obj_final"],
-            })
-        cands = []
-        for i, k in enumerate(order):
-            u = uniq[k]
-            c = dict(u["rec"])
-            picks = solver.formants(tuple(float(x) for x in c["a44"]))
-            c1 = cert.check_c1(picks, tgt)
-            c2 = cert.check_c2(picks, tgt)
-            c4 = cert.check_c4(np.asarray(c["a19"], dtype=np.float64),
-                               c["mean_abs_d2"])
-            for s in u["sources"]:
-                if s["start_index"] == 0:
-                    s["start_kind"] = f"carrier_prior:{best_k}"
-            cands.append({
-                "candidate_id": f"ext1.{uid}_cand_{i:02d}",
-                "source": {"starts": u["sources"],
-                           "obj_init": c["obj_init"],
-                           "obj_final": c["obj_final"],
-                           "generations": c["generations"],
-                           "population": c["population"],
-                           "waveguide_evals": c["waveguide_evals"]},
-                "a19": c["a19"],
-                "bspline_roundtrip_max_abs_m2":
-                    c["bspline_roundtrip_max_abs_m2"],
-                "solver_picks_hz": _fmt_picks(picks),
-                "criteria": {
-                    "C1": c1, "C2": c2, "C4": c4,
-                    "C3": {"applicable": False, "pass": True,
-                           "min": cert.C3_EO_RATIO_MIN,
-                           "note": "not_applicable: no e-o-style pair "
-                                   "exists within extension wave 1 "
-                                   "(10 distinct nuclei; Amendment 8)"},
-                },
-                "certified": None,  # Phase C
-            })
-            cands[-1]["_picks"] = picks
+        def run_phase(phase_label: str, x_bounds, n_starts, prefix: str):
+            rd = rederive.rederive_vowel(solver, B, a19_start, tgt,
+                                         phase_label, x_bounds=x_bounds,
+                                         n_starts=n_starts)
+            uniq: dict = {}
+            order: list = []
+            for c in rd["candidates"]:
+                k = _dedup_key(c["a19"])
+                if k not in uniq:
+                    uniq[k] = {"rec": c, "sources": []}
+                    order.append(k)
+                uniq[k]["sources"].append({
+                    "start_index": c["start_index"],
+                    "start_kind": c["start_kind"],
+                    "seed": c["seed"],
+                    "obj_final": c["obj_final"],
+                })
+            phase_cands = []
+            for i, k in enumerate(order):
+                u = uniq[k]
+                c = dict(u["rec"])
+                picks = solver.formants(tuple(float(x) for x in c["a44"]))
+                c1 = cert.check_c1(picks, tgt)
+                c2 = cert.check_c2(picks, tgt)
+                c4 = cert.check_c4(np.asarray(c["a19"], dtype=np.float64),
+                                   c["mean_abs_d2"])
+                for s in u["sources"]:
+                    if s["start_index"] == 0:
+                        s["start_kind"] = f"carrier_prior:{best_k}"
+                phase_cands.append({
+                    "candidate_id": f"{prefix}.{uid}_cand_{i:02d}",
+                    "source": {"starts": u["sources"],
+                               "obj_init": c["obj_init"],
+                               "obj_final": c["obj_final"],
+                               "generations": c["generations"],
+                               "population": c["population"],
+                               "waveguide_evals": c["waveguide_evals"]},
+                    "a19": c["a19"],
+                    "bspline_roundtrip_max_abs_m2":
+                        c["bspline_roundtrip_max_abs_m2"],
+                    "solver_picks_hz": _fmt_picks(picks),
+                    "criteria": {
+                        "C1": c1, "C2": c2, "C4": c4,
+                        "C3": {"applicable": False, "pass": True,
+                               "min": cert.C3_EO_RATIO_MIN,
+                               "note": "not_applicable: no e-o-style pair "
+                                       "exists within extension wave 1 "
+                                       "(10 distinct nuclei; Amendment 8)"},
+                    },
+                    "certified": None,  # Phase C
+                })
+                phase_cands[-1]["_picks"] = picks
+            return phase_cands
+
+        cands = run_phase(label, (x_lo, x_hi), None, "ext1")
+        targeted = uid in TARGETED_UNITS
+        if targeted:
+            # Step 1 of 3a-2-1 (DR, pre-registered 2026-10-23): second
+            # registered phase — 8 starts, widened control floor, ext1r
+            # seed-label namespace. Bars/selection/target unchanged.
+            cands += run_phase(f"{TARGETED_LABEL_PREFIX}.{uid}",
+                               (x_lo_wide, x_hi), TARGETED_N_STARTS,
+                               TARGETED_LABEL_PREFIX)
 
         # ---- Phase C: certification flags ----------------------------------
         for c in cands:
@@ -310,10 +390,11 @@ def main() -> int:
         else:
             sel_cand = None
             rationale = ("CERTIFICATION FINDING: no candidate passed "
-                         "C1-C5 (recorded, not forced; Amendment 8)")
+                         "C1-C5 (recorded, not forced; Amendment 8; "
+                         "targeted re-derivation included where executed)")
 
         m = meas[e["character"]]
-        units_out.append({
+        unit_out = {
             "target_unit_id": uid,
             "character": e["character"],
             "phonological_form": e["phonological_form"],
@@ -373,7 +454,30 @@ def main() -> int:
                                 else "renderer FROZEN: registry adoption "
                                      "pending"),
             },
-        })
+        }
+        if targeted:
+            unit_out["target_spread_diagnostic"] = dict(
+                _spread_diag(m["meas"]),
+                note="per-token spread of the measured target (diagnostic "
+                     "ONLY; the median stays the fixed identity authority — "
+                     "no re-medianing; DR targeted re-derivation lever 4)",
+                finding=TARGETED_FINDINGS[uid],
+            )
+            unit_out["provenance"]["targeted_rederivation"] = {
+                "dr_section": TARGETED_DR_SECTION,
+                "order": "Step 1 of principal order 3a-2-1",
+                "phase_label": f"{TARGETED_LABEL_PREFIX}.{uid}",
+                "n_starts": TARGETED_N_STARTS,
+                "x_bounds_log": [round(x_lo_wide, 9), round(x_hi, 9)],
+                "x_bounds_change": (
+                    "x_lo log(0.3e-4)+1e-9 -> log(5.0e-6) (control floor "
+                    "lowered factor 6 to the D6 physical window floor); "
+                    "x_hi unchanged log(2.0e-3); search-space only — "
+                    "acceptance bars UNCHANGED"),
+                "seed_rule": ("SEED_BASE + crc32('normative-closed-loop|"
+                              "ext1r.<target_unit_id>|<start>')"),
+            }
+        units_out.append(unit_out)
 
     # ---- assemble section ----------------------------------------------------
     section = {
@@ -441,6 +545,38 @@ def main() -> int:
                         "path bit-exact default)",
             },
         },
+        "targeted_rederivation": {
+            "dr_section": TARGETED_DR_SECTION,
+            "order": "Step 1 of principal order 3a-2-1 (repo head 00b5efb)",
+            "units": list(TARGETED_UNITS),
+            "n_starts": TARGETED_N_STARTS,
+            "label_prefix": TARGETED_LABEL_PREFIX,
+            "seed_rule": ("SEED_BASE + crc32('normative-closed-loop|"
+                          "ext1r.<target_unit_id>|<start>')"),
+            "x_bounds_log_wave1": [round(x_lo, 9), round(x_hi, 9)],
+            "x_bounds_log_widened": [round(x_lo_wide, 9), round(x_hi, 9)],
+            "x_bounds_change": (
+                "per-unit: x_lo log(0.3e-4)+1e-9 -> log(5.0e-6) (control "
+                "floor lowered factor 6 to the D6 physical window floor); "
+                "x_hi unchanged log(2.0e-3); search-space only — "
+                "acceptance bars UNCHANGED"),
+            "acceptance": ("UNCHANGED: C1 d_id <= 0.10, C2 spacing <= 0.05, "
+                           "C3 n/a (no pair in wave 1), C4 min a19 >= "
+                           "0.3e-4 + smoothness — NO threshold changes; "
+                           "candidates below the C4 floor (now reachable) "
+                           "FAIL C4 unchanged"),
+            "selection_rule": ("unchanged (lowest C1 among certified; "
+                               "tie-breaks C2 residual sum, candidate_id); "
+                               "ext1 + ext1r namespaces merge per unit"),
+            "target_authority": ("per-unit measured medians UNCHANGED (no "
+                                 "re-medianing); per-token spread diagnostic "
+                                 "recorded per targeted unit (diagnostic "
+                                 "only; huge spread = registered FINDING)"),
+            "stop_rule": ("if still failing after 8 widened starts -> "
+                          "recorded CERTIFICATION_FAILED, wave stays 8/10 "
+                          "+ 2 failed; a THIRD attempt requires a new "
+                          "ruling"),
+        },
         "certification_thresholds": {
             "C1_d_id_max": cert.C1_D_ID_MAX,
             "C2_spacing_rel_max": cert.C2_SPACING_REL_MAX,
@@ -466,14 +602,26 @@ def main() -> int:
         _summary(section, args.out)
         return 0
 
-    # ---- patch the main artifact (ADD-ONLY) --------------------------------
+    # ---- patch the main artifact (ADD-ONLY, or registered targeted rerun) --
     with open(ARTIFACT, encoding="utf-8") as f:
         art = json.load(f)
     if SECTION_KEY in art:
-        print(f"FAIL: {ARTIFACT} already contains '{SECTION_KEY}' — the "
-              "extension is add-only; remove the section first (registered "
-              "re-run requires a DR amendment).", file=sys.stderr)
-        return 1
+        if not getattr(args, "targeted_rerun", False):
+            print(f"FAIL: {ARTIFACT} already contains '{SECTION_KEY}' — the "
+                  "extension is add-only; remove the section first (registered "
+                  "re-run requires a DR amendment).", file=sys.stderr)
+            return 1
+        # DR "Targeted re-derivation (Step 1 of 3a-2-1)" is pre-registered;
+        # this mode REPLACES the section with the merged rebuild (the 8
+        # previously-certified units are seed-deterministic and come out
+        # bit-identical; zoi/taai gain the ext1r candidate phase).
+        prev_cert = {u["target_unit_id"]: len(u.get("certified_members", []))
+                     for u in art[SECTION_KEY].get("wave_enumeration", {})
+                     .get("units", [])} if isinstance(
+            art[SECTION_KEY].get("wave_enumeration"), dict) else {}
+        print("TARGETED RERUN in force (DR pre-registered): replacing "
+              f"'{SECTION_KEY}' — previously certified counts: {prev_cert}",
+              file=sys.stderr)
     art[SECTION_KEY] = section
     with open(ARTIFACT, "w", encoding="utf-8") as f:
         json.dump(art, f, indent=1, ensure_ascii=False)
