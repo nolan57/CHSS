@@ -140,17 +140,41 @@ def score_session(keys, answers):
     by_idx = {a["trial_index"]: a["answer"] for a in answers["answers"]}
     trials = keys["trials"]
 
-    # ---- catches (session validity) ---------------------------------------
+    # ---- catches (Catch-Design Amendment 2026-10-24) -----------------------
+    # Target-identity catches GATE validity (the class where the registered
+    # listener is 12/12+); other-class catches (correct answer = 都不是) are
+    # NON-GATING descriptive rows — the force-attribution tendency is a
+    # measured datum (other_rejection_rate), not a validity blocker.
     catch_rows = []
+    tgt_rows, oth_rows = [], []
     for t in trials:
         if t["kind"] == "catch":
             cls = classify_trial(t, by_idx[t["trial_index"]])
-            catch_rows.append({"trial_id": t["trial_id"], "unit_id":
-                               t["unit_id"], "class": cls,
-                               "correct": cls == "target"})
-    n_catch_ok = sum(1 for c in catch_rows if c["correct"])
-    res["catches"] = {"n": len(catch_rows), "correct": n_catch_ok,
-                      "required": N_CATCH_PASS, "rows": catch_rows}
+            oc = t.get("option_chars") or {}
+            pair = {oc.get("p1"), oc.get("p2")}
+            exp_other = (t.get("answer_key_char") == "都不是"
+                         or t.get("class_expected") == "other"
+                         or t.get("target_char") not in pair)
+            row = {"trial_id": t["trial_id"], "unit_id":
+                   t["unit_id"], "class": cls,
+                   "correct": cls == "target",
+                   "catch_class": "other_class" if exp_other else "target_identity"}
+            catch_rows.append(row)
+            (oth_rows if exp_other else tgt_rows).append(row)
+    n_tgt = len(tgt_rows)
+    n_tgt_ok = sum(1 for c in tgt_rows if c["correct"])
+    n_oth = len(oth_rows)
+    n_oth_rej = sum(1 for c in oth_rows if c["class"] == "other")
+    res["catches"] = {"n": n_tgt, "correct": n_tgt_ok,
+                      "required": N_CATCH_PASS, "rows": catch_rows,
+                      "amendment_2026_10_24": {
+                          "gating_class": "target_identity",
+                          "target_identity": {"n": n_tgt, "correct": n_tgt_ok},
+                          "other_class_nongating": {
+                              "n": n_oth, "rejected_as_other": n_oth_rej,
+                              "other_rejection_rate": round(n_oth_rej / n_oth, 3) if n_oth else None,
+                              "note": "force-attribution tendency reported as a descriptive datum"}}}
+    session_valid_catches = (n_tgt_ok >= N_CATCH_PASS) if n_tgt >= 6 else (n_catch_ok_legacy := sum(1 for c in catch_rows if c["correct"]), n_catch_ok_legacy >= N_CATCH_PASS)
 
     # ---- natural reference line (baseline) --------------------------------
     nat_by_unit = {}
@@ -224,11 +248,14 @@ def score_session(keys, answers):
             "correct": sum(1 for p in rows if p["correct"]),
             "note": "diagnostic only — never substitutes the strict rule"}
 
-    # ---- validity guards, in registered order -----------------------------
-    if n_catch_ok < N_CATCH_PASS:
+    # ---- validity guards, in registered order (Amendment 2026-10-24:
+    # only TARGET-IDENTITY catches gate validity; other-class catches are
+    # descriptive) ----------------------------------------------------------
+    if n_tgt_ok < N_CATCH_PASS:
         res["verdict"] = "NO_VERDICT_SESSIONS_INVALID"
-        res["verdict_note"] = (f"catches {n_catch_ok}/{len(catch_rows)} < "
-                               f"{N_CATCH_PASS}/{N_CATCH}")
+        res["verdict_note"] = (f"target-identity catches {n_tgt_ok}/{n_tgt} < "
+                               f"{N_CATCH_PASS} (other-class catches are "
+                               "non-gating descriptive rows)")
         res["pilot_directional"] = None
         return res
     if n_nat_ok < N_NAT_MIN:

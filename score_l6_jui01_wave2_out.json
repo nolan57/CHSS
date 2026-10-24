@@ -2,7 +2,7 @@
  "gate": "L6-JUI-01 WAVE 2 scorer (DR s16 amendment + section 10 machinery)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
  "governing_amendment": "s16 (wave-2 unit set; directional pilot until N>=5; no natural line — s16.5/s16.7)",
- "date": "2026-10-24T06:24:37.508355+00:00",
+ "date": "2026-10-24T13:19:10.377506+00:00",
  "session": "l6_jui01_wave2",
  "effective_n": 9,
  "listener": "001",
@@ -16,40 +16,59 @@
     "trial_id": "l6_jui01_w2_t02",
     "unit_id": "jui_di",
     "class": "other",
-    "correct": false
+    "correct": false,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_w2_t05",
     "unit_id": "jui_bo",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_w2_t06",
     "unit_id": "jui_de",
     "class": "other",
-    "correct": false
+    "correct": false,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_w2_t18",
     "unit_id": "jui_bu",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_w2_t21",
     "unit_id": "jui_ba",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_w2_t23",
     "unit_id": "jui_ba",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    }
   ],
-  "registered_choice": "base session catch cuts + option pairs REUSED (DR s16.6)"
+  "registered_choice": "base session catch cuts + option pairs REUSED (DR s16.6)",
+  "amendment_2026_10_24": {
+   "gating_class": "target_identity",
+   "target_identity": {
+    "n": 6,
+    "correct": 4
+   },
+   "other_class_nongating": {
+    "n": 0,
+    "rejected_as_other": 0,
+    "other_rejection_rate": null,
+    "note": "force-attribution tendency reported as a descriptive datum"
+   }
+  }
  },
  "dss_unit_level": {
   "per_unit": {
@@ -291,6 +310,6 @@
   }
  },
  "verdict": "NO_VERDICT_SESSIONS_INVALID",
- "verdict_note": "catches 4/6 < 5/6",
+ "verdict_note": "target-identity catches 4/6 < 5/6",
  "pilot_directional": null
 }

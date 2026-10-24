@@ -1,7 +1,7 @@
 {
  "gate": "L6-JUI-01 scorer (DR section 10 registered rules)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
- "date": "2026-10-07T10:51:40.666461+00:00",
+ "date": "2026-10-24T13:19:10.484703+00:00",
  "session": "l6_jui01",
  "clarification_1_effective_n": 5,
  "listener": "001",
@@ -15,39 +15,58 @@
     "trial_id": "l6_jui01_t04",
     "unit_id": "jui_de",
     "class": "other",
-    "correct": false
+    "correct": false,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_t05",
     "unit_id": "jui_ba",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_t07",
     "unit_id": "jui_bu",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_t09",
     "unit_id": "jui_di",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_t11",
     "unit_id": "jui_bo",
     "class": "other",
-    "correct": false
+    "correct": false,
+    "catch_class": "target_identity"
    },
    {
     "trial_id": "l6_jui01_t13",
     "unit_id": "jui_ba",
     "class": "target",
-    "correct": true
+    "correct": true,
+    "catch_class": "target_identity"
    }
-  ]
+  ],
+  "amendment_2026_10_24": {
+   "gating_class": "target_identity",
+   "target_identity": {
+    "n": 6,
+    "correct": 4
+   },
+   "other_class_nongating": {
+    "n": 0,
+    "rejected_as_other": 0,
+    "other_rejection_rate": null,
+    "note": "force-attribution tendency reported as a descriptive datum"
+   }
+  }
  },
  "natural_reference": {
   "per_unit": {
@@ -236,6 +255,6 @@
   }
  },
  "verdict": "NO_VERDICT_SESSIONS_INVALID",
- "verdict_note": "catches 4/6 < 5/6",
+ "verdict_note": "target-identity catches 4/6 < 5 (other-class catches are non-gating descriptive rows)",
  "pilot_directional": null
 }
