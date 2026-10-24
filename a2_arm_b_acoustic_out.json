@@ -1,0 +1,330 @@
+{
+ "stage": "A2 arm B — paired renders + acoustic measurement (DR s11.4)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md s11",
+ "date": "2026-10-24",
+ "arm_a": "fresh renders, frozen production path (no source configuration)",
+ "arm_b": "same trajectories with singer_source_configuration.json loaded (source module ONLY)",
+ "units": {
+  "f0385": [
+   "a",
+   "i",
+   "u",
+   "e",
+   "o"
+  ],
+  "natF0_matched": [
+   "a@288.7",
+   "i@235.9",
+   "i@324.1",
+   "e@290.4",
+   "u@370.1"
+  ],
+  "excluded_flagged_spans": [
+   "u@394.4",
+   "o@264.8"
+  ]
+ },
+ "acceptance_bands": {
+  "natural_hnr_db": [
+   10.7,
+   24.4
+  ],
+  "natural_ap_4k_8k": [
+   0.55,
+   0.76
+  ],
+  "natural_jitter_local": [
+   0.0028,
+   0.03
+  ],
+  "natural_shimmer_local": [
+   0.0166,
+   0.1763
+  ],
+  "d_id_max_vs_arm_a": 0.1
+ },
+ "calibration": {
+  "unit": "final a @ 385 Hz (interior 0.08-0.40 s, RMS 0.10)",
+  "arm_a_reference": {
+   "hnr_db": 16.965,
+   "ap_4k_8k": 0.7557
+  },
+  "sweep": [
+   {
+    "hf_noise_gain": 0.0,
+    "hnr_db": 8.357,
+    "ap_4k_8k": 0.7734,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 9.193
+   },
+   {
+    "hf_noise_gain": 0.02,
+    "hnr_db": 6.522,
+    "ap_4k_8k": 0.7718,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 11.028
+   },
+   {
+    "hf_noise_gain": 0.05,
+    "hnr_db": 3.144,
+    "ap_4k_8k": 0.7722,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 14.406
+   },
+   {
+    "hf_noise_gain": 0.1,
+    "hnr_db": -0.964,
+    "ap_4k_8k": 0.8168,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 18.514
+   },
+   {
+    "hf_noise_gain": 0.15,
+    "hnr_db": -3.117,
+    "ap_4k_8k": 0.9802,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 20.667
+   },
+   {
+    "hf_noise_gain": 0.2,
+    "hnr_db": -3.189,
+    "ap_4k_8k": 0.9995,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 20.739
+   },
+   {
+    "hf_noise_gain": 0.3,
+    "hnr_db": -1.515,
+    "ap_4k_8k": 1.0,
+    "ap_in_band": false,
+    "hnr_dist_to_band_center": 19.065
+   }
+  ],
+  "chosen": null,
+  "note": "Layer-3 jitter/shimmer used AS MEASURED (scale 1.0); hf_noise_gain fitted at the acoustic level against the measured natural 4-8 kHz band; HNR distance to the natural-band center breaks ties."
+ },
+ "stimuli": [
+  {
+   "unit": "final_a_f0385",
+   "vowel": "a",
+   "f0_hz": 385.0,
+   "arm_a": {
+    "rms_raw": 0.3043303846767873,
+    "hnr_db": 16.96457752683881,
+    "cpp_db": 0.7227553933709405,
+    "tilt_db_per_hz": -0.0025993582146778657,
+    "F1": 706.30410968182,
+    "F2": 1647.9334490363672,
+    "F3": 3163.9886867257837,
+    "F4": 4491.807695215231,
+    "BW1": 227.44331853209488,
+    "BW2": 797.4294485409079,
+    "BW3": 494.2916086883506,
+    "BW4": 763.1866992009545,
+    "jitter_local": 0.004837755668532217,
+    "shimmer_local": 0.02704092985917007,
+    "ap_0_1k": 0.0036187536121908216,
+    "ap_1k_2k": 0.032496202604072336,
+    "ap_2k_4k": 0.5171002065744719,
+    "ap_4k_8k": 0.7556666035488367,
+    "envelope_distance_db": 10.386460181204969,
+    "formants_f123": [
+     682.93,
+     1420.38,
+     2667.04
+    ]
+   },
+   "arm_b": {
+    "rms_raw": 0.28020293178144473,
+    "hnr_db": 8.357045136265583,
+    "cpp_db": 0.5291756817956365,
+    "tilt_db_per_hz": -0.002523199788558282,
+    "F1": 574.7200955081323,
+    "F2": 2004.3026945146617,
+    "F3": 3077.9074630891855,
+    "F4": 4153.752964784736,
+    "BW1": 657.207364065973,
+    "BW2": 820.3672168824614,
+    "BW3": 666.4535093540603,
+    "BW4": 564.2132276334768,
+    "jitter_local": 0.01990619342308317,
+    "shimmer_local": 0.15049077584053136,
+    "ap_0_1k": 0.003645996247059097,
+    "ap_1k_2k": 0.03313244323695692,
+    "ap_2k_4k": 0.5341058024161222,
+    "ap_4k_8k": 0.773378445634352,
+    "envelope_distance_db": 9.512584441436097,
+    "formants_f123": [
+     445.54,
+     1444.14,
+     2651.15
+    ]
+   },
+   "d_id": {
+    "armB_vs_armA": 0.3056,
+    "armB_vs_certified": 0.2719,
+    "armA_vs_certified": 0.1117,
+    "caveat": "audio-side LPC formants at 385 Hz: harmonic locking pre-declared (FE-W1R-01 Amendment A1); the STOP gate is armB_vs_armA (DR s11.4)"
+   }
+  }
+ ],
+ "summary": {
+  "arm_a": {
+   "f0385": {
+    "hnr_db": {
+     "mean": 16.9646,
+     "n": 1
+    },
+    "cpp_db": {
+     "mean": 0.7228,
+     "n": 1
+    },
+    "tilt_db_per_hz": {
+     "mean": -0.0026,
+     "n": 1
+    },
+    "jitter_local": {
+     "mean": 0.0048,
+     "n": 1
+    },
+    "shimmer_local": {
+     "mean": 0.027,
+     "n": 1
+    },
+    "ap_4k_8k": {
+     "mean": 0.7557,
+     "n": 1
+    },
+    "envelope_distance_db": {
+     "mean": 10.3865,
+     "n": 1
+    }
+   },
+   "all_units": {
+    "hnr_db": {
+     "mean": 16.9646,
+     "n": 1
+    },
+    "cpp_db": {
+     "mean": 0.7228,
+     "n": 1
+    },
+    "tilt_db_per_hz": {
+     "mean": -0.0026,
+     "n": 1
+    },
+    "jitter_local": {
+     "mean": 0.0048,
+     "n": 1
+    },
+    "shimmer_local": {
+     "mean": 0.027,
+     "n": 1
+    },
+    "ap_4k_8k": {
+     "mean": 0.7557,
+     "n": 1
+    },
+    "envelope_distance_db": {
+     "mean": 10.3865,
+     "n": 1
+    }
+   }
+  },
+  "arm_b": {
+   "f0385": {
+    "hnr_db": {
+     "mean": 8.357,
+     "n": 1
+    },
+    "cpp_db": {
+     "mean": 0.5292,
+     "n": 1
+    },
+    "tilt_db_per_hz": {
+     "mean": -0.0025,
+     "n": 1
+    },
+    "jitter_local": {
+     "mean": 0.0199,
+     "n": 1
+    },
+    "shimmer_local": {
+     "mean": 0.1505,
+     "n": 1
+    },
+    "ap_4k_8k": {
+     "mean": 0.7734,
+     "n": 1
+    },
+    "envelope_distance_db": {
+     "mean": 9.5126,
+     "n": 1
+    }
+   },
+   "all_units": {
+    "hnr_db": {
+     "mean": 8.357,
+     "n": 1
+    },
+    "cpp_db": {
+     "mean": 0.5292,
+     "n": 1
+    },
+    "tilt_db_per_hz": {
+     "mean": -0.0025,
+     "n": 1
+    },
+    "jitter_local": {
+     "mean": 0.0199,
+     "n": 1
+    },
+    "shimmer_local": {
+     "mean": 0.1505,
+     "n": 1
+    },
+    "ap_4k_8k": {
+     "mean": 0.7734,
+     "n": 1
+    },
+    "envelope_distance_db": {
+     "mean": 9.5126,
+     "n": 1
+    }
+   }
+  },
+  "natural_reference_from_a1": {
+   "hnr_band_db": [
+    10.7,
+    24.4
+   ],
+   "ap_4k_8k_band": [
+    0.55,
+    0.76
+   ],
+   "jitter_local_range": [
+    0.0028,
+    0.03
+   ],
+   "shimmer_local_range": [
+    0.0166,
+    0.1763
+   ],
+   "dss_a1_hnr_mean_f0385": 48.84559419223568
+  },
+  "acceptance": {
+   "hnr_arm_a_mean": 16.9646,
+   "hnr_arm_b_mean": 8.357,
+   "natural_band_center": 17.549999999999997,
+   "arm_b_moved_toward_natural": false,
+   "hnr_b_in_natural_band": false
+  }
+ },
+ "stop_conditions": {
+  "formant_drift": "final_a_f0385: d_id(armB vs armA)=0.3056 > 0.1 — STOP (DR s11.4)",
+  "triggered": true
+ },
+ "registered_deviations": [
+  "no hf_noise_gain put ap_4k_8k inside the natural band — keeping gain 0.0 and recording the sweep"
+ ]
+}

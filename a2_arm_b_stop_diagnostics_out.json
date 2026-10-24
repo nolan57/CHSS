@@ -1,0 +1,195 @@
+{
+ "stage": "A2 arm B STOP diagnostics (post-halt attribution; DR s11.4)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md s11",
+ "date": "2026-10-24",
+ "stop_event": "final_a_f0385 audio-side LPC d_id(armB vs armA)=0.3056 > 0.10 (registered instrument FE-AE-01 lpc_formants)",
+ "role": "attribution evidence for the STOP report; no gate verdicts, no acceptance claims",
+ "D1_waveguide_solver_geometry_drift": [
+  {
+   "vowel": "a",
+   "geometries_bit_identical": true,
+   "arm_a_solver_mean_f123": [
+    640.0,
+    1490.0,
+    2650.0
+   ],
+   "arm_b_solver_mean_f123": [
+    640.0,
+    1490.0,
+    2650.0
+   ],
+   "d_id_solver": 0.0
+  },
+  {
+   "vowel": "i",
+   "geometries_bit_identical": true,
+   "arm_a_solver_mean_f123": [
+    490.0,
+    1590.0,
+    2740.0
+   ],
+   "arm_b_solver_mean_f123": [
+    490.0,
+    1590.0,
+    2740.0
+   ],
+   "d_id_solver": 0.0
+  },
+  {
+   "vowel": "u",
+   "geometries_bit_identical": true,
+   "arm_a_solver_mean_f123": [
+    460.0,
+    1310.0,
+    2770.0
+   ],
+   "arm_b_solver_mean_f123": [
+    460.0,
+    1310.0,
+    2770.0
+   ],
+   "d_id_solver": 0.0
+  },
+  {
+   "vowel": "e",
+   "geometries_bit_identical": true,
+   "arm_a_solver_mean_f123": [
+    550.0,
+    1480.0,
+    2770.0
+   ],
+   "arm_b_solver_mean_f123": [
+    550.0,
+    1480.0,
+    2770.0
+   ],
+   "d_id_solver": 0.0
+  },
+  {
+   "vowel": "o",
+   "geometries_bit_identical": true,
+   "arm_a_solver_mean_f123": [
+    580.0,
+    1330.0,
+    2710.0
+   ],
+   "arm_b_solver_mean_f123": [
+    580.0,
+    1330.0,
+    2710.0
+   ],
+   "d_id_solver": 0.0
+  }
+ ],
+ "D2_ablation": {
+  "A": {
+   "variant": "A",
+   "description": "frozen path",
+   "f123_lpc": [
+    682.93,
+    1420.38,
+    2667.04
+   ],
+   "hnr_db": 16.965,
+   "ap_4k_8k": 0.7557,
+   "jitter_local": 0.004837755668532217,
+   "shimmer_local": 0.02704092985917007,
+   "d_id_vs_A": 0.0
+  },
+  "B0": {
+   "variant": "B0",
+   "description": "fitted LF pulse only (jitter=shimmer=hf=0)",
+   "f123_lpc": [
+    443.2,
+    1445.77,
+    2645.91
+   ],
+   "hnr_db": 9.423,
+   "ap_4k_8k": 0.7695,
+   "jitter_local": 0.014899390055771013,
+   "shimmer_local": 0.09422558268419234,
+   "d_id_vs_A": 0.3127
+  },
+  "B1": {
+   "variant": "B1",
+   "description": "B0 + measured cycle variation (hf=0)",
+   "f123_lpc": [
+    445.54,
+    1444.14,
+    2651.15
+   ],
+   "hnr_db": 8.357,
+   "ap_4k_8k": 0.7734,
+   "jitter_local": 0.01990619342308317,
+   "shimmer_local": 0.15049077584053136,
+   "d_id_vs_A": 0.3056
+  },
+  "B2": {
+   "variant": "B2",
+   "description": "full configuration (halted arm B)",
+   "f123_lpc": [
+    445.54,
+    1444.14,
+    2651.15
+   ],
+   "hnr_db": 8.357,
+   "ap_4k_8k": 0.7734,
+   "jitter_local": 0.01990619342308317,
+   "shimmer_local": 0.15049077584053136,
+   "d_id_vs_A": 0.3056
+  }
+ },
+ "D3_fresh_arm_a_baseline": [
+  {
+   "vowel": "a",
+   "hnr_db": 16.965,
+   "jitter_local": 0.004837755668532217,
+   "shimmer_local": 0.02704092985917007,
+   "ap_4k_8k": 0.7557,
+   "hnr_in_natural_band": true,
+   "ap_in_natural_band": true
+  },
+  {
+   "vowel": "i",
+   "hnr_db": 22.811,
+   "jitter_local": 0.005880602646688879,
+   "shimmer_local": 0.021879144431226655,
+   "ap_4k_8k": 0.7647,
+   "hnr_in_natural_band": true,
+   "ap_in_natural_band": false
+  },
+  {
+   "vowel": "u",
+   "hnr_db": 26.695,
+   "jitter_local": 0.004161744024217814,
+   "shimmer_local": 0.017849474820390468,
+   "ap_4k_8k": 0.744,
+   "hnr_in_natural_band": false,
+   "ap_in_natural_band": true
+  },
+  {
+   "vowel": "e",
+   "hnr_db": 18.848,
+   "jitter_local": 0.007185491522650003,
+   "shimmer_local": 0.031395945498696,
+   "ap_4k_8k": 0.7591,
+   "hnr_in_natural_band": true,
+   "ap_in_natural_band": true
+  },
+  {
+   "vowel": "o",
+   "hnr_db": 19.806,
+   "jitter_local": 0.008269087573309545,
+   "shimmer_local": 0.031181279939844656,
+   "ap_4k_8k": 0.7874,
+   "hnr_in_natural_band": true,
+   "ap_in_natural_band": false
+  }
+ ],
+ "registered_deviations": [],
+ "D3_summary": {
+  "hnr_in_natural_band": "4/5",
+  "ap_4k_8k_in_natural_band": "3/5",
+  "finding": "fresh arm-A renders (current frozen path, post-d53fe2b aspiration map) vs the A1 natural bands; A1's current_dss group was measured on stale provenance wavs (registered in arm_b_render_gate_out.json)"
+ }
+}

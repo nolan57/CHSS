@@ -1,0 +1,116 @@
+{
+ "stage": "A2 arm B seam gate — default-path bit-exactness + seam activation (DR s11.3)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md s11",
+ "date_utc": "2026-10-24T10:34:50Z",
+ "reference": "D:\\Docs\\SS\\DSS_project\\render_wave1_regression_prefix_ref.json",
+ "reference_date_utc": "2026-10-24T01:24:43Z",
+ "registered_observation_manifest_stale": "audition_runtime/manifest.json buffer hashes are from the 2026-10-03 run (pre-d53fe2b aspiration F0-regime map); the frozen-path authority for bit-exactness is the FE-W1R-01 prefix regression reference. A1's current_dss wavs inherit the stale provenance; A2 arm A renders fresh through the current frozen path for the paired comparison.",
+ "G1_default_path_bit_exact": {
+  "cases": {
+   "final_a_f0385": {
+    "rendered": "c0a586c500827075",
+    "reference": "c0a586c500827075",
+    "match": true
+   },
+   "final_a_f0120": {
+    "rendered": "c03f0c051609f206",
+    "reference": "c03f0c051609f206",
+    "match": true
+   },
+   "final_i_f0385": {
+    "rendered": "630dd564190bcb9d",
+    "reference": "630dd564190bcb9d",
+    "match": true
+   },
+   "final_i_f0120": {
+    "rendered": "f7b225b5d0dae957",
+    "reference": "f7b225b5d0dae957",
+    "match": true
+   },
+   "final_u_f0385": {
+    "rendered": "308c0d0cde144417",
+    "reference": "308c0d0cde144417",
+    "match": true
+   },
+   "final_u_f0120": {
+    "rendered": "4c6e05aae9effd64",
+    "reference": "4c6e05aae9effd64",
+    "match": true
+   },
+   "final_e_f0385": {
+    "rendered": "5ebaacd1dea6fb80",
+    "reference": "5ebaacd1dea6fb80",
+    "match": true
+   },
+   "final_e_f0120": {
+    "rendered": "c7d16fc6a8259891",
+    "reference": "c7d16fc6a8259891",
+    "match": true
+   },
+   "final_o_f0385": {
+    "rendered": "ea43c27761a3854f",
+    "reference": "ea43c27761a3854f",
+    "match": true
+   },
+   "final_o_f0120": {
+    "rendered": "0df66f6957f142ca",
+    "reference": "0df66f6957f142ca",
+    "match": true
+   },
+   "cv_b_a_385": {
+    "rendered": "569a910bfcb6833f",
+    "reference": "569a910bfcb6833f",
+    "match": true
+   }
+  },
+  "pass": true
+ },
+ "G2_seam_active": {
+  "arm_a_sha16": "c0a586c500827075",
+  "arm_b_sha16": "55d1ae660a783910",
+  "arm_b_sha16_repeat": "55d1ae660a783910",
+  "differs_from_arm_a": true,
+  "deterministic": true,
+  "finite": true,
+  "pass": true
+ },
+ "G3_no_config_determinism": {
+  "pass": true,
+  "a_385": {
+   "sha1": "c0a586c500827075",
+   "sha2": "c0a586c500827075",
+   "identical": true
+  }
+ },
+ "per_stimulus": {
+  "final_a_f0385": {
+   "G4_formant_preservation": {
+    "d_id_armB_vs_armA": 0.3056,
+    "max": 0.1,
+    "ok": false,
+    "STOP_condition_triggered": true
+   },
+   "G5_acceptance": {
+    "hnr_arm_a": 16.96457752683881,
+    "hnr_arm_b": 8.357045136265583,
+    "natural_band": [
+     10.7,
+     24.4
+    ],
+    "hnr_in_natural_band": false,
+    "jitter_arm_b": 0.01990619342308317,
+    "shimmer_arm_b": 0.15049077584053136,
+    "jitter_in_natural_range": true,
+    "shimmer_in_natural_range": true,
+    "ap_4k_8k_arm_b": 0.773378445634352,
+    "ap_4k_8k_in_band": false,
+    "finite_stable": true
+   }
+  }
+ },
+ "pass_all": false,
+ "G4_formant_preservation_all": {
+  "pass": false,
+  "stop_condition_triggered": true
+ }
+}

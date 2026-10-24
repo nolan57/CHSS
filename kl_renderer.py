@@ -72,7 +72,8 @@ class KLRenderer(Renderer):
     renderer_id = "kl44"
 
     def __init__(self, params: Optional[Mapping[str, float]] = None,
-                 lf_controls: Optional[Mapping[str, float]] = None):
+                 lf_controls: Optional[Mapping[str, float]] = None,
+                 source_config: Optional[Mapping[str, Any]] = None):
         self.params = dict(DEFAULT_PARAMS)
         if params:
             self.params.update({k: float(v) for k, v in params.items()})
@@ -82,6 +83,14 @@ class KLRenderer(Renderer):
         }
         if lf_controls:
             self.lf_controls.update({k: float(v) for k, v in lf_controls.items()})
+        # A2 arm B seam (Study DR s11.3, DR-1 authorized, source module ONLY):
+        # a singer source configuration replaces the fixed-LF source output
+        # on the constant-F0 path ONLY when explicitly loaded here. With
+        # source_config=None the code path below is byte-identical to the
+        # pre-seam renderer (verified by verify_a2_arm_b_gate.py against the
+        # FE-W1R-01 prefix reference hashes). The glide path (lf_flow_f0t)
+        # is NOT routed through the configuration — registered deferral.
+        self.source_config = dict(source_config) if source_config else None
         self._wg: Optional[TractWaveguide] = None
 
     def prepare(self, ctx: RuntimeContext, state: RuntimeState) -> None:
@@ -145,6 +154,16 @@ class KLRenderer(Renderer):
                 omega=ctrl["omega"], larynx_r=ctrl["larynx_r"],
                 attack=ctrl["attack"],
             )
+        elif self.source_config is not None:
+            # A2 arm B seam: fitted singer source (LF pulse + cycle variation
+            # + band-aware aspiration) from the loaded configuration. Source
+            # module ONLY — geometry/F0/duration targets and everything
+            # downstream are untouched (Study DR s11.3).
+            from differentiable.singer_source import singer_source_u16k
+            u_np = singer_source_u16k(
+                f0, n_src, int(ctx.sample_rate), self.source_config)
+            u_g = torch.from_numpy(
+                np.asarray(u_np, dtype=np.float32)).unsqueeze(0)
         else:
             u_g, _ = lf_flow(
                 f0, ctrl["tension"], ctrl["airflow"], ctrl["omega"],

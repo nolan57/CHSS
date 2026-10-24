@@ -1,0 +1,106 @@
+{
+ "config": "singer_source_configuration",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md s11",
+ "date": "2026-10-24",
+ "singer": {
+  "reference": "user reference clip D:/Docs/output/prompt/1988-2-04_000.wav (TextGrid spans a/i/e) + real_singing_bench rs_*_real.wav (u/o) — the 7 A1 natural spans",
+  "f0_range_hz_fitted": [
+   235.9,
+   370.1
+  ]
+ },
+ "layer1_identity": {
+  "controls": {
+   "tension": 1.0,
+   "airflow": 0.4,
+   "omega": 0.6843,
+   "larynx_r": 0.7603
+  },
+  "attack": 0.3,
+  "derived_pulse": {
+   "Ra": 0.5,
+   "Re": 0.6658,
+   "Rk": 0.3281,
+   "A0": 0.7,
+   "alpha": 1.9926
+  },
+  "spectral_tilt_tendency": {
+   "acoustic_db_per_hz": -0.002587,
+   "source_db_per_hz": -0.004865
+  },
+  "breathiness_tendency": "see layer3.aspiration (fitted at acoustic level)"
+ },
+ "layer2_conditional": {
+  "interpolation": "linear in f0, clamped to the fitted range [first_row.f0_hz, last_row.f0_hz]",
+  "rows": [
+   {
+    "f0_hz": 271.7,
+    "tension": 1.0,
+    "airflow": 0.4,
+    "omega": 0.6333,
+    "larynx_r": 0.8167,
+    "attack": 0.3,
+    "noise_bias": -3.0152,
+    "n_spans": 3,
+    "vowels": [
+     "a",
+     "e",
+     "i"
+    ]
+   },
+   {
+    "f0_hz": 347.1,
+    "tension": 1.0,
+    "airflow": 0.4,
+    "omega": 0.5,
+    "larynx_r": 0.5,
+    "attack": 0.3,
+    "noise_bias": -2.3264,
+    "n_spans": 2,
+    "vowels": [
+     "i",
+     "u"
+    ]
+   }
+  ]
+ },
+ "layer3_cycle_variation": {
+  "jitter_local_std": 0.01415,
+  "shimmer_local_std": 0.076931,
+  "jitter_source": "Praat PointProcess (periodic, cc) local jitter/shimmer, mean over non-flagged fitted spans",
+  "aperiodicity_measured_4k_8k": {
+   "min": 0.5262,
+   "max": 0.7598,
+   "mean": 0.6847
+  },
+  "aspiration": {
+   "noise_lowpass_cutoff_hz": 4000.0,
+   "noise_bias": "per-register in layer2_conditional.rows (fitted at acoustic level in render_a2_arm_b.py calibration)",
+   "hf_noise_gain": 0.0,
+   "hf_noise_kind": "first-difference white (HF-weighted), fitted gain",
+   "target_band_ap_4k_8k": [
+    0.55,
+    0.76
+   ],
+   "status": "FITTED — render_a2_arm_b.py acoustic calibration sweep on final a @385 Hz (chosen hf_noise_gain=0.0; see a2_arm_b_acoustic_out.json calibration)",
+   "calibration": {
+    "date": "2026-10-24",
+    "unit": "a@385",
+    "arm_a_ap_4k_8k": 0.7557,
+    "arm_b_ap_4k_8k": 0.7734,
+    "arm_b_hnr_db": 8.357,
+    "method": "registered sweep [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3]"
+   }
+  }
+ },
+ "not_a_physiological_claim": "Effective parameters reproducing target acoustic features within the fitted register; no unique glottal recovery claimed (Speaker-Conditioned doc sII; DR s7 clarification).",
+ "confidence": {
+  "flagged_spans": [
+   "u@394.4",
+   "o@264.8"
+  ],
+  "n_fit": 5,
+  "n_total": 7
+ },
+ "render_binding": "kl_renderer.KLRenderer(source_config=...) — default path (no config) stays bit-exact arm A"
+}

@@ -1,0 +1,490 @@
+{
+ "stage": "A2 arm B — LF three-step estimation (DR s11; source module scope only)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md s11",
+ "proposal": "docs/architecture/DSS_Rendering_Quality_Audit_Technical_Proposal_20261024.md s3.3",
+ "date": "2026-10-24",
+ "objective": "target-voice fitting (singer source configuration); NOT physiological inversion; acceptance = acoustic approximation of the target voice",
+ "method": {
+  "step1": "observables per A1 natural span (identical selection code imported from analyze_a1_acoustic_baseline)",
+  "step2": "frame-wise LPC(14) inverse filter at 16 kHz, integrated residual = preliminary flow; confidence flags per token; initial only",
+  "step3": "grid fit of the ENGINE LF controls (tension/omega/larynx_r; airflow fixed 0.4 — amplitude-normalized features insensitive) minimizing morphology+tilt+harmonic-decay error; leave-one-span-out register-bin held-out evaluation",
+  "airflow_note": "A0 (airflow) sets pulse amplitude only; all fit features are amplitude-normalized, so airflow is held at the identity default 0.4 (registered)",
+  "aspiration_note": "noise_bias initialized from the production F0-regime map equivalent; final mix + HF gain fitted at the ACOUSTIC level in render_a2_arm_b.py calibration sweep"
+ },
+ "spans": [
+  {
+   "stim_like": "a@288.7",
+   "vowel": "a",
+   "kind": "clip_span",
+   "source_clip": null,
+   "dur_s": 0.2315,
+   "f0_median_hz": 288.73,
+   "f0_iqr_hz": 16.3,
+   "hnr_db": 10.707746884503774,
+   "jitter_local": 0.029975515196474668,
+   "shimmer_local": 0.07376684613729269,
+   "acoustic_tilt_db_per_hz": -0.006152,
+   "harmonics": {
+    "h1_db": 23.303012258886444,
+    "h2h1_db": -13.069031642388138,
+    "h3h1_db": -8.664184570426636,
+    "decay_db_per_oct": -13.869375202501992
+   },
+   "band_ap": {
+    "ap_0_1k": 0.2154,
+    "ap_1k_2k": 0.2341,
+    "ap_2k_4k": 0.524,
+    "ap_4k_8k": 0.7553
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.003612,
+    "morphology": {
+     "ra_open_fraction": 0.6,
+     "rk_closing": 0.24,
+     "n_cycles": 31,
+     "ra_spread": 0.0399
+    }
+   },
+   "confidence_flags": []
+  },
+  {
+   "stim_like": "i@235.9",
+   "vowel": "i",
+   "kind": "clip_span",
+   "source_clip": null,
+   "dur_s": 0.2395,
+   "f0_median_hz": 235.88,
+   "f0_iqr_hz": 34.39,
+   "hnr_db": 12.663946069911523,
+   "jitter_local": 0.014796144128804879,
+   "shimmer_local": 0.17632370714345239,
+   "acoustic_tilt_db_per_hz": -0.001486,
+   "harmonics": {
+    "h1_db": 31.9181686252644,
+    "h2h1_db": -12.468163268852333,
+    "h3h1_db": -36.64941796964777,
+    "decay_db_per_oct": -17.485164251086196
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0033,
+    "ap_1k_2k": 0.0268,
+    "ap_2k_4k": 0.3931,
+    "ap_4k_8k": 0.7052
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.005428,
+    "morphology": {
+     "ra_open_fraction": 0.6301,
+     "rk_closing": 1.49,
+     "n_cycles": 14,
+     "ra_spread": 0.042
+    }
+   },
+   "confidence_flags": []
+  },
+  {
+   "stim_like": "i@324.1",
+   "vowel": "i",
+   "kind": "clip_span",
+   "source_clip": null,
+   "dur_s": 0.2337,
+   "f0_median_hz": 324.08,
+   "f0_iqr_hz": 7.4,
+   "hnr_db": 18.92574342696632,
+   "jitter_local": 0.002943934763096202,
+   "shimmer_local": 0.03267400578665817,
+   "acoustic_tilt_db_per_hz": 0.003071,
+   "harmonics": {
+    "h1_db": 35.01967578469627,
+    "h2h1_db": -30.2548512866812,
+    "h3h1_db": -37.17374496808954,
+    "decay_db_per_oct": -9.619684307766857
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0025,
+    "ap_1k_2k": 0.0131,
+    "ap_2k_4k": 0.1292,
+    "ap_4k_8k": 0.5262
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.002424,
+    "morphology": {
+     "ra_open_fraction": 0.6735,
+     "rk_closing": 0.025,
+     "n_cycles": 18,
+     "ra_spread": 0.0109
+    }
+   },
+   "confidence_flags": []
+  },
+  {
+   "stim_like": "e@290.4",
+   "vowel": "e",
+   "kind": "clip_span",
+   "source_clip": null,
+   "dur_s": 0.2093,
+   "f0_median_hz": 290.4,
+   "f0_iqr_hz": 3.36,
+   "hnr_db": 17.107270707067073,
+   "jitter_local": 0.020228867306897675,
+   "shimmer_local": 0.0757922564638083,
+   "acoustic_tilt_db_per_hz": -0.003953,
+   "harmonics": {
+    "h1_db": 34.58408108647923,
+    "h2h1_db": -20.447945922148058,
+    "h3h1_db": -23.25883013249733,
+    "decay_db_per_oct": -14.829977683165271
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0034,
+    "ap_1k_2k": 0.0284,
+    "ap_2k_4k": 0.4232,
+    "ap_4k_8k": 0.7598
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.005215,
+    "morphology": {
+     "ra_open_fraction": 0.5789,
+     "rk_closing": 1.02,
+     "n_cycles": 25,
+     "ra_spread": 0.0253
+    }
+   },
+   "confidence_flags": []
+  },
+  {
+   "stim_like": "u@370.1",
+   "vowel": "u",
+   "kind": "rs_real",
+   "source_clip": "real_singing_bench/clips/rs_05_u_real.wav",
+   "dur_s": 0.5921,
+   "f0_median_hz": 370.13,
+   "f0_iqr_hz": 2.13,
+   "hnr_db": 24.139855797431814,
+   "jitter_local": 0.0028077227494666553,
+   "shimmer_local": 0.026098742484284343,
+   "acoustic_tilt_db_per_hz": -0.004416,
+   "harmonics": {
+    "h1_db": 34.85232504940904,
+    "h2h1_db": -4.858438044494687,
+    "h3h1_db": -20.926454594048593,
+    "decay_db_per_oct": -17.894791908289484
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0032,
+    "ap_1k_2k": 0.0248,
+    "ap_2k_4k": 0.3464,
+    "ap_4k_8k": 0.677
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.007648,
+    "morphology": {
+     "ra_open_fraction": 0.4884,
+     "rk_closing": 1.49,
+     "n_cycles": 172,
+     "ra_spread": 0.0624
+    }
+   },
+   "confidence_flags": []
+  },
+  {
+   "stim_like": "u@394.4",
+   "vowel": "u",
+   "kind": "rs_real",
+   "source_clip": "real_singing_bench/clips/rs_04_u_real.wav",
+   "dur_s": 1.0797,
+   "f0_median_hz": 394.41,
+   "f0_iqr_hz": 87.86,
+   "hnr_db": 24.579844269909547,
+   "jitter_local": 0.0040052655850791995,
+   "shimmer_local": 0.016631892205924065,
+   "acoustic_tilt_db_per_hz": -0.004219,
+   "harmonics": {
+    "h1_db": 20.73750782298752,
+    "h2h1_db": -8.248767389464234,
+    "h3h1_db": -18.393856508190428,
+    "decay_db_per_oct": -10.690375300545936
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0027,
+    "ap_1k_2k": 0.0155,
+    "ap_2k_4k": 0.1637,
+    "ap_4k_8k": 0.4131
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.006623,
+    "morphology": {
+     "ra_open_fraction": 0.6098,
+     "rk_closing": 0.635,
+     "n_cycles": 252,
+     "ra_spread": 0.1387
+    }
+   },
+   "confidence_flags": [
+    "unstable_f0"
+   ]
+  },
+  {
+   "stim_like": "o@264.8",
+   "vowel": "o",
+   "kind": "rs_real",
+   "source_clip": "real_singing_bench/clips/rs_01_o_real.wav",
+   "dur_s": 0.9752,
+   "f0_median_hz": 264.76,
+   "f0_iqr_hz": 54.96,
+   "hnr_db": 24.183394363713994,
+   "jitter_local": 0.0034775085998131985,
+   "shimmer_local": 0.02217660191474123,
+   "acoustic_tilt_db_per_hz": -0.001725,
+   "harmonics": {
+    "h1_db": 20.704861007084027,
+    "h2h1_db": -19.163510048239512,
+    "h3h1_db": -23.375814393021418,
+    "decay_db_per_oct": -13.076916764986521
+   },
+   "band_ap": {
+    "ap_0_1k": 0.0033,
+    "ap_1k_2k": 0.0266,
+    "ap_2k_4k": 0.3823,
+    "ap_4k_8k": 0.6849
+   },
+   "step2_inverse_filter": {
+    "source_tilt_db_per_hz": -0.005162,
+    "morphology": {
+     "ra_open_fraction": 0.66,
+     "rk_closing": 0.42,
+     "n_cycles": 123,
+     "ra_spread": 0.0447
+    }
+   },
+   "confidence_flags": [
+    "unstable_f0"
+   ]
+  }
+ ],
+ "fitted": [
+  {
+   "stim_like": "a@288.7",
+   "vowel": "a",
+   "f0_median_hz": 288.73,
+   "confidence_flags": [],
+   "fit": {
+    "controls": {
+     "tension": 1.0,
+     "omega": 0.75,
+     "larynx_r": 0.45,
+     "airflow": 0.4
+    },
+    "objective": 3.0379,
+    "synth_features": {
+     "ra": 0.5,
+     "rk": 0.235,
+     "tilt": -0.00546,
+     "h2h1": -14.53868
+    },
+    "ref_features": {
+     "ra": 0.6,
+     "rk": 0.24,
+     "tilt": -0.00361,
+     "h2h1": -13.06903
+    }
+   }
+  },
+  {
+   "stim_like": "i@235.9",
+   "vowel": "i",
+   "f0_median_hz": 235.88,
+   "confidence_flags": [],
+   "fit": {
+    "controls": {
+     "tension": 1.0,
+     "omega": 0.8,
+     "larynx_r": 1.0,
+     "airflow": 0.4
+    },
+    "objective": 123.5774,
+    "synth_features": {
+     "ra": 0.5,
+     "rk": 0.4,
+     "tilt": -0.00594,
+     "h2h1": -13.75054
+    },
+    "ref_features": {
+     "ra": 0.6301,
+     "rk": 1.49,
+     "tilt": -0.00543,
+     "h2h1": -12.46816
+    }
+   }
+  },
+  {
+   "stim_like": "i@324.1",
+   "vowel": "i",
+   "f0_median_hz": 324.08,
+   "confidence_flags": [],
+   "fit": {
+    "controls": {
+     "tension": 1.0,
+     "omega": 0.0,
+     "larynx_r": 0.0,
+     "airflow": 0.4
+    },
+    "objective": 13.5739,
+    "synth_features": {
+     "ra": 0.5,
+     "rk": 0.1,
+     "tilt": -0.00649,
+     "h2h1": -19.32979
+    },
+    "ref_features": {
+     "ra": 0.6735,
+     "rk": 0.025,
+     "tilt": -0.00242,
+     "h2h1": -30.25485
+    }
+   }
+  },
+  {
+   "stim_like": "e@290.4",
+   "vowel": "e",
+   "f0_median_hz": 290.4,
+   "confidence_flags": [],
+   "fit": {
+    "controls": {
+     "tension": 1.0,
+     "omega": 0.35,
+     "larynx_r": 1.0,
+     "airflow": 0.4
+    },
+    "objective": 40.1816,
+    "synth_features": {
+     "ra": 0.5,
+     "rk": 0.4,
+     "tilt": -0.0056,
+     "h2h1": -20.82125
+    },
+    "ref_features": {
+     "ra": 0.5789,
+     "rk": 1.02,
+     "tilt": -0.00522,
+     "h2h1": -20.44795
+    }
+   }
+  },
+  {
+   "stim_like": "u@370.1",
+   "vowel": "u",
+   "f0_median_hz": 370.13,
+   "confidence_flags": [],
+   "fit": {
+    "controls": {
+     "tension": 1.0,
+     "omega": 1.0,
+     "larynx_r": 1.0,
+     "airflow": 0.4
+    },
+    "objective": 119.2533,
+    "synth_features": {
+     "ra": 0.5,
+     "rk": 0.4,
+     "tilt": -0.00685,
+     "h2h1": -8.30354
+    },
+    "ref_features": {
+     "ra": 0.4884,
+     "rk": 1.49,
+     "tilt": -0.00765,
+     "h2h1": -4.85844
+    }
+   }
+  }
+ ],
+ "register_table": [
+  {
+   "f0_hz": 271.7,
+   "tension": 1.0,
+   "airflow": 0.4,
+   "omega": 0.6333,
+   "larynx_r": 0.8167,
+   "attack": 0.3,
+   "noise_bias": -3.0152,
+   "n_spans": 3,
+   "vowels": [
+    "a",
+    "e",
+    "i"
+   ]
+  },
+  {
+   "f0_hz": 347.1,
+   "tension": 1.0,
+   "airflow": 0.4,
+   "omega": 0.5,
+   "larynx_r": 0.5,
+   "attack": 0.3,
+   "noise_bias": -2.3264,
+   "n_spans": 2,
+   "vowels": [
+    "i",
+    "u"
+   ]
+  }
+ ],
+ "held_out": [
+  {
+   "span": "a@288.7",
+   "neighbors": [
+    "e@290.4",
+    "i@324.1"
+   ],
+   "objective_held_out": 5.43,
+   "objective_in_sample": 3.0379
+  },
+  {
+   "span": "i@235.9",
+   "neighbors": [
+    "a@288.7",
+    "e@290.4"
+   ],
+   "objective_held_out": 143.194,
+   "objective_in_sample": 123.5774
+  },
+  {
+   "span": "i@324.1",
+   "neighbors": [
+    "e@290.4",
+    "a@288.7"
+   ],
+   "objective_held_out": 24.2567,
+   "objective_in_sample": 13.5739
+  },
+  {
+   "span": "e@290.4",
+   "neighbors": [
+    "a@288.7",
+    "i@324.1"
+   ],
+   "objective_held_out": 74.4147,
+   "objective_in_sample": 40.1816
+  },
+  {
+   "span": "u@370.1",
+   "neighbors": [
+    "i@324.1",
+    "e@290.4"
+   ],
+   "objective_held_out": 162.5184,
+   "objective_in_sample": 119.2533
+  }
+ ],
+ "confidence_summary": {
+  "n_spans": 7,
+  "n_flagged": 2,
+  "n_fitted": 5,
+  "flags": [
+   "unstable_f0"
+  ],
+  "policy": "flagged spans excluded from the fit and recorded; never force-fit (DR s11.1)"
+ },
+ "registered_deviations": []
+}
