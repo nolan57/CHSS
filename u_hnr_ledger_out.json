@@ -1,0 +1,2396 @@
+{
+ "stage": "/u/ HNR independent ledger — ruling item 3 steps (1)-(3); measurement only",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md (Principal Ruling 2026-10-24, item 3)",
+ "date": "2026-10-24",
+ "repo_head": "b7bf7d392d6503d4dc991f5f33bfa5be9f4cfb38",
+ "renderer_state": "FROZEN, untouched; fresh renders through the standard path only",
+ "step4_status": "NOT executed this turn (ruling: only if stable AND perceptually meaningful)",
+ "instrument": {
+  "hnr": "Praat Harmonicity (cc) via parselmouth; standard settings time_step=0.01 s, minimum_pitch=75 Hz, silence=0.1, periods_per_window=4.5 (a1m.praat_hnr); mean of finite values > -100 dB",
+  "rms": "every stimulus RMS-matched to 0.1 before measurement (A1 convention)",
+  "f0": "librosa pyin median, fmin 120 / fmax 700 Hz, frame 2048 (a1m.pyin_f0)",
+  "window_std": [
+   0.08,
+   0.4,
+   "interior hold of the 450 ms render (identical to A1/A2 finals convention)"
+  ],
+  "uncertainty_grid": {
+   "windows_s": [
+    [
+     0.08,
+     0.4
+    ],
+    [
+     0.1,
+     0.38
+    ],
+    [
+     0.06,
+     0.4
+    ]
+   ],
+   "hnr_time_step_s": [
+    0.005,
+    0.01,
+    0.02
+   ],
+   "hnr_minimum_pitch_hz": [
+    60.0,
+    75.0,
+    100.0
+   ],
+   "fixed": {
+    "silence_threshold": 0.1,
+    "periods_per_window": 4.5
+   },
+   "n_points": 27,
+   "statistic": "half-range (max-min)/2 per sample; differences use quadratic propagation sqrt(u1^2+u2^2)"
+  }
+ },
+ "natural_band_db": {
+  "band": [
+   10.7,
+   24.4
+  ],
+  "provenance": "a1_acoustic_baseline_out.json natural group per-span HNR min 10.71 (nat_a_0) .. max 24.58 (nat_u_1); restated, not re-measured"
+ },
+ "render_path": {
+  "trajectory": "ExecutablePhoneme(component_from_pcf1(pcf1[vowel])).execute(ExecutionContext(f0, duration_ms=450.0))",
+  "renderer": "render_traj (render_audition_runtime): KLRenderer kl44, DEFAULT_PARAMS + LF controls, 35 ms release fade",
+  "render_final_shas256_16": {
+   "pcf1_canonical_phonemes.json": "61a2cc3b5a2fbb58",
+   "kl_renderer.py": "7840272251b5c547",
+   "render_audition_runtime.py": "bce88e9f0ca0accc",
+   "phoneme_executable.py": "6a2722d7c21b72d4",
+   "phoneme_component.py": "2b48c2a6ac7e49f1",
+   "dss_runtime.py": "aa0a696f8b08527b",
+   "tract/source_interface.py": "670153fcd7f63445",
+   "analyze_a1_acoustic_baseline.py": "56e8d17525733637"
+  }
+ },
+ "stimuli": [
+  {
+   "stim": "final_a_f0385",
+   "vowel": "a",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "f98616406ef97812",
+    "rep2": "f98616406ef97812"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "f0_abs_err_hz": 0.4,
+    "rms_raw": 0.30433,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 16.9646,
+   "hnr_db_std_rep2": 16.9646,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 0.0623,
+    "grid_min_db": 16.8912,
+    "grid_max_db": 17.0158,
+    "grid_std_db": 0.0259,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9431
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9617
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.9352
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9453
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9646
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.938
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9584
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9762
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.9709
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.928
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9644
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.9633
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9338
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.967
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.9705
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9483
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9699
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.0158
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9301
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9342
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.8912
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.935
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9388
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.8914
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 16.9438
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 16.9436
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 16.9068
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_i_f0385",
+   "vowel": "i",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "ed7bff2dfd8febfa",
+    "rep2": "ed7bff2dfd8febfa"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "f0_abs_err_hz": 0.4,
+    "rms_raw": 0.35162,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 22.811,
+   "hnr_db_std_rep2": 22.811,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 1.2965,
+    "grid_min_db": 20.402,
+    "grid_max_db": 22.9951,
+    "grid_std_db": 1.0348,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.8783
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.8112
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4257
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.895
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.811
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.423
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.868
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.7573
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4204
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.9684
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.9951
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4507
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.9816
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.9947
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4451
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.9623
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.9476
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4349
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.772
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.6332
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4059
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.7874
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.6338
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.402
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 20.77
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 22.6148
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 20.4022
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_u_f0385",
+   "vowel": "u",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "8e68be53a61200aa",
+    "rep2": "8e68be53a61200aa"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "f0_abs_err_hz": 0.4,
+    "rms_raw": 0.36404,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 26.6951,
+   "hnr_db_std_rep2": 26.6951,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 2.0377,
+    "grid_min_db": 25.5307,
+    "grid_max_db": 29.606,
+    "grid_std_db": 1.6148,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.3456
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.6846
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5444
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.405
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.6951
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5674
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.498
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.7006
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5351
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.4036
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.7484
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.536
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.4775
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.7548
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5497
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.606
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.7306
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5547
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.2338
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.6718
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5546
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.2813
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.6827
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5748
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 29.355
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 26.68
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 25.5307
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_e_f0385",
+   "vowel": "e",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "57366fbe03b17409",
+    "rep2": "57366fbe03b17409"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 387.64,
+    "f0_abs_err_hz": 2.64,
+    "rms_raw": 0.34965,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 18.8477,
+   "hnr_db_std_rep2": 18.8477,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 0.5298,
+    "grid_min_db": 17.809,
+    "grid_max_db": 18.8687,
+    "grid_std_db": 0.4261,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9877
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.8515
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.8993
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9883
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.8477
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.9055
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9591
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.817
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.8885
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.0006
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.8663
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.9232
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.0085
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.8575
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.9364
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.998
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.8687
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.9299
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9562
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.788
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.826
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9565
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.7867
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.8321
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 17.9246
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 18.7523
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 17.809
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_o_f0385",
+   "vowel": "o",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "39a265d5809ebbff",
+    "rep2": "39a265d5809ebbff"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "f0_abs_err_hz": 0.4,
+    "rms_raw": 0.30961,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 19.8061,
+   "hnr_db_std_rep2": 19.8061,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 0.6657,
+    "grid_min_db": 18.4851,
+    "grid_max_db": 19.8165,
+    "grid_std_db": 0.5369,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8311
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.8121
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.5122
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8324
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.8061
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.5245
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8378
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.7985
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.5614
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8401
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.8165
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.491
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8386
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.8024
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.5017
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8573
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.7999
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.551
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8207
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.7354
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.4851
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8195
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.7292
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.4977
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 18.8197
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 19.7127
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 18.5303
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_u_f0260",
+   "vowel": "u",
+   "f0_target_hz": 260.0,
+   "f0_regime": "260",
+   "render_sha256_16": {
+    "rep1": "0286472409190dcf",
+    "rep2": "0286472409190dcf"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 260.21,
+    "f0_abs_err_hz": 0.21,
+    "rms_raw": 0.32642,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 27.8942,
+   "hnr_db_std_rep2": 27.8942,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 2.7193,
+    "grid_min_db": 27.0824,
+    "grid_max_db": 32.5211,
+    "grid_std_db": 2.3284,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.3875
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8991
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.0977
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.3992
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8942
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.0901
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.3655
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8954
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.0958
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.4531
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.9091
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.0988
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.4658
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8992
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.0824
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.5211
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.9386
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.1284
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.3203
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8814
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.1106
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.3257
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8792
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.1078
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 32.2803
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 27.8725
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 27.1275
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_u_f0320",
+   "vowel": "u",
+   "f0_target_hz": 320.0,
+   "f0_regime": "320",
+   "render_sha256_16": {
+    "rep1": "bf783ae5a846e103",
+    "rep2": "bf783ae5a846e103"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 320.36,
+    "f0_abs_err_hz": 0.36,
+    "rms_raw": 0.35186,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 23.3717,
+   "hnr_db_std_rep2": 23.3717,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 0.4151,
+    "grid_min_db": 23.3542,
+    "grid_max_db": 24.1844,
+    "grid_std_db": 0.311,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1243
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3829
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6818
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1348
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3717
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6881
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1432
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3542
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6769
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1498
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.402
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.7409
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1657
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.391
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.749
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1844
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.4104
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.7836
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1073
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3982
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6452
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1143
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3889
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6469
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 24.1215
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 23.3692
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 23.6243
+     }
+    ]
+   }
+  },
+  {
+   "stim": "final_u_f0415",
+   "vowel": "u",
+   "f0_target_hz": 415.0,
+   "f0_regime": "415",
+   "render_sha256_16": {
+    "rep1": "6dc5d64813b7c03c",
+    "rep2": "6dc5d64813b7c03c"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 415.46,
+    "f0_abs_err_hz": 0.46,
+    "rms_raw": 0.39854,
+    "rms_target": 0.1,
+    "duration_ms_template": 450.0,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "analysis_window_ms": 320.0,
+    "hnr_settings": "cc / 0.01 s / 75 Hz / 0.1 / 4.5 (standard)"
+   },
+   "hnr_db_std": 30.5669,
+   "hnr_db_std_rep2": 30.5669,
+   "measurement_on_identical_audio_delta_db": 0.0,
+   "hnr_uncertainty": {
+    "half_range_db": 5.4587,
+    "grid_min_db": 29.1705,
+    "grid_max_db": 40.0878,
+    "grid_std_db": 4.3646,
+    "grid": [
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 39.9626
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5733
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.224
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 39.5572
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5669
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.2204
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 40.0878
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5728
+     },
+     {
+      "window_s": [
+       0.08,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.2281
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 37.2132
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.6272
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.2893
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 37.0995
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.6251
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.2911
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 37.0901
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.6155
+     },
+     {
+      "window_s": [
+       0.1,
+       0.38
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.3152
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 39.9726
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5314
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.005,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.1743
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 39.6203
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5206
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.01,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.1705
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 60.0,
+      "hnr_db": 39.954
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 75.0,
+      "hnr_db": 30.5349
+     },
+     {
+      "window_s": [
+       0.06,
+       0.4
+      ],
+      "time_step_s": 0.02,
+      "minimum_pitch_hz": 100.0,
+      "hnr_db": 29.1819
+     }
+    ]
+   }
+  }
+ ],
+ "u_vs_controls_f0385": {
+  "u_hnr_db": 26.6951,
+  "u_uncertainty_db": 2.0377,
+  "controls": {
+   "a": {
+    "hnr_control_db": 16.9646,
+    "u_minus_control_db": 9.7305,
+    "combined_uncertainty_db": 2.0387,
+    "above_control_beyond_uncertainty": true
+   },
+   "i": {
+    "hnr_control_db": 22.811,
+    "u_minus_control_db": 3.8841,
+    "combined_uncertainty_db": 2.4152,
+    "above_control_beyond_uncertainty": true
+   },
+   "e": {
+    "hnr_control_db": 18.8477,
+    "u_minus_control_db": 7.8474,
+    "combined_uncertainty_db": 2.1054,
+    "above_control_beyond_uncertainty": true
+   },
+   "o": {
+    "hnr_control_db": 19.8061,
+    "u_minus_control_db": 6.889,
+    "combined_uncertainty_db": 2.1437,
+    "above_control_beyond_uncertainty": true
+   }
+  },
+  "control_mean_db": 19.6074,
+  "u_minus_control_mean_db": 7.0877,
+  "min_control_spread_db": 5.8464,
+  "u_vs_natural_band": {
+   "band_db": [
+    10.7,
+    24.4
+   ],
+   "margin_above_band_top_db": 2.2951,
+   "uncertainty_db": 2.0377,
+   "exceeds_band_top_beyond_uncertainty": true
+  }
+ },
+ "register_dependence": [
+  {
+   "f0_hz": 385.0,
+   "hnr_db": 26.6951,
+   "uncertainty_db": 2.0377,
+   "in_natural_band": false,
+   "margin_vs_band_top_db": 2.2951
+  },
+  {
+   "f0_hz": 260.0,
+   "hnr_db": 27.8942,
+   "uncertainty_db": 2.7193,
+   "in_natural_band": false,
+   "margin_vs_band_top_db": 3.4942
+  },
+  {
+   "f0_hz": 320.0,
+   "hnr_db": 23.3717,
+   "uncertainty_db": 0.4151,
+   "in_natural_band": true,
+   "margin_vs_band_top_db": -1.0283
+  },
+  {
+   "f0_hz": 415.0,
+   "hnr_db": 30.5669,
+   "uncertainty_db": 5.4587,
+   "in_natural_band": false,
+   "margin_vs_band_top_db": 6.1669
+  }
+ ],
+ "reading": {
+  "value": "STABLE_LOCAL_DEFICIT",
+  "criteria": {
+   "renders_bit_identical_and_measurement_deterministic": true,
+   "u_above_every_matched_control_beyond_uncertainty_385": true,
+   "u_exceeds_natural_band_top_beyond_uncertainty_385": true,
+   "u_hnr_db": 26.6951,
+   "u_uncertainty_db": 2.0377,
+   "band_top_db": 24.4,
+   "margin_above_band_top_db": 2.2951,
+   "u_minus_control_mean_db": 7.0877,
+   "min_u_minus_control_db": 3.8841,
+   "max_combined_uncertainty_db": 2.4152,
+   "note": "computed from the numbers per the ruling: /u/ consistently above matched vowels by > measurement uncertainty AND above the natural band -> STABLE_LOCAL_DEFICIT; neither -> NOT_REPRODUCIBLE; exactly one -> INCONCLUSIVE"
+  },
+  "register_dependence_summary": {
+   "hnr_by_f0": {
+    "385": 26.6951,
+    "260": 27.8942,
+    "320": 23.3717,
+    "415": 30.5669
+   },
+   "all_f0s_above_band_top": false
+  },
+  "step4_local_intervention": "NOT designed this turn (ruling item 3 step 4 gate)"
+ },
+ "registered_deviations": []
+}

@@ -1,0 +1,208 @@
+{
+ "stage": "arm C C0 — baseline freeze manifest (pinned BEFORE measurement)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md (Principal Ruling 2026-10-24, item 4, arm C protocol C0)",
+ "date": "2026-10-24",
+ "repo_head": "b7bf7d392d6503d4dc991f5f33bfa5be9f4cfb38",
+ "render_commit_meaning": "fresh renders of the frozen path AT this head; the A1 current_dss group was rendered pre-d53fe2b (stale provenance, DR s12.2)",
+ "renderer_state": "FROZEN, untouched (no source configuration; default path)",
+ "render_path": {
+  "trajectory": "ExecutablePhoneme(component_from_pcf1(pcf1_canonical_phonemes.json[v], P13IdentityContract)).execute(ExecutionContext(f0, duration_ms=450.0))",
+  "renderer": "render_traj (render_audition_runtime.py): KLRenderer renderer_id=kl44, sample_rate 44100",
+  "renderer_params": {
+   "loss_alpha": 0.15,
+   "r_lip": -0.95,
+   "a_glottis": 8e-06,
+   "noise_beta_120": -4.4,
+   "noise_beta_350": -2.3
+  },
+  "lf_controls": {
+   "tension": 0.5,
+   "airflow": 0.4,
+   "omega": 0.5,
+   "larynx_r": 0.5,
+   "attack": 0.3
+  },
+  "release_fade_ms": 35.0,
+  "interior_window_s": [
+   0.08,
+   0.4
+  ],
+  "rms_target": 0.1,
+  "f0_regime": "str(int(round(f0))) per unit (aspiration map key)",
+  "path_file_sha256_16": {
+   "pcf1_canonical_phonemes.json": "61a2cc3b5a2fbb58",
+   "kl_renderer.py": "7840272251b5c547",
+   "render_audition_runtime.py": "bce88e9f0ca0accc",
+   "phoneme_executable.py": "6a2722d7c21b72d4",
+   "phoneme_component.py": "2b48c2a6ac7e49f1",
+   "dss_runtime.py": "aa0a696f8b08527b",
+   "tract/source_interface.py": "670153fcd7f63445",
+   "analyze_a1_acoustic_baseline.py": "56e8d17525733637",
+   "analyze_c0_evidence_recheck.py": "923e448b920d6550"
+  }
+ },
+ "input_unit_set": {
+  "f0385_vowels": [
+   "a",
+   "i",
+   "u",
+   "e",
+   "o"
+  ],
+  "natf0_matched_holds": [
+   "a@288.7",
+   "i@235.9",
+   "i@324.1",
+   "e@290.4",
+   "u@370.1"
+  ],
+  "excluded_flagged_spans": [
+   "u@394.4",
+   "o@264.8"
+  ],
+  "template": "450 ms sustained final, register modal, speaker canonical",
+  "provenance": "DR s11 unit set (lf_estimation_out.json non-flagged natural-span F0s); identical to render_a2_arm_b.py"
+ },
+ "measurement_scripts": {
+  "authority": "analyze_a1_acoustic_baseline.py (the A1 instrument)",
+  "functions": [
+   "rms_match",
+   "mean_logspec (2048 hamming, hop 1024)",
+   "spectral_tilt (OLS slope 500-4000 Hz, dB/Hz)",
+   "envelope_distance (smoothed 120 Hz half-band, mean-subtracted RMS over 200-5000 Hz)",
+   "praat_hnr (cc 0.01/75/0.1/4.5)",
+   "pyin_f0 (120-700 Hz)"
+  ],
+  "uncertainty": {
+   "window_variants_s": [
+    [
+     0.08,
+     0.4
+    ],
+    [
+     0.1,
+     0.38
+    ],
+    [
+     0.06,
+     0.4
+    ]
+   ],
+   "statistic": "half-range (max-min)/2"
+  },
+  "sha256_16": {
+   "kl_renderer.py": "7840272251b5c547",
+   "render_audition_runtime.py": "bce88e9f0ca0accc",
+   "phoneme_executable.py": "6a2722d7c21b72d4",
+   "phoneme_component.py": "2b48c2a6ac7e49f1",
+   "dss_runtime.py": "aa0a696f8b08527b",
+   "tract/source_interface.py": "670153fcd7f63445",
+   "analyze_a1_acoustic_baseline.py": "56e8d17525733637",
+   "analyze_c0_evidence_recheck.py": "923e448b920d6550"
+  }
+ },
+ "natural_reference": {
+  "spans": [
+   {
+    "stim": "nat_a_0",
+    "vowel": "a",
+    "f0_pyin_hz": 288.726008659708,
+    "dur_s": 0.23150394742450997,
+    "source": "D:/Docs/output/prompt/1988-2-04_000.wav (TextGrid phones tier)",
+    "wav": "sf_audit_a1/nat_a_0.wav"
+   },
+   {
+    "stim": "nat_i_0",
+    "vowel": "i",
+    "f0_pyin_hz": 235.87694365086026,
+    "dur_s": 0.2395396815708697,
+    "source": "D:/Docs/output/prompt/1988-2-04_000.wav (TextGrid phones tier)",
+    "wav": "sf_audit_a1/nat_i_0.wav"
+   },
+   {
+    "stim": "nat_i_1",
+    "vowel": "i",
+    "f0_pyin_hz": 324.0839870803656,
+    "dur_s": 0.23371656334589375,
+    "source": "D:/Docs/output/prompt/1988-2-04_000.wav (TextGrid phones tier)",
+    "wav": "sf_audit_a1/nat_i_1.wav"
+   },
+   {
+    "stim": "nat_e_0",
+    "vowel": "e",
+    "f0_pyin_hz": 290.3985814126302,
+    "dur_s": 0.20926984126984127,
+    "source": "D:/Docs/output/prompt/1988-2-04_000.wav (TextGrid phones tier)",
+    "wav": "sf_audit_a1/nat_e_0.wav"
+   },
+   {
+    "stim": "nat_u_0",
+    "vowel": "u",
+    "f0_pyin_hz": 370.13059809790576,
+    "dur_s": 0.5921088435374147,
+    "source": "real_singing_bench/clips/rs_05_u_real.wav",
+    "wav": "sf_audit_a1/nat_u_0.wav"
+   },
+   {
+    "stim": "nat_u_1",
+    "vowel": "u",
+    "f0_pyin_hz": 394.4113510011793,
+    "dur_s": 1.0797278911564625,
+    "source": "real_singing_bench/clips/rs_04_u_real.wav",
+    "wav": "sf_audit_a1/nat_u_1.wav"
+   },
+   {
+    "stim": "nat_o_0",
+    "vowel": "o",
+    "f0_pyin_hz": 264.76291731929916,
+    "dur_s": 0.9752380952380951,
+    "source": "real_singing_bench/clips/rs_01_o_real.wav",
+    "wav": "sf_audit_a1/nat_o_0.wav"
+   }
+  ],
+  "wav_sha256_16": {
+   "sf_audit_a1/nat_a_0.wav": "7a8acc09928f20da",
+   "sf_audit_a1/nat_e_0.wav": "5f13952e3905827c",
+   "sf_audit_a1/nat_i_0.wav": "8ae82e2a0ed22586",
+   "sf_audit_a1/nat_i_1.wav": "e0b6277261664ddc",
+   "sf_audit_a1/nat_o_0.wav": "26485af8d716cca1",
+   "sf_audit_a1/nat_u_0.wav": "af3fa629bb05574b",
+   "sf_audit_a1/nat_u_1.wav": "def82176f2e6500f"
+  },
+  "provenance": {
+   "primary": "user reference clip D:/Docs/output/prompt/1988-2-04_000.wav, TextGrid phones tier, IPA labels, interior 15% margins, dur>=0.15 s, f0.npy median sanity 80-500 Hz",
+   "supplementary": "real_singing_bench rs_*_real.wav (registered OpenSinger bench material): longest pyin-voiced run interior 60%, dur>=0.4 s, interior F0 IQR<=40 Hz",
+   "excluded": "diphthong spans (ɐi/ei/ou/ɐu/œ:), 'AP' (aspiration, not a vowel), spans <0.15 s",
+   "deviation": "acesinger/1984 corpus nucleus spans (jui_identity_measurements_raw.json) carry FORMANTS ONLY; clip audio absent from this environment (FE-W1R-01 DR s3, verified) — registered fallback to the user reference clip + bench real clips"
+  },
+  "natural_hnr_band_db": [
+   10.7,
+   24.4
+  ],
+  "cross_speaker_confound": "natural references are a DIFFERENT singer than the DSS canonical voice (registered in A1); envelope distance vs natural mean carries this confound — carried as caveat on every envelope number"
+ },
+ "a1_claims_being_reverified": {
+  "tilt_dss_db_per_hz": {
+   "a": -0.00784,
+   "i": -0.0067,
+   "u": -0.00663,
+   "e": -0.00721,
+   "o": -0.00744
+  },
+  "tilt_claim_range_db_per_khz": [
+   -7.84,
+   -6.63
+  ],
+  "envelope_distance_dss_db": {
+   "a": 10.337,
+   "i": 13.227,
+   "u": 7.547,
+   "e": 13.163,
+   "o": 11.099
+  },
+  "envelope_claim_range_db": [
+   7.55,
+   13.23
+  ]
+ }
+}

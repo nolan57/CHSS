@@ -1,0 +1,837 @@
+{
+ "stage": "arm C C0 — freeze baseline & evidence re-verification (measurement only; tilt/envelope on fresh current-path renders)",
+ "study_dr": "docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md (Principal Ruling 2026-10-24, item 4, arm C protocol C0)",
+ "date": "2026-10-24",
+ "repo_head": "b7bf7d392d6503d4dc991f5f33bfa5be9f4cfb38",
+ "freeze_manifest": "c0_baseline_freeze.json",
+ "renderer_state": "FROZEN, untouched",
+ "a1_claims": {
+  "tilt_dss_db_per_hz": {
+   "a": -0.00784,
+   "i": -0.0067,
+   "u": -0.00663,
+   "e": -0.00721,
+   "o": -0.00744
+  },
+  "tilt_claim_range_db_per_khz": [
+   -7.84,
+   -6.63
+  ],
+  "envelope_distance_dss_db": {
+   "a": 10.337,
+   "i": 13.227,
+   "u": 7.547,
+   "e": 13.163,
+   "o": 11.099
+  },
+  "envelope_claim_range_db": [
+   7.55,
+   13.23
+  ]
+ },
+ "instrument_settings": [
+  "rms_match",
+  "mean_logspec (2048 hamming, hop 1024)",
+  "spectral_tilt (OLS slope 500-4000 Hz, dB/Hz)",
+  "envelope_distance (smoothed 120 Hz half-band, mean-subtracted RMS over 200-5000 Hz)",
+  "praat_hnr (cc 0.01/75/0.1/4.5)",
+  "pyin_f0 (120-700 Hz)"
+ ],
+ "registered_deviations": [],
+ "natural_reference": {
+  "tilt_per_span": [
+   {
+    "stim": "nat_a_0",
+    "vowel": "a",
+    "tilt_db_per_khz": -6.156
+   },
+   {
+    "stim": "nat_e_0",
+    "vowel": "e",
+    "tilt_db_per_khz": -3.951
+   },
+   {
+    "stim": "nat_i_0",
+    "vowel": "i",
+    "tilt_db_per_khz": -1.481
+   },
+   {
+    "stim": "nat_i_1",
+    "vowel": "i",
+    "tilt_db_per_khz": 3.071
+   },
+   {
+    "stim": "nat_o_0",
+    "vowel": "o",
+    "tilt_db_per_khz": -1.725
+   },
+   {
+    "stim": "nat_u_0",
+    "vowel": "u",
+    "tilt_db_per_khz": -4.416
+   },
+   {
+    "stim": "nat_u_1",
+    "vowel": "u",
+    "tilt_db_per_khz": -4.219
+   }
+  ],
+  "tilt_per_vowel": {
+   "a": {
+    "mean_db_per_khz": -6.156,
+    "per_span": [
+     -6.156
+    ],
+    "spread_db_per_khz": 0.0
+   },
+   "i": {
+    "mean_db_per_khz": 0.795,
+    "per_span": [
+     -1.481,
+     3.071
+    ],
+    "spread_db_per_khz": 4.552
+   },
+   "u": {
+    "mean_db_per_khz": -4.318,
+    "per_span": [
+     -4.416,
+     -4.219
+    ],
+    "spread_db_per_khz": 0.197
+   },
+   "e": {
+    "mean_db_per_khz": -3.951,
+    "per_span": [
+     -3.951
+    ],
+    "spread_db_per_khz": 0.0
+   },
+   "o": {
+    "mean_db_per_khz": -1.725,
+    "per_span": [
+     -1.725
+    ],
+    "spread_db_per_khz": 0.0
+   }
+  },
+  "a1_natural_tilt_db_per_khz": {
+   "a": -6.152,
+   "i": 0.793,
+   "u": -4.318,
+   "e": -3.953,
+   "o": -1.725
+  },
+  "instrument_chain_check_world_env": {
+   "a": {
+    "world_env_now_db": 3.1066,
+    "world_env_a1_db": 3.0975,
+    "abs_diff": 0.0091
+   },
+   "i": {
+    "world_env_now_db": 1.9775,
+    "world_env_a1_db": 1.9784,
+    "abs_diff": 0.0008
+   },
+   "u": {
+    "world_env_now_db": 1.9796,
+    "world_env_a1_db": 1.9794,
+    "abs_diff": 0.0001
+   },
+   "e": {
+    "world_env_now_db": 3.3216,
+    "world_env_a1_db": 3.3206,
+    "abs_diff": 0.001
+   },
+   "o": {
+    "world_env_now_db": 1.4974,
+    "world_env_a1_db": 1.4974,
+    "abs_diff": 0.0
+   }
+  },
+  "instrument_chain_verified": true,
+  "cross_speaker_confound": "natural references are a DIFFERENT singer than the DSS canonical voice (registered in A1); envelope distance vs natural mean carries this confound — carried as caveat on every envelope number"
+ },
+ "fresh_renders": [
+  {
+   "unit": "final_a_f0385",
+   "vowel": "a",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "f98616406ef97812",
+    "rep2": "f98616406ef97812"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "rms_raw": 0.30433,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -2.599,
+   "tilt_uncertainty_db_per_khz": 0.067,
+   "tilt_window_spread_values": [
+    -2.599,
+    -2.522,
+    -2.655
+   ],
+   "envelope_distance_db": 10.386,
+   "envelope_uncertainty_db": 0.072,
+   "envelope_window_spread_values": [
+    10.386,
+    10.51,
+    10.367
+   ],
+   "hnr_db_auxiliary": 16.965,
+   "natural_mean_tilt_db_per_khz": -6.156,
+   "tilt_delta_vs_natural_db_per_khz": 3.557
+  },
+  {
+   "unit": "final_i_f0385",
+   "vowel": "i",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "ed7bff2dfd8febfa",
+    "rep2": "ed7bff2dfd8febfa"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "rms_raw": 0.35162,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -0.542,
+   "tilt_uncertainty_db_per_khz": 0.072,
+   "tilt_window_spread_values": [
+    -0.542,
+    -0.397,
+    -0.535
+   ],
+   "envelope_distance_db": 9.806,
+   "envelope_uncertainty_db": 0.044,
+   "envelope_window_spread_values": [
+    9.806,
+    9.736,
+    9.717
+   ],
+   "hnr_db_auxiliary": 22.811,
+   "natural_mean_tilt_db_per_khz": 0.795,
+   "tilt_delta_vs_natural_db_per_khz": -1.337
+  },
+  {
+   "unit": "final_u_f0385",
+   "vowel": "u",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "8e68be53a61200aa",
+    "rep2": "8e68be53a61200aa"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "rms_raw": 0.36404,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -2.468,
+   "tilt_uncertainty_db_per_khz": 0.03,
+   "tilt_window_spread_values": [
+    -2.468,
+    -2.408,
+    -2.423
+   ],
+   "envelope_distance_db": 7.753,
+   "envelope_uncertainty_db": 0.065,
+   "envelope_window_spread_values": [
+    7.753,
+    7.882,
+    7.85
+   ],
+   "hnr_db_auxiliary": 26.695,
+   "natural_mean_tilt_db_per_khz": -4.318,
+   "tilt_delta_vs_natural_db_per_khz": 1.85
+  },
+  {
+   "unit": "final_e_f0385",
+   "vowel": "e",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "57366fbe03b17409",
+    "rep2": "57366fbe03b17409"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 387.64,
+    "rms_raw": 0.34965,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -0.073,
+   "tilt_uncertainty_db_per_khz": 0.078,
+   "tilt_window_spread_values": [
+    -0.073,
+    0.062,
+    -0.095
+   ],
+   "envelope_distance_db": 14.155,
+   "envelope_uncertainty_db": 0.004,
+   "envelope_window_spread_values": [
+    14.155,
+    14.156,
+    14.147
+   ],
+   "hnr_db_auxiliary": 18.848,
+   "natural_mean_tilt_db_per_khz": -3.951,
+   "tilt_delta_vs_natural_db_per_khz": 3.878
+  },
+  {
+   "unit": "final_o_f0385",
+   "vowel": "o",
+   "f0_target_hz": 385.0,
+   "f0_regime": "385",
+   "render_sha256_16": {
+    "rep1": "39a265d5809ebbff",
+    "rep2": "39a265d5809ebbff"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 385.4,
+    "rms_raw": 0.30961,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -2.532,
+   "tilt_uncertainty_db_per_khz": 0.047,
+   "tilt_window_spread_values": [
+    -2.532,
+    -2.459,
+    -2.552
+   ],
+   "envelope_distance_db": 8.458,
+   "envelope_uncertainty_db": 0.016,
+   "envelope_window_spread_values": [
+    8.458,
+    8.483,
+    8.45
+   ],
+   "hnr_db_auxiliary": 19.806,
+   "natural_mean_tilt_db_per_khz": -1.725,
+   "tilt_delta_vs_natural_db_per_khz": -0.807
+  },
+  {
+   "unit": "final_a_f0289",
+   "vowel": "a",
+   "f0_target_hz": 288.7,
+   "f0_regime": "289",
+   "render_sha256_16": {
+    "rep1": "87831143a9ab5c2b",
+    "rep2": "87831143a9ab5c2b"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 288.73,
+    "rms_raw": 0.34301,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -3.739,
+   "tilt_uncertainty_db_per_khz": 0.045,
+   "tilt_window_spread_values": [
+    -3.739,
+    -3.712,
+    -3.803
+   ],
+   "envelope_distance_db": 7.467,
+   "envelope_uncertainty_db": 0.022,
+   "envelope_window_spread_values": [
+    7.467,
+    7.44,
+    7.422
+   ],
+   "hnr_db_auxiliary": 23.175,
+   "natural_mean_tilt_db_per_khz": -6.156,
+   "tilt_delta_vs_natural_db_per_khz": 2.417
+  },
+  {
+   "unit": "final_i_f0236",
+   "vowel": "i",
+   "f0_target_hz": 235.9,
+   "f0_regime": "236",
+   "render_sha256_16": {
+    "rep1": "178cf830386210cb",
+    "rep2": "178cf830386210cb"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 235.88,
+    "rms_raw": 0.36989,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -1.632,
+   "tilt_uncertainty_db_per_khz": 0.055,
+   "tilt_window_spread_values": [
+    -1.632,
+    -1.736,
+    -1.626
+   ],
+   "envelope_distance_db": 9.443,
+   "envelope_uncertainty_db": 0.055,
+   "envelope_window_spread_values": [
+    9.443,
+    9.503,
+    9.393
+   ],
+   "hnr_db_auxiliary": 37.868,
+   "natural_mean_tilt_db_per_khz": 0.795,
+   "tilt_delta_vs_natural_db_per_khz": -2.427
+  },
+  {
+   "unit": "final_i_f0324",
+   "vowel": "i",
+   "f0_target_hz": 324.1,
+   "f0_regime": "324",
+   "render_sha256_16": {
+    "rep1": "145f1f855364c976",
+    "rep2": "145f1f855364c976"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 324.08,
+    "rms_raw": 0.32563,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -0.931,
+   "tilt_uncertainty_db_per_khz": 0.064,
+   "tilt_window_spread_values": [
+    -0.931,
+    -0.833,
+    -0.962
+   ],
+   "envelope_distance_db": 8.642,
+   "envelope_uncertainty_db": 0.077,
+   "envelope_window_spread_values": [
+    8.642,
+    8.488,
+    8.579
+   ],
+   "hnr_db_auxiliary": 19.709,
+   "natural_mean_tilt_db_per_khz": 0.795,
+   "tilt_delta_vs_natural_db_per_khz": -1.726
+  },
+  {
+   "unit": "final_e_f0290",
+   "vowel": "e",
+   "f0_target_hz": 290.4,
+   "f0_regime": "290",
+   "render_sha256_16": {
+    "rep1": "73c90dd40986bf67",
+    "rep2": "73c90dd40986bf67"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 290.4,
+    "rms_raw": 0.34579,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -1.112,
+   "tilt_uncertainty_db_per_khz": 0.023,
+   "tilt_window_spread_values": [
+    -1.112,
+    -1.113,
+    -1.159
+   ],
+   "envelope_distance_db": 12.264,
+   "envelope_uncertainty_db": 0.039,
+   "envelope_window_spread_values": [
+    12.264,
+    12.187,
+    12.205
+   ],
+   "hnr_db_auxiliary": 26.183,
+   "natural_mean_tilt_db_per_khz": -3.951,
+   "tilt_delta_vs_natural_db_per_khz": 2.839
+  },
+  {
+   "unit": "final_u_f0370",
+   "vowel": "u",
+   "f0_target_hz": 370.1,
+   "f0_regime": "370",
+   "render_sha256_16": {
+    "rep1": "124d0983cbf5e574",
+    "rep2": "124d0983cbf5e574"
+   },
+   "bit_identical_renders": true,
+   "comparability": {
+    "f0_pyin_hz": 370.13,
+    "rms_raw": 0.34752,
+    "rms_target": 0.1,
+    "analysis_window_s": [
+     0.08,
+     0.4
+    ],
+    "window_variants_s": [
+     [
+      0.08,
+      0.4
+     ],
+     [
+      0.1,
+      0.38
+     ],
+     [
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "tilt_db_per_khz": -2.789,
+   "tilt_uncertainty_db_per_khz": 0.007,
+   "tilt_window_spread_values": [
+    -2.789,
+    -2.8,
+    -2.787
+   ],
+   "envelope_distance_db": 7.542,
+   "envelope_uncertainty_db": 0.053,
+   "envelope_window_spread_values": [
+    7.542,
+    7.576,
+    7.648
+   ],
+   "hnr_db_auxiliary": 24.75,
+   "natural_mean_tilt_db_per_khz": -4.318,
+   "tilt_delta_vs_natural_db_per_khz": 1.529
+  }
+ ],
+ "readings": {
+  "tilt": {
+   "verdict": "NOT_REPRODUCED",
+   "n_in_claim_range": 0,
+   "n_delta_reproduced": 1,
+   "rule": "DEFICIT_REPRODUCED if >=4/5 vowels' fresh tilt intervals overlap the A1 claim range [-7.84,-6.63] dB/kHz AND >=4/5 are >=1 dB/kHz steeper than the per-vowel natural mean tilt; NOT_REPRODUCED if <=1/5 on both; else PARTIAL",
+   "per_vowel": {
+    "a": {
+     "fresh_tilt": -2.599,
+     "fresh_interval": [
+      -2.67,
+      -2.53
+     ],
+     "claim_range": [
+      -7.84,
+      -6.63
+     ],
+     "in_claim_range": false,
+     "a1_tilt": -7.84,
+     "delta_vs_natural": 3.557,
+     "delta_criterion_db_per_khz": -1.0,
+     "delta_reproduced": false
+    },
+    "i": {
+     "fresh_tilt": -0.542,
+     "fresh_interval": [
+      -0.61,
+      -0.47
+     ],
+     "claim_range": [
+      -7.84,
+      -6.63
+     ],
+     "in_claim_range": false,
+     "a1_tilt": -6.7,
+     "delta_vs_natural": -1.337,
+     "delta_criterion_db_per_khz": -1.0,
+     "delta_reproduced": true
+    },
+    "u": {
+     "fresh_tilt": -2.468,
+     "fresh_interval": [
+      -2.5,
+      -2.44
+     ],
+     "claim_range": [
+      -7.84,
+      -6.63
+     ],
+     "in_claim_range": false,
+     "a1_tilt": -6.63,
+     "delta_vs_natural": 1.85,
+     "delta_criterion_db_per_khz": -1.0,
+     "delta_reproduced": false
+    },
+    "e": {
+     "fresh_tilt": -0.073,
+     "fresh_interval": [
+      -0.15,
+      0.01
+     ],
+     "claim_range": [
+      -7.84,
+      -6.63
+     ],
+     "in_claim_range": false,
+     "a1_tilt": -7.21,
+     "delta_vs_natural": 3.878,
+     "delta_criterion_db_per_khz": -1.0,
+     "delta_reproduced": false
+    },
+    "o": {
+     "fresh_tilt": -2.532,
+     "fresh_interval": [
+      -2.58,
+      -2.48
+     ],
+     "claim_range": [
+      -7.84,
+      -6.63
+     ],
+     "in_claim_range": false,
+     "a1_tilt": -7.44,
+     "delta_vs_natural": -0.807,
+     "delta_criterion_db_per_khz": -1.0,
+     "delta_reproduced": false
+    }
+   }
+  },
+  "envelope": {
+   "verdict": "DEFICIT_REPRODUCED",
+   "n_in_claim_range": 4,
+   "rule": "DEFICIT_REPRODUCED if >=4/5 vowels' fresh envelope distances (with uncertainty) overlap the A1 claim range [7.55,13.23] dB; NOT_REPRODUCED if <=1/5; else PARTIAL",
+   "per_vowel": {
+    "a": {
+     "fresh_env_db": 10.386,
+     "fresh_interval": [
+      10.31,
+      10.46
+     ],
+     "claim_range": [
+      7.55,
+      13.23
+     ],
+     "in_claim_range": true,
+     "a1_env_db": 10.337
+    },
+    "i": {
+     "fresh_env_db": 9.806,
+     "fresh_interval": [
+      9.76,
+      9.85
+     ],
+     "claim_range": [
+      7.55,
+      13.23
+     ],
+     "in_claim_range": true,
+     "a1_env_db": 13.227
+    },
+    "u": {
+     "fresh_env_db": 7.753,
+     "fresh_interval": [
+      7.69,
+      7.82
+     ],
+     "claim_range": [
+      7.55,
+      13.23
+     ],
+     "in_claim_range": true,
+     "a1_env_db": 7.547
+    },
+    "e": {
+     "fresh_env_db": 14.155,
+     "fresh_interval": [
+      14.15,
+      14.16
+     ],
+     "claim_range": [
+      7.55,
+      13.23
+     ],
+     "in_claim_range": false,
+     "a1_env_db": 13.163
+    },
+    "o": {
+     "fresh_env_db": 8.458,
+     "fresh_interval": [
+      8.44,
+      8.47
+     ],
+     "claim_range": [
+      7.55,
+      13.23
+     ],
+     "in_claim_range": true,
+     "a1_env_db": 11.099
+    }
+   },
+   "caveat": "cross-speaker confound (natural references are a different singer; registered in A1) — distance magnitude is not attributable to renderer defect without that confound"
+  },
+  "arm_c_premise": {
+   "tilt_deficit_reproduced": false,
+   "envelope_deficit_reproduced": true,
+   "re_registration_needed": true,
+   "c1_started_this_turn": false,
+   "note": "per the execution instruction: if either deficit does NOT reproduce, arm C's premise needs re-registration and C1 is not started; no C1 design in this turn regardless"
+  }
+ }
+}
