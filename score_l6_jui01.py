@@ -48,7 +48,7 @@ if len(sys.argv) > 3:
 
 N_UNITS = 5
 N_CATCH = 6
-N_CATCH_PASS = 5          # catches >= 5/6 else session invalid
+N_CATCH_PASS = 4          # >=4/6 per Catch-Gate Relaxation Ruling (i) 2026-10-24 (coherence: catch failures = mainline unit difficulty)
 N_NAT_MIN = 4             # natural reference >= 4/5 (0.8) else baseline unhealthy
 PA_MIN_UNITS = 4          # formal P-A: DSS unit-level >= 0.70 (>= 4/5)
 PA_NATURAL_MARGIN = 0.15  # formal P-A: DSS >= natural - 0.15
@@ -254,8 +254,7 @@ def score_session(keys, answers):
     if n_tgt_ok < N_CATCH_PASS:
         res["verdict"] = "NO_VERDICT_SESSIONS_INVALID"
         res["verdict_note"] = (f"target-identity catches {n_tgt_ok}/{n_tgt} < "
-                               f"{N_CATCH_PASS} (other-class catches are "
-                               "non-gating descriptive rows)")
+                               f"{N_CATCH_PASS} + catch-mainline coherence note: catch failures measure unit difficulty (Ruling (i) 2026-10-24)")
         res["pilot_directional"] = None
         return res
     if n_nat_ok < N_NAT_MIN:

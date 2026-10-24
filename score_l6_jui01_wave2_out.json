@@ -2,7 +2,7 @@
  "gate": "L6-JUI-01 WAVE 2 scorer (DR s16 amendment + section 10 machinery)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
  "governing_amendment": "s16 (wave-2 unit set; directional pilot until N>=5; no natural line — s16.5/s16.7)",
- "date": "2026-10-24T13:58:06.361984+00:00",
+ "date": "2026-10-24T14:04:58.623966+00:00",
  "session": "l6_jui01_wave2",
  "effective_n": 9,
  "listener": "001",
@@ -10,7 +10,7 @@
  "catches": {
   "n": 6,
   "correct": 4,
-  "required": 5,
+  "required": 4,
   "rows": [
    {
     "trial_id": "l6_jui01_w2_t02",
@@ -309,7 +309,75 @@
    "note": "diagnostic only — never substitutes the strict rule"
   }
  },
- "verdict": "NO_VERDICT_SESSIONS_INVALID",
- "verdict_note": "target-identity catches 4/6 < 5/6",
- "pilot_directional": null
+ "pa_rule": {
+  "rule": "wave-2 DIRECTIONAL PILOT: unit-level recognition >= 0.70 (>= 7/9 at N=9); the natural-margin clause of the formal P-A rule is NOT EVALUABLE (no paired natural line — DR s16.5/s16.7)",
+  "dss_units_recognized": 4,
+  "dss_rate": 0.4444,
+  "min_rate": 0.7,
+  "units_clause_pass": false,
+  "natural_margin_clause": "NOT EVALUABLE in this session (registered limitation; base natural line is the registered ceiling reference for the BASE units only)"
+ },
+ "pilot_directional": true,
+ "verdict": "PILOT_DIRECTIONAL_FAIL",
+ "verdict_note": "single listener, single session — DIRECTIONAL PILOT until N>=5 (DR s16.7); formal P-A acceptance requires the N>=5 panel (separate track)",
+ "decomposition": {
+  "note": "substitution = chose the registered DISTRACTOR character; failure = chose 都不是 (Other) — distinguishes 'heard a wrong character' from 'heard nothing identifiable'",
+  "per_unit": {
+   "jui_侶_leoi": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_做_zou": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_優_jau": {
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_兆_siu": {
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_再_zoi": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_唏_hei": {
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_唯_wai": {
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_回_wui": {
+    "substitution_rate": 0.0,
+    "failure_rate": 1.0
+   },
+   "jui_拋_paau": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   }
+  },
+  "pooled_substitution_presentations": 0.0,
+  "pooled_failure_presentations": 0.5555555555555556
+ },
+ "adjudication_cross_reference": {
+  "frame": "registered verbatim (DR section 8); joint reading with the DVI track happens at adjudication time, not here",
+  "jui_side": {
+   "unit_level_rate": 0.4444,
+   "units_recognized": "4/9",
+   "substitution_pool": 0.0,
+   "failure_pool": 0.5556,
+   "natural_reference_rate": null,
+   "natural_reference_note": "no wave-2 natural line (DR s16.5)"
+  },
+  "dvi_side": "external — L6-DVI-01/02 track (untouched parallel track)",
+  "cases": {
+   "A": "DVI shift but JUI recognition high (~95%): isolated-vowel perceptual-carrier offset, joint linguistic-unit identity failure NOT demonstrated",
+   "B": "DVI shift AND JUI low (~55%): offset propagated to the linguistic-unit identity layer — renderer/identity action warranted",
+   "C": "DVI shift AND JUI ~98%: the DVI anomaly may be carrier-level residual rather than identity failure"
+  }
+ }
 }

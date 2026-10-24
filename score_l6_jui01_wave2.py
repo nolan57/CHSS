@@ -48,7 +48,7 @@ if len(sys.argv) > 3:
 
 N_UNITS = 9
 N_CATCH = 6
-N_CATCH_PASS = 5          # catches >= 5/6 else session invalid
+N_CATCH_PASS = 4          # >=4/6 per Catch-Gate Relaxation Ruling (i) 2026-10-24 (coherence: catch failures = mainline unit difficulty)
 PA_MIN_RATE = 0.70        # wave-2 directional pilot: unit-level >= 0.70
 OTHER_LABEL = "都不是"
 

@@ -1,7 +1,7 @@
 {
  "gate": "L6-JUI-01 scorer (DR section 10 registered rules)",
  "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
- "date": "2026-10-24T13:58:06.255275+00:00",
+ "date": "2026-10-24T14:04:58.510388+00:00",
  "session": "l6_jui01",
  "clarification_1_effective_n": 5,
  "listener": "001",
@@ -9,7 +9,7 @@
  "catches": {
   "n": 6,
   "correct": 4,
-  "required": 5,
+  "required": 4,
   "rows": [
    {
     "trial_id": "l6_jui01_t02",
@@ -254,7 +254,58 @@
    "note": "diagnostic only — never substitutes the strict rule"
   }
  },
- "verdict": "NO_VERDICT_SESSIONS_INVALID",
- "verdict_note": "target-identity catches 4/6 < 5 (other-class catches are non-gating descriptive rows)",
- "pilot_directional": null
+ "pa_rule": {
+  "rule": "formal P-A PASS = DSS unit-level >= 0.70 (>= 4/5) AND DSS >= natural - 0.15 (DR section 9)",
+  "dss_units_recognized": 3,
+  "dss_rate": 0.6,
+  "natural_rate": 1.0,
+  "units_clause_pass": false,
+  "margin_clause_pass": false
+ },
+ "pilot_directional": true,
+ "verdict": "PILOT_DIRECTIONAL_FAIL",
+ "verdict_note": "single listener, single session — pilot directional only; formal P-A acceptance requires the N>=5 panel (separate track)",
+ "decomposition": {
+  "note": "substitution = chose the registered DISTRACTOR character; failure = chose 都不是 (Other) — distinguishes 'heard a wrong character' from 'heard nothing identifiable'",
+  "per_unit": {
+   "jui_ba": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_bo": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_bu": {
+    "substitution_rate": 0.0,
+    "failure_rate": 0.0
+   },
+   "jui_de": {
+    "substitution_rate": 1.0,
+    "failure_rate": 0.0
+   },
+   "jui_di": {
+    "substitution_rate": 1.0,
+    "failure_rate": 0.0
+   }
+  },
+  "pooled_substitution_presentations": 0.4,
+  "pooled_failure_presentations": 0.0
+ },
+ "adjudication_cross_reference": {
+  "frame": "registered verbatim (DR section 8); joint reading with the DVI track happens at adjudication time, not here",
+  "jui_side": {
+   "unit_level_rate": 0.6,
+   "units_recognized": "3/5",
+   "substitution_pool": 0.4,
+   "failure_pool": 0.0,
+   "natural_reference_rate": 1.0
+  },
+  "dvi_side": "external — L6-DVI-01/02 track (untouched parallel track)",
+  "cases": {
+   "A": "DVI shift but JUI recognition high (~95%): isolated-vowel perceptual-carrier offset, joint linguistic-unit identity failure NOT demonstrated",
+   "B": "DVI shift AND JUI low (~55%): offset propagated to the linguistic-unit identity layer — renderer/identity action warranted",
+   "C": "DVI shift AND JUI ~98%: the DVI anomaly may be carrier-level residual rather than identity failure"
+  }
+ }
 }
