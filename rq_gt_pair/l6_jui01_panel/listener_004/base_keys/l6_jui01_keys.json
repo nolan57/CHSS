@@ -1,0 +1,2081 @@
+{
+ "session": "l6_jui01",
+ "kind": "pilot_single_session",
+ "governing_dr": "docs/design/DSS_L6_JUI01_Joint_Unit_Identity_Recognition_DR_2026-10-06.md",
+ "registered_at_head": "155b130",
+ "seed": 20861006,
+ "clarification_1": {
+  "core_sentence": "The number of independent canonical character-bearing units in this round is 5; 10 is the number of presentations/trials, not 10 distinct canonical units.",
+  "canonical_character_bearing_set": [
+   "ba",
+   "di",
+   "bu",
+   "de",
+   "bo"
+  ],
+  "dss_trials": 10,
+  "distinct_dss_renders": 5,
+  "presentations_byte_identical": true,
+  "effective_n": 5,
+  "no_pseudoreplication": true,
+  "repeats_retained_solely_for": [
+   "first/second-presentation directional consistency",
+   "attention/fatigue effects",
+   "presentation-order effects",
+   "per-unit stability diagnostics"
+  ],
+  "be_do_excluded": "no target character, no natural reference — do NOT meet Mandarin CV testing requirements"
+ },
+ "units": [
+  {
+   "target_unit_id": "jui_ba",
+   "language": "cmn-Hans",
+   "character": "爸",
+   "phonological_form": "ba",
+   "tone": "flat — tone contour not modeled in current executable units",
+   "canonical_identity": "PCF-1 adopted component 'a' (carrier sha16 61a2cc3b5a2fbb58; certified member a_cand_00)",
+   "executable_phoneme": "CV syllable: onset b (dA9 registry labial stop) + vowel a, register = paired natural cut F0 415.46 Hz (natF0-matched rerun, Clarification 2 / DR s15)"
+  },
+  {
+   "target_unit_id": "jui_di",
+   "language": "cmn-Hans",
+   "character": "地",
+   "phonological_form": "di",
+   "tone": "flat — tone contour not modeled in current executable units",
+   "canonical_identity": "PCF-1 adopted component 'i' (carrier sha16 61a2cc3b5a2fbb58; certified member i_cand_00)",
+   "executable_phoneme": "CV syllable: onset d (dA9 registry alveolar stop) + vowel i, register = paired natural cut F0 413.06 Hz (natF0-matched rerun, Clarification 2 / DR s15)"
+  },
+  {
+   "target_unit_id": "jui_bu",
+   "language": "cmn-Hans",
+   "character": "不",
+   "phonological_form": "bu",
+   "tone": "flat — tone contour not modeled in current executable units",
+   "canonical_identity": "PCF-1 adopted component 'u' (carrier sha16 61a2cc3b5a2fbb58; certified member u_cand_00)",
+   "executable_phoneme": "CV syllable: onset b (dA9 registry labial stop) + vowel u, register = paired natural cut F0 260.21 Hz (natF0-matched rerun, Clarification 2 / DR s15)"
+  },
+  {
+   "target_unit_id": "jui_de",
+   "language": "cmn-Hans",
+   "character": "得",
+   "phonological_form": "de",
+   "tone": "flat — tone contour not modeled in current executable units",
+   "canonical_identity": "PCF-1 adopted component 'e' (carrier sha16 61a2cc3b5a2fbb58; certified member e_cand_00)",
+   "executable_phoneme": "CV syllable: onset d (dA9 registry alveolar stop) + vowel e, register = paired natural cut F0 263.24 Hz (natF0-matched rerun, Clarification 2 / DR s15)"
+  },
+  {
+   "target_unit_id": "jui_bo",
+   "language": "cmn-Hans",
+   "character": "波",
+   "phonological_form": "bo",
+   "tone": "flat — tone contour not modeled in current executable units",
+   "canonical_identity": "PCF-1 adopted component 'o' (carrier sha16 61a2cc3b5a2fbb58; certified member o_cand_00)",
+   "executable_phoneme": "CV syllable: onset b (dA9 registry labial stop) + vowel o, register = paired natural cut F0 205.34 Hz (natF0-matched rerun, Clarification 2 / DR s15)"
+  }
+ ],
+ "clarification_2_register_supersession_note": "the registration build's fixed 385 Hz register is replaced per unit by the paired natural cut F0 (DR s15); everything else in the unit registrations is unchanged",
+ "clarification_2": {
+  "title": "Rerun design (2026-10-06) — natF0-matched DSS rendering (DR s15)",
+  "ruling_core": "JUI-01 rerun adopts natF0-matched DSS rendering; natural references remain the existing certified cuts (no re-selection); the first run remains INVALID per PR-8 (no backfilling or remedial scoring; archived answers stay archived); the rerun resolves the identified F0/realization confound, NOT a post-hoc salvage",
+  "natf0_table": {
+   "ba": {
+    "character": "爸",
+    "paired_cut": "real_ba",
+    "f0_hz": 415.46
+   },
+   "di": {
+    "character": "地",
+    "paired_cut": "real_di",
+    "f0_hz": 413.06
+   },
+   "bu": {
+    "character": "不",
+    "paired_cut": "real_bu",
+    "f0_hz": 260.21
+   },
+   "de": {
+    "character": "得",
+    "paired_cut": "real_de",
+    "f0_hz": 263.24
+   },
+   "bo": {
+    "character": "波",
+    "paired_cut": "real_bo",
+    "f0_hz": 205.34
+   }
+  },
+  "seed_decision": "retained 20261006+500000 — that order was never presented to any listener (first session ran on the pre-bump package)",
+  "registered_framing": "In the INVALID first-run data, all three 都不是 responses occurred for low-F0 natural stimuli, while none appeared among the 10 DSS stimuli; this pattern suggests an F0/realization confound and therefore triggers a natF0-controlled rerun.",
+  "prohibited_performance_claim": "'385 Hz DSS is more assignable than low-F0 natural slices' — must NOT be recorded as a performance claim anywhere",
+  "export_payload_seed": 20861006,
+  "first_run_archive": "rq_gt_pair/l6_jui01_archive/ (answers archived; the archived score out there is a misaligned artifact — old answers scored against rebuilt keys — and must not be cited as first-run scoring)"
+ },
+ "distractor_map": {
+  "distance_metric": "sqrt((log2 F1 ratio)^2 + (log2 F2 ratio)^2) on certified geo-lib measured formants (certified_realization_set.json identity_ref)",
+  "certified_formants_f1_f2_hz": {
+   "a": [
+    644.6,
+    1493.8
+   ],
+   "i": [
+    490.0,
+    1593.0
+   ],
+   "u": [
+    462.1,
+    1305.5
+   ],
+   "e": [
+    548.2,
+    1481.4
+   ],
+   "o": [
+    580.3,
+    1328.7
+   ]
+  },
+  "pair_vowel_distances_oct": {
+   "ba-bo": 0.227,
+   "ba-bu": 0.5181,
+   "ba-de": 0.234,
+   "ba-di": 0.4064,
+   "bo-bu": 0.3296,
+   "bo-de": 0.1771,
+   "bo-di": 0.3578,
+   "bu-de": 0.3066,
+   "bu-di": 0.2993,
+   "de-di": 0.1929
+  },
+  "onset_contrast_constant": "b (labial stop) <-> d (alveolar stop); every allowed pair is cross-onset",
+  "allowed_distractors": {
+   "ba": [
+    "di",
+    "de"
+   ],
+   "di": [
+    "ba",
+    "bu",
+    "bo"
+   ],
+   "bu": [
+    "di",
+    "de"
+   ],
+   "de": [
+    "ba",
+    "bu",
+    "bo"
+   ],
+   "bo": [
+    "di",
+    "de"
+   ]
+  },
+  "n_constraint_satisfying_maps": 12,
+  "max_total_distance": 1.6041,
+  "n_tied_max_maps": 2,
+  "tied_maps": [
+   [
+    "de",
+    "ba",
+    "di",
+    "bu",
+    "di"
+   ],
+   [
+    "di",
+    "bu",
+    "de",
+    "ba",
+    "di"
+   ]
+  ],
+  "tie_break": "lexicographically smallest distractor-pinyin sequence in registered unit order (ba, di, bu, de, bo)",
+  "reuse_free_map_exists": false,
+  "frozen_map": {
+   "ba": "de",
+   "di": "ba",
+   "bu": "di",
+   "de": "bu",
+   "bo": "di"
+  },
+  "frozen_map_distances": {
+   "ba": 0.234,
+   "di": 0.4064,
+   "bu": 0.2993,
+   "de": 0.3066,
+   "bo": 0.3578
+  },
+  "frozen_total_distance": 1.6041
+ },
+ "listener_exclusion_rules": [
+  "missing listener id -> UNATTESTED (must not be cited)",
+  "incomplete answer set -> invalid (sheet hard-blocks export)",
+  "catches < 5/6 -> NO_VERDICT_SESSIONS_INVALID",
+  "natural reference < 4/5 -> NO_VERDICT_BASELINE_UNHEALTHY"
+ ],
+ "stimuli": {
+  "dss_01.wav": {
+   "kind": "dss",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "character": "爸",
+   "sha16": "eb1f8e6e5ddf3f4a",
+   "render_f0_hz": 415.46,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 417.86,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -35.76,
+    "body_peak_db": -16.87,
+    "closure_minus_body_db": -18.89,
+    "body_peak_t_ms": 165.0,
+    "global_max_t_ms": 165.0,
+    "global_max_db": -16.87,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 6.08,
+    "outside_jump_db": 0.21
+   },
+   "gate_pass": true
+  },
+  "dss_02.wav": {
+   "kind": "dss",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "character": "地",
+   "sha16": "721f3afb756c5ba2",
+   "render_f0_hz": 413.06,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 413.06,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -64.58,
+    "body_peak_db": -16.94,
+    "closure_minus_body_db": -47.64,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 105.0,
+    "global_max_db": -16.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.2,
+    "outside_jump_db": 0.18
+   },
+   "gate_pass": true
+  },
+  "dss_03.wav": {
+   "kind": "dss",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "character": "不",
+   "sha16": "16dd1feba69bccc1",
+   "render_f0_hz": 260.21,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 260.21,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -41.47,
+    "body_peak_db": -15.77,
+    "closure_minus_body_db": -25.7,
+    "body_peak_t_ms": 190.0,
+    "global_max_t_ms": 105.0,
+    "global_max_db": -15.73,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.12,
+    "outside_jump_db": 0.42
+   },
+   "gate_pass": true
+  },
+  "dss_04.wav": {
+   "kind": "dss",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "character": "得",
+   "sha16": "d839a1b02e8935e1",
+   "render_f0_hz": 263.24,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 263.24,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -64.9,
+    "body_peak_db": -16.06,
+    "closure_minus_body_db": -48.83,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 115.0,
+    "global_max_db": -16.06,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.03,
+    "outside_jump_db": 0.29
+   },
+   "gate_pass": true
+  },
+  "dss_05.wav": {
+   "kind": "dss",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "character": "波",
+   "sha16": "609937b7ea84fc5a",
+   "render_f0_hz": 205.34,
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 205.34,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -41.5,
+    "body_peak_db": -17.23,
+    "closure_minus_body_db": -24.26,
+    "body_peak_t_ms": 140.0,
+    "global_max_t_ms": 140.0,
+    "global_max_db": -17.23,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.185,
+    "t_eff_ratio": 0.881,
+    "boundary_jump_db": 4.94,
+    "outside_jump_db": 0.06
+   },
+   "gate_pass": true
+  },
+  "nat_01.wav": {
+   "kind": "natural_reference",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "character": "爸",
+   "source_cut_id": "real_ba",
+   "manifest_rank": 1,
+   "source_sha16": "a7448cd1e3f46bd9",
+   "sha16": "082bd45555950b5f",
+   "n_samples": 14543,
+   "sr": 48000,
+   "f0_pyin_hz": 415.46,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -17.57,
+    "body_peak_db": -17.64,
+    "closure_minus_body_db": 0.07,
+    "body_peak_t_ms": 155.0,
+    "global_max_t_ms": 30.0,
+    "global_max_db": -17.57,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.33,
+    "outside_jump_db": 1.1
+   },
+   "gate_pass": true
+  },
+  "nat_02.wav": {
+   "kind": "natural_reference",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "character": "地",
+   "source_cut_id": "real_di",
+   "manifest_rank": 1,
+   "source_sha16": "f0bbbf1b6c8114fc",
+   "sha16": "6a036f2558da2710",
+   "n_samples": 34058,
+   "sr": 48000,
+   "f0_pyin_hz": 413.06,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -18.18,
+    "body_peak_db": -17.47,
+    "closure_minus_body_db": -0.71,
+    "body_peak_t_ms": 310.0,
+    "global_max_t_ms": 310.0,
+    "global_max_db": -17.47,
+    "t_nominal_s": null,
+    "t_eff_s": 0.51,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.29,
+    "outside_jump_db": 5.28
+   },
+   "gate_pass": true
+  },
+  "nat_03.wav": {
+   "kind": "natural_reference",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "character": "不",
+   "source_cut_id": "real_bu",
+   "manifest_rank": 1,
+   "source_sha16": "2a4299d6544d7a66",
+   "sha16": "03dc605f0243f8c7",
+   "n_samples": 15600,
+   "sr": 48000,
+   "f0_pyin_hz": 260.21,
+   "rms": 0.09998,
+   "envelope": {
+    "closure_peak_db": -18.9,
+    "body_peak_db": -17.95,
+    "closure_minus_body_db": -0.95,
+    "body_peak_t_ms": 150.0,
+    "global_max_t_ms": 150.0,
+    "global_max_db": -17.95,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.52,
+    "outside_jump_db": 0.69
+   },
+   "gate_pass": true
+  },
+  "nat_04.wav": {
+   "kind": "natural_reference",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "character": "得",
+   "source_cut_id": "real_de",
+   "manifest_rank": 1,
+   "source_sha16": "1deb5fbaa20aaeb1",
+   "sha16": "2a9dee77848407d2",
+   "n_samples": 25978,
+   "sr": 48000,
+   "f0_pyin_hz": 262.48,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -16.92,
+    "body_peak_db": -17.1,
+    "closure_minus_body_db": 0.18,
+    "body_peak_t_ms": 260.0,
+    "global_max_t_ms": 35.0,
+    "global_max_db": -16.92,
+    "t_nominal_s": null,
+    "t_eff_s": 0.345,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.28,
+    "outside_jump_db": 3.92
+   },
+   "gate_pass": true
+  },
+  "nat_05.wav": {
+   "kind": "natural_reference",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "character": "波",
+   "source_cut_id": "real_bo",
+   "manifest_rank": 1,
+   "source_sha16": "5a32d379f87a68a5",
+   "sha16": "d90e9c9cbc6bdc0b",
+   "n_samples": 15648,
+   "sr": 48000,
+   "f0_pyin_hz": 199.5,
+   "rms": 0.09999,
+   "envelope": {
+    "closure_peak_db": -18.31,
+    "body_peak_db": -18.28,
+    "closure_minus_body_db": -0.03,
+    "body_peak_t_ms": 205.0,
+    "global_max_t_ms": 205.0,
+    "global_max_db": -18.28,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.75,
+    "outside_jump_db": 1.14
+   },
+   "gate_pass": true
+  },
+  "catch_01.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "character": "爸",
+   "sha16": "6e9aea5506cd8bd7",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09998686316627099,
+   "envelope": {
+    "closure_peak_db": -33.9,
+    "body_peak_db": -17.06,
+    "closure_minus_body_db": -16.84,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -17.06,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 6.88,
+    "outside_jump_db": 0.25
+   },
+   "gate_pass": true
+  },
+  "catch_02.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "character": "地",
+   "sha16": "7876d5fecdb67b58",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 386.52,
+   "rms": 0.09998699803639402,
+   "envelope": {
+    "closure_peak_db": -61.1,
+    "body_peak_db": -16.96,
+    "closure_minus_body_db": -44.14,
+    "body_peak_t_ms": 135.0,
+    "global_max_t_ms": 135.0,
+    "global_max_db": -16.96,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.85,
+    "outside_jump_db": 0.45
+   },
+   "gate_pass": true
+  },
+  "catch_03.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "character": "不",
+   "sha16": "7fa6e057bc565fc9",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09998665771852705,
+   "envelope": {
+    "closure_peak_db": -47.15,
+    "body_peak_db": -17.07,
+    "closure_minus_body_db": -30.08,
+    "body_peak_t_ms": 135.0,
+    "global_max_t_ms": 105.0,
+    "global_max_db": -16.81,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.82,
+    "outside_jump_db": 0.18
+   },
+   "gate_pass": true
+  },
+  "catch_04.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "character": "得",
+   "sha16": "ef35370703100dc3",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 387.64,
+   "rms": 0.0999871960309478,
+   "envelope": {
+    "closure_peak_db": -54.35,
+    "body_peak_db": -17.12,
+    "closure_minus_body_db": -37.24,
+    "body_peak_t_ms": 135.0,
+    "global_max_t_ms": 135.0,
+    "global_max_db": -17.12,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 4.86,
+    "outside_jump_db": 0.31
+   },
+   "gate_pass": true
+  },
+  "catch_05.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "character": "波",
+   "sha16": "ed9d92562d38ecc5",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.0999870198471266,
+   "envelope": {
+    "closure_peak_db": -38.71,
+    "body_peak_db": -17.11,
+    "closure_minus_body_db": -21.6,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -17.11,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 5.01,
+    "outside_jump_db": 0.21
+   },
+   "gate_pass": true
+  },
+  "catch_06.wav": {
+   "kind": "catch",
+   "catch_source": "dss_render_385",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "character": "爸",
+   "sha16": "6e9aea5506cd8bd7",
+   "n_samples": 11686,
+   "sr": 44100,
+   "f0_pyin_hz": 385.4,
+   "rms": 0.09998686316627099,
+   "envelope": {
+    "closure_peak_db": -33.9,
+    "body_peak_db": -17.06,
+    "closure_minus_body_db": -16.84,
+    "body_peak_t_ms": 195.0,
+    "global_max_t_ms": 195.0,
+    "global_max_db": -17.06,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.18,
+    "t_eff_ratio": 0.8572,
+    "boundary_jump_db": 6.88,
+    "outside_jump_db": 0.25
+   },
+   "gate_pass": true
+  }
+ },
+ "machine_gate": {
+  "dss_01.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "character": "爸",
+    "pinyin": "ba",
+    "onset": "b",
+    "onset_class": "stop",
+    "onset_place": "labial",
+    "vowel": "a",
+    "certified_member": "a_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "carrier_amendment1_check": "B44 @ a19 == stored a44 (max abs diff <= 1e-12) — PASS (build_geometry_and_spec)",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-AE-01 post-remediation; renderer FROZEN, unchanged)",
+    "render_params": {
+     "f0_hz": 415.46,
+     "f0_source": "paired natural cut real_ba f0_hz (manifest v2 rank-1; DR s15.2)",
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 417.86,
+    "target_hz": 415.46,
+    "target_source": "paired natural cut real_ba f0_hz (manifest v2 rank-1; DR s15.2)",
+    "rel_dev": 0.0058,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -35.76,
+    "body_peak_db": -16.87,
+    "closure_minus_body_db": -18.89,
+    "body_peak_t_ms": 165.0,
+    "global_max_t_ms": 165.0,
+    "global_max_db": -16.87,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 6.08,
+    "outside_jump_db": 0.21,
+    "rb_closure_le_body_plus3db": true,
+    "rd_global_max_in_carried_boundary": true,
+    "rd_body_dominant_recalibrated": true,
+    "rd_note": "carried FE-AE-01 boundary 115 ms recalibrated for this template (DR s11.2): vowel-geometry onset 95 ms AND global max within 1.0 dB of the >=115 ms body-plateau peak; carried reading recorded, not gated",
+    "rc_boundary_jump_le_8db": true,
+    "ratio_floor_natf0_rerun": 0.83,
+    "ratio_floor_385_registration_on_record": 0.85,
+    "ratio_floor_feae01_375ms_on_record": 0.9,
+    "teff_fixed_floor_s": 0.17,
+    "note": "ratio floor recalibrated twice, registered openly pre-listening: s11 (0.85 for the 265 ms template, calibrated on the 385 Hz registration renders) and s15.4 (0.83 for the natF0 rerun renders — the onset/tail -20 dB crossings shift one 5 ms frame with the F0-regime LF pulse; no mid-vowel frame below the floor); the fixed-time form T_eff >= T_nominal - 40 ms (s11.1) is unchanged and is the substance carrier; FE-AE-01 0.90 remains the 375 ms-template value on record",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3406,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "eb1f8e6e5ddf3f4a",
+    "render_f0_hz": 415.46,
+    "note": "sha16 recorded POST-WRITE with the render F0 (DR s15.4)",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "dss_02.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_di",
+    "character": "地",
+    "pinyin": "di",
+    "onset": "d",
+    "onset_class": "stop",
+    "onset_place": "alveolar",
+    "vowel": "i",
+    "certified_member": "i_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "carrier_amendment1_check": "B44 @ a19 == stored a44 (max abs diff <= 1e-12) — PASS (build_geometry_and_spec)",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-AE-01 post-remediation; renderer FROZEN, unchanged)",
+    "render_params": {
+     "f0_hz": 413.06,
+     "f0_source": "paired natural cut real_di f0_hz (manifest v2 rank-1; DR s15.2)",
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 413.06,
+    "target_hz": 413.06,
+    "target_source": "paired natural cut real_di f0_hz (manifest v2 rank-1; DR s15.2)",
+    "rel_dev": 0.0,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -64.58,
+    "body_peak_db": -16.94,
+    "closure_minus_body_db": -47.64,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 105.0,
+    "global_max_db": -16.9,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.2,
+    "outside_jump_db": 0.18,
+    "rb_closure_le_body_plus3db": true,
+    "rd_global_max_in_carried_boundary": false,
+    "rd_body_dominant_recalibrated": true,
+    "rd_note": "carried FE-AE-01 boundary 115 ms recalibrated for this template (DR s11.2): vowel-geometry onset 95 ms AND global max within 1.0 dB of the >=115 ms body-plateau peak; carried reading recorded, not gated",
+    "rc_boundary_jump_le_8db": true,
+    "ratio_floor_natf0_rerun": 0.83,
+    "ratio_floor_385_registration_on_record": 0.85,
+    "ratio_floor_feae01_375ms_on_record": 0.9,
+    "teff_fixed_floor_s": 0.17,
+    "note": "ratio floor recalibrated twice, registered openly pre-listening: s11 (0.85 for the 265 ms template, calibrated on the 385 Hz registration renders) and s15.4 (0.83 for the natF0 rerun renders — the onset/tail -20 dB crossings shift one 5 ms frame with the F0-regime LF pulse; no mid-vowel frame below the floor); the fixed-time form T_eff >= T_nominal - 40 ms (s11.1) is unchanged and is the substance carrier; FE-AE-01 0.90 remains the 375 ms-template value on record",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.2725,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "721f3afb756c5ba2",
+    "render_f0_hz": 413.06,
+    "note": "sha16 recorded POST-WRITE with the render F0 (DR s15.4)",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "dss_03.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bu",
+    "character": "不",
+    "pinyin": "bu",
+    "onset": "b",
+    "onset_class": "stop",
+    "onset_place": "labial",
+    "vowel": "u",
+    "certified_member": "u_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "carrier_amendment1_check": "B44 @ a19 == stored a44 (max abs diff <= 1e-12) — PASS (build_geometry_and_spec)",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-AE-01 post-remediation; renderer FROZEN, unchanged)",
+    "render_params": {
+     "f0_hz": 260.21,
+     "f0_source": "paired natural cut real_bu f0_hz (manifest v2 rank-1; DR s15.2)",
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "target_hz": 260.21,
+    "target_source": "paired natural cut real_bu f0_hz (manifest v2 rank-1; DR s15.2)",
+    "rel_dev": 0.0,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -41.47,
+    "body_peak_db": -15.77,
+    "closure_minus_body_db": -25.7,
+    "body_peak_t_ms": 190.0,
+    "global_max_t_ms": 105.0,
+    "global_max_db": -15.73,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.12,
+    "outside_jump_db": 0.42,
+    "rb_closure_le_body_plus3db": true,
+    "rd_global_max_in_carried_boundary": false,
+    "rd_body_dominant_recalibrated": true,
+    "rd_note": "carried FE-AE-01 boundary 115 ms recalibrated for this template (DR s11.2): vowel-geometry onset 95 ms AND global max within 1.0 dB of the >=115 ms body-plateau peak; carried reading recorded, not gated",
+    "rc_boundary_jump_le_8db": true,
+    "ratio_floor_natf0_rerun": 0.83,
+    "ratio_floor_385_registration_on_record": 0.85,
+    "ratio_floor_feae01_375ms_on_record": 0.9,
+    "teff_fixed_floor_s": 0.17,
+    "note": "ratio floor recalibrated twice, registered openly pre-listening: s11 (0.85 for the 265 ms template, calibrated on the 385 Hz registration renders) and s15.4 (0.83 for the natF0 rerun renders — the onset/tail -20 dB crossings shift one 5 ms frame with the F0-regime LF pulse; no mid-vowel frame below the floor); the fixed-time form T_eff >= T_nominal - 40 ms (s11.1) is unchanged and is the substance carrier; FE-AE-01 0.90 remains the 375 ms-template value on record",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3043,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "16dd1feba69bccc1",
+    "render_f0_hz": 260.21,
+    "note": "sha16 recorded POST-WRITE with the render F0 (DR s15.4)",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "dss_04.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_de",
+    "character": "得",
+    "pinyin": "de",
+    "onset": "d",
+    "onset_class": "stop",
+    "onset_place": "alveolar",
+    "vowel": "e",
+    "certified_member": "e_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "carrier_amendment1_check": "B44 @ a19 == stored a44 (max abs diff <= 1e-12) — PASS (build_geometry_and_spec)",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-AE-01 post-remediation; renderer FROZEN, unchanged)",
+    "render_params": {
+     "f0_hz": 263.24,
+     "f0_source": "paired natural cut real_de f0_hz (manifest v2 rank-1; DR s15.2)",
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 263.24,
+    "target_hz": 263.24,
+    "target_source": "paired natural cut real_de f0_hz (manifest v2 rank-1; DR s15.2)",
+    "rel_dev": 0.0,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -64.9,
+    "body_peak_db": -16.06,
+    "closure_minus_body_db": -48.83,
+    "body_peak_t_ms": 115.0,
+    "global_max_t_ms": 115.0,
+    "global_max_db": -16.06,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.175,
+    "t_eff_ratio": 0.8334,
+    "boundary_jump_db": 5.03,
+    "outside_jump_db": 0.29,
+    "rb_closure_le_body_plus3db": true,
+    "rd_global_max_in_carried_boundary": true,
+    "rd_body_dominant_recalibrated": true,
+    "rd_note": "carried FE-AE-01 boundary 115 ms recalibrated for this template (DR s11.2): vowel-geometry onset 95 ms AND global max within 1.0 dB of the >=115 ms body-plateau peak; carried reading recorded, not gated",
+    "rc_boundary_jump_le_8db": true,
+    "ratio_floor_natf0_rerun": 0.83,
+    "ratio_floor_385_registration_on_record": 0.85,
+    "ratio_floor_feae01_375ms_on_record": 0.9,
+    "teff_fixed_floor_s": 0.17,
+    "note": "ratio floor recalibrated twice, registered openly pre-listening: s11 (0.85 for the 265 ms template, calibrated on the 385 Hz registration renders) and s15.4 (0.83 for the natF0 rerun renders — the onset/tail -20 dB crossings shift one 5 ms frame with the F0-regime LF pulse; no mid-vowel frame below the floor); the fixed-time form T_eff >= T_nominal - 40 ms (s11.1) is unchanged and is the substance carrier; FE-AE-01 0.90 remains the 375 ms-template value on record",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3005,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "d839a1b02e8935e1",
+    "render_f0_hz": 263.24,
+    "note": "sha16 recorded POST-WRITE with the render F0 (DR s15.4)",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "dss_05.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bo",
+    "character": "波",
+    "pinyin": "bo",
+    "onset": "b",
+    "onset_class": "stop",
+    "onset_place": "labial",
+    "vowel": "o",
+    "certified_member": "o_cand_00",
+    "carrier_pcf1_sha16": "61a2cc3b5a2fbb58",
+    "carrier_amendment1_check": "B44 @ a19 == stored a44 (max abs diff <= 1e-12) — PASS (build_geometry_and_spec)",
+    "onset_registry_sha16": "1783d527f09d8c84",
+    "render_path": "render_audition_runtime.build_cv_trajectory + render_traj (FE-AE-01 post-remediation; renderer FROZEN, unchanged)",
+    "render_params": {
+     "f0_hz": 205.34,
+     "f0_source": "paired natural cut real_bo f0_hz (manifest v2 rank-1; DR s15.2)",
+     "clo_ms": 55.0,
+     "rel_ms": 40.0,
+     "vot_ms": 20.0,
+     "vow_ms": 150.0
+    },
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 205.34,
+    "target_hz": 205.34,
+    "target_source": "paired natural cut real_bo f0_hz (manifest v2 rank-1; DR s15.2)",
+    "rel_dev": 0.0,
+    "tol": 0.08,
+    "pass": true
+   },
+   "G3_duration": {
+    "n_samples": 11686,
+    "n_template": 11686,
+    "tol_samples": 221,
+    "pass": true
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -41.5,
+    "body_peak_db": -17.23,
+    "closure_minus_body_db": -24.26,
+    "body_peak_t_ms": 140.0,
+    "global_max_t_ms": 140.0,
+    "global_max_db": -17.23,
+    "t_nominal_s": 0.21,
+    "t_eff_s": 0.185,
+    "t_eff_ratio": 0.881,
+    "boundary_jump_db": 4.94,
+    "outside_jump_db": 0.06,
+    "rb_closure_le_body_plus3db": true,
+    "rd_global_max_in_carried_boundary": true,
+    "rd_body_dominant_recalibrated": true,
+    "rd_note": "carried FE-AE-01 boundary 115 ms recalibrated for this template (DR s11.2): vowel-geometry onset 95 ms AND global max within 1.0 dB of the >=115 ms body-plateau peak; carried reading recorded, not gated",
+    "rc_boundary_jump_le_8db": true,
+    "ratio_floor_natf0_rerun": 0.83,
+    "ratio_floor_385_registration_on_record": 0.85,
+    "ratio_floor_feae01_375ms_on_record": 0.9,
+    "teff_fixed_floor_s": 0.17,
+    "note": "ratio floor recalibrated twice, registered openly pre-listening: s11 (0.85 for the 265 ms template, calibrated on the 385 Hz registration renders) and s15.4 (0.83 for the natF0 rerun renders — the onset/tail -20 dB crossings shift one 5 ms frame with the F0-regime LF pulse; no mid-vowel frame below the floor); the fixed-time form T_eff >= T_nominal - 40 ms (s11.1) is unchanged and is the substance carrier; FE-AE-01 0.90 remains the 375 ms-template value on record",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3283,
+    "peak_lt_0_999": true,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "609937b7ea84fc5a",
+    "render_f0_hz": 205.34,
+    "note": "sha16 recorded POST-WRITE with the render F0 (DR s15.4)",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "nat_01.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "pinyin": "ba",
+    "character": "爸",
+    "source_cut_id": "real_ba",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 1,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_ba.wav",
+    "source_sha16": "a7448cd1e3f46bd9",
+    "manifest_sha_match": true,
+    "modification": "scale-only RMS normalization to 0.10 (registered loudness match); no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 415.46,
+    "manifest_f0_hz": 415.46,
+    "gated": false,
+    "note": "natural line carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 14543,
+    "dur_s": 0.303,
+    "manifest_cut_dur_s": 0.303,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -17.57,
+    "body_peak_db": -17.64,
+    "closure_minus_body_db": 0.07,
+    "body_peak_t_ms": 155.0,
+    "global_max_t_ms": 30.0,
+    "global_max_db": -17.57,
+    "t_nominal_s": null,
+    "t_eff_s": 0.245,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.33,
+    "outside_jump_db": 1.1,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3221,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "082bd45555950b5f",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "nat_02.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_di",
+    "pinyin": "di",
+    "character": "地",
+    "source_cut_id": "real_di",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 1,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_di.wav",
+    "source_sha16": "f0bbbf1b6c8114fc",
+    "manifest_sha_match": true,
+    "modification": "scale-only RMS normalization to 0.10 (registered loudness match); no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 413.06,
+    "manifest_f0_hz": 413.06,
+    "gated": false,
+    "note": "natural line carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 34058,
+    "dur_s": 0.7095,
+    "manifest_cut_dur_s": 0.7095,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -18.18,
+    "body_peak_db": -17.47,
+    "closure_minus_body_db": -0.71,
+    "body_peak_t_ms": 310.0,
+    "global_max_t_ms": 310.0,
+    "global_max_db": -17.47,
+    "t_nominal_s": null,
+    "t_eff_s": 0.51,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.29,
+    "outside_jump_db": 5.28,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3389,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "6a036f2558da2710",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "nat_03.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bu",
+    "pinyin": "bu",
+    "character": "不",
+    "source_cut_id": "real_bu",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 1,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_bu.wav",
+    "source_sha16": "2a4299d6544d7a66",
+    "manifest_sha_match": true,
+    "modification": "scale-only RMS normalization to 0.10 (registered loudness match); no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 260.21,
+    "manifest_f0_hz": 260.21,
+    "gated": false,
+    "note": "natural line carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15600,
+    "dur_s": 0.325,
+    "manifest_cut_dur_s": 0.325,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -18.9,
+    "body_peak_db": -17.95,
+    "closure_minus_body_db": -0.95,
+    "body_peak_t_ms": 150.0,
+    "global_max_t_ms": 150.0,
+    "global_max_db": -17.95,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.52,
+    "outside_jump_db": 0.69,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09998,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.2957,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "03dc605f0243f8c7",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "nat_04.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_de",
+    "pinyin": "de",
+    "character": "得",
+    "source_cut_id": "real_de",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 1,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_de.wav",
+    "source_sha16": "1deb5fbaa20aaeb1",
+    "manifest_sha_match": true,
+    "modification": "scale-only RMS normalization to 0.10 (registered loudness match); no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 262.48,
+    "manifest_f0_hz": 263.24,
+    "gated": false,
+    "note": "natural line carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 25978,
+    "dur_s": 0.5412,
+    "manifest_cut_dur_s": 0.5412,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -16.92,
+    "body_peak_db": -17.1,
+    "closure_minus_body_db": 0.18,
+    "body_peak_t_ms": 260.0,
+    "global_max_t_ms": 35.0,
+    "global_max_db": -16.92,
+    "t_nominal_s": null,
+    "t_eff_s": 0.345,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.28,
+    "outside_jump_db": 3.92,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3634,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "2a9dee77848407d2",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "nat_05.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bo",
+    "pinyin": "bo",
+    "character": "波",
+    "source_cut_id": "real_bo",
+    "manifest": "real_syl_manifest_v2",
+    "manifest_rank": 1,
+    "source_wav": "rq_gt_pair/real_syl/real_syl_bo.wav",
+    "source_sha16": "5a32d379f87a68a5",
+    "manifest_sha_match": true,
+    "modification": "scale-only RMS normalization to 0.10 (registered loudness match); no resampling, no trimming",
+    "pass": true
+   },
+   "G2_f0": {
+    "f0_pyin_hz": 199.5,
+    "manifest_f0_hz": 205.34,
+    "gated": false,
+    "note": "natural line carries its own register (recorded, not gated)"
+   },
+   "G3_duration": {
+    "n_samples": 15648,
+    "dur_s": 0.326,
+    "manifest_cut_dur_s": 0.326,
+    "gated": false,
+    "note": "natural cut duration recorded, not gated"
+   },
+   "G4_structure_envelope": {
+    "closure_peak_db": -18.31,
+    "body_peak_db": -18.28,
+    "closure_minus_body_db": -0.03,
+    "body_peak_t_ms": 205.0,
+    "global_max_t_ms": 205.0,
+    "global_max_db": -18.28,
+    "t_nominal_s": null,
+    "t_eff_s": 0.27,
+    "t_eff_ratio": null,
+    "boundary_jump_db": 0.75,
+    "outside_jump_db": 1.14,
+    "gated": false,
+    "note": "envelope profile recorded for the natural cut (no render template applies)"
+   },
+   "G5_level": {
+    "rms": 0.09999,
+    "target_rms": 0.1,
+    "rms_dev_db": -0.001,
+    "tol_db": 0.1,
+    "peak": 0.3154,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "d90e9c9cbc6bdc0b",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_01.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "pinyin": "ba",
+    "character": "爸",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "6e9aea5506cd8bd7",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998686316627099,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "6e9aea5506cd8bd7",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_02.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_di",
+    "pinyin": "di",
+    "character": "地",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "7876d5fecdb67b58",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998699803639402,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "7876d5fecdb67b58",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_03.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bu",
+    "pinyin": "bu",
+    "character": "不",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "7fa6e057bc565fc9",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998665771852705,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "7fa6e057bc565fc9",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_04.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_de",
+    "pinyin": "de",
+    "character": "得",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "ef35370703100dc3",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.0999871960309478,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "ef35370703100dc3",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_05.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_bo",
+    "pinyin": "bo",
+    "character": "波",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "ed9d92562d38ecc5",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.0999870198471266,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "ed9d92562d38ecc5",
+    "pass": true
+   },
+   "pass_all": true
+  },
+  "catch_06.wav": {
+   "G1_provenance": {
+    "unit_id": "jui_ba",
+    "pinyin": "ba",
+    "character": "爸",
+    "source": "DSS render @385 Hz (Catch-Design Ruling (a) 2026-10-24; same source/register as the main stimuli; target-identity catch)",
+    "sha16": "6e9aea5506cd8bd7",
+    "pass": true
+   },
+   "G5_level": {
+    "rms": 0.09998686316627099,
+    "pass": true
+   },
+   "G6_sha16_postwrite": {
+    "sha16": "6e9aea5506cd8bd7",
+    "pass": true
+   },
+   "pass_all": true
+  }
+ },
+ "level_matched_all_stimuli": {
+  "pass": true,
+  "max_abs_dev_db": 0.0017
+ },
+ "trials": [
+  {
+   "kind": "dss",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "target_char": "波",
+   "distractor_char": "地",
+   "wav": "dss_05.wav",
+   "target_pos": "p1",
+   "option_p1_char": "波",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t01",
+   "trial_index": 0,
+   "option_chars": {
+    "p1": "波",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "波",
+   "provenance": {
+    "sha16": "609937b7ea84fc5a",
+    "render_f0_hz": 205.34,
+    "f0_pyin_hz": 205.34,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.881
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "target_char": "得",
+   "distractor_char": "不",
+   "wav": "catch_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "不",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t06",
+   "trial_index": 1,
+   "option_chars": {
+    "p1": "不",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "得",
+   "provenance": {
+    "sha16": "ef35370703100dc3",
+    "f0_pyin_hz": 387.64,
+    "rms": 0.0999871960309478,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "target_char": "波",
+   "distractor_char": "地",
+   "wav": "dss_05.wav",
+   "target_pos": "p2",
+   "option_p1_char": "地",
+   "option_p2_char": "波",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t12",
+   "trial_index": 2,
+   "option_chars": {
+    "p1": "地",
+    "p2": "波",
+    "p3": "都不是"
+   },
+   "answer_key_char": "波",
+   "provenance": {
+    "sha16": "609937b7ea84fc5a",
+    "render_f0_hz": 205.34,
+    "f0_pyin_hz": 205.34,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.881
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "target_char": "波",
+   "distractor_char": "地",
+   "wav": "catch_05.wav",
+   "target_pos": "p1",
+   "option_p1_char": "波",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t02",
+   "trial_index": 3,
+   "option_chars": {
+    "p1": "波",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "波",
+   "provenance": {
+    "sha16": "ed9d92562d38ecc5",
+    "f0_pyin_hz": 385.4,
+    "rms": 0.0999870198471266,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "catch_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "爸",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t08",
+   "trial_index": 4,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "6e9aea5506cd8bd7",
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998686316627099,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "target_char": "得",
+   "distractor_char": "不",
+   "wav": "dss_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "不",
+   "option_p2_char": "得",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t19",
+   "trial_index": 5,
+   "option_chars": {
+    "p1": "不",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "得",
+   "provenance": {
+    "sha16": "d839a1b02e8935e1",
+    "render_f0_hz": 263.24,
+    "f0_pyin_hz": 263.24,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "natural_reference",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "target_char": "得",
+   "distractor_char": "不",
+   "wav": "nat_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "不",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t18",
+   "trial_index": 6,
+   "option_chars": {
+    "p1": "不",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "得",
+   "provenance": {
+    "sha16": "2a9dee77848407d2",
+    "f0_pyin_hz": 262.48,
+    "rms": 0.09999,
+    "kind": "natural_reference",
+    "source_cut_id": "real_de",
+    "manifest_rank": 1
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "target_char": "不",
+   "distractor_char": "地",
+   "wav": "dss_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "不",
+   "option_p2_char": "地",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t10",
+   "trial_index": 7,
+   "option_chars": {
+    "p1": "不",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "不",
+   "provenance": {
+    "sha16": "16dd1feba69bccc1",
+    "render_f0_hz": 260.21,
+    "f0_pyin_hz": 260.21,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "dss_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "爸",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t15",
+   "trial_index": 8,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "eb1f8e6e5ddf3f4a",
+    "render_f0_hz": 415.46,
+    "f0_pyin_hz": 417.86,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "natural_reference",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "target_char": "地",
+   "distractor_char": "爸",
+   "wav": "nat_02.wav",
+   "target_pos": "p1",
+   "option_p1_char": "地",
+   "option_p2_char": "爸",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t05",
+   "trial_index": 9,
+   "option_chars": {
+    "p1": "地",
+    "p2": "爸",
+    "p3": "都不是"
+   },
+   "answer_key_char": "地",
+   "provenance": {
+    "sha16": "6a036f2558da2710",
+    "f0_pyin_hz": 413.06,
+    "rms": 0.09999,
+    "kind": "natural_reference",
+    "source_cut_id": "real_di",
+    "manifest_rank": 1
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "target_char": "地",
+   "distractor_char": "爸",
+   "wav": "dss_02.wav",
+   "target_pos": "p2",
+   "option_p1_char": "爸",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t03",
+   "trial_index": 10,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "地",
+   "provenance": {
+    "sha16": "721f3afb756c5ba2",
+    "render_f0_hz": 413.06,
+    "f0_pyin_hz": 413.06,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "target_char": "不",
+   "distractor_char": "地",
+   "wav": "catch_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "不",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t20",
+   "trial_index": 11,
+   "option_chars": {
+    "p1": "不",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "不",
+   "provenance": {
+    "sha16": "7fa6e057bc565fc9",
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998665771852705,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "natural_reference",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "target_char": "不",
+   "distractor_char": "地",
+   "wav": "nat_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "不",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t11",
+   "trial_index": 12,
+   "option_chars": {
+    "p1": "不",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "不",
+   "provenance": {
+    "sha16": "03dc605f0243f8c7",
+    "f0_pyin_hz": 260.21,
+    "rms": 0.09998,
+    "kind": "natural_reference",
+    "source_cut_id": "real_bu",
+    "manifest_rank": 1
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "target_char": "地",
+   "distractor_char": "爸",
+   "wav": "catch_02.wav",
+   "target_pos": "p2",
+   "option_p1_char": "爸",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t21",
+   "trial_index": 13,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "地",
+   "provenance": {
+    "sha16": "7876d5fecdb67b58",
+    "f0_pyin_hz": 386.52,
+    "rms": 0.09998699803639402,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "natural_reference",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "nat_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "爸",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t14",
+   "trial_index": 14,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "082bd45555950b5f",
+    "f0_pyin_hz": 415.46,
+    "rms": 0.09999,
+    "kind": "natural_reference",
+    "source_cut_id": "real_ba",
+    "manifest_rank": 1
+   }
+  },
+  {
+   "kind": "catch",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "catch_06.wav",
+   "target_pos": "p2",
+   "option_p1_char": "得",
+   "option_p2_char": "爸",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t09",
+   "trial_index": 15,
+   "option_chars": {
+    "p1": "得",
+    "p2": "爸",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "6e9aea5506cd8bd7",
+    "f0_pyin_hz": 385.4,
+    "rms": 0.09998686316627099,
+    "kind": "catch"
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_de",
+   "pinyin": "de",
+   "target_char": "得",
+   "distractor_char": "不",
+   "wav": "dss_04.wav",
+   "target_pos": "p2",
+   "option_p1_char": "不",
+   "option_p2_char": "得",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t04",
+   "trial_index": 16,
+   "option_chars": {
+    "p1": "不",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "得",
+   "provenance": {
+    "sha16": "d839a1b02e8935e1",
+    "render_f0_hz": 263.24,
+    "f0_pyin_hz": 263.24,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_bu",
+   "pinyin": "bu",
+   "target_char": "不",
+   "distractor_char": "地",
+   "wav": "dss_03.wav",
+   "target_pos": "p1",
+   "option_p1_char": "不",
+   "option_p2_char": "地",
+   "presentation_index": 1,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t07",
+   "trial_index": 17,
+   "option_chars": {
+    "p1": "不",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "不",
+   "provenance": {
+    "sha16": "16dd1feba69bccc1",
+    "render_f0_hz": 260.21,
+    "f0_pyin_hz": 260.21,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_di",
+   "pinyin": "di",
+   "target_char": "地",
+   "distractor_char": "爸",
+   "wav": "dss_02.wav",
+   "target_pos": "p2",
+   "option_p1_char": "爸",
+   "option_p2_char": "地",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t13",
+   "trial_index": 18,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "地",
+    "p3": "都不是"
+   },
+   "answer_key_char": "地",
+   "provenance": {
+    "sha16": "721f3afb756c5ba2",
+    "render_f0_hz": 413.06,
+    "f0_pyin_hz": 413.06,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "dss",
+   "unit_id": "jui_ba",
+   "pinyin": "ba",
+   "target_char": "爸",
+   "distractor_char": "得",
+   "wav": "dss_01.wav",
+   "target_pos": "p1",
+   "option_p1_char": "爸",
+   "option_p2_char": "得",
+   "presentation_index": 2,
+   "byte_identical_presentation": true,
+   "trial_id": "l6_jui01_t17",
+   "trial_index": 19,
+   "option_chars": {
+    "p1": "爸",
+    "p2": "得",
+    "p3": "都不是"
+   },
+   "answer_key_char": "爸",
+   "provenance": {
+    "sha16": "eb1f8e6e5ddf3f4a",
+    "render_f0_hz": 415.46,
+    "f0_pyin_hz": 417.86,
+    "rms": 0.09999,
+    "kind": "dss",
+    "envelope_t_eff_ratio": 0.8334
+   }
+  },
+  {
+   "kind": "natural_reference",
+   "unit_id": "jui_bo",
+   "pinyin": "bo",
+   "target_char": "波",
+   "distractor_char": "地",
+   "wav": "nat_05.wav",
+   "target_pos": "p2",
+   "option_p1_char": "地",
+   "option_p2_char": "波",
+   "presentation_index": 1,
+   "trial_id": "l6_jui01_t16",
+   "trial_index": 20,
+   "option_chars": {
+    "p1": "地",
+    "p2": "波",
+    "p3": "都不是"
+   },
+   "answer_key_char": "波",
+   "provenance": {
+    "sha16": "d90e9c9cbc6bdc0b",
+    "f0_pyin_hz": 199.5,
+    "rms": 0.09999,
+    "kind": "natural_reference",
+    "source_cut_id": "real_bo",
+    "manifest_rank": 1
+   }
+  }
+ ],
+ "counterbalance": {
+  "n_trials": 21,
+  "target_left": 11,
+  "target_right": 10,
+  "catch_target_left": 3,
+  "catch_target_right": 3,
+  "both_option_orders_exercised": true
+ },
+ "selftest": {
+  "identity_perfect": {
+   "catches_correct": 6,
+   "of": 6,
+   "admissible": true
+  },
+  "always_p1": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_p2": {
+   "catches_correct": 3,
+   "of": 6,
+   "admissible": false
+  },
+  "always_other": {
+   "catches_correct": 0,
+   "of": 6,
+   "admissible": false
+  },
+  "pass": true
+ },
+ "sheet_leaks": [],
+ "node_check": {
+  "pass": true,
+  "stage": "behavior",
+  "stdout": "{\"pass\":true,\"checks\":{\"export_runs_when_complete\":true,\"payload_parses\":true,\"answers_len_21\":true,\"answers_all_answered\":true,\"indices_complete\":true,\"semantic\":true,\"session\":true,\"seed_carried\":true,\"listener_carried\":true,\"ts_present\":true,\"hard_block_on_missing\":true,\"hard_block_on_no_listener\":true},\"parseErr\":null}\n",
+  "stderr": ""
+ },
+ "export_contract": {
+  "semantic": "L6_JUI01_RUN",
+  "session": "l6_jui01",
+  "answers_file": "g1c_l6_jui01_answers.json",
+  "answer_values": [
+   "p1",
+   "p2",
+   "p3"
+  ],
+  "p3_meaning": "都不是 (Other)",
+  "seed_field": 20861006,
+  "seed_field_note": "export payload carries the package seed (Amendment-4 seed-marker precedent) — scorer seed guard is functional (DR s15.3)"
+ },
+ "panel_listener_index": 4,
+ "panel_source_seed": 20861006
+}

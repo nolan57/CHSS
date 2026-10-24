@@ -1,0 +1,100 @@
+{
+ "gate": "L6-JUI-01 N>=5 panel scorer",
+ "date": "2026-10-24T15:34:04.833819+00:00",
+ "listeners_found": [
+  "001",
+  "002",
+  "003",
+  "004",
+  "005"
+ ],
+ "listeners_valid_both_sessions": [
+  "001"
+ ],
+ "n_valid": 1,
+ "per_listener": {
+  "001": {
+   "base": {
+    "valid": true,
+    "catches": 4,
+    "units": {
+     "jui_ba": true,
+     "jui_bo": true,
+     "jui_bu": true,
+     "jui_de": false,
+     "jui_di": false
+    },
+    "mode": {
+     "jui_ba": "recognized",
+     "jui_bo": "recognized",
+     "jui_bu": "recognized",
+     "jui_de": "substitution",
+     "jui_di": "substitution"
+    },
+    "natural_units_correct": 5,
+    "attested": true
+   },
+   "wave2": {
+    "valid": true,
+    "catches": 4,
+    "units": {
+     "jui_侶_leoi": true,
+     "jui_做_zou": true,
+     "jui_優_jau": false,
+     "jui_兆_siu": false,
+     "jui_再_zoi": true,
+     "jui_唏_hei": false,
+     "jui_唯_wai": false,
+     "jui_回_wui": false,
+     "jui_拋_paau": true
+    },
+    "mode": {
+     "jui_侶_leoi": "recognized",
+     "jui_做_zou": "recognized",
+     "jui_優_jau": "other",
+     "jui_兆_siu": "other",
+     "jui_再_zoi": "recognized",
+     "jui_唏_hei": "other",
+     "jui_唯_wai": "other",
+     "jui_回_wui": "other",
+     "jui_拋_paau": "recognized"
+    },
+    "natural_units_correct": null,
+    "attested": true
+   }
+  },
+  "002": {
+   "base": {
+    "status": "MISSING"
+   },
+   "wave2": {
+    "status": "MISSING"
+   }
+  },
+  "003": {
+   "base": {
+    "status": "MISSING"
+   },
+   "wave2": {
+    "status": "MISSING"
+   }
+  },
+  "004": {
+   "base": {
+    "status": "MISSING"
+   },
+   "wave2": {
+    "status": "MISSING"
+   }
+  },
+  "005": {
+   "base": {
+    "status": "MISSING"
+   },
+   "wave2": {
+    "status": "MISSING"
+   }
+  }
+ },
+ "verdict": "NO_VERDICT_PANEL_INCOMPLETE (1/5 valid listeners)"
+}
