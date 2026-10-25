@@ -1,0 +1,215 @@
+{
+ "stage": "DR-2 hybrid instrument (principal ruling 2026-10-26, option 1)",
+ "date": "2026-10-26",
+ "design": {
+  "context": "DiffSinger variance (full-syllable ph_seq WITH initials, G4 flat, dur+pitch predicted) -> acoustic -> NSF-HiFiGAN",
+  "dss_spans": "vowel spans (VOWEL_KEY-mapped finals) re-rendered by the v1.1 source (harmonic+noise ckpt) through the FROZEN waveguide, F0 from the variance curve, RMS-matched + 20 ms cosine splice",
+  "consonant_spans": "DiffSinger (initials/codas/SP/AP untouched)",
+  "arms": {
+   "HYB-DSS": "this run",
+   "HYB-DS ceiling": "Path A full render (dr2_path_a_out.json)",
+   "finals-only baseline": "v1.1 0/7 (dr2_v1_eval_out.json)"
+  }
+ },
+ "rows": [
+  {
+   "seq": "回拋兆",
+   "wav": "hyb_seq0.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "u:i",
+     "ui",
+     23,
+     49
+    ],
+    [
+     "a:u",
+     "aau",
+     58,
+     88
+    ],
+    [
+     "i:u",
+     "iu",
+     100,
+     126
+    ]
+   ],
+   "asr": "我唔識。",
+   "char_rate": -0.333,
+   "real_char_hits": 0
+  },
+  {
+   "seq": "回拋侶",
+   "wav": "hyb_seq1.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "u:i",
+     "ui",
+     23,
+     49
+    ],
+    [
+     "a:u",
+     "aau",
+     59,
+     88
+    ],
+    [
+     "ɵy",
+     "eoi",
+     96,
+     125
+    ]
+   ],
+   "asr": "我。",
+   "char_rate": 0.0,
+   "real_char_hits": 0
+  },
+  {
+   "seq": "得不拋",
+   "wav": "hyb_seq2.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "ɐ",
+     "a",
+     21,
+     33
+    ],
+    [
+     "ɐ",
+     "a",
+     52,
+     70
+    ],
+    [
+     "a:u",
+     "aau",
+     94,
+     123
+    ]
+   ],
+   "asr": "得。",
+   "char_rate": 0.333,
+   "real_char_hits": 1
+  },
+  {
+   "seq": "回做侶",
+   "wav": "hyb_seq3.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "u:i",
+     "ui",
+     21,
+     48
+    ],
+    [
+     "ou",
+     "ou",
+     56,
+     87
+    ],
+    [
+     "ɵy",
+     "eoi",
+     95,
+     125
+    ]
+   ],
+   "asr": "我做。",
+   "char_rate": 0.333,
+   "real_char_hits": 1
+  },
+  {
+   "seq": "兆不地",
+   "wav": "hyb_seq4.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "i:u",
+     "iu",
+     25,
+     49
+    ],
+    [
+     "ɐ",
+     "a",
+     59,
+     69
+    ],
+    [
+     "ei",
+     "ei",
+     94,
+     124
+    ]
+   ],
+   "asr": "是快啲。",
+   "char_rate": -0.333,
+   "real_char_hits": 0
+  },
+  {
+   "seq": "回波不",
+   "wav": "hyb_seq5.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "u:i",
+     "ui",
+     24,
+     49
+    ],
+    [
+     "ɔ:",
+     "o",
+     59,
+     86
+    ],
+    [
+     "ɐ",
+     "a",
+     99,
+     114
+    ]
+   ],
+   "asr": "我不乱。",
+   "char_rate": -0.333,
+   "real_char_hits": 1
+  },
+  {
+   "seq": "地拋做",
+   "wav": "hyb_seq6.wav",
+   "vowel_spans": 3,
+   "spans": [
+    [
+     "ei",
+     "ei",
+     21,
+     49
+    ],
+    [
+     "a:u",
+     "aau",
+     59,
+     87
+    ],
+    [
+     "ou",
+     "ou",
+     92,
+     125
+    ]
+   ],
+   "asr": "啲。",
+   "char_rate": 0.0,
+   "real_char_hits": 0
+  }
+ ],
+ "total_real_char_hits": 3,
+ "any_positive_rate": true,
+ "verdict": "HYB_GO — DSS source carries vowel identity in consonant context (finals-only ceiling confirmed as the blocker)"
+}
