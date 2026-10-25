@@ -1,0 +1,213 @@
+{
+ "gate": "Entry-Spec Gate 1 — frozen-state ASR/MCD baseline",
+ "model": {
+  "path": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+  "type": "paraformer zh-cn 16k offline",
+  "framework": "funasr 1.4.16",
+  "caveat": "Mandarin model hearing Cantonese syllables — absolute accuracy understates Cantonese correctness; honest use = frozen A/B anchor + confusion STRUCTURE"
+ },
+ "n_stimuli": 14,
+ "char_recognition_rate": 0.0714,
+ "gate1_threshold": 0.85,
+ "gate1_pass": false,
+ "rows": [
+  {
+   "src": "base",
+   "wav": "dss_01.wav",
+   "unit": "jui_ba",
+   "truth": "爸",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "base",
+   "wav": "dss_02.wav",
+   "unit": "jui_di",
+   "truth": "地",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "base",
+   "wav": "dss_03.wav",
+   "unit": "jui_bu",
+   "truth": "不",
+   "asr": "不",
+   "char_errors": 0,
+   "correct": true
+  },
+  {
+   "src": "base",
+   "wav": "dss_04.wav",
+   "unit": "jui_de",
+   "truth": "得",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "base",
+   "wav": "dss_05.wav",
+   "unit": "jui_bo",
+   "truth": "波",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_01.wav",
+   "unit": "jui_唏_hei",
+   "truth": "唏",
+   "asr": "我",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_02.wav",
+   "unit": "jui_唯_wai",
+   "truth": "唯",
+   "asr": "来",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_03.wav",
+   "unit": "jui_回_wui",
+   "truth": "回",
+   "asr": "我",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_04.wav",
+   "unit": "jui_拋_paau",
+   "truth": "拋",
+   "asr": "你",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_05.wav",
+   "unit": "jui_侶_leoi",
+   "truth": "侶",
+   "asr": "你",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_06.wav",
+   "unit": "jui_做_zou",
+   "truth": "做",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_07.wav",
+   "unit": "jui_優_jau",
+   "truth": "優",
+   "asr": "那",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_08.wav",
+   "unit": "jui_兆_siu",
+   "truth": "兆",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  },
+  {
+   "src": "wave2",
+   "wav": "w2_dss_09.wav",
+   "unit": "jui_再_zoi",
+   "truth": "再",
+   "asr": "嗯",
+   "char_errors": 1,
+   "correct": false
+  }
+ ],
+ "confusion_by_truth": {
+  "爸": [
+   "嗯"
+  ],
+  "地": [
+   "嗯"
+  ],
+  "不": [
+   "不"
+  ],
+  "得": [
+   "嗯"
+  ],
+  "波": [
+   "嗯"
+  ],
+  "唏": [
+   "我"
+  ],
+  "唯": [
+   "来"
+  ],
+  "回": [
+   "我"
+  ],
+  "拋": [
+   "你"
+  ],
+  "侶": [
+   "你"
+  ],
+  "做": [
+   "嗯"
+  ],
+  "優": [
+   "那"
+  ],
+  "兆": [
+   "嗯"
+  ],
+  "再": [
+   "嗯"
+  ]
+ },
+ "mcd_baseline_anchor": [
+  {
+   "unit": "jui_ba",
+   "truth": "爸",
+   "mcd_db_mean": 21.81
+  },
+  {
+   "unit": "jui_di",
+   "truth": "地",
+   "mcd_db_mean": 20.09
+  },
+  {
+   "unit": "jui_bu",
+   "truth": "不",
+   "mcd_db_mean": 20.3
+  },
+  {
+   "unit": "jui_de",
+   "truth": "得",
+   "mcd_db_mean": 24.53
+  },
+  {
+   "unit": "jui_bo",
+   "truth": "波",
+   "mcd_db_mean": 17.0
+  }
+ ],
+ "mcd_note": "cross-speaker caveat carried; anchor for future A/B only"
+}
