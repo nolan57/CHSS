@@ -1,0 +1,72 @@
+{
+ "gate": "DR-2 Phase 0.5 (v2.0 §7.4.0 + §7.4.1)",
+ "A_data_audit": {
+  "corpus": "1984/CLS (DiffSinger cantonese raw): 1657 sung clips, 44.1kHz, phoneme-level alignment (ph_seq/ph_dur cross-checked), word_seq hanzi tiers in CLS",
+  "nature": "SINGING (acesinger corpus with note_seq/note_dur/note_slur gamenotes) — matches the target singing task",
+  "vocal_range": "~205-450 Hz measured across spans (A1 natural spans + pyin samples)",
+  "alignment": "phoneme durations + word tiers; lyrics ground truth verified",
+  "suitability": "PASS — singing corpus, correct style, phoneme-aligned supervision; no speech-only mismatch found"
+ },
+ "B_energy_account": {
+  "2_3_waveguide_gain": {
+   "i": {
+    "F1": 490,
+    "F2": 1590,
+    "H_dB@F1": 106.37,
+    "H_dB@F2": 105.96,
+    "F2_minus_F1_dB": -0.41
+   },
+   "e": {
+    "F1": 550,
+    "F2": 1480,
+    "H_dB@F1": 107.37,
+    "H_dB@F2": 107.51,
+    "F2_minus_F1_dB": 0.14
+   },
+   "a": {
+    "F1": 640,
+    "F2": 1490,
+    "H_dB@F1": 105.16,
+    "H_dB@F2": 106.39,
+    "F2_minus_F1_dB": 1.24
+   }
+  },
+  "4_dc_origin": {
+   "lf_dc_rel": 0.2452,
+   "note": "Fant LF volume-velocity naturally carries non-zero mean; no per-period mean removal in lf_flow; lip-radiation differentiator removes DC at the output — SIGNAL-DEFINITION property, not an injection bug; flagged for §7.6 engineering review; not the envelope-collapse cause (output shows no DC)."
+  },
+  "5_controlled_boost": {
+   "i": {
+    "control_picks": [
+     375,
+     906
+    ],
+    "hf_boost_picks": [
+     359,
+     1562
+    ]
+   },
+   "e": {
+    "control_picks": [
+     359,
+     906
+    ],
+    "hf_boost_picks": [
+     344,
+     906
+    ]
+   },
+   "a": {
+    "control_picks": [
+     344,
+     906
+    ],
+    "hf_boost_picks": [
+     766,
+     906
+    ]
+   }
+  },
+  "reading": "EXCITATION_HYPOTHESIS_PARTIAL — 1/3 vowels restored F2-region envelope peak under HF-boosted excitation (same tract, same F0)"
+ }
+}

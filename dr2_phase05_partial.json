@@ -1,0 +1,11 @@
+{
+ "gate": "DR-2 Phase 0.5 (v2.0 §7.4.0 + §7.4.1)",
+ "A_data_audit": {
+  "corpus": "1984/CLS (DiffSinger cantonese raw): 1657 sung clips, 44.1kHz, phoneme-level alignment (ph_seq/ph_dur cross-checked), word_seq hanzi tiers in CLS",
+  "nature": "SINGING (acesinger corpus with note_seq/note_dur/note_slur gamenotes) — matches the target singing task",
+  "vocal_range": "~205-450 Hz measured across spans (A1 natural spans + pyin samples)",
+  "alignment": "phoneme durations + word tiers; lyrics ground truth verified",
+  "suitability": "PASS — singing corpus, correct style, phoneme-aligned supervision; no speech-only mismatch found"
+ },
+ "B_energy_account": {}
+}
