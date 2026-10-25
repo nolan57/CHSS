@@ -45,6 +45,7 @@ checkpoints/m6flow_*.pth
 
 # Transient experiment artifacts (regeneratable caches/checkpoints/scratch)
 tmp_*.pt
+dr2_v1_ckpt.pt   # DR-2 v1 shaper weights >1MB (train log + eval JSON committed; ckpt local-only)
 tmp_*.npz
 pa.txt
 pb.txt
