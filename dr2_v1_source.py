@@ -202,6 +202,28 @@ def bank_from_f0(f0: torch.Tensor, n: int, device) -> torch.Tensor:
     return torch.sin(phase), f0s
 
 
+def render_through_frozen_wg_fast(u_g: torch.Tensor, geom: np.ndarray,
+                                  wg: TractWaveguide):
+    """Same math as render_through_frozen_wg, numba-compiled core (validated
+    G1/G2 relative ~1.5e-15 in dr2_v1_fastwg.py). ~150x faster per step."""
+    from dr2_v1_fastwg import FastWGFunction
+    n = u_g.shape[0]
+    n_lat = int(round(n / SR * wg.sample_rate))
+    u_lat = F.interpolate(u_g.view(1, 1, -1), size=n_lat, mode="linear",
+                          align_corners=False).squeeze(1) * GLOTTAL_FLOW_GAIN
+    T = geom.shape[0]
+    idx = np.linspace(0, T - 1, n_lat)
+    i0 = np.floor(idx).astype(int)
+    i1 = np.minimum(i0 + 1, T - 1)
+    w = (idx - i0)[:, None]
+    areas_lat = np.clip(geom[i0] * (1.0 - w) + geom[i1] * w,
+                        0.3e-4, None).astype(np.float64)
+    p_lat = FastWGFunction.apply(u_lat, areas_lat, wg)     # (n_lat,), grad OK
+    p_out = F.interpolate(p_lat.view(1, 1, -1), size=n, mode="linear",
+                          align_corners=False)[0, 0]
+    return p_out
+
+
 def render_through_frozen_wg(u_g: torch.Tensor, geom: np.ndarray, wg: TractWaveguide):
     """Production downstream chain WITH gradients (no_grad stripped)."""
     n = u_g.shape[0]
@@ -279,6 +301,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["smoke", "train", "eval"])
     ap.add_argument("--steps", type=int, default=TRAIN_STEPS)
+    ap.add_argument("--fastwg", action="store_true",
+                    help="numba-compiled waveguide core (G1/G2 validated "
+                         "rel ~1.5e-15; ~150x per-step speedup)")
     args = ap.parse_args()
 
     device = "cpu"
@@ -317,6 +342,7 @@ def main() -> int:
         return 0
 
     if args.cmd == "train":
+        render_fn = render_through_frozen_wg_fast if args.fastwg             else render_through_frozen_wg
         torch.manual_seed(7)
         train_pool = ClipPool(rows, os.path.join(CORPUS_DIR, "wavs"), a44,
                               neutral, ph2idx, 0, N_TRAIN_CLIPS)
@@ -330,7 +356,7 @@ def main() -> int:
             bank, f0s = bank_from_f0(f0, n, device)
             emb = emb_up(model, pid, n)
             u_g = model(bank, f0s / 300.0, sig_up(voi, n), emb)
-            y = render_through_frozen_wg(u_g, geom, wg)
+            y = render_fn(u_g, geom, wg)
             loss = mrstft_loss(y, ref)
             opt.zero_grad()
             loss.backward()
@@ -342,6 +368,7 @@ def main() -> int:
         torch.save({"model": model.state_dict(), "toks": toks,
                     "vowel_key": VOWEL_KEY}, CKPT)
         json.dump({"steps": args.steps, "loss": log,
+                   "fastwg": bool(args.fastwg),
                    "train_clips": len(train_pool.items)},
                   open(TRAIN_LOG, "w", encoding="utf-8"))
         print("train done — ckpt ->", CKPT)
