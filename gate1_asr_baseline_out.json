@@ -1,13 +1,14 @@
 {
  "gate": "Entry-Spec Gate 1 — frozen-state ASR/MCD baseline",
  "model": {
-  "path": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
-  "type": "paraformer zh-cn 16k offline",
-  "framework": "funasr 1.4.16",
+  "path": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B",
+  "type": "Qwen3-ASR-1.7B language=Cantonese (official qwen_asr pkg)",
+  "framework": "qwen-asr 0.0.6",
+  "secondary": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch (paraformer zh-cn, kept for record)",
   "caveat": "Mandarin model hearing Cantonese syllables — absolute accuracy understates Cantonese correctness; honest use = frozen A/B anchor + confusion STRUCTURE"
  },
  "n_stimuli": 14,
- "char_recognition_rate": 0.0714,
+ "char_recognition_rate": 0.0,
  "gate1_threshold": 0.85,
  "gate1_pass": false,
  "rows": [
@@ -16,8 +17,8 @@
    "wav": "dss_01.wav",
    "unit": "jui_ba",
    "truth": "爸",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -25,8 +26,8 @@
    "wav": "dss_02.wav",
    "unit": "jui_di",
    "truth": "地",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -34,17 +35,17 @@
    "wav": "dss_03.wav",
    "unit": "jui_bu",
    "truth": "不",
-   "asr": "不",
-   "char_errors": 0,
-   "correct": true
+   "asr": "嗯。",
+   "char_errors": 2,
+   "correct": false
   },
   {
    "src": "base",
    "wav": "dss_04.wav",
    "unit": "jui_de",
    "truth": "得",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -52,8 +53,8 @@
    "wav": "dss_05.wav",
    "unit": "jui_bo",
    "truth": "波",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "啊。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -61,8 +62,8 @@
    "wav": "w2_dss_01.wav",
    "unit": "jui_唏_hei",
    "truth": "唏",
-   "asr": "我",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -70,8 +71,8 @@
    "wav": "w2_dss_02.wav",
    "unit": "jui_唯_wai",
    "truth": "唯",
-   "asr": "来",
-   "char_errors": 1,
+   "asr": "你。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -79,8 +80,8 @@
    "wav": "w2_dss_03.wav",
    "unit": "jui_回_wui",
    "truth": "回",
-   "asr": "我",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -88,8 +89,8 @@
    "wav": "w2_dss_04.wav",
    "unit": "jui_拋_paau",
    "truth": "拋",
-   "asr": "你",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -97,8 +98,8 @@
    "wav": "w2_dss_05.wav",
    "unit": "jui_侶_leoi",
    "truth": "侶",
-   "asr": "你",
-   "char_errors": 1,
+   "asr": "嗯。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -106,8 +107,8 @@
    "wav": "w2_dss_06.wav",
    "unit": "jui_做_zou",
    "truth": "做",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "哦。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -115,8 +116,8 @@
    "wav": "w2_dss_07.wav",
    "unit": "jui_優_jau",
    "truth": "優",
-   "asr": "那",
-   "char_errors": 1,
+   "asr": "啊！",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -124,8 +125,8 @@
    "wav": "w2_dss_08.wav",
    "unit": "jui_兆_siu",
    "truth": "兆",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "係。",
+   "char_errors": 2,
    "correct": false
   },
   {
@@ -133,53 +134,53 @@
    "wav": "w2_dss_09.wav",
    "unit": "jui_再_zoi",
    "truth": "再",
-   "asr": "嗯",
-   "char_errors": 1,
+   "asr": "诶。",
+   "char_errors": 2,
    "correct": false
   }
  ],
  "confusion_by_truth": {
   "爸": [
-   "嗯"
+   "嗯。"
   ],
   "地": [
-   "嗯"
+   "嗯。"
   ],
   "不": [
-   "不"
+   "嗯。"
   ],
   "得": [
-   "嗯"
+   "嗯。"
   ],
   "波": [
-   "嗯"
+   "啊。"
   ],
   "唏": [
-   "我"
+   "嗯。"
   ],
   "唯": [
-   "来"
+   "你。"
   ],
   "回": [
-   "我"
+   "嗯。"
   ],
   "拋": [
-   "你"
+   "嗯。"
   ],
   "侶": [
-   "你"
+   "嗯。"
   ],
   "做": [
-   "嗯"
+   "哦。"
   ],
   "優": [
-   "那"
+   "啊！"
   ],
   "兆": [
-   "嗯"
+   "係。"
   ],
   "再": [
-   "嗯"
+   "诶。"
   ]
  },
  "mcd_baseline_anchor": [

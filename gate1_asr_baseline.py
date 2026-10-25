@@ -31,8 +31,10 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 GT = "rq_gt_pair"
+QWEN_MODEL = ("D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/"
+             "Qwen3-ASR-1.7B")
 ASR_MODEL = ("D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/"
-             "speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch")
+             "speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch")  # secondary
 NAT_DIR = "sf_audit_a1"
 OUT = "gate1_asr_baseline_out.json"
 
@@ -79,12 +81,19 @@ def mcd(ref_y, hyp_y, sr=16000):
 
 
 def main():
-    from funasr import AutoModel
-    model = AutoModel(model=ASR_MODEL, disable_update=True)
+    # PRIMARY (principal ruling 2026-10-25): Qwen3-ASR-1.7B language=Cantonese
+    # via the official qwen_asr package (loads the original thinker.* checkpoint
+    # natively; language name "Cantonese" — "yue" is rejected by the API).
+    import numpy as np
+    import librosa
+    from qwen_asr import Qwen3ASRModel
+    model = Qwen3ASRModel.from_pretrained(QWEN_MODEL, dtype="float32",
+                                          device_map="cpu", max_new_tokens=64)
     rows = []
     for src, wav, truth, unit in STIM:
-        res = model.generate(input=wav)
-        hyp = res[0]["text"].strip() if res and res[0].get("text") else ""
+        y, sr = librosa.load(wav, sr=16000, mono=True)
+        res = model.transcribe(audio=(y, sr), language="Cantonese")
+        hyp = res[0].text.strip() if res else ""
         e = int(cer(truth, hyp))
         rows.append({"src": src, "wav": os.path.basename(wav), "unit": unit,
                      "truth": truth, "asr": hyp, "char_errors": e,
@@ -119,8 +128,9 @@ def main():
                              "mcd_db_mean": round(float(np.mean(vals)), 2)})
     out = {
         "gate": "Entry-Spec Gate 1 — frozen-state ASR/MCD baseline",
-        "model": {"path": ASR_MODEL, "type": "paraformer zh-cn 16k offline",
-                  "framework": f"funasr {__import__('funasr').__version__}",
+        "model": {"path": QWEN_MODEL, "type": "Qwen3-ASR-1.7B language=Cantonese (official qwen_asr pkg)",
+                  "framework": f"qwen-asr {__import__('qwen_asr').__version__ if hasattr(__import__('qwen_asr'),'__version__') else '0.0.6'}",
+                  "secondary": ASR_MODEL + " (paraformer zh-cn, kept for record)",
                   "caveat": "Mandarin model hearing Cantonese syllables — absolute "
                             "accuracy understates Cantonese correctness; honest use "
                             "= frozen A/B anchor + confusion STRUCTURE"},
