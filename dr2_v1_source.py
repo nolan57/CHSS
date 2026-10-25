@@ -135,15 +135,24 @@ class ExcitationShaper(nn.Module):
         self.conv = nn.Sequential(*layers)
         self.head_gain = nn.Conv1d(hidden, 1, 1)
         self.head_add = nn.Conv1d(hidden, 1, 1)
+        # v1.1: bounded source-side noise branch (§7.5 "limited aperiodicity
+        # residuals"; §7.7 harmonic+noise architecture) — per-sample noise
+        # amplitude from the same trunk; the FROZEN waveguide supplies the
+        # formant filtering (physically correct aspiration/frication path).
+        self.head_noise = nn.Conv1d(hidden, 1, 1)
 
-    def forward(self, bank, f0, voiced, ph_emb):
+    def forward(self, bank, f0, voiced, ph_emb, noise=None):
         # (n,) waveforms + (n, D) embedding -> conv layout (1, C, n)
         x = torch.cat([bank[None, None, :], f0[None, None, :],
                        voiced[None, None, :], ph_emb.T.unsqueeze(0)], dim=1)
         h = self.conv(x)                                   # (1, hidden, n)
         gain = 1.5 * torch.sigmoid(self.head_gain(h))[0, 0]
         add = 0.3 * torch.tanh(self.head_add(h))[0, 0]
-        return gain * bank + add
+        u = gain * bank + add
+        if noise is not None:
+            amp = 0.3 * torch.sigmoid(self.head_noise(h))[0, 0]
+            u = u + amp * noise
+        return u
 
 
 def frame_features(row: dict, a44: dict, neutral: np.ndarray,
@@ -281,7 +290,8 @@ class ClipPool:
                 continue
 
     def sample(self, device):
-        wav, ft = self.items[int(torch.randint(len(self.items), (1,)).item())]
+        self.cur_idx = int(torch.randint(len(self.items), (1,)).item())
+        wav, ft = self.items[self.cur_idx]
         n_frames = min(SEG_FRAMES, ft["f0"].size)
         # prefer voiced-start windows
         cand = [i for i in range(0, ft["f0"].size - n_frames, 8)
@@ -290,11 +300,14 @@ class ClipPool:
         sl = slice(st * 10 * SR // 1000, min((st + n_frames) * 10 * SR // 1000, wav.size))
         ref = torch.from_numpy(wav[sl]).float().to(device)
         n = ref.shape[0]
+        nseed = (self.cur_idx * 1000003 + st * 40503 + 123) % (2 ** 31)
+        noise = torch.from_numpy(
+            np.random.default_rng(nseed).standard_normal(n)).float().to(device)
         f0 = torch.from_numpy(ft["f0"][st:st + n_frames]).float().to(device)
         pid = torch.from_numpy(ft["pid"][st:st + n_frames]).to(device)
         voi = torch.from_numpy(ft["voiced"][st:st + n_frames]).float().to(device)
         geom = ft["geom"][st:st + n_frames]
-        return ref, f0, pid, voi, geom, n
+        return ref, f0, pid, voi, geom, n, noise
 
 
 def main() -> int:
@@ -304,6 +317,9 @@ def main() -> int:
     ap.add_argument("--fastwg", action="store_true",
                     help="numba-compiled waveguide core (G1/G2 validated "
                          "rel ~1.5e-15; ~150x per-step speedup)")
+    ap.add_argument("--warm", default=None,
+                    help="partial-init checkpoint (e.g. the 10k harmonic "
+                         "ckpt for the v1.1 noise-branch run)")
     args = ap.parse_args()
 
     device = "cpu"
@@ -316,11 +332,11 @@ def main() -> int:
         pool = ClipPool(rows, os.path.join(CORPUS_DIR, "wavs"), a44, neutral,
                         ph2idx, 0, 4)
         assert pool.items, "no clips loaded"
-        ref, f0, pid, voi, geom, n = pool.sample(device)
+        ref, f0, pid, voi, geom, n, noise = pool.sample(device)
         model = ExcitationShaper(len(toks))
         bank, f0s = bank_from_f0(f0, n, device)
         emb = emb_up(model, pid, n)
-        u_g = model(bank, f0s / 300.0, sig_up(voi, n), emb)
+        u_g = model(bank, f0s / 300.0, sig_up(voi, n), emb, noise)
         wg = TractWaveguide(loss_alpha=0.15, r_lip=-0.95, a_glottis=8e-6)
         # gradient-flow audit: production no_grad STRIPPED here
         assert torch.is_grad_enabled()
@@ -348,14 +364,19 @@ def main() -> int:
                               neutral, ph2idx, 0, N_TRAIN_CLIPS)
         assert len(train_pool.items) >= 100, len(train_pool.items)
         model = ExcitationShaper(len(toks))
+        if args.warm:
+            sd = torch.load(args.warm, weights_only=False)["model"]
+            missing, unexpected = model.load_state_dict(sd, strict=False)
+            print(f"warm start from {args.warm}: missing={len(missing)} "
+                  f"unexpected={len(unexpected)}", flush=True)
         wg = TractWaveguide(loss_alpha=0.15, r_lip=-0.95, a_glottis=8e-6)
         opt = torch.optim.Adam(model.parameters(), lr=LR)
         log = []
         for step in range(args.steps):
-            ref, f0, pid, voi, geom, n = train_pool.sample(device)
+            ref, f0, pid, voi, geom, n, noise = train_pool.sample(device)
             bank, f0s = bank_from_f0(f0, n, device)
             emb = emb_up(model, pid, n)
-            u_g = model(bank, f0s / 300.0, sig_up(voi, n), emb)
+            u_g = model(bank, f0s / 300.0, sig_up(voi, n), emb, noise)
             y = render_fn(u_g, geom, wg)
             loss = mrstft_loss(y, ref)
             opt.zero_grad()
@@ -446,7 +467,10 @@ def main() -> int:
                 pid[i] = ph2idx.get(tok_of.get(k, "a:"), 0)
             emb = emb_up(model, pid, n_src)
             voi = torch.ones(n_src)
-            u_g = model(bank, f0s / 300.0, sig_up(voi, n_src), emb).detach().numpy()
+            noise = torch.from_numpy(np.random.default_rng(
+                123 + si).standard_normal(n_src)).float()
+            u_g = model(bank, f0s / 300.0, sig_up(voi, n_src), emb,
+                        noise).detach().numpy()
             y = render_through_frozen_wg(torch.from_numpy(u_g), geoms, wg).detach().numpy()
             y = y / max(float(np.max(np.abs(y))), 1e-9) * 0.85
             os.makedirs(WAV_DIR, exist_ok=True)
