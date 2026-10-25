@@ -96,8 +96,12 @@ def load_listener(l001=False):
             mode = {u: ("recognized" if v["c"] == v["n"]
                         else "substitution" if v["sub"] >= v["oth"]
                         else "other") for u, v in units.items()}
+            # Panel-Gate Re-Registration 2026-10-25 (ruling (a)): non-principal
+            # validity = ATTESTED + full answering; catches DESCRIPTIVE only.
+            answered = sum(1 for tt in trials if by.get(tt["trial_index"]) in ("p1","p2","p3"))
             out.setdefault(lid, {})[pkg] = {
-                "valid": catches >= CATCH_FLOOR and ncatch >= 6,
+                "valid": bool(a.get("listener") and a.get("ts")) and answered == len(trials),
+                "catches_descriptive": f"{catches}/{ncatch}",
                 "catches": f"{catches}/{ncatch}",
                 "units": strict, "mode": mode,
                 "attested": bool(a.get("listener") and a.get("ts")),

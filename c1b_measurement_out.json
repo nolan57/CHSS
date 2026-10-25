@@ -1,0 +1,94 @@
+{
+ "gate": "C1-B B-m1/B-m2 (measurement-only; single-span vowels floor=DEFERRED)",
+ "B_m1_cross_speaker_floor": {
+  "a": {
+   "n_spans": 1,
+   "loo_fft_db": null
+  },
+  "i": {
+   "n_spans": 2,
+   "loo_fft_db": [
+    11.95,
+    11.95
+   ]
+  },
+  "u": {
+   "n_spans": 2,
+   "loo_fft_db": [
+    8.07,
+    8.07
+   ]
+  },
+  "e": {
+   "n_spans": 1,
+   "loo_fft_db": null
+  },
+  "o": {
+   "n_spans": 1,
+   "loo_fft_db": null
+  }
+ },
+ "B_m2_robust_representation": {
+  "a": {
+   "D_fft": 10.39,
+   "D_cheaptrick": 14.43,
+   "D_peakpicked": 10.12,
+   "loo_ct": null,
+   "loo_pk": null
+  },
+  "i": {
+   "D_fft": 9.81,
+   "D_cheaptrick": 24.82,
+   "D_peakpicked": 9.6,
+   "loo_ct": [
+    13.99,
+    13.99
+   ],
+   "loo_pk": [
+    11.98,
+    11.98
+   ]
+  },
+  "u": {
+   "D_fft": 7.75,
+   "D_cheaptrick": 16.09,
+   "D_peakpicked": 7.65,
+   "loo_ct": [
+    18.55,
+    18.55
+   ],
+   "loo_pk": [
+    7.87,
+    7.87
+   ]
+  },
+  "e": {
+   "D_fft": 14.16,
+   "D_cheaptrick": 26.34,
+   "D_peakpicked": 13.95,
+   "loo_ct": null,
+   "loo_pk": null
+  },
+  "o": {
+   "D_fft": 8.46,
+   "D_cheaptrick": 15.73,
+   "D_peakpicked": 8.32,
+   "loo_ct": null,
+   "loo_pk": null
+  }
+ },
+ "readings": {
+  "B_m1": "MIXED",
+  "B_m2": "REPRESENTATION_ROBUST",
+  "means": {
+   "D_fft": 10.11,
+   "D_ct": 19.48,
+   "D_pk": 9.93,
+   "floor_fft": 10.01,
+   "floor_ct": 16.27,
+   "ratio": 1.01,
+   "max_reduction": 0.018
+  },
+  "note": "single-span vowels (a/e/o) floor DEFERRED; floors computed on i/u (2 spans each)"
+ }
+}

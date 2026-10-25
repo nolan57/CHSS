@@ -1,6 +1,6 @@
 {
  "gate": "L6-JUI-01 N>=5 panel scorer",
- "date": "2026-10-24T23:53:42.773396+00:00",
+ "date": "2026-10-25T00:28:44.502921+00:00",
  "listeners_found": [
   "001",
   "002",
@@ -9,9 +9,13 @@
   "005"
  ],
  "listeners_valid_both_sessions": [
-  "001"
+  "001",
+  "002",
+  "003",
+  "004",
+  "005"
  ],
- "n_valid": 1,
+ "n_valid": 5,
  "per_listener": {
   "001": {
    "base": {
@@ -66,6 +70,7 @@
   "002": {
    "base": {
     "valid": true,
+    "catches_descriptive": "4/6",
     "catches": "4/6",
     "units": {
      "jui_bo": true,
@@ -86,7 +91,8 @@
     "ts": "2026-10-24T23:43:22.981Z"
    },
    "wave2": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "2/6",
     "catches": "2/6",
     "units": {
      "jui_兆_siu": false,
@@ -117,7 +123,8 @@
   },
   "003": {
    "base": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "2/6",
     "catches": "2/6",
     "units": {
      "jui_di": false,
@@ -138,7 +145,8 @@
     "ts": "2026-10-24T23:46:09.164Z"
    },
    "wave2": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "2/6",
     "catches": "2/6",
     "units": {
      "jui_回_wui": false,
@@ -169,7 +177,8 @@
   },
   "004": {
    "base": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "3/6",
     "catches": "3/6",
     "units": {
      "jui_bo": false,
@@ -190,7 +199,8 @@
     "ts": "2026-10-24T23:49:24.677Z"
    },
    "wave2": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "3/6",
     "catches": "3/6",
     "units": {
      "jui_做_zou": false,
@@ -221,7 +231,8 @@
   },
   "005": {
    "base": {
-    "valid": false,
+    "valid": true,
+    "catches_descriptive": "3/6",
     "catches": "3/6",
     "units": {
      "jui_ba": false,
@@ -243,6 +254,7 @@
    },
    "wave2": {
     "valid": true,
+    "catches_descriptive": "4/6",
     "catches": "4/6",
     "units": {
      "jui_再_zoi": false,
@@ -272,5 +284,89 @@
    }
   }
  },
- "verdict": "NO_VERDICT_PANEL_INCOMPLETE (1/5 valid listeners)"
+ "pooled_units": {
+  "jui_ba": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_bo": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_bu": {
+   "recognized": 3,
+   "n": 5,
+   "rate": 0.6
+  },
+  "jui_de": {
+   "recognized": 0,
+   "n": 5,
+   "rate": 0.0
+  },
+  "jui_di": {
+   "recognized": 0,
+   "n": 5,
+   "rate": 0.0
+  },
+  "jui_侶_leoi": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_做_zou": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_優_jau": {
+   "recognized": 0,
+   "n": 5,
+   "rate": 0.0
+  },
+  "jui_兆_siu": {
+   "recognized": 1,
+   "n": 5,
+   "rate": 0.2
+  },
+  "jui_再_zoi": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_唏_hei": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_唯_wai": {
+   "recognized": 0,
+   "n": 5,
+   "rate": 0.0
+  },
+  "jui_回_wui": {
+   "recognized": 2,
+   "n": 5,
+   "rate": 0.4
+  },
+  "jui_拋_paau": {
+   "recognized": 1,
+   "n": 5,
+   "rate": 0.2
+  }
+ },
+ "pooled_rate": 0.2714,
+ "pooled_wilson95": [
+  0.2714,
+  0.1812,
+  0.3854
+ ],
+ "natural_pooled": 1.0,
+ "verdict": "P-A_FAIL",
+ "verdict_basis": {
+  "pa_floor": 0.7,
+  "noninferior_delta": 0.15,
+  "noninferior_ok": false
+ }
 }
