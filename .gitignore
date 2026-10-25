@@ -47,7 +47,8 @@ checkpoints/m6flow_*.pth
 tmp_*.pt
 dr2_v1_ckpt.pt
 dr2_v1_train_fast.log
-dr2_v11_train_fast.log   # DR-2 v1 shaper weights >1MB (train log + eval JSON committed; ckpt local-only)
+dr2_v11_train_fast.log
+# (DR-2 v1 shaper weights >1MB + console logs local-only; curve/evidence JSONs committed)
 tmp_*.npz
 pa.txt
 pb.txt
