@@ -1,0 +1,170 @@
+{
+ "gate": "DR-2 Phase 0 — WORLD equivalence comparison",
+ "steps": {
+  "S1_envelope_picks": {
+   "a": {
+    "nat_picks": [
+     266,
+     906,
+     3453
+    ],
+    "dss_picks": [
+     328,
+     906,
+     3469
+    ]
+   },
+   "i": {
+    "nat_picks": [
+     219,
+     2594,
+     2656
+    ],
+    "dss_picks": [
+     359,
+     906,
+     2734
+    ]
+   },
+   "u": {
+    "nat_picks": [
+     344,
+     906,
+     3359
+    ],
+    "dss_picks": [
+     375,
+     906,
+     3297
+    ]
+   },
+   "e": {
+    "nat_picks": [
+     281,
+     906,
+     3188
+    ],
+    "dss_picks": [
+     359,
+     906,
+     2766
+    ]
+   },
+   "o": {
+    "nat_picks": [
+     281,
+     906,
+     3031
+    ],
+    "dss_picks": [
+     344,
+     906,
+     3406
+    ]
+   }
+  },
+  "S2_excitation": {
+   "harmonics_rel": [
+    0.432,
+    0.126,
+    0.037,
+    0.016,
+    0.031,
+    0.006,
+    0.006,
+    0.018
+   ],
+   "subharmonic_band_rel": 0.0299,
+   "dc_offset_rel": 0.24048,
+   "note": "LF at 220 Hz: harmonic decay pattern + sub-harmonic band level + DC"
+  },
+  "S3_reflection": {
+   "max_abs_r": 0.11686489101711056,
+   "min_area": 8.96477256366365e-05,
+   "all_below_1": true
+  },
+  "S4_boundary": {
+   "max_onset_strength_jump": 1.3923975229263306,
+   "mean": 0.37577521800994873,
+   "note": "onset-strength frame jumps on a frozen sustained render (template boundary at ~55/95ms)"
+  },
+  "S5_isolation": {
+   "isoA_dssF0_worldEnv": [
+    {
+     "truth": "回拋兆",
+     "asr": "不。"
+    },
+    {
+     "truth": "回拋侶",
+     "asr": "嗯。"
+    },
+    {
+     "truth": "得不拋",
+     "asr": "嗯。"
+    },
+    {
+     "truth": "回做侶",
+     "asr": "啲。"
+    },
+    {
+     "truth": "兆不地",
+     "asr": "俾你。"
+    },
+    {
+     "truth": "回波不",
+     "asr": "嗯。"
+    },
+    {
+     "truth": "地拋做",
+     "asr": "光明。"
+    },
+    {
+     "truth": "爸侶再",
+     "asr": "得。"
+    }
+   ],
+   "isoB_worldF0_dssEnv": [
+    {
+     "truth": "回拋兆",
+     "asr": "哦。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "回拋侶",
+     "asr": "哦。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "得不拋",
+     "asr": "嗯。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "回做侶",
+     "asr": "啊。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "兆不地",
+     "asr": "嗯。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "回波不",
+     "asr": "哦。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "地拋做",
+     "asr": "嗯。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    },
+    {
+     "truth": "爸侶再",
+     "asr": "嗯。",
+     "note": "truth is the DSS sequence; isoB envelope is DSS — a DSS-envelope pass would mean the envelope carries identity"
+    }
+   ]
+  }
+ }
+}
