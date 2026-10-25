@@ -1,0 +1,91 @@
+{
+ "stage": "DR-2 Path A — pre-trained model one-shot inference (v2.4 §5.11 parallel path)",
+ "date": "2026-10-25",
+ "authority": "docs/architecture/DSS_Decision_Record_and_Complete_Experiment_Specification_v2.4_20261025.md §5.11; study DR §16.1",
+ "model": {
+  "bank": "D:\\Docs\\DiffSinger\\artifacts\\cantonese_voicebank",
+  "chain": "variance B (dur+pitch, rectified flow 40 steps) -> variance A (breathiness+voicing) -> acoustic (depth 0.6, 20 steps) -> NSF-HiFiGAN; CPU inference",
+  "stimuli": "7 Phase-B sequences, one note G4 (392 Hz) flat, 0.45 s/syllable, durations PREDICTED by the variance model; no training, no weight changes",
+  "asr": "Qwen3-ASR-1.7B language=Cantonese (the Gate-1 instrument)"
+ },
+ "go_no_go_rule": "any real-character output at all (§5.11 bounded scope)",
+ "rows": [
+  {
+   "seq": "回拋兆",
+   "truth": "回拋兆",
+   "wav": "pathA_seq0.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "汇报是。",
+   "char_errors": 4,
+   "char_rate": -0.333
+  },
+  {
+   "seq": "回拋侶",
+   "truth": "回拋侶",
+   "wav": "pathA_seq1.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "会罢泪。",
+   "char_errors": 4,
+   "char_rate": -0.333
+  },
+  {
+   "seq": "得不拋",
+   "truth": "得不拋",
+   "wav": "pathA_seq2.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "得得得！",
+   "char_errors": 3,
+   "char_rate": 0.0
+  },
+  {
+   "seq": "回做侶",
+   "truth": "回做侶",
+   "wav": "pathA_seq3.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "会做泪。",
+   "char_errors": 3,
+   "char_rate": 0.0
+  },
+  {
+   "seq": "兆不地",
+   "truth": "兆不地",
+   "wav": "pathA_seq4.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "笑不的。",
+   "char_errors": 3,
+   "char_rate": 0.0
+  },
+  {
+   "seq": "回波不",
+   "truth": "回波不",
+   "wav": "pathA_seq5.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "回波浪。",
+   "char_errors": 2,
+   "char_rate": 0.333
+  },
+  {
+   "seq": "地拋做",
+   "truth": "地拋做",
+   "wav": "pathA_seq6.wav",
+   "seconds": 1.56,
+   "frames": 134,
+   "asr": "地波中。",
+   "char_errors": 3,
+   "char_rate": 0.0
+  }
+ ],
+ "any_char": true,
+ "go_no_go": "PATH_A_GO — real characters carried by the pre-trained chain",
+ "baselines": {
+  "phaseB_original": "0/8 (word_gate1_phaseB_out.json)",
+  "ablation_PROD_reanchor": "0/7 (dr2_v0_ablation_out.json)",
+  "ablation_CAL_bank": "0/7 (dr2_v0_ablation_out.json)"
+ }
+}
