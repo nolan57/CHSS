@@ -2,7 +2,7 @@
  "gate": "ZW-00B Cantonese CV registry schema gate",
  "schema": "zw-registry-yue-cv-v1",
  "mandarin_contract_sha16": "0cdce0b3ae667d20",
- "n_checks": 128,
+ "n_checks": 132,
  "n_fail": 0,
  "checks": [
   {
@@ -644,6 +644,26 @@
    "check": "Z9_mandarin_contract_unchanged",
    "ok": true,
    "detail": "now=0cdce0b3ae667d20 pinned=0cdce0b3ae667d20"
+  },
+  {
+   "check": "Z10_nasal_closure_floor_not_slit",
+   "ok": true,
+   "detail": "nasals ['m', 'n', 'ŋ'] must carry floor_cm2 (oral closure); the fricative slit is a REGRESSION (defect caught by M3, fixing commit 8ab49ab)"
+  },
+  {
+   "check": "Z10b_nasal_velum_port_state",
+   "ok": true,
+   "detail": "nasals must register velum_port.open as an INDEPENDENT state (M4 invariant 2)"
+  },
+  {
+   "check": "Z11_h_glottal_not_band",
+   "ok": true,
+   "detail": "Cantonese /h/ constriction IS the glottis — no tract place band (regression guard; defect caught by M3)"
+  },
+  {
+   "check": "Z12_stop_floor_value_a16b",
+   "ok": true,
+   "detail": "stop closure floor must stay at the A16-B value 0.3 cm^2 (= 3e-5 m^2, the production a44 clip)"
   }
  ],
  "verdict": "PASS — Cantonese CV registry is the control contract for M3+"

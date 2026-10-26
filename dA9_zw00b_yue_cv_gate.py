@@ -151,6 +151,35 @@ def main() -> int:
     check("Z9_mandarin_contract_unchanged", m_sha == MANDARIN_SHA16_PINNED,
           f"now={m_sha} pinned={MANDARIN_SHA16_PINNED}")
 
+    # ---- regression guards for the two M3-caught registry defects ----
+    # (ruling CR-2026-10-26-002 §4 item 2: keep regression tests)
+    nas = [o for o, sp in REG.get("onsets", {}).items()
+           if sp.get("semantic", {}).get("class") == "nasal"]
+    nas_ok = all(("floor_cm2" in REG["onsets"][o]["gestures"]["constriction"]
+                  and "slit_cm2" not in REG["onsets"][o]["gestures"]["constriction"])
+                 for o in nas)
+    check("Z10_nasal_closure_floor_not_slit", bool(nas) and nas_ok,
+          f"nasals {nas} must carry floor_cm2 (oral closure); the fricative "
+          f"slit is a REGRESSION (defect caught by M3, fixing commit 8ab49ab)")
+    check("Z10b_nasal_velum_port_state",
+          all(REG["onsets"][o]["gestures"].get("velum_port", {}).get("open")
+              is True for o in nas),
+          "nasals must register velum_port.open as an INDEPENDENT state "
+          "(M4 invariant 2)")
+
+    h = REG.get("onsets", {}).get("h", {})
+    h_con = h.get("gestures", {}).get("constriction", {})
+    check("Z11_h_glottal_not_band", bool(h_con.get("glottal"))
+          and "band" not in h_con,
+          "Cantonese /h/ constriction IS the glottis — no tract place band "
+          "(regression guard; defect caught by M3)")
+
+    pit = REG.get("onsets", {}).get("p", {}).get("gestures", {}).get("constriction", {})
+    check("Z12_stop_floor_value_a16b",
+          pit.get("floor_cm2") == 0.3,
+          "stop closure floor must stay at the A16-B value 0.3 cm^2 "
+          "(= 3e-5 m^2, the production a44 clip)")
+
     n_fail = sum(1 for c in checks if not c["ok"])
     out = {
         "gate": "ZW-00B Cantonese CV registry schema gate",

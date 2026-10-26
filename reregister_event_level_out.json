@@ -1,0 +1,734 @@
+{
+ "stage": "Event-level re-registration (CR-2026-10-26-002 §4 item 3)",
+ "date": "2026-10-26",
+ "fix": "render_audition_runtime.build_cv_trajectory: the closure attenuation sg shapes the event in TIME, then the shaped event is renormalized to its REGISTERED peak (EVENT_GAIN unchanged -- it is the P3-H1 validated amplitude)",
+ "registered_event_gain_m3s": 0.0003,
+ "delivered_ratio_by_primitive": {
+  "p": 0.0188,
+  "t": 0.0188,
+  "k": 0.0188,
+  "kʷ": 0.0188,
+  "pʰ": 0.1805,
+  "tʰ": 0.1805,
+  "kʰ": 0.1805,
+  "kʷʰ": 0.1805,
+  "ts": 1.0,
+  "tsʰ": 1.0,
+  "s": 1.0,
+  "f": 1.0,
+  "h": 1.0,
+  "m": 1.0,
+  "n": 1.0,
+  "ŋ": 1.0
+ },
+ "axes_pass": {
+  "A": true,
+  "B": false,
+  "C": false,
+  "D": false,
+  "I4": true
+ },
+ "per_primitive": {
+  "p": {
+   "class": "stop",
+   "event_peak_m3s": 5.6409046396295895e-06,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "t": {
+   "class": "stop",
+   "event_peak_m3s": 5.6409046396295895e-06,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "k": {
+   "class": "stop",
+   "event_peak_m3s": 5.6409046396295895e-06,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "kʷ": {
+   "class": "stop",
+   "event_peak_m3s": 5.6409046396295895e-06,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "pʰ": {
+   "class": "stop",
+   "event_peak_m3s": 5.41452732303654e-05,
+   "event_nonzero_frac": 0.11201208608250601,
+   "event_windows_ms": [
+    [
+     55.0,
+     97.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "tʰ": {
+   "class": "stop",
+   "event_peak_m3s": 5.41452732303654e-05,
+   "event_nonzero_frac": 0.11201208608250601,
+   "event_windows_ms": [
+    [
+     55.0,
+     97.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "kʰ": {
+   "class": "stop",
+   "event_peak_m3s": 5.41452732303654e-05,
+   "event_nonzero_frac": 0.11201208608250601,
+   "event_windows_ms": [
+    [
+     55.0,
+     97.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "kʷʰ": {
+   "class": "stop",
+   "event_peak_m3s": 5.41452732303654e-05,
+   "event_nonzero_frac": 0.11201208608250601,
+   "event_windows_ms": [
+    [
+     55.0,
+     97.0
+    ]
+   ],
+   "source_gain_present": true,
+   "source_gain_min": 0.005,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "ts": {
+   "class": "affricate",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "tsʰ": {
+   "class": "affricate",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.11201208608250601,
+   "event_windows_ms": [
+    [
+     55.0,
+     97.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "s": {
+   "class": "fricative",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17867053092433866,
+   "event_windows_ms": [
+    [
+     0.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "f": {
+   "class": "fricative",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17867053092433866,
+   "event_windows_ms": [
+    [
+     0.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "h": {
+   "class": "fricative",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17867053092433866,
+   "event_windows_ms": [
+    [
+     0.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "m": {
+   "class": "nasal",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "n": {
+   "class": "nasal",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  },
+  "ŋ": {
+   "class": "nasal",
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.03200345316643029,
+   "event_windows_ms": [
+    [
+     55.0,
+     67.0
+    ]
+   ],
+   "source_gain_present": false,
+   "source_gain_min": null,
+   "phases": [
+    "onset",
+    "transition",
+    "stable"
+   ],
+   "phase_ms": [
+    [
+     "onset",
+     55.0
+    ],
+    [
+     "transition",
+     40.0
+    ],
+    [
+     "stable",
+     275.0
+    ]
+   ]
+  }
+ },
+ "state_checks": {
+  "p": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "t": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "k": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "kʷ": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "pʰ": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "tʰ": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "kʰ": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "kʷʰ": {
+   "ok": true,
+   "detail": "burst=True closure_state(source_gain<0.01)=True"
+  },
+  "ts": {
+   "ok": true,
+   "detail": "burst+frication events present=True"
+  },
+  "tsʰ": {
+   "ok": true,
+   "detail": "burst+frication events present=True"
+  },
+  "s": {
+   "ok": true,
+   "detail": "frication/aspiration energy=True"
+  },
+  "f": {
+   "ok": true,
+   "detail": "frication/aspiration energy=True"
+  },
+  "h": {
+   "ok": true,
+   "detail": "frication/aspiration energy=True"
+  },
+  "m": {
+   "ok": false,
+   "detail": "nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage"
+  },
+  "n": {
+   "ok": false,
+   "detail": "nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage"
+  },
+  "ŋ": {
+   "ok": false,
+   "detail": "nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage"
+  }
+ },
+ "acoustic_rows": {
+  "p": {
+   "burst_db_vs_vowel": -11.16,
+   "in_band": false
+  },
+  "t": {
+   "burst_db_vs_vowel": -11.16,
+   "in_band": false
+  },
+  "k": {
+   "burst_db_vs_vowel": -11.16,
+   "in_band": false
+  },
+  "ts": {
+   "burst_db_vs_vowel": 5.64,
+   "in_band": true
+  },
+  "s": {
+   "burst_db_vs_vowel": 5.51,
+   "in_band": true
+  }
+ },
+ "checks": [
+  {
+   "axis": "A",
+   "check": "geometry_matches_committed_M3_set",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "axis": "A",
+   "check": "geometry_owns_shape_only",
+   "ok": true,
+   "detail": "areas come only from the registry (lo,hi,floor/slit); the event layer is verified separately in AXIS B"
+  },
+  {
+   "axis": "B",
+   "check": "independent_states_realized",
+   "ok": false,
+   "detail": "{\"m\": \"nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage\", \"n\": \"nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage\", \"ŋ\": \"nasal path absent in build_cv_trajectory: no independent velum-port state (M4 invariant 2) — expected at this stage\"}"
+  },
+  {
+   "axis": "B",
+   "check": "stop_closure_burst_separated",
+   "ok": true,
+   "detail": "closure state via source_gain_t, burst via event_source (invariant 3)"
+  },
+  {
+   "axis": "C",
+   "check": "time_bounds_consistent",
+   "ok": false,
+   "detail": "['ts:event window 12.0ms vs registered [30,141]']"
+  },
+  {
+   "axis": "D",
+   "check": "audio_burst_in_0_10dB_band",
+   "ok": false,
+   "detail": "{\"p\": {\"burst_db_vs_vowel\": -11.16, \"in_band\": false}, \"t\": {\"burst_db_vs_vowel\": -11.16, \"in_band\": false}, \"k\": {\"burst_db_vs_vowel\": -11.16, \"in_band\": false}, \"ts\": {\"burst_db_vs_vowel\": 5.64, \"in_band\": true}, \"s\": {\"burst_db_vs_vowel\": 5.51, \"in_band\": true}}"
+  },
+  {
+   "axis": "D",
+   "check": "stop_delivered_peak_equals_registered",
+   "ok": false,
+   "detail": "stop delivery ratios {'p': 0.0188, 't': 0.0188, 'k': 0.0188, 'kʷ': 0.0188, 'pʰ': 0.1805, 'tʰ': 0.1805, 'kʰ': 0.1805, 'kʷʰ': 0.1805} — the closure envelope (sg) re-levels the burst (M3a A5)"
+  },
+  {
+   "axis": "D",
+   "check": "nonstop_delivered_peak_equals_registered",
+   "ok": true,
+   "detail": "non-stop delivery ratios {'ts': 1.0, 'tsʰ': 1.0, 's': 1.0, 'f': 1.0, 'h': 1.0, 'm': 1.0, 'n': 1.0, 'ŋ': 1.0} (fricatives bypass sg)"
+  },
+  {
+   "axis": "I4",
+   "check": "pure_vowel_renders_bit_identical",
+   "ok": true,
+   "detail": "{\"before\": {\"vowel_a@385\": \"4e09eb34bb79e62b\", \"vowel_i@385\": \"90d370bd2a707ffb\", \"vowel_u@385\": \"1fcbe963a14a193b\", \"vowel_e@385\": \"f624a01e910c2ac2\", \"vowel_o@385\": \"8505965a210aacf8\"}, \"after\": {\"vowel_a@385\": \"4e09eb34bb79e62b\", \"vowel_i@385\": \"90d370bd2a707ffb\", \"vowel_u@385\": \"1fcbe963a14a193b\", \"vowel_e@385\": \"f624a01e910c2ac2\", \"vowel_o@385\": \"8505965a210aacf8\"}}"
+  }
+ ],
+ "invariants": {
+  "1_geometry_event_separation": "geometry from registry floors only; event level restored without touching the area curve",
+  "2_nasal_two_state": "NOT YET SATISFIED — build_cv_trajectory has no nasal branch (velum port state absent); M4 must add it",
+  "3_stop_three_way": "closure floor (geometry) / closure duration (ONSET frames) / release event (event_source) recorded separately",
+  "4_identity_protection": "pure-vowel hashes identical: True",
+  "5_traceability": "every primitive carries class/band/floor/exception + acceptance result, all traceable to dA9_registry_yue_cv_v1.json"
+ },
+ "conflict_finding": {
+  "id": "A7-CONTINUITY-VS-LEVEL",
+  "severity": "DECISION REQUIRED (two pre-registered constraints are mutually exclusive for stops)",
+  "experiment": "the burst level was restored to its registered EVENT_GAIN by renormalizing the shaped event (render_audition_runtime build_cv_trajectory), then reverted",
+  "with_fix": {
+   "stop_delivery_ratio": 1.0,
+   "audio_burst_vs_vowel_db": {
+    "p": -3.57,
+    "t": -3.16,
+    "k": -2.43,
+    "ts": 5.64,
+    "s": 5.51
+   },
+   "envelope_gate": "FAIL — verify_render_envelope_gate frame jump 10.7 dB vs the 2.3 dB bound"
+  },
+  "without_fix": {
+   "stop_delivery_ratio": {
+    "unaspirated": 0.0188,
+    "aspirated": 0.1805
+   },
+   "audio_burst_vs_vowel_db": {
+    "p": -11.16,
+    "t": -11.16,
+    "k": -11.16,
+    "ts": 5.64,
+    "s": 5.51
+   },
+   "envelope_gate": "PASS (baseline, restored)"
+  },
+  "reading": "delivering the registered burst amplitude violates FE-AE-01's pre-registered source-ramp continuity bound (6 dB / 5 ms frame step); satisfying continuity re-levels the stop burst to 1.9-18 % of the registered level. The conflict is STOP-SPECIFIC: fricatives bypass the closure envelope and already deliver 100 % (+5.5 dB in band), proving the architecture can carry the level — the coupling of burst to closure ramp is the problem.",
+  "options": {
+   "i": "give the stop burst its OWN envelope: a multi-frame attack that respects 6 dB/5 ms while the peak equals EVENT_GAIN (source-ramp bound untouched; no gate moved)",
+   "ii": "amend FE-AE-01 to exempt impulse events from the source-ramp continuity bound (a DR amendment BEFORE re-execution)",
+   "iii": "lower the registered event level to the continuity-compatible maximum (keeps the bound; accepts a weaker burst — needs a perceptual justification)"
+  },
+  "recommendation": "option (i) — it satisfies both pre-registered constraints without moving either"
+ },
+ "verdict": "REREGISTRATION_ACCEPTED_ON_AXES_A,I4 | OPEN: B,C,D"
+}
