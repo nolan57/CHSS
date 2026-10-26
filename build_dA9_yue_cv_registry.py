@@ -165,7 +165,15 @@ def main() -> int:
                 "note": "nasal: oral closure at the band + open velum port; "
                         "the port coupling is realized by the waveguide "
                         "velum branch (M4), not by the static primitive"}
-        gate = {"calibrated_on": "literature-prior"}
+        # EVENT_GAIN (the event level this onset will use) is only validated
+        # for s/t (P3-H1/H2 scope) — per DSS-CONSTRAINT-PROVENANCE-AUDIT-001
+        # §2.2 every other onset must not inherit "validated".
+        _validated = tok in ("s", "t")
+        gate = {"calibrated_on": "literature-prior",
+                "event_level_provenance":
+                    ("P3-H1 validated (s/t scope)" if _validated else
+                     "UNVALIDATED for this phone — EVENT_GAIN's P3-H1 "
+                     "validation covers s/t only (provenance audit §1.1)")}
         if spec["centroid"]:
             key = "burst_centroid_hz" if spec["cls"] in ("stop", "affricate") else "frication_centroid_hz"
             gate[key] = spec["centroid"]
