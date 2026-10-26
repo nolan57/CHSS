@@ -1,0 +1,109 @@
+{
+ "stage": "PolyU-referenced similarity check (native-speaker anchors)",
+ "date": "2026-10-27",
+ "authority": "PolyU CLC Cantonese phonetic knowledge (l2_anchors.json, 20 onsets × M/F speakers, measured 2026-10-03)",
+ "pass_rule": "rendered burst centroid within the PolyU M-F range ± 20%",
+ "results": {
+  "baa1": {
+   "polyu_anchor": "b",
+   "polyu_token": "爸",
+   "polyu_centroid_range_hz": [
+    1290.9,
+    1947.7
+   ],
+   "rendered_centroid_hz": 2534.9,
+   "centroid_in_range": false,
+   "rendered_high_band_ratio": 0.1093,
+   "rendered_low_band_ratio": 0.8907,
+   "polyu_high_band_ratio_range": [
+    0.1106,
+    0.1662
+   ],
+   "pass": false
+  },
+  "paa1": {
+   "polyu_anchor": "p",
+   "polyu_token": "爬",
+   "polyu_centroid_range_hz": [
+    2001.6,
+    3867.0
+   ],
+   "rendered_centroid_hz": 2535.4,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.1095,
+   "rendered_low_band_ratio": 0.8905,
+   "polyu_high_band_ratio_range": [
+    0.2104,
+    0.6162
+   ],
+   "pass": true
+  },
+  "daa1": {
+   "polyu_anchor": "d",
+   "polyu_token": "打",
+   "polyu_centroid_range_hz": [
+    1254.7,
+    1771.3
+   ],
+   "rendered_centroid_hz": 4844.4,
+   "centroid_in_range": false,
+   "rendered_high_band_ratio": 0.9335,
+   "rendered_low_band_ratio": 0.0665,
+   "polyu_high_band_ratio_range": [
+    0.0941,
+    0.1781
+   ],
+   "pass": false
+  },
+  "taa1": {
+   "polyu_anchor": "t",
+   "polyu_token": "他",
+   "polyu_centroid_range_hz": [
+    1743.2,
+    3845.3
+   ],
+   "rendered_centroid_hz": 4846.6,
+   "centroid_in_range": false,
+   "rendered_high_band_ratio": 0.9348,
+   "rendered_low_band_ratio": 0.0652,
+   "polyu_high_band_ratio_range": [
+    0.1566,
+    0.6101
+   ],
+   "pass": false
+  },
+  "gaa1": {
+   "polyu_anchor": "g",
+   "polyu_token": "家",
+   "polyu_centroid_range_hz": [
+    0,
+    2065.0
+   ],
+   "rendered_centroid_hz": 2875.0,
+   "centroid_in_range": false,
+   "rendered_high_band_ratio": 0.636,
+   "rendered_low_band_ratio": 0.364,
+   "polyu_high_band_ratio_range": null,
+   "pass": false
+  },
+  "kaa1": {
+   "polyu_anchor": "k",
+   "polyu_token": "卡",
+   "polyu_centroid_range_hz": [
+    2244.8,
+    2483.0
+   ],
+   "rendered_centroid_hz": 2878.7,
+   "centroid_in_range": false,
+   "rendered_high_band_ratio": 0.6438,
+   "rendered_low_band_ratio": 0.3562,
+   "polyu_high_band_ratio_range": [
+    0.2583,
+    0.3726
+   ],
+   "pass": false
+  }
+ },
+ "n_pass": 1,
+ "verdict": "POLYU_MATCH_PARTIAL (1/6) — see per-stop detail"
+}
