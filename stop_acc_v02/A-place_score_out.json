@@ -1,0 +1,248 @@
+{
+ "stage": "stop acceptance v0.2 — set A-place scoring",
+ "date": "2026-10-26",
+ "answers_file": "A_place_answers.json",
+ "n_trials": 12,
+ "n_correct": 6,
+ "accuracy": 0.5,
+ "accuracy_wilson95": [
+  0.2538,
+  0.7462
+ ],
+ "by_task": {
+  "3AFC-place": {
+   "n": 12,
+   "correct": 6,
+   "accuracy_wilson95": [
+    0.5,
+    0.2538,
+    0.7462
+   ]
+  }
+ },
+ "confusion": {
+  "baa1": {
+   "baa1": 2
+  },
+  "kaa1": {
+   "paa1": 1,
+   "kaa1": 1
+  },
+  "taa1": {
+   "taa1": 1,
+   "paa1": 1
+  },
+  "gaa1": {
+   "gaa1": 1,
+   "baa1": 1
+  },
+  "paa1": {
+   "paa1": 1,
+   "taa1": 1
+  },
+  "daa1": {
+   "baa1": 1,
+   "gaa1": 1
+  }
+ },
+ "abrupt_trials": [],
+ "duplicate_inconsistency": {
+  "kaa1|paa1/taa1/kaa1": [
+   "kaa1",
+   "paa1"
+  ],
+  "taa1|paa1/taa1/kaa1": [
+   "paa1",
+   "taa1"
+  ],
+  "gaa1|baa1/daa1/gaa1": [
+   "baa1",
+   "gaa1"
+  ],
+  "paa1|paa1/taa1/kaa1": [
+   "paa1",
+   "taa1"
+  ],
+  "daa1|baa1/daa1/gaa1": [
+   "baa1",
+   "gaa1"
+  ]
+ },
+ "rows": [
+  {
+   "t": 1,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_baa1_220.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 2,
+   "truth": "kaa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_kaa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 3,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_baa1_385.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 4,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_taa1_220.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 5,
+   "truth": "gaa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_gaa1_220.wav",
+   "answer": "gaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 6,
+   "truth": "kaa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_kaa1_220.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 7,
+   "truth": "gaa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_gaa1_385.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 8,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_taa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 9,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_paa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 10,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_paa1_220.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 11,
+   "truth": "daa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_daa1_385.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 12,
+   "truth": "daa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "../A/stim/A_daa1_220.wav",
+   "answer": "gaa1",
+   "abrupt": false,
+   "correct": false
+  }
+ ],
+ "role": "main acceptance — place (B2)",
+ "floors": {
+  "accuracy": 0.7,
+  "ci_lower": 0.55
+ },
+ "verdict": "L3_FAIL",
+ "l3_note": "protocol §5: L1 pass + L3 fail => re-examine for missing acoustic cues and task design; do not declare the consonant category acceptable"
+}

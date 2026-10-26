@@ -208,7 +208,7 @@ def main() -> int:
         os.path.join(OUT, "A_place"),
         "A-部位 集 — 孤立音节诊断（三选一）", a_plc, 111,
         "同一送气条件下三选一（部位）。粤语第 1 调、元音 aa。")
-    a_order = a_asp_order + a_plc_order
+    a_order = a_asp_order + a_plc_order      # legacy combined (retired)
     _, b1_order = make_sheet(b1_dir, "B1 集 — 送气最小对立（主验收）", b1_trials, 102,
                "同一部位、同一元音 aa、第 1 调；只有送气与否不同。")
     _, b2_order = make_sheet(b2_dir, "B2 集 — 部位对照（主验收）", b2_trials, 103,
@@ -231,8 +231,9 @@ def main() -> int:
         "a_set_note": "A is emitted as TWO sheets (aspiration 2AFC / place "
                       "3AFC); mixing both task types in one sheet confounded "
                       "the response set (measured 2026-10-26)",
-        "orders": {"A": a_order, "B1": b1_order, "B2": b2_order,
-                   "C": c_order},
+        "orders": {"A": a_order, "A-asp": a_asp_order,
+                   "A-place": a_plc_order,
+                   "B1": b1_order, "B2": b2_order, "C": c_order},
         "b3": "DEFERRED (carrier sentence needs sentence-level sequencing)",
     }
     json.dump(keys, open(os.path.join(OUT, "keys.json"), "w", encoding="utf-8"),
