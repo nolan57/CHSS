@@ -1,0 +1,45 @@
+{
+ "stage": "M2 — Cantonese CV onset registry v1",
+ "registry": "dA9_registry_yue_cv_v1.json",
+ "n_onsets": 16,
+ "n_approximants": 3,
+ "classes": {
+  "stop": 8,
+  "affricate": 2,
+  "fricative": 3,
+  "nasal": 3,
+  "approximant": 3
+ },
+ "corpus_coverage": {
+  "initial_instances": 25948,
+  "registered": [
+   "f",
+   "h",
+   "j",
+   "k",
+   "kʰ",
+   "kʷ",
+   "kʷʰ",
+   "l",
+   "m",
+   "n",
+   "p",
+   "pʰ",
+   "s",
+   "t",
+   "ts",
+   "tsʰ",
+   "tʰ",
+   "w",
+   "ŋ"
+  ],
+  "unregistered_tokens": [
+   "m̩"
+  ]
+ },
+ "audit_findings_registered": [
+  "dA9_registry_v1.json is the frozen MANDARIN contract (b/p = unaspirated/aspirated); Cantonese IPA `p` is unaspirated — notation collision, hence a parallel file.",
+  "analyze_consonant_coverage covers MANDARIN initials (23); it is not authority for the Cantonese corpus path.",
+  "t/k are ambiguous (onset vs checked coda) — classification is positional (M1 census corrected accordingly)."
+ ]
+}

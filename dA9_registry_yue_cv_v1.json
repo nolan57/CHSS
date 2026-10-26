@@ -1,0 +1,951 @@
+{
+ "schema": "zw-registry-yue-cv-v1",
+ "schema_frozen": "2026-10-26",
+ "notation": "IPA (Cantonese). NOT interchangeable with the Mandarin-pinyin keys of dA9_registry_v1.json: there `p` = aspirated (pinyin b=unaspirated/p=aspirated), here `p` = UNASPIRATED and `pʰ` = aspirated.",
+ "token_map": {
+  "corpus_token_to_registry_key": {
+   "p": "p",
+   "t": "t",
+   "k": "k",
+   "kʷ": "kʷ",
+   "pʰ": "pʰ",
+   "tʰ": "tʰ",
+   "kʰ": "kʰ",
+   "kʷʰ": "kʷʰ",
+   "ts": "ts",
+   "tsʰ": "tsʰ",
+   "s": "s",
+   "f": "f",
+   "h": "h",
+   "m": "m",
+   "n": "n",
+   "ŋ": "ŋ",
+   "j": "j",
+   "w": "w",
+   "l": "l"
+  },
+  "note": "identity map by construction (registry is IPA-keyed); recorded so downstream code never re-derives it."
+ },
+ "design": {
+  "levels": {
+   "semantic": "phonological identity — what the phoneme IS",
+   "gestures": "compiler constraints (bands, timing, sources)",
+   "events": "event specs with STRENGTH CLASSES",
+   "acoustic_gate": "validation targets (calibrated_on tagged)"
+  },
+  "strength_classes": {
+   "weak": 1,
+   "normal": 2,
+   "strong": 3
+  },
+  "backend_calibration": "absolute gains live in renderer backends (EVENT_GAIN / ONSET_SOURCE_GAIN), never here"
+ },
+ "coverage_extension_of": "dA9_registry_v1.json (frozen Mandarin contract stays byte-untouched)",
+ "onsets": {
+  "p": {
+   "semantic": {
+    "class": "stop",
+    "place": "labial",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      39,
+      43
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0628
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "timing_source": "corpus-measured (n=951, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     400,
+     1500
+    ]
+   }
+  },
+  "t": {
+   "semantic": {
+    "class": "stop",
+    "place": "alveolar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.0116,
+     "typical_dur": 0.0808
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "timing_source": "corpus-measured (n=2189, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     2500,
+     4500
+    ]
+   }
+  },
+  "k": {
+   "semantic": {
+    "class": "stop",
+    "place": "velar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      16,
+      22
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.068
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "timing_source": "corpus-measured (n=1855, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     1500,
+     2500
+    ]
+   }
+  },
+  "kʷ": {
+   "semantic": {
+    "class": "stop",
+    "place": "velar",
+    "voicing": "off",
+    "labialized": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      16,
+      22
+     ],
+     "floor_cm2": 0.3,
+     "co_constriction": {
+      "band": [
+       39,
+       43
+      ],
+      "note": "labialized velar"
+     }
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0779
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "timing_source": "corpus-measured (n=202, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     1200,
+     2500
+    ]
+   }
+  },
+  "pʰ": {
+   "semantic": {
+    "class": "stop",
+    "place": "labial",
+    "voicing": "off",
+    "aspirated": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      39,
+      43
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0697
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "aspiration": "on",
+     "timing_source": "corpus-measured (n=300, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "strong"
+    },
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     400,
+     1500
+    ],
+    "VOT_ms_min": 10
+   }
+  },
+  "tʰ": {
+   "semantic": {
+    "class": "stop",
+    "place": "alveolar",
+    "voicing": "off",
+    "aspirated": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0611
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "aspiration": "on",
+     "timing_source": "corpus-measured (n=736, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "strong"
+    },
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     2500,
+     4500
+    ],
+    "VOT_ms_min": 10
+   }
+  },
+  "kʰ": {
+   "semantic": {
+    "class": "stop",
+    "place": "velar",
+    "voicing": "off",
+    "aspirated": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      16,
+      22
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0417
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "aspiration": "on",
+     "timing_source": "corpus-measured (n=181, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "strong"
+    },
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     1500,
+     2500
+    ],
+    "VOT_ms_min": 10
+   }
+  },
+  "kʷʰ": {
+   "semantic": {
+    "class": "stop",
+    "place": "velar",
+    "voicing": "off",
+    "aspirated": true,
+    "labialized": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      16,
+      22
+     ],
+     "floor_cm2": 0.3,
+     "co_constriction": {
+      "band": [
+       39,
+       43
+      ],
+      "note": "labialized velar"
+     }
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.1223
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "aspiration": "on",
+     "timing_source": "corpus-measured (n=25, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "strong"
+    },
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     1200,
+     2500
+    ],
+    "VOT_ms_min": 10
+   }
+  },
+  "ts": {
+   "semantic": {
+    "class": "affricate",
+    "place": "alveolar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0661,
+     "frication_window": {
+      "min_s": 0.03,
+      "max_s": 0.141,
+      "source": "corpus p10..p90 of ts frication portion; Stevens 1998"
+     }
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "turbulence": "on",
+     "timing_source": "corpus-measured (n=2152, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "normal"
+    },
+    {
+     "type": "frication",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     3500,
+     7000
+    ]
+   }
+  },
+  "tsʰ": {
+   "semantic": {
+    "class": "affricate",
+    "place": "alveolar",
+    "voicing": "off",
+    "aspirated": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "floor_cm2": 0.3
+    },
+    "timing": {
+     "min_dur": 0.0118,
+     "typical_dur": 0.0942,
+     "frication_window": {
+      "min_s": 0.03,
+      "max_s": 0.141,
+      "source": "corpus p10..p90 of ts frication portion; Stevens 1998"
+     }
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "aspiration": "on",
+     "turbulence": "on",
+     "timing_source": "corpus-measured (n=1229, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "closure",
+     "strength": "normal"
+    },
+    {
+     "type": "burst",
+     "strength": "strong"
+    },
+    {
+     "type": "frication",
+     "strength": "normal"
+    },
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "burst_centroid_hz": [
+     3500,
+     7000
+    ],
+    "VOT_ms_min": 10
+   }
+  },
+  "s": {
+   "semantic": {
+    "class": "fricative",
+    "place": "alveolar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.1269,
+     "frication_window": {
+      "min_s": 0.03,
+      "max_s": 0.25,
+      "source": "corpus p10..p90 of s/f/h; literature floor 30 ms (Stevens 1998 fricative noise duration)"
+     }
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "turbulence": "on",
+     "timing_source": "corpus-measured (n=2372, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "frication",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "frication_centroid_hz": [
+     3500,
+     8000
+    ]
+   }
+  },
+  "f": {
+   "semantic": {
+    "class": "fricative",
+    "place": "labial",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      39,
+      43
+     ],
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.032,
+     "frication_window": {
+      "min_s": 0.03,
+      "max_s": 0.25,
+      "source": "corpus p10..p90 of s/f/h; literature floor 30 ms (Stevens 1998 fricative noise duration)"
+     }
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "turbulence": "on",
+     "timing_source": "corpus-measured (n=635, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "frication",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "frication_centroid_hz": [
+     1000,
+     5000
+    ]
+   }
+  },
+  "h": {
+   "semantic": {
+    "class": "fricative",
+    "place": "laryngeal",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0867,
+     "frication_window": {
+      "min_s": 0.03,
+      "max_s": 0.25,
+      "source": "corpus p10..p90 of s/f/h; literature floor 30 ms (Stevens 1998 fricative noise duration)"
+     }
+    },
+    "source_constraints": {
+     "voicing": "off",
+     "turbulence": "on",
+     "timing_source": "corpus-measured (n=1296, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "aspiration",
+     "strength": "weak"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior",
+    "frication_centroid_hz": [
+     500,
+     5000
+    ]
+   }
+  },
+  "m": {
+   "semantic": {
+    "class": "nasal",
+    "place": "labial",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      39,
+      43
+     ],
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.09
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "timing_source": "corpus-measured (n=2075, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "nasal_onset",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior"
+   }
+  },
+  "n": {
+   "semantic": {
+    "class": "nasal",
+    "place": "alveolar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0934
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "timing_source": "corpus-measured (n=2567, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "nasal_onset",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior"
+   }
+  },
+  "ŋ": {
+   "semantic": {
+    "class": "nasal",
+    "place": "velar",
+    "voicing": "off"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      16,
+      22
+     ],
+     "slit_cm2": 0.5
+    },
+    "timing": {
+     "min_dur": 0.0123,
+     "typical_dur": 0.1261
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "timing_source": "corpus-measured (n=3194, p10/median)"
+    }
+   },
+   "events": [
+    {
+     "type": "nasal_onset",
+     "strength": "normal"
+    }
+   ],
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "calibrated_on": "literature-prior"
+   }
+  }
+ },
+ "approximants": {
+  "j": {
+   "semantic": {
+    "class": "approximant",
+    "place": "palatal",
+    "voicing": "on",
+    "glide_equivalent": "i"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      24,
+      32
+     ],
+     "note": "approximant narrowest point; no complete closure, no turbulence"
+    },
+    "timing": {
+     "min_dur": 0.0323,
+     "typical_dur": 0.1187
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "turbulence": "off",
+     "timing_source": "corpus-measured (n=2378, p10/median)"
+    }
+   },
+   "events": [],
+   "events_exemption": "steady voiced transition — no constriction event exists in the closed event set; realized as a gliding geometry target through the registered coarticulation machinery",
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "formant_transition": "required",
+    "calibrated_on": "pending (M5 G-CV1 only applies to burst/frication classes)"
+   }
+  },
+  "w": {
+   "semantic": {
+    "class": "approximant",
+    "place": "labial",
+    "voicing": "on",
+    "glide_equivalent": "u"
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      39,
+      43
+     ],
+     "note": "approximant narrowest point; no complete closure, no turbulence"
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.0933
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "turbulence": "off",
+     "timing_source": "corpus-measured (n=577, p10/median)"
+    }
+   },
+   "events": [],
+   "events_exemption": "steady voiced transition — no constriction event exists in the closed event set; realized as a gliding geometry target through the registered coarticulation machinery",
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "formant_transition": "required",
+    "calibrated_on": "pending (M5 G-CV1 only applies to burst/frication classes)"
+   }
+  },
+  "l": {
+   "semantic": {
+    "class": "approximant",
+    "place": "alveolar",
+    "voicing": "on",
+    "lateral": true
+   },
+   "gestures": {
+    "constriction": {
+     "band": [
+      31,
+      36
+     ],
+     "note": "approximant narrowest point; no complete closure, no turbulence"
+    },
+    "timing": {
+     "min_dur": 0.01,
+     "typical_dur": 0.061
+    },
+    "source_constraints": {
+     "voicing": "on",
+     "turbulence": "off",
+     "timing_source": "corpus-measured (n=1031, p10/median)"
+    }
+   },
+   "events": [],
+   "events_exemption": "steady voiced transition — no constriction event exists in the closed event set; realized as a gliding geometry target through the registered coarticulation machinery",
+   "context_policy": {
+    "left": "optional",
+    "right": "required",
+    "coarticulation": "bounded"
+   },
+   "acoustic_gate": {
+    "formant_transition": "required",
+    "calibrated_on": "pending (M5 G-CV1 only applies to burst/frication classes)"
+   }
+  }
+ },
+ "provenance": {
+  "script": "build_dA9_yue_cv_registry.py",
+  "milestone": "M2 of DSS-CERTCHAIN-CV-EXT-001",
+  "authority": "ruling DR-2-HYB-001 route 2 + review DR-2-REVIEW-001 GO",
+  "timing_source": "dA9_yue_cv_corpus_timing.json (position-aware ph_dur over 1657 clips)",
+  "centroid_source": "literature priors (uncalibrated)"
+ }
+}

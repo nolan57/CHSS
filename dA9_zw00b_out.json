@@ -1,0 +1,650 @@
+{
+ "gate": "ZW-00B Cantonese CV registry schema gate",
+ "schema": "zw-registry-yue-cv-v1",
+ "mandarin_contract_sha16": "0cdce0b3ae667d20",
+ "n_checks": 128,
+ "n_fail": 0,
+ "checks": [
+  {
+   "check": "Z1_schema_tag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z1_frozen_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z2_notation_declares_pinyin_collision",
+   "ok": true,
+   "detail": "IPA (Cantonese). NOT interchangeable with the Mandarin-pinyin keys of dA9_regist"
+  },
+  {
+   "check": "Z2_token_map_covers_registry",
+   "ok": true,
+   "detail": "map=19 reg=19"
+  },
+  {
+   "check": "Z3_p_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_p_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_p_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_p_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_p_events_closed_set",
+   "ok": true,
+   "detail": "['burst', 'closure']"
+  },
+  {
+   "check": "Z3_p_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_p_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_events_closed_set",
+   "ok": true,
+   "detail": "['burst', 'closure']"
+  },
+  {
+   "check": "Z3_t_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_t_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_events_closed_set",
+   "ok": true,
+   "detail": "['burst', 'closure']"
+  },
+  {
+   "check": "Z3_k_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_k_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_events_closed_set",
+   "ok": true,
+   "detail": "['burst', 'closure']"
+  },
+  {
+   "check": "Z3_kʷ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration', 'burst', 'closure']"
+  },
+  {
+   "check": "Z3_pʰ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_pʰ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration', 'burst', 'closure']"
+  },
+  {
+   "check": "Z3_tʰ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tʰ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration', 'burst', 'closure']"
+  },
+  {
+   "check": "Z3_kʰ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʰ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration', 'burst', 'closure']"
+  },
+  {
+   "check": "Z3_kʷʰ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_kʷʰ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_events_closed_set",
+   "ok": true,
+   "detail": "['burst', 'closure', 'frication']"
+  },
+  {
+   "check": "Z3_ts_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ts_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration', 'burst', 'closure', 'frication']"
+  },
+  {
+   "check": "Z3_tsʰ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_tsʰ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_events_closed_set",
+   "ok": true,
+   "detail": "['frication']"
+  },
+  {
+   "check": "Z3_s_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_s_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_events_closed_set",
+   "ok": true,
+   "detail": "['frication']"
+  },
+  {
+   "check": "Z3_f_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_f_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_events_closed_set",
+   "ok": true,
+   "detail": "['aspiration']"
+  },
+  {
+   "check": "Z3_h_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_h_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_events_closed_set",
+   "ok": true,
+   "detail": "['nasal_onset']"
+  },
+  {
+   "check": "Z3_m_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_m_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_events_closed_set",
+   "ok": true,
+   "detail": "['nasal_onset']"
+  },
+  {
+   "check": "Z3_n_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_n_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_semantic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_constriction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_timing_min_dur",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_source_constraints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_events_closed_set",
+   "ok": true,
+   "detail": "['nasal_onset']"
+  },
+  {
+   "check": "Z3_ŋ_context_policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z3_ŋ_gate_tagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_j_voiced_no_turbulence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_j_events_exemption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_w_voiced_no_turbulence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_w_events_exemption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_l_voiced_no_turbulence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z4_l_events_exemption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Z5_no_geometry_vectors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Z6_no_absolute_gains",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Z7_coverage_19_primitives",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "check": "Z7_unregistered_justified",
+   "ok": true,
+   "detail": "unregistered=['m̩'] (expected ['m̩'] — 3 syllabic-nasal instances)"
+  },
+  {
+   "check": "Z8_timing_provenance",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Z9_mandarin_contract_unchanged",
+   "ok": true,
+   "detail": "now=0cdce0b3ae667d20 pinned=0cdce0b3ae667d20"
+  }
+ ],
+ "verdict": "PASS — Cantonese CV registry is the control contract for M3+"
+}
