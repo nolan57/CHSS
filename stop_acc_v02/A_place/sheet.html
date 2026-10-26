@@ -1,0 +1,23 @@
+<!doctype html><meta charset='utf-8'>
+<title>A-部位 集 — 孤立音节诊断（三选一）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}audio{width:100%;margin:4px 0}label{display:inline-block;margin:4px 12px 4px 0}.t{border-top:1px solid #ddd;padding:14px 0}button{padding:8px 18px;font-size:15px}.hint{color:#666;font-size:13px}</style>
+<h1>A-部位 集 — 孤立音节诊断（三选一）</h1>
+<p>同一送气条件下三选一（部位）。粤语第 1 调、元音 aa。</p>
+<p class='hint'>共 12 题。每题听完后再选；如觉得发音突兀请勾选。</p>
+<div id='q'></div>
+<p><button onclick='ex()'>导出答案 JSON</button></p>
+<pre id='o'></pre>
+<script>
+const T = [{"t": 1, "s": "../A/stim/A_baa1_220.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}, {"t": 2, "s": "../A/stim/A_kaa1_385.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 3, "s": "../A/stim/A_baa1_385.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}, {"t": 4, "s": "../A/stim/A_taa1_220.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 5, "s": "../A/stim/A_gaa1_220.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}, {"t": 6, "s": "../A/stim/A_kaa1_220.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 7, "s": "../A/stim/A_gaa1_385.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}, {"t": 8, "s": "../A/stim/A_taa1_385.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 9, "s": "../A/stim/A_paa1_385.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 10, "s": "../A/stim/A_paa1_220.wav", "options": ["paa1", "taa1", "kaa1"], "task": "3AFC-place"}, {"t": 11, "s": "../A/stim/A_daa1_385.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}, {"t": 12, "s": "../A/stim/A_daa1_220.wav", "options": ["baa1", "daa1", "gaa1"], "task": "3AFC-place"}];
+const q = document.getElementById('q');
+T.forEach(t => {
+  const d = document.createElement('div'); d.className='t';
+  d.innerHTML = '<b>#' + t.t + '</b> <span class="hint">[' + t.task + ']</span><br><audio controls preload="none" src="' + t.s + '"></audio><div>' +
+    t.options.map(o => '<label><input type=radio name=n' + t.t + ' value="' + o + '">' + o + '</label>').join('') +
+    '<label style="color:#b00"><input type=checkbox id=ab' + t.t + '>突兀</label>';
+  q.appendChild(d);
+});
+function ex(){const o={};T.forEach(t=>{const r=document.querySelector('input[name=n'+t.t+']:checked');o[t.t]={answer:r?r.value:null,abrupt:document.getElementById('ab'+t.t).checked};});
+const b=new Blob([JSON.stringify({trials:o},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='A_place_answers.json';a.click();document.getElementById('o').textContent='exported';}
+
+</script>

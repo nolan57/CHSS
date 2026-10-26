@@ -196,10 +196,19 @@ def main() -> int:
                              "truth": "1kHz" if lab == "tone_1k" else "2kHz",
                              "task": "2AFC-attention"})
 
-    _, a_order = make_sheet(a_dir, "A 集 — 孤立音节诊断（送气二选一 / 部位三选一）",
-               a_trials, 101,
-               "粤语第 1 调、元音 aa。送气题在同一部位内二选一；"
-               "部位题在同一送气条件下三选一。本集仅用于诊断。")
+    # ---- A split by task (task-mixing confound, 2026-10-26) ----
+    a_asp = [t for t in a_trials if t["task"] == "2AFC-aspiration"]
+    a_plc = [{**t, "stim": "../A/" + t["stim"]}
+             for t in a_trials if t["task"] == "3AFC-place"]
+    _, a_asp_order = make_sheet(
+        a_dir, "A-送气 集 — 孤立音节诊断（二选一）", a_asp, 101,
+        "同一部位内二选一（是否送气）。粤语第 1 调、元音 aa。")
+    os.makedirs(os.path.join(OUT, "A_place"), exist_ok=True)
+    _, a_plc_order = make_sheet(
+        os.path.join(OUT, "A_place"),
+        "A-部位 集 — 孤立音节诊断（三选一）", a_plc, 111,
+        "同一送气条件下三选一（部位）。粤语第 1 调、元音 aa。")
+    a_order = a_asp_order + a_plc_order
     _, b1_order = make_sheet(b1_dir, "B1 集 — 送气最小对立（主验收）", b1_trials, 102,
                "同一部位、同一元音 aa、第 1 调；只有送气与否不同。")
     _, b2_order = make_sheet(b2_dir, "B2 集 — 部位对照（主验收）", b2_trials, 103,
@@ -214,9 +223,14 @@ def main() -> int:
                          "gaa1=家音; daa1/taa1/kaa1 have no tone-1 real word",
         "f0_main_hz": F0_MAIN, "f0_diag_hz": F0_DIAG,
         "loudness": "peak-normalised 0.85",
-        "sheets": {"native": "native_verify.html", "A": "A/sheet.html",
+        "sheets": {"native": "native_verify.html",
+                   "A-asp": "A/sheet.html",
+                   "A-place": "A_place/sheet.html",
                    "B1": "B1/sheet.html", "B2": "B2/sheet.html",
                    "C": "C/sheet.html"},
+        "a_set_note": "A is emitted as TWO sheets (aspiration 2AFC / place "
+                      "3AFC); mixing both task types in one sheet confounded "
+                      "the response set (measured 2026-10-26)",
         "orders": {"A": a_order, "B1": b1_order, "B2": b2_order,
                    "C": c_order},
         "b3": "DEFERRED (carrier sentence needs sentence-level sequencing)",
