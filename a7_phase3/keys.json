@@ -1,0 +1,236 @@
+{
+ "instrument": "A7 phase 3 — stop identification",
+ "acceptance": {
+  "identification_min": 0.9,
+  "abruptness": "no abrupt/click reports"
+ },
+ "labels": [
+  "ba",
+  "pa",
+  "da",
+  "ta",
+  "ga",
+  "ka"
+ ],
+ "trials": [
+  {
+   "stim": "tʰ_220_1.wav",
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 220.0,
+   "desc": "aspirated alveolar",
+   "trial": 1
+  },
+  {
+   "stim": "kʰ_385_0.wav",
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 385.0,
+   "desc": "aspirated velar",
+   "trial": 2
+  },
+  {
+   "stim": "pʰ_220_1.wav",
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 220.0,
+   "desc": "aspirated labial",
+   "trial": 3
+  },
+  {
+   "stim": "k_385_1.wav",
+   "truth": "ga",
+   "stop": "k",
+   "f0": 385.0,
+   "desc": "unaspirated velar",
+   "trial": 4
+  },
+  {
+   "stim": "k_220_1.wav",
+   "truth": "ga",
+   "stop": "k",
+   "f0": 220.0,
+   "desc": "unaspirated velar",
+   "trial": 5
+  },
+  {
+   "stim": "t_220_1.wav",
+   "truth": "da",
+   "stop": "t",
+   "f0": 220.0,
+   "desc": "unaspirated alveolar",
+   "trial": 6
+  },
+  {
+   "stim": "p_220_0.wav",
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "desc": "unaspirated labial",
+   "trial": 7
+  },
+  {
+   "stim": "kʰ_220_1.wav",
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 220.0,
+   "desc": "aspirated velar",
+   "trial": 8
+  },
+  {
+   "stim": "pʰ_220_0.wav",
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 220.0,
+   "desc": "aspirated labial",
+   "trial": 9
+  },
+  {
+   "stim": "tʰ_220_0.wav",
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 220.0,
+   "desc": "aspirated alveolar",
+   "trial": 10
+  },
+  {
+   "stim": "kʰ_220_0.wav",
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 220.0,
+   "desc": "aspirated velar",
+   "trial": 11
+  },
+  {
+   "stim": "catch_ba_220.0.wav",
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "desc": "unaspirated labial",
+   "catch": true,
+   "trial": 12
+  },
+  {
+   "stim": "tʰ_385_1.wav",
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "desc": "aspirated alveolar",
+   "trial": 13
+  },
+  {
+   "stim": "p_220_1.wav",
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "desc": "unaspirated labial",
+   "trial": 14
+  },
+  {
+   "stim": "k_385_0.wav",
+   "truth": "ga",
+   "stop": "k",
+   "f0": 385.0,
+   "desc": "unaspirated velar",
+   "trial": 15
+  },
+  {
+   "stim": "kʰ_385_1.wav",
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 385.0,
+   "desc": "aspirated velar",
+   "trial": 16
+  },
+  {
+   "stim": "t_220_0.wav",
+   "truth": "da",
+   "stop": "t",
+   "f0": 220.0,
+   "desc": "unaspirated alveolar",
+   "trial": 17
+  },
+  {
+   "stim": "catch_ta_385.0.wav",
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "desc": "aspirated alveolar",
+   "catch": true,
+   "trial": 18
+  },
+  {
+   "stim": "pʰ_385_1.wav",
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "desc": "aspirated labial",
+   "trial": 19
+  },
+  {
+   "stim": "pʰ_385_0.wav",
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "desc": "aspirated labial",
+   "trial": 20
+  },
+  {
+   "stim": "k_220_0.wav",
+   "truth": "ga",
+   "stop": "k",
+   "f0": 220.0,
+   "desc": "unaspirated velar",
+   "trial": 21
+  },
+  {
+   "stim": "p_385_0.wav",
+   "truth": "ba",
+   "stop": "p",
+   "f0": 385.0,
+   "desc": "unaspirated labial",
+   "trial": 22
+  },
+  {
+   "stim": "p_385_1.wav",
+   "truth": "ba",
+   "stop": "p",
+   "f0": 385.0,
+   "desc": "unaspirated labial",
+   "trial": 23
+  },
+  {
+   "stim": "t_385_1.wav",
+   "truth": "da",
+   "stop": "t",
+   "f0": 385.0,
+   "desc": "unaspirated alveolar",
+   "trial": 24
+  },
+  {
+   "stim": "t_385_0.wav",
+   "truth": "da",
+   "stop": "t",
+   "f0": 385.0,
+   "desc": "unaspirated alveolar",
+   "trial": 25
+  },
+  {
+   "stim": "catch_pa_385.0.wav",
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "desc": "aspirated labial",
+   "catch": true,
+   "trial": 26
+  },
+  {
+   "stim": "tʰ_385_0.wav",
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "desc": "aspirated alveolar",
+   "trial": 27
+  }
+ ]
+}
