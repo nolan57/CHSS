@@ -1,0 +1,315 @@
+{
+ "stage": "A7 phase 3 — stop identification acceptance",
+ "answers_file": "a7_phase3_answers.json",
+ "n_main": 24,
+ "n_correct": 5,
+ "identification_rate": 0.2083,
+ "acceptance_floor": 0.9,
+ "abrupt_trials": [],
+ "catch_consistency": {
+  "ba": false,
+  "ta": false,
+  "pa": false
+ },
+ "confusion": {
+  "ta": {
+   "ba": 2,
+   "pa": 2
+  },
+  "ka": {
+   "pa": 2,
+   "ba": 1,
+   "ga": 1
+  },
+  "pa": {
+   "ba": 2,
+   "pa": 2
+  },
+  "ga": {
+   "pa": 2,
+   "ba": 1,
+   "ga": 1
+  },
+  "da": {
+   "ba": 2,
+   "pa": 2
+  },
+  "ba": {
+   "ba": 2,
+   "pa": 2
+  }
+ },
+ "rows": [
+  {
+   "trial": 1,
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 2,
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 3,
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 4,
+   "truth": "ga",
+   "stop": "k",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 5,
+   "truth": "ga",
+   "stop": "k",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 6,
+   "truth": "da",
+   "stop": "t",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 7,
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 8,
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 9,
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 10,
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 11,
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ga",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 12,
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "catch": true,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 13,
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 14,
+   "truth": "ba",
+   "stop": "p",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 15,
+   "truth": "ga",
+   "stop": "k",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 16,
+   "truth": "ka",
+   "stop": "kʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 17,
+   "truth": "da",
+   "stop": "t",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ba",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 18,
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "catch": true,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 19,
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 20,
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 21,
+   "truth": "ga",
+   "stop": "k",
+   "f0": 220.0,
+   "catch": false,
+   "answer": "ga",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 22,
+   "truth": "ba",
+   "stop": "p",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 23,
+   "truth": "ba",
+   "stop": "p",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 24,
+   "truth": "da",
+   "stop": "t",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 25,
+   "truth": "da",
+   "stop": "t",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "trial": 26,
+   "truth": "pa",
+   "stop": "pʰ",
+   "f0": 385.0,
+   "catch": true,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "trial": 27,
+   "truth": "ta",
+   "stop": "tʰ",
+   "f0": 385.0,
+   "catch": false,
+   "answer": "pa",
+   "abrupt": false,
+   "correct": false
+  }
+ ],
+ "verdict": "PHASE3_FAIL — identification 0.208 < 0.90 | phase-4 trigger: perceptual level-cap measurement"
+}
