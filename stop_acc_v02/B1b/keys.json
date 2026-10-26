@@ -1,0 +1,232 @@
+{
+ "protocol": "B1b re-run (randomised options + practice + explicit convention)",
+ "convention": "baa1/daa1/gaa1 = 不送气; paa1/taa1/kaa1 = 送气",
+ "practice": [
+  {
+   "stim": "stim/B1b_baa1_0.wav",
+   "truth": "baa1"
+  },
+  {
+   "stim": "stim/B1b_paa1_0.wav",
+   "truth": "paa1"
+  }
+ ],
+ "orders": [
+  {
+   "t": 1,
+   "truth": "kaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "stim": "stim/B1b_kaa1_1.wav"
+  },
+  {
+   "t": 2,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "stim": "stim/B1b_kaa1_2.wav"
+  },
+  {
+   "t": 3,
+   "truth": "daa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_daa1_0.wav"
+  },
+  {
+   "t": 4,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "stim": "stim/B1b_baa1_0.wav"
+  },
+  {
+   "t": 5,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "stim": "stim/B1b_gaa1_0.wav"
+  },
+  {
+   "t": 6,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "stim": "stim/B1b_gaa1_2.wav"
+  },
+  {
+   "t": 7,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "stim": "stim/B1b_kaa1_0.wav"
+  },
+  {
+   "t": 8,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "stim": "stim/B1b_kaa1_3.wav"
+  },
+  {
+   "t": 9,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_taa1_2.wav"
+  },
+  {
+   "t": 10,
+   "truth": "daa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_daa1_2.wav"
+  },
+  {
+   "t": 11,
+   "truth": "daa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_daa1_3.wav"
+  },
+  {
+   "t": 12,
+   "truth": "gaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "stim": "stim/B1b_gaa1_3.wav"
+  },
+  {
+   "t": 13,
+   "truth": "baa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "stim": "stim/B1b_baa1_2.wav"
+  },
+  {
+   "t": 14,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_taa1_1.wav"
+  },
+  {
+   "t": 15,
+   "truth": "taa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "stim": "stim/B1b_taa1_0.wav"
+  },
+  {
+   "t": 16,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "stim": "stim/B1b_paa1_0.wav"
+  },
+  {
+   "t": 17,
+   "truth": "paa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "stim": "stim/B1b_paa1_2.wav"
+  },
+  {
+   "t": 18,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "stim": "stim/B1b_paa1_3.wav"
+  },
+  {
+   "t": 19,
+   "truth": "gaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "stim": "stim/B1b_gaa1_1.wav"
+  },
+  {
+   "t": 20,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "stim": "stim/B1b_baa1_3.wav"
+  },
+  {
+   "t": 21,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "stim": "stim/B1b_baa1_1.wav"
+  },
+  {
+   "t": 22,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "stim": "stim/B1b_taa1_3.wav"
+  },
+  {
+   "t": 23,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "stim": "stim/B1b_paa1_1.wav"
+  },
+  {
+   "t": 24,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "stim": "stim/B1b_daa1_1.wav"
+  }
+ ]
+}
