@@ -1,0 +1,44 @@
+{
+ "gate": "protocol v0.2 §1 — Cantonese native speaker label verification (BLOCKING)",
+ "date": "2026-10-26",
+ "answers_file": "native_verify_answers.json",
+ "answers_sha16": "55c85c276a8972f6",
+ "labels_checked": [
+  "baa1",
+  "paa1",
+  "daa1",
+  "taa1",
+  "gaa1",
+  "kaa1"
+ ],
+ "verdicts": {
+  "baa1": {
+   "verdict": "正确",
+   "heard": ""
+  },
+  "paa1": {
+   "verdict": "正确",
+   "heard": ""
+  },
+  "daa1": {
+   "verdict": "正确",
+   "heard": ""
+  },
+  "taa1": {
+   "verdict": "正确",
+   "heard": ""
+  },
+  "gaa1": {
+   "verdict": "正确",
+   "heard": ""
+  },
+  "kaa1": {
+   "verdict": "正确",
+   "heard": ""
+  }
+ },
+ "n_correct": 6,
+ "n_total": 6,
+ "gate_pass": true,
+ "verdict": "NATIVE_VERIFY_PASS — all six legal syllables (baa1/paa1/daa1/taa1/gaa1/kaa1) confirmed by a Cantonese native speaker; the pre-test may proceed (protocol §6 step 2)"
+}

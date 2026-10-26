@@ -105,7 +105,11 @@ def make_sheet(set_dir, title, trials, seed, instruction):
              "<pre id='o'></pre>", "<script>", js, "</script>"]
     path = os.path.join(set_dir, "sheet.html")
     open(path, "w", encoding="utf-8").write("\n".join(parts))
-    return path
+    # the scorer needs trial-number -> truth; the sheet order IS the authority
+    return path, [{"t": i + 1, "truth": t["truth"],
+                   "options": t["options"], "task": t["task"],
+                   "stim": t["stim"]}
+                  for i, t in enumerate(seq)]
 
 
 def main() -> int:
@@ -188,15 +192,15 @@ def main() -> int:
                              "options": ["1kHz", "2kHz"], "truth": lab,
                              "task": "2AFC-attention"})
 
-    make_sheet(a_dir, "A 集 — 孤立音节诊断（送气二选一 / 部位三选一）",
+    _, a_order = make_sheet(a_dir, "A 集 — 孤立音节诊断（送气二选一 / 部位三选一）",
                a_trials, 101,
                "粤语第 1 调、元音 aa。送气题在同一部位内二选一；"
                "部位题在同一送气条件下三选一。本集仅用于诊断。")
-    make_sheet(b1_dir, "B1 集 — 送气最小对立（主验收）", b1_trials, 102,
+    _, b1_order = make_sheet(b1_dir, "B1 集 — 送气最小对立（主验收）", b1_trials, 102,
                "同一部位、同一元音 aa、第 1 调；只有送气与否不同。")
-    make_sheet(b2_dir, "B2 集 — 部位对照（主验收）", b2_trials, 103,
+    _, b2_order = make_sheet(b2_dir, "B2 集 — 部位对照（主验收）", b2_trials, 103,
                "同一送气条件、同一元音 aa、第 1 调；只有部位不同。")
-    make_sheet(c_dir, "C 集 — 注意力检查（纯音）", c_trials, 104,
+    _, c_order = make_sheet(c_dir, "C 集 — 注意力检查（纯音）", c_trials, 104,
                "这些不是语音，用于检查注意力与耳机。选你听到的音高。")
 
     keys = {
@@ -209,8 +213,8 @@ def main() -> int:
         "sheets": {"native": "native_verify.html", "A": "A/sheet.html",
                    "B1": "B1/sheet.html", "B2": "B2/sheet.html",
                    "C": "C/sheet.html"},
-        "truths": {"A": a_trials, "B1": b1_trials, "B2": b2_trials,
-                   "C": c_trials},
+        "orders": {"A": a_order, "B1": b1_order, "B2": b2_order,
+                   "C": c_order},
         "b3": "DEFERRED (carrier sentence needs sentence-level sequencing)",
     }
     json.dump(keys, open(os.path.join(OUT, "keys.json"), "w", encoding="utf-8"),
