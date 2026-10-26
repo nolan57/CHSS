@@ -1,0 +1,78 @@
+{
+ "stage": "formal-set scoring — B3",
+ "mode": "pretest",
+ "build_id": "abe535f3dd2c",
+ "answers_build": "abe535f3dd2c",
+ "per_cell_reps": 4,
+ "answers_file": "B3_answers_2.json",
+ "role": "L4 naturalness probe (NOT a stop-identity gate)",
+ "n": 6,
+ "intelligibility_exact": 1,
+ "intelligibility_contains": 1,
+ "naturalness_mean": 4.0,
+ "naturalness_scores": [
+  4,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "rows": [
+  {
+   "t": 1,
+   "truth": "baa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_baa1.wav",
+   "answer": "baa1",
+   "naturalness": 4
+  },
+  {
+   "t": 2,
+   "truth": "daa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_daa1.wav",
+   "answer": "paa1",
+   "naturalness": 4
+  },
+  {
+   "t": 3,
+   "truth": "kaa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_kaa1.wav",
+   "answer": "paa1",
+   "naturalness": 4
+  },
+  {
+   "t": 4,
+   "truth": "gaa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_gaa1.wav",
+   "answer": "daa1",
+   "naturalness": 4
+  },
+  {
+   "t": 5,
+   "truth": "paa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_paa1.wav",
+   "answer": "kaa1",
+   "naturalness": 4
+  },
+  {
+   "t": 6,
+   "truth": "taa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_taa1.wav",
+   "answer": "paa1",
+   "naturalness": 4
+  }
+ ],
+ "verdict": "L4_REPORTED"
+}

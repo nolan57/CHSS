@@ -1,0 +1,522 @@
+{
+ "stage": "formal-set scoring — B2b",
+ "mode": "pretest",
+ "build_id": "fb0c3faf30a6",
+ "answers_build": "fb0c3faf30a6",
+ "per_cell_reps": 3,
+ "answers_file": "B2b_answers_2.json",
+ "role": "main acceptance (L3)",
+ "n": 36,
+ "correct": 20,
+ "accuracy": 0.5556,
+ "wilson95": [
+  0.3958,
+  0.7046
+ ],
+ "by_task": {
+  "2AFC-place": {
+   "n": 36,
+   "correct": 20,
+   "wilson95": [
+    0.5556,
+    0.3958,
+    0.7046
+   ]
+  }
+ },
+ "by_cell": {
+  "2AFC-place|gaa1": {
+   "n": 6,
+   "correct": 0
+  },
+  "2AFC-place|taa1": {
+   "n": 6,
+   "correct": 6
+  },
+  "2AFC-place|baa1": {
+   "n": 6,
+   "correct": 3
+  },
+  "2AFC-place|daa1": {
+   "n": 6,
+   "correct": 3
+  },
+  "2AFC-place|paa1": {
+   "n": 6,
+   "correct": 6
+  },
+  "2AFC-place|kaa1": {
+   "n": 6,
+   "correct": 2
+  }
+ },
+ "option_position_counts": {
+  "1": 18,
+  "0": 18
+ },
+ "confusion": {
+  "gaa1": {
+   "baa1": 3,
+   "daa1": 3
+  },
+  "taa1": {
+   "taa1": 6
+  },
+  "baa1": {
+   "baa1": 3,
+   "daa1": 3
+  },
+  "daa1": {
+   "daa1": 3,
+   "gaa1": 2,
+   "baa1": 1
+  },
+  "paa1": {
+   "paa1": 6
+  },
+  "kaa1": {
+   "taa1": 2,
+   "kaa1": 2,
+   "paa1": 2
+  }
+ },
+ "floors": {
+  "accuracy": 0.7,
+  "ci_lower": 0.55
+ },
+ "verdict": "L3_FAIL",
+ "rows": [
+  {
+   "t": 1,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_0.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 2,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_0.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 3,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_1.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 4,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_0.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 5,
+   "truth": "baa1",
+   "options": [
+    "gaa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_0.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 6,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_0.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 7,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_0.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 8,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_2.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 9,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_2.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 10,
+   "truth": "gaa1",
+   "options": [
+    "daa1",
+    "gaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_1.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 11,
+   "truth": "baa1",
+   "options": [
+    "gaa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_1.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 12,
+   "truth": "daa1",
+   "options": [
+    "gaa1",
+    "daa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_0.wav",
+   "answer": "gaa1",
+   "naturalness": null
+  },
+  {
+   "t": 13,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_2.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 14,
+   "truth": "daa1",
+   "options": [
+    "gaa1",
+    "daa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_1.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 15,
+   "truth": "gaa1",
+   "options": [
+    "daa1",
+    "gaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_0.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 16,
+   "truth": "paa1",
+   "options": [
+    "taa1",
+    "paa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_1.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 17,
+   "truth": "taa1",
+   "options": [
+    "kaa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_2.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 18,
+   "truth": "gaa1",
+   "options": [
+    "baa1",
+    "gaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_1.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 19,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_2.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 20,
+   "truth": "baa1",
+   "options": [
+    "daa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_2.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 21,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_1.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 22,
+   "truth": "daa1",
+   "options": [
+    "baa1",
+    "daa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_2.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 23,
+   "truth": "gaa1",
+   "options": [
+    "daa1",
+    "gaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_gaa1_2.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 24,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_1.wav",
+   "answer": "kaa1",
+   "naturalness": null
+  },
+  {
+   "t": 25,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_1.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 26,
+   "truth": "paa1",
+   "options": [
+    "kaa1",
+    "paa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_0.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 27,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_1.wav",
+   "answer": "daa1",
+   "naturalness": null
+  },
+  {
+   "t": 28,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "gaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_daa1_2.wav",
+   "answer": "gaa1",
+   "naturalness": null
+  },
+  {
+   "t": 29,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_0.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 30,
+   "truth": "paa1",
+   "options": [
+    "taa1",
+    "paa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_paa1_2.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 31,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "paa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_2.wav",
+   "answer": "kaa1",
+   "naturalness": null
+  },
+  {
+   "t": 32,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "paa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_0.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 33,
+   "truth": "kaa1",
+   "options": [
+    "taa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_0.wav",
+   "answer": "taa1",
+   "naturalness": null
+  },
+  {
+   "t": 34,
+   "truth": "baa1",
+   "options": [
+    "gaa1",
+    "baa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_baa1_2.wav",
+   "answer": "baa1",
+   "naturalness": null
+  },
+  {
+   "t": 35,
+   "truth": "kaa1",
+   "options": [
+    "paa1",
+    "kaa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_kaa1_1.wav",
+   "answer": "paa1",
+   "naturalness": null
+  },
+  {
+   "t": 36,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1"
+   ],
+   "task": "2AFC-place",
+   "stim": "stim/B2b_taa1_1.wav",
+   "answer": "taa1",
+   "naturalness": null
+  }
+ ]
+}

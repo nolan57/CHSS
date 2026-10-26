@@ -1,0 +1,128 @@
+{
+ "stage": "place locus window (protocol §5 missing-cue diagnostic)",
+ "date": "2026-10-26",
+ "method": "LPC16, 20 ms Hamming windows, F1 [250,900] F2 [1000,2400] Hz, F0 385 Hz, unaspirated trio",
+ "per_stop": {
+  "p": {
+   "place": "labial",
+   "windows": {
+    "55-75ms": {
+     "F1": 802.0,
+     "F2": 1001.0
+    },
+    "75-95ms": {
+     "F1": 420.0,
+     "F2": 1001.0
+    },
+    "95-115ms": {
+     "F1": 404.0,
+     "F2": 1001.0
+    },
+    "115-135ms": {
+     "F1": 425.0,
+     "F2": 1001.0
+    },
+    "135-155ms": {
+     "F1": 431.0,
+     "F2": 1001.0
+    }
+   }
+  },
+  "t": {
+   "place": "alveolar",
+   "windows": {
+    "55-75ms": {
+     "F1": 899.0,
+     "F2": 2396.0
+    },
+    "75-95ms": {
+     "F1": 415.0,
+     "F2": 1001.0
+    },
+    "95-115ms": {
+     "F1": 404.0,
+     "F2": 1001.0
+    },
+    "115-135ms": {
+     "F1": 425.0,
+     "F2": 1001.0
+    },
+    "135-155ms": {
+     "F1": 431.0,
+     "F2": 1001.0
+    }
+   }
+  },
+  "k": {
+   "place": "velar",
+   "windows": {
+    "55-75ms": {
+     "F1": 899.0,
+     "F2": 1744.0
+    },
+    "75-95ms": {
+     "F1": 420.0,
+     "F2": 1001.0
+    },
+    "95-115ms": {
+     "F1": 404.0,
+     "F2": 1001.0
+    },
+    "115-135ms": {
+     "F1": 425.0,
+     "F2": 1001.0
+    },
+    "135-155ms": {
+     "F1": 431.0,
+     "F2": 1001.0
+    }
+   }
+  }
+ },
+ "f2_spread_by_window": {
+  "55-75ms": {
+   "F2_by_place": {
+    "p": 1001.0,
+    "t": 2396.0,
+    "k": 1744.0
+   },
+   "spread_hz": 1395.0
+  },
+  "75-95ms": {
+   "F2_by_place": {
+    "p": 1001.0,
+    "t": 1001.0,
+    "k": 1001.0
+   },
+   "spread_hz": 0.0
+  },
+  "95-115ms": {
+   "F2_by_place": {
+    "p": 1001.0,
+    "t": 1001.0,
+    "k": 1001.0
+   },
+   "spread_hz": 0.0
+  },
+  "115-135ms": {
+   "F2_by_place": {
+    "p": 1001.0,
+    "t": 1001.0,
+    "k": 1001.0
+   },
+   "spread_hz": 0.0
+  },
+  "135-155ms": {
+   "F2_by_place": {
+    "p": 1001.0,
+    "t": 1001.0,
+    "k": 1001.0
+   },
+   "spread_hz": 0.0
+  }
+ },
+ "windows_with_place_cue": [
+  "55-75ms"
+ ],
+ "verdict": "PLACE_CUE_CONFINED — the place cue is measurable only in the window(s) ['55-75ms'] and has converged elsewhere; there is no sustained place cue after the release"
+}
