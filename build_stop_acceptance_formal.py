@@ -239,16 +239,30 @@ def main() -> int:
         "<span class='hint' id='pa" + str(i) + "'></span></div>"
         for i, p in enumerate(practice))
     if kind == "B3":
+        # B3 rows via the DOM API: the previous innerHTML version nested single
+        # quotes inside a single-quoted JS literal (oninput="...('nv'+t.t+')..."),
+        # which is a SYNTAX ERROR -- the whole script died and the sheet showed
+        # only the static practice block (reported 2026-10-26).
         rows_js = (
-            "T.forEach(t=>{const d=document.createElement('div');"
-            "d.className='t';"
-            "d.innerHTML='<b>#'+t.t+'</b><br><audio controls preload=\"none\" "
-            "src=\"'+t.s+'\"></audio>"
-            "<div>填空：我听到 <input id=f'+t.t+' size=6 "
-            "placeholder=\"听到的音节\"></div>"
-            "<div class=nat>自然度 1–7：<input type=range min=1 max=7 "
-            "id=n'+t.t+' value=4 oninput=\"document.getElementById('nv'+t.t+')"
-            ".textContent=this.value\"><span id=nv'+t.t+'>4</span></div>';"
+            "T.forEach(t=>{"
+            "const d=document.createElement('div');d.className='t';"
+            "const lb=document.createElement('b');lb.textContent='#'+t.t;"
+            "d.appendChild(lb);"
+            "const au=document.createElement('audio');au.controls=true;"
+            "au.preload='none';au.src=t.s;d.appendChild(au);"
+            "const fl=document.createElement('div');"
+            "fl.appendChild(document.createTextNode('填空：我听到 '));"
+            "const inp=document.createElement('input');inp.id='f'+t.t;"
+            "inp.size=6;inp.placeholder='听到的音节';fl.appendChild(inp);"
+            "d.appendChild(fl);"
+            "const na=document.createElement('div');na.className='nat';"
+            "na.appendChild(document.createTextNode('自然度 1-7：'));"
+            "const rg=document.createElement('input');rg.type='range';"
+            "rg.min=1;rg.max=7;rg.value=4;rg.id='n'+t.t;"
+            "const sp=document.createElement('span');sp.id='nv'+t.t;"
+            "sp.textContent='4';"
+            "rg.oninput=function(){sp.textContent=rg.value;};"
+            "na.appendChild(rg);na.appendChild(sp);d.appendChild(na);"
             "q.appendChild(d);});")
         collect = ("o[t.t]={answer:(document.getElementById('f'+t.t).value||null),"
                    "naturalness:Number(document.getElementById('n'+t.t).value)};")
@@ -287,6 +301,51 @@ def main() -> int:
             + "<h2>正式（" + str(len(seq)) + " 题）</h2><div id='q'></div>"
             "<p><button onclick='ex()'>导出答案 JSON</button></p>"
             "<pre id='o'></pre><script>" + js + "</script>")
+    # ---- emitted-JS syntax guard (a broken script silently empties the block,
+    # which is exactly how the B3 bug shipped: practice rendered, tests did not)
+    import subprocess
+    import tempfile
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                         encoding="utf-8") as tf:
+            tf.write(script)
+            tf_path = tf.name
+        r = subprocess.run(["node", "--check", tf_path],
+                           capture_output=True, text=True, timeout=30)
+        # NB: do NOT unlink here -- the render check below re-reads this file
+        if r.returncode != 0:
+            raise SystemExit("EMITTED JS SYNTAX ERROR in " + args.set + ": " + (r.stderr or "")[:800])
+        print("JS syntax check: OK")
+        # render check: execute the emitted script against a minimal DOM and
+        # confirm it creates one row per trial (a silent JS failure once showed
+        # only the practice block -- 2026-10-26). The expected count is passed
+        # in, so no regex escaping is needed in the node one-liner.
+        node_src = (
+            "const fs=require('fs');"
+            "const js=fs.readFileSync(process.argv[1],'utf8');"
+            "const want=Number(process.argv[2]);"
+            "let n=0;"
+            "const el=()=>({appendChild(){},style:{},className:'',"
+            "textContent:'',innerHTML:''});"
+            "const q={appendChild(){n++;}};"
+            "const document={createElement:el,createTextNode:()=>({}),"
+            "getElementById:(i)=>(i==='q'?q:null)};"
+            "eval(js);"
+            "if(n!==want){console.error('rows '+n+' != trials '+want);"
+            "process.exit(1);}"
+        )
+        rc = subprocess.run(["node", "-e", node_src, tf_path, str(len(seq))],
+                            capture_output=True, text=True, timeout=30)
+        if os.path.exists(tf_path):
+            os.unlink(tf_path)
+        if rc.returncode != 0:
+            raise SystemExit("EMITTED JS RENDER FAILURE in " + args.set + ": "
+                             + (rc.stderr or "")[:600])
+        print("JS render check: OK")
+    except FileNotFoundError:
+        print("JS syntax check: SKIPPED (node not found)")
+
     open(os.path.join(out, "sheet.html"), "w", encoding="utf-8").write(html)
     print(f"{args.set}: kind={kind} trials={len(seq)} reps={args.reps} "
           f"practice={len(practice)} mode={args.mode}")
