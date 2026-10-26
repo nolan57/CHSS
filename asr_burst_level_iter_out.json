@@ -1,0 +1,99 @@
+{
+ "stage": "ASR-judged burst level x closure-gap iteration",
+ "date": "2026-10-27 (ASR-agent mandate until 09:00)",
+ "conditions": {
+  "+0dB/30ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "啊！",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "啊！",
+    "啊！"
+   ]
+  },
+  "+0dB/60ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "啊！",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "啊！",
+    "啊！"
+   ]
+  },
+  "+6dB/30ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "啊！",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "啊！",
+    "啊！"
+   ]
+  },
+  "+6dB/60ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "啊！",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "啊！",
+    "啊！"
+   ]
+  },
+  "+12dB/30ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "啊！",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "嗯。",
+    "啊！"
+   ]
+  },
+  "+12dB/60ms": {
+   "n": 6,
+   "pass": 0,
+   "recognized": [],
+   "transcriptions": [
+    "嗯。",
+    "啊！",
+    "嗯。",
+    "嗯。",
+    "嗯。",
+    "啊！"
+   ]
+  }
+ },
+ "best_condition": {
+  "condition": "+0dB/30ms",
+  "n": 6,
+  "pass": 0,
+  "recognized": [],
+  "transcriptions": [
+   "啊！",
+   "啊！",
+   "嗯。",
+   "嗯。",
+   "啊！",
+   "啊！"
+  ]
+ },
+ "verdict": "NO CONDITION RECOGNIZED — the deficit is not level: next hypothesis = the burst's spectral mapping into the vowel (protocol §5)"
+}

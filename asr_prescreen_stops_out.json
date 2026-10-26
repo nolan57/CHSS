@@ -1,0 +1,51 @@
+{
+ "stage": "ASR pre-screen for stop acceptance (ruling 2026-10-26: ASR first, homophone-accepting)",
+ "instrument": "Qwen3-ASR-1.7B language=Cantonese",
+ "homophone_rule": "pass = ASR text contains ANY character whose Cantonese reading matches the target syllable",
+ "rows": [
+  {
+   "jyutping": "baa1",
+   "place": "labial",
+   "asr": "嗯。",
+   "accepted_homophones": [],
+   "pass": false
+  },
+  {
+   "jyutping": "paa1",
+   "place": "labial",
+   "asr": "哦。",
+   "accepted_homophones": [],
+   "pass": false
+  },
+  {
+   "jyutping": "daa1",
+   "place": "alveolar",
+   "asr": "嗯。",
+   "accepted_homophones": [],
+   "pass": false
+  },
+  {
+   "jyutping": "taa1",
+   "place": "alveolar",
+   "asr": "嗯。",
+   "accepted_homophones": [],
+   "pass": false
+  },
+  {
+   "jyutping": "gaa1",
+   "place": "velar",
+   "asr": "嗯。",
+   "accepted_homophones": [],
+   "pass": false
+  },
+  {
+   "jyutping": "kaa1",
+   "place": "velar",
+   "asr": "哦。",
+   "accepted_homophones": [],
+   "pass": false
+  }
+ ],
+ "n_pass": 0,
+ "verdict": "ASR_PRESCREEN_WEAK (0/6) — cues present but partial; listening still required to judge"
+}

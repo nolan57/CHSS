@@ -125,7 +125,7 @@ def render_traj(traj, f0_regime="120"):
 
 def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
                         clo_ms=55.0, rel_ms=40.0, vot_ms=20.0, vow_ms=260.0,
-                        a44_vowel_end=None):
+                        a44_vowel_end=None, place_posture=None):
     """PhonemeTrajectory for C+V (closure → release → vowel).
 
     AreaFunction frames: constriction at place_band, then vowel a44.
@@ -146,6 +146,24 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
         "labial": [39, 43], "alveolar": [31, 36], "velar": [16, 22],
     }.get(place, [33, 38])
     lo, hi = int(band[0]), int(band[1])
+    PLACE_POSTURE = {
+        "labial":   {"bands": [(36, 44)], "mult": 0.55},
+        "alveolar": {"bands": [(24, 36)], "mult": 0.55},
+        "velar":    {"bands": [(10, 24)], "mult": 0.55},
+    }
+    posture = PLACE_POSTURE.get(place) if (
+        place_posture and ini_spec.get("class") in ("stop", "fricative",
+                                                   "affricate", "nasal")) else None
+
+    def with_posture(geom: np.ndarray) -> np.ndarray:
+        if posture is None:
+            return geom
+        g = geom.copy()
+        for (b0, b1), m_ in ((b, posture["mult"]) for b in posture["bands"]):
+            g[b0:b1] = g[b0:b1] * m_
+        return g
+
+
     a_v = np.clip(np.asarray(a44_vowel, dtype=np.float64), 0.3e-4, None)
     a_end = (None if a44_vowel_end is None else
              np.clip(np.asarray(a44_vowel_end, dtype=np.float64),
@@ -154,6 +172,10 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
         raise ValueError("a44_vowel_end shape mismatch")
     a_c = a_v.copy()
     a_c[lo:hi + 1] = 0.3e-4 if cls == "stop" else 0.5e-4
+    a_v = with_posture(a_v)
+    a_c = with_posture(a_c)
+    if a_end is not None:
+        a_end = with_posture(a_end)
 
     frame_ms = 5.0
     def nfr(ms):
@@ -161,6 +183,19 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
 
     n_post = nfr(rel_ms) + nfr(vot_ms + vow_ms)   # post-closure frame count
 
+    # PLACE POSTURE (ruling CR/DR-2-REVIEW-003+; minimal M4 subset): a fixed
+    # tongue-body/lip geometry per place, applied to EVERY frame of the
+    # trajectory (closure and vowel alike), so the place-dependent vocal-tract
+    # shape persists after the release instead of collapsing within one frame.
+    # Registered values (cm^2 targets per zone, applied as area multipliers on
+    # the base profile; identity fields are NOT touched — this is a rendering-
+    # path posture, switchable, default off):
+    #   labial   -> lip/prolabial zone narrowed + slight rounding of [36,39)
+    #   alveolar -> front-palatal/alveolar zone [24,36) narrowed (tongue front)
+    #   velar    -> velar zone [10,24) narrowed (tongue dorsum)
+    # No floor is applied to the posture itself (the closure floor governs the
+    # band separately); the posture is a MULTIPLICATIVE shaping of the rest of
+    # the tract, which is what creates a sustained F2 locus.
     def vowel_geom(i):
         # i in [0, n_post): smoothstep blend a_v -> a_end (FE-W1R-01)
         if a_end is None:

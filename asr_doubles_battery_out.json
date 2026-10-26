@@ -1,0 +1,226 @@
+{
+ "stage": "ASR-agent listening battery — doubled syllables",
+ "date": "2026-10-26/27 (mandate until 09:00)",
+ "stimuli": "6 stops x 4 independent doubled renders (place_posture=ON, impulse burst, registered EVENT_GAIN)",
+ "judge": "Qwen3-ASR Cantonese; homophone-accepting per the principal",
+ "rows": [
+  {
+   "truth": "baa1",
+   "rep": 0,
+   "stim": "dbl_baa1_0.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "baa1",
+   "rep": 1,
+   "stim": "dbl_baa1_1.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "baa1",
+   "rep": 2,
+   "stim": "dbl_baa1_2.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "baa1",
+   "rep": 3,
+   "stim": "dbl_baa1_3.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "paa1",
+   "rep": 0,
+   "stim": "dbl_paa1_0.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "paa1",
+   "rep": 1,
+   "stim": "dbl_paa1_1.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "paa1",
+   "rep": 2,
+   "stim": "dbl_paa1_2.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "paa1",
+   "rep": 3,
+   "stim": "dbl_paa1_3.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "daa1",
+   "rep": 0,
+   "stim": "dbl_daa1_0.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "daa1",
+   "rep": 1,
+   "stim": "dbl_daa1_1.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "daa1",
+   "rep": 2,
+   "stim": "dbl_daa1_2.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "daa1",
+   "rep": 3,
+   "stim": "dbl_daa1_3.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "taa1",
+   "rep": 0,
+   "stim": "dbl_taa1_0.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "taa1",
+   "rep": 1,
+   "stim": "dbl_taa1_1.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "taa1",
+   "rep": 2,
+   "stim": "dbl_taa1_2.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "taa1",
+   "rep": 3,
+   "stim": "dbl_taa1_3.wav",
+   "asr": "嗯。",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "gaa1",
+   "rep": 0,
+   "stim": "dbl_gaa1_0.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "gaa1",
+   "rep": 1,
+   "stim": "dbl_gaa1_1.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "gaa1",
+   "rep": 2,
+   "stim": "dbl_gaa1_2.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "gaa1",
+   "rep": 3,
+   "stim": "dbl_gaa1_3.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "kaa1",
+   "rep": 0,
+   "stim": "dbl_kaa1_0.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "kaa1",
+   "rep": 1,
+   "stim": "dbl_kaa1_1.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "kaa1",
+   "rep": 2,
+   "stim": "dbl_kaa1_2.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  },
+  {
+   "truth": "kaa1",
+   "rep": 3,
+   "stim": "dbl_kaa1_3.wav",
+   "asr": "啊！",
+   "matched": [],
+   "pass": false
+  }
+ ],
+ "n_pass": 0,
+ "n_total": 24,
+ "aspiration_pair_gate": {
+  "baa1/paa1": {
+   "n": 8,
+   "pass": 0
+  },
+  "daa1/taa1": {
+   "n": 8,
+   "pass": 0
+  },
+  "gaa1/kaa1": {
+   "n": 8,
+   "pass": 0
+  }
+ },
+ "place_trio_gate": {
+  "baa1/daa1/gaa1": {
+   "n": 12,
+   "pass": 0
+  },
+  "paa1/taa1/kaa1": {
+   "n": 12,
+   "pass": 0
+  }
+ }
+}
