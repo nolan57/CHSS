@@ -1,9 +1,13 @@
 Cantonese stop acceptance v0.2 — stimulus package
-A/D  diagnostic (2AFC aspiration, 3AFC place)
-B1   main acceptance: aspiration minimal pairs (4 reps each)
-B2   main acceptance: place contrasts (3 reps each)
-B3   DEFERRED (carrier sentence needs sentence-level sequencing)
-C    attention checks (pure tones, independent of TTS)
 
-BLOCKING GATE: native_verify.html must be completed by >= 1 Cantonese
-native speaker before any formal test (protocol v0.2 §1).
+native_verify.html  BLOCKING gate: a Cantonese native speaker must
+                    verify the 6 labels before any formal test.
+A/sheet.html        diagnostic (2AFC aspiration / 3AFC place)
+B1/sheet.html       main acceptance: aspiration minimal pairs
+B2/sheet.html       main acceptance: place contrasts
+C/sheet.html        attention checks (pure tones)
+B3                  DEFERRED (needs sentence-level sequencing)
+
+If the browser blocks local file audio, serve over HTTP:
+  cd stop_acc_v02 && python -m http.server 8000
+  open http://127.0.0.1:8000/native_verify.html

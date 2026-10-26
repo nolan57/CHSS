@@ -1,0 +1,23 @@
+<!doctype html><meta charset='utf-8'>
+<title>C 集 — 注意力检查（纯音）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}audio{width:100%;margin:4px 0}label{display:inline-block;margin:4px 12px 4px 0}.t{border-top:1px solid #ddd;padding:14px 0}button{padding:8px 18px;font-size:15px}.hint{color:#666;font-size:13px}</style>
+<h1>C 集 — 注意力检查（纯音）</h1>
+<p>这些不是语音，用于检查注意力与耳机。选你听到的音高。</p>
+<p class='hint'>共 8 题。每题听完后再选；如觉得发音突兀请勾选。</p>
+<div id='q'></div>
+<p><button onclick='ex()'>导出答案 JSON</button></p>
+<pre id='o'></pre>
+<script>
+const T = [{"t": 1, "s": "stim/C_tone_2k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 2, "s": "stim/C_tone_1k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 3, "s": "stim/C_tone_1k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 4, "s": "stim/C_tone_1k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 5, "s": "stim/C_tone_2k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 6, "s": "stim/C_tone_2k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 7, "s": "stim/C_tone_1k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}, {"t": 8, "s": "stim/C_tone_2k.wav", "options": ["1kHz", "2kHz"], "task": "2AFC-attention"}];
+const q = document.getElementById('q');
+T.forEach(t => {
+  const d = document.createElement('div'); d.className='t';
+  d.innerHTML = '<b>#' + t.t + '</b> <span class="hint">[' + t.task + ']</span><br><audio controls preload="none" src="' + t.s + '"></audio><div>' +
+    t.options.map(o => '<label><input type=radio name=n' + t.t + ' value="' + o + '">' + o + '</label>').join('') +
+    '<label style="color:#b00"><input type=checkbox id=ab' + t.t + '>突兀</label>';
+  q.appendChild(d);
+});
+function ex(){const o={};T.forEach(t=>{const r=document.querySelector('input[name=n'+t.t+']:checked');o[t.t]={answer:r?r.value:null,abrupt:document.getElementById('ab'+t.t).checked};});
+const b=new Blob([JSON.stringify({trials:o},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='C_answers.json';a.click();document.getElementById('o').textContent='exported';}
+
+</script>

@@ -1,0 +1,23 @@
+<!doctype html><meta charset='utf-8'>
+<title>B2 集 — 部位对照（主验收）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}audio{width:100%;margin:4px 0}label{display:inline-block;margin:4px 12px 4px 0}.t{border-top:1px solid #ddd;padding:14px 0}button{padding:8px 18px;font-size:15px}.hint{color:#666;font-size:13px}</style>
+<h1>B2 集 — 部位对照（主验收）</h1>
+<p>同一送气条件、同一元音 aa、第 1 调；只有部位不同。</p>
+<p class='hint'>共 36 题。每题听完后再选；如觉得发音突兀请勾选。</p>
+<div id='q'></div>
+<p><button onclick='ex()'>导出答案 JSON</button></p>
+<pre id='o'></pre>
+<script>
+const T = [{"t": 1, "s": "stim/B2_kaa1_2.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 2, "s": "stim/B2_paa1_0.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 3, "s": "stim/B2_baa1_1.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}, {"t": 4, "s": "stim/B2_kaa1_0.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 5, "s": "stim/B2_taa1_2.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 6, "s": "stim/B2_taa1_0.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 7, "s": "stim/B2_gaa1_1.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}, {"t": 8, "s": "stim/B2_daa1_1.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 9, "s": "stim/B2_kaa1_0.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 10, "s": "stim/B2_paa1_1.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 11, "s": "stim/B2_daa1_0.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 12, "s": "stim/B2_gaa1_0.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 13, "s": "stim/B2_baa1_2.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 14, "s": "stim/B2_baa1_0.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 15, "s": "stim/B2_taa1_1.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 16, "s": "stim/B2_paa1_2.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 17, "s": "stim/B2_baa1_0.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}, {"t": 18, "s": "stim/B2_taa1_1.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 19, "s": "stim/B2_daa1_2.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 20, "s": "stim/B2_gaa1_1.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 21, "s": "stim/B2_baa1_1.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 22, "s": "stim/B2_paa1_0.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 23, "s": "stim/B2_daa1_1.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 24, "s": "stim/B2_taa1_2.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 25, "s": "stim/B2_kaa1_2.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 26, "s": "stim/B2_kaa1_1.wav", "options": ["taa1", "kaa1"], "task": "2AFC-place"}, {"t": 27, "s": "stim/B2_baa1_2.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}, {"t": 28, "s": "stim/B2_taa1_0.wav", "options": ["paa1", "taa1"], "task": "2AFC-place"}, {"t": 29, "s": "stim/B2_paa1_1.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 30, "s": "stim/B2_paa1_2.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 31, "s": "stim/B2_daa1_2.wav", "options": ["baa1", "daa1"], "task": "2AFC-place"}, {"t": 32, "s": "stim/B2_gaa1_0.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}, {"t": 33, "s": "stim/B2_daa1_0.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 34, "s": "stim/B2_gaa1_2.wav", "options": ["daa1", "gaa1"], "task": "2AFC-place"}, {"t": 35, "s": "stim/B2_kaa1_1.wav", "options": ["paa1", "kaa1"], "task": "2AFC-place"}, {"t": 36, "s": "stim/B2_gaa1_2.wav", "options": ["baa1", "gaa1"], "task": "2AFC-place"}];
+const q = document.getElementById('q');
+T.forEach(t => {
+  const d = document.createElement('div'); d.className='t';
+  d.innerHTML = '<b>#' + t.t + '</b> <span class="hint">[' + t.task + ']</span><br><audio controls preload="none" src="' + t.s + '"></audio><div>' +
+    t.options.map(o => '<label><input type=radio name=n' + t.t + ' value="' + o + '">' + o + '</label>').join('') +
+    '<label style="color:#b00"><input type=checkbox id=ab' + t.t + '>突兀</label>';
+  q.appendChild(d);
+});
+function ex(){const o={};T.forEach(t=>{const r=document.querySelector('input[name=n'+t.t+']:checked');o[t.t]={answer:r?r.value:null,abrupt:document.getElementById('ab'+t.t).checked};});
+const b=new Blob([JSON.stringify({trials:o},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='B2_answers.json';a.click();document.getElementById('o').textContent='exported';}
+
+</script>
