@@ -1,0 +1,303 @@
+{
+ "stage": "L1 acoustic measurements — Cantonese stop acceptance v0.2 §4",
+ "date": "2026-10-26",
+ "definitions": {
+  "burst_energy": "+-10 ms around release, rel. vowel steady RMS (dB)",
+  "burst_centroid": "amplitude-weighted, 200-5000 Hz, event window",
+  "VOT": "release onset vs voicing onset (+150-500 Hz reaches vowel -20 dB), separate",
+  "transition": "LPC16 Hamming 40 ms, 20-60 ms after vowel onset",
+  "reference": "REFERENCE_DEFERRED (registry bands used)"
+ },
+ "per_syllable": {
+  "baa1": {
+   "registry_token": "p",
+   "place": "labial",
+   "aspirated": false,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -11.32,
+   "burst_centroid_hz": 1413.0,
+   "registered_band_hz": [
+    400,
+    1500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.0789,
+   "VOT_ms": 23.9,
+   "F2_F3_transition_hz": [
+    425.3,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     425.3,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  },
+  "paa1": {
+   "registry_token": "pʰ",
+   "place": "labial",
+   "aspirated": true,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -11.33,
+   "burst_centroid_hz": 1418.3,
+   "registered_band_hz": [
+    400,
+    1500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.1188,
+   "VOT_ms": 63.8,
+   "F2_F3_transition_hz": [
+    403.7,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     253.0,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  },
+  "daa1": {
+   "registry_token": "t",
+   "place": "alveolar",
+   "aspirated": false,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -10.29,
+   "burst_centroid_hz": 3262.2,
+   "registered_band_hz": [
+    2500,
+    4500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.0789,
+   "VOT_ms": 23.9,
+   "F2_F3_transition_hz": [
+    425.3,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     425.3,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  },
+  "taa1": {
+   "registry_token": "tʰ",
+   "place": "alveolar",
+   "aspirated": true,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -10.3,
+   "burst_centroid_hz": 2771.7,
+   "registered_band_hz": [
+    2500,
+    4500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.1188,
+   "VOT_ms": 63.8,
+   "F2_F3_transition_hz": [
+    403.7,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     253.0,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  },
+  "gaa1": {
+   "registry_token": "k",
+   "place": "velar",
+   "aspirated": false,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -12.04,
+   "burst_centroid_hz": 2309.8,
+   "registered_band_hz": [
+    1500,
+    2500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.0789,
+   "VOT_ms": 23.9,
+   "F2_F3_transition_hz": [
+    425.3,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     425.3,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  },
+  "kaa1": {
+   "registry_token": "kʰ",
+   "place": "velar",
+   "aspirated": true,
+   "release_s": 0.055,
+   "burst_window_ms": [
+    45.0,
+    65.0
+   ],
+   "burst_rms_rel_vowel_db": -12.05,
+   "burst_centroid_hz": 2215.1,
+   "registered_band_hz": [
+    1500,
+    2500
+   ],
+   "centroid_in_registered_band": true,
+   "voicing_onset_s": 0.1188,
+   "VOT_ms": 63.8,
+   "F2_F3_transition_hz": [
+    403.7,
+    1001.3,
+    2304.1
+   ],
+   "F2_F3_trajectory": {
+    "0_20ms": [
+     253.0,
+     1001.3,
+     2304.1
+    ],
+    "20_40ms": [
+     403.7,
+     1001.3,
+     2304.1
+    ],
+    "F2_slope_hz_per_ms": 0.0
+   },
+   "transition_window_ms": [
+    95.0,
+    135.0
+   ],
+   "transition_method": "LPC order 16, Hamming 40 ms, 20-60 ms after vowel onset; F1/F2/F3 by BAND-ARGMX (250-900 / 1000-2200 / 2300-3200 Hz)",
+   "voicing_onset_method": "autocorrelation periodicity at the F0 lag >= 0.6 (band-energy detector invalidated 2026-10-26)",
+   "reference": "REFERENCE_DEFERRED — no clean isolated natural reference for these syllables; registered band used"
+  }
+ },
+ "paired_checks": {
+  "vot": {
+   "baa1/paa1": {
+    "unasp": 23.9,
+    "asp": 63.8,
+    "delta_ms": 39.9,
+    "delta_ge_10ms": true
+   },
+   "daa1/taa1": {
+    "unasp": 23.9,
+    "asp": 63.8,
+    "delta_ms": 39.9,
+    "delta_ge_10ms": true
+   },
+   "gaa1/kaa1": {
+    "unasp": 23.9,
+    "asp": 63.8,
+    "delta_ms": 39.9,
+    "delta_ge_10ms": true
+   }
+  },
+  "centroid_all_in_band": true,
+  "vot_all_delta_ge_10ms": true
+ },
+ "interpretation_rule": "centroid and VOT may NOT decide place or aspiration class alone (protocol §4) — read together with the listening results",
+ "verdict": "L1_PASS — all burst centroids in their registered bands and every aspiration pair shows VOT delta >= 10 ms"
+}

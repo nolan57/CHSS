@@ -268,11 +268,19 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         # (measured: 36 dB frame step, and EVENT_GAIN-dependent envelope).
         # EVENT_GAIN itself is unchanged; it is shaped, not re-leveled.
         ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * lat_rate)))
-        r1 = min(sg.size, b0 + ramp_lat)
+        # ASPIRATION TIMING (L1 finding 2026-10-26): with the ramp starting at
+        # the release, every stop measured VOT ~= 16 ms -- the aspiration
+        # contrast did not exist in the time domain at all. For aspirated stops
+        # the voiced source stays at the closure floor through the aspiration
+        # window, then ramps: VOT_asp - VOT_unasp ~= the aspiration duration.
+        # (Event layer owns timing -- M4 invariant 1.)
+        ramp_start = b2 if (cls == "stop" and aspirated) else b0
+        r1 = min(sg.size, ramp_start + ramp_lat)
         n_ramp = max(1, r1 - b0)
         floor = max(ONSET_SOURCE_GAIN, 1e-6)
-        sg[:b0] = floor
-        sg[b0:r1] = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
+        sg[:ramp_start] = floor
+        n_ramp = max(1, r1 - ramp_start)
+        sg[ramp_start:r1] = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
         # CR-2026-10-26-003 §1: the burst is NOT multiplied by the closure
         # envelope anymore -- it carries its own attack envelope (above) whose
         # peak IS the registered EVENT_GAIN. sg stays the VOICED-source
