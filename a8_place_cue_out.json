@@ -19,19 +19,19 @@
  "per_place": {
   "p": {
    "place": "labial",
-   "burst_centroid_hz": 1412.7,
+   "burst_centroid_hz": 818.3,
    "registered_band_hz": [
     400,
     1500
    ],
    "centroid_in_band": true,
    "third_octave_db": [
-    22.78,
-    30.21,
-    38.83,
-    36.44,
-    0.34,
-    4.59
+    31.32,
+    32.83,
+    34.95,
+    -10.03,
+    -5.3,
+    -10.47
    ],
    "event_window_ms": [
     55.0,
@@ -40,19 +40,19 @@
   },
   "t": {
    "place": "alveolar",
-   "burst_centroid_hz": 3262.5,
+   "burst_centroid_hz": 588.0,
    "registered_band_hz": [
     2500,
     4500
    ],
-   "centroid_in_band": true,
+   "centroid_in_band": false,
    "third_octave_db": [
-    4.19,
-    10.89,
-    12.53,
-    39.11,
-    42.35,
-    30.97
+    41.44,
+    41.76,
+    34.45,
+    -5.74,
+    -0.7,
+    -3.62
    ],
    "event_window_ms": [
     55.0,
@@ -61,19 +61,19 @@
   },
   "k": {
    "place": "velar",
-   "burst_centroid_hz": 2309.8,
+   "burst_centroid_hz": 1610.0,
    "registered_band_hz": [
     1500,
     2500
    ],
    "centroid_in_band": true,
    "third_octave_db": [
-    3.92,
-    4.48,
-    37.18,
-    41.59,
-    27.18,
-    -2.97
+    6.39,
+    32.15,
+    37.35,
+    36.06,
+    0.7,
+    -11.25
    ],
    "event_window_ms": [
     55.0,
@@ -97,12 +97,12 @@
  },
  "a8_3_note": "re-registered: confinement to the event window is correct for an impulse-length burst",
  "third_octave_spread_db_by_band": {
-  "200-400": 18.86,
-  "400-800": 25.73,
-  "800-1600": 26.3,
-  "1600-3200": 5.15,
-  "3200-6400": 42.01,
-  "6400-12000": 33.94
+  "200-400": 35.05,
+  "400-800": 9.61,
+  "800-1600": 2.9,
+  "1600-3200": 46.09,
+  "3200-6400": 6.0,
+  "6400-12000": 7.63
  },
  "time_localized_diff": {
   "0-25ms": {
@@ -114,15 +114,15 @@
    "p_vs_k": 0.0724
   },
   "50-75ms": {
-   "p_vs_t": 0.5261,
-   "p_vs_k": 0.5096
+   "p_vs_t": 0.5062,
+   "p_vs_k": 0.4812
   },
   "75-100ms": {
-   "p_vs_t": 0.0097,
-   "p_vs_k": 0.0075
+   "p_vs_t": 0.0038,
+   "p_vs_k": 0.0053
   },
   "100-125ms": {
-   "p_vs_t": 0.0001,
+   "p_vs_t": 0.0,
    "p_vs_k": 0.0
   },
   "125-150ms": {
@@ -166,12 +166,12 @@
    "p_vs_k": 0.0
   }
  },
- "burst_window_max_diff": 0.5261,
+ "burst_window_max_diff": 0.5062,
  "later_window_max_diff": 0.0,
  "gates": {
-  "A8-1_centroid_in_registered_band": true,
+  "A8-1_centroid_in_registered_band": false,
   "A8-2_burst_band_spread_ge_3db": true,
   "A8-3_difference_not_confined": true
  },
- "verdict": "A8_PASS — the burst carries the registered place cue"
+ "verdict": "A8_FAIL_BLOCKING — the rendered burst carries NO measurable place cue: the phase-3 instrument is INVALID for a stop-identity verdict (§5.13) and G-CV1 would fail"
 }

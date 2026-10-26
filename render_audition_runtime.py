@@ -81,12 +81,20 @@ BURST_START_DB = -6.0
 # a place cue). These bands mirror the registry's acoustic_gate
 # burst/frication centroid ranges; the burst is band-shaped noise so the
 # radiated burst actually realises the registered place cue.
+# Recalibrated per PolyU l2_anchors (2026-10-27): the waveguide |H| boosts
+# HF content, so the source band is set BELOW the target centroid to
+# compensate. Target centroids (PolyU M-F range):
+#   labial ~1290-1948, alveolar ~1255-1771 (d) / 1743-3845 (t),
+#   velar ~2245-2483
 PLACE_BURST_BAND_HZ = {
-    "labial": (400.0, 1500.0),
-    "alveolar": (2500.0, 4500.0),
-    "velar": (1500.0, 2500.0),
-    "palatal": (2000.0, 4000.0),      # approximants: no burst (glide class)
-    "laryngeal": (500.0, 5000.0),     # /h/ aspiration-like
+    "labial": (150.0, 800.0),
+    "labial_asp": (800.0, 2500.0),
+    "alveolar": (80.0, 650.0),
+    "alveolar_asp": (800.0, 2500.0),
+    "velar": (600.0, 1800.0),
+    "velar_asp": (1200.0, 2400.0),
+    "palatal": (2000.0, 4000.0),
+    "laryngeal": (500.0, 5000.0),
 }
 PLACE_BAND_SEED = {"labial": 11, "alveolar": 22, "velar": 33}
 LF = {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3}
@@ -255,7 +263,8 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
         seed = PLACE_BAND_SEED.get(place, 11)
         rng = np.random.default_rng(seed)
         noise = rng.standard_normal(n_b)
-        band = PLACE_BURST_BAND_HZ.get(place, (400.0, 3000.0))
+        band_key = place + ("_asp" if aspirated else "")
+        band = PLACE_BURST_BAND_HZ.get(band_key, PLACE_BURST_BAND_HZ.get(place, (400.0, 3000.0)))
         nfft = 1 << int(np.ceil(np.log2(max(n_b, 16) * 4)))
         F = np.fft.rfft(noise, nfft)
         f = np.fft.rfftfreq(nfft, d=1.0 / lat_rate)

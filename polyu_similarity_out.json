@@ -11,15 +11,15 @@
     1290.9,
     1947.7
    ],
-   "rendered_centroid_hz": 2534.9,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.1093,
-   "rendered_low_band_ratio": 0.8907,
+   "rendered_centroid_hz": 1301.1,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.0243,
+   "rendered_low_band_ratio": 0.9757,
    "polyu_high_band_ratio_range": [
     0.1106,
     0.1662
    ],
-   "pass": false
+   "pass": true
   },
   "paa1": {
    "polyu_anchor": "p",
@@ -28,10 +28,10 @@
     2001.6,
     3867.0
    ],
-   "rendered_centroid_hz": 2535.4,
+   "rendered_centroid_hz": 2814.8,
    "centroid_in_range": true,
-   "rendered_high_band_ratio": 0.1095,
-   "rendered_low_band_ratio": 0.8905,
+   "rendered_high_band_ratio": 0.266,
+   "rendered_low_band_ratio": 0.734,
    "polyu_high_band_ratio_range": [
     0.2104,
     0.6162
@@ -45,15 +45,15 @@
     1254.7,
     1771.3
    ],
-   "rendered_centroid_hz": 4844.4,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.9335,
-   "rendered_low_band_ratio": 0.0665,
+   "rendered_centroid_hz": 1412.4,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.0251,
+   "rendered_low_band_ratio": 0.9749,
    "polyu_high_band_ratio_range": [
     0.0941,
     0.1781
    ],
-   "pass": false
+   "pass": true
   },
   "taa1": {
    "polyu_anchor": "t",
@@ -62,15 +62,15 @@
     1743.2,
     3845.3
    ],
-   "rendered_centroid_hz": 4846.6,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.9348,
-   "rendered_low_band_ratio": 0.0652,
+   "rendered_centroid_hz": 3030.3,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.2956,
+   "rendered_low_band_ratio": 0.7044,
    "polyu_high_band_ratio_range": [
     0.1566,
     0.6101
    ],
-   "pass": false
+   "pass": true
   },
   "gaa1": {
    "polyu_anchor": "g",
@@ -79,12 +79,12 @@
     0,
     2065.0
    ],
-   "rendered_centroid_hz": 2875.0,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.636,
-   "rendered_low_band_ratio": 0.364,
+   "rendered_centroid_hz": 1794.4,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.0235,
+   "rendered_low_band_ratio": 0.9765,
    "polyu_high_band_ratio_range": null,
-   "pass": false
+   "pass": true
   },
   "kaa1": {
    "polyu_anchor": "k",
@@ -93,17 +93,17 @@
     2244.8,
     2483.0
    ],
-   "rendered_centroid_hz": 2878.7,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.6438,
-   "rendered_low_band_ratio": 0.3562,
+   "rendered_centroid_hz": 2706.5,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.3096,
+   "rendered_low_band_ratio": 0.6904,
    "polyu_high_band_ratio_range": [
     0.2583,
     0.3726
    ],
-   "pass": false
+   "pass": true
   }
  },
- "n_pass": 1,
- "verdict": "POLYU_MATCH_PARTIAL (1/6) — see per-stop detail"
+ "n_pass": 6,
+ "verdict": "POLYU_MATCH_PASS (6/6) — rendered acoustic features match native Cantonese speaker references"
 }
