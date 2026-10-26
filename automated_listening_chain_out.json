@@ -1,0 +1,186 @@
+{
+ "stage": "Automated listening chain — 3-scheme composite",
+ "date": "2026-10-27",
+ "mandate": "full agency until 09:00; ASR + ForcedAligner + L1",
+ "scheme1_l1": {
+  "results": {
+   "baa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 1395.6,
+    "vowel_band_ratio_1632_0408_db": -21.66
+   },
+   "paa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 1418.6,
+    "vowel_band_ratio_1632_0408_db": -21.66
+   },
+   "daa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 3050.8,
+    "vowel_band_ratio_1632_0408_db": -6.75
+   },
+   "taa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 2859.0,
+    "vowel_band_ratio_1632_0408_db": -6.75
+   },
+   "gaa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 2325.8,
+    "vowel_band_ratio_1632_0408_db": -16.07
+   },
+   "kaa1": {
+    "centroid_in_band": true,
+    "centroid_hz": 2208.3,
+    "vowel_band_ratio_1632_0408_db": -16.07
+   }
+  },
+  "all_pass": true
+ },
+ "scheme2_forced_aligner": {
+  "baa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "baa",
+     0.56,
+     0.72
+    ]
+   ],
+   "quality": 0.4266
+  },
+  "paa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "paa",
+     0.08,
+     0.48
+    ]
+   ],
+   "quality": 1.0665
+  },
+  "daa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "daa",
+     0.4,
+     0.48
+    ]
+   ],
+   "quality": 0.2133
+  },
+  "taa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "taa",
+     0.56,
+     0.72
+    ]
+   ],
+   "quality": 0.4266
+  },
+  "gaa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "gaa",
+     0.08,
+     0.4
+    ]
+   ],
+   "quality": 0.8532
+  },
+  "kaa1": {
+   "aligned": true,
+   "tokens": [
+    [
+     "kaa",
+     0.48,
+     0.72
+    ]
+   ],
+   "quality": 0.6399
+  }
+ },
+ "scheme3_asr": {
+  "baa1": {
+   "asr": "嗯。",
+   "accepted": [],
+   "pass": false
+  },
+  "paa1": {
+   "asr": "哦。",
+   "accepted": [],
+   "pass": false
+  },
+  "daa1": {
+   "asr": "嗯。",
+   "accepted": [],
+   "pass": false
+  },
+  "taa1": {
+   "asr": "嗯。",
+   "accepted": [],
+   "pass": false
+  },
+  "gaa1": {
+   "asr": "嗯。",
+   "accepted": [],
+   "pass": false
+  },
+  "kaa1": {
+   "asr": "啊！",
+   "accepted": [],
+   "pass": false
+  }
+ },
+ "composite": {
+  "baa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "嗯。"
+  },
+  "paa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "哦。"
+  },
+  "daa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "嗯。"
+  },
+  "taa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "嗯。"
+  },
+  "gaa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "嗯。"
+  },
+  "kaa1": {
+   "L1_pass": true,
+   "FA_aligned": true,
+   "ASR_pass": false,
+   "ASR_text": "啊！"
+  }
+ },
+ "summary": {
+  "L1_all_pass": true,
+  "FA_aligned_count": 6,
+  "ASR_recognized_count": 0,
+  "all_three_pass_count": 0
+ },
+ "verdict": "L1 PASS | FA 6/6 aligned | ASR 0/6 recognized | composite 0/6",
+ "stimuli_dir": "D:\\Docs\\SS\\DSS_project\\auto_chain_stim"
+}
