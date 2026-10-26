@@ -677,7 +677,8 @@
    },
    "gestures": {
     "constriction": {
-     "slit_cm2": 0.5
+     "glottal": true,
+     "note": "laryngeal fricative: the constriction is the glottis itself; no tract place band"
     },
     "timing": {
      "min_dur": 0.01,
@@ -725,7 +726,7 @@
       39,
       43
      ],
-     "slit_cm2": 0.5
+     "floor_cm2": 0.3
     },
     "timing": {
      "min_dur": 0.01,
@@ -734,6 +735,10 @@
     "source_constraints": {
      "voicing": "on",
      "timing_source": "corpus-measured (n=2075, p10/median)"
+    },
+    "velum_port": {
+     "open": true,
+     "note": "nasal: oral closure at the band + open velum port; the port coupling is realized by the waveguide velum branch (M4), not by the static primitive"
     }
    },
    "events": [
@@ -763,7 +768,7 @@
       31,
       36
      ],
-     "slit_cm2": 0.5
+     "floor_cm2": 0.3
     },
     "timing": {
      "min_dur": 0.01,
@@ -772,6 +777,10 @@
     "source_constraints": {
      "voicing": "on",
      "timing_source": "corpus-measured (n=2567, p10/median)"
+    },
+    "velum_port": {
+     "open": true,
+     "note": "nasal: oral closure at the band + open velum port; the port coupling is realized by the waveguide velum branch (M4), not by the static primitive"
     }
    },
    "events": [
@@ -801,7 +810,7 @@
       16,
       22
      ],
-     "slit_cm2": 0.5
+     "floor_cm2": 0.3
     },
     "timing": {
      "min_dur": 0.0123,
@@ -810,6 +819,10 @@
     "source_constraints": {
      "voicing": "on",
      "timing_source": "corpus-measured (n=3194, p10/median)"
+    },
+    "velum_port": {
+     "open": true,
+     "note": "nasal: oral closure at the band + open velum port; the port coupling is realized by the waveguide velum branch (M4), not by the static primitive"
     }
    },
    "events": [

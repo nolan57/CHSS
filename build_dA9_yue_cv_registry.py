@@ -82,12 +82,14 @@ ONSETS = {
                 events=["aspiration"], centroid=[500, 5000],
                 friction_bounds="fricative"),
     # ---- nasals (corpus: m n ŋ) ----
+    # nasals carry an ORAL CLOSURE at the place band (dA9_primitives: class
+    # != fricative -> STOP_FLOOR) PLUS the velum port (M4 owns the coupling)
     "m":   dict(cls="nasal", place="labial", asp=False,
-                events=["nasal_onset"], centroid=None),
+                events=["nasal_onset"], centroid=None, velum=True),
     "n":   dict(cls="nasal", place="alveolar", asp=False,
-                events=["nasal_onset"], centroid=None),
+                events=["nasal_onset"], centroid=None, velum=True),
     "ŋ":   dict(cls="nasal", place="velar", asp=False,
-                events=["nasal_onset"], centroid=None),
+                events=["nasal_onset"], centroid=None, velum=True),
 }
 
 # approximants: NO constriction event (steady voiced transition — registered
@@ -127,8 +129,16 @@ def main() -> int:
     for tok, spec in ONSETS.items():
         place = spec["place"]
         band = PLACE_BAND[place]
-        constriction = {"floor_cm2": 0.3} if spec["cls"] in ("stop", "affricate") else \
-                       {"slit_cm2": 0.5}
+        if spec["cls"] in ("stop", "affricate", "nasal"):
+            constriction = {"floor_cm2": 0.3}      # oral closure (A16-B)
+        elif spec["cls"] == "fricative" and place == "laryngeal":
+            # Cantonese /h/: the constriction IS the glottis — no tract band
+            constriction = {"glottal": True,
+                            "note": "laryngeal fricative: the constriction "
+                                    "is the glottis itself; no tract "
+                                    "place band"}
+        else:
+            constriction = {"slit_cm2": 0.5}       # fricative slit
         if band is not None:
             constriction = {"band": band, **constriction}
         if spec.get("labialized"):
@@ -149,6 +159,12 @@ def main() -> int:
         if spec.get("friction_bounds"):
             gestures["timing"]["frication_window"] = friction_bounds(
                 spec["friction_bounds"])
+        if spec.get("velum"):
+            gestures["velum_port"] = {
+                "open": True,
+                "note": "nasal: oral closure at the band + open velum port; "
+                        "the port coupling is realized by the waveguide "
+                        "velum branch (M4), not by the static primitive"}
         gate = {"calibrated_on": "literature-prior"}
         if spec["centroid"]:
             key = "burst_centroid_hz" if spec["cls"] in ("stop", "affricate") else "frication_centroid_hz"
