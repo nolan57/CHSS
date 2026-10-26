@@ -188,8 +188,12 @@ def main() -> int:
     c_trials = []
     for rep in range(4):
         for lab in ("tone_1k", "tone_2k"):
+            # truth MUST be one of the options (the scorer compares them
+            # directly; storing the stim id here made a perfect 8/8 read as 0/8
+            # -- caught 2026-10-26)
             c_trials.append({"stim": f"stim/C_{lab}.wav",
-                             "options": ["1kHz", "2kHz"], "truth": lab,
+                             "options": ["1kHz", "2kHz"],
+                             "truth": "1kHz" if lab == "tone_1k" else "2kHz",
                              "task": "2AFC-attention"})
 
     _, a_order = make_sheet(a_dir, "A 集 — 孤立音节诊断（送气二选一 / 部位三选一）",

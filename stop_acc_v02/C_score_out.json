@@ -1,0 +1,142 @@
+{
+ "stage": "stop acceptance v0.2 — set C scoring",
+ "date": "2026-10-26",
+ "answers_file": "C_answers.json",
+ "n_trials": 8,
+ "n_correct": 8,
+ "accuracy": 1.0,
+ "accuracy_wilson95": [
+  0.6756,
+  1.0
+ ],
+ "by_task": {
+  "2AFC-attention": {
+   "n": 8,
+   "correct": 8,
+   "accuracy_wilson95": [
+    1.0,
+    0.6756,
+    1.0
+   ]
+  }
+ },
+ "confusion": {
+  "2kHz": {
+   "2kHz": 4
+  },
+  "1kHz": {
+   "1kHz": 4
+  }
+ },
+ "abrupt_trials": [],
+ "duplicate_inconsistency": {},
+ "rows": [
+  {
+   "t": 1,
+   "truth": "2kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_2k.wav",
+   "answer": "2kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 2,
+   "truth": "1kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_1k.wav",
+   "answer": "1kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 3,
+   "truth": "1kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_1k.wav",
+   "answer": "1kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 4,
+   "truth": "1kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_1k.wav",
+   "answer": "1kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 5,
+   "truth": "2kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_2k.wav",
+   "answer": "2kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 6,
+   "truth": "2kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_2k.wav",
+   "answer": "2kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 7,
+   "truth": "1kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_1k.wav",
+   "answer": "1kHz",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 8,
+   "truth": "2kHz",
+   "options": [
+    "1kHz",
+    "2kHz"
+   ],
+   "task": "2AFC-attention",
+   "stim": "stim/C_tone_2k.wav",
+   "answer": "2kHz",
+   "abrupt": false,
+   "correct": true
+  }
+ ],
+ "role": "attention / exclusion",
+ "attention_floor": 0.8,
+ "verdict": "ATTENTION_PASS"
+}

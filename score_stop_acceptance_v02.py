@@ -55,6 +55,14 @@ def main() -> int:
     raw = json.load(open(answers_path, encoding="utf-8"))
     ans = raw.get("trials", raw)
 
+    # instrument guard: a trial whose truth is not among its options would
+    # score 0 forever (a perfect C set read as 0/8 on 2026-10-26)
+    bad = [it for it in order if it["truth"] not in it["options"]]
+    if bad:
+        raise SystemExit(
+            "SCORING BLOCKED — truth not in options for these trials: "
+            + json.dumps(bad[:3], ensure_ascii=False))
+
     rows = []
     for item in order:
         t = item["t"]
