@@ -19,132 +19,132 @@
  "per_place": {
   "p": {
    "place": "labial",
-   "burst_centroid_hz": 1201.5,
+   "burst_centroid_hz": 1261.8,
    "registered_band_hz": [
     400,
     1500
    ],
    "centroid_in_band": true,
    "third_octave_db": [
-    37.34,
-    36.28,
-    24.55,
-    14.06,
-    18.54,
-    17.08
+    39.85,
+    40.31,
+    39.19,
+    32.26,
+    21.27,
+    19.81
    ]
   },
   "t": {
    "place": "alveolar",
-   "burst_centroid_hz": 1201.2,
+   "burst_centroid_hz": 2549.8,
    "registered_band_hz": [
     2500,
     4500
    ],
-   "centroid_in_band": false,
+   "centroid_in_band": true,
    "third_octave_db": [
-    37.34,
-    36.28,
-    24.54,
-    14.06,
-    18.54,
-    17.08
+    40.05,
+    39.01,
+    27.06,
+    34.2,
+    38.95,
+    28.61
    ]
   },
   "k": {
    "place": "velar",
-   "burst_centroid_hz": 1200.3,
+   "burst_centroid_hz": 1937.4,
    "registered_band_hz": [
     1500,
     2500
    ],
-   "centroid_in_band": false,
+   "centroid_in_band": true,
    "third_octave_db": [
-    37.35,
-    36.28,
-    24.54,
-    14.06,
-    18.55,
-    17.08
+    38.68,
+    37.63,
+    35.55,
+    36.5,
+    32.11,
+    18.43
    ]
   }
  },
  "third_octave_spread_db_by_band": {
-  "200-400": 0.01,
-  "400-800": 0.0,
-  "800-1600": 0.01,
-  "1600-3200": 0.0,
-  "3200-6400": 0.01,
-  "6400-12000": 0.0
+  "200-400": 1.37,
+  "400-800": 2.68,
+  "800-1600": 12.13,
+  "1600-3200": 4.24,
+  "3200-6400": 17.68,
+  "6400-12000": 10.18
  },
  "time_localized_diff": {
   "0-25ms": {
-   "p_vs_t": 0.0493,
-   "p_vs_k": 0.053
+   "p_vs_t": 0.0675,
+   "p_vs_k": 0.0727
   },
   "25-50ms": {
-   "p_vs_t": 0.048,
-   "p_vs_k": 0.0528
+   "p_vs_t": 0.0658,
+   "p_vs_k": 0.0724
   },
   "50-75ms": {
-   "p_vs_t": 0.0441,
-   "p_vs_k": 0.049
+   "p_vs_t": 0.0604,
+   "p_vs_k": 0.0673
   },
   "75-100ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0003
+   "p_vs_t": 0.3448,
+   "p_vs_k": 0.3429
   },
   "100-125ms": {
-   "p_vs_t": 0.2851,
-   "p_vs_k": 0.4414
+   "p_vs_t": 0.4139,
+   "p_vs_k": 0.3626
   },
   "125-150ms": {
-   "p_vs_t": 0.0099,
-   "p_vs_k": 0.0142
+   "p_vs_t": 0.0032,
+   "p_vs_k": 0.1076
   },
   "150-175ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0006
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1122
   },
   "175-200ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0006
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1165
   },
   "200-225ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0005
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1106
   },
   "225-250ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0006
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1171
   },
   "250-275ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0006
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1141
   },
   "275-300ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0005
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.111
   },
   "300-325ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0005
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1125
   },
   "325-350ms": {
-   "p_vs_t": 0.0001,
-   "p_vs_k": 0.0006
+   "p_vs_t": 0.0,
+   "p_vs_k": 0.1138
   },
   "350-375ms": {
    "p_vs_t": 0.0,
-   "p_vs_k": 0.0003
+   "p_vs_k": 0.0674
   }
  },
- "burst_window_max_diff": 0.4414,
- "later_window_max_diff": 0.0142,
+ "burst_window_max_diff": 0.4139,
+ "later_window_max_diff": 0.1171,
  "gates": {
-  "A8-1_centroid_in_registered_band": false,
-  "A8-2_burst_band_spread_ge_3db": false,
-  "A8-3_difference_not_confined": false
+  "A8-1_centroid_in_registered_band": true,
+  "A8-2_burst_band_spread_ge_3db": true,
+  "A8-3_difference_not_confined": true
  },
- "verdict": "A8_FAIL_BLOCKING — the rendered burst carries NO measurable place cue: the phase-3 instrument is INVALID for a stop-identity verdict (§5.13) and G-CV1 would fail"
+ "verdict": "A8_PASS — the burst carries the registered place cue"
 }

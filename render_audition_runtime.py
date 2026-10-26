@@ -72,6 +72,19 @@ BURST_HOLD_MS = 10.0
 # 5 ms frame, inside the ruling's 6 dB / 5 ms impulse-slope bound
 # (CR-2026-10-26-003 §2).
 BURST_START_DB = -30.0
+# Place-dependent burst spectra (A8 finding: a smooth pulse injected at a
+# different node radiates an IDENTICAL spectrum, so node position alone is not
+# a place cue). These bands mirror the registry's acoustic_gate
+# burst/frication centroid ranges; the burst is band-shaped noise so the
+# radiated burst actually realises the registered place cue.
+PLACE_BURST_BAND_HZ = {
+    "labial": (400.0, 1500.0),
+    "alveolar": (2500.0, 4500.0),
+    "velar": (1500.0, 2500.0),
+    "palatal": (2000.0, 4000.0),      # approximants: no burst (glide class)
+    "laryngeal": (500.0, 5000.0),     # /h/ aspiration-like
+}
+PLACE_BAND_SEED = {"labial": 11, "alveolar": 22, "velar": 33}
 LF = {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3}
 V0 = ["a", "i", "u", "e", "o"]
 F0S = (120.0, 385.0)
@@ -198,7 +211,31 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         # not the audio-envelope frame jump — CR-2026-10-26-003 §2)
         u = np.arange(n_a, dtype=np.float64) / max(n_a - 1, 1)
         att[:n_a] = 10.0 ** (BURST_START_DB * (1.0 - u) / 20.0)
-        ev[b0:b1] = EVENT_GAIN * att
+        # place-shaped noise burst (A8 remediation): white noise band-limited
+        # to the place's registered burst band, deterministic per place.
+        seed = PLACE_BAND_SEED.get(place, 11)
+        rng = np.random.default_rng(seed)
+        noise = rng.standard_normal(n_b)
+        band = PLACE_BURST_BAND_HZ.get(place, (400.0, 3000.0))
+        nfft = 1 << int(np.ceil(np.log2(max(n_b, 16) * 4)))
+        F = np.fft.rfft(noise, nfft)
+        f = np.fft.rfftfreq(nfft, d=1.0 / lat_rate)
+        # raised-cosine skirts outside the registered band (6 dB/oct-ish),
+        # flat inside
+        lo, hi = band
+        gain = np.zeros_like(f)
+        inside = (f >= lo) & (f <= hi)
+        gain[inside] = 1.0
+        # one-third-octave skirts
+        skirt_lo = (f < lo) & (f >= lo / 2.0)
+        gain[skirt_lo] = 0.5 * (1.0 + np.cos(np.pi * (np.log2(lo / np.maximum(f[skirt_lo], 1e-9)))))
+        skirt_hi = (f > hi) & (f <= hi * 2.0)
+        gain[skirt_hi] = 0.5 * (1.0 + np.cos(np.pi * (np.log2(np.maximum(f[skirt_hi], 1e-9) / hi))))
+        shaped = np.fft.irfft(F * gain, nfft)[:n_b]
+        pk = float(np.max(np.abs(shaped)))
+        if pk > 1e-12:
+            shaped = shaped / pk
+        ev[b0:b1] = EVENT_GAIN * att * shaped
     if aspirated:
         b2 = min(ev.size, b1 + int(0.03 * 86500))
         ev[b1:b2] = EVENT_GAIN * 0.35

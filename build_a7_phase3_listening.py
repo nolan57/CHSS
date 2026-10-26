@@ -28,7 +28,13 @@ import numpy as np
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
-OUT_DIR = os.path.join(BASE, "a7_phase3")
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--tag", default="a7_phase3")
+_ap.add_argument("--seed", type=int, default=20261026)
+_args, _ = _ap.parse_known_args()
+TAG = _args.tag
+OUT_DIR = os.path.join(BASE, TAG)
 STIM_DIR = os.path.join(OUT_DIR, "stim")
 KEY_PATH = os.path.join(OUT_DIR, "keys.json")
 SHEET = os.path.join(OUT_DIR, "sheet.html")
@@ -64,7 +70,7 @@ def main() -> int:
                                identity_contract=P13IdentityContract())
     a44 = np.asarray(comp.physical.a44_cm2, dtype=np.float64)
 
-    rng = np.random.default_rng(20261026)
+    rng = np.random.default_rng(_args.seed)
     trials = []
     for (tok, label, desc), f0 in [(s, f) for s in STOPS for f in F0S]:
         for rep in range(REPS):
@@ -135,7 +141,7 @@ def main() -> int:
             "  const blob = new Blob([JSON.stringify({trials: ans}, null, 1)],",
             "                        {type:'application/json'});",
             "  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);",
-            "  a.download = 'a7_phase3_answers.json'; a.click();",
+            "  a.download = 'a7_phase3b_answers.json'; a.click();",
             "  document.getElementById('out').textContent = 'exported a7_phase3_answers.json';",
             "}",
             "</script>"]

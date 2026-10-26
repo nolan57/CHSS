@@ -16,16 +16,25 @@ import os
 import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-KEYS = os.path.join(BASE, "a7_phase3", "keys.json")
-OUT = os.path.join(BASE, "a7_phase3_out.json")
+KEYS_DEFAULT = os.path.join(BASE, "a7_phase3", "keys.json")
 
 
 def main() -> int:
-    answers_path = sys.argv[1] if len(sys.argv) > 1 else None
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("answers")
+    ap.add_argument("--tag", default="a7_phase3",
+                    help="which batch (a7_phase3 = pre-A8, a7_phase3b = "
+                         "place-shaped bursts)")
+    a = ap.parse_args()
+    answers_path = a.answers
+    keys_path = os.path.join(BASE, a.tag, "keys.json")
+    out_path = os.path.join(BASE, f"{a.tag}_out.json")
+    assert os.path.exists(keys_path), keys_path
     if not answers_path or not os.path.exists(answers_path):
         raise SystemExit("usage: python -X utf8 score_a7_phase3.py "
                          "<a7_phase3_answers.json>")
-    keys = json.load(open(KEYS, encoding="utf-8"))
+    keys = json.load(open(keys_path, encoding="utf-8"))
     ans = json.load(open(answers_path, encoding="utf-8"))["trials"]
     rows = []
     for t in keys["trials"]:
@@ -75,7 +84,8 @@ def main() -> int:
         "rows": rows,
         "verdict": verdict,
     }
-    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out, open(out_path, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
     print(f"identification {n_ok}/{n} = {rate:.3f} (floor 0.90) "
           f"-> {'PASS' if pass_id else 'FAIL'}")
     print(f"abruptness reports: {len(abrupt)} {abrupt}")
@@ -85,7 +95,7 @@ def main() -> int:
         if k in conf:
             print(f"  {k}: {conf[k]}")
     print("VERDICT:", verdict)
-    print("evidence ->", OUT)
+    print("evidence ->", out_path)
     return 0
 
 
