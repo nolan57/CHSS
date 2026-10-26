@@ -1,0 +1,135 @@
+{
+ "stage": "corpus-referenced similarity pre-screen (principal directive)",
+ "date": "2026-10-27",
+ "instrument": "third-octave band levels (400-6400 Hz), vowel steady state, L2 distance",
+ "corpus_floor": {
+  "median_nn_dist_db": 22.55,
+  "tolerance_db": 3.0,
+  "threshold": 25.55
+ },
+ "results": {
+  "baa1": {
+   "rendered_bands": [
+    55.6,
+    45.5,
+    33.96,
+    39.7
+   ],
+   "corpus_mean_bands": [
+    37.66,
+    35.78,
+    27.25,
+    29.16
+   ],
+   "n_corpus_refs": 20,
+   "median_dist_db": 23.39,
+   "min_dist_db": 14.42,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": true
+  },
+  "paa1": {
+   "rendered_bands": [
+    55.59,
+    45.49,
+    33.95,
+    39.69
+   ],
+   "corpus_mean_bands": [
+    34.85,
+    32.52,
+    26.32,
+    30.26
+   ],
+   "n_corpus_refs": 20,
+   "median_dist_db": 29.12,
+   "min_dist_db": 10.53,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": true
+  },
+  "daa1": {
+   "rendered_bands": [
+    53.54,
+    41.18,
+    41.4,
+    43.07
+   ],
+   "corpus_mean_bands": [
+    35.34,
+    32.96,
+    26.43,
+    26.03
+   ],
+   "n_corpus_refs": 20,
+   "median_dist_db": 28.22,
+   "min_dist_db": 14.14,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": true
+  },
+  "taa1": {
+   "rendered_bands": [
+    53.54,
+    41.18,
+    41.4,
+    43.07
+   ],
+   "corpus_mean_bands": [
+    37.48,
+    41.97,
+    29.98,
+    31.81
+   ],
+   "n_corpus_refs": 20,
+   "median_dist_db": 24.98,
+   "min_dist_db": 11.14,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": true
+  },
+  "gaa1": {
+   "rendered_bands": [
+    56.7,
+    45.6,
+    37.89,
+    41.73
+   ],
+   "corpus_mean_bands": [
+    34.26,
+    30.54,
+    25.73,
+    25.74
+   ],
+   "n_corpus_refs": 20,
+   "median_dist_db": 41.63,
+   "min_dist_db": 10.69,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": true
+  },
+  "kaa1": {
+   "rendered_bands": [
+    56.7,
+    45.6,
+    37.89,
+    41.73
+   ],
+   "corpus_mean_bands": [
+    35.07,
+    12.76,
+    23.37,
+    20.54
+   ],
+   "n_corpus_refs": 1,
+   "median_dist_db": 46.97,
+   "min_dist_db": 46.97,
+   "corpus_nn_floor_db": 22.55,
+   "threshold_db": 25.55,
+   "pass": false
+  }
+ },
+ "n_pass": 5,
+ "verdict": "CORPUS_SIMILARITY_PARTIAL (5/6) — see per-stop detail",
+ "note": "the burst is EXCLUDED from this check (it's an impulse; the corpus reference is the vowel steady state). A8 covers the burst separately."
+}
