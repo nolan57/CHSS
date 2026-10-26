@@ -1,0 +1,422 @@
+{
+ "stage": "stop acceptance v0.2 — set A scoring",
+ "date": "2026-10-26",
+ "answers_file": "A_answers.json",
+ "n_trials": 24,
+ "n_correct": 9,
+ "accuracy": 0.375,
+ "accuracy_wilson95": [
+  0.2116,
+  0.5729
+ ],
+ "by_task": {
+  "2AFC-aspiration": {
+   "n": 12,
+   "correct": 7,
+   "accuracy_wilson95": [
+    0.5833,
+    0.3195,
+    0.8067
+   ]
+  },
+  "3AFC-place": {
+   "n": 12,
+   "correct": 2,
+   "accuracy_wilson95": [
+    0.1667,
+    0.047,
+    0.448
+   ]
+  }
+ },
+ "confusion": {
+  "paa1": {
+   "baa1": 1,
+   "paa1": 1,
+   "kaa1": 2
+  },
+  "gaa1": {
+   "daa1": 2,
+   "kaa1": 1,
+   "gaa1": 1
+  },
+  "baa1": {
+   "gaa1": 1,
+   "baa1": 1,
+   "paa1": 1,
+   "daa1": 1
+  },
+  "kaa1": {
+   "kaa1": 3,
+   "paa1": 1
+  },
+  "taa1": {
+   "taa1": 3,
+   "kaa1": 1
+  },
+  "daa1": {
+   "taa1": 2,
+   "baa1": 1,
+   "gaa1": 1
+  }
+ },
+ "abrupt_trials": [],
+ "duplicate_inconsistency": {
+  "paa1|baa1/paa1": [
+   "baa1",
+   "paa1"
+  ],
+  "baa1|baa1/daa1/gaa1": [
+   "daa1",
+   "gaa1"
+  ],
+  "kaa1|paa1/taa1/kaa1": [
+   "kaa1",
+   "paa1"
+  ],
+  "baa1|baa1/paa1": [
+   "baa1",
+   "paa1"
+  ],
+  "gaa1|gaa1/kaa1": [
+   "gaa1",
+   "kaa1"
+  ],
+  "taa1|paa1/taa1/kaa1": [
+   "kaa1",
+   "taa1"
+  ],
+  "daa1|baa1/daa1/gaa1": [
+   "baa1",
+   "gaa1"
+  ]
+ },
+ "rows": [
+  {
+   "t": 1,
+   "truth": "paa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_paa1_220.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 2,
+   "truth": "paa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_paa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 3,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_paa1_220.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 4,
+   "truth": "gaa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_gaa1_385.wav",
+   "answer": "daa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 5,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_baa1_220.wav",
+   "answer": "gaa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 6,
+   "truth": "kaa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_kaa1_220.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 7,
+   "truth": "kaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_kaa1_220.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 8,
+   "truth": "taa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_taa1_220.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 9,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_baa1_220.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 10,
+   "truth": "gaa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_gaa1_220.wav",
+   "answer": "daa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 11,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_baa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 12,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_baa1_385.wav",
+   "answer": "daa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 13,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_gaa1_385.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 14,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_taa1_385.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 15,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_gaa1_220.wav",
+   "answer": "gaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 16,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_daa1_385.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 17,
+   "truth": "kaa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_kaa1_385.wav",
+   "answer": "paa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 18,
+   "truth": "taa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_taa1_220.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 19,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_daa1_220.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 20,
+   "truth": "kaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_kaa1_385.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 21,
+   "truth": "daa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_daa1_385.wav",
+   "answer": "baa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 22,
+   "truth": "daa1",
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_daa1_220.wav",
+   "answer": "gaa1",
+   "abrupt": false,
+   "correct": false
+  },
+  {
+   "t": 23,
+   "truth": "taa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/A_taa1_385.wav",
+   "answer": "taa1",
+   "abrupt": false,
+   "correct": true
+  },
+  {
+   "t": 24,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "taa1",
+    "kaa1"
+   ],
+   "task": "3AFC-place",
+   "stim": "stim/A_paa1_385.wav",
+   "answer": "kaa1",
+   "abrupt": false,
+   "correct": false
+  }
+ ],
+ "role": "diagnostic (no uniform gate, protocol §5 L2)",
+ "verdict": "A_DIAGNOSTIC_ONLY — per-pair rates and CIs above; read with L1 acoustics"
+}

@@ -123,7 +123,7 @@ def render_traj(traj, f0_regime="120"):
     return y, buf, rstate
 
 
-def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
+def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
                         clo_ms=55.0, rel_ms=40.0, vot_ms=20.0, vow_ms=260.0,
                         a44_vowel_end=None):
     """PhonemeTrajectory for C+V (closure → release → vowel).
@@ -288,6 +288,13 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
     # fricative: no closure state (the constriction IS the source), so no
     # closure attenuation applies -- its render is unchanged.
     use_sg = cls == "stop"
+
+    # BURST LEVEL CALIBRATION (diagnostic knob, backend_calibration class —
+    # not an identity field): scales the delivered event amplitude. Default
+    # 0.0 dB multiplies by exactly 1.0 -> the registered path is unchanged
+    # (envelope gate + pure-vowel hashes re-verified after this edit).
+    if burst_gain_db:
+        ev = ev * (10.0 ** (float(burst_gain_db) / 20.0))
 
     node = int(max(1, min(42, (lo + hi) // 2)))
     ctx = ExecutionContext(f0=float(f0), duration_ms=t, energy=0.8)

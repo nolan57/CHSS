@@ -1,0 +1,300 @@
+{
+ "protocol": "burst level-cap sweep (v0.2 §5 diagnostic)",
+ "offsets_db": [
+  0,
+  6,
+  10,
+  14
+ ],
+ "chance": 0.3333333333333333,
+ "orders": [
+  {
+   "t": 1,
+   "truth": "daa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_daa1_1.wav"
+  },
+  {
+   "t": 2,
+   "truth": "gaa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_gaa1_0.wav"
+  },
+  {
+   "t": 3,
+   "truth": "daa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_daa1_0.wav"
+  },
+  {
+   "t": 4,
+   "truth": "daa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_daa1_1.wav"
+  },
+  {
+   "t": 5,
+   "truth": "baa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_baa1_1.wav"
+  },
+  {
+   "t": 6,
+   "truth": "gaa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_gaa1_1.wav"
+  },
+  {
+   "t": 7,
+   "truth": "baa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_baa1_0.wav"
+  },
+  {
+   "t": 8,
+   "truth": "daa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_daa1_0.wav"
+  },
+  {
+   "t": 9,
+   "truth": "baa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_baa1_1.wav"
+  },
+  {
+   "t": 10,
+   "truth": "baa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_baa1_0.wav"
+  },
+  {
+   "t": 11,
+   "truth": "gaa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_gaa1_0.wav"
+  },
+  {
+   "t": 12,
+   "truth": "baa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_baa1_0.wav"
+  },
+  {
+   "t": 13,
+   "truth": "baa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_baa1_1.wav"
+  },
+  {
+   "t": 14,
+   "truth": "gaa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_gaa1_1.wav"
+  },
+  {
+   "t": 15,
+   "truth": "gaa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_gaa1_1.wav"
+  },
+  {
+   "t": 16,
+   "truth": "daa1",
+   "level_db": 10,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +10 dB",
+   "stim": "stim/L10_daa1_0.wav"
+  },
+  {
+   "t": 17,
+   "truth": "gaa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_gaa1_0.wav"
+  },
+  {
+   "t": 18,
+   "truth": "daa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_daa1_0.wav"
+  },
+  {
+   "t": 19,
+   "truth": "daa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_daa1_1.wav"
+  },
+  {
+   "t": 20,
+   "truth": "gaa1",
+   "level_db": 14,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +14 dB",
+   "stim": "stim/L14_gaa1_0.wav"
+  },
+  {
+   "t": 21,
+   "truth": "baa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_baa1_1.wav"
+  },
+  {
+   "t": 22,
+   "truth": "gaa1",
+   "level_db": 0,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +0 dB",
+   "stim": "stim/L0_gaa1_1.wav"
+  },
+  {
+   "t": 23,
+   "truth": "daa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_daa1_1.wav"
+  },
+  {
+   "t": 24,
+   "truth": "baa1",
+   "level_db": 6,
+   "options": [
+    "baa1",
+    "daa1",
+    "gaa1"
+   ],
+   "task": "3AFC-place @ +6 dB",
+   "stim": "stim/L6_baa1_0.wav"
+  }
+ ]
+}
