@@ -1,0 +1,83 @@
+{
+ "stage": "M3a dimension audit (DSS-CERTCHAIN-CV-EXT-001)",
+ "date": "2026-10-26",
+ "authority": "review DR-2-REVIEW-001 (M3a split to run before M3)",
+ "checks": [
+  {
+   "check": "A1_registry_floor_matches_clip",
+   "ok": true,
+   "detail": "floor_cm2->m2 [3e-05] vs clip 3e-05; slits [0.5]"
+  },
+  {
+   "check": "A1_slit_above_floor",
+   "ok": true,
+   "detail": "slit_cm2 (0.5) must exceed the stop floor (0.3) in m^2"
+  },
+  {
+   "check": "A2_a44_values_are_m2",
+   "ok": true,
+   "detail": "a44 range [8.965e-05, 6.226e-04]; as m2 = [0.896, 6.226] cm2 (plausible); as cm2 the floor would be 8.965e-05 cm2 = 8.965e-09 m2 (impossible)"
+  },
+  {
+   "check": "A2_a19_same_unit",
+   "ok": true,
+   "detail": "a19 range [7.733e-05, 6.226e-04]"
+  },
+  {
+   "check": "A3_adapter_no_unit_scale_jump",
+   "ok": true,
+   "detail": "median(a44/a19_mean)=0.703 (must be O(1), not O(1e4) or O(1e-4)); a44_ad range [8.965e-05,6.226e-04]"
+  },
+  {
+   "check": "A4_tract_impedance_band",
+   "ok": true,
+   "detail": "rho*c/A(1cm2) = 4.162e+06 Pa*s/m^3 (expected ~4e6)"
+  },
+  {
+   "check": "A4_glottal_flow_physical_band",
+   "ok": true,
+   "detail": "GLOTTAL_FLOW_GAIN=0.0005 m^3/s = 0.500 L/s (relaxed singer 0.4-0.6 L/s)"
+  },
+  {
+   "check": "A5_event_gain_within_6db_of_glottal",
+   "ok": false,
+   "detail": "delivered event |ev|_peak=5.641e-06 m3/s -> 2.454e+00 Pa (A_sum=9.569e-04 m2) vs glottal 2.199e+03 Pa -> ratio 0.0011x (-59.0 dB)"
+  },
+  {
+   "check": "A5b_audio_burst_vs_vowel_ratio",
+   "ok": true,
+   "detail": "release-window peak-short-time rms 8.531e-02 vs steady vowel rms 3.084e-01 = -11.2 dB | closure(onset) rms 4.331e-02 vs vowel -17.1 dB"
+  },
+  {
+   "check": "A6_onset_gain_dimensionless",
+   "ok": true,
+   "detail": "ONSET_SOURCE_GAIN=0.005 (0..1), source_gain_t range [0.005,1.000] — pure multiplier, units unchanged"
+  },
+  {
+   "check": "A7_energy_not_a_gain",
+   "ok": true,
+   "detail": "multiplications involving energy in kl_renderer.py: [] (energy only written to state.continuity)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "A2-MISNOMER",
+   "severity": "WARNING",
+   "finding": "fields named a19_cm2 / a44_cm2 STORE m^2",
+   "evidence": "a44 [8.965e-05,6.226e-04] = [0.896,6.226] cm^2",
+   "impact": "any code that converts these as cm^2 (x1e-4) produces areas 10^4 too small — downstream formants would be wildly wrong; conversely code assuming m^2 is correct",
+   "action": "register the naming defect; DO NOT rename in this work package (would touch frozen identity fields); add a units assertion at every consumer boundary instead"
+  },
+  {
+   "id": "A5-EVENT-SCALE",
+   "severity": "BLOCKING for M4",
+   "finding": "PARAMETER-VS-DELIVERY MISMATCH: the registered event level is neutralized by the shaping envelope — the delivered event contributes ~0.1 % of the glottal pressure, so the registered burst event is not the audible release transient",
+   "evidence": "delivered |ev|_peak=5.641e-06 m3/s (EVENT_GAIN 3e-4 is written into event_source then shaped by an envelope, leaving 1.88% of the nominal) -> p_event=2.454e+00 Pa vs p_glottal=2.199e+03 Pa = -59 dB",
+   "impact": "the registered burst event is effectively inert; the audible release transient the audio DOES contain (A5b: -11.2 dB) originates from the GEOMETRY transition, not from this event. Consequence for M4: G-CV1's burst-centroid gate would be measuring a geometry transient labelled as a burst — the event layer must be re-levelled before any burst certification is meaningful",
+   "action": "M4 must RE-REGISTER the event level: target burst pressure 0..+10 dB relative to the glottal term (i.e. delivered |ev|_peak ~ p_glottal*A_sum/(rho*c) ~ 5e-4..1.6e-3 m3/s at the closure floor), replacing the shaped-down nominal; record in the registry's backend_calibration section. NOTE: do NOT infer from A5 alone that the render has no consonant cue — A5b shows a -11.2 dB release transient from geometry; the finding is about the event PARAMETER's delivery, not about total audibility"
+  }
+ ],
+ "n_checks": 11,
+ "n_fail": 1,
+ "verdict": "M3A_PASS_WITH_BLOCKING (geometry derivation may start; the BLOCKING event-scale finding gates M4)"
+}
