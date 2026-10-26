@@ -214,11 +214,23 @@ def smooth15(env):
     return out
 
 
-def continuity_metrics(env_db):
+def continuity_metrics(env_db, impulse_ms=None):
+    """RC continuity. AMENDMENT 2026-10-26 (a), now EXERCISED: for impulse
+    events the frames inside the registered event window are excluded from the
+    frame-jump scan (the burst is a discrete release, not a continuous ramp);
+    those frames remain bounded by RC-SLOPE (<= 6 dB / 5 ms), which is measured
+    separately. Every other frame keeps the original 8.0 dB bound."""
     e = smooth15(env_db)
     j = np.abs(np.diff(e))
     i_b0, i_b1 = int(35.0 / FRAME_MS), int(110.0 / FRAME_MS)
-    jb = float(np.max(j[i_b0:i_b1])) if j.size > i_b1 else float("nan")
+    if impulse_ms is not None:
+        t0, t1 = impulse_ms
+        k0 = max(i_b0, int(t0 / FRAME_MS))
+        k1 = min(i_b1, int(t1 / FRAME_MS) + 1)
+        if k1 > k0:
+            j = j.copy()
+            j[k0:k1] = np.nan
+    jb = float(np.nanmax(j[i_b0:i_b1])) if j.size > i_b1 and         np.isfinite(j[i_b0:i_b1]).any() else float("nan")
     jn = j.copy()
     jn[i_b0:i_b1] = np.nan
     jn[-int(60.0 / FRAME_MS):] = np.nan     # pre-existing fade artifact
@@ -227,7 +239,7 @@ def continuity_metrics(env_db):
     return jb, jw
 
 
-def measure_case(v, f0, y):
+def measure_case(v, f0, y, impulse_ms=None):
     """Envelope/formant/F0 measurements for one rendered case."""
     y_m = match_rms(y, 0.10)
     env = rms_envelope_db(y_m)
@@ -242,7 +254,7 @@ def measure_case(v, f0, y):
     above = env[i0:] >= body_pk - 20.0
     t_eff = float(above.sum() * FRAME_MS / 1000.0)
     jumps = np.abs(np.diff(env))
-    jb, jw = continuity_metrics(env)
+    jb, jw = continuity_metrics(env, impulse_ms=impulse_ms)
     f = lpc_formants(y_m)
     f0m = est_f0_pyin(y.astype(np.float32), SR)
     return {
@@ -333,8 +345,18 @@ def main() -> int:
                                    strip_source_gain=True)
             y_post, buf = render_case(v, a44[v], f0, spec_b,
                                       strip_source_gain=False)
-            m_pre = measure_case(v, f0, y_rec)
-            m_post = measure_case(v, f0, y_post)
+            # impulse window from the trajectory (amendment (a) exercised)
+            from render_audition_runtime import build_cv_trajectory as _bcv
+            _tj = _bcv(spec_b, np.asarray(a44[v], dtype=np.float64),
+                       f0=float(f0), clo_ms=CLO_MS, rel_ms=REL_MS,
+                       vot_ms=VOT_MS, vow_ms=VOW_MS)
+            _ev = np.asarray(_tj.meta.get("event_source"), dtype=np.float64)
+            _nz = np.flatnonzero(np.abs(_ev) > 0)
+            _lat = 44 * 344.0 / 0.175
+            _imp = ((float(_nz[0]) / _lat * 1000.0,
+                     float(_nz[-1]) / _lat * 1000.0) if _nz.size else None)
+            m_pre = measure_case(v, f0, y_rec, impulse_ms=_imp)
+            m_post = measure_case(v, f0, y_post, impulse_ms=_imp)
             p = pre[key]
 
             # RT duration unchanged

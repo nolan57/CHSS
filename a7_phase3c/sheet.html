@@ -1,0 +1,35 @@
+<!doctype html><meta charset='utf-8'>
+<title>A7 phase 3 — stop identification</title>
+<style>body{font:15px/1.6 system-ui;max-width:760px;margin:2em auto;padding:0 1em}audio{width:100%}label{display:inline-block;margin:4px 10px 4px 0}button{padding:8px 18px;font-size:15px}.t{border-top:1px solid #ddd;padding:12px 0}</style>
+<h1>A7 phase 3 — 粤语塞音辨识</h1>
+<p>听每个音节，选择你听到的是哪一个（ba/pa 是双唇，da/ta 是齿龈，ga/ka 是软腭；带 p/t/k 的为送气）。共 27 题（含重复项，用于注意力检查）。每题听完再做选择；若感觉发音<b>突兀/爆音异常</b>，勾选该题的「突兀」框。</p>
+<div id='q'></div><p><button onclick='done()'>导出答案 JSON</button></p>
+<pre id='out'></pre>
+<script>
+const TAG_ANSWERS = '' + '''
+{"labels": ["ba", "pa", "da", "ta", "ga", "ka"]}
+;
+const T = 
+[{"t": 1, "s": "k\u02b0_220_0.wav"}, {"t": 2, "s": "p\u02b0_220_1.wav"}, {"t": 3, "s": "k_385_0.wav"}, {"t": 4, "s": "catch_ba_220.0.wav"}, {"t": 5, "s": "t_385_0.wav"}, {"t": 6, "s": "p_220_1.wav"}, {"t": 7, "s": "k\u02b0_220_1.wav"}, {"t": 8, "s": "t_220_0.wav"}, {"t": 9, "s": "catch_pa_385.0.wav"}, {"t": 10, "s": "k\u02b0_385_1.wav"}, {"t": 11, "s": "k\u02b0_385_0.wav"}, {"t": 12, "s": "t\u02b0_385_1.wav"}, {"t": 13, "s": "catch_ta_385.0.wav"}, {"t": 14, "s": "t_385_1.wav"}, {"t": 15, "s": "t\u02b0_385_0.wav"}, {"t": 16, "s": "t\u02b0_220_1.wav"}, {"t": 17, "s": "p_385_1.wav"}, {"t": 18, "s": "p\u02b0_385_0.wav"}, {"t": 19, "s": "k_385_1.wav"}, {"t": 20, "s": "p_220_0.wav"}, {"t": 21, "s": "t_220_1.wav"}, {"t": 22, "s": "t\u02b0_220_0.wav"}, {"t": 23, "s": "p\u02b0_220_0.wav"}, {"t": 24, "s": "k_220_1.wav"}, {"t": 25, "s": "k_220_0.wav"}, {"t": 26, "s": "p_385_0.wav"}, {"t": 27, "s": "p\u02b0_385_1.wav"}]
+;
+let ans = {};
+const q = document.getElementById('q');
+T.forEach(t => {
+  const d = document.createElement('div'); d.className = 't';
+  d.innerHTML = `<b>#${t.t}</b><br><audio controls src='stim/${t.s}'>
+  </audio><div>` + K.labels.map(l =>
+    `<label><input type=radio name=n${t.t} value=${l}>${l}</label>`).join('') +
+    `<label style='color:#b00'><input type=checkbox id=ab${t.t}>突兀</label></div>`;
+  q.appendChild(d);
+});
+function done(){
+  T.forEach(t => { const r = document.querySelector(`input[name=n${t.t}]:checked`);
+    ans[t.t] = {answer: r ? r.value : null,
+               abrupt: document.getElementById('ab'+t.t).checked}; });
+  const blob = new Blob([JSON.stringify({trials: ans}, null, 1)],
+                        {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'a7_phase3c_answers.json'; a.click();
+  document.getElementById('out').textContent = 'exported a7_phase3_answers.json';
+}
+</script>

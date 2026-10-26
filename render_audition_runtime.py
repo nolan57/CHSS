@@ -65,13 +65,17 @@ SOURCE_RAMP_MS = 48.0
 # respecting the source-ramp continuity bound. Raised-cosine attack, C1 at
 # both ends; the listening acceptance (phase 3) tests whether the attack is
 # perceptually equivalent to a natural release transient.
-BURST_ATTACK_MS = 45.0
-BURST_HOLD_MS = 10.0
+# Impulse-length burst (A8b finding 2026-10-26: a 45 ms dB-linear rise smears
+# the release into a noise swell -- the spectral place cue is measurable but
+# not perceptible as a stop release). 5 ms / -6 dB start = exactly the 6 dB
+# per 5 ms slope bound of CR-2026-10-26-003 §2, i.e. the legal minimum.
+BURST_ATTACK_MS = 5.0
+BURST_HOLD_MS = 5.0
 # start level of the dB-linear attack: 30 dB below the peak. The attack slope
 # is then start_db / attack_ms per ms => 30/45 = 0.67 dB/ms = 3.33 dB per
 # 5 ms frame, inside the ruling's 6 dB / 5 ms impulse-slope bound
 # (CR-2026-10-26-003 §2).
-BURST_START_DB = -30.0
+BURST_START_DB = -6.0
 # Place-dependent burst spectra (A8 finding: a smooth pulse injected at a
 # different node radiates an IDENTICAL spectrum, so node position alone is not
 # a place cue). These bands mirror the registry's acoustic_gate
@@ -235,7 +239,11 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         pk = float(np.max(np.abs(shaped)))
         if pk > 1e-12:
             shaped = shaped / pk
-        ev[b0:b1] = EVENT_GAIN * att * shaped
+        _burst = att * shaped
+        _bpk = float(np.max(np.abs(_burst)))
+        if _bpk > 1e-12:
+            _burst = _burst / _bpk          # peak normalisation AFTER shaping
+        ev[b0:b1] = EVENT_GAIN * _burst
     if aspirated:
         b2 = min(ev.size, b1 + int(0.03 * 86500))
         ev[b1:b2] = EVENT_GAIN * 0.35

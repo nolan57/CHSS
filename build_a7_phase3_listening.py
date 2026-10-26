@@ -121,7 +121,7 @@ def main() -> int:
             "<div id='q'></div><p><button onclick='done()'>导出答案 JSON</button></p>",
             "<pre id='out'></pre>",
             "<script>",
-            "const K = ", json.dumps({"labels": LABELS}, ensure_ascii=False), ";",
+            "const TAG_ANSWERS = '' + '''", json.dumps({"labels": LABELS}, ensure_ascii=False), ";",
             "const T = ", json.dumps([{"t": t["trial"], "s": t["stim"]}
                                       for t in shuffled]), ";",
             "let ans = {};",
@@ -141,7 +141,7 @@ def main() -> int:
             "  const blob = new Blob([JSON.stringify({trials: ans}, null, 1)],",
             "                        {type:'application/json'});",
             "  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);",
-            "  a.download = 'a7_phase3b_answers.json'; a.click();",
+            f"  a.download = '{TAG}_answers.json'; a.click();",
             "  document.getElementById('out').textContent = 'exported a7_phase3_answers.json';",
             "}",
             "</script>"]

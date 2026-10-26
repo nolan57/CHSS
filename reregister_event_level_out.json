@@ -4,39 +4,39 @@
  "fix": "render_audition_runtime.build_cv_trajectory: the closure attenuation sg shapes the event in TIME, then the shaped event is renormalized to its REGISTERED peak (EVENT_GAIN unchanged -- it is the P3-H1 validated amplitude)",
  "registered_event_gain_m3s": 0.0003,
  "delivered_ratio_by_primitive": {
-  "p": 0.7829,
-  "t": 0.6687,
-  "k": 0.7856,
-  "kʷ": 0.7856,
-  "pʰ": 0.7829,
-  "tʰ": 0.6687,
-  "kʰ": 0.7856,
-  "kʷʰ": 0.7856,
-  "ts": 0.6687,
-  "tsʰ": 0.6687,
-  "s": 0.8,
-  "f": 0.8,
-  "h": 0.8302,
-  "m": 0.7829,
-  "n": 0.6687,
-  "ŋ": 0.7856
+  "p": 1.0,
+  "t": 1.0,
+  "k": 1.0,
+  "kʷ": 1.0,
+  "pʰ": 1.0,
+  "tʰ": 1.0,
+  "kʰ": 1.0,
+  "kʷʰ": 1.0,
+  "ts": 1.0,
+  "tsʰ": 1.0,
+  "s": 1.0,
+  "f": 1.0,
+  "h": 1.0,
+  "m": 1.0,
+  "n": 1.0,
+  "ŋ": 1.0
  },
  "axes_pass": {
   "A": true,
   "B": false,
-  "C": true,
+  "C": false,
   "D": false,
   "I4": true
  },
  "per_primitive": {
   "p": {
    "class": "stop",
-   "event_peak_m3s": 0.00023486020137280692,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": true,
@@ -63,12 +63,12 @@
   },
   "t": {
    "class": "stop",
-   "event_peak_m3s": 0.00020060625599028418,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": true,
@@ -95,12 +95,12 @@
   },
   "k": {
    "class": "stop",
-   "event_peak_m3s": 0.0002356687004617436,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": true,
@@ -127,12 +127,12 @@
   },
   "kʷ": {
    "class": "stop",
-   "event_peak_m3s": 0.0002356687004617436,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": true,
@@ -159,12 +159,12 @@
   },
   "pʰ": {
    "class": "stop",
-   "event_peak_m3s": 0.00023486020137280692,
-   "event_nonzero_frac": 0.2266757106739841,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.1066781772214343,
    "event_windows_ms": [
     [
      55.0,
-     140.0
+     95.0
     ]
    ],
    "source_gain_present": true,
@@ -191,12 +191,12 @@
   },
   "tʰ": {
    "class": "stop",
-   "event_peak_m3s": 0.00020060625599028418,
-   "event_nonzero_frac": 0.2266757106739841,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.1066781772214343,
    "event_windows_ms": [
     [
      55.0,
-     140.0
+     95.0
     ]
    ],
    "source_gain_present": true,
@@ -223,12 +223,12 @@
   },
   "kʰ": {
    "class": "stop",
-   "event_peak_m3s": 0.0002356687004617436,
-   "event_nonzero_frac": 0.2266757106739841,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.1066781772214343,
    "event_windows_ms": [
     [
      55.0,
-     140.0
+     95.0
     ]
    ],
    "source_gain_present": true,
@@ -255,12 +255,12 @@
   },
   "kʷʰ": {
    "class": "stop",
-   "event_peak_m3s": 0.0002356687004617436,
-   "event_nonzero_frac": 0.2266757106739841,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.1066781772214343,
    "event_windows_ms": [
     [
      55.0,
-     140.0
+     95.0
     ]
    ],
    "source_gain_present": true,
@@ -287,12 +287,12 @@
   },
   "ts": {
    "class": "affricate",
-   "event_peak_m3s": 0.00020060625599028418,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -319,12 +319,12 @@
   },
   "tsʰ": {
    "class": "affricate",
-   "event_peak_m3s": 0.00020060625599028418,
-   "event_nonzero_frac": 0.2266757106739841,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.1066781772214343,
    "event_windows_ms": [
     [
      55.0,
-     140.0
+     95.0
     ]
    ],
    "source_gain_present": false,
@@ -351,12 +351,12 @@
   },
   "s": {
    "class": "fricative",
-   "event_peak_m3s": 0.00023999999999999998,
-   "event_nonzero_frac": 0.2933341555158167,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17333662206326694,
    "event_windows_ms": [
     [
      0.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -383,12 +383,12 @@
   },
   "f": {
    "class": "fricative",
-   "event_peak_m3s": 0.00023999999999999998,
-   "event_nonzero_frac": 0.2933341555158167,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17333662206326694,
    "event_windows_ms": [
     [
      0.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -415,12 +415,12 @@
   },
   "h": {
    "class": "fricative",
-   "event_peak_m3s": 0.0002490478102943877,
-   "event_nonzero_frac": 0.2933341555158167,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.17333662206326694,
    "event_windows_ms": [
     [
      0.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -447,12 +447,12 @@
   },
   "m": {
    "class": "nasal",
-   "event_peak_m3s": 0.00023486020137280692,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -479,12 +479,12 @@
   },
   "n": {
    "class": "nasal",
-   "event_peak_m3s": 0.00020060625599028418,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -511,12 +511,12 @@
   },
   "ŋ": {
    "class": "nasal",
-   "event_peak_m3s": 0.0002356687004617436,
-   "event_nonzero_frac": 0.14666707775790835,
+   "event_peak_m3s": 0.0003,
+   "event_nonzero_frac": 0.026669544305358575,
    "event_windows_ms": [
     [
      55.0,
-     110.0
+     65.0
     ]
    ],
    "source_gain_present": false,
@@ -610,23 +610,23 @@
  },
  "acoustic_rows": {
   "p": {
-   "burst_db_vs_vowel": -9.5,
+   "burst_db_vs_vowel": -8.75,
    "in_band": false
   },
   "t": {
-   "burst_db_vs_vowel": -9.51,
+   "burst_db_vs_vowel": -7.3,
    "in_band": false
   },
   "k": {
-   "burst_db_vs_vowel": -9.94,
+   "burst_db_vs_vowel": -9.04,
    "in_band": false
   },
   "ts": {
-   "burst_db_vs_vowel": 0.72,
+   "burst_db_vs_vowel": 1.39,
    "in_band": true
   },
   "s": {
-   "burst_db_vs_vowel": 0.71,
+   "burst_db_vs_vowel": 1.39,
    "in_band": true
   }
  },
@@ -658,26 +658,26 @@
   {
    "axis": "C",
    "check": "time_bounds_consistent",
-   "ok": true,
-   "detail": "[]"
+   "ok": false,
+   "detail": "['ts:event window 10.0ms vs registered [30,141]']"
   },
   {
    "axis": "D",
    "check": "audio_burst_in_0_10dB_band",
    "ok": false,
-   "detail": "{\"p\": {\"burst_db_vs_vowel\": -9.5, \"in_band\": false}, \"t\": {\"burst_db_vs_vowel\": -9.51, \"in_band\": false}, \"k\": {\"burst_db_vs_vowel\": -9.94, \"in_band\": false}, \"ts\": {\"burst_db_vs_vowel\": 0.72, \"in_band\": true}, \"s\": {\"burst_db_vs_vowel\": 0.71, \"in_band\": true}}"
+   "detail": "{\"p\": {\"burst_db_vs_vowel\": -8.75, \"in_band\": false}, \"t\": {\"burst_db_vs_vowel\": -7.3, \"in_band\": false}, \"k\": {\"burst_db_vs_vowel\": -9.04, \"in_band\": false}, \"ts\": {\"burst_db_vs_vowel\": 1.39, \"in_band\": true}, \"s\": {\"burst_db_vs_vowel\": 1.39, \"in_band\": true}}"
   },
   {
    "axis": "D",
    "check": "stop_delivered_peak_equals_registered",
-   "ok": false,
-   "detail": "stop delivery ratios {'p': 0.7829, 't': 0.6687, 'k': 0.7856, 'kʷ': 0.7856, 'pʰ': 0.7829, 'tʰ': 0.6687, 'kʰ': 0.7856, 'kʷʰ': 0.7856} — the closure envelope (sg) re-levels the burst (M3a A5)"
+   "ok": true,
+   "detail": "stop delivery ratios {'p': 1.0, 't': 1.0, 'k': 1.0, 'kʷ': 1.0, 'pʰ': 1.0, 'tʰ': 1.0, 'kʰ': 1.0, 'kʷʰ': 1.0} — the closure envelope (sg) re-levels the burst (M3a A5)"
   },
   {
    "axis": "D",
    "check": "nonstop_delivered_peak_equals_registered",
-   "ok": false,
-   "detail": "non-stop delivery ratios {'ts': 0.6687, 'tsʰ': 0.6687, 's': 0.8, 'f': 0.8, 'h': 0.8302, 'm': 0.7829, 'n': 0.6687, 'ŋ': 0.7856} (fricatives bypass sg)"
+   "ok": true,
+   "detail": "non-stop delivery ratios {'ts': 1.0, 'tsʰ': 1.0, 's': 1.0, 'f': 1.0, 'h': 1.0, 'm': 1.0, 'n': 1.0, 'ŋ': 1.0} (fricatives bypass sg)"
   },
   {
    "axis": "I4",
@@ -730,5 +730,5 @@
   },
   "recommendation": "option (i) — it satisfies both pre-registered constraints without moving either"
  },
- "verdict": "REREGISTRATION_ACCEPTED_ON_AXES_A,C,I4 | OPEN: B,D"
+ "verdict": "REREGISTRATION_ACCEPTED_ON_AXES_A,I4 | OPEN: B,C,D"
 }

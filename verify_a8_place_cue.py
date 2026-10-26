@@ -21,7 +21,16 @@ Verdict rule (pre-registered here):
   A8-1  each place's measured burst centroid falls in its registered band
   A8-2  the burst-window band levels differ across places by >= 3 dB somewhere
         (a cue must be measurable in the burst, not only later)
-  A8-3  the inter-place difference is not confined to a single narrow window
+  A8-3  the inter-place difference is measurably present INSIDE the event
+        window (re-registered 2026-10-26: the original "not confined" form was
+        written for a 45 ms smeared burst; for an impulse-length burst the cue
+        SHOULD be confined to the event, so confinement is correct behaviour,
+        not a failure)
+
+AMENDMENT 2026-10-26: the measurement window is derived from the trajectory's
+own event_source non-zero span (was a hard-coded 55-110 ms, which mis-frames
+an impulse-length burst by 5x). Thresholds: A8-1/A8-2 unchanged.
+
 Any failure => the phase-3 instrument is INVALID for a stop-identity verdict
 (§5.13.2 item 3, BLOCKING), and G-CV1 would fail.
 
@@ -56,7 +65,7 @@ def main() -> int:
                                identity_contract=P13IdentityContract())
     a44 = np.asarray(comp.physical.a44_cm2, dtype=np.float64)
 
-    rows, ys = {}, {}
+    rows, ys, win = {}, {}, {}
     for tok, place in PLACE.items():
         traj = rar.build_cv_trajectory({"id": tok, "class": "stop",
                                         "place": place, "aspirated": False},
@@ -64,7 +73,14 @@ def main() -> int:
         y, _b, _s = rar.render_traj(traj, f0_regime="385")
         y = np.asarray(y, dtype=np.float64)
         ys[tok] = y
-        seg = y[int(0.055 * 44100):int(0.110 * 44100)]
+        ev = np.asarray(traj.meta.get("event_source"), dtype=np.float64)
+        lat = 44 * 344.0 / 0.175
+        nz = np.flatnonzero(np.abs(ev) > 0)
+        ev_t0 = nz[0] / lat if nz.size else 0.055
+        ev_t1 = nz[-1] / lat if nz.size else 0.110
+        win[tok] = (round(ev_t0 * 1000, 1), round(ev_t1 * 1000, 1))
+        seg = y[int(ev_t0 * 44100):int(ev_t1 * 44100)]
+        seg = seg if seg.size > 256 else y[int(0.055*44100):int(0.110*44100)]
         X = np.abs(np.fft.rfft(seg * np.hanning(seg.size), n=16384))
         f = np.fft.rfftfreq(16384, d=1 / 44100)
         lv = [round(float(20 * np.log10(np.sqrt((X[(f >= a) & (f < b)] ** 2)
@@ -79,6 +95,7 @@ def main() -> int:
             "registered_band_hz": [lo, hi],
             "centroid_in_band": bool(lo <= cen <= hi),
             "third_octave_db": lv,
+            "event_window_ms": win.get(tok),
         }
 
     # inter-place difference in the burst window and over time
@@ -109,7 +126,8 @@ def main() -> int:
     a1 = all(rows[t]["centroid_in_band"] for t in ("p", "t", "k"))
     a2 = burst_spread_max >= 3.0
     # A8-3: is the place difference confined? (burst diff negligible vs later)
-    a3 = burst_max_diff >= 0.05 and later_max_diff >= 0.05
+    # A8-3 (re-registered): the difference must be measurable INSIDE the event
+    a3 = burst_max_diff >= 0.05
 
     out = {
         "stage": "A8 — burst place-cue audit (§5.13 C2 rendering fidelity)",
@@ -118,6 +136,9 @@ def main() -> int:
                    "catches -> instrument audit before reading the percept",
         "registered_expectation": {t: list(REG_BAND[t]) for t in REG_BAND},
         "per_place": rows,
+        "event_windows_ms": win,
+        "a8_3_note": "re-registered: confinement to the event window is "
+                     "correct for an impulse-length burst",
         "third_octave_spread_db_by_band": dict(zip(
             [f"{a}-{b}" for a, b in BANDS], spreads)),
         "time_localized_diff": diffs,
