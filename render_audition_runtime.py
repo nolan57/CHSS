@@ -60,6 +60,18 @@ EVENT_GAIN = 3e-4
 # energy 0.15 vs 0.005 were byte-identical).  EVENT_GAIN is NOT touched.
 ONSET_SOURCE_GAIN = 0.005
 SOURCE_RAMP_MS = 48.0
+# CR-2026-10-26-003 §1 (ruling A7 phase 1): the release burst gets its OWN
+# multi-frame attack so it can deliver the registered EVENT_GAIN peak while
+# respecting the source-ramp continuity bound. Raised-cosine attack, C1 at
+# both ends; the listening acceptance (phase 3) tests whether the attack is
+# perceptually equivalent to a natural release transient.
+BURST_ATTACK_MS = 45.0
+BURST_HOLD_MS = 10.0
+# start level of the dB-linear attack: 30 dB below the peak. The attack slope
+# is then start_db / attack_ms per ms => 30/45 = 0.67 dB/ms = 3.33 dB per
+# 5 ms frame, inside the ruling's 6 dB / 5 ms impulse-slope bound
+# (CR-2026-10-26-003 §2).
+BURST_START_DB = -30.0
 LF = {"tension": 0.5, "airflow": 0.4, "omega": 0.5, "larynx_r": 0.5, "attack": 0.3}
 V0 = ["a", "i", "u", "e", "o"]
 F0S = (120.0, 385.0)
@@ -168,12 +180,25 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
     clo_s = clo_ms / 1000.0
     lat_rate = 44 * 344.0 / 0.175
     b0 = int(round(clo_s * lat_rate))
-    b1 = min(ev.size, b0 + max(1, int(0.012 * 86500)))
+    # window = attack + hold (CR-2026-10-26-003 §1: the attack must be able
+    # to span multiple frames, not be clamped by a fixed 12 ms burst)
+    b1 = min(ev.size, b0 + max(1, int((BURST_ATTACK_MS + BURST_HOLD_MS)
+                                      / 1000.0 * 86500)))
     # FE-W1R-01: the release burst is a stop/fricative event.  Glide onsets
     # (class "glide", dA9_registry FE-W1R-01 additions j/w/l) are voiced
     # continuous approximants -- no burst, no aspiration, no frication.
     if cls != "glide":
-        ev[b0:b1] = EVENT_GAIN
+        # multi-frame attack (CR-2026-10-26-003 §1): raised-cosine rise over
+        # BURST_ATTACK_MS, then hold at the registered peak.
+        n_b = max(1, b1 - b0)
+        n_a = max(1, min(int(round(BURST_ATTACK_MS / 1000.0 * lat_rate)), n_b))
+        att = np.ones(n_b, dtype=np.float64)
+        # dB-linear rise from BURST_START_DB to 0 dB: the slope is constant and
+        # measurable (the ruling bounds the ATTACK SLOPE for impulse events,
+        # not the audio-envelope frame jump — CR-2026-10-26-003 §2)
+        u = np.arange(n_a, dtype=np.float64) / max(n_a - 1, 1)
+        att[:n_a] = 10.0 ** (BURST_START_DB * (1.0 - u) / 20.0)
+        ev[b0:b1] = EVENT_GAIN * att
     if aspirated:
         b2 = min(ev.size, b1 + int(0.03 * 86500))
         ev[b1:b2] = EVENT_GAIN * 0.35
@@ -203,7 +228,10 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0,
         floor = max(ONSET_SOURCE_GAIN, 1e-6)
         sg[:b0] = floor
         sg[b0:r1] = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
-        ev = ev * sg
+        # CR-2026-10-26-003 §1: the burst is NOT multiplied by the closure
+        # envelope anymore -- it carries its own attack envelope (above) whose
+        # peak IS the registered EVENT_GAIN. sg stays the VOICED-source
+        # attenuation (source_gain_t) only; geometry/event separation holds.
     # fricative: no closure state (the constriction IS the source), so no
     # closure attenuation applies -- its render is unchanged.
     use_sg = cls == "stop"
