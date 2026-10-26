@@ -231,13 +231,19 @@ def main() -> int:
 
     payload = [{"t": t["t"], "s": t["stim"], "options": t["options"],
                 "task": t["task"]} for t in seq]
-    practice_html = "".join(
-        "<div class='t'><b>练习 " + str(i + 1) + "</b><br>"
-        "<audio controls preload='none' src='" + p["stim"] + "'></audio>"
-        "<button onclick=\"document.getElementById('pa" + str(i) +
-        "').textContent='答案: " + p["truth"] + "'\">显示答案</button>"
-        "<span class='hint' id='pa" + str(i) + "'></span></div>"
-        for i, p in enumerate(practice))
+    def _practice_row(i, p):
+        if kind == "B3":
+            hidden = ("整句：我听到 + " + p["truth"] +
+                      "（句内其余音节为近似载体，只需填最后那个目标音节）")
+        else:
+            hidden = "答案: " + p["truth"]
+        return ("<div class='t'><b>练习 " + str(i + 1) + "</b><br>"
+                "<audio controls preload='none' src='" + p["stim"] + "'></audio>"
+                "<button onclick=\"document.getElementById('pa" + str(i) +
+                "').textContent='" + hidden + "'\">显示答案</button>"
+                "<span class='hint' id='pa" + str(i) + "'></span></div>")
+    practice_html = "".join(_practice_row(i, p)
+                            for i, p in enumerate(practice))
     if kind == "B3":
         # B3 rows via the DOM API: the previous innerHTML version nested single
         # quotes inside a single-quoted JS literal (oninput="...('nv'+t.t+')..."),
@@ -289,18 +295,33 @@ def main() -> int:
     instr = ("每音节为 baa1/daa1/gaa1/paa1/taa1/kaa1 之一。"
              if kind != "B3" else
              "先听完整句子，填写你听到的目标音节（粤拼），再给 1–7 自然度。")
-    html = ("<!doctype html><meta charset='utf-8'><title>" + args.set + "</title>"
-            + CSS + "<h1>" + args.set + " — 粤语塞音辨听（" + args.mode + "）</h1>"
-            "<p class='conv'><b>记法约定：</b>" + CONVENTION + "</p>"
-            + (("<p class='hint'><b>B3 说明：</b>载体句为近似合成"
-                "（我=ŋ+o；听到=tʰ+e + t+ou，认证韵母集无 -ŋ 韵尾），"
-                "仅作自然度探针。</p>") if kind == "B3" else "")
-            + "<p>" + instr + "</p>"
-            "<h2>练习（" + str(len(practice)) + " 题，可看答案；正式块无反馈）</h2>"
-            + practice_html
-            + "<h2>正式（" + str(len(seq)) + " 题）</h2><div id='q'></div>"
-            "<p><button onclick='ex()'>导出答案 JSON</button></p>"
-            "<pre id='o'></pre><script>" + js + "</script>")
+    # ---- page assembly (list-based: deep string concatenation here produced
+    # unterminated literals twice on 2026-10-26 -- keep it flat)
+    b3_task = (
+        "<p class='conv'><b>本题任务：</b>句子固定为「我听到 X」，"
+        "X 是最后那个音节（baa1/paa1/daa1/taa1/gaa1/kaa1 之一）。"
+        "句内其余音节是<b>近似合成载体</b>（我 = ŋ+o；听到 ≈ tʰ+e+t+ou，"
+        "认证韵母集无 -ŋ 韵尾），可能不像真人声，"
+        "请把注意力放在<b>最后一个音节</b>；填写该音节并给整句 1–7 自然度。</p>")
+    asp_task = "<p class='conv'><b>记法约定：</b>" + CONVENTION + "</p>"
+    parts = [
+        "<!doctype html><meta charset='utf-8'>",
+        "<title>" + args.set + "</title>",
+        CSS,
+        "<h1>" + args.set + " — 粤语塞音辨听（" + args.mode + "）</h1>",
+        b3_task if kind == "B3" else asp_task,
+        "<p>" + instr + "</p>",
+        "<h2>练习（" + str(len(practice)) + " 题，可看答案；正式块无反馈）</h2>",
+        practice_html,
+        "<h2>正式（" + str(len(seq)) + " 题）</h2>",
+        "<div id='q'></div>",
+        "<p><button onclick='ex()'>导出答案 JSON</button></p>",
+        "<pre id='o'></pre>",
+        "<script>",
+        js,
+        "</script>",
+    ]
+    html = chr(10).join(parts)
     # ---- emitted-JS syntax guard (a broken script silently empties the block,
     # which is exactly how the B3 bug shipped: practice rendered, tests did not)
     import subprocess
