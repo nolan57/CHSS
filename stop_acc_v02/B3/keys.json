@@ -1,5 +1,6 @@
 {
- "protocol": "Cantonese stop acceptance v0.2 + methodology freeze M1-M6 (2026-10-26)",
+ "build_id": "abe535f3dd2c",
+ "seed": 1011244654,
  "mode": "pretest",
  "set": "B3",
  "kind": "B3",
@@ -11,54 +12,54 @@
    "truth": "baa1"
   },
   {
-   "stim": "stim/B3_paa1.wav",
-   "truth": "paa1"
+   "stim": "stim/B3_daa1.wav",
+   "truth": "daa1"
   }
  ],
  "practice_soft_floor": 0.7,
- "b3_note": "B3 is a naturalness (L4) probe with an APPROXIMATED carrier (我 = ŋ+o; 听到 approximated as tʰ+e + t+ou, no -ŋ coda in the certified finals) — not a stop-identity acceptance metric",
+ "b3_note": "B3 is an L4 naturalness probe with an APPROXIMATED carrier (我 = ŋ+o; 听到 ≈ tʰ+e + t+ou; the certified final set has no -ŋ coda)",
  "orders": [
   {
    "t": 1,
-   "truth": "paa1",
-   "options": [],
-   "task": "B3-carrier",
-   "stim": "stim/B3_paa1.wav"
-  },
-  {
-   "t": 2,
-   "truth": "taa1",
-   "options": [],
-   "task": "B3-carrier",
-   "stim": "stim/B3_taa1.wav"
-  },
-  {
-   "t": 3,
-   "truth": "daa1",
-   "options": [],
-   "task": "B3-carrier",
-   "stim": "stim/B3_daa1.wav"
-  },
-  {
-   "t": 4,
    "truth": "baa1",
    "options": [],
    "task": "B3-carrier",
    "stim": "stim/B3_baa1.wav"
   },
   {
-   "t": 5,
+   "t": 2,
+   "truth": "daa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_daa1.wav"
+  },
+  {
+   "t": 3,
+   "truth": "kaa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_kaa1.wav"
+  },
+  {
+   "t": 4,
    "truth": "gaa1",
    "options": [],
    "task": "B3-carrier",
    "stim": "stim/B3_gaa1.wav"
   },
   {
-   "t": 6,
-   "truth": "kaa1",
+   "t": 5,
+   "truth": "paa1",
    "options": [],
    "task": "B3-carrier",
-   "stim": "stim/B3_kaa1.wav"
+   "stim": "stim/B3_paa1.wav"
+  },
+  {
+   "t": 6,
+   "truth": "taa1",
+   "options": [],
+   "task": "B3-carrier",
+   "stim": "stim/B3_taa1.wav"
   }
  ]
 }

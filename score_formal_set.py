@@ -37,8 +37,26 @@ def main() -> int:
     set_name, ans_path = sys.argv[1], sys.argv[2]
     kdir = os.path.join(ROOT, set_name)
     keys = json.load(open(os.path.join(kdir, "keys.json"), encoding="utf-8"))
-    ans = json.load(open(ans_path, encoding="utf-8"))
-    ans = ans.get("trials", ans)
+    raw = json.load(open(ans_path, encoding="utf-8"))
+    ans_build = raw.get("build") if isinstance(raw, dict) else None
+    ans = raw.get("trials", raw) if isinstance(raw, dict) else raw
+    # BUILD-FINGERPRINT GUARD (2026-10-26): a rebuilt sheet is a DIFFERENT
+    # instrument (different shuffle). Without this check, answers from one build
+    # scored against another build's keys produced nonsense -- including answers
+    # that were not even among the trial's options.
+    if keys.get("build_id"):
+        if not ans_build:
+            raise SystemExit(
+                "SCORING BLOCKED — the answers file carries no build id "
+                f"(keys build {keys['build_id']}). Re-export from the current "
+                "sheet, or re-score the matching build.")
+        if ans_build != keys["build_id"]:
+            raise SystemExit(
+                "SCORING BLOCKED — BUILD MISMATCH: answers build "
+                f"{ans_build} vs keys build {keys['build_id']}. The sheet was "
+                "rebuilt after these answers were recorded; the trial order and "
+                "option orders differ, so the answers cannot be mapped. "
+                "Re-listen on the current sheet.")
     orders = keys["orders"]
     is_b3 = keys.get("kind") == "B3"
 
@@ -55,6 +73,7 @@ def main() -> int:
                      "naturalness": a.get("naturalness")})
 
     out = {"stage": f"formal-set scoring — {set_name}", "mode": keys.get("mode"),
+           "build_id": keys.get("build_id"), "answers_build": ans_build,
            "per_cell_reps": keys.get("per_cell_reps"),
            "answers_file": os.path.basename(ans_path)}
 
