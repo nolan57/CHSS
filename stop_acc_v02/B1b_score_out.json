@@ -1,34 +1,35 @@
 {
  "stage": "B1b re-run (aspiration 2AFC, randomised options, practice)",
- "answers_file": "B1b_answers.json",
+ "answers_file": "B1b_answers_2.json",
  "n": 24,
- "correct": 22,
- "accuracy": 0.9167,
+ "correct": 16,
+ "accuracy": 0.6667,
  "wilson95": [
-  0.7415,
-  0.9768
+  0.4671,
+  0.8203
  ],
  "option_position_counts": {
-  "0": 15,
-  "1": 9
+  "0": 17,
+  "1": 7
  },
  "confusion": {
   "kaa1": {
    "kaa1": 4
   },
   "daa1": {
-   "daa1": 4
+   "taa1": 4
   },
   "baa1": {
-   "baa1": 4
+   "baa1": 3,
+   "paa1": 1
   },
   "gaa1": {
-   "gaa1": 3,
-   "kaa1": 1
+   "gaa1": 2,
+   "kaa1": 2
   },
   "taa1": {
-   "taa1": 3,
-   "daa1": 1
+   "daa1": 1,
+   "taa1": 3
   },
   "paa1": {
    "paa1": 4
@@ -38,7 +39,7 @@
   "accuracy": 0.7,
   "ci_lower": 0.55
  },
- "verdict": "L3_PASS",
+ "verdict": "L3_FAIL",
  "rows": [
   {
    "t": 1,
@@ -70,8 +71,8 @@
     "daa1"
    ],
    "stim": "stim/B1b_daa1_0.wav",
-   "answer": "daa1",
-   "correct": true
+   "answer": "taa1",
+   "correct": false
   },
   {
    "t": 4,
@@ -103,8 +104,8 @@
     "kaa1"
    ],
    "stim": "stim/B1b_gaa1_2.wav",
-   "answer": "gaa1",
-   "correct": true
+   "answer": "kaa1",
+   "correct": false
   },
   {
    "t": 7,
@@ -136,8 +137,8 @@
     "daa1"
    ],
    "stim": "stim/B1b_taa1_2.wav",
-   "answer": "taa1",
-   "correct": true
+   "answer": "daa1",
+   "correct": false
   },
   {
    "t": 10,
@@ -147,8 +148,8 @@
     "daa1"
    ],
    "stim": "stim/B1b_daa1_2.wav",
-   "answer": "daa1",
-   "correct": true
+   "answer": "taa1",
+   "correct": false
   },
   {
    "t": 11,
@@ -158,8 +159,8 @@
     "daa1"
    ],
    "stim": "stim/B1b_daa1_3.wav",
-   "answer": "daa1",
-   "correct": true
+   "answer": "taa1",
+   "correct": false
   },
   {
    "t": 12,
@@ -169,8 +170,8 @@
     "gaa1"
    ],
    "stim": "stim/B1b_gaa1_3.wav",
-   "answer": "gaa1",
-   "correct": true
+   "answer": "kaa1",
+   "correct": false
   },
   {
    "t": 13,
@@ -180,8 +181,8 @@
     "baa1"
    ],
    "stim": "stim/B1b_baa1_2.wav",
-   "answer": "baa1",
-   "correct": true
+   "answer": "paa1",
+   "correct": false
   },
   {
    "t": 14,
@@ -191,8 +192,8 @@
     "daa1"
    ],
    "stim": "stim/B1b_taa1_1.wav",
-   "answer": "daa1",
-   "correct": false
+   "answer": "taa1",
+   "correct": true
   },
   {
    "t": 15,
@@ -246,8 +247,8 @@
     "gaa1"
    ],
    "stim": "stim/B1b_gaa1_1.wav",
-   "answer": "kaa1",
-   "correct": false
+   "answer": "gaa1",
+   "correct": true
   },
   {
    "t": 20,
@@ -301,8 +302,8 @@
     "taa1"
    ],
    "stim": "stim/B1b_daa1_1.wav",
-   "answer": "daa1",
-   "correct": true
+   "answer": "taa1",
+   "correct": false
   }
  ]
 }
