@@ -1,0 +1,51 @@
+{
+ "tool": "run_all_gates — composite regression",
+ "date": "2026-10-28 00:05",
+ "mode": "quick",
+ "results": {
+  "envelope_gate": {
+   "status": "PASS",
+   "verdict": "RENDER_ENVELOPE_GATE_PASS",
+   "elapsed_s": 203.8,
+   "returncode": 0
+  },
+  "a8_place_cue": {
+   "status": "PASS (rc=0, no explicit verdict)",
+   "verdict": "UNKNOWN",
+   "elapsed_s": 17.4,
+   "returncode": 0
+  },
+  "polyu_similarity": {
+   "status": "PASS (rc=0, no explicit verdict)",
+   "verdict": "UNKNOWN",
+   "elapsed_s": 30.5,
+   "returncode": 0
+  },
+  "l1_stop_acoustics": {
+   "status": "PASS (rc=0, no explicit verdict)",
+   "verdict": "UNKNOWN",
+   "elapsed_s": 33.0,
+   "returncode": 0
+  },
+  "zw00b_registry": {
+   "status": "PASS (rc=0, no explicit verdict)",
+   "verdict": "UNKNOWN",
+   "elapsed_s": 0.2,
+   "returncode": 0
+  },
+  "corpus_similarity": {
+   "status": "SKIPPED (--quick)"
+  },
+  "dimension_audit": {
+   "status": "SKIPPED (--quick)"
+  }
+ },
+ "summary": {
+  "pass": 5,
+  "fail": 0,
+  "skipped": 2,
+  "total": 5,
+  "elapsed_s": 285.1
+ },
+ "verdict": "ALL_GATES_PASS"
+}
