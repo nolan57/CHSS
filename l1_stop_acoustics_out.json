@@ -18,8 +18,8 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -11.32,
-   "burst_centroid_hz": 1413.0,
+   "burst_rms_rel_vowel_db": -11.28,
+   "burst_centroid_hz": 819.2,
    "registered_band_hz": [
     400,
     1500
@@ -62,13 +62,13 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -11.33,
-   "burst_centroid_hz": 1418.3,
+   "burst_rms_rel_vowel_db": -12.39,
+   "burst_centroid_hz": 2068.4,
    "registered_band_hz": [
     400,
     1500
    ],
-   "centroid_in_registered_band": true,
+   "centroid_in_registered_band": false,
    "voicing_onset_s": 0.1188,
    "VOT_ms": 63.8,
    "F2_F3_transition_hz": [
@@ -106,13 +106,13 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -10.29,
-   "burst_centroid_hz": 3262.2,
+   "burst_rms_rel_vowel_db": -8.93,
+   "burst_centroid_hz": 589.2,
    "registered_band_hz": [
     2500,
     4500
    ],
-   "centroid_in_registered_band": true,
+   "centroid_in_registered_band": false,
    "voicing_onset_s": 0.0789,
    "VOT_ms": 23.9,
    "F2_F3_transition_hz": [
@@ -150,13 +150,13 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -10.3,
-   "burst_centroid_hz": 2771.7,
+   "burst_rms_rel_vowel_db": -11.84,
+   "burst_centroid_hz": 1998.7,
    "registered_band_hz": [
     2500,
     4500
    ],
-   "centroid_in_registered_band": true,
+   "centroid_in_registered_band": false,
    "voicing_onset_s": 0.1188,
    "VOT_ms": 63.8,
    "F2_F3_transition_hz": [
@@ -194,8 +194,8 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -12.04,
-   "burst_centroid_hz": 2309.8,
+   "burst_rms_rel_vowel_db": -14.04,
+   "burst_centroid_hz": 1610.0,
    "registered_band_hz": [
     1500,
     2500
@@ -238,8 +238,8 @@
     45.0,
     65.0
    ],
-   "burst_rms_rel_vowel_db": -12.05,
-   "burst_centroid_hz": 2215.1,
+   "burst_rms_rel_vowel_db": -12.02,
+   "burst_centroid_hz": 2098.0,
    "registered_band_hz": [
     1500,
     2500
@@ -295,9 +295,9 @@
     "delta_ge_10ms": true
    }
   },
-  "centroid_all_in_band": true,
+  "centroid_all_in_band": false,
   "vot_all_delta_ge_10ms": true
  },
  "interpretation_rule": "centroid and VOT may NOT decide place or aspiration class alone (protocol §4) — read together with the listening results",
- "verdict": "L1_PASS — all burst centroids in their registered bands and every aspiration pair shows VOT delta >= 10 ms"
+ "verdict": "L1_PARTIAL — see per-syllable rows"
 }
