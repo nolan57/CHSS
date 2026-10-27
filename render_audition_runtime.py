@@ -155,9 +155,9 @@ def build_cv_trajectory(ini_spec, a44_vowel, f0=120.0, burst_gain_db=0.0,
     }.get(place, [33, 38])
     lo, hi = int(band[0]), int(band[1])
     PLACE_POSTURE = {
-        "labial":   {"bands": [(36, 44)], "mult": 0.55},
-        "alveolar": {"bands": [(24, 36)], "mult": 0.55},
-        "velar":    {"bands": [(10, 24)], "mult": 0.55},
+        "labial":   {"bands": [(36, 44)], "mult": 0.35},
+        "alveolar": {"bands": [(24, 36)], "mult": 0.35},
+        "velar":    {"bands": [(10, 24)], "mult": 0.35},
     }
     posture = PLACE_POSTURE.get(place) if (
         place_posture and ini_spec.get("class") in ("stop", "fricative",
