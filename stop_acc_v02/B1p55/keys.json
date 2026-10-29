@@ -1,0 +1,263 @@
+{
+ "build_id": "677a7303eb57",
+ "seed": 217386293,
+ "mode": "pretest",
+ "set": "B1p55",
+ "kind": "B1",
+ "posture_mult": 0.55,
+ "per_cell_reps": 4,
+ "convention": "baa1 / daa1 / gaa1 = 不送气；paa1 / taa1 / kaa1 = 送气。送气音在释放后有一段送气噪声，声带振动更晚开始。",
+ "practice": [
+  {
+   "stim": "stim/B1p55_daa1_3.wav",
+   "truth": "daa1"
+  },
+  {
+   "stim": "stim/B1p55_baa1_2.wav",
+   "truth": "baa1"
+  }
+ ],
+ "practice_soft_floor": 0.7,
+ "orders": [
+  {
+   "t": 1,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_daa1_3.wav"
+  },
+  {
+   "t": 2,
+   "truth": "baa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_baa1_2.wav"
+  },
+  {
+   "t": 3,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_baa1_0.wav"
+  },
+  {
+   "t": 4,
+   "truth": "baa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_baa1_3.wav"
+  },
+  {
+   "t": 5,
+   "truth": "baa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_baa1_1.wav"
+  },
+  {
+   "t": 6,
+   "truth": "taa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_taa1_1.wav"
+  },
+  {
+   "t": 7,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_paa1_0.wav"
+  },
+  {
+   "t": 8,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_taa1_3.wav"
+  },
+  {
+   "t": 9,
+   "truth": "paa1",
+   "options": [
+    "paa1",
+    "baa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_paa1_3.wav"
+  },
+  {
+   "t": 10,
+   "truth": "daa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_daa1_1.wav"
+  },
+  {
+   "t": 11,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_kaa1_1.wav"
+  },
+  {
+   "t": 12,
+   "truth": "paa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_paa1_1.wav"
+  },
+  {
+   "t": 13,
+   "truth": "taa1",
+   "options": [
+    "daa1",
+    "taa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_taa1_0.wav"
+  },
+  {
+   "t": 14,
+   "truth": "taa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_taa1_2.wav"
+  },
+  {
+   "t": 15,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_kaa1_0.wav"
+  },
+  {
+   "t": 16,
+   "truth": "gaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_gaa1_1.wav"
+  },
+  {
+   "t": 17,
+   "truth": "daa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_daa1_2.wav"
+  },
+  {
+   "t": 18,
+   "truth": "paa1",
+   "options": [
+    "baa1",
+    "paa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_paa1_2.wav"
+  },
+  {
+   "t": 19,
+   "truth": "gaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_gaa1_2.wav"
+  },
+  {
+   "t": 20,
+   "truth": "gaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_gaa1_3.wav"
+  },
+  {
+   "t": 21,
+   "truth": "daa1",
+   "options": [
+    "taa1",
+    "daa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_daa1_0.wav"
+  },
+  {
+   "t": 22,
+   "truth": "kaa1",
+   "options": [
+    "gaa1",
+    "kaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_kaa1_3.wav"
+  },
+  {
+   "t": 23,
+   "truth": "gaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_gaa1_0.wav"
+  },
+  {
+   "t": 24,
+   "truth": "kaa1",
+   "options": [
+    "kaa1",
+    "gaa1"
+   ],
+   "task": "2AFC-aspiration",
+   "stim": "stim/B1p55_kaa1_2.wav"
+  }
+ ]
+}
