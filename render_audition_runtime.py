@@ -87,10 +87,10 @@ BURST_START_DB = -6.0
 #   labial ~1290-1948, alveolar ~1255-1771 (d) / 1743-3845 (t),
 #   velar ~2245-2483
 PLACE_BURST_BAND_HZ = {
-    "labial": (150.0, 800.0),
-    "labial_asp": (800.0, 2500.0),
-    "alveolar": (80.0, 650.0),
-    "alveolar_asp": (800.0, 2500.0),
+    "labial": (400.0, 2500.0),
+    "labial_asp": (400.0, 2500.0),
+    "alveolar": (200.0, 2000.0),
+    "alveolar_asp": (200.0, 2000.0),
     "velar": (600.0, 1800.0),
     "velar_asp": (1200.0, 2400.0),
     "palatal": (2000.0, 4000.0),
