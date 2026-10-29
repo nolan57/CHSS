@@ -1,0 +1,99 @@
+{
+ "stage": "B1b pooled multi-session (identical stimuli, 0.55 posture + pre-PolyU burst bands, byte-identical since 2026-10-26)",
+ "date": "2026-10-30",
+ "stimuli_note": "all sessions ran on the byte-identical stim built 2026-10-26 21:30; file mtimes unchanged; build_b1b_rerun.py re-renders nothing — the 'posture 0.35' label for s2 in commit 0aed686 was a record error",
+ "per_session": [
+  {
+   "session": "s1",
+   "date": "2026-10-26",
+   "answers_file": "B1b_answers.json",
+   "n": 24,
+   "correct": 22,
+   "accuracy": 0.9167,
+   "wilson95": [
+    0.7415,
+    0.9768
+   ],
+   "option_position_counts": {
+    "0": 15,
+    "1": 9
+   },
+   "p_asp_given_asp": 0.9167,
+   "p_asp_given_unasp": 0.0833,
+   "fixed_choice_pairs": [],
+   "degenerate_strategy": false
+  },
+  {
+   "session": "s2",
+   "date": "2026-10-27",
+   "answers_file": "B1b_answers_2.json",
+   "n": 24,
+   "correct": 16,
+   "accuracy": 0.6667,
+   "wilson95": [
+    0.4671,
+    0.8203
+   ],
+   "option_position_counts": {
+    "0": 17,
+    "1": 7
+   },
+   "p_asp_given_asp": 0.9167,
+   "p_asp_given_unasp": 0.5833,
+   "fixed_choice_pairs": [],
+   "degenerate_strategy": false
+  },
+  {
+   "session": "s3",
+   "date": "2026-10-30",
+   "answers_file": "B1b_answers_3.json",
+   "n": 24,
+   "correct": 12,
+   "accuracy": 0.5,
+   "wilson95": [
+    0.3143,
+    0.6857
+   ],
+   "option_position_counts": {
+    "0": 15,
+    "1": 9
+   },
+   "p_asp_given_asp": 0.6667,
+   "p_asp_given_unasp": 0.6667,
+   "fixed_choice_pairs": [
+    "alveolar",
+    "labial",
+    "velar"
+   ],
+   "degenerate_strategy": true
+  }
+ ],
+ "pooled": {
+  "n": 72,
+  "correct": 50,
+  "accuracy": 0.6944,
+  "wilson95": [
+   0.5805,
+   0.7887
+  ],
+  "verdict": "L3_FAIL"
+ },
+ "session_level": {
+  "n_sessions": 3,
+  "mean_accuracy": 0.6945,
+  "sd": 0.2097,
+  "t_interval95": [
+   0.1734,
+   1.0
+  ],
+  "verdict": "L3_FAIL"
+ },
+ "noise_implication": "between-session SD 0.210 on identical audio exceeds several cross-config differences previously treated as findings (0.917 vs 0.792 = 0.125; 0.792 vs 0.700 = 0.092); single-session 24-trial comparisons cannot support config attribution — the B1p55 'burst bands guilty' ruling is DOWNGRADED to not established, and the 20-30 participant formal panel is the only instrument with adequate power",
+ "metadata_gap": "answer exports carry no listener id, timestamp or practice-block record; sessions cannot be attributed to listeners and post-hoc exclusion rules cannot be pre-registered retroactively — listener metadata must be captured by future exports",
+ "exclusion_policy": "no session excluded: the M1-M6 freeze has no pre-registered degenerate-response exclusion rule, so s3's fixed-choice strategy is reported as an observation, not a basis for removal",
+ "floors": {
+  "accuracy": 0.7,
+  "ci_lower": 0.55
+ },
+ "verdict": "B1B_POOL_FAIL"
+}

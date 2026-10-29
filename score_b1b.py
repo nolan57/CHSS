@@ -1,15 +1,24 @@
 # -*- coding: utf-8 -*-
 """score_b1b: score the B1b re-run (randomised options + practice).
 
-Usage:  python -X utf8 score_b1b.py <B1b_answers.json>
+Usage:
+  python -X utf8 score_b1b.py <B1b_answers.json>
+  python -X utf8 score_b1b.py <answers.json> --keys stop_acc_v02/B1p55/keys.json \
+      --out stop_acc_v02/B1p55_score_out.json
 
 Reports accuracy with Wilson 95 % CI, the confusion matrix, and — critically
 for this re-run — the OPTION-POSITION distribution, so a position strategy can
 be ruled in or out directly. Verdict uses the protocol's L3 floor
 (accuracy >= 0.70 with CI lower bound >= 0.55).
+
+Multi-session note (2026-10-30): the B1b stimuli are byte-identical across all
+sessions (built 2026-10-26 21:30, never re-rendered), so per-session evidence
+files are scored separately (score_b1b_s{1,2,3}_out.json) and pooled by
+score_b1b_pool.py. Do not overwrite one shared evidence file per session.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
@@ -32,10 +41,13 @@ def wilson(k, n, z=1.96):
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        raise SystemExit("usage: score_b1b.py <B1b_answers.json>")
-    keys = json.load(open(KEYS, encoding="utf-8"))
-    ans = json.load(open(sys.argv[1], encoding="utf-8"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("answers")
+    ap.add_argument("--keys", default=KEYS)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+    keys = json.load(open(args.keys, encoding="utf-8"))
+    ans = json.load(open(args.answers, encoding="utf-8"))
     ans = ans.get("trials", ans)
     rows, pos = [], {0: 0, 1: 0}
     for it in keys["orders"]:
@@ -55,7 +67,7 @@ def main() -> int:
     ok = rate[0] >= FLOOR and rate[1] >= CI_FLOOR
     out = {
         "stage": "B1b re-run (aspiration 2AFC, randomised options, practice)",
-        "answers_file": os.path.basename(sys.argv[1]),
+        "answers_file": os.path.basename(args.answers),
         "n": n, "correct": k, "accuracy": rate[0],
         "wilson95": [rate[1], rate[2]],
         "option_position_counts": pos,
@@ -64,13 +76,14 @@ def main() -> int:
         "verdict": "L3_PASS" if ok else "L3_FAIL",
         "rows": rows,
     }
-    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"accuracy {k}/{n} = {rate[0]:.3f} CI95 [{rate[1]:.3f}, {rate[2]:.3f}]")
+    json.dump(out, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{os.path.basename(args.answers)}: accuracy {k}/{n} = {rate[0]:.3f} "
+          f"CI95 [{rate[1]:.3f}, {rate[2]:.3f}]")
     print("option-position counts:", pos)
     for t in sorted(conf):
         print(f"  {t}: {conf[t]}")
     print("VERDICT:", out["verdict"])
-    print("evidence ->", OUT)
+    print("evidence ->", args.out)
     return 0
 
 
