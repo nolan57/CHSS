@@ -1,0 +1,128 @@
+{
+ "protocol": "B3c-2 — B3c instrument on the nasal-branch sentence stack (fill-in + naturalness)",
+ "build_id": "5bee07088f15",
+ "seed": 636967205,
+ "mode": "pretest",
+ "set": "B3C2",
+ "kind": "B3c-2",
+ "base_f0": 340.0,
+ "stack": {
+  "nasal_branch": true,
+  "coarticulation_blending": true,
+  "tone_contours": true,
+  "burst_bands": "HEAD compromise per-place bands"
+ },
+ "ab_reference": "b3_carrier (B3c): 0.167 exact / 5.0 naturalness / labial collapse",
+ "convention": "每题是一个完整句子「我听到 X」，X 是最后那个音节。请填入你听到的最后一个音节（粤拼），并给整句 1–7 自然度分。粤拼约定：b/d/g 不送气，p/t/k 送气。",
+ "practice": [
+  {
+   "stim": "stim/B3C2_baa1.wav",
+   "truth": "baa1"
+  },
+  {
+   "stim": "stim/B3C2_paa1.wav",
+   "truth": "paa1"
+  }
+ ],
+ "practice_soft_floor": 0.7,
+ "targets": [
+  {
+   "jyutping": "baa1"
+  },
+  {
+   "jyutping": "paa1"
+  },
+  {
+   "jyutping": "daa1"
+  },
+  {
+   "jyutping": "taa1"
+  },
+  {
+   "jyutping": "gaa1"
+  },
+  {
+   "jyutping": "kaa1"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "stim/SC_nei5hou2maa3.wav",
+   "hanzi": "你好吗",
+   "duration_s": 0.86
+  },
+  {
+   "file": "stim/SC_ngotengdou3maa4maa1.wav",
+   "hanzi": "我听到妈妈",
+   "duration_s": 1.63
+  },
+  {
+   "file": "stim/SC_nei5tengdou3ngo5.wav",
+   "hanzi": "你听到我",
+   "duration_s": 1.32
+  }
+ ],
+ "limitation": "nasal profile = A4 static approximation (not certified); tone registers approximated; sentence set is 我听到 + target as in B3c",
+ "orders": [
+  {
+   "t": 1,
+   "truth": "kaa1",
+   "stim": "stim/B3C2_kaa1.wav"
+  },
+  {
+   "t": 2,
+   "truth": "paa1",
+   "stim": "stim/B3C2_paa1.wav"
+  },
+  {
+   "t": 3,
+   "truth": "paa1",
+   "stim": "stim/B3C2_paa1.wav"
+  },
+  {
+   "t": 4,
+   "truth": "daa1",
+   "stim": "stim/B3C2_daa1.wav"
+  },
+  {
+   "t": 5,
+   "truth": "baa1",
+   "stim": "stim/B3C2_baa1.wav"
+  },
+  {
+   "t": 6,
+   "truth": "kaa1",
+   "stim": "stim/B3C2_kaa1.wav"
+  },
+  {
+   "t": 7,
+   "truth": "taa1",
+   "stim": "stim/B3C2_taa1.wav"
+  },
+  {
+   "t": 8,
+   "truth": "gaa1",
+   "stim": "stim/B3C2_gaa1.wav"
+  },
+  {
+   "t": 9,
+   "truth": "gaa1",
+   "stim": "stim/B3C2_gaa1.wav"
+  },
+  {
+   "t": 10,
+   "truth": "daa1",
+   "stim": "stim/B3C2_daa1.wav"
+  },
+  {
+   "t": 11,
+   "truth": "taa1",
+   "stim": "stim/B3C2_taa1.wav"
+  },
+  {
+   "t": 12,
+   "truth": "baa1",
+   "stim": "stim/B3C2_baa1.wav"
+  }
+ ]
+}

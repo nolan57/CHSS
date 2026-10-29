@@ -208,9 +208,31 @@ class KLRenderer(Renderer):
             areas_lat = geoms[i0] * (1.0 - w) + geoms[i1] * w
         areas_lat = np.clip(areas_lat.astype(np.float32), 0.3e-4, None)
 
+        # Nasal branch (DR DSS_Nasal_Branch_Sentence_Extension_DR_2026-10-30
+        # §3.2): optional trajectory-level nasal profile series. Frame-rate
+        # (T, N_NASAL) rows expanded to lattice length with the same linear
+        # interpolation as the oral geometry; row 0 is the velar-port area.
+        # Absent key -> no nasal argument -> byte-identical renderer.
+        nasal_lat = None
+        nasal_meta = (trajectory.meta or {}).get("nasal_areas_t") \
+            if getattr(trajectory, "meta", None) else None
+        if nasal_meta is not None:
+            nasal_frames = np.asarray(nasal_meta, dtype=np.float32)
+            if nasal_frames.ndim != 2 or nasal_frames.shape[0] != T:
+                raise ValueError(
+                    f"nasal_areas_t must be (T={T}, N_NASAL), got "
+                    f"{nasal_frames.shape}")
+            if T == 1:
+                nasal_lat = np.repeat(nasal_frames, n_lat, axis=0)
+            else:
+                nasal_lat = (nasal_frames[i0] * (1.0 - w)
+                             + nasal_frames[i1] * w)
+            nasal_lat = np.clip(nasal_lat.astype(np.float32), 0.0, None)
+
         # optional event source from trajectory meta (consonant bursts)
         ev_lat = trajectory.meta.get("event_source") if getattr(trajectory, "meta", None) else None
         ev_node = trajectory.meta.get("event_node") if getattr(trajectory, "meta", None) else None
+        ev_node_t = trajectory.meta.get("event_node_t") if getattr(trajectory, "meta", None) else None
         ev_t = None
         if ev_lat is not None:
             ev = np.asarray(ev_lat, dtype=np.float32).reshape(-1)
@@ -218,6 +240,15 @@ class KLRenderer(Renderer):
                 ev = np.interp(np.linspace(0, 1, n_lat),
                                np.linspace(0, 1, max(ev.size, 1)), ev).astype(np.float32)
             ev_t = torch.from_numpy(ev)[None, :]
+        # multi-stop sentences: per-sample junction index (-1 = silent)
+        ev_node_arg = None
+        if ev_node_t is not None:
+            ev_node_arg = np.asarray(ev_node_t, dtype=np.int64).reshape(-1)
+            if ev_node_arg.size != n_lat:
+                raise ValueError(
+                    f"event_node_t size {ev_node_arg.size} != lattice {n_lat}")
+        elif ev_node is not None:
+            ev_node_arg = int(ev_node)
 
         with torch.no_grad():
             p_lat = wg.forward_varying(
@@ -225,7 +256,9 @@ class KLRenderer(Renderer):
                 u_lat,
                 update_every=64,
                 event_source=ev_t,
-                event_node=int(ev_node) if ev_node is not None else None,
+                event_node=ev_node_arg,
+                nasal_areas_t=(torch.from_numpy(nasal_lat)
+                               if nasal_lat is not None else None),
             )
             p_out = F.interpolate(
                 p_lat.unsqueeze(1), size=n_src, mode="linear",

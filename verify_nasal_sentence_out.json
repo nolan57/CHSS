@@ -1,0 +1,30 @@
+{
+ "stage": "nasal-branch extension + full-sentence rendering gates",
+ "date": "2026-10-30",
+ "dr": "docs/design/DSS_Nasal_Branch_Sentence_Extension_DR_2026-10-30.md",
+ "gates_pass": [
+  "N-G1 velum-closed bit-exact vs no-nasal",
+  "N-G5 prefix equivalence (port opens at S/2)",
+  "N-G5b output actually changes after opening",
+  "N-G3 nasal murmur present (m-closure vs b-closure >= 15 dB)",
+  "N-G4a murmur low-band dominant (150-500 Hz)",
+  "N-G4b murmur spectral range >= 20 dB (antiformant nulls)",
+  "N-G6 sentence render finite + bounded",
+  "N-G2 A4 static nasal gate regression"
+ ],
+ "gates_fail": [],
+ "measurements": {
+  "N-G1_max_diff": 0.0,
+  "N-G5_prefix_max_diff": 0.0,
+  "N-G5b_change_after_open": 6.7726826667785645,
+  "N-G3_m_closure_dbfs": -7.73,
+  "N-G3_b_closure_dbfs": -31.68,
+  "N-G3_delta_db": 23.95,
+  "N-G4_low_band_db": 49.35,
+  "N-G4_mid_band_db": 27.92,
+  "N-G4_spectral_range_db": 149.15,
+  "N-G6_peak": 0.8,
+  "N-G6_growth_db": -5.76
+ },
+ "verdict": "NASAL_SENTENCE_GATES_PASS"
+}

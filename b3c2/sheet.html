@@ -1,0 +1,19 @@
+<!doctype html><meta charset='utf-8'>
+<title>B3c-2 — 载体句（鼻支整句栈）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}audio{width:100%;margin:4px 0}.t{border-top:1px solid #ddd;padding:14px 0}.hint{color:#666;font-size:13px}button{padding:6px 14px;font-size:14px}.conv{background:#f4f4f4;padding:10px;border-radius:6px}input[type=text]{padding:4px 8px;font-size:15px}input[type=range]{width:200px}</style>
+<h1>B3c-2 — 载体句听辨（鼻支 + 连读 + 声调）</h1>
+<p class='conv'><b>说明：</b>每题是一个完整句子「我听到 X」，X 是最后那个音节。请填入你听到的最后一个音节（粤拼），并给整句 1–7 自然度分。粤拼约定：b/d/g 不送气，p/t/k 送气。</p>
+<p class='hint'>构建指纹 5bee07088f15 · 被试编号：<input type='text' id='lid' size='10' placeholder='必填'>（导出时会随答案一起保存）</p>
+<h2>练习（2 题，可看答案；正式块无反馈）</h2>
+<div class='t'><b>练习 1</b><br><audio controls preload='none' src='stim/B3C2_baa1.wav'></audio><button onclick="document.getElementById('pa0').textContent='答案: baa1'">显示答案</button><span class='hint' id='pa0'></span></div><div class='t'><b>练习 2</b><br><audio controls preload='none' src='stim/B3C2_paa1.wav'></audio><button onclick="document.getElementById('pa1').textContent='答案: paa1'">显示答案</button><span class='hint' id='pa1'></span></div>
+<h2>正式（12 题）</h2>
+<div id='q'></div>
+<p><button onclick='ex()'>导出答案 JSON</button></p>
+<pre id='o'></pre>
+<h2>附加：展示句（不计分，自由听）</h2>
+<p class='hint'>以下句子展示了新渲染栈的鼻音声母/韵尾与声调：你会听到完整的多音节句子。</p>
+<div class='t'><b>你好吗</b> <span class='hint'>0.86s</span><br><audio controls preload='none' src='stim/SC_nei5hou2maa3.wav'></audio></div><div class='t'><b>我听到妈妈</b> <span class='hint'>1.63s</span><br><audio controls preload='none' src='stim/SC_ngotengdou3maa4maa1.wav'></audio></div><div class='t'><b>你听到我</b> <span class='hint'>1.32s</span><br><audio controls preload='none' src='stim/SC_nei5tengdou3ngo5.wav'></audio></div>
+<script>
+var q=document.getElementById('q');T.forEach(function(t){var d=document.createElement('div');d.className='t';var b=document.createElement('b');b.textContent='#'+t.t;d.appendChild(b);var au=document.createElement('audio');au.controls=true;au.preload='none';au.src=t.s;d.appendChild(au);var fl=document.createElement('div');fl.appendChild(document.createTextNode('填空：我听到 '));var inp=document.createElement('input');inp.type='text';inp.id='f'+t.t;inp.size=8;inp.placeholder='听到的音节';fl.appendChild(inp);d.appendChild(fl);var na=document.createElement('div');na.appendChild(document.createTextNode('自然度 1-7：'));var rg=document.createElement('input');rg.type='range';rg.min=1;rg.max=7;rg.value=4;rg.id='n'+t.t;var sp=document.createElement('span');sp.id='nv'+t.t;sp.textContent='4';rg.oninput=function(){sp.textContent=rg.value;};na.appendChild(rg);na.appendChild(sp);d.appendChild(na);q.appendChild(d);});
+const BUILD="5bee07088f15";const T=[{"t": 1, "s": "stim/B3C2_kaa1.wav"}, {"t": 2, "s": "stim/B3C2_paa1.wav"}, {"t": 3, "s": "stim/B3C2_paa1.wav"}, {"t": 4, "s": "stim/B3C2_daa1.wav"}, {"t": 5, "s": "stim/B3C2_baa1.wav"}, {"t": 6, "s": "stim/B3C2_kaa1.wav"}, {"t": 7, "s": "stim/B3C2_taa1.wav"}, {"t": 8, "s": "stim/B3C2_gaa1.wav"}, {"t": 9, "s": "stim/B3C2_gaa1.wav"}, {"t": 10, "s": "stim/B3C2_daa1.wav"}, {"t": 11, "s": "stim/B3C2_taa1.wav"}, {"t": 12, "s": "stim/B3C2_baa1.wav"}];function ex(){var lid=document.getElementById('lid').value||null;var o={};T.forEach(function(t){o[t.t]={answer:(document.getElementById('f'+t.t).value||null),naturalness:Number(document.getElementById('n'+t.t).value)};});var b=new Blob([JSON.stringify({listener:lid,build:BUILD,trials:o},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='B3C2_answers.json';a.click();document.getElementById('o').textContent='exported';}
+</script>

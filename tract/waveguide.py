@@ -46,6 +46,7 @@ the input area profile and to the source signal.
 """
 import math
 
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -243,13 +244,24 @@ class TractWaveguide(nn.Module):
         return out
 
     def forward_varying(self, areas_t, source, update_every=64,
-                        event_source=None, event_node=None):
+                        event_source=None, event_node=None,
+                        nasal_areas_t=None, velum_idx=22):
         """Time-varying geometry: areas_t is (S, N_SEG) or (1, S, N_SEG).
 
         Scattering coefficients are refreshed every `update_every` lattice
         samples from the instantaneous area row (piecewise-constant areas).
         This is the trajectory-faithful path used by KLRenderer — not a
         phoneme wav concat.
+
+        Nasal branch (DR DSS_Nasal_Branch_Sentence_Extension_DR_2026-10-30
+        §3.1, additive): `nasal_areas_t` is (S, N_NASAL) lattice-rate nasal
+        profile rows, row 0 = velar-port area.  Port row <= velum_thresh
+        detaches the branch (NO junction override, nasal state rings down
+        through wall loss, nostril radiation adds exactly 0) so an all-zero
+        `nasal_areas_t` is bit-identical to the no-nasal call (gate N-G1).
+        Port open -> the same 3-way pressure-node override as the static
+        `forward` at `velum_idx`, and the nostril radiation
+        (1 + r_nostril) * fn[:, -1] sums with the lip output.
         """
         if areas_t.dim() == 3:
             areas_t = areas_t[0]
@@ -264,6 +276,16 @@ class TractWaveguide(nn.Module):
         B = src.shape[0]
         if B != 1:
             raise ValueError("forward_varying supports batch=1")
+        if nasal_areas_t is not None:
+            if nasal_areas_t.dim() == 3:
+                nasal_areas_t = nasal_areas_t[0]
+            if nasal_areas_t.dim() != 2 or nasal_areas_t.shape[0] != S:
+                raise ValueError(
+                    "nasal_areas_t must be (S, N_NASAL) matching areas_t "
+                    f"length {S}, got {tuple(nasal_areas_t.shape)}")
+            N_nas = nasal_areas_t.shape[1]
+            if not (1 <= velum_idx <= N - 1):
+                raise ValueError(f"velum_idx {velum_idx} out of range for N={N}")
         eps = self.eps
         update_every = max(1, int(update_every))
         r_lip = self.r_lip
@@ -273,8 +295,40 @@ class TractWaveguide(nn.Module):
         b = torch.zeros(1, N, dtype=areas_t.dtype, device=areas_t.device)
         out = torch.empty(1, S, dtype=areas_t.dtype, device=areas_t.device)
 
+        has_nasal = nasal_areas_t is not None
+        if has_nasal:
+            fn = torch.zeros(1, N_nas, dtype=areas_t.dtype,
+                             device=areas_t.device)
+            bn = torch.zeros(1, N_nas, dtype=areas_t.dtype,
+                             device=areas_t.device)
+            loss_n = self._loss
+
         # cached coefficients
         r_j = t_f = t_b = rg = k = None
+        r_jn = t_fn = t_bn = None
+
+        # normalize event_node once: scalar int -> per-sample constant;
+        # (S,) array/tensor -> per-sample junction (-1 = silent)
+        ev_node_arr = None
+        ev_node_scalar = None
+        if event_source is not None and event_node is not None:
+            if torch.is_tensor(event_node):
+                ev_node_arr = event_node.detach().cpu().numpy().reshape(-1) \
+                    if event_node.numel() > 1 else None
+                if ev_node_arr is None:
+                    ev_node_scalar = int(event_node.item())
+            else:
+                try:
+                    if hasattr(event_node, "ndim") and event_node.ndim == 1:
+                        ev_node_arr = np.asarray(event_node).reshape(-1)
+                    else:
+                        ev_node_scalar = int(event_node)
+                except (TypeError, ValueError):
+                    ev_node_scalar = int(event_node)
+            if ev_node_scalar is not None and not (
+                    0 <= ev_node_scalar <= N - 2):
+                raise ValueError(
+                    f"event_node {ev_node_scalar} out of range for N={N}")
 
         def refresh(a_row):
             a = a_row.clamp(min=1e-9).view(1, -1)
@@ -283,27 +337,75 @@ class TractWaveguide(nn.Module):
             return r, 1.0 + r, 1.0 - r, rg, k
 
         r_j, t_f, t_b, rg, k = refresh(areas_t[0])
+        if has_nasal:
+            def refresh_nasal(n_row):
+                a = n_row.clamp(min=1e-9).view(1, -1)
+                r = (a[:, :-1] - a[:, 1:]) / (a[:, :-1] + a[:, 1:] + eps)
+                return r, 1.0 + r, 1.0 - r
+            r_jn, t_fn, t_bn = refresh_nasal(nasal_areas_t[0])
 
         for t in range(S):
             if t % update_every == 0:
                 r_j, t_f, t_b, rg, k = refresh(areas_t[t])
+                if has_nasal:
+                    r_jn, t_fn, t_bn = refresh_nasal(nasal_areas_t[t])
             fj = f[:, :-1]
             bj = b[:, 1:]
             f_right = t_f * fj - r_j * bj
             b_left = r_j * fj + t_b * bj
 
-            if event_source is not None and event_node is not None:
-                A_k = areas_t[t, event_node]
-                A_k1 = areas_t[t, event_node + 1]
+            if ev_node_arr is not None:
+                node_t = int(ev_node_arr[t])
+                if node_t >= 0:
+                    A_k = areas_t[t, node_t]
+                    A_k1 = areas_t[t, node_t + 1]
+                    delta = (RHO * C * event_source[0, t]) / (A_k + A_k1 + eps)
+                    f_right[:, node_t] += delta
+                    b_left[:, node_t] += delta
+            elif ev_node_scalar is not None:
+                A_k = areas_t[t, ev_node_scalar]
+                A_k1 = areas_t[t, ev_node_scalar + 1]
                 delta = (RHO * C * event_source[0, t]) / (A_k + A_k1 + eps)
-                f_right[:, event_node] += delta
-                b_left[:, event_node] += delta
+                f_right[:, ev_node_scalar] += delta
+                b_left[:, ev_node_scalar] += delta
 
+            # nasal 3-way junction (same formula as static forward)
+            if has_nasal:
+                A_nas = nasal_areas_t[t, 0]
+                if A_nas > self.velum_thresh:
+                    A_in = areas_t[t, velum_idx - 1]
+                    A_out = areas_t[t, velum_idx]
+                    A_tot = A_in + A_out + A_nas + eps
+                    p_in_plus = f[:, velum_idx - 1]
+                    p_out_plus = b[:, velum_idx]
+                    p_nas_plus = bn[:, 0]
+                    P = (2.0 / A_tot) * (A_in * p_in_plus
+                                         + A_out * p_out_plus
+                                         + A_nas * p_nas_plus)
+                    f_right[:, velum_idx - 1] = P - p_out_plus
+                    b_left[:, velum_idx - 1] = P - p_in_plus
+                    f_nas_0 = (P - p_nas_plus).unsqueeze(1)
+                else:
+                    f_nas_0 = None   # branch detached: no energy injected
+
+                fn_j = fn[:, :-1]
+                bn_j = bn[:, 1:]
+                fn_right = t_fn * fn_j - r_jn * bn_j
+                bn_left = r_jn * fn_j + t_bn * bn_j
+                bn_last = self.r_nostril * fn[:, -1]
+                f0_nas = (f_nas_0 if f_nas_0 is not None
+                          else torch.zeros(1, 1, dtype=areas_t.dtype,
+                                           device=areas_t.device))
+                fn = torch.cat([f0_nas, fn_right], dim=1) * loss_n
+                bn = torch.cat([bn_left, bn_last.unsqueeze(1)], dim=1) * loss_n
             f_in0 = rg[:, 0] * b[:, 0] + k[:, 0] * src[0, t]
             b_last = r_lip * f[:, -1]
             f = torch.cat([f_in0.unsqueeze(1), f_right], dim=1) * loss
             b = torch.cat([b_left, b_last.unsqueeze(1)], dim=1) * loss
-            out[0, t] = (1.0 + r_lip) * f[:, -1]
+            rad = (1.0 + r_lip) * f[:, -1]
+            if has_nasal:
+                rad = rad + (1.0 + self.r_nostril) * fn[:, -1]
+            out[0, t] = rad
         return out
 
     def impulse_response(self, areas, n_samples=None, damping=None, nasal_areas=None, velum_idx=22):
