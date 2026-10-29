@@ -1,0 +1,65 @@
+{
+ "stage": "B3 carrier sentence scoring — L4 naturalness probe (NOT a stop-identity gate)",
+ "date": "2026-10-30",
+ "answers_file": "B3c_answers.json",
+ "answers_sha16": "11dcebed226ba650",
+ "order_sha16": "e8e4bd92fc3a806f",
+ "fingerprint_note": "B3c builder predates the build-fingerprint discipline; sheet exports no build id — order.json + answers pinned by sha256_16",
+ "carrier": "我听到 + target (approximated carrier: glide 我, flat F0, 30 ms gaps, no inter-syllable transitions)",
+ "n": 12,
+ "fillin_exact": 2,
+ "fillin_accuracy": 0.1667,
+ "place_accuracy": 0.3333,
+ "aspiration_accuracy": 0.5,
+ "naturalness_mean": 5.0,
+ "naturalness_sd": 0.0,
+ "naturalness_scores": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "answer_marginals": {
+  "baa1": 8,
+  "paa1": 4
+ },
+ "labial_answer_share": 1.0,
+ "confusion": {
+  "baa1": {
+   "baa1": 2
+  },
+  "taa1": {
+   "paa1": 2
+  },
+  "gaa1": {
+   "baa1": 2
+  },
+  "daa1": {
+   "paa1": 2
+  },
+  "paa1": {
+   "baa1": 2
+  },
+  "kaa1": {
+   "baa1": 2
+  }
+ },
+ "old_b3_comparison": {
+  "n": 6,
+  "exact": 1,
+  "naturalness_mean": 4.0,
+  "build_id": "abe535f3dd2c",
+  "answers": "B3_answers_2.json",
+  "caveat": "single-session vs single-session — no trend claim (B1b pool lesson 2026-10-30)"
+ },
+ "diagnostic": "LABIAL COLLAPSE in carrier context: 12/12 answers are labial (baa1/paa1 only) although labial was the best-heard place in isolation. Mechanism hypothesis: the carrier's last syllable 到 ends in rounded 'ou' and the naive 30 ms-gap concatenation provides no formant transition into the closure, so the target burst is perceived immediately after rounded-lips context — the auditory system attributes the burst to the lips. This amplifies the known 20 ms place-locus deficit (place cue confined to the burst window). Carrier-design artifact, not new evidence against the stop chain.",
+ "verdict": "L4_REPORTED"
+}
