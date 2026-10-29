@@ -1,35 +1,35 @@
 {
  "tool": "run_all_gates — composite regression",
- "date": "2026-10-28 00:05",
+ "date": "2026-10-30 05:35",
  "mode": "quick",
  "results": {
   "envelope_gate": {
    "status": "PASS",
    "verdict": "RENDER_ENVELOPE_GATE_PASS",
-   "elapsed_s": 203.8,
+   "elapsed_s": 195.0,
    "returncode": 0
   },
   "a8_place_cue": {
-   "status": "PASS (rc=0, no explicit verdict)",
-   "verdict": "UNKNOWN",
-   "elapsed_s": 17.4,
+   "status": "FAIL",
+   "verdict": "A8_FAIL_BLOCKING — the rendered burst carries NO measurable place cue: the phase-3 instrument is INVALID for a stop-iden",
+   "elapsed_s": 17.2,
    "returncode": 0
   },
   "polyu_similarity": {
-   "status": "PASS (rc=0, no explicit verdict)",
-   "verdict": "UNKNOWN",
-   "elapsed_s": 30.5,
+   "status": "PARTIAL",
+   "verdict": "POLYU_MATCH_PARTIAL (3/6) — see per-stop detail",
+   "elapsed_s": 30.4,
    "returncode": 0
   },
   "l1_stop_acoustics": {
-   "status": "PASS (rc=0, no explicit verdict)",
-   "verdict": "UNKNOWN",
-   "elapsed_s": 33.0,
+   "status": "PARTIAL",
+   "verdict": "L1_PARTIAL — see per-syllable rows",
+   "elapsed_s": 32.1,
    "returncode": 0
   },
   "zw00b_registry": {
-   "status": "PASS (rc=0, no explicit verdict)",
-   "verdict": "UNKNOWN",
+   "status": "PASS",
+   "verdict": "PASS — Cantonese CV registry is the control contract for M3+",
    "elapsed_s": 0.2,
    "returncode": 0
   },
@@ -41,11 +41,12 @@
   }
  },
  "summary": {
-  "pass": 5,
-  "fail": 0,
+  "pass": 2,
+  "fail": 1,
+  "partial": 2,
   "skipped": 2,
   "total": 5,
-  "elapsed_s": 285.1
+  "elapsed_s": 274.9
  },
- "verdict": "ALL_GATES_PASS"
+ "verdict": "GATES_FAIL (3/5 not passed)"
 }

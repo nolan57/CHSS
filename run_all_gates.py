@@ -14,6 +14,10 @@ Gates (in execution order):
 Usage:
   python -X utf8 run_all_gates.py           # run all
   python -X utf8 run_all_gates.py --quick   # skip slow gates (corpus, audit)
+
+Composite verdict reads each gate's committed evidence JSON (verdict field).
+PARTIAL counts as not-passed for the composite: ALL_GATES_PASS requires every
+gate clean; rc=0 alone never overrides an explicit FAIL/PARTIAL verdict.
 Out:  all_gates_out.json
 """
 from __future__ import annotations
@@ -28,14 +32,24 @@ import time
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "all_gates_out.json")
 
+# (name, script, evidence JSON, always-run)
+# Evidence filenames are explicit: most gate scripts write <name>_out.json
+# without the verify_ prefix, so "<script>_out.json" does not resolve.
 GATES = [
-    ("envelope_gate", "verify_render_envelope_gate.py", True),
-    ("a8_place_cue", "verify_a8_place_cue.py", True),
-    ("polyu_similarity", "verify_polyu_similarity.py", True),
-    ("l1_stop_acoustics", "verify_l1_stop_acoustics.py", True),
-    ("zw00b_registry", "dA9_zw00b_yue_cv_gate.py", True),
-    ("corpus_similarity", "verify_corpus_similarity.py", False),
-    ("dimension_audit", "verify_dA9a_dimension_audit.py", False),
+    ("envelope_gate", "verify_render_envelope_gate.py",
+     "verify_render_envelope_gate_out.json", True),
+    ("a8_place_cue", "verify_a8_place_cue.py",
+     "a8_place_cue_out.json", True),
+    ("polyu_similarity", "verify_polyu_similarity.py",
+     "polyu_similarity_out.json", True),
+    ("l1_stop_acoustics", "verify_l1_stop_acoustics.py",
+     "l1_stop_acoustics_out.json", True),
+    ("zw00b_registry", "dA9_zw00b_yue_cv_gate.py",
+     "dA9_zw00b_out.json", True),
+    ("corpus_similarity", "verify_corpus_similarity.py",
+     "corpus_similarity_out.json", False),
+    ("dimension_audit", "verify_dA9a_dimension_audit.py",
+     "dA9a_dimension_audit_out.json", False),
 ]
 
 
@@ -47,7 +61,7 @@ def main() -> int:
 
     results = {}
     t_start = time.time()
-    for name, script, always in GATES:
+    for name, script, evid, always in GATES:
         if args.quick and not always:
             results[name] = {"status": "SKIPPED (--quick)"}
             continue
@@ -62,7 +76,6 @@ def main() -> int:
                 capture_output=True, text=True, timeout=900, cwd=BASE)
             elapsed = round(time.time() - t0, 1)
             # parse verdict from the evidence JSON if it exists
-            evid = script.replace(".py", "_out.json")
             evid_path = os.path.join(BASE, evid)
             verdict = "UNKNOWN"
             if os.path.exists(evid_path):
@@ -72,10 +85,13 @@ def main() -> int:
                                or ev.get("gate", ""))
                 except Exception:
                     pass
-            if "PASS" in verdict.upper():
-                status = "PASS"
-            elif "FAIL" in verdict.upper():
+            v_up = verdict.upper()
+            if "FAIL" in v_up:
                 status = "FAIL"
+            elif "PARTIAL" in v_up:
+                status = "PARTIAL"
+            elif "PASS" in v_up:
+                status = "PASS"
             elif r.returncode == 0:
                 status = "PASS (rc=0, no explicit verdict)"
             else:
@@ -87,22 +103,27 @@ def main() -> int:
         except Exception as e:
             results[name] = {"status": "ERROR", "detail": str(e)[:200]}
 
-    n_pass = sum(1 for r in results.values() if "PASS" in r.get("status", ""))
-    n_fail = sum(1 for r in results.values() if "FAIL" in r.get("status", ""))
+    n_pass = sum(1 for r in results.values() if r.get("status") == "PASS")
+    n_fail = sum(1 for r in results.values()
+                 if r.get("status") in ("FAIL", "TIMEOUT", "ERROR",
+                                        "SCRIPT_MISSING")
+                 or r.get("status", "").startswith("FAIL (rc="))
+    n_partial = sum(1 for r in results.values() if r.get("status") == "PARTIAL")
     n_skip = sum(1 for r in results.values() if "SKIPPED" in r.get("status", ""))
     n_total = len(GATES) - n_skip
     elapsed = round(time.time() - t_start, 1)
 
-    all_pass = n_fail == 0 and n_pass == n_total
+    all_pass = n_fail == 0 and n_partial == 0 and n_pass == n_total
     out = {
         "tool": "run_all_gates — composite regression",
         "date": time.strftime("%Y-%m-%d %H:%M"),
         "mode": "quick" if args.quick else "full",
         "results": results,
-        "summary": {"pass": n_pass, "fail": n_fail, "skipped": n_skip,
+        "summary": {"pass": n_pass, "fail": n_fail, "partial": n_partial,
+                    "skipped": n_skip,
                     "total": n_total, "elapsed_s": elapsed},
         "verdict": ("ALL_GATES_PASS" if all_pass else
-                    f"GATES_FAIL ({n_fail}/{n_total} failed)"),
+                    f"GATES_FAIL ({n_fail + n_partial}/{n_total} not passed)"),
     }
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for name, r in results.items():
