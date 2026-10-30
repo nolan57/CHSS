@@ -132,9 +132,16 @@ def main() -> int:
         if not os.path.exists(fp):
             raise SystemExit(f"missing {fp}")
 
+    # fingerprint: trial order AND rendered-audio content — a re-render
+    # with different timings MUST produce a different build_id (v1 scored
+    # answers must not be scorable against v2 keys)
+    content_hash = hashlib.sha256()
+    for t in seq:
+        with open(os.path.join(OUT, t["stim"]), "rb") as f:
+            content_hash.update(f.read())
     build_id = hashlib.sha256(
-        ("B3C2|" + "|".join(t["stim"] + f":{t['t']}" for t in seq)
-         ).encode()).hexdigest()[:12]
+        ("B3C2|" + "|".join(t["stim"] + f":{t['t']}" for t in seq) + "|"
+         + content_hash.hexdigest()).encode()).hexdigest()[:12]
 
     # practice: first occurrence of one unaspirated + one aspirated target
     practice, seen = [], set()

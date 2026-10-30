@@ -1,0 +1,75 @@
+{
+ "stage": "B3c-2 scoring — B3c instrument on the nasal-branch sentence stack (naturalness probe, NOT an identity gate)",
+ "date": "2026-10-30",
+ "answers_file": "B3C2_answers.json",
+ "build": "5bee07088f15",
+ "build_verified": true,
+ "listener": null,
+ "listener_warning": "listener id is null — the metadata gap persists in practice even though the sheet now captures the field",
+ "n": 12,
+ "fillin_exact": 1,
+ "fillin_accuracy": 0.0833,
+ "place_accuracy": 0.1667,
+ "aspiration_accuracy": 0.25,
+ "naturalness_mean": 4.0,
+ "naturalness_scores": [
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "answer_marginals": {
+  "daa1": 2,
+  "paa1": 1,
+  "taa1": 4,
+  "kaa1": 2,
+  "gaa1": 3
+ },
+ "labial_answer_share": 0.0833,
+ "confusion": {
+  "kaa1": {
+   "daa1": 1,
+   "taa1": 1
+  },
+  "paa1": {
+   "daa1": 1,
+   "paa1": 1
+  },
+  "daa1": {
+   "taa1": 1,
+   "gaa1": 1
+  },
+  "baa1": {
+   "kaa1": 2
+  },
+  "taa1": {
+   "gaa1": 2
+  },
+  "gaa1": {
+   "taa1": 2
+  }
+ },
+ "b3c_reference": {
+  "n": 12,
+  "exact": 2,
+  "naturalness_mean": 5.0,
+  "labial_answer_share": 1.0
+ },
+ "failure_mode_comparison": {
+  "labial_collapse": {
+   "b3c": "12/12 answers labial (fixed per-pair labial substitutes)",
+   "b3c2": "1/12 answers labial, marginals spread across places ({'daa1': 2, 'paa1': 1, 'taa1': 4, 'kaa1': 2, 'gaa1': 3})",
+   "reading": "the carrier-context failure MODE changed — no labial collapse; diffuse confusion instead"
+  },
+  "caveat": "single session vs single session on DIFFERENT stacks (nasals + blending + tones + compromise bands + base F0 385->340) — no attribution, no trend claim"
+ },
+ "verdict": "L4_REPORTED"
+}

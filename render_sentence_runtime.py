@@ -305,17 +305,20 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
                            Phase.ONSET, FRAME_MS, 0.3,
                            tl.base_f0 * reg0, port)
             else:
-                tl.add(a_c, Phase.ONSET, 70.0, 0.3, tl.base_f0 * reg0,
+                tl.add(a_c, Phase.ONSET, 45.0, 0.3, tl.base_f0 * reg0,
                        NASAL_PORT_OPEN)
-            # sustained nasal closure (murmur), velum fully open
-            tl.add(a_c, Phase.ONSET, 50.0, 0.3, tl.base_f0 * reg0,
+            # sustained nasal closure (murmur), velum fully open.
+            # (2026-10-30 B3c-2 v1 finding: 120 ms closure read as 含糊 —
+            # shortened to the real-mspeech 60-90 ms range.)
+            tl.add(a_c, Phase.ONSET, 45.0, 0.3, tl.base_f0 * reg0,
                    NASAL_PORT_OPEN)
-            # gentle release into the vowel (no burst), velum closes over
-            # the release (~30 ms — slight nasalized vowel onset)
+            # gentle release into the vowel (no burst); velum closes FAST —
+            # by ~13 ms into the transition (u*3.0) so the vowel onset is
+            # NOT nasalized (the registered muffledness hypothesis #1).
             n_rel = tl.nfr(40.0)
             for i in range(n_rel):
                 u = (i + 1) / n_rel
-                port = NASAL_PORT_OPEN * max(0.0, 1.0 - u * 1.5)
+                port = NASAL_PORT_OPEN * max(0.0, 1.0 - u * 3.0)
                 tl.add(a_c * (1.0 - u) + a_v * u, Phase.TRANSITION,
                        FRAME_MS, 0.6, tl.base_f0 * reg0, port)
             tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
@@ -363,7 +366,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
                 port = NASAL_PORT_OPEN * min(1.0, u * 1.8)
                 tl.add(a_v * (1.0 - u) + a_coda * u, Phase.TRANSITION,
                        FRAME_MS, 0.6, tl.base_f0 * reg1, port)
-            tl.add(a_coda, Phase.ONSET, 90.0, 0.3, tl.base_f0 * reg1,
+            tl.add(a_coda, Phase.ONSET, 70.0, 0.3, tl.base_f0 * reg1,
                    NASAL_PORT_OPEN)
             prev_geom = a_coda
         else:
