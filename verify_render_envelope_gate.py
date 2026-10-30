@@ -306,8 +306,14 @@ def main() -> int:
         rows = {}
         for f0 in F0S:
             for v in VOWELS:
+                # the stored PRE-remediation reference is the META-STRIP
+                # reconstruction (source_gain_t dropped) — the same thing
+                # the full gate rebuilds live and compares against. Storing
+                # the WITH-seam render here made the reference unverifiable
+                # (latent since the 09e11d3 strip re-scoping; exposed by the
+                # 2026-10-31 reference regeneration).
                 y, _ = render_case(v, a44[v], f0, spec_b,
-                                   strip_source_gain=False)
+                                   strip_source_gain=True)
                 rows[f"{v}@{int(f0)}"] = measure_case(v, f0, y)
                 print(f"prefix-ref {v}@{int(f0)}: clo-body "
                       f"{rows[f'{v}@{int(f0)}']['closure_minus_body_db']} dB "

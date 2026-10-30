@@ -180,7 +180,15 @@ def _shape_burst(noise, band, n_b, aspirated):
     pk = float(np.max(np.abs(shaped)))
     if pk > 1e-12:
         shaped = shaped / pk
-    burst = _burst_attack(n_b) * shaped
+    att = _burst_attack(n_b)
+    # release-open fade (2026-10-31 click fix): the registered attack starts
+    # at BURST_START_DB (-6 dB) INSTANTLY — a step from silence, audible as
+    # a tick in sentence context (measured at 1.605 s). A 2 ms raised-cosine
+    # fade-in precedes the registered attack without touching it.
+    n_f = max(1, min(int(0.002 * LAT_RATE), n_b))
+    att = att * np.concatenate([0.5 * (1 - np.cos(np.pi * np.arange(n_f) / n_f)),
+                                np.ones(n_b - n_f)])
+    burst = att * shaped
     bpk = float(np.max(np.abs(burst)))
     return burst / bpk if bpk > 1e-12 else burst
 
@@ -422,7 +430,16 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
             b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
             r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
-            sg[b0:r0] = floor
+            # closure-ENTRY down-ramp (2026-10-31 click fix): in sentences
+            # the closure begins mid-sound — a hard floor step was an
+            # audible tick (measured at 1.520 s in the B3T render). Ramp
+            # the envelope down into the floor over the first 20 ms.
+            r_in = min(r0 - b0, int(0.020 * LAT_RATE))
+            for k in range(r_in):
+                u = (k + 1) / r_in
+                s = u * u * (3.0 - 2.0 * u)
+                sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
+            sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
                         r0 + (int(0.030 * LAT_RATE) if asp else 0))
             sg[r0:a_end] = floor
@@ -487,14 +504,26 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
             b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
             r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
-            sg[b0:r0] = floor
+            # closure-ENTRY down-ramp (2026-10-31 click fix): in sentences
+            # the closure begins mid-sound — a hard floor step was an
+            # audible tick (measured at 1.520 s in the B3T render). Ramp
+            # the envelope down into the floor over the first 20 ms.
+            r_in = min(r0 - b0, int(0.020 * LAT_RATE))
+            for k in range(r_in):
+                u = (k + 1) / r_in
+                s = u * u * (3.0 - 2.0 * u)
+                sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
+            sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
                         r0 + (int(0.030 * LAT_RATE) if asp else 0))
             sg[r0:a_end] = floor
             end = min(sg.size, a_end + ramp_lat)
             n_ramp = max(1, end - a_end)
-            ramp = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
-            sg[a_end:end] = np.maximum(en_lat[a_end:end], ramp)
+            # log-linear rise floor -> local envelope (2026-10-31 click fix:
+            # np.maximum(en_lat, ramp) stepped to the envelope instantly —
+            # a -40 dB step at the release, coinciding with the burst)
+            ramp_n = 1.0 - floor ** (-np.arange(1, n_ramp + 1) / n_ramp)
+            sg[a_end:end] = floor + (en_lat[a_end:end] - floor) * ramp_n[:, None]                 if en_lat[a_end:end].ndim > 1 else                 floor + (en_lat[a_end:end] - floor) * ramp_n
 
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
@@ -516,7 +545,11 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         n_b = max(1, s1 - s0)
         rng = np.random.default_rng(77)
         band = PLACE_BURST_BAND_HZ.get(place, (500.0, 5000.0))
-        ev[s0:s1] = EVENT_GAIN * 0.8 * _band_noise(
+        env_n = np.ones(n_b)
+        n_f = max(1, min(int(0.030 * LAT_RATE), n_b // 2))
+        env_n[:n_f] = 0.5 * (1 - np.cos(np.pi * np.arange(n_f) / n_f))
+        env_n[-n_f:] = 0.5 * (1 + np.cos(np.pi * np.arange(n_f) / n_f))
+        ev[s0:s1] = EVENT_GAIN * 0.8 * env_n * _band_noise(
             rng.standard_normal(n_b), band[0], band[1])
         node_t[s0:s1] = node
 

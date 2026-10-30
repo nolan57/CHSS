@@ -95,8 +95,11 @@ def main() -> int:
     SR = 44100
     # closure windows (assembly: no-prev onset closure = 70/50 ms for m,
     # 40 ms for b) — measure [8, 60] ms for m, [8, 35] ms for b
-    wm = ym[int(0.008 * SR): int(0.060 * SR)]
-    wb = yb[int(0.008 * SR): int(0.035 * SR)]
+    # steady-closure windows (2026-10-31 recalibration): the closure now
+    # carries a 20 ms entry down-ramp (click fix), so the gate measures the
+    # STEADY part — after the ramp, before the release.
+    wm = ym[int(0.025 * SR): int(0.060 * SR)]
+    wb = yb[int(0.025 * SR): int(0.038 * SR)]
     rms_m = float(np.sqrt(np.mean(wm ** 2)))
     rms_b = float(np.sqrt(np.mean(wb ** 2)))
     d3 = db(rms_m) - db(rms_b)

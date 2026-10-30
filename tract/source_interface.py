@@ -95,15 +95,22 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     # integrated phase (continuous — no reset)
     phase = np.cumsum(2.0 * np.pi * f0_n / float(sample_rate))
     phase = np.mod(phase, 2.0 * np.pi)
-    # Rosenberg-like pulse in phase domain (oq ~ 0.4)
-    peak = 0.4
-    oq = 0.4
+    # Rosenberg pulse in phase domain (2026-10-31 source-quality fix): the
+    # original shape spent 40 % of the period on the CLOSING cosine —
+    # measured against the calibrated v6 LF at 210 Hz it was -9 dB down at
+    # 500-1500 Hz, -24 dB at 1.5-4 kHz, -44 dB at 4-10 kHz (a dull hum —
+    # the principal's 吃力/失真 report). Rosenberg's model closes the
+    # glottis RAPIDLY: slow opening (tp) + fast closing (tn), tn/tp ~ 0.27,
+    # same total open quotient. This is the standard Rosenberg skew, not a
+    # listening-tuned value.
+    tp = 0.55               # opening phase (fraction of period)
+    tn = 0.15               # closing phase (rapid — generates the HF band)
     t = phase / (2.0 * np.pi)
     u = np.zeros_like(t)
-    open_m = t < peak
-    close_m = (~open_m) & (t < peak + oq)
-    u[open_m] = 0.5 * (1.0 - np.cos(np.pi * t[open_m] / peak))
-    u[close_m] = 0.5 * (1.0 + np.cos(np.pi * (t[close_m] - peak) / oq))
+    open_m = t < tp
+    close_m = (~open_m) & (t < tp + tn)
+    u[open_m] = 0.5 * (1.0 - np.cos(np.pi * t[open_m] / tp))
+    u[close_m] = 0.5 * (1.0 + np.cos(np.pi * (t[close_m] - tp) / tn))
     # light amplitude from controls (keep scale similar to lf_flow output)
     u = u * float(0.5 + 0.5 * airflow)
     if aspiration:

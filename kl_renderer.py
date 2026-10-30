@@ -260,10 +260,22 @@ class KLRenderer(Renderer):
                 nasal_areas_t=(torch.from_numpy(nasal_lat)
                                if nasal_lat is not None else None),
             )
-            p_out = F.interpolate(
-                p_lat.unsqueeze(1), size=n_src, mode="linear",
-                align_corners=False,
-            ).squeeze(1)
+            # anti-aliased downsample 86.5 kHz -> ctx rate (2026-10-31
+            # crackle fix): linear interpolation aliased the lattice's
+            # broadband closure-excitation (everything above Nyquist) into
+            # the audible band — periodic per-period ticks ("噼啪/嘀嗒").
+            # Polyphase resampling with a proper anti-alias filter.
+            from scipy.signal import resample_poly
+            import math as _math
+            _g = _math.gcd(int(ctx.sample_rate), int(round(wg.sample_rate)))
+            p_np = p_lat.squeeze(0).detach().cpu().numpy().astype(np.float64)
+            p_out_np = resample_poly(p_np,
+                                     int(ctx.sample_rate) // _g,
+                                     int(round(wg.sample_rate)) // _g)
+            if p_out_np.size < n_src:
+                p_out_np = np.pad(p_out_np, (0, n_src - p_out_np.size))
+            p_out = torch.from_numpy(
+                p_out_np[:n_src].astype(np.float32))
         y = p_out.squeeze(0).cpu().numpy().astype(np.float64)
         peak = float(np.abs(y).max()) if y.size else 0.0
         if peak > 1e-9:
