@@ -245,7 +245,7 @@ def main() -> int:
         "<h2>附加：展示句（不计分，自由听）</h2>",
         "<p class='hint'>以下句子展示了新渲染栈的鼻音声母/韵尾与声调："
         "你会听到完整的多音节句子。</p>", showcase_html,
-        "<script>", rows_js, js, "</script>",
+        "<script>", js, rows_js, "</script>",
     ]
     html = "\n".join(html_parts)
     script = html.split("<script>", 1)[1].split("</script>", 1)[0]
@@ -255,9 +255,38 @@ def main() -> int:
     tf.close()
     rc = subprocess.run(["node", "--check", tf.name], capture_output=True,
                         text=True, timeout=30)
-    os.unlink(tf.name)
     if rc.returncode != 0:
+        os.unlink(tf.name)
         raise SystemExit("JS syntax error: " + (rc.stderr or "")[:400])
+    # mini-DOM render check (B3 lesson): the script must actually render
+    # the 12 formal rows into #q under a stub document — catches TDZ /
+    # runtime errors that --check cannot see.
+    dom_prelude = (
+        "function mkEl(){return {children:[],style:{},value:'',"
+        "textContent:'',className:'',type:'',min:0,max:0,id:'',size:0,"
+        "placeholder:'',controls:false,preload:'',src:'',"
+        "appendChild:function(c){this.children.push(c);},"
+        "addEventListener:function(){}};}"
+        "const registry={};"
+        "const document={createElement:function(){return mkEl();},"
+        "createTextNode:function(s){var e=mkEl();e.textContent=s;return e;},"
+        "getElementById:function(id){if(!registry[id]){registry[id]=mkEl();"
+        "registry[id].id=id;}return registry[id];}};")
+    dom_test = dom_prelude + script + (
+        "\nif(!document.getElementById('q').children.length)"
+        "throw new Error('formal rows not rendered');"
+        "if(document.getElementById('q').children.length!=="
+        + str(len(payload)) + ")throw new Error('wrong row count');")
+    tf2 = tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                      encoding="utf-8")
+    tf2.write(dom_test)
+    tf2.close()
+    rc2 = subprocess.run(["node", tf2.name], capture_output=True,
+                         text=True, timeout=30)
+    os.unlink(tf2.name)
+    if rc2.returncode != 0:
+        raise SystemExit("DOM render check FAILED: "
+                         + (rc2.stderr or "")[:400])
     open(os.path.join(OUT, "sheet.html"), "w", encoding="utf-8").write(html)
 
     open(os.path.join(OUT, "README.txt"), "w", encoding="utf-8").write(
