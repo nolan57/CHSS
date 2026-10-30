@@ -34,6 +34,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import zlib
 
 import numpy as np
 
@@ -205,6 +206,8 @@ class _Timeline:
         self.velum_frames = []         # per-frame velar-port area (m^2)
         self.tone_spans = []           # (i0, i1, reg0, reg1) per syllable
         self.stop_segments = []        # (clo_start_ms, release_ms, asp)
+        self.nasal_segments = []       # (start_ms, end_ms) murmur windows
+        self.transfer_gains = []       # (t0_ms, t1_ms, transfer_db)
         self.burst_events = []         # (release_ms, place, asp, node)
         self.noise_events = []         # (ms0, ms1, place, node)   e.g. h
         self.base_f0 = float(base_f0)
@@ -322,6 +325,8 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
             # sustained nasal closure (murmur), velum fully open.
             # (2026-10-30 B3c-2 v1 finding: 120 ms closure read as 含糊 —
             # shortened to the real-mspeech 60-90 ms range.)
+            tl.nasal_segments.append((tl.frames_ms(),
+                                      tl.frames_ms() + 45.0))
             tl.add(a_c, Phase.ONSET, 45.0, 0.3, tl.base_f0 * reg0,
                    NASAL_PORT_OPEN)
             # gentle release into the vowel (no burst); velum closes FAST —
@@ -440,10 +445,45 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         kern = np.hanning(ns)
         kern = kern / kern.sum()
         en_lat = np.convolve(en_lat, kern, mode="same")
+        # bounded dynamics mapping (2026-10-31 diagnosis): the native
+        # teaching clip carries a ~20 dB crescendo (soft 你係 -> loud
+        # 邊個); faithfully reproducing it makes the soft half inaudible
+        # because OUR burst level is peak-normalized (rendering constant)
+        # and then dominates the global peak normalizer. Floor the measured
+        # envelope at max − 12 dB: the contour shape is the sample's, the
+        # extreme swing is a recording-dynamics artifact our fixed-burst
+        # chain cannot reproduce.
+        en_max_db = 20.0 * np.log10(max(float(en_lat.max()), 1e-12))
+        en_floor_db = en_max_db - 12.0
+        en_lat = 10.0 ** (np.maximum(
+            20.0 * np.log10(en_lat + 1e-12), en_floor_db) / 20.0)
         en_lat = en_lat / max(float(en_lat.max()), 1e-12)
         tail = min(n_lat, int(0.120 * LAT_RATE))
         en_lat[-tail:] *= np.linspace(1.0, 0.3, tail)
         sg = en_lat
+        # nasal murmur cap (2026-10-31 diagnosis): the measured envelope
+        # tracks the NATIVE vowel energy, which climbs while OUR murmur
+        # block is still closed — uncapped, the murmur plays at vowel level
+        # and muffles the onset. Nasal murmur is physically 10-25 dB below
+        # the vowel; cap = -9 dB.
+        for (m0_ms, m1_ms) in tl.nasal_segments:
+            w0 = int(round(m0_ms / 1000.0 * LAT_RATE))
+            w1 = min(sg.size, int(round(m1_ms / 1000.0 * LAT_RATE)))
+            sg[w0:w1] = np.minimum(sg[w0:w1], 0.35)
+        # per-syllable transfer compensation (measured table)
+        comp_db = []
+        if getattr(tl, "transfer_gains", None):
+            ref_db = max(g for _, _, g in tl.transfer_gains)
+            for (m0_ms, m1_ms, g_db) in tl.transfer_gains:
+                w0 = int(round(m0_ms / 1000.0 * LAT_RATE))
+                w1 = min(sg.size, int(round(m1_ms / 1000.0 * LAT_RATE)))
+                lin = 10.0 ** ((ref_db - g_db) / 20.0)
+                sg[w0:w1] *= lin
+                comp_db.append(round(ref_db - g_db, 2))
+            ns2 = max(3, int(0.020 * LAT_RATE) | 1)
+            k2 = np.hanning(ns2)
+            k2 = k2 / k2.sum()
+            sg = np.convolve(sg, k2, mode="same")
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
             b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
             r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
@@ -498,6 +538,10 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
     }
     if extra_meta:
         meta.update(extra_meta)
+    if getattr(tl, "transfer_gains", None):
+        ref_db = max(g for _, _, g in tl.transfer_gains)
+        meta["transfer_compensation_db"] = [
+            round(ref_db - g, 2) for _, _, g in tl.transfer_gains]
     if not tl.burst_events and not tl.noise_events:
         meta.pop("event_source")
         meta.pop("event_node_t")
@@ -555,14 +599,59 @@ def _build_from_template(syllables, template, sentence_id):
         n = i1 - i0
         s0_ms = i0 * fms
 
+        # ALIGNMENT: hold frames up to this span's start (lead-in silence
+        # and inter-syllable gaps). The prosody arrays are assigned by
+        # ABSOLUTE template frame index; without these holds every measured
+        # value lands early by the accumulated unaligned length.
+        while tl.n_frames < i0:
+            g = prev_geom if prev_geom is not None else a_v_raw
+            tl.frames.append(PhonemeState(
+                component_id=sentence_id, phase=Phase.STABLE, t_ms=tl.t_ms,
+                geometry=tuple(float(x) for x in g), f0=0.0, energy=0.2,
+                source="voiced"))
+            tl.t_ms += fms
+            tl.f0_frames.append(0.0)
+            tl.energy_frames.append(0.2)
+            tl.velum_frames.append(0.0)
+
         place = _onset_place(onset)
         a_v = _with_posture(a_v_raw, place)
         blocks = []
 
+        # feedforward per-syllable transfer compensation (2026-10-31): the
+        # certified chain's per-vowel radiation differs by ~18 dB broadband
+        # (measured table). Compensate each syllable by its (final, place,
+        # measured median F0) transfer so the rendered loudness contour
+        # follows the native envelope instead of the transfer lottery.
+        if getattr(tl, "vt_table", None) is None:
+            try:
+                tl.vt_table = json.load(open(os.path.join(
+                    BASE, "vowel_transfer_table.json"),
+                    encoding="utf-8"))["table"]
+            except FileNotFoundError:
+                tl.vt_table = {}
+        if final in getattr(tl, "vt_table", {}):
+            row = (_vt_row := tl.vt_table[final])
+            row = row["postured"].get(place) if place else row["raw"]
+            if row:
+                f0_span = [f for f in f0_t[i0:i1] if f > 0]
+                f0_mid = float(np.median(f0_span)) if f0_span else 0.0
+                if f0_mid > 0:
+                    f0_key = str(min(row.keys(),
+                                     key=lambda k: abs(int(k) - f0_mid)))
+                    tl.transfer_gains.append(
+                        (s0_ms, s0_ms + n * fms, float(row[f0_key])))
+
         if onset in STOP_PLACE:
             a_c = _with_posture(_constriction(a_v_raw, place, 0.3e-4), place)
-            n_clo = max(1, int(round(n * 0.15)))
-            n_rel = max(1, int(round(n * 0.15)))
+            # articulatory DURATION CEILINGS (2026-10-31 diagnosis): fixed
+            # proportions on the slow teaching-tempo template spans stretched
+            # closures to 105-168 ms (real articulation 50-90 ms), which
+            # swallowed the syllables. The vowel absorbs the remainder.
+            n_clo = max(1, min(int(round(n * 0.15)),
+                               int(0.090 / (fms / 1000))))
+            n_rel = max(1, min(int(round(n * 0.15)),
+                               int(0.060 / (fms / 1000))))
             n_vow = n - n_clo - n_rel
             tl.stop_segments.append((s0_ms, s0_ms + n_clo * fms, asp))
             tl.burst_events.append((s0_ms + n_clo * fms, place, asp,
@@ -580,9 +669,12 @@ def _build_from_template(syllables, template, sentence_id):
         elif onset in NASAL_PLACE:
             a_c = _with_posture(
                 _constriction(a_v_raw, place, NASAL_CLOSURE_FLOOR), place)
-            n_clo = max(2, int(round(n * 0.30)))
-            n_rel = max(1, int(round(n * 0.10)))
+            n_clo = max(2, min(int(round(n * 0.30)),
+                               int(0.120 / (fms / 1000))))
+            n_rel = max(1, min(int(round(n * 0.10)),
+                               int(0.040 / (fms / 1000))))
             n_vow = n - n_clo - n_rel
+            tl.nasal_segments.append((s0_ms, s0_ms + n_clo * fms))
             for k in range(n_clo):
                 u = (k + 1) / n_clo
                 g = a_c if prev_geom is None else \
@@ -596,7 +688,8 @@ def _build_from_template(syllables, template, sentence_id):
                                NASAL_PORT_OPEN * max(0.0, 1.0 - u * 3.0)))
             blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
         elif onset in ("h", "w", "j"):
-            n_on = max(1, int(round(n * 0.15)))
+            n_on = max(1, min(int(round(n * 0.15)),
+                              int(0.080 / (fms / 1000))))
             n_vow = n - n_on
             if onset == "h":
                 tl.noise_events.append((s0_ms, s0_ms + n_on * fms,
@@ -617,7 +710,8 @@ def _build_from_template(syllables, template, sentence_id):
             cplace = NASAL_PLACE[coda]
             a_coda = _with_posture(
                 _constriction(a_v_raw, cplace, NASAL_CLOSURE_FLOOR), cplace)
-            n_cod = max(2, int(round(n * 0.35)))
+            n_cod = max(2, min(int(round(n * 0.35)),
+                               int(0.180 / (fms / 1000))))
             n_vow_free = len(blocks) - n_cod
             if n_vow_free < 2:
                 raise ValueError(f"span too short for coda: {n} frames")
@@ -630,6 +724,8 @@ def _build_from_template(syllables, template, sentence_id):
                                NASAL_PORT_OPEN * min(1.0, u * 1.8)))
             blocks.extend([(a_coda, Phase.ONSET, 0.3, NASAL_PORT_OPEN)]
                           * (n_cod - n_bl))
+            tl.nasal_segments.append((s0_ms + (len(blocks) - n_cod + n_bl)
+                                      * fms, s0_ms + len(blocks) * fms))
             prev_geom = a_coda
         else:
             prev_geom = blocks[-1][0]
@@ -660,8 +756,10 @@ def _build_from_template(syllables, template, sentence_id):
     # measured prosody overrides everything
     tl.f0_frames = [float(f0_t[k]) if k < f0_t.size else 0.0
                     for k in range(tl.n_frames)]
+
     tl.energy_frames = [float(en_t[k]) if k < en_t.size else 0.2
                         for k in range(tl.n_frames)]
+
 
     return _finalize_timeline(
         tl, envelope_base=tl.energy_frames,
@@ -670,6 +768,98 @@ def _build_from_template(syllables, template, sentence_id):
                                  "jyutping": template.get("jyutping"),
                                  "f0_median": template.get("f0_median"),
                                  "source": template.get("source")}})
+
+
+def render_sentence_calibrated(syllables, template, sentence_id,
+                               f0_regime="sentence", max_iters=4,
+                               tol_db=1.5):
+    """Closed-loop loudness-contour equalization against the template
+    (2026-10-31 diagnosis): the KL waveguide's per-vowel transfer differs
+    by up to ~20 dB (steady-state: /i/@263 Hz vs /ei/@220 Hz), so the
+    rendered per-syllable loudness does NOT follow the measured envelope.
+    The template's OWN loudness contour (measured RMS envelope of the
+    native clip) is the target.
+
+    ITERATIVE (the renderer's global peak normalizer couples all spans —
+    a per-span gain change moves the normalizer's reference — so one pass
+    cannot converge): each pass renders, measures the per-syllable
+    vowel-window RMS, and MULTIPLICATIVELY updates the per-span gains by
+    the measured residual. The normalizer's global scalar is absorbed
+    per iteration. Converged when max residual < tol_db or max_iters.
+    Deterministic; the target is the sample's own contour — no imagined
+    values.
+    """
+    traj = build_sentence(syllables, template=template,
+                          sentence_id=sentence_id)
+    spans = template["syllables"]
+    sr = 44100.0
+    lat = 44 * 344.0 / 0.175
+    n_sp = len(spans)
+
+    def rms_seg(sig, a, b):
+        i0 = max(0, int(a * sr))
+        i1 = min(sig.size, int(b * sr))
+        seg = sig[i0:i1]
+        return (float(np.sqrt(np.mean(seg ** 2))) if seg.size >= 16
+                else 0.0)
+
+    # target contour: native clip's measured envelope at each span middle
+    target = []
+    for sp in spans:
+        a, b = float(sp["t0"]), float(sp["t1"])
+        k0 = int((a + 0.2 * (b - a)) / 0.005)
+        k1 = int((a + 0.8 * (b - a)) / 0.005)
+        target.append(max(float(np.mean(
+            np.asarray(template["energy_t"])[k0:max(k1, k0 + 1)])), 1e-3))
+    target = np.array(target)
+
+    span_bounds = [(max(0.0, float(sp["t0"])), float(sp["t1"]))
+                   for sp in spans]
+    gains = np.ones(n_sp)
+    history = []
+    y = None
+    for it in range(max_iters):
+        y, buf, st = render_traj(traj, f0_regime=f0_regime)
+        y = np.asarray(y, dtype=np.float64)
+        render_rms = np.array([
+            max(rms_seg(y, a + 0.2 * (b - a), a + 0.8 * (b - a)), 1e-9)
+            for (a, b) in span_bounds])
+        residual_db = 20 * np.log10(target / render_rms)
+        history.append({
+            "iter": it,
+            "render_rms_dbfs": [round(20 * np.log10(r), 2)
+                                for r in render_rms],
+            "residual_db": [round(float(x), 2) for x in residual_db],
+        })
+        if float(np.max(np.abs(residual_db - residual_db.mean()))) <= tol_db:
+            break
+        # multiplicative update in the linear domain, centred so the
+        # normalizer's global scalar is absorbed
+        update = 10 ** ((residual_db - residual_db.mean()) / 20.0)
+        gains = gains * update
+        sg = np.asarray(traj.meta["source_gain_t"], dtype=np.float64).copy()
+        base = np.asarray(traj.meta["source_gain_t"], dtype=np.float64)
+        # recompute from the PRISTINE base each time: sg_base per span ×
+        # cumulative gains (avoids drift through repeated convolution)
+        sg_new = base.copy()
+        for (a, b), g in zip(span_bounds, gains):
+            w0 = max(0, int(a * lat))
+            w1 = min(sg_new.size, int(b * lat))
+            sg_new[w0:w1] *= g
+        ns = max(3, int(0.030 * lat) | 1)
+        kern = np.hanning(ns)
+        kern = kern / kern.sum()
+        traj.meta["source_gain_t"] = np.convolve(
+            sg_new, kern, mode="same").tolist()
+
+    traj.meta["loudness_equalization"] = {
+        "per_syllable_gains": [round(float(g), 4) for g in gains],
+        "target_contour": [round(float(t), 4) for t in target],
+        "iterations": history,
+        "method": "iterative closed-loop to the native clip's own RMS "
+                  "contour (multiplicative residual updates)",
+    }
+    return y, buf, st, gains
 
 
 def render_sentence(traj, f0_regime="sentence"):

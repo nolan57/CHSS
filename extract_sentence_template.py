@@ -88,6 +88,15 @@ def main() -> int:
                 last = f0c[i]
             elif last > 0:
                 f0c[i] = last
+        # 25 ms median filter: pyin octave/transitions artefacts produced
+        # 95 Hz frame jumps; the LF phase-continuous source turns those into
+        # audible sub-octave warble (2026-10-31 diagnosis, 35 frames < 130 Hz
+        # in the render vs template min 177 Hz). Median filtering is
+        # measurement hygiene, not prosody invention.
+        from scipy.signal import medfilt
+        nz = f0c > 0
+        if nz.sum() > 5:
+            f0c[nz] = medfilt(f0c[nz], kernel_size=5)
 
         # 3. RMS envelope (5 ms frames, hann, normalized)
         rms = librosa.feature.rms(y=y, frame_length=hop * 2, hop_length=hop,

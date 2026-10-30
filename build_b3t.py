@@ -73,6 +73,7 @@ def main() -> int:
     for slug, hanzi, syls in SENTENCES:
         tmpl = templates[hanzi]
         traj = build_sentence(syls, template=tmpl, sentence_id=f"B3T_{slug}")
+        print(f"    transfer comp {traj.meta.get('transfer_compensation_db')} dB")
         y, _b, _s = render_sentence(traj)
         name = f"B3T_{slug}.wav"
         write_wav(os.path.join(STIM, name), y)
