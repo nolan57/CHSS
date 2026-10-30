@@ -201,6 +201,7 @@ class _Timeline:
         self.frames = []
         self.t_ms = 0.0
         self.f0_frames = []            # per-frame F0 (Hz)
+        self.energy_frames = []        # per-frame amplitude target
         self.velum_frames = []         # per-frame velar-port area (m^2)
         self.tone_spans = []           # (i0, i1, reg0, reg1) per syllable
         self.stop_segments = []        # (clo_start_ms, release_ms, asp)
@@ -221,6 +222,7 @@ class _Timeline:
                 f0=float(f0), energy=float(energy), source=source))
             self.t_ms += FRAME_MS
             self.f0_frames.append(float(f0))
+            self.energy_frames.append(float(energy))
             self.velum_frames.append(float(velum_port))
         return n
 
@@ -232,15 +234,25 @@ class _Timeline:
         return self.t_ms
 
 
-def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
+def build_sentence(syllables, base_f0=340.0, sentence_id="S",
+                   template=None):
     """Assemble one sentence trajectory.
 
     syllables: list of dicts:
       {"onset": None | "b".."k" | "m" | "n" | "ŋ" | "h" | "w" | "j",
        "aspirated": bool (stops), "final": <certified final key>,
        "tone": 1..6, "coda": None | "m" | "n" | "ŋ"}
+
+    template (principal ruling 2026-10-30): sentence_templates.json
+    entry — per-syllable spans, F0(t) and RMS envelope measured from a
+    REAL native clip. When given, ALL prosody (durations, F0 contour,
+    amplitude envelope) comes from the sample; base_f0/tone registers
+    are ignored. Without a template the parametric path (gates) runs.
     """
+    if template is not None:
+        return _build_from_template(syllables, template, sentence_id)
     tl = _Timeline(base_f0, sentence_id)
+    tl.specs = [dict(s) for s in syllables]
     prev_geom = None            # geometry of the last frame of prev syllable
 
     for syl in syllables:
@@ -349,7 +361,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
             for i in range(n_g):
                 u = (i + 1) / n_g
                 tl.add(a_g * (1.0 - u) + a_v * u, Phase.TRANSITION,
-                       FRAME_MS, 0.6, tl.base_f0 * reg0, 0.0)
+                       FRAME_MS, 0.5, tl.base_f0 * reg0, 0.0)
             tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         else:
@@ -381,23 +393,68 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
             u = (k - i0) / max(1, n - 1)
             tl.f0_frames[k] = tl.base_f0 * (reg0 + u * (reg1 - reg0))
 
+    return _finalize_timeline(tl, envelope_base=None)
+
+
+def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
+    """Lattice-rate meta channels + trajectory (shared by the parametric
+    and template paths).
+
+    envelope_base: per-frame amplitude targets (template mode — measured
+    from the native sample). None (parametric/gate path) keeps the
+    committed v2 semantics: unit gain, stop closures floored.
+    """
     # ---- lattice-rate meta channels ----
     duration_ms = tl.frames_ms()
     n_lat = int(round(duration_ms / 1000.0 * LAT_RATE))
 
-    # source gain: 1.0 everywhere except oral-stop closures (voiced floor +
-    # log-linear release ramp — same envelope law as build_cv_trajectory)
-    sg = np.ones(n_lat, dtype=np.float64)
-    for (clo0_ms, rel_ms, asp) in tl.stop_segments:
-        b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
-        r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
-        ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * LAT_RATE)))
-        end = min(sg.size,
-                  r0 + (int(0.030 * LAT_RATE) if asp else 0) + ramp_lat)
-        floor = max(ONSET_SOURCE_GAIN, 1e-6)
-        sg[b0:r0] = floor
-        n_ramp = max(1, end - r0)
-        sg[r0:end] = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
+    floor = max(ONSET_SOURCE_GAIN, 1e-6)
+    ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * LAT_RATE)))
+    if envelope_base is None:
+        # committed v2 semantics (gates run here): unit gain except stop
+        # closures (voiced floor + log-linear release ramp, FE-AE-01 law)
+        sg = np.ones(n_lat, dtype=np.float64)
+        for (clo0_ms, rel_ms, asp) in tl.stop_segments:
+            b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
+            r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
+            sg[b0:r0] = floor
+            a_end = min(sg.size,
+                        r0 + (int(0.030 * LAT_RATE) if asp else 0))
+            sg[r0:a_end] = floor
+            end = min(sg.size, a_end + ramp_lat)
+            n_ramp = max(1, end - a_end)
+            sg[a_end:end] = floor * (floor ** (-np.arange(1, n_ramp + 1)
+                                               / n_ramp))
+    else:
+        # template mode: measured RMS envelope on the frame grid, expanded
+        # to lattice rate and smoothed (~20 ms hann); syllables rise and
+        # fall with the native speaker's delivery; stop closures keep the
+        # voiced floor; the sentence tail declinates.
+        en = np.asarray(envelope_base, dtype=np.float64)
+        idx = np.linspace(0, en.size - 1, n_lat)
+        j0 = np.floor(idx).astype(int)
+        j1 = np.minimum(j0 + 1, en.size - 1)
+        w = idx - j0
+        en_lat = en[j0] * (1.0 - w) + en[j1] * w
+        ns = max(3, int(0.020 * LAT_RATE) | 1)
+        kern = np.hanning(ns)
+        kern = kern / kern.sum()
+        en_lat = np.convolve(en_lat, kern, mode="same")
+        en_lat = en_lat / max(float(en_lat.max()), 1e-12)
+        tail = min(n_lat, int(0.120 * LAT_RATE))
+        en_lat[-tail:] *= np.linspace(1.0, 0.3, tail)
+        sg = en_lat
+        for (clo0_ms, rel_ms, asp) in tl.stop_segments:
+            b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
+            r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
+            sg[b0:r0] = floor
+            a_end = min(sg.size,
+                        r0 + (int(0.030 * LAT_RATE) if asp else 0))
+            sg[r0:a_end] = floor
+            end = min(sg.size, a_end + ramp_lat)
+            n_ramp = max(1, end - a_end)
+            ramp = floor * (floor ** (-np.arange(1, n_ramp + 1) / n_ramp))
+            sg[a_end:end] = np.maximum(en_lat[a_end:end], ramp)
 
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
@@ -435,9 +492,12 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
         "event_node_t": node_t.tolist(),
         "source_gain_t": sg.tolist(),
         "f0_t_hz": np.asarray(tl.f0_frames, dtype=np.float64).tolist(),
-        "sentence": [dict(s) for s in syllables],
-        "base_f0": base_f0,
+        "sentence": [dict(s) for s in getattr(tl, "specs", [])],
+        "base_f0": float(np.median([x for x in tl.f0_frames if x > 0])
+                         if any(x > 0 for x in tl.f0_frames) else 340.0),
     }
+    if extra_meta:
+        meta.update(extra_meta)
     if not tl.burst_events and not tl.noise_events:
         meta.pop("event_source")
         meta.pop("event_node_t")
@@ -446,10 +506,12 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
     if nasal_t is not None:
         meta["nasal_areas_t"] = nasal_t.tolist()
 
-    ctx = ExecutionContext(f0=float(base_f0), duration_ms=duration_ms,
+    _base = float(np.median([x for x in tl.f0_frames if x > 0])
+                  if any(x > 0 for x in tl.f0_frames) else 340.0)
+    ctx = ExecutionContext(f0=_base, duration_ms=duration_ms,
                            energy=0.8)
     traj = PhonemeTrajectory(
-        component_id=f"SENT:{sentence_id}",
+        component_id=f"SENT:{tl.cid}",
         duration_ms=duration_ms,
         frames=tl.frames,
         context=ctx,
@@ -457,6 +519,157 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S"):
         meta=meta,
     )
     return traj
+
+
+def _build_from_template(syllables, template, sentence_id):
+    """Template-driven assembly (principal ruling 2026-10-30): EVERY prosodic
+    quantity is measured from the native clip — per-syllable spans
+    (ForcedAligner), F0(t) (pyin), RMS envelope. Our contribution is the
+    certified GEOMETRY per syllable (identity) and the articulatory
+    sub-splitting of each aligned span into closure/transition/vowel/coda by
+    fixed structural proportions (not listening-tuned values)."""
+    spans = template["syllables"]
+    if len(spans) != len(syllables):
+        raise ValueError(f"template has {len(spans)} syllables, "
+                         f"{len(syllables)} specs given")
+    f0_t = np.asarray(template["f0_t"], dtype=np.float64)
+    en_t = np.asarray(template["energy_t"], dtype=np.float64)
+    fms = float(template["frame_ms"])
+    n_frames = int(template["n_frames"])
+
+    tl = _Timeline(base_f0=340.0, component_id=sentence_id)
+    tl.specs = [dict(s) for s in syllables]
+    prev_geom = None
+
+    for syl, sp in zip(syllables, spans):
+        onset = syl.get("onset")
+        final = syl["final"]
+        coda = syl.get("coda")
+        asp = bool(syl.get("aspirated", False))
+        a_v_raw = a44_of(final)
+
+        i0 = int(round(float(sp["t0"]) * 1000.0 / fms))
+        i1 = int(round(float(sp["t1"]) * 1000.0 / fms))
+        i0 = max(0, min(i0, n_frames - 2))
+        i1 = max(i0 + 2, min(i1, n_frames))
+        n = i1 - i0
+        s0_ms = i0 * fms
+
+        place = _onset_place(onset)
+        a_v = _with_posture(a_v_raw, place)
+        blocks = []
+
+        if onset in STOP_PLACE:
+            a_c = _with_posture(_constriction(a_v_raw, place, 0.3e-4), place)
+            n_clo = max(1, int(round(n * 0.15)))
+            n_rel = max(1, int(round(n * 0.15)))
+            n_vow = n - n_clo - n_rel
+            tl.stop_segments.append((s0_ms, s0_ms + n_clo * fms, asp))
+            tl.burst_events.append((s0_ms + n_clo * fms, place, asp,
+                                    _node_of(place)))
+            for k in range(n_clo):
+                u = (k + 1) / n_clo
+                g = a_c if prev_geom is None else \
+                    prev_geom * (1.0 - u) + a_c * u
+                blocks.append((g, Phase.ONSET, 0.15, 0.0))
+            for k in range(n_rel):
+                u = (k + 1) / n_rel
+                blocks.append((a_c * (1.0 - u) + a_v * u,
+                               Phase.TRANSITION, 0.5, 0.0))
+            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+        elif onset in NASAL_PLACE:
+            a_c = _with_posture(
+                _constriction(a_v_raw, place, NASAL_CLOSURE_FLOOR), place)
+            n_clo = max(2, int(round(n * 0.30)))
+            n_rel = max(1, int(round(n * 0.10)))
+            n_vow = n - n_clo - n_rel
+            for k in range(n_clo):
+                u = (k + 1) / n_clo
+                g = a_c if prev_geom is None else \
+                    prev_geom * (1.0 - u) + a_c * u
+                port = NASAL_PORT_OPEN * min(1.0, u * 2.0)
+                blocks.append((g, Phase.ONSET, 0.3, port))
+            for k in range(n_rel):
+                u = (k + 1) / n_rel
+                blocks.append((a_c * (1.0 - u) + a_v * u,
+                               Phase.TRANSITION, 0.6,
+                               NASAL_PORT_OPEN * max(0.0, 1.0 - u * 3.0)))
+            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+        elif onset in ("h", "w", "j"):
+            n_on = max(1, int(round(n * 0.15)))
+            n_vow = n - n_on
+            if onset == "h":
+                tl.noise_events.append((s0_ms, s0_ms + n_on * fms,
+                                        "laryngeal", _node_of("velar")))
+            a_g = a_v * 0.9 if onset == "h" else a44_of(
+                "u" if onset == "w" else "i")
+            for k in range(n_on):
+                u = (k + 1) / n_on
+                g = a_g if prev_geom is None else \
+                    prev_geom * (1.0 - u) + a_g * u
+                blocks.append((g, Phase.TRANSITION, 0.4, 0.0))
+            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+        else:
+            blocks = [(a_v, Phase.STABLE, 0.85, 0.0)] * n
+
+        # ---- coda nasal occupies the tail of the span ----
+        if coda in NASAL_PLACE:
+            cplace = NASAL_PLACE[coda]
+            a_coda = _with_posture(
+                _constriction(a_v_raw, cplace, NASAL_CLOSURE_FLOOR), cplace)
+            n_cod = max(2, int(round(n * 0.35)))
+            n_vow_free = len(blocks) - n_cod
+            if n_vow_free < 2:
+                raise ValueError(f"span too short for coda: {n} frames")
+            blocks = blocks[:n_vow_free]
+            n_bl = max(1, int(n_cod * 0.4))
+            for k in range(n_bl):
+                u = (k + 1) / n_bl
+                blocks.append((a_v * (1.0 - u) + a_coda * u,
+                               Phase.TRANSITION, 0.6,
+                               NASAL_PORT_OPEN * min(1.0, u * 1.8)))
+            blocks.extend([(a_coda, Phase.ONSET, 0.3, NASAL_PORT_OPEN)]
+                          * (n_cod - n_bl))
+            prev_geom = a_coda
+        else:
+            prev_geom = blocks[-1][0]
+
+        for (g, phase, energy, port) in blocks:
+            tl.frames.append(PhonemeState(
+                component_id=sentence_id, phase=phase, t_ms=tl.t_ms,
+                geometry=tuple(float(x) for x in g),
+                f0=0.0, energy=float(energy), source="voiced"))
+            tl.t_ms += fms
+            tl.f0_frames.append(0.0)
+            tl.energy_frames.append(float(energy))
+            tl.velum_frames.append(float(port))
+        tl.tone_spans.append((i0, i0 + len(blocks), 0.0, 0.0))
+
+    # hold frames if the spans end before the clip
+    while tl.n_frames < n_frames:
+        g = np.asarray(tl.frames[-1].geometry, dtype=np.float64)
+        tl.frames.append(PhonemeState(
+            component_id=sentence_id, phase=Phase.STABLE, t_ms=tl.t_ms,
+            geometry=tuple(float(x) for x in g), f0=0.0, energy=0.2,
+            source="voiced"))
+        tl.t_ms += fms
+        tl.f0_frames.append(0.0)
+        tl.energy_frames.append(0.2)
+        tl.velum_frames.append(0.0)
+
+    # measured prosody overrides everything
+    tl.f0_frames = [float(f0_t[k]) if k < f0_t.size else 0.0
+                    for k in range(tl.n_frames)]
+    tl.energy_frames = [float(en_t[k]) if k < en_t.size else 0.2
+                        for k in range(tl.n_frames)]
+
+    return _finalize_timeline(
+        tl, envelope_base=tl.energy_frames,
+        extra_meta={"template": {"file": template.get("file"),
+                                 "text": template.get("text"),
+                                 "jyutping": template.get("jyutping"),
+                                 "f0_median": template.get("f0_median"),
+                                 "source": template.get("source")}})
 
 
 def render_sentence(traj, f0_regime="sentence"):

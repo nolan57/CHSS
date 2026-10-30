@@ -1,0 +1,68 @@
+{
+ "protocol": "B3-Template — paired native-reference listening on the template-driven sentence stack",
+ "ruling": "2026-10-30 不要尝试凭想象去提高句子的听感，而必须以某个样本作为模板",
+ "build_id": "d95989549f34",
+ "seed": 338849889,
+ "mode": "pretest",
+ "set": "B3T",
+ "kind": "B3-Template",
+ "template_source": "polyu_daily native standard-pronunciation clips",
+ "sentences": [
+  {
+   "slug": "nei5hai6bin1go3",
+   "hanzi": "你係邊個",
+   "render": "stim/B3T_nei5hai6bin1go3.wav",
+   "native": "stim/ref_sentence_tab1_002.mp3",
+   "text": "你係邊個",
+   "jyutping": "nei5 hai6 bin1 go3"
+  },
+  {
+   "slug": "nei5hai2bin1dou6",
+   "hanzi": "你喺邊度",
+   "render": "stim/B3T_nei5hai2bin1dou6.wav",
+   "native": "stim/ref_sentence_tab1_004.mp3",
+   "text": "你喺邊度",
+   "jyutping": "nei5 hai2 bin1 dou6"
+  }
+ ],
+ "convention": "每题先播母语者原声（参考），再播合成渲染。请填入合成渲染里你听到的句子（粤拼或汉字），并给合成渲染 1–7 自然度分。",
+ "practice": [
+  {
+   "stim": "stim/B3T_nei5hai6bin1go3.wav",
+   "truth": "nei5hai6bin1go3"
+  }
+ ],
+ "practice_soft_floor": 0.7,
+ "orders": [
+  {
+   "t": 1,
+   "truth": "nei5hai2bin1dou6",
+   "stim": "stim/B3T_nei5hai2bin1dou6.wav"
+  },
+  {
+   "t": 2,
+   "truth": "nei5hai6bin1go3",
+   "stim": "stim/B3T_nei5hai6bin1go3.wav"
+  },
+  {
+   "t": 3,
+   "truth": "nei5hai2bin1dou6",
+   "stim": "stim/B3T_nei5hai2bin1dou6.wav"
+  },
+  {
+   "t": 4,
+   "truth": "nei5hai6bin1go3",
+   "stim": "stim/B3T_nei5hai6bin1go3.wav"
+  },
+  {
+   "t": 5,
+   "truth": "nei5hai6bin1go3",
+   "stim": "stim/B3T_nei5hai6bin1go3.wav"
+  },
+  {
+   "t": 6,
+   "truth": "nei5hai2bin1dou6",
+   "stim": "stim/B3T_nei5hai2bin1dou6.wav"
+  }
+ ]
+}
