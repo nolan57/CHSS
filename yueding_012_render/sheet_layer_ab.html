@@ -1,0 +1,33 @@
+<!doctype html><meta charset='utf-8'>
+<title>女性变体层 A/B — 完整句 ON/OFF</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>女性变体层 A/B — 明日天地，只恐怕認不出自己</h1>
+<p class='conv ref'><b>任务：</b>同一句的两次渲染：① 层 OFF（认证 0.175 m 声道 + 认证几何）② 层 ON（0.16 m 女性声道 + 女性变体几何 a/u/eoi）。判：<b>ON 相比 OFF 的音色变化方向与幅度</b>；ON 的整体音色是否更接近女声。</p>
+<div class='t'><b>① 层 OFF（认证声道）</b><br><audio controls src='render_female_off.wav'></audio></div>
+<div class='t'><b>② 层 ON（女性变体）</b><br><audio controls src='render_female_on.wav'></audio></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'on_vs_off_timbre',q:'ON 相比 OFF：音色变化？',opts:['明显更亮更接近女声','略亮略接近','无差别','更暗更浑厚']},
+ {id:'on_vs_off_strain',q:'ON 的发音吃力感？',opts:['减轻','相同','加重']},
+ {id:'on_default',q:'女性变体层是否应设为默认渲染？',opts:['是，默认 ON','否，保持 OFF']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:'layer-ab',verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='female_layer_ab.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

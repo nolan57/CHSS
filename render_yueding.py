@@ -45,7 +45,29 @@ def _smoothstep(u):
     return u * u * (3.0 - 2.0 * u)
 
 
-def build_yue_song(cons) -> dict:
+FEMALE_VARIANT_FILES = {
+    "a": "a_variant_r4_areas.npy",
+    "u": "female_variant_u_s_16.npy",
+    "eoi": "female_variant_eoi_16.npy",
+    "oe": "female_variant_oe_16.npy",
+    "yu": "female_variant_yu_16.npy",
+}
+_variant_cache = {}
+
+
+def _variant_geom(final):
+    """The female-variant areas for the final (loaded once), or None."""
+    f = FEMALE_VARIANT_FILES.get(final)
+    if f is None:
+        return None
+    if f not in _variant_cache:
+        fp = Path(f)
+        _variant_cache[f] = (np.load(fp, allow_pickle=False)
+                             if fp.exists() else None)
+    return _variant_cache[f]
+
+
+def build_yue_song(cons, female_variant=True) -> dict:
     tl = _Timeline(base_f0=340.0, component_id="YUEDING_012")
     tl.specs = [dict(s) for s in cons["syllables"]]
     f0_frames, energy_frames = [], []
@@ -77,8 +99,17 @@ def build_yue_song(cons) -> dict:
         render_spans.append({"s0_ms": None, "note_hz": syl.get("note_hz"),
                              "f0_seg": syl["f0_t"]})
         a_v_raw = a44_of(nuc["final"])
+        has_variant = False
+        if female_variant:
+            v = _variant_geom(nuc["final"])
+            if v is not None:
+                a_v_raw = v          # the variant IS the optimized shape
+                has_variant = True   # -> SKIP the M4 posture (re-posturing
+                #                     the variant re-darkens it and cancels
+                #                     the whole female variant — the ON/OFF
+                #                     无差别 root cause, 2026-10-31)
         place = (ini["place"] if ini and ini["place"] else None)
-        a_v = _with_posture(a_v_raw, place)
+        a_v = a_v_raw if has_variant else _with_posture(a_v_raw, place)
         n_ini = int(round(ini["dur_s"] * 1000.0 / FRAME_MS)) if ini else 0
         n_nuc = int(round(nuc["dur_s"] * 1000.0 / FRAME_MS))
         n_coda = int(round(coda["dur_s"] * 1000.0 / FRAME_MS)) if coda else 0
@@ -87,9 +118,11 @@ def build_yue_song(cons) -> dict:
 
         # ---------- initial ----------
         if ini and ini["class"] == "nasal":
-            a_c = _with_posture(
-                _constriction(a_v_raw, ini["place"], NASAL_CLOSURE_FLOOR),
-                ini["place"])
+            a_c = (_constriction(a_v_raw, ini["place"], NASAL_CLOSURE_FLOOR)
+                   if has_variant else
+                   _with_posture(
+                       _constriction(a_v_raw, ini["place"],
+                                     NASAL_CLOSURE_FLOOR), ini["place"]))
             tl.nasal_segments.append((s0_ms, s0_ms + n_ini * FRAME_MS))
             for k in range(n_ini):
                 u = (k + 1) / max(1, n_ini)
@@ -109,7 +142,8 @@ def build_yue_song(cons) -> dict:
             prev_geom = a_g
         elif ini and ini["class"] == "stop":
             pl = ini["place"]
-            a_c = _with_posture(_constriction(a_v_raw, pl, 0.3e-4), pl)
+            a_c = (_constriction(a_v_raw, pl, 0.3e-4) if has_variant else
+                   _with_posture(_constriction(a_v_raw, pl, 0.3e-4), pl))
             clo0 = t_ms
             for k in range(n_ini):
                 u = (k + 1) / max(1, n_ini)
@@ -123,7 +157,8 @@ def build_yue_song(cons) -> dict:
             prev_geom = a_c
         elif ini and ini["class"] == "affricate":
             pl = ini["place"]
-            a_c = _with_posture(_constriction(a_v_raw, pl, 0.3e-4), pl)
+            a_c = (_constriction(a_v_raw, pl, 0.3e-4) if has_variant else
+                   _with_posture(_constriction(a_v_raw, pl, 0.3e-4), pl))
             clo0 = t_ms
             n_closed = max(1, int(n_ini * 0.5))
             for k in range(n_closed):
@@ -169,8 +204,11 @@ def build_yue_song(cons) -> dict:
         # ---------- coda ----------
         if coda and coda["type"] == "nasal":
             cpl = NASAL_PLACE.get(coda["token"], "velar")
-            a_coda = _with_posture(
-                _constriction(a_v_raw, cpl, NASAL_CLOSURE_FLOOR), cpl)
+            a_coda = (_constriction(a_v_raw, cpl, NASAL_CLOSURE_FLOOR)
+                       if has_variant else
+                       _with_posture(
+                           _constriction(a_v_raw, cpl,
+                                         NASAL_CLOSURE_FLOOR), cpl))
             n_bl = max(1, min(n_coda // 2, int(0.060 / 0.005)))
             for k in range(n_bl):
                 u = (k + 1) / n_bl
@@ -191,8 +229,11 @@ def build_yue_song(cons) -> dict:
             prev_geom = a_coda
         elif coda and coda["type"] == "stop":
             cpl = "alveolar" if coda["token"] == "t" else "velar"
-            a_coda = _with_posture(
-                _constriction(a_v_raw, cpl, STOP_CODA_FLOOR), cpl)
+            a_coda = (_constriction(a_v_raw, cpl, STOP_CODA_FLOOR)
+                       if has_variant else
+                       _with_posture(
+                           _constriction(a_v_raw, cpl,
+                                         STOP_CODA_FLOOR), cpl))
             n_bl = max(1, min(n_coda // 2, int(0.040 / 0.005)))
             c0 = t_ms
             for k in range(n_bl):
@@ -214,6 +255,23 @@ def build_yue_song(cons) -> dict:
         render_spans[i]["t1_ms"] = render_spans[i + 1]["s0_ms"]
     if render_spans:
         render_spans[-1]["t1_ms"] = t_ms
+
+    # ---------- per-syllable onset envelopes (2026-10-31: the singing
+    # path had NO amplitude shaping — every syllable's source started at
+    # full level instantly = the abrupt 明/天/恐 onsets). A 40 ms
+    # smoothstep rise at each syllable span's start, recorded as the
+    # envelope for the finalizer's envelope_base path.
+    env_frames = np.ones(len(tl.frames))
+    T0_ms = cons["syllables"][0]["t0_s"] * 1000.0
+    for syl in cons["syllables"]:
+        t0r = syl["t0_s"] * 1000.0 - T0_ms
+        wd = syl["word_dur_s"] * 1000.0
+        k0 = max(0, int(round(t0r / FRAME_MS)))
+        n_rise = max(1, int(round(0.080 / FRAME_MS)))
+        for k in range(k0, min(k0 + n_rise, len(env_frames))):
+            u = (k - k0 + 1) / n_rise
+            s_ = u * u * (3.0 - 2.0 * u)
+            env_frames[k] = min(env_frames[k], s_)
 
     # ---------- measured singing F0 onto our frame grid ----------
     tl.t_ms = t_ms          # the builder used a local clock; sync it
@@ -246,6 +304,7 @@ def build_yue_song(cons) -> dict:
     tl.burst_events = burst_events
     tl.noise_events = noise_events
     tl.nasal_segments = nasal_segments
+    tl.event_scale = 0.5   # singing consonants are softer than speech
     tl.coda_segments = coda_segments
 
     meta_extra = {
@@ -257,7 +316,9 @@ def build_yue_song(cons) -> dict:
             for s, sp in zip(cons["syllables"], render_spans)
             if sp["s0_ms"] is not None],
     }
-    traj = _finalize_timeline(tl, envelope_base=None, extra_meta=meta_extra)
+    lat_rate = 44 * 344.0 / (0.16 if female_variant else 0.175)
+    traj = _finalize_timeline(tl, envelope_base=env_frames.tolist(),
+                              extra_meta=meta_extra, lat_rate=lat_rate)
     # the measured F0 must reach the renderer through the f0_t path
     traj.meta["f0_t_hz"] = [float(x) for x in f0_t]
     return {"traj": traj, "n_frames": n_frames, "total_ms": total_ms}

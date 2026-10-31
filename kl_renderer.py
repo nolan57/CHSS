@@ -54,6 +54,7 @@ DEFAULT_PARAMS = {
     "loss_alpha": 0.15,
     "r_lip": -0.95,
     "a_glottis": 8e-6,
+    "tract_len": 0.175,
     "noise_beta_120": -4.4,
     "noise_beta_350": -2.3,
 }
@@ -98,6 +99,7 @@ class KLRenderer(Renderer):
             loss_alpha=float(self.params["loss_alpha"]),
             r_lip=float(self.params["r_lip"]),
             a_glottis=float(self.params["a_glottis"]),
+            tract_len=float(self.params.get("tract_len", 0.175)),
         )
 
     def _noise_bias(self, f0_hz: float) -> float:

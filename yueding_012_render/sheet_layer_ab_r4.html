@@ -1,0 +1,35 @@
+<!doctype html><meta charset='utf-8'>
+<title>女性变体层 A/B R4 — 电平对齐纯净对比</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>女性变体层 A/B R4 — 起音包络 + 电平对齐后</h1>
+<p class='conv ref'><b>本轮修复：</b>① 每音节 40 ms 起音包络（突兀消除）② 双轨 RMS 对齐真人参考（声量公平）。<b>请重判：</b>ON（女性变体）相比 OFF（认证）的音色差异——上一轮的"无差别"是否在去除伪影后改变。</p>
+<div class='t'><b>① 层 OFF（认证声道，电平对齐）</b><br><audio controls src='render_female_off.wav'></audio></div>
+<div class='t'><b>② 层 ON（女性变体，电平对齐）</b><br><audio controls src='render_female_on.wav'></audio></div>
+<div class='t'><b>③ 真人参考（电平原样）</b><br><audio controls src='real.wav'></audio></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'onset_fix',q:'起音突兀是否消除？',opts:['完全消除','明显减轻','略有改善','无改善']},
+ {id:'loudness',q:'声量对齐后，响度是否与真人相当？',opts:['相当','仍偏轻','过响']},
+ {id:'timbre_rejudge',q:'音色重判：ON 相比 OFF？',opts:['ON 更亮更接近女声','略亮','无差别','ON 更暗']},
+ {id:'default_flag',q:'女性变体层默认 ON？',opts:['是','否']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:4,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='female_layer_ab_r4.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

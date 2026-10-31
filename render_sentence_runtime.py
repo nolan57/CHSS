@@ -409,39 +409,45 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
     return _finalize_timeline(tl, envelope_base=None)
 
 
-def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
+def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
+                       lat_rate=None):
     """Lattice-rate meta channels + trajectory (shared by the parametric
     and template paths).
 
     envelope_base: per-frame amplitude targets (template mode — measured
     from the native sample). None (parametric/gate path) keeps the
     committed v2 semantics: unit gain, stop closures floored.
+    lat_rate: the lattice rate for the meta-channel index math — the
+    default LAT_RATE (86.5 kHz) for the certified 0.175 m tract; the
+    female-variant path passes the 0.16 m rate (94600).
     """
+    if lat_rate is None:
+        lat_rate = LAT_RATE
     # ---- lattice-rate meta channels ----
     duration_ms = tl.frames_ms()
-    n_lat = int(round(duration_ms / 1000.0 * LAT_RATE))
+    n_lat = int(round(duration_ms / 1000.0 * lat_rate))
 
     floor = max(ONSET_SOURCE_GAIN, 1e-6)
-    ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * LAT_RATE)))
+    ramp_lat = max(1, int(round(SOURCE_RAMP_MS / 1000.0 * lat_rate)))
     if envelope_base is None:
         # committed v2 semantics (gates run here): unit gain except stop
         # closures (voiced floor + log-linear release ramp, FE-AE-01 law)
         sg = np.ones(n_lat, dtype=np.float64)
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
-            b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
-            r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
+            b0 = int(round(clo0_ms / 1000.0 * lat_rate))
+            r0 = int(round(rel_ms / 1000.0 * lat_rate))
             # closure-ENTRY down-ramp (2026-10-31 click fix): in sentences
             # the closure begins mid-sound — a hard floor step was an
             # audible tick (measured at 1.520 s in the B3T render). Ramp
             # the envelope down into the floor over the first 20 ms.
-            r_in = min(r0 - b0, int(0.020 * LAT_RATE))
+            r_in = min(r0 - b0, int(0.020 * lat_rate))
             for k in range(r_in):
                 u = (k + 1) / r_in
                 s = u * u * (3.0 - 2.0 * u)
                 sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
             sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
-                        r0 + (int(0.030 * LAT_RATE) if asp else 0))
+                        r0 + (int(0.030 * lat_rate) if asp else 0))
             sg[r0:a_end] = floor
             end = min(sg.size, a_end + ramp_lat)
             n_ramp = max(1, end - a_end)
@@ -458,7 +464,7 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         j1 = np.minimum(j0 + 1, en.size - 1)
         w = idx - j0
         en_lat = en[j0] * (1.0 - w) + en[j1] * w
-        ns = max(3, int(0.020 * LAT_RATE) | 1)
+        ns = max(3, int(0.020 * lat_rate) | 1)
         kern = np.hanning(ns)
         kern = kern / kern.sum()
         en_lat = np.convolve(en_lat, kern, mode="same")
@@ -475,7 +481,7 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         en_lat = 10.0 ** (np.maximum(
             20.0 * np.log10(en_lat + 1e-12), en_floor_db) / 20.0)
         en_lat = en_lat / max(float(en_lat.max()), 1e-12)
-        tail = min(n_lat, int(0.120 * LAT_RATE))
+        tail = min(n_lat, int(0.120 * lat_rate))
         en_lat[-tail:] *= np.linspace(1.0, 0.3, tail)
         sg = en_lat
         # nasal murmur cap (2026-10-31 diagnosis): the measured envelope
@@ -484,13 +490,13 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         # and muffles the onset. Nasal murmur is physically 10-25 dB below
         # the vowel; cap = -9 dB.
         for (m0_ms, m1_ms) in tl.nasal_segments:
-            w0 = int(round(m0_ms / 1000.0 * LAT_RATE))
-            w1 = min(sg.size, int(round(m1_ms / 1000.0 * LAT_RATE)))
+            w0 = int(round(m0_ms / 1000.0 * lat_rate))
+            w1 = min(sg.size, int(round(m1_ms / 1000.0 * lat_rate)))
             sg[w0:w1] = np.minimum(sg[w0:w1], 0.35)
             # smooth release out of the cap (2026-10-31: the hard window
             # edge stepped 0.35 -> next-span gain at every nasal-coda
             # boundary — an audible tick at each syllable boundary)
-            r_n = min(sg.size - w1, max(1, int(0.030 * LAT_RATE)))
+            r_n = min(sg.size - w1, max(1, int(0.030 * lat_rate)))
             for k in range(r_n):
                 u = (k + 1) / r_n
                 s_ = u * u * (3.0 - 2.0 * u)
@@ -500,30 +506,30 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         if getattr(tl, "transfer_gains", None):
             ref_db = max(g for _, _, g in tl.transfer_gains)
             for (m0_ms, m1_ms, g_db) in tl.transfer_gains:
-                w0 = int(round(m0_ms / 1000.0 * LAT_RATE))
-                w1 = min(sg.size, int(round(m1_ms / 1000.0 * LAT_RATE)))
+                w0 = int(round(m0_ms / 1000.0 * lat_rate))
+                w1 = min(sg.size, int(round(m1_ms / 1000.0 * lat_rate)))
                 lin = 10.0 ** ((ref_db - g_db) / 20.0)
                 sg[w0:w1] *= lin
                 comp_db.append(round(ref_db - g_db, 2))
-            ns2 = max(3, int(0.020 * LAT_RATE) | 1)
+            ns2 = max(3, int(0.020 * lat_rate) | 1)
             k2 = np.hanning(ns2)
             k2 = k2 / k2.sum()
             sg = np.convolve(sg, k2, mode="same")
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
-            b0 = int(round(clo0_ms / 1000.0 * LAT_RATE))
-            r0 = int(round(rel_ms / 1000.0 * LAT_RATE))
+            b0 = int(round(clo0_ms / 1000.0 * lat_rate))
+            r0 = int(round(rel_ms / 1000.0 * lat_rate))
             # closure-ENTRY down-ramp (2026-10-31 click fix): in sentences
             # the closure begins mid-sound — a hard floor step was an
             # audible tick (measured at 1.520 s in the B3T render). Ramp
             # the envelope down into the floor over the first 20 ms.
-            r_in = min(r0 - b0, int(0.020 * LAT_RATE))
+            r_in = min(r0 - b0, int(0.020 * lat_rate))
             for k in range(r_in):
                 u = (k + 1) / r_in
                 s = u * u * (3.0 - 2.0 * u)
                 sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
             sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
-                        r0 + (int(0.030 * LAT_RATE) if asp else 0))
+                        r0 + (int(0.030 * lat_rate) if asp else 0))
             sg[r0:a_end] = floor
             end = min(sg.size, a_end + ramp_lat)
             n_ramp = max(1, end - a_end)
@@ -544,11 +550,11 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
     # closure, then rises smoothly into the next span's gain (no burst, no
     # release — the registry has no release event for syllable-final stops)
     for (c0_ms, c1_ms) in getattr(tl, "coda_segments", []):
-        b0 = int(round(c0_ms / 1000.0 * LAT_RATE))
-        c1 = min(sg.size, int(round(c1_ms / 1000.0 * LAT_RATE)))
+        b0 = int(round(c0_ms / 1000.0 * lat_rate))
+        c1 = min(sg.size, int(round(c1_ms / 1000.0 * lat_rate)))
         sg[b0:c1] = floor
         r_out = min(sg.size, c1 + max(1, int(round(SOURCE_RAMP_MS / 1000.0
-                                                   * LAT_RATE))))
+                                                   * lat_rate))))
         n_r = max(1, r_out - c1)
         rise = floor * (floor ** (-np.arange(1, n_r + 1) / n_r))
         # the rise must NOT lift samples already floored by a SUBSEQUENT
@@ -562,25 +568,26 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
     node_t = np.full(n_lat, -1, dtype=np.int64)
+    ev_scale = float(getattr(tl, "event_scale", 1.0))
     for (rel_ms, place, asp, node) in tl.burst_events:
-        s0 = int(round(rel_ms / 1000.0 * LAT_RATE))
-        n_b = max(1, int((BURST_ATTACK_MS + BURST_HOLD_MS) / 1000.0 * LAT_RATE))
+        s0 = int(round(rel_ms / 1000.0 * lat_rate))
+        n_b = max(1, int((BURST_ATTACK_MS + BURST_HOLD_MS) / 1000.0 * lat_rate))
         s1 = min(n_lat, s0 + n_b)
         burst = _make_burst(place, asp, n_b)[: s1 - s0]
-        ev[s0:s1] = EVENT_GAIN * burst
+        ev[s0:s1] = EVENT_GAIN * ev_scale * burst
         node_t[s0:s1] = node
         if asp:
-            s2 = min(n_lat, s1 + int(0.030 * LAT_RATE))
+            s2 = min(n_lat, s1 + int(0.030 * lat_rate))
             ev[s1:s2] = EVENT_GAIN * 0.35
             node_t[s1:s2] = node
     for (ms0, ms1, place, node) in tl.noise_events:
-        s0 = int(round(ms0 / 1000.0 * LAT_RATE))
-        s1 = min(n_lat, int(round(ms1 / 1000.0 * LAT_RATE)))
+        s0 = int(round(ms0 / 1000.0 * lat_rate))
+        s1 = min(n_lat, int(round(ms1 / 1000.0 * lat_rate)))
         n_b = max(1, s1 - s0)
         rng = np.random.default_rng(77)
         band = PLACE_BURST_BAND_HZ.get(place, (500.0, 5000.0))
         env_n = np.ones(n_b)
-        n_f = max(1, min(int(0.050 * LAT_RATE), n_b // 2))
+        n_f = max(1, min(int(0.050 * lat_rate), n_b // 2))
         env_n[:n_f] = 0.5 * (1 - np.cos(np.pi * np.arange(n_f) / n_f))
         env_n[-n_f:] = 0.5 * (1 + np.cos(np.pi * np.arange(n_f) / n_f))
         # glottal-like turbulence (2026-10-31: the h noise was band-limited
@@ -589,7 +596,7 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         noise = _band_noise(rng.standard_normal(n_b), band[0],
                             min(band[1], 2000.0))
         from scipy.signal import butter as _butter, filtfilt as _filtfilt
-        b_, a_ = _butter(2, 2000.0 / (LAT_RATE / 2), btype="low")
+        b_, a_ = _butter(2, 2000.0 / (lat_rate / 2), btype="low")
         noise = _filtfilt(b_, a_, noise)
         noise = noise / (np.abs(noise).max() + 1e-12)
         ev[s0:s1] = EVENT_GAIN * 0.5 * env_n * noise

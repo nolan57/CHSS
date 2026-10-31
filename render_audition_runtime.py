@@ -120,11 +120,14 @@ def write_wav(path, y, sr):
         w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def render_traj(traj, f0_regime="120"):
+def render_traj(traj, f0_regime="120", params_update=None):
     rctx = RuntimeContext(sample_rate=TARGET_SR, renderer_id="kl44",
                           f0_regime=str(f0_regime))
     rstate = RuntimeState()
-    r = KLRenderer(params=dict(DEFAULT_PARAMS), lf_controls=dict(LF))
+    _params = dict(DEFAULT_PARAMS)
+    if params_update:
+        _params.update(params_update)
+    r = KLRenderer(params=_params, lf_controls=dict(LF))
     r.prepare(rctx, rstate)
     buf = r.render(traj, rctx, rstate)
     r.finalize()
