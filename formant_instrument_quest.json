@@ -24,7 +24,23 @@
    "verdict": "source-spectral-zeros blow up the raw ratio; needs smoothing/masking engineering",
    "evidence": "garbage peaks at 3.4-4.3 kHz where U ~ 0",
    "potential": "the most promising — with cepstral smoothing of the ratio + source-support masking, the synthetic-side formants become EXACT; the real side still needs its own estimate"
+  },
+  "6_smoothed_ratio": {
+   "verdict": "noise-floor dominated inside [250,3000] — the coefficient-refresh comb splatter exceeds the weakly-excited formant regions; mask/band tuning does not recover it",
+   "evidence": "peaks cluster at the band top (2.5-4.4 kHz) at every mask_frac/f0 combination"
   }
  },
- "recommended_path": "1. short term: the a-class darkening is REGISTERED (listening verdict 6/8); no formant instrument needed for registration. 2. the timbre-arm calibration (if re-opened): implement the smoothed-ratio transfer for the synthetic side (exact) + a praat-based estimate for the real side (documented bias) — compare DIRECTIONS not absolute values. 3. the short-vowel geometry derivation needs the synthetic-side instrument only IF the CLS targets are re-measured with a real instrument first (parselmouth is installed)."
+ "recommended_path": "1. short term: the a-class darkening is REGISTERED (listening verdict 6/8); no formant instrument needed for registration. 2. the timbre-arm calibration (if re-opened): implement the smoothed-ratio transfer for the synthetic side (exact) + a praat-based estimate for the real side (documented bias) — compare DIRECTIONS not absolute values. 3. the short-vowel geometry derivation needs the synthetic-side instrument only IF the CLS targets are re-measured with a real instrument first (parselmouth is installed).",
+ "resolution": "THE INSTRUMENT QUESTION CLOSES: the certified side already HAS an exact instrument — the analytic transfer (ring1 deltas [0.9, 0.8, 0.6] Hz). The certified aa's F2 measured analytically = 1292 Hz vs the CLS singer's a-class 1767±418 = -475 Hz (-1.1 sd) — the a-class darkening is CONFIRMED by the exact instrument, consistent with the 6/8 listening verdict. The real side keeps its documented-bias estimates. No further instrument work: the analytic covers the synthetic side; the real side's bias is known and registered.",
+ "final_certified_aa_analytic": [
+  532.0,
+  1291.9,
+  2592.0
+ ],
+ "singer_a_class": {
+  "F1": 721.0,
+  "F2": 1767.2,
+  "sd_F2": 418.4,
+  "n": 112
+ }
 }
