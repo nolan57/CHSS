@@ -1,0 +1,453 @@
+{
+ "stage": "timbre arm v2 — analytic certified transfer vs improved real-side multi-frame LPC",
+ "date": "2026-10-31",
+ "rows": [
+  {
+   "hanzi": "明",
+   "final": "i",
+   "note_hz": 358.6,
+   "certified_analytic": [
+    403.8,
+    1493.4,
+    2631.7
+   ],
+   "certified_render_lpc": [
+    360.4,
+    1433.9,
+    2088.5
+   ],
+   "real_mf_lpc": [
+    421.5,
+    1625.8,
+    2252.8
+   ]
+  },
+  {
+   "hanzi": "日",
+   "final": "a",
+   "note_hz": 331.4,
+   "certified_analytic": [
+    635.8,
+    1493.4,
+    2647.0
+   ],
+   "certified_render_lpc": [
+    659.0,
+    1073.3,
+    1565.9
+   ],
+   "real_mf_lpc": [
+    650.3,
+    1998.3,
+    2258.9
+   ]
+  },
+  {
+   "hanzi": "天",
+   "final": "i",
+   "note_hz": 484.0,
+   "certified_analytic": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "certified_render_lpc": [
+    470.7,
+    1252.7,
+    1903.8
+   ],
+   "real_mf_lpc": [
+    498.4,
+    1099.3,
+    2350.3
+   ]
+  },
+  {
+   "hanzi": "地",
+   "final": "ei",
+   "note_hz": 402.3,
+   "certified_analytic": [
+    303.1,
+    2329.6,
+    2827.0
+   ],
+   "certified_render_lpc": [
+    392.0,
+    1628.9,
+    2322.6
+   ],
+   "real_mf_lpc": [
+    510.9,
+    1108.0,
+    2452.4
+   ]
+  },
+  {
+   "hanzi": "只",
+   "final": "i",
+   "note_hz": 380.2,
+   "certified_analytic": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "certified_render_lpc": [
+    380.2,
+    970.1,
+    1828.6
+   ],
+   "real_mf_lpc": [
+    420.5,
+    1578.1,
+    2512.4
+   ]
+  },
+  {
+   "hanzi": "恐",
+   "final": "u",
+   "note_hz": 415.3,
+   "certified_analytic": [
+    458.8,
+    1310.2,
+    2769.1
+   ],
+   "certified_render_lpc": [
+    414.5,
+    1230.6,
+    1571.9
+   ],
+   "real_mf_lpc": null
+  },
+  {
+   "hanzi": "怕",
+   "final": "a",
+   "note_hz": 371.5,
+   "certified_analytic": [
+    532.0,
+    1291.9,
+    2592.0
+   ],
+   "certified_render_lpc": [
+    395.9,
+    1048.0,
+    1519.5
+   ],
+   "real_mf_lpc": [
+    649.0,
+    1171.0,
+    1607.3
+   ]
+  },
+  {
+   "hanzi": "認",
+   "final": "i",
+   "note_hz": 320.2,
+   "certified_analytic": [
+    492.3,
+    1594.1,
+    2738.5
+   ],
+   "certified_render_lpc": [
+    388.7,
+    754.4,
+    1602.6
+   ],
+   "real_mf_lpc": [
+    376.5,
+    1190.0,
+    2564.7
+   ]
+  },
+  {
+   "hanzi": "不",
+   "final": "a",
+   "note_hz": 313.3,
+   "certified_analytic": [
+    532.0,
+    1291.9,
+    2592.0
+   ],
+   "certified_render_lpc": [
+    578.1,
+    1138.5,
+    1263.2
+   ],
+   "real_mf_lpc": [
+    603.7,
+    1772.7,
+    1955.5
+   ]
+  },
+  {
+   "hanzi": "出",
+   "final": "eoi",
+   "note_hz": 311.3,
+   "certified_analytic": [
+    321.4,
+    2146.5,
+    3132.2
+   ],
+   "certified_render_lpc": [
+    311.4,
+    820.4,
+    2176.5
+   ],
+   "real_mf_lpc": [
+    437.4,
+    1650.1,
+    2106.5
+   ]
+  },
+  {
+   "hanzi": "自",
+   "final": "i",
+   "note_hz": 300.0,
+   "certified_analytic": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "certified_render_lpc": [
+    300.2,
+    882.9,
+    1793.8
+   ],
+   "real_mf_lpc": [
+    353.3,
+    2542.4,
+    2653.9
+   ]
+  },
+  {
+   "hanzi": "己",
+   "final": "ei",
+   "note_hz": 207.4,
+   "certified_analytic": [
+    513.7,
+    2070.2,
+    2494.4
+   ],
+   "certified_render_lpc": [
+    503.8,
+    1116.8,
+    2049.0
+   ],
+   "real_mf_lpc": [
+    362.9,
+    700.3,
+    2486.3
+   ]
+  }
+ ],
+ "deltas": [
+  {
+   "hanzi": "明",
+   "final": "i",
+   "real": [
+    421.5,
+    1625.8,
+    2252.8
+   ],
+   "certified": [
+    403.8,
+    1493.4,
+    2631.7
+   ],
+   "delta_hz": [
+    -17.7,
+    -132.4,
+    378.9
+   ]
+  },
+  {
+   "hanzi": "日",
+   "final": "a",
+   "real": [
+    650.3,
+    1998.3,
+    2258.9
+   ],
+   "certified": [
+    635.8,
+    1493.4,
+    2647.0
+   ],
+   "delta_hz": [
+    -14.5,
+    -504.9,
+    388.1
+   ]
+  },
+  {
+   "hanzi": "天",
+   "final": "i",
+   "real": [
+    498.4,
+    1099.3,
+    2350.3
+   ],
+   "certified": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "delta_hz": [
+    -134.2,
+    653.5,
+    495.1
+   ]
+  },
+  {
+   "hanzi": "地",
+   "final": "ei",
+   "real": [
+    510.9,
+    1108.0,
+    2452.4
+   ],
+   "certified": [
+    303.1,
+    2329.6,
+    2827.0
+   ],
+   "delta_hz": [
+    -207.8,
+    1221.6,
+    374.6
+   ]
+  },
+  {
+   "hanzi": "只",
+   "final": "i",
+   "real": [
+    420.5,
+    1578.1,
+    2512.4
+   ],
+   "certified": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "delta_hz": [
+    -56.3,
+    174.7,
+    333.0
+   ]
+  },
+  {
+   "hanzi": "怕",
+   "final": "a",
+   "real": [
+    649.0,
+    1171.0,
+    1607.3
+   ],
+   "certified": [
+    532.0,
+    1291.9,
+    2592.0
+   ],
+   "delta_hz": [
+    -117.0,
+    120.9,
+    984.7
+   ]
+  },
+  {
+   "hanzi": "認",
+   "final": "i",
+   "real": [
+    376.5,
+    1190.0,
+    2564.7
+   ],
+   "certified": [
+    492.3,
+    1594.1,
+    2738.5
+   ],
+   "delta_hz": [
+    115.8,
+    404.1,
+    173.8
+   ]
+  },
+  {
+   "hanzi": "不",
+   "final": "a",
+   "real": [
+    603.7,
+    1772.7,
+    1955.5
+   ],
+   "certified": [
+    532.0,
+    1291.9,
+    2592.0
+   ],
+   "delta_hz": [
+    -71.7,
+    -480.8,
+    636.5
+   ]
+  },
+  {
+   "hanzi": "出",
+   "final": "eoi",
+   "real": [
+    437.4,
+    1650.1,
+    2106.5
+   ],
+   "certified": [
+    321.4,
+    2146.5,
+    3132.2
+   ],
+   "delta_hz": [
+    -116.0,
+    496.4,
+    1025.7
+   ]
+  },
+  {
+   "hanzi": "自",
+   "final": "i",
+   "real": [
+    353.3,
+    2542.4,
+    2653.9
+   ],
+   "certified": [
+    364.2,
+    1752.8,
+    2845.4
+   ],
+   "delta_hz": [
+    10.9,
+    -789.6,
+    191.5
+   ]
+  },
+  {
+   "hanzi": "己",
+   "final": "ei",
+   "real": [
+    362.9,
+    700.3,
+    2486.3
+   ],
+   "certified": [
+    513.7,
+    2070.2,
+    2494.4
+   ],
+   "delta_hz": [
+    150.8,
+    1369.9,
+    8.1
+   ]
+  }
+ ]
+}
