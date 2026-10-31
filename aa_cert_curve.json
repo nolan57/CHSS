@@ -1,0 +1,48 @@
+{
+ "stage": "certified aa F-vs-f0 sweep (mf-LPC) — INSTRUMENT LIMIT EXHIBIT",
+ "date": "2026-10-31",
+ "cert_curve": [
+  {
+   "f0": 250,
+   "F1": 411.3,
+   "F2": 771.3
+  },
+  {
+   "f0": 280,
+   "F1": 578.8,
+   "F2": 1402.7
+  },
+  {
+   "f0": 310,
+   "F1": 516.3,
+   "F2": 620.3
+  },
+  {
+   "f0": 340,
+   "F1": 672.2,
+   "F2": 1442.5
+  },
+  {
+   "f0": 371,
+   "F1": 708.7,
+   "F2": 1486.5
+  },
+  {
+   "f0": 400,
+   "F1": 655.6,
+   "F2": 1325.2
+  },
+  {
+   "f0": 430,
+   "F1": 478.5,
+   "F2": 1192.2
+  },
+  {
+   "f0": 460,
+   "F1": 488.0,
+   "F2": 1353.4
+  }
+ ],
+ "finding": "the mf-LPC formant estimate wobbles +-200+ Hz across f0 on the SAME geometry (F2 620..1487) — harmonic-alignment lottery at the measurement level, on both the synthetic and the real sides. Formant-based calibration on high-F0 singing requires an instrument upgrade (praat/parselmouth or spectral-envelope metrics) before any delta is trustworthy.",
+ "implication": "the a-class 'darkening' is NOT establishable with the current instruments; the v1 clean-token F1/F2 agreement stands as the best available evidence; the next session's a-class A/B listening package lets the principal's ear judge without formant numbers"
+}
