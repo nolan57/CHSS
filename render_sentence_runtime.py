@@ -160,6 +160,13 @@ def _burst_attack(n_b):
     att = np.ones(n_b, dtype=np.float64)
     u = np.arange(n_a, dtype=np.float64) / max(n_a - 1, 1)
     att[:n_a] = 10.0 ** (BURST_START_DB * (1.0 - u) / 20.0)
+    # silence fade-in (2026-10-31 clicks 专项 fix): the dB attack starts at
+    # BURST_START_DB (-6 dB) INSTANTLY — a step from silence (own comment
+    # below L185); in a near-silent closure that first sample alone trips
+    # the click detector (3161/3162). One millisecond of linear fade to
+    # the -6 dB start: below the perceptual floor, kills the step.
+    n_f = max(1, min(int(round(0.001 * LAT_RATE)), n_b // 4))
+    att[:n_f] *= np.arange(n_f, dtype=np.float64) / n_f
     return att
 
 
@@ -440,11 +447,17 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
             # the closure begins mid-sound — a hard floor step was an
             # audible tick (measured at 1.520 s in the B3T render). Ramp
             # the envelope down into the floor over the first 20 ms.
+            # CONTINUITY (2026-10-31 clicks 专项 fix): the ramp must start
+            # from the PRECEDING sample's actual gain, not from the
+            # envelope — after a floored coda the preceding value IS the
+            # floor, and a 1.0-start ramp re-created a 0.005 -> 1.000
+            # single-sample up-step at the boundary (自's affricate, 3921).
+            start = sg[b0 - 1] if b0 > 0 else 1.0
             r_in = min(r0 - b0, int(0.020 * lat_rate))
             for k in range(r_in):
                 u = (k + 1) / r_in
                 s = u * u * (3.0 - 2.0 * u)
-                sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
+                sg[b0 + k] = start + (floor - start) * s
             sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
                         r0 + (int(0.030 * lat_rate) if asp else 0))
@@ -515,6 +528,40 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
             k2 = np.hanning(ns2)
             k2 = k2 / k2.sum()
             sg = np.convolve(sg, k2, mode="same")
+        # unreleased stop CODAS: the voiced floor holds through the coda
+        # closure, then rises smoothly into the next span's gain (no burst,
+        # no release — the registry has no release event for syllable-final
+        # stops). ORDER (2026-10-31 clicks 专项 fix): this loop must run
+        # BEFORE the stop_segments loop below — the closure-entry ramps
+        # read sg[b0] as their starting gain, and when the coda floor was
+        # written AFTER them, a closure that follows a coda (出 coda t ->
+        # 自 affricate) kept the ramp's pre-floor start value (1.0): a
+        # 0.005 -> 1.000 SINGLE-SAMPLE up-step at the boundary — full-gain
+        # source into a closing tract = the audible pop at 3921 ms. Coda
+        # floors first, so every subsequent closure-entry ramp starts from
+        # the ACTUAL (floored) local gain.
+        for (c0_ms, c1_ms) in getattr(tl, "coda_segments", []):
+            b0 = int(round(c0_ms / 1000.0 * lat_rate))
+            c1 = min(sg.size, int(round(c1_ms / 1000.0 * lat_rate)))
+            # closure-ENTRY down-ramp (same law as the stop closures — the
+            # bare coda floor was itself a 1.0 -> floor hard step at 3875)
+            r_in = max(1, min(c1 - b0, int(round(0.020 * lat_rate))))
+            for k in range(r_in):
+                u = (k + 1) / r_in
+                s = u * u * (3.0 - 2.0 * u)
+                sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
+            sg[b0 + r_in:c1] = floor
+            r_out = min(sg.size, c1 + max(1, int(round(SOURCE_RAMP_MS
+                                                       / 1000.0 * lat_rate))))
+            n_r = max(1, r_out - c1)
+            rise = floor * (floor ** (-np.arange(1, n_r + 1) / n_r))
+            # the rise must NOT lift samples already floored by a
+            # SUBSEQUENT stop/affricate closure (2026-10-31: max(sg, rise)
+            # spiked the next closure's floor back to 1.0 — a tick at every
+            # stop-coda -> stop-onset boundary, e.g. 不->出)
+            cur = sg[c1:r_out]
+            sg[c1:r_out] = np.where(cur <= floor * 2.0, floor,
+                                    np.maximum(cur, rise))
         for (clo0_ms, rel_ms, asp) in tl.stop_segments:
             b0 = int(round(clo0_ms / 1000.0 * lat_rate))
             r0 = int(round(rel_ms / 1000.0 * lat_rate))
@@ -522,11 +569,17 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
             # the closure begins mid-sound — a hard floor step was an
             # audible tick (measured at 1.520 s in the B3T render). Ramp
             # the envelope down into the floor over the first 20 ms.
+            # CONTINUITY (2026-10-31 clicks 专项 fix): the ramp must start
+            # from the PRECEDING sample's actual gain, not from the
+            # envelope — after a floored coda the preceding value IS the
+            # floor, and a 1.0-start ramp re-created a 0.005 -> 1.000
+            # single-sample up-step at the boundary (自's affricate, 3921).
+            start = sg[b0 - 1] if b0 > 0 else 1.0
             r_in = min(r0 - b0, int(0.020 * lat_rate))
             for k in range(r_in):
                 u = (k + 1) / r_in
                 s = u * u * (3.0 - 2.0 * u)
-                sg[b0 + k] = floor + (sg[b0 + k] - floor) * (1.0 - s)
+                sg[b0 + k] = start + (floor - start) * s
             sg[b0 + r_in:r0] = floor
             a_end = min(sg.size,
                         r0 + (int(0.030 * lat_rate) if asp else 0))
@@ -546,25 +599,6 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
             ramp_n = (floor ** (1.0 - karr) - floor) / (1.0 - floor)
             sg[a_end:end] = floor + (en_lat[a_end:end] - floor) * ramp_n
 
-    # unreleased stop CODAS: the voiced floor holds through the coda
-    # closure, then rises smoothly into the next span's gain (no burst, no
-    # release — the registry has no release event for syllable-final stops)
-    for (c0_ms, c1_ms) in getattr(tl, "coda_segments", []):
-        b0 = int(round(c0_ms / 1000.0 * lat_rate))
-        c1 = min(sg.size, int(round(c1_ms / 1000.0 * lat_rate)))
-        sg[b0:c1] = floor
-        r_out = min(sg.size, c1 + max(1, int(round(SOURCE_RAMP_MS / 1000.0
-                                                   * lat_rate))))
-        n_r = max(1, r_out - c1)
-        rise = floor * (floor ** (-np.arange(1, n_r + 1) / n_r))
-        # the rise must NOT lift samples already floored by a SUBSEQUENT
-        # stop/affricate closure (2026-10-31: max(sg, rise) spiked the
-        # next closure's floor back to 1.0 — a tick at every
-        # stop-coda -> stop-onset boundary, e.g. 不->出)
-        cur = sg[c1:r_out]
-        sg[c1:r_out] = np.where(cur <= floor * 2.0, floor,
-                                np.maximum(cur, rise))
-
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
     node_t = np.full(n_lat, -1, dtype=np.int64)
@@ -576,6 +610,15 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
         burst = _make_burst(place, asp, n_b)[: s1 - s0]
         ev[s0:s1] = EVENT_GAIN * ev_scale * burst
         node_t[s0:s1] = node
+        # burst-tail RELEASE (2026-10-31 clicks 专项 fix): the injection
+        # node switches back to -1 at s1 while the junction still holds
+        # injected pressure — inside a still-closed constriction (p/t/k)
+        # that stored pressure releases in ONE sample (pop at e.g. 不's
+        # burst end, 3165 ms). Wind the injection down over the last 2 ms
+        # so the node switch sees ~zero injected amplitude.
+        n_t = max(1, min(int(round(0.002 * lat_rate)), (s1 - s0) // 4))
+        ev[s1 - n_t:s1] *= 0.5 * (1.0 + np.cos(np.pi * np.arange(n_t)
+                                               / n_t))
         if asp:
             s2 = min(n_lat, s1 + int(0.030 * lat_rate))
             ev[s1:s2] = EVENT_GAIN * 0.35

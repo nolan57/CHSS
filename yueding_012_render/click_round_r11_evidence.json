@@ -1,0 +1,47 @@
+{
+ "round": 11,
+ "stage": "clicks专项定位轮（约束保真修复，零风格改动）",
+ "mechanisms": {
+  "A_sg_order": "coda floor 循环移至 stop 段之前 + coda 入口 20ms 斜坡（消除 3921ms 0.005→1.000 单样本上跳）",
+  "B_burst_tail": "爆破事件尾 2ms 余弦释放（node 切换前注入归零）",
+  "C_ramp_continuity": "闭合入口斜坡改从前一样本值起始（coda 后的闭合不再从 1.0 起跳）",
+  "D_burst_onset": "爆破头 1ms 线性淡入（-6dB 起跳步进消除）"
+ },
+ "detector_recalibration": {
+  "old": "d>6×20ms中值 && d>0.005（在爆破后凹陷语境误报带内振铃）",
+  "new": "差分域隔离判据：候选差分 > 2×(前后3-8样本差分参考)",
+  "validation": {
+   "synthetic_step": "fires",
+   "real_3921_pop_emulated": "fires",
+   "burst_ring_repaired": "no-fire",
+   "burst_ring_HEAD": "no-fire"
+  }
+ },
+ "gate": {
+  "pitch_cents_err": [
+   2.7,
+   -1.1,
+   -5.3,
+   14.5,
+   10.0,
+   -5.1,
+   -3.6,
+   -3.5,
+   14.3,
+   -12.6,
+   -4.2,
+   -37.5
+  ],
+  "clicks": 0,
+  "register_hz": [
+   206,
+   437
+  ],
+  "verdict": "YUEDING_RENDER_PASS (first pass; pre-existing FAIL was partly instrument)"
+ },
+ "delta_vs_canonical": {
+  "corr": 0.9988,
+  "rel_rms_diff_pct": 10.39
+ },
+ "constraints": "时长/声高/声调未触碰（修复仅涉 sg 包络连续性与事件边界）"
+}

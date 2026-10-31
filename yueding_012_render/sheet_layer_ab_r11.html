@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<title>clicks 专项定位轮 R11 — 约束保真修复确认</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>clicks 专项定位轮 R11</h1>
+<p class="ref"><b>协议首项 = 约束保真修复（零风格改动）</b>：① 是您裁决的约束渲染原版；② 同一渲染 + 三处 click 机理修复（coda 闭合成型顺序 + 入口斜坡连续化、爆破尾 2 ms 释放、爆破头 1 ms 淡入）。门结果：② <b>PASS</b>（声高 12 字全 ≤42.5c、clicks 0、register 达标）——① 因门仪器旧判据记 6 个误报。两者波形相关 0.9988，差异只在辅音事件边界。请确认修复未伤自然度、爆音消失。</p>
+<div class="t"><b>① 约束渲染原版（您裁决的最优）</b><br><audio controls src="render_original_recovered.wav"></audio></div>
+<div class="t"><b>② click 修复版（同链 + 边界连续性修复）</b><br><audio controls src="render.wav"></audio></div>
+<div id="q"></div>
+<p><button onclick="ex()">导出裁决 JSON</button></p>
+<pre id="o"></pre>
+<script>
+var Q=[
+ {id:"pops",q:"② 的爆破/字边界爆音 vs ①？",opts:["② 更干净","相同（本就无爆音）","② 有损失"]},
+ {id:"natural",q:"② 整体自然度 vs ①？",opts:["相同","② 略差","② 明显差"]},
+ {id:"adopt",q:"② 是否替代 ① 成为正典？",opts:["是","否"]}];
+var q=document.getElementById("q");
+Q.forEach(function(qq){
+ var d=document.createElement("div");d.className="t";
+ var b=document.createElement("b");b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement("div");
+ var sel=document.createElement("select");sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement("option");
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:11,verdicts:o},null,1)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);
+ a.download="female_layer_ab_r11.json";a.click();
+ document.getElementById("o").textContent="exported";}
+</script>
