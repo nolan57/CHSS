@@ -1,0 +1,30 @@
+{
+ "stage": "formant measurement instrument quest — 5 methods, findings, and the recommended path",
+ "date": "2026-10-31",
+ "methods": {
+  "1_analytic_transfer": {
+   "verdict": "EXACT for constant geometries",
+   "evidence": "uniform-tube deltas [0.9, 0.8, 0.6] Hz",
+   "limit": "analytic only — cannot measure REAL audio"
+  },
+  "2_render_lpc": {
+   "verdict": "usable with documented bias",
+   "evidence": "uniform-tube deltas [+13.6, +82.7, -2.7] Hz (F2 +5.6% on pulse-train excitation)",
+   "limit": "LPC envelope bias; f0-dependent on vowels"
+  },
+  "3_praat_burg": {
+   "verdict": "f0-dependent wobble",
+   "evidence": "F1 deltas -87..+8 Hz, F3 collapses -650..-750 at f0 250-350 (harmonic undersampling)"
+  },
+  "4_cepstral": {
+   "verdict": "the f0 hump merges with F1 at low f0 — peak identity ambiguous",
+   "evidence": "picked the f0 fundamental as F1 at 250-450 Hz"
+  },
+  "5_ratio_transfer": {
+   "verdict": "source-spectral-zeros blow up the raw ratio; needs smoothing/masking engineering",
+   "evidence": "garbage peaks at 3.4-4.3 kHz where U ~ 0",
+   "potential": "the most promising — with cepstral smoothing of the ratio + source-support masking, the synthetic-side formants become EXACT; the real side still needs its own estimate"
+  }
+ },
+ "recommended_path": "1. short term: the a-class darkening is REGISTERED (listening verdict 6/8); no formant instrument needed for registration. 2. the timbre-arm calibration (if re-opened): implement the smoothed-ratio transfer for the synthetic side (exact) + a praat-based estimate for the real side (documented bias) — compare DIRECTIONS not absolute values. 3. the short-vowel geometry derivation needs the synthetic-side instrument only IF the CLS targets are re-measured with a real instrument first (parselmouth is installed)."
+}
