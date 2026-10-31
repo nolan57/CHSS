@@ -1,0 +1,41 @@
+{
+ "stage": "B3T objective quality acceptance",
+ "date": "2026-10-31",
+ "results": {
+  "nei5hai6bin1go3": {
+   "hanzi": "你係邊個",
+   "contour_residual_db": [
+    0.46,
+    -0.82,
+    -0.75,
+    0.0
+   ],
+   "contour_max_abs_db": 0.82,
+   "click_samples": 2,
+   "burst_above_closure": [
+    true,
+    true
+   ],
+   "suboctave_frames": 0,
+   "verdict": "FAIL"
+  },
+  "nei5hai2bin1dou6": {
+   "hanzi": "你喺邊度",
+   "contour_residual_db": [
+    0.2,
+    0.36,
+    -6.82,
+    0.0
+   ],
+   "contour_max_abs_db": 6.82,
+   "click_samples": 2,
+   "burst_above_closure": [
+    true,
+    false
+   ],
+   "suboctave_frames": 0,
+   "verdict": "FAIL"
+  }
+ },
+ "verdict": "B3T_QUALITY_FAIL (2 sentences)"
+}

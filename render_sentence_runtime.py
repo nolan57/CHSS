@@ -522,8 +522,15 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
             # log-linear rise floor -> local envelope (2026-10-31 click fix:
             # np.maximum(en_lat, ramp) stepped to the envelope instantly —
             # a -40 dB step at the release, coinciding with the burst)
-            ramp_n = 1.0 - floor ** (-np.arange(1, n_ramp + 1) / n_ramp)
-            sg[a_end:end] = floor + (en_lat[a_end:end] - floor) * ramp_n[:, None]                 if en_lat[a_end:end].ndim > 1 else                 floor + (en_lat[a_end:end] - floor) * ramp_n
+            # normalized log-linear rise floor -> local envelope. NOTE the
+            # shape: (floor**(1-k/n) - floor)/(1 - floor) rises 0 -> 1. The
+            # previous expression (1 - floor**(-k/n)) hit -199 at k=n and
+            # drove sg to -178 — negative-gain spikes that inverted the
+            # signal and crushed the whole sentence under the peak
+            # normalizer (the "2 unintelligible sounds" regression).
+            karr = np.arange(1, n_ramp + 1) / n_ramp
+            ramp_n = (floor ** (1.0 - karr) - floor) / (1.0 - floor)
+            sg[a_end:end] = floor + (en_lat[a_end:end] - floor) * ramp_n
 
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
