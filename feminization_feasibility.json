@@ -1,0 +1,57 @@
+{
+ "stage": "feminization feasibility — shortfall quantified with the exact certified-side instrument",
+ "date": "2026-10-31",
+ "instrument": "certified side = the ANALYTIC transfer (exact); real side = praat Burg on the CLS singing (F3-stable)",
+ "per_vowel": {
+  "a_s vs aa": {
+   "real_praat": [
+    974,
+    2112,
+    3119
+   ],
+   "cert_analytic": [
+    532,
+    1292,
+    2592
+   ],
+   "ratios": [
+    1.83,
+    1.63,
+    1.2
+   ]
+  },
+  "u_s vs u": {
+   "real_praat": [
+    503,
+    1748,
+    3177
+   ],
+   "cert_render_lpc": [
+    308,
+    875,
+    1332
+   ],
+   "ratios_note": "the cert side here is mf-LPC (the u analytic not yet run) — the ratio carries LPC bias"
+  },
+  "eoi vs eoi": {
+   "real_praat": [
+    968,
+    2153,
+    3016
+   ],
+   "cert_render_lpc": [
+    331,
+    1979,
+    2330
+   ]
+  }
+ },
+ "finding": "the certified chain's formants run ~1.2-2.2x below the real female singer's, NON-uniformly across F1/F2/F3 and across vowels — a pure tract-length dial (F ∝ 1/L, the ratios must be equal) cannot match; the feminization requires PER-VOWEL geometry re-derivation via the M3 chain from the CLS formant targets",
+ "mechanism_proposal": {
+  "name": "female-variant geometry set (render-time layer)",
+  "design": "per certified final: derive the variant a44 area function whose analytic formants match the CLS distribution medians (the M3 inverse per vowel); switchable flag, default off; the certified geometry stays the identity authority",
+  "precedent": "the M4 posture layer (same switchable pattern)",
+  "validation": "the variant's analytic formants vs the CLS distributions (F1/F2 within the IQR); then the a-class A/B listening round 2"
+ },
+ "next_session": "the female-variant M3 derivation per final (starting with a: the target [974→F1 feasible?, 2112→F2, 3119→F3] — check the M3 inverse reachability before committing to the full set)"
+}

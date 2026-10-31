@@ -1,0 +1,19 @@
+{
+ "stage": "a-class differentiable reachability — first attempt diverged; the machinery is sound, the optimizer needs a pass",
+ "date": "2026-10-31",
+ "built": "the differentiable state-space chain: torch ss_torch(areas) (the 44-seg lattice matrices, differentiable) -> the batched complex transfer over the f grid -> the log-spectral loss vs the resonator target [974, 2112, 3119]",
+ "sanity": "step-0 formants [1494, 2647, 3485] = the certified aa's analytic values (the machinery's transfer is correct)",
+ "divergence": "the raw areas escaped to -340/+809 cm2 (the clamp kills gradients where active; Adam pushed through); the loss rose 264->406 over 200 steps",
+ "next_session_fix": [
+  "log-parameterize: areas = base_aa * exp(delta), |delta| <= 0.9 (positivity + bounded multiplicative moves)",
+  "lr 5e-4 with cosine decay; 600 steps",
+  "the loss in dB with the band normalization per step (done) + the formant-position loss term (the peak locations from a differentiable peak proxy — or keep the spectral L2 and accept)",
+  "the reachability verdict: converged formants within +-100 cents of the target = REACHABLE (the female-variant geometry exists for a); otherwise the target needs revision (the singer's F1 974 with the F2 2112 may be outside the 44-seg lattice's expressive range at this loss weighting)"
+ ],
+ "target": [
+  974.0,
+  2112.0,
+  3119.0
+ ],
+ "source": "the CLS singer's a-class (praat medians, n=22)"
+}
