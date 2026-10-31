@@ -1,0 +1,20 @@
+{
+ "stage": "a-class response-surface sweep result — BRANCH RESOLVED",
+ "date": "2026-10-31",
+ "protocol": "fixed f0=350, grid (band_lo x band_hi x mult) = 4x4x3 = 48 candidates + baseline, mf-LPC both measures",
+ "baseline": {
+  "F1": 687,
+  "F2": 1425
+ },
+ "target": {
+  "F1": 720,
+  "F2": 1770,
+  "source": "CLS singer a-class distribution (n=112)"
+ },
+ "result": "ALL candidates hold F2 at 1418-1430 (baseline +-10) — the certified /a/ F2 is ROBUST to band postures. The 280 Hz gap to the singer requires a GEOMETRY revision (the certified a44's actual shape), not a render-time posture.",
+ "resolution": "per the pre-registered branch: improvement unreachable -> the a-class darkening is REGISTERED as a known timbre difference of the certified voice; no further investment. The listening verdict (6/8 偏暗明显) remains the authoritative perceptual record.",
+ "notes": [
+  "the singer's own F2 spread (1175-2333, sd 418) CONTAINS the certified 1430 — the gap is -0.8 sd of the singer's variability; the audible darkness may include source-spectrum and F3+ contributions beyond the F2 pole",
+  "the geometric-revision path (a44 variant + P13 re-verification) remains available as a future major arc if the principal re-opens the timbre question"
+ ]
+}
