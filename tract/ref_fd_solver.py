@@ -32,11 +32,13 @@ from .waveguide import (C, RHO, N_SEG, A_GLOTTIS, LOSS_ALPHA, R_LIP,
                         SR_LATTICE)
 
 
-def state_space_matrices(areas_m2):
+def state_space_matrices(areas_m2, tract_len=0.175):
     """Assemble (A, B, C) for a concrete area profile.
 
     args:
         areas_m2: (N,) segment areas in m^2, index 0 = glottis end.
+        tract_len: total tract length in m (default 0.175 — the certified
+            value; the female-variant layer passes a shorter length).
     returns:
         A  (2N, 2N) complex-able float64
         B  (2N,) float64
@@ -44,7 +46,7 @@ def state_space_matrices(areas_m2):
     """
     areas = np.asarray(areas_m2, dtype=np.float64)
     n = areas.shape[-1]
-    dx = 0.175 / n
+    dx = tract_len / n
     loss = np.exp(-LOSS_ALPHA * dx)
 
     zc0 = RHO * C / areas[0]
@@ -75,19 +77,25 @@ def state_space_matrices(areas_m2):
     return A, B, c_out
 
 
-def reference_tract_transfer(areas_m2, f_hz):
+def reference_tract_transfer(areas_m2, f_hz, tract_len=0.175):
     """H(f) = C (e^{j w} I - A)^{-1} B for w = 2*pi*f (Bode of the lattice).
 
     Args:
         areas_m2: (N,) segment areas in m^2, index 0 = glottis end.
         f_hz:     (F,) frequencies in Hz.
+        tract_len: total tract length in m — the lattice rate and the
+            segment delay BOTH follow it (the 2026-10-31 female-variant
+            parameterization; the 0.175 default is byte-identical to the
+            pre-parameterization behavior).
     Returns:
         (F,) complex (P_lip/U_s) per frequency.
     """
-    A, B, c_out = state_space_matrices(areas_m2)
+    A, B, c_out = state_space_matrices(areas_m2, tract_len=tract_len)
     f = np.asarray(f_hz, dtype=np.float64)
     n = A.shape[0]
-    w = 2.0 * np.pi * f / SR_LATTICE              # normalized angular frequency
+    n_seg = np.asarray(areas_m2).shape[-1]        # the SEGMENT count (44),
+    sr_lat = n_seg * C / tract_len                # NOT the state dim (2N)
+    w = 2.0 * np.pi * f / sr_lat                  # — the 2026-10-31 fix
     e_jw = np.exp(1j * w)
     M = e_jw[:, None, None] * np.eye(n)[None, :, :] - A[None, :, :]
     Bb = np.broadcast_to(B[None, :, None], (len(f), n, 1))   # (F, n, 1) for batched solve

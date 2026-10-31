@@ -1,0 +1,48 @@
+{
+ "stage": "female-variant layer — u_s@0.16 done; the per-vowel reachability map updated",
+ "date": "2026-10-31",
+ "tract_len_instrument": "ref_fd_solver parameterized (tract_len); the 0.175 byte-identity verified; the 0.16 cert u analytic F1 = 503.9 = the CLS target 503 (+3c) — the length dial closes the u F1 gap EXACTLY",
+ "u_s_at_016": {
+  "start": [
+   503.9,
+   1433.3,
+   3028.0
+  ],
+  "final": [
+   432.8,
+   1692.3,
+   3114.4
+  ],
+  "target": [
+   503.0,
+   1748.0,
+   3177.0
+  ],
+  "err_cents": [
+   -260,
+   -56,
+   -34
+  ],
+  "finding": "F2/F3 reached; F1 SAGGED -181c during the F2 fix — the formant coupling through the shared area function trades F1 against F2"
+ },
+ "per_vowel_reachability": {
+  "a": "F1/F2/F3 all reachable (the R4 variant ±52c)",
+  "u_s": "F2/F3 reachable; F1 -260c residual (the coupling trade)",
+  "oe/yu/eoi": "the same optimization pending at 0.16"
+ },
+ "layer_design": {
+  "tract_len": 0.16,
+  "variant_areas": {
+   "a": "a_female_variant_areas.npy (re-optimize at 0.16)",
+   "u_s": "female_variant_u_s_16.npy",
+   "oe/yu/eoi": "pending the same optimization"
+  },
+  "flag": "female_variant (default OFF per the ruling; flips ON after the listening round 3)"
+ },
+ "next_session": [
+  "oe/yu/eoi optimizations at 0.16",
+  "the a variant re-optimization at 0.16 (the F1/F2 trade may differ)",
+  "the layer integration: the render path (tract_len + per-final areas + the flag)",
+  "the A/B round 3: the female variant vs the certified (the full sentence render, not single vowels)"
+ ]
+}
