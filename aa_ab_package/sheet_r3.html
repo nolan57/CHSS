@@ -1,0 +1,41 @@
+<!doctype html><meta charset='utf-8'>
+<title>a 类音色 R3 — 亮度阶梯对照</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}
+.cert{background:#eef;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>a 类音色 R3 — 亮度阶梯：认证 → R2 → R3 → 真人</h1>
+<p class='conv ref'><b>任务：</b>四条音轨按亮度阶梯排列（认证 → R2 变体 → R3 变体 → 真人样本）。请判：<b>R3 相比 R2 是否更接近真人的亮丽</b>；R3 是否已经足够（继续加亮 vs 到位收敛）。</p>
+<div class='t'><b>① 认证 aa（原）</b><br><audio controls src='cert_a_350.wav'></audio>
+<p class='hint'>解析 formants [532, 1292, 2592]</p></div>
+<div class='t'><b>② R2 变体</b><br><audio controls src='variant_r2_350.wav'></audio>
+<p class='hint'>[570, 1545, 2860] — R1 裁决 8/8 略亮</p></div>
+<div class='t'><b>③ R3 变体（F2/F3 +400 + 浅谱斜率）</b><br><audio controls src='variant_r3_350.wav'></audio>
+<p class='hint'>[575, 1586, 2952] + 浅化高频 tilt</p></div>
+<div class='t'><b>④ 真人样本（CLS 语料 2 例，亮度参照）</b><br><audio controls src='pair2_real.wav'></audio>
+<p class='hint'>真人 a token（F1 636/F2 1651）</p><audio controls src='pair7_real.wav'></audio>
+<p class='hint'>真人 a token（F1 694/F2 1813）</p></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'r3_vs_r2',q:'R3 相比 R2：更亮丽？',opts:['明显更亮丽','略更亮丽','无差别','更暗']},
+ {id:'r3_vs_real',q:'R3 相比真人样本：亮丽程度？',opts:['已接近真人','仍偏暗但可接受','仍明显偏暗','过亮']},
+ {id:'r3_enough',q:'R3 的亮丽是否足够（收敛或继续）？',opts:['到位收敛','继续加亮']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:3,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='aa_verdict_r3.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

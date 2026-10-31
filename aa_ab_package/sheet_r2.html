@@ -1,0 +1,36 @@
+<!doctype html><meta charset='utf-8'>
+<title>a 类音色裁决 R2 — 认证 vs 女性变体 vs 真人</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}
+.cert{background:#eef;padding:8px;border-radius:6px;margin:6px 0}.var{background:#f7eeea;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>a 类音色裁决 R2 — 认证 vs 女性变体</h1>
+<p class='conv ref'><b>任务：</b>上一轮您判认证渲染 6/8 偏暗明显。本轮渲染已按女性变体几何重渲（F2 +253、F3 +268 朝歌手分布移动）。每对：① 真人 a（CLS）→ ② 认证渲染 → ③ 女性变体渲染。判：变体相比认证是否<b>改善偏暗</b>。</p>
+<div class='t'><b>基准渲染</b></div>
+<div class='t'><b>认证 aa（原，350 Hz）</b><br><audio controls src='cert_a_350.wav'></audio></div>
+<div class='t'><b>女性变体 aa（350 Hz）</b><br><audio controls src='variant_a_350.wav'></audio></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var P=[{"pair":1,"clip":"1987-08_013","real":"pair1_real.wav"},{"pair":2,"clip":"1986-08_004","real":"pair2_real.wav"},{"pair":3,"clip":"1994-2-06_004","real":"pair3_real.wav"},{"pair":4,"clip":"1995-02_001","real":"pair4_real.wav"},{"pair":5,"clip":"1994-08_005","real":"pair5_real.wav"},{"pair":6,"clip":"1989-02_010","real":"pair6_real.wav"},{"pair":7,"clip":"1985-08_020","real":"pair7_real.wav"},{"pair":8,"clip":"1988-2-01_008","real":"pair8_real.wav"}];
+var q=document.getElementById('q');
+P.forEach(function(p){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent='对 '+p.pair+'（真人 clip '+p.clip+'）';d.appendChild(b);
+ var ra=document.createElement('audio');ra.controls=true;ra.preload='none';ra.src=p.real;d.appendChild(ra);
+ d.appendChild(document.createTextNode('认证渲染 vs 女性变体渲染：音频同上方两条基准轨。'));
+ var na=document.createElement('div');
+ na.appendChild(document.createTextNode('裁决：'));
+ var sel=document.createElement('select');sel.id='v'+p.pair;
+ ['变体明显更亮(改善大)','变体略亮(改善)','无差别','变体更暗','无法判断'].forEach(function(o){
+   var op=document.createElement('option');op.textContent=o;sel.appendChild(op);});
+ sel.value='无差别';na.appendChild(sel);d.appendChild(na);
+ q.appendChild(d);});
+function ex(){
+ var o={};P.forEach(function(p){o[p.pair]={verdict:document.getElementById('v'+p.pair).value};});
+ var b=new Blob([JSON.stringify({round:2,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='aa_verdict_r2.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

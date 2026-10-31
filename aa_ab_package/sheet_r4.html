@@ -1,0 +1,40 @@
+<!doctype html><meta charset='utf-8'>
+<title>a 类音色 R4 — 亮度阶梯（δ 0.66/0.9）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>a 类音色 R4 — 亮度阶梯：认证 → R2 → R4 → 真人</h1>
+<p class='conv ref'><b>任务：</b>R4 用满 δ 预算（0.66/0.9，F2 累计 +350、F3 +345）。按亮度阶梯判：<b>R4 的亮丽是否到位</b>；与 R2 的差异是否可闻。</p>
+<div class='t'><b>① 认证 aa（原）</b><br><audio controls src='cert_a_350.wav'></audio>
+<p class='hint'>解析 formants [532, 1292, 2592]</p></div>
+<div class='t'><b>② R2 变体（上轮 8/8 略亮）</b><br><audio controls src='variant_r2_350.wav'></audio>
+<p class='hint'>[570, 1545, 2860]</p></div>
+<div class='t'><b>③ R4 变体（δ 0.66/0.9）</b><br><audio controls src='variant_r4_350.wav'></audio>
+<p class='hint'>[519, 1642, 2937] — F1 −13c / F2 −52c / F3 −32c vs 目标，全部 ±100c 内</p></div>
+<div class='t'><b>④ 真人样本（CLS 亮度参照）</b><br><audio controls src='pair2_real.wav'></audio>
+<p class='hint'>真人 a token（F1 636/F2 1651）</p><audio controls src='pair7_real.wav'></audio>
+<p class='hint'>真人 a token（F1 694/F2 1813）</p></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'r4_vs_r2',q:'R4 相比 R2：亮度差异可闻？',opts:['明显更亮','略更亮','无差别','更暗']},
+ {id:'r4_vs_real',q:'R4 相比真人样本：亮丽程度？',opts:['已接近真人','仍偏暗但可接受','仍明显偏暗','过亮']},
+ {id:'r4_enough',q:'R4 的亮丽是否到位？',opts:['到位收敛','继续加亮(δ 到 0.9)','过亮回退']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:4,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='aa_verdict_r4.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

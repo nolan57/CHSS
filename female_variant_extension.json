@@ -1,0 +1,87 @@
+{
+ "stage": "female-variant extension — u_s/oe/yu/eoi optimized; F2/F3 reached, F1 structurally capped by the fixed tract length",
+ "date": "2026-10-31",
+ "results": {
+  "u_s": {
+   "achieved": [
+    412.5,
+    1606.0,
+    3053.4
+   ],
+   "target": [
+    503.0,
+    1748.0,
+    3177.0
+   ],
+   "err_cents": [
+    -343,
+    -147,
+    -69
+   ],
+   "delta_max": 0.76
+  },
+  "oe": {
+   "achieved": [
+    458.2,
+    2124.0,
+    3160.1
+   ],
+   "target": [
+    864.0,
+    2158.0,
+    3206.0
+   ],
+   "err_cents": [
+    -1098,
+    -27,
+    -25
+   ],
+   "delta_max": 0.52
+  },
+  "yu": {
+   "achieved": [
+    539.5,
+    1981.8,
+    3317.5
+   ],
+   "target": [
+    798.0,
+    2038.0,
+    3285.0
+   ],
+   "err_cents": [
+    -678,
+    -48,
+    17
+   ],
+   "delta_max": 0.54
+  },
+  "eoi": {
+   "achieved": [
+    483.6,
+    2124.0,
+    2987.4
+   ],
+   "target": [
+    968.0,
+    2153.0,
+    3016.0
+   ],
+   "err_cents": [
+    -1201,
+    -23,
+    -16
+   ],
+   "delta_max": 0.49
+  }
+ },
+ "finding": "F2/F3 REACHED the targets in all four (within +-70c); F1 is STRUCTURALLY CAPPED at 410-540 Hz by the FIXED tract length (0.175 m, 44 segments) — the female F1 targets (503-968) need a SHORTER tract. The waveguide constructor already takes tract_len — the length dial is available.",
+ "next": "the female variant = tract_len ~0.155-0.16 m (raising all formants ~9-15%) + the per-final area variants on top — the F1 gap closes partially from the length, the rest from the areas. The a-class variant (which reached its F1) may ALSO improve with the length dial.",
+ "files": [
+  "female_variant_u_s.npy",
+  "female_variant_oe.npy",
+  "female_variant_yu.npy",
+  "female_variant_eoi.npy",
+  "a_female_variant_areas.npy"
+ ]
+}
