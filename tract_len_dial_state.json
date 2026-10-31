@@ -1,0 +1,13 @@
+{
+ "stage": "tract-length dial — directional validation PASS, the analytic parameterization attempt REVERTED (regression), the session closed with the state registered",
+ "date": "2026-10-31",
+ "directional_validation": "the render-LPC u F1 rises with the shortening: 341 (L 0.175) -> 387 (0.16) -> 587 (0.155) — the length dial WORKS directionally; the u_s F1 target 503 sits between 0.16 and 0.155",
+ "reverted": "the ref_fd_solver tract_len parameterization (dx + the phase normalization) — it shifted the 0.175 baseline readings ([458, 1311, 2769] -> [920, 2622]: a REGRESSION on the certified instrument). REVERTED; the certified instrument is restored and verified byte-consistent",
+ "the_blocker": "the tract_len parameterization must keep the 0.175 behavior byte-identical — the phase normalization (SR_LATTICE) and the loss (dx) are COUPLED through the length; the naive patch broke the invariant. The correct implementation: parameterize BOTH the dx and the sr_lat from the same tract_len AND verify the 0.175 outputs are bit-identical to the pre-patch state before use",
+ "next_session": [
+  "the careful tract_len parameterization (the coupled dx+sr_lat with the byte-identity check at 0.175)",
+  "the cert u analytic at 0.16 (the expected ~[500, 1430, 2680] — the F1 closure verification)",
+  "the per-final area re-optimization at the female length",
+  "the female-variant layer assembly (tract_len + areas + flag)"
+ ]
+}
