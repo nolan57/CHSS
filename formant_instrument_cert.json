@@ -1,0 +1,29 @@
+{
+ "stage": "formant measurement instrument certification (uniform tube)",
+ "date": "2026-10-31",
+ "ground_truth": {
+  "tube": "uniform 3 cm2, L=0.175 m",
+  "closed_form_F": [
+   491.4,
+   1474.3,
+   2457.1
+  ]
+ },
+ "ring1_analytic_transfer": {
+  "deltas_hz": [
+   0.9,
+   0.8,
+   0.6
+  ],
+  "verdict": "EXACT"
+ },
+ "ring2_render_lpc": {
+  "deltas_hz": [
+   13.6,
+   82.7,
+   -2.7
+  ],
+  "verdict": "F2 biased +5.6% on pulse-train excitation (LPC envelope bias)"
+ },
+ "protocol_rule": "same LPC protocol on BOTH sides (real audio vs certified render at the same note) — the bias partially cancels; residual per-F bias documented here for correction"
+}
