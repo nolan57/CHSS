@@ -487,6 +487,14 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
             w0 = int(round(m0_ms / 1000.0 * LAT_RATE))
             w1 = min(sg.size, int(round(m1_ms / 1000.0 * LAT_RATE)))
             sg[w0:w1] = np.minimum(sg[w0:w1], 0.35)
+            # smooth release out of the cap (2026-10-31: the hard window
+            # edge stepped 0.35 -> next-span gain at every nasal-coda
+            # boundary — an audible tick at each syllable boundary)
+            r_n = min(sg.size - w1, max(1, int(0.030 * LAT_RATE)))
+            for k in range(r_n):
+                u = (k + 1) / r_n
+                s_ = u * u * (3.0 - 2.0 * u)
+                sg[w1 + k] = 0.35 + (sg[w1 + k] - 0.35) * s_
         # per-syllable transfer compensation (measured table)
         comp_db = []
         if getattr(tl, "transfer_gains", None):
@@ -532,6 +540,19 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
             ramp_n = (floor ** (1.0 - karr) - floor) / (1.0 - floor)
             sg[a_end:end] = floor + (en_lat[a_end:end] - floor) * ramp_n
 
+    # unreleased stop CODAS: the voiced floor holds through the coda
+    # closure, then rises smoothly into the next span's gain (no burst, no
+    # release — the registry has no release event for syllable-final stops)
+    for (c0_ms, c1_ms) in getattr(tl, "coda_segments", []):
+        b0 = int(round(c0_ms / 1000.0 * LAT_RATE))
+        c1 = min(sg.size, int(round(c1_ms / 1000.0 * LAT_RATE)))
+        sg[b0:c1] = floor
+        r_out = min(sg.size, c1 + max(1, int(round(SOURCE_RAMP_MS / 1000.0
+                                                   * LAT_RATE))))
+        n_r = max(1, r_out - c1)
+        rise = floor * (floor ** (-np.arange(1, n_r + 1) / n_r))
+        sg[c1:r_out] = np.maximum(sg[c1:r_out], rise)
+
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)
     node_t = np.full(n_lat, -1, dtype=np.int64)
@@ -553,11 +574,19 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
         rng = np.random.default_rng(77)
         band = PLACE_BURST_BAND_HZ.get(place, (500.0, 5000.0))
         env_n = np.ones(n_b)
-        n_f = max(1, min(int(0.030 * LAT_RATE), n_b // 2))
+        n_f = max(1, min(int(0.050 * LAT_RATE), n_b // 2))
         env_n[:n_f] = 0.5 * (1 - np.cos(np.pi * np.arange(n_f) / n_f))
         env_n[-n_f:] = 0.5 * (1 + np.cos(np.pi * np.arange(n_f) / n_f))
-        ev[s0:s1] = EVENT_GAIN * 0.8 * env_n * _band_noise(
-            rng.standard_normal(n_b), band[0], band[1])
+        # glottal-like turbulence (2026-10-31: the h noise was band-limited
+        # white 500-5000 Hz at 0.8 — read as harsh/strained; real [h] is
+        # low-frequency-dominant turbulent flow) — lowpass 2 kHz, softer
+        noise = _band_noise(rng.standard_normal(n_b), band[0],
+                            min(band[1], 2000.0))
+        from scipy.signal import butter as _butter, filtfilt as _filtfilt
+        b_, a_ = _butter(2, 2000.0 / (LAT_RATE / 2), btype="low")
+        noise = _filtfilt(b_, a_, noise)
+        noise = noise / (np.abs(noise).max() + 1e-12)
+        ev[s0:s1] = EVENT_GAIN * 0.5 * env_n * noise
         node_t[s0:s1] = node
 
     # velum schedule -> nasal profile rows (cavity constant, port scheduled)
@@ -900,6 +929,65 @@ def render_sentence_calibrated(syllables, template, sentence_id,
                   "contour (multiplicative residual updates)",
     }
     return y, buf, st, gains
+
+
+def render_sentence_template_final(syllables, template, sentence_id,
+                                   f0_regime="sentence"):
+    """Feedforward + ONE measured correction pass (2026-10-31): the steady
+    transfer table predicts the in-sentence per-vowel transfer to ~±7 dB
+    (coarticulation/coda context the table cannot see). After the
+    feedforward render, measure the per-syllable vowel-window residual
+    against the native contour and apply ONE multiplicative correction per
+    span (the sg array is healthy/positive, and the renderer's peak
+    normalizer is absorbed by renormalizing the correction set to max 1
+    BEFORE applying... the residual global scale is re-fit after render).
+    Deterministic; target = the native clip's own contour."""
+    traj = build_sentence(syllables, template=template,
+                          sentence_id=sentence_id)
+    y1, _b, _s = render_traj(traj, f0_regime=f0_regime)
+    y1 = np.asarray(y1, dtype=np.float64)
+    spans = template["syllables"]
+    sr = 44100.0
+    lat = 44 * 344.0 / 0.175
+
+    def rms_seg(sig, a, b):
+        i0 = max(0, int(a * sr)); i1 = min(sig.size, int(b * sr))
+        seg = sig[i0:i1]
+        return (float(np.sqrt(np.mean(seg ** 2))) if seg.size >= 16 else 0.0)
+
+    target, render1 = [], []
+    for sp in spans:
+        a, b = float(sp["t0"]), float(sp["t1"])
+        m0, m1 = a + 0.25 * (b - a), a + 0.75 * (b - a)
+        render1.append(max(rms_seg(y1, m0, m1), 1e-9))
+        k0 = int(m0 / 0.005); k1 = int(m1 / 0.005)
+        target.append(max(float(np.mean(np.asarray(
+            template["energy_t"])[k0:max(k1, k0 + 1)])), 1e-3))
+    corr = np.array([t / r for t, r in zip(target, render1)])
+    corr = corr / max(float(corr.max()), 1e-12)      # loudest span = 1.0
+    sg = np.asarray(traj.meta["source_gain_t"], dtype=np.float64).copy()
+    for sp, g in zip(spans, corr):
+        a = int(float(sp["t0"]) / 0.005) * 5 / 1000.0
+        b = int(float(sp["t1"]) / 0.005) * 5 / 1000.0
+        sg[max(0, int(a * lat)):min(sg.size, int(b * lat))] *= g
+    ns = max(3, int(0.030 * lat) | 1)
+    kern = np.hanning(ns); kern = kern / kern.sum()
+    traj.meta["source_gain_t"] = np.convolve(sg, kern, mode="same").tolist()
+    traj.meta["contour_correction"] = {
+        "per_syllable_gain": [round(float(g), 4) for g in corr],
+        "render1_rms_dbfs": [round(20 * np.log10(r), 2) for r in render1],
+    }
+    y2, buf, st = render_traj(traj, f0_regime=f0_regime)
+    # global least-squares refit of the absolute scale to the template
+    y2 = np.asarray(y2, dtype=np.float64)
+    r2 = np.array([max(rms_seg(y2, a + 0.25 * (b - a), a + 0.75 * (b - a)),
+                       1e-9) for a, b in
+                   ((float(sp["t0"]), float(sp["t1"])) for sp in spans)])
+    g_star = float(np.dot(np.array(target), r2) / max(float(np.dot(r2, r2)),
+                                                      1e-18))
+    y2 = y2 * g_star
+    buf.data[...] = (buf.data * g_star).astype(buf.data.dtype)
+    return y2, buf, st, corr
 
 
 def render_sentence(traj, f0_regime="sentence"):

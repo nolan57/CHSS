@@ -284,9 +284,7 @@ def main() -> int:
             "Human G1-C remains perceptual acceptance on Domain B audio."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("Gate_A", payload["summary"]["Gate_A_PASS"],
           "Gate_B", payload["summary"]["Gate_B_PASS"],
           f"{n_b_ok}/{n_b}")

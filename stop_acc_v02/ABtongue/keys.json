@@ -1,0 +1,156 @@
+{
+ "build_id": "3bf324698015",
+ "seed": 564237296,
+ "set": "ABtongue",
+ "instrument": "HEAD-vs-frozen plosive deployment A/B adjudication (blind, position-balanced)",
+ "frozen_arm": {
+  "build_id": "25e4d49fd3c9",
+  "source_set": "B1f",
+  "source_files": {
+   "stim/F_t_0.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_daa1_0.wav",
+   "stim/F_t_1.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_daa1_1.wav",
+   "stim/F_t_2.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_daa1_2.wav",
+   "stim/F_t_3.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_daa1_3.wav",
+   "stim/F_t_4.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_daa1_4.wav",
+   "stim/F_tʰ_0.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_taa1_0.wav",
+   "stim/F_tʰ_1.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_taa1_1.wav",
+   "stim/F_tʰ_2.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_taa1_2.wav",
+   "stim/F_tʰ_3.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_taa1_3.wav",
+   "stim/F_tʰ_4.wav": "D:/Docs/SS/DSS_project/stop_acc_v02/B1f/stim/B1f_taa1_4.wav"
+  },
+  "sha256_16": {
+   "stim/F_t_0.wav": "94b682226ac6681e",
+   "stim/F_t_1.wav": "94b682226ac6681e",
+   "stim/F_t_2.wav": "94b682226ac6681e",
+   "stim/F_t_3.wav": "94b682226ac6681e",
+   "stim/F_t_4.wav": "94b682226ac6681e",
+   "stim/F_tʰ_0.wav": "08d809d0c230d293",
+   "stim/F_tʰ_1.wav": "08d809d0c230d293",
+   "stim/F_tʰ_2.wav": "08d809d0c230d293",
+   "stim/F_tʰ_3.wav": "08d809d0c230d293",
+   "stim/F_tʰ_4.wav": "08d809d0c230d293"
+  },
+  "stack": "posture 0.35 + per-token PolyU bands (pre-B3T-round-2 stack)"
+ },
+ "head_arm": {
+  "build_id": "abb7bafc636c",
+  "rendered_at_HEAD": "86bfb7b",
+  "files": [
+   "stim/H_daa1.wav",
+   "stim/H_taa1.wav"
+  ],
+  "stack": "compromise bands (2026-10-27) + AA resample + LF skew + envelope fixes",
+  "asymmetry_note": "render_traj is deterministic, so the HEAD arm has ONE render per token while the frozen arm varies over its base renders; token-level conclusions pool reps"
+ },
+ "decision_frame": {
+  "adjudication_question": "deploy frozen dual-0.700 builds (25e4d49fd3c9/0ccf1d105c84) vs deploy HEAD stack vs re-register bands and re-tune",
+  "deployment_hold": "HELD until this adjudication is scored through score_stop_adjudication_ab.py and the A8/L1 stale-vs-genuine decomposition (analyze_a8_stale_vs_genuine_out.json) is registered",
+  "reading_rule": "per-token arm preference + 无法分辨 rate; no acceptance threshold — this is a deployment adjudication, not an L3 gate"
+ },
+ "practice": [
+  {
+   "a": "stim/F_baa1_0.wav",
+   "b": "stim/H_baa1.wav",
+   "tok": "baa1",
+   "char": "爸"
+  },
+  {
+   "a": "stim/H_taa1.wav",
+   "b": "stim/F_taa1_0.wav",
+   "tok": "taa1",
+   "char": "他"
+  }
+ ],
+ "trials": [
+  {
+   "t": 1,
+   "tok": "taa1",
+   "char": "他",
+   "rep": 4,
+   "jia_is": "head",
+   "jia": "stim/H_taa1.wav",
+   "yi": "stim/F_taa1_4.wav"
+  },
+  {
+   "t": 2,
+   "tok": "daa1",
+   "char": "打",
+   "rep": 0,
+   "jia_is": "head",
+   "jia": "stim/H_daa1.wav",
+   "yi": "stim/F_daa1_0.wav"
+  },
+  {
+   "t": 3,
+   "tok": "taa1",
+   "char": "他",
+   "rep": 2,
+   "jia_is": "frozen",
+   "jia": "stim/F_taa1_2.wav",
+   "yi": "stim/H_taa1.wav"
+  },
+  {
+   "t": 4,
+   "tok": "taa1",
+   "char": "他",
+   "rep": 0,
+   "jia_is": "head",
+   "jia": "stim/H_taa1.wav",
+   "yi": "stim/F_taa1_0.wav"
+  },
+  {
+   "t": 5,
+   "tok": "daa1",
+   "char": "打",
+   "rep": 2,
+   "jia_is": "frozen",
+   "jia": "stim/F_daa1_2.wav",
+   "yi": "stim/H_daa1.wav"
+  },
+  {
+   "t": 6,
+   "tok": "taa1",
+   "char": "他",
+   "rep": 3,
+   "jia_is": "frozen",
+   "jia": "stim/F_taa1_3.wav",
+   "yi": "stim/H_taa1.wav"
+  },
+  {
+   "t": 7,
+   "tok": "taa1",
+   "char": "他",
+   "rep": 1,
+   "jia_is": "head",
+   "jia": "stim/H_taa1.wav",
+   "yi": "stim/F_taa1_1.wav"
+  },
+  {
+   "t": 8,
+   "tok": "daa1",
+   "char": "打",
+   "rep": 1,
+   "jia_is": "frozen",
+   "jia": "stim/F_daa1_1.wav",
+   "yi": "stim/H_daa1.wav"
+  },
+  {
+   "t": 9,
+   "tok": "daa1",
+   "char": "打",
+   "rep": 3,
+   "jia_is": "frozen",
+   "jia": "stim/F_daa1_3.wav",
+   "yi": "stim/H_daa1.wav"
+  },
+  {
+   "t": 10,
+   "tok": "daa1",
+   "char": "打",
+   "rep": 4,
+   "jia_is": "head",
+   "jia": "stim/H_daa1.wav",
+   "yi": "stim/F_daa1_4.wav"
+  }
+ ]
+}

@@ -241,9 +241,7 @@ def main() -> int:
             "offline reference (verify_eng_f0), not the product bar."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("D-RTF", d_rtf, "hard_ok", hard_ok)
     for r in rows:
         print(" ", r["bar"], r.get("measured"), r.get("status", "PASS" if r.get("PASS") else "FAIL"))

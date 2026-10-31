@@ -97,9 +97,7 @@ def main() -> int:
                 "pre-registered, directional",
         "PASS": execution_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("real_120:", real, "| render_120:", render)
     print("READING:", reading, "—", meaning)
     print("execution_ok", execution_ok)

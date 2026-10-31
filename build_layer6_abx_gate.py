@@ -697,102 +697,98 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_layer6_abx.html")
-    with open(sheet_path, "w", encoding="utf-8") as f:
-        f.write(html)
-
+    (sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATED directory ----
     keys_path = os.path.join(KEYS_DIR, "g1c_layer6_abx_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": seed,
-            "semantic_label": "LAYER6_ABX_RUN",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/layer6_abx/g1c_layer6_abx.html",
-            "governing_dr": GOVERNING_DR,
-            "pre_registration_frozen_before_listening": True,
-            "cell_n_registered": CELL_N,
-            "primary_endpoint": PRIMARY_ENDPOINT,
-            "decision_rules": DECISION_RULES,
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(SS12); UNATTESTED answers must not be "
-                                "cited as human evidence"),
-            "task_definition": ("positions: A (first reference) / "
-                                "B (second reference) played in the "
-                                "recorded play_order; X = DSS render / "
-                                "natural recording / identity-degraded "
-                                "render; answer = which reference's "
-                                "LINGUISTIC IDENTITY X belongs to; keys "
-                                "map position -> vowel per trial "
-                                "(pos1_vowel / pos2_vowel)"),
-            "anchor_play_order_amendment4": {
-                "rule": ("anchor play order counterbalanced per trial: "
-                         "play_order AB = side-a vowel first; BA = side-b "
-                         "vowel first; answer options are POSITIONAL "
-                         "('A'/'B'); the per-trial "
-                         "pos1_vowel / pos2_vowel / answer_key fields are "
-                         "the scoring map"),
-                "balance_per_group": order_balance,
-                "total": {"AB": 28, "BA": 28},
-            },
-            "anchor_pairs": [{"pair_id": p, "a_vowel": a, "b_vowel": b,
-                              "a_cut": anchors_m[(p, "a")]["cut_id"],
-                              "b_cut": anchors_m[(p, "b")]["cut_id"],
-                              "dur_a_s": anchors_m[(p, "a")]["cut_dur_s"],
-                              "dur_b_s": anchors_m[(p, "b")]["cut_dur_s"],
-                              "pair_target_s": pair_targets[p],
-                              "amendment4_pair_check":
-                                  pair_check_m[p]}
-                             for p, a, b in ANCHOR_PAIRS],
-            "anchor_duration_floor_amendment4": {
-                "floor_s": 0.40,
-                "corpus_caps": man.get("corpus_caps"),
-                "known_gaps": man.get("known_gaps"),
-                "note": ("floor met by P2 only; pairs containing a/u/o are "
-                         "clean-boundary corpus-capped and flagged -- "
-                         "recorded honestly per Amendment 4 scope"),
-            },
-            "triple_duration_matching_amendment4": {
-                "rule": triple_tol_rule,
-                "per_trial_field": "triple_duration",
-            },
-            "foil_map": FOIL_MAP,
-            "scoring_rule": ("correct = the listener chose the anchor "
-                             "matching X's true source vowel; degraded X "
-                             "is scored against its SOURCE vowel (the "
-                             "identity it started from); keys record the "
-                             "source vowel and the foil direction"),
-            "side_balance": {
-                "rule": "X's true identity appears as A half the time, B "
-                        "half (per measured cell); recorded per trial as "
-                        "x_side / answer_key",
-                "measured_cells_counts": side_counts,
-            },
-            "duration_matching_amendment2_carried_over": {
-                "rule": ("every DSS-origin X stimulus duration-matched to "
-                         "the A-anchor within max(10% of dur_ref, 30 ms) "
-                         "via vow_ms extension (clo/rel/vot fixed "
-                         "55/40/20 ms, vow >= 80 ms)"),
-            },
-            "render_carrier": {
-                "pcf1_sha16": pcf1_sha,
-                "amendment1_carrier_check_max_delta": max(
-                    carrier_check.values()),
-                "carrier": "a44 = clip(B44 @ a19_cm2, 5e-6, 2e-3) via "
-                           "GeometryAdapter; cross-checked vs stored "
-                           "a44_cm2 (fail-fast)",
-                "render_path": "build_cv_trajectory + render_traj "
-                               "(word-example path; production F0-regime "
-                               "aspiration map); RENDERER FROZEN",
-            },
-            "degraded_construction": {
-                "rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on certified "
-                        "PCF-1 a19_cm2 vectors; a44_deg = clip(B44@a19_deg,"
-                        " 5e-6, 2e-3); scored against the SOURCE vowel",
-                "solver_formant_evidence": deg_evidence,
-            },
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": seed,
+    "semantic_label": "LAYER6_ABX_RUN",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/layer6_abx/g1c_layer6_abx.html",
+    "governing_dr": GOVERNING_DR,
+    "pre_registration_frozen_before_listening": True,
+    "cell_n_registered": CELL_N,
+    "primary_endpoint": PRIMARY_ENDPOINT,
+    "decision_rules": DECISION_RULES,
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(SS12); UNATTESTED answers must not be "
+                        "cited as human evidence"),
+    "task_definition": ("positions: A (first reference) / "
+                        "B (second reference) played in the "
+                        "recorded play_order; X = DSS render / "
+                        "natural recording / identity-degraded "
+                        "render; answer = which reference's "
+                        "LINGUISTIC IDENTITY X belongs to; keys "
+                        "map position -> vowel per trial "
+                        "(pos1_vowel / pos2_vowel)"),
+    "anchor_play_order_amendment4": {
+        "rule": ("anchor play order counterbalanced per trial: "
+                 "play_order AB = side-a vowel first; BA = side-b "
+                 "vowel first; answer options are POSITIONAL "
+                 "('A'/'B'); the per-trial "
+                 "pos1_vowel / pos2_vowel / answer_key fields are "
+                 "the scoring map"),
+        "balance_per_group": order_balance,
+        "total": {"AB": 28, "BA": 28},
+    },
+    "anchor_pairs": [{"pair_id": p, "a_vowel": a, "b_vowel": b,
+                      "a_cut": anchors_m[(p, "a")]["cut_id"],
+                      "b_cut": anchors_m[(p, "b")]["cut_id"],
+                      "dur_a_s": anchors_m[(p, "a")]["cut_dur_s"],
+                      "dur_b_s": anchors_m[(p, "b")]["cut_dur_s"],
+                      "pair_target_s": pair_targets[p],
+                      "amendment4_pair_check":
+                          pair_check_m[p]}
+                     for p, a, b in ANCHOR_PAIRS],
+    "anchor_duration_floor_amendment4": {
+        "floor_s": 0.40,
+        "corpus_caps": man.get("corpus_caps"),
+        "known_gaps": man.get("known_gaps"),
+        "note": ("floor met by P2 only; pairs containing a/u/o are "
+                 "clean-boundary corpus-capped and flagged -- "
+                 "recorded honestly per Amendment 4 scope"),
+    },
+    "triple_duration_matching_amendment4": {
+        "rule": triple_tol_rule,
+        "per_trial_field": "triple_duration",
+    },
+    "foil_map": FOIL_MAP,
+    "scoring_rule": ("correct = the listener chose the anchor "
+                     "matching X's true source vowel; degraded X "
+                     "is scored against its SOURCE vowel (the "
+                     "identity it started from); keys record the "
+                     "source vowel and the foil direction"),
+    "side_balance": {
+        "rule": "X's true identity appears as A half the time, B "
+                "half (per measured cell); recorded per trial as "
+                "x_side / answer_key",
+        "measured_cells_counts": side_counts,
+    },
+    "duration_matching_amendment2_carried_over": {
+        "rule": ("every DSS-origin X stimulus duration-matched to "
+                 "the A-anchor within max(10% of dur_ref, 30 ms) "
+                 "via vow_ms extension (clo/rel/vot fixed "
+                 "55/40/20 ms, vow >= 80 ms)"),
+    },
+    "render_carrier": {
+        "pcf1_sha16": pcf1_sha,
+        "amendment1_carrier_check_max_delta": max(
+            carrier_check.values()),
+        "carrier": "a44 = clip(B44 @ a19_cm2, 5e-6, 2e-3) via "
+                   "GeometryAdapter; cross-checked vs stored "
+                   "a44_cm2 (fail-fast)",
+        "render_path": "build_cv_trajectory + render_traj "
+                       "(word-example path; production F0-regime "
+                       "aspiration map); RENDERER FROZEN",
+    },
+    "degraded_construction": {
+        "rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on certified "
+                "PCF-1 a19_cm2 vectors; a44_deg = clip(B44@a19_deg,"
+                " 5e-6, 2e-3); scored against the SOURCE vowel",
+        "solver_formant_evidence": deg_evidence,
+    },
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # ---- verification ----
     dss_all = [s for s in stims.values() if s["kind"].startswith("dss")]
     f0_ok_all = [s["f0_ok"] for s in dss_all]
@@ -1026,9 +1022,7 @@ function exportJSON(){{
                         "first as PILOT_SINGLE_LISTENER (directional)"),
         "prior_packages_untouched": True,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", cell_counts)
     print("side balance (measured cells):", side_counts)

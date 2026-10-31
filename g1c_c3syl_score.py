@@ -84,9 +84,7 @@ def main() -> int:
                 "pre-registered; renders only (no real-syllable anchors in v1)",
         "PASS": execution_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("syl@120:", r120, "| syl@385:", r385)
     print("per-vowel @120:", per_vowel_120)
     print("READING:", reading, "—", meaning)

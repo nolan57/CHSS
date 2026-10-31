@@ -215,9 +215,7 @@ def main() -> int:
 
     pcf["components"].update(new_components)
     pcf["adoption"]["extensions"] = [ext]
-    with open(PCF1, "w", encoding="utf-8") as f:
-        json.dump(pcf, f, indent=1, ensure_ascii=False)
-
+    (PCF1).write_text(json.dumps(pcf, indent=1, ensure_ascii=False), 'utf-8')
     post_sha = sha16_file(PCF1)
     print(f"pcf1 post-adoption sha16: {post_sha}")
 

@@ -157,9 +157,7 @@ def main() -> int:
         "syllables_rendered": events,
         "P0_P1_context": "identity via AcousticState; formants_meas frozen",
     }
-    with open(os.path.join(OUT_DIR, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, ensure_ascii=False)
-
+    (os.path.join(OUT_DIR, "manifest.json")).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     print("wrote", name, "dur", manifest["duration_s"], "s")
     for e in events:
         print(" ", e)

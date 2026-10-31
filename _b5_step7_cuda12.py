@@ -15,9 +15,7 @@ sh_path = os.path.join(BASE, "_b5_run_cuda12.sh")
 # ensure LF
 with open(sh_path, "rb") as f:
     data = f.read().replace(b"\r\n", b"\n")
-with open(sh_path, "wb") as f:
-    f.write(data)
-
+(sh_path).write_bytes(data)
 ssh = paramiko.SSHClient()
 ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 ssh.connect(HOST, port=PORT, username=USER, password=PW,

@@ -211,9 +211,7 @@ def main() -> int:
         "checks": checks,
         "PASS": all_pass,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for name, c in checks.items():
         print("[yue-p1]", "PASS" if c["ok"] else "FAIL", name)
     print("YUE-P1", "PASS" if all_pass else "FAIL",

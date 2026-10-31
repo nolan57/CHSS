@@ -261,25 +261,21 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_real_syl_natural.html")
-    with open(sheet_path, "w", encoding="utf-8") as f:
-        f.write(html)
-
+    (sheet_path).write_text(html, 'utf-8')
     # keys in a SEPARATE directory (SS12 audit requirement) -- full trial
     # rows: phoneme, answer_key, source cut id, sha, natural F0, provenance
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_natural_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": SEED,
-            "semantic_label": "SYLLABLE_MATRIX_RUN",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/real_syl_natural/g1c_real_syl_natural.html",
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(score_ep12p-style); UNATTESTED / colocated "
-                                "evidence must not be cited as human evidence"),
-            "pre_registered_matrix": PRE_REGISTERED_MATRIX,
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": SEED,
+    "semantic_label": "SYLLABLE_MATRIX_RUN",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/real_syl_natural/g1c_real_syl_natural.html",
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(score_ep12p-style); UNATTESTED / colocated "
+                        "evidence must not be cited as human evidence"),
+    "pre_registered_matrix": PRE_REGISTERED_MATRIX,
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # ---- verification (this build; the sheet is NOT scored here) ----
     f0_ok = [s["f0_natural_ok"] for s in stims]
     ratios = [s["f0_natural_vs_manifest_ratio"] for s in stims
@@ -400,9 +396,7 @@ function exportJSON(){{
                         "verdict until the principal listens and the scorer "
                         "(score_g1c_real_syl_120.py --package natural) runs"),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("wavs on disk:", n_wavs)
     print("natural F0 range:", payload["verification"]["natural_f0_range_hz"],

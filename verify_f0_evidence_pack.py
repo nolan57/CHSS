@@ -296,9 +296,7 @@ def main() -> int:
             "GEOMETRY OPEN (non-blocking to dual-domain)."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("inv", payload["summary"]["AcousticState_F0_invariance"])
     print("track", n_track_ok, "/", len(track_rows), "octave_err", n_oct)
     print("unstable", n_unstable)

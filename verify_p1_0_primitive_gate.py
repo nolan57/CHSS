@@ -148,9 +148,7 @@ def main() -> int:
             "(formants_meas frozen). Do not authorize 19→44 from 5-vowel GREEN."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("P1-0", "PASS" if suite["PASS"] else "FAIL",
           f"{suite['n_pass']}/{suite['n_primitives']}")
     print("vowels executable", n_vowel_pass, "/", len(VOWELS))

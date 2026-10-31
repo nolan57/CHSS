@@ -521,9 +521,7 @@ def main() -> int:
             "(4) G1-C@120 human re-listen after residual contrast is raised."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("FD spread", round(fd_spread, 1), "IR spread", round(ir_spread, 1))
     print("120 spreads", {k: round(v, 1) for k, v in c120["f1_spreads"].items()})
     print("385 spreads", {k: round(v, 1) for k, v in c385["f1_spreads"].items()})

@@ -820,9 +820,7 @@ function exportJSON(){{
 }}
 </script>
 </body></html>"""
-        with open(os.path.join(sdir, f"{sid}.html"), "w", encoding="utf-8") as f:
-            f.write(html)
-
+        (os.path.join(sdir, f"{sid}.html")).write_text(html, 'utf-8')
         krec = {"session": sid, "pair": pair, "direction": f"{tv}_to_{fv}",
                 "core": core, "seed": BASE_SEED + si,
                 "governing_dr": DR, "registered_at_head": "dc31420",
@@ -839,9 +837,7 @@ function exportJSON(){{
                 "dss_probes": dss_probes, "trials": trials,
                 "completeness_identity_max_err_db": comp,
                 "completeness_identity_max_err_db_linear_grid_recorded_only": comp_linear}
-        with open(os.path.join(KEYS_DIR, f"{sid}_keys.json"), "w", encoding="utf-8") as f:
-            json.dump(krec, f, ensure_ascii=False, indent=1, cls=NpEncoder)
-
+        (os.path.join(KEYS_DIR, f"{sid}_keys.json")).write_text(json.dumps(krec, ensure_ascii=False, indent=1, cls=NpEncoder), 'utf-8')
         low = html.lower()
         leaks = sorted({tok for tok in ("m_d1", "m_d2", "m_d3", "lambda", "bw", "tilt",
                                         "dim_", "morph", "even", "odd", "0.25", "0.75")

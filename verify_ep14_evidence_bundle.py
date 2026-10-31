@@ -189,9 +189,7 @@ def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
         }
     
     # Write evidence
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-    
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     # Print summary
     print(f"\nValidation: {'PASS' if ok else 'FAIL'}")
     if bundle_loaded:

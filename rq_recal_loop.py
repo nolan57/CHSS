@@ -397,9 +397,7 @@ def main() -> int:
         ),
         "audio_dir": "rq_recal_audio/",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("baseline total", round(base_total, 1), "→ best", round(best["total"], 1))
     print("params", best["params"])
     print("mean |e1|", round(summary["mean_abs_e1_before"], 1), "→",

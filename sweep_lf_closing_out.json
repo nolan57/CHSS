@@ -1,0 +1,86 @@
+{
+ "stage": "lf_flow_f0t closing-phase sweep (sentence-stack muffled fix, DR-gated)",
+ "instrument": "210 Hz steady, 44.1 kHz, Hann 1s window, band levels vs certified lf_flow at shipping controls",
+ "v6_reference_db": {
+  "0.5-1.5k": 63.62,
+  "1.5-4k": 64.88,
+  "4-10k": 64.21
+ },
+ "oq_constraint": "tp + tn = 0.70 (unchanged open quotient)",
+ "acceptance": "d(1.5-4k) >= -6 dB AND |d(0.5-1.5k)| <= 6 dB AND d(4-10k) >= -20 dB",
+ "rows": [
+  {
+   "tn": 0.1,
+   "tp": 0.75,
+   "d_0.5-1.5k": 2.41,
+   "d_1.5-4k": -12.39,
+   "d_4-10k": -36.16,
+   "open_frac": 0.729,
+   "accept": false
+  },
+  {
+   "tn": 0.08,
+   "tp": 0.77,
+   "d_0.5-1.5k": 2.95,
+   "d_1.5-4k": -9.15,
+   "d_4-10k": -33.29,
+   "open_frac": 0.729,
+   "accept": false
+  },
+  {
+   "tn": 0.06,
+   "tp": 0.79,
+   "d_0.5-1.5k": 3.37,
+   "d_1.5-4k": -6.41,
+   "d_4-10k": -28.49,
+   "open_frac": 0.729,
+   "accept": false
+  },
+  {
+   "tn": 0.05,
+   "tp": 0.8,
+   "d_0.5-1.5k": 3.54,
+   "d_1.5-4k": -5.25,
+   "d_4-10k": -21.79,
+   "open_frac": 0.724,
+   "accept": false
+  },
+  {
+   "tn": 0.04,
+   "tp": 0.81,
+   "d_0.5-1.5k": 3.68,
+   "d_1.5-4k": -4.27,
+   "d_4-10k": -16.48,
+   "open_frac": 0.729,
+   "accept": true
+  },
+  {
+   "tn": 0.03,
+   "tp": 0.82,
+   "d_0.5-1.5k": 3.79,
+   "d_1.5-4k": -3.47,
+   "d_4-10k": -12.27,
+   "open_frac": 0.729,
+   "accept": true
+  },
+  {
+   "tn": 0.02,
+   "tp": 0.83,
+   "d_0.5-1.5k": 3.86,
+   "d_1.5-4k": -2.89,
+   "d_4-10k": -8.99,
+   "open_frac": 0.724,
+   "accept": true
+  },
+  {
+   "tn": 0.015,
+   "tp": 0.835,
+   "d_0.5-1.5k": 3.89,
+   "d_1.5-4k": -2.69,
+   "d_4-10k": -7.77,
+   "open_frac": 0.729,
+   "accept": true
+  }
+ ],
+ "recommendation": "tn=0.04 (tp=0.81) — slowest closing that meets acceptance"
+}

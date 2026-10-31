@@ -1,0 +1,363 @@
+{
+ "stage": "A8/L1 stale-vs-genuine decomposition (Proposal A output 1; deployment adjudication input)",
+ "inputs": {
+  "HEAD": "86bfb7b",
+  "composite_ci_rerun": {
+   "mode": "quick",
+   "verdict": "GATES_FAIL (3/5 not passed)",
+   "detail": "envelope PASS / a8 FAIL / polyu PARTIAL 3/6 / l1 PARTIAL / zw00b PASS; corpus+dimension skipped (--quick)"
+  },
+  "old_registered_bands_hz": {
+   "p": [
+    400,
+    1500
+   ],
+   "t": [
+    2500,
+    4500
+   ],
+   "k": [
+    1500,
+    2500
+   ]
+  },
+  "old_registered_source": "hardcoded in verify_a8_place_cue.py REG_BAND; predates the 2026-10-27 PolyU recalibration (dA9_registry_v1.json calibrated_on: literature-prior)",
+  "operative_bands_hz": {
+   "labial": [
+    400.0,
+    2500.0
+   ],
+   "labial_asp": [
+    400.0,
+    2500.0
+   ],
+   "alveolar": [
+    200.0,
+    2000.0
+   ],
+   "alveolar_asp": [
+    200.0,
+    2000.0
+   ],
+   "velar": [
+    600.0,
+    1800.0
+   ],
+   "velar_asp": [
+    1200.0,
+    2400.0
+   ],
+   "palatal": [
+    2000.0,
+    4000.0
+   ],
+   "laryngeal": [
+    500.0,
+    5000.0
+   ]
+  },
+  "operative_source": "render_audition_runtime.py PLACE_BURST_BAND_HZ, 'Recalibrated per PolyU l2_anchors (2026-10-27)'",
+  "posture_note": "HEAD PLACE_POSTURE mult = 0.35 for all places — matches the frozen B1f/B2f M4 posture"
+ },
+ "a8_place_rows": [
+  {
+   "place": "p",
+   "centroid_hz": 2189.6,
+   "old_registered_band_hz": [
+    400,
+    1500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    400.0,
+    2500.0
+   ],
+   "in_operative_band": true,
+   "operative_band_asp_hz": [
+    400.0,
+    2500.0
+   ],
+   "in_operative_band_asp": true,
+   "polyu_range_hz": null,
+   "in_polyu_range": null
+  },
+  {
+   "place": "t",
+   "centroid_hz": 1630.4,
+   "old_registered_band_hz": [
+    2500,
+    4500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    200.0,
+    2000.0
+   ],
+   "in_operative_band": true,
+   "operative_band_asp_hz": [
+    200.0,
+    2000.0
+   ],
+   "in_operative_band_asp": true,
+   "polyu_range_hz": null,
+   "in_polyu_range": null
+  },
+  {
+   "place": "k",
+   "centroid_hz": 1610.6,
+   "old_registered_band_hz": [
+    1500,
+    2500
+   ],
+   "in_old_band": true,
+   "operative_band_hz": [
+    600.0,
+    1800.0
+   ],
+   "in_operative_band": true,
+   "operative_band_asp_hz": [
+    1200.0,
+    2400.0
+   ],
+   "in_operative_band_asp": true,
+   "polyu_range_hz": null,
+   "in_polyu_range": null
+  }
+ ],
+ "l1_syllable_rows": [
+  {
+   "token": "baa1",
+   "place": "labial",
+   "aspirated": false,
+   "centroid_hz": 2189.8,
+   "old_registered_band_hz": [
+    400,
+    1500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    400.0,
+    2500.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 23.9
+  },
+  {
+   "token": "paa1",
+   "place": "labial",
+   "aspirated": true,
+   "centroid_hz": 1977.0,
+   "old_registered_band_hz": [
+    400,
+    1500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    400.0,
+    2500.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 63.8
+  },
+  {
+   "token": "daa1",
+   "place": "alveolar",
+   "aspirated": false,
+   "centroid_hz": 1631.2,
+   "old_registered_band_hz": [
+    2500,
+    4500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    200.0,
+    2000.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 23.9
+  },
+  {
+   "token": "taa1",
+   "place": "alveolar",
+   "aspirated": true,
+   "centroid_hz": 1766.9,
+   "old_registered_band_hz": [
+    2500,
+    4500
+   ],
+   "in_old_band": false,
+   "operative_band_hz": [
+    200.0,
+    2000.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 63.8
+  },
+  {
+   "token": "gaa1",
+   "place": "velar",
+   "aspirated": false,
+   "centroid_hz": 1610.6,
+   "old_registered_band_hz": [
+    1500,
+    2500
+   ],
+   "in_old_band": true,
+   "operative_band_hz": [
+    600.0,
+    1800.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 23.9
+  },
+  {
+   "token": "kaa1",
+   "place": "velar",
+   "aspirated": true,
+   "centroid_hz": 2101.7,
+   "old_registered_band_hz": [
+    1500,
+    2500
+   ],
+   "in_old_band": true,
+   "operative_band_hz": [
+    1200.0,
+    2400.0
+   ],
+   "in_operative_band": true,
+   "VOT_ms": 63.8
+  }
+ ],
+ "polyu_rows": [
+  {
+   "token": "baa1",
+   "rendered_centroid_hz": 2757.6,
+   "polyu_range_hz": [
+    1290.9,
+    1947.7
+   ],
+   "in_polyu_range": false,
+   "pass_±20pct": false
+  },
+  {
+   "token": "paa1",
+   "rendered_centroid_hz": 2758.0,
+   "polyu_range_hz": [
+    2001.6,
+    3867.0
+   ],
+   "in_polyu_range": true,
+   "pass_±20pct": true
+  },
+  {
+   "token": "daa1",
+   "rendered_centroid_hz": 2343.0,
+   "polyu_range_hz": [
+    1254.7,
+    1771.3
+   ],
+   "in_polyu_range": false,
+   "pass_±20pct": false
+  },
+  {
+   "token": "taa1",
+   "rendered_centroid_hz": 2342.5,
+   "polyu_range_hz": [
+    1743.2,
+    3845.3
+   ],
+   "in_polyu_range": true,
+   "pass_±20pct": true
+  },
+  {
+   "token": "gaa1",
+   "rendered_centroid_hz": 1806.6,
+   "polyu_range_hz": [
+    0,
+    2065.0
+   ],
+   "in_polyu_range": true,
+   "pass_±20pct": true
+  },
+  {
+   "token": "kaa1",
+   "rendered_centroid_hz": 2805.4,
+   "polyu_range_hz": [
+    2244.8,
+    2483.0
+   ],
+   "in_polyu_range": false,
+   "pass_±20pct": false
+  }
+ ],
+ "subgates": {
+  "A8-2_burst_band_spread_ge_3db": true,
+  "A8-3_difference_not_confined": true,
+  "note": "the burst mechanism (band-shaped, time-localized) is present and is NOT stale-dependent"
+ },
+ "classification": {
+  "A8-1_vs_old_bands": {
+   "fail_rows": [
+    "p",
+    "t"
+   ],
+   "all_fail_rows_flip_to_in_under_operative_bands": true,
+   "class": "STALE"
+  },
+  "L1_vs_old_bands": {
+   "fail_rows": [
+    "baa1",
+    "paa1",
+    "daa1",
+    "taa1"
+   ],
+   "all_fail_rows_flip_to_in_under_operative_bands": true,
+   "class": "STALE"
+  },
+  "polyu_3_of_6": {
+   "fail_tokens": [
+    "baa1",
+    "daa1",
+    "kaa1"
+   ],
+   "direction": "unaspirated b/d and aspirated k render ABOVE their PolyU M-F anchor ranges (k via ±20% rule)",
+   "class": "GENUINE — current-band renders miss the natural-anchor targets the current calibration itself adopted",
+   "b_p_undifferentiation": {
+    "rendered_delta_hz": 0.40000000000009095,
+    "polyu_ranges_overlap": false,
+    "class": "POLICY — deliberate unified per-place bands (B1p55 finding: per-token aspiration split was the aspiration-degradation cause); VOT independently carries aspiration (B1f 2AFC 0.700)"
+   }
+  },
+  "perceptual_anchors": {
+   "B1f_frozen_aspiration_2AFC": {
+    "accuracy": 0.7,
+    "wilson95": [
+     0.5749,
+     0.801
+    ],
+    "verdict": "L3_PASS",
+    "build_id": "25e4d49fd3c9"
+   },
+   "B2f_frozen_place_2AFC": {
+    "accuracy": 0.7,
+    "wilson95": [
+     0.5749,
+     0.801
+    ],
+    "verdict": "L3_PASS",
+    "build_id": "0ccf1d105c84"
+   },
+   "B3c_sentence_place": {
+    "n": 12,
+    "verdict": "L4_REPORTED"
+   },
+   "class": "GENUINE residual — sentence-level place transfer is poor (B3c) regardless of registry staleness; syllable-level cue is present under the frozen new-band stack"
+  }
+ },
+ "verdict": "The A8-1/L1 band-check FAILs at HEAD are STALE: every failing row flips to IN under the operative 2026-10-27 compromise bands, so the composite-CI 'a8 FAIL / l1 PARTIAL' component is registry bookkeeping, not demonstrated physical regression. Two GENUINE residuals stand independently: (1) polyu 3/6 — current-band renders miss the PolyU anchor ranges on b/d/k (centroids too high) and render b/p spectra near-identically by unified-band policy (VOT carries aspiration); (2) B3c sentence-level place transfer. The human A/B adjudication (frozen dual-0.700 builds vs HEAD stack) decides the DEPLOYED band stack; the registry re-registration DR fixes the bookkeeping independently and should proceed regardless.",
+ "deployment_hold": {
+  "status": "HELD",
+  "rule": "no plosive deployment approval until (1) this decomposition is registered and (2) the HEAD-vs-frozen A/B listening adjudication is scored through a registered scorer",
+  "adjudication_question": "deploy frozen dual-0.700 builds (25e4d49fd3c9/0ccf1d105c84) vs deploy HEAD stack (compromise bands + AA resample + LF skew + envelope fixes) vs re-register bands and re-tune"
+ }
+}

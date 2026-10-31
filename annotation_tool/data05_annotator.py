@@ -214,9 +214,7 @@ class SessionManager:
             }
         }
         
-        with open(self.session_file, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-    
+        (self.session_file).write_text(json.dumps(data, indent=2, ensure_ascii=False), 'utf-8')    
     def export_final(self) -> Path:
         """Export final results and close session."""
         self.save()
@@ -242,9 +240,7 @@ class SessionManager:
             }
         }
         
-        with open(export_file, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-        
+        (export_file).write_text(json.dumps(data, indent=2, ensure_ascii=False), 'utf-8')        
         return export_file
     
     @classmethod

@@ -289,9 +289,7 @@ def main() -> int:
         },
     }
     man_path = os.path.join(OUTDIR, "real_syl_manifest.json")
-    with open(man_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, ensure_ascii=False)
-
+    (man_path).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     payload = {
         "gate": "real CV-syllable cut set readiness (measurement only; "
                 "directional, no human verdict)",
@@ -306,9 +304,7 @@ def main() -> int:
                        f"{manifest['n_cuts']}",
         "PASS": manifest["n_cuts"] >= 5,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for c in cuts:
         if "error" in c:
             print("MISS", c["vowel"], c["error"])

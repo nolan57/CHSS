@@ -195,11 +195,7 @@ def build_package(tag, out_dir, f0_mode, seed):
             "phoneme": v, "A": order[0], "B": order[1],
             "answer_key": key, "matched": True,
         })
-    with open(os.path.join(out_dir, f"g1c_{tag}_keys.json"), "w",
-              encoding="utf-8") as f:
-        json.dump({"seed": seed, "layer": "C3", "tag": tag, "trials": trials},
-                  f, indent=1, ensure_ascii=False)
-
+    (os.path.join(out_dir, f"g1c_{tag}_keys.json")).write_text(json.dumps({"seed": seed, "layer": "C3", "tag": tag, "trials": trials}, indent=1, ensure_ascii=False), 'utf-8')
     parts = [
         "<!DOCTYPE html><html><head><meta charset='utf-8'>",
         f"<title>G1-C C3 {tag} matched</title>",
@@ -230,9 +226,7 @@ def build_package(tag, out_dir, f0_mode, seed):
         "a.download='g1c_%s_answers.json';a.click();}"
         "</script></body></html>" % (len(trials), tag)
     )
-    with open(os.path.join(out_dir, f"g1c_{tag}.html"), "w", encoding="utf-8") as f:
-        f.write("\n".join(parts))
-
+    (os.path.join(out_dir, f"g1c_{tag}.html")).write_text("\n".join(parts), 'utf-8')
     return {
         "tag": tag, "f0_mode": f0_mode, "out_dir": os.path.relpath(out_dir, BASE),
         "pairs": rows,
@@ -278,9 +272,7 @@ def main() -> int:
         "hard_rule": "P0/P1/formants_meas/PCA-R/5-D/KLRenderer untouched",
         "PASS": bool(c3_re["all_matched_ok"] and c3_120["all_matched_ok"]),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("OLD C3 F0 ratios (should be ~1.0, are ~0.5):")
     for r in bug_rows:
         print(" ", r)

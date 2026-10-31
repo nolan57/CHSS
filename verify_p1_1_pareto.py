@@ -146,9 +146,7 @@ def main() -> int:
             "P1-6 is a separate decision — do not auto-enter 19→44."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("P1-1 status:")
     for k, v in status.items():
         print(f"  {k}: {v}")

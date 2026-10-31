@@ -468,9 +468,7 @@ def main() -> int:
         "p2_prod_any_positive": p2_prod_any,
         "verdict": verdict,
     }
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-
+    (OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
     print("DR-2 v0 ablation — summary")
     print(f"P0 instrument continuity: {json.dumps(cont)}")
     for v in vowels:

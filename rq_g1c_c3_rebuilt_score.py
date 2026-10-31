@@ -154,9 +154,7 @@ def main() -> int:
         "semantic_label": SEMANTIC_LABEL,
         "PASS": bool(prod_385 and prod_120),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for p in packs:
         s = p.get("score") or {}
         print(p.get("tag"), s.get("ok"), "/", s.get("n"),

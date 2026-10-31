@@ -1,0 +1,130 @@
+{
+ "stage": "alveolar unified-band sweep (deployment re-tune pre-registration evidence)",
+ "config": "polyu-gate instrument: posture 0.35, aspiration-correct, f0 385, release±10 ms, 8192-FFT centroid",
+ "targets": {
+  "d_range_hz": [
+   1254.7,
+   1771.3
+  ],
+  "t_range_hz": [
+   1743.2,
+   3845.3
+  ],
+  "joint_window_hz": [
+   1743.2,
+   1771.3
+  ]
+ },
+ "rows": [
+  {
+   "candidate": "current",
+   "band_hz": [
+    200.0,
+    2000.0
+   ],
+   "daa1_centroid_hz": 2343.0,
+   "taa1_centroid_hz": 2342.5,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u1",
+   "band_hz": [
+    150.0,
+    1600.0
+   ],
+   "daa1_centroid_hz": 1932.8,
+   "taa1_centroid_hz": 1932.4,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u2",
+   "band_hz": [
+    150.0,
+    1400.0
+   ],
+   "daa1_centroid_hz": 1924.6,
+   "taa1_centroid_hz": 1924.3,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u3",
+   "band_hz": [
+    150.0,
+    1200.0
+   ],
+   "daa1_centroid_hz": 2120.1,
+   "taa1_centroid_hz": 2119.7,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u4",
+   "band_hz": [
+    120.0,
+    1000.0
+   ],
+   "daa1_centroid_hz": 2239.6,
+   "taa1_centroid_hz": 2238.9,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u5",
+   "band_hz": [
+    100.0,
+    900.0
+   ],
+   "daa1_centroid_hz": 2139.8,
+   "taa1_centroid_hz": 2139.0,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "u6",
+   "band_hz": [
+    100.0,
+    800.0
+   ],
+   "daa1_centroid_hz": 1992.7,
+   "taa1_centroid_hz": 1991.8,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "frozen-d-ref",
+   "band_hz": [
+    80.0,
+    650.0
+   ],
+   "daa1_centroid_hz": 1505.4,
+   "taa1_centroid_hz": 1504.6,
+   "daa1_in_d_range": true,
+   "taa1_in_t_range": false,
+   "in_joint_window": false
+  },
+  {
+   "candidate": "frozen-t-ref",
+   "band_hz": [
+    800.0,
+    2500.0
+   ],
+   "daa1_centroid_hz": 3118.9,
+   "taa1_centroid_hz": 3118.9,
+   "daa1_in_d_range": false,
+   "taa1_in_t_range": true,
+   "in_joint_window": false
+  }
+ ],
+ "joint_hits": [],
+ "recommendation": "NO candidate hit the joint window — widen the grid or consider the aspiration-split fallback (DR §fallback)"
+}

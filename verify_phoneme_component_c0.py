@@ -239,9 +239,7 @@ def _write(checks, passed: bool, extra: dict | None = None):
     }
     if extra:
         payload.update(extra)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
 
 if __name__ == "__main__":
     raise SystemExit(main())

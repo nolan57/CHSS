@@ -1,0 +1,39 @@
+{
+ "stage": "plosive deployment A/B adjudication (ABtongue) — tally, NOT an L3 gate",
+ "scored_at": "2026-10-31T10:32:52",
+ "answers_file": "stop_acc_v02/ABtongue/ABtongue_answers.json",
+ "listener_id": "001",
+ "exported_at": "2026-10-31T02:31:38.705Z",
+ "build_id": "3bf324698015",
+ "frozen_arm": "25e4d49fd3c9",
+ "head_arm": "abb7bafc636c",
+ "export_schema_note": "sheet 3a1603a3ec6c emitted meta fields nested under trials (ex() missing `var o={}` → named-element-access on <pre id='o'>); scorer decodes both schemas; builder JS fixed post-adjudication",
+ "n_trials": 10,
+ "n_answered": 10,
+ "n_missing": 0,
+ "unspecified_rate": 0.3,
+ "per_token": {
+  "taa1": {
+   "frozen": 3,
+   "head": 0,
+   "none": 2,
+   "n": 5,
+   "frozen_share_of_decided": 1.0,
+   "none_rate": 0.4
+  },
+  "daa1": {
+   "frozen": 0,
+   "head": 4,
+   "none": 1,
+   "n": 5,
+   "frozen_share_of_decided": 0.0,
+   "none_rate": 0.2
+  }
+ },
+ "overall": {
+  "choice": null,
+  "comment": null
+ },
+ "comment": null,
+ "caveat": "single-listener adjudication tally; multiple listeners pool by re-running the scorer per answers file and aggregating — no threshold registered"
+}

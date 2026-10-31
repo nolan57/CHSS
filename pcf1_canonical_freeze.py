@@ -227,9 +227,7 @@ def main():
             "note": "PCF-6 personalization; long-term architecture goal",
         },
     }
-    with open(OUT_PKG, "w", encoding="utf-8") as f:
-        json.dump(pkg, f, ensure_ascii=False, indent=1)
-
+    (OUT_PKG).write_text(json.dumps(pkg, ensure_ascii=False, indent=1), 'utf-8')
     ev = {
         "gate": "PCF-1/2 Canonical Freeze + Geo-lib Target Lock",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -268,9 +266,7 @@ def main():
             "personalization": "DEFERRED",
         },
     }
-    with open(OUT_EV, "w", encoding="utf-8") as f:
-        json.dump(ev, f, ensure_ascii=False, indent=1)
-
+    (OUT_EV).write_text(json.dumps(ev, ensure_ascii=False, indent=1), 'utf-8')
     print("package ->", OUT_PKG)
     print("evidence ->", OUT_EV)
     print("G1-B pilot", g1b_pilot, "inventory", g1b_inventory)

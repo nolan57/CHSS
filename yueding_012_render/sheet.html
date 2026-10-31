@@ -1,0 +1,11 @@
+<!doctype html><meta charset='utf-8'>
+<title>Yueding 012 — 约束渲染实验</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>yueding/012 约束渲染实验 — 明日天地，只恐怕認不出自己</h1>
+<p class='hint'>约束来源：DiffSinger .ds 逐音素时长 + 乐谱音符 + 实测 f0 轨迹（真演唱）。认证链首次渲染完整歌唱句（含塞擦音、不除阻 t/k 韵尾、鼻韵尾 ŋ）。</p>
+<div class='t'><b>① 真人演唱（参考）</b><br><audio controls src='real.wav'></audio></div>
+<div class='t'><b>② 参考合成（数据集自带）</b><br><audio controls src='synth_ref.wav'></audio></div>
+<div class='t'><b>③ 我们的认证链渲染</b><br><audio controls src='render.wav'></audio>
+<p class='hint'>约束：逐音素时长（实测）· 逐帧声高（实测轮廓+乐谱填充）· 声调（骑在旋律上的实测姿态）。注册近似：ɐ→a、ʊ→u、ɵ→eoi。</p></div>

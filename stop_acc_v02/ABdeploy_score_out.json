@@ -1,0 +1,71 @@
+{
+ "stage": "plosive deployment A/B adjudication (ABdeploy) — tally, NOT an L3 gate",
+ "scored_at": "2026-10-31T08:38:41",
+ "answers_file": "stop_acc_v02/ABdeploy/ABdeploy_answers.json",
+ "listener_id": "001",
+ "exported_at": "2026-10-31T00:34:42.746Z",
+ "build_id": "3a1603a3ec6c",
+ "frozen_arm": "25e4d49fd3c9",
+ "head_arm": "c4f8fc057196",
+ "export_schema_note": "sheet 3a1603a3ec6c emitted meta fields nested under trials (ex() missing `var o={}` → named-element-access on <pre id='o'>); scorer decodes both schemas; builder JS fixed post-adjudication",
+ "n_trials": 30,
+ "n_answered": 30,
+ "n_missing": 0,
+ "unspecified_rate": 0.0,
+ "per_token": {
+  "kaa1": {
+   "frozen": 0,
+   "head": 5,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 0.0,
+   "none_rate": 0.0
+  },
+  "taa1": {
+   "frozen": 5,
+   "head": 0,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 1.0,
+   "none_rate": 0.0
+  },
+  "baa1": {
+   "frozen": 0,
+   "head": 5,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 0.0,
+   "none_rate": 0.0
+  },
+  "daa1": {
+   "frozen": 3,
+   "head": 2,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 0.6,
+   "none_rate": 0.0
+  },
+  "gaa1": {
+   "frozen": 1,
+   "head": 4,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 0.2,
+   "none_rate": 0.0
+  },
+  "paa1": {
+   "frozen": 1,
+   "head": 4,
+   "none": 0,
+   "n": 5,
+   "frozen_share_of_decided": 0.2,
+   "none_rate": 0.0
+  }
+ },
+ "overall": {
+  "choice": "乙",
+  "comment": "乙整体不同的字发音区分更明显，与字真实发音更接近，只是偏闷，甲整体不同的字的发音区分不明显，但清晰"
+ },
+ "comment": "乙整体不同的字发音区分更明显，与字真实发音更接近，只是偏闷，甲整体不同的字的发音区分不明显，但清晰",
+ "caveat": "single-listener adjudication tally; multiple listeners pool by re-running the scorer per answers file and aggregating — no threshold registered"
+}

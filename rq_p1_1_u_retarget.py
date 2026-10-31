@@ -170,9 +170,7 @@ def main() -> int:
             "5-vowel regression. P1-6 remains HOLD."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("u orig   F1/F2/F3", [round(m_orig[k], 1) for k in ("F1", "F2", "F3")],
           "e1/e2", round(m_orig["e1"], 1), round(m_orig["e2"], 1))
     print("u start  F1/F2/F3", [round(m0[k], 1) for k in ("F1", "F2", "F3")],

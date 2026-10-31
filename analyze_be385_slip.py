@@ -173,9 +173,7 @@ def main() -> int:
                        "required before any chain-defect conclusion",
         "PASS": finding is not None,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("render be_385 F1/F2:", ren_e, "| render ba_385 F1/F2:", ren_a)
     print("real e F1/F2:", real_e, "| real a F1/F2:", real_a)
     print("e/a F1 distance: render", d_render, "real", d_real,

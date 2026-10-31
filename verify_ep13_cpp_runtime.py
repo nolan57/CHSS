@@ -380,9 +380,7 @@ def main() -> int:
         "next": "EP-14 Evidence Bundle Contract" if overall_pass else "Fix alignment failures"
     }
     
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-    
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     print(f"\n=== EP-13 Overall: {'PASS' if overall_pass else 'FAIL'} ===")
     print(f"Evidence written to: {OUT}")
     

@@ -584,66 +584,62 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_layer6_ax.html")
-    with open(sheet_path, "w", encoding="utf-8") as f:
-        f.write(html)
-
+    (sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATED directory ----
     keys_path = os.path.join(KEYS_DIR, "g1c_layer6_ax_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": seed,
-            "semantic_label": "LAYER6_AX_RUN",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/layer6_ax/g1c_layer6_ax.html",
-            "governing_dr": GOVERNING_DR,
-            "pre_registration_frozen_before_listening": True,
-            "cell_n_registered": CELL_N,
-            "primary_endpoint": PRIMARY_ENDPOINT,
-            "decision_rules": DECISION_RULES,
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(SS12); UNATTESTED evidence must not be "
-                                "cited as human evidence"),
-            "stimulus_design": {
-                "selected_cuts": sorted(selected),
-                "foil_map": FOIL_MAP,
-                "foil_pairing_rule": "rank-k cut of vowel v pairs with the "
-                                     "rank-k cut of foil(v)",
-                "catch_cuts": CATCH_CUTS,
-                "split_session": {"marker_at_trial": SPLIT_AT,
-                                  "parts": [1, 2]},
-                "duration_matching_amendment2": {
-                    "rule": ("every DSS-origin X stimulus duration-matched "
-                             "to its paired A reference within max(10% of "
-                             "dur_A, 30 ms) via vow_ms extension "
-                             "(clo/rel/vot fixed 55/40/20 ms, vow >= 80 ms)"),
-                    "per_trial_fields": ["provenance_x.vow_ms",
-                                         "provenance_x.a_ref_dur_s",
-                                         "provenance_x.dur_x_s",
-                                         "provenance_x.dur_delta_ms",
-                                         "provenance_x.dur_tol_ms",
-                                         "provenance_x.dur_ok"],
-                },
-            },
-            "render_carrier": {
-                "pcf1_sha16": pcf1_sha,
-                "amendment1_carrier_check_max_delta": max(
-                    carrier_check.values()),
-                "carrier": "a44 = clip(B44 @ a19_cm2, 5e-6, 2e-3) via "
-                           "GeometryAdapter; cross-checked vs stored "
-                           "a44_cm2 (fail-fast)",
-                "render_path": "build_cv_trajectory + render_traj "
-                               "(word-example path; production F0-regime "
-                               "aspiration map); RENDERER FROZEN",
-            },
-            "degraded_construction": {
-                "rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on certified "
-                        "PCF-1 a19_cm2 vectors; a44_deg = clip(B44@a19_deg, "
-                        "5e-6, 2e-3)",
-                "solver_formant_evidence": deg_evidence,
-            },
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": seed,
+    "semantic_label": "LAYER6_AX_RUN",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/layer6_ax/g1c_layer6_ax.html",
+    "governing_dr": GOVERNING_DR,
+    "pre_registration_frozen_before_listening": True,
+    "cell_n_registered": CELL_N,
+    "primary_endpoint": PRIMARY_ENDPOINT,
+    "decision_rules": DECISION_RULES,
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(SS12); UNATTESTED evidence must not be "
+                        "cited as human evidence"),
+    "stimulus_design": {
+        "selected_cuts": sorted(selected),
+        "foil_map": FOIL_MAP,
+        "foil_pairing_rule": "rank-k cut of vowel v pairs with the "
+                             "rank-k cut of foil(v)",
+        "catch_cuts": CATCH_CUTS,
+        "split_session": {"marker_at_trial": SPLIT_AT,
+                          "parts": [1, 2]},
+        "duration_matching_amendment2": {
+            "rule": ("every DSS-origin X stimulus duration-matched "
+                     "to its paired A reference within max(10% of "
+                     "dur_A, 30 ms) via vow_ms extension "
+                     "(clo/rel/vot fixed 55/40/20 ms, vow >= 80 ms)"),
+            "per_trial_fields": ["provenance_x.vow_ms",
+                                 "provenance_x.a_ref_dur_s",
+                                 "provenance_x.dur_x_s",
+                                 "provenance_x.dur_delta_ms",
+                                 "provenance_x.dur_tol_ms",
+                                 "provenance_x.dur_ok"],
+        },
+    },
+    "render_carrier": {
+        "pcf1_sha16": pcf1_sha,
+        "amendment1_carrier_check_max_delta": max(
+            carrier_check.values()),
+        "carrier": "a44 = clip(B44 @ a19_cm2, 5e-6, 2e-3) via "
+                   "GeometryAdapter; cross-checked vs stored "
+                   "a44_cm2 (fail-fast)",
+        "render_path": "build_cv_trajectory + render_traj "
+                       "(word-example path; production F0-regime "
+                       "aspiration map); RENDERER FROZEN",
+    },
+    "degraded_construction": {
+        "rule": "a19_deg = 0.5*(a19_v + a19_foil(v)) on certified "
+                "PCF-1 a19_cm2 vectors; a44_deg = clip(B44@a19_deg, "
+                "5e-6, 2e-3)",
+        "solver_formant_evidence": deg_evidence,
+    },
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # ---- verification ----
     dss_all = [s for s in stims.values() if s["kind"].startswith("dss")]
     shifted = [s for s in stims.values() if s["kind"].startswith("shifted")]
@@ -832,9 +828,7 @@ function exportJSON(){{
                         "first as PILOT_SINGLE_LISTENER (directional)"),
         "prior_packages_untouched": True,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", cell_counts)
     print("keys (separated dir) ->", keys_path)

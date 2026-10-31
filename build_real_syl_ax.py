@@ -392,39 +392,35 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_real_syl_ax.html")
-    with open(sheet_path, "w", encoding="utf-8") as f:
-        f.write(html)
-
+    (sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATE directory (SS12 audit requirement) ----
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_ax_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": SEED,
-            "semantic_label": "SYLLABLE_AX_RUN",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/real_syl_ax/g1c_real_syl_ax.html",
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(score_ep12p-style); UNATTESTED / colocated "
-                                "evidence must not be cited as human evidence"),
-            "pre_registered_bands": PRE_REGISTERED_BANDS,
-            "stimulus_design": {
-                "governing_dr": GOVERNING_DR,
-                "selected_cuts": [by_vr[v][r]["cut_id"] for v in VOWELS
-                                  for r in (1, 2)],
-                "foil_map": FOIL_MAP,
-                "foil_pairing_rule": ("rank-k cut of vowel v pairs with the "
-                                      "rank-k cut of foil(v); all vowels have "
-                                      "only their 2 selected cuts as foil "
-                                      "sources"),
-                "catch_cuts": [by_vr[v][1]["cut_id"] for v in CATCH_VOWELS],
-                "render_pairs": (
-                    "same_render (syl_v_385, syl_v_120) x5; diff_render "
-                    "(syl_v_385, syl_w_120) x5 with the same foil map; "
-                    "reported separately, NOT in the verdict"),
-            },
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": SEED,
+    "semantic_label": "SYLLABLE_AX_RUN",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/real_syl_ax/g1c_real_syl_ax.html",
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(score_ep12p-style); UNATTESTED / colocated "
+                        "evidence must not be cited as human evidence"),
+    "pre_registered_bands": PRE_REGISTERED_BANDS,
+    "stimulus_design": {
+        "governing_dr": GOVERNING_DR,
+        "selected_cuts": [by_vr[v][r]["cut_id"] for v in VOWELS
+                          for r in (1, 2)],
+        "foil_map": FOIL_MAP,
+        "foil_pairing_rule": ("rank-k cut of vowel v pairs with the "
+                              "rank-k cut of foil(v); all vowels have "
+                              "only their 2 selected cuts as foil "
+                              "sources"),
+        "catch_cuts": [by_vr[v][1]["cut_id"] for v in CATCH_VOWELS],
+        "render_pairs": (
+            "same_render (syl_v_385, syl_v_120) x5; diff_render "
+            "(syl_v_385, syl_w_120) x5 with the same foil map; "
+            "reported separately, NOT in the verdict"),
+    },
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # ---- verification (this build; the sheet is NOT scored here) ----
     shifted = [s for s in stims.values() if s["kind"].startswith("shifted")]
     ratio_ok = [s["f0_post_ok"] for s in shifted]
@@ -565,9 +561,7 @@ function exportJSON(){{
                         "scorer (score_g1c_real_syl_120.py --package ax) "
                         "computes the pinned bands"),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", groups)
     print("real register split:", payload["real_register_split"])

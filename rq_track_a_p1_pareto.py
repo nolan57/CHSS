@@ -288,9 +288,7 @@ def main() -> int:
         "dr_candidate_a44_m2": {v: dr["_a44"][v].tolist() for v in VOWELS},
         "c_star": {v: [float(x) for x in c_star[v]] for v in VOWELS},
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("path:")
     for j in payload["path"]:
         print(" ", j["id"], "spread", round(j["mid_F1_spread_hz"], 1),

@@ -45,15 +45,15 @@
     1254.7,
     1771.3
    ],
-   "rendered_centroid_hz": 2343.0,
-   "centroid_in_range": false,
-   "rendered_high_band_ratio": 0.0883,
-   "rendered_low_band_ratio": 0.9117,
+   "rendered_centroid_hz": 1505.4,
+   "centroid_in_range": true,
+   "rendered_high_band_ratio": 0.0303,
+   "rendered_low_band_ratio": 0.9697,
    "polyu_high_band_ratio_range": [
     0.0941,
     0.1781
    ],
-   "pass": false
+   "pass": true
   },
   "taa1": {
    "polyu_anchor": "t",
@@ -62,10 +62,10 @@
     1743.2,
     3845.3
    ],
-   "rendered_centroid_hz": 2342.5,
+   "rendered_centroid_hz": 3118.9,
    "centroid_in_range": true,
-   "rendered_high_band_ratio": 0.0882,
-   "rendered_low_band_ratio": 0.9118,
+   "rendered_high_band_ratio": 0.259,
+   "rendered_low_band_ratio": 0.741,
    "polyu_high_band_ratio_range": [
     0.1566,
     0.6101
@@ -104,6 +104,6 @@
    "pass": false
   }
  },
- "n_pass": 3,
- "verdict": "POLYU_MATCH_PARTIAL (3/6) — see per-stop detail"
+ "n_pass": 4,
+ "verdict": "POLYU_MATCH_PARTIAL (4/6) — see per-stop detail"
 }

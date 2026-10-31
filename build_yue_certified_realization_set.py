@@ -431,9 +431,7 @@ def main() -> int:
         "runtime_s": round(time.time() - t0, 1),
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(artifact, f, indent=1, ensure_ascii=False)
-
+    (args.out).write_text(json.dumps(artifact, indent=1, ensure_ascii=False), 'utf-8')
     # ---- console summary ---------------------------------------------------
     print("read-only shas: registry", reg_sha, "ext", ext_sha,
           "pcf1", pcf1_sha)

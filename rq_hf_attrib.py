@@ -269,9 +269,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("finding: radiation_flat", radiation_flat,
           "| execution_ok", execution_ok, "| shifts", shift_counts)
     print("first HF shifts:")

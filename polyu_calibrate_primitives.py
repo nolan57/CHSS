@@ -119,16 +119,14 @@ def main() -> int:
             }
         anchors[letter] = row
 
-    with open(OUT_ANCHOR, "w", encoding="utf-8") as f:
-        json.dump({
-            "role": DATA_LAYERS["L2_minimal_acoustic_anchors"],
-            "principle": PRINCIPLE,
-            "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "source": man.get("source"),
-            "n": len(anchors),
-            "anchors": anchors,
-        }, f, indent=1, ensure_ascii=False)
-
+    (OUT_ANCHOR).write_text(json.dumps({
+    "role": DATA_LAYERS["L2_minimal_acoustic_anchors"],
+    "principle": PRINCIPLE,
+    "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "source": man.get("source"),
+    "n": len(anchors),
+    "anchors": anchors,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # Merge L2 into primitives (bounds only — do not overwrite L1 identity)
     prims = {}
     for raw in default_l1_inventory():
@@ -167,15 +165,13 @@ def main() -> int:
             "P1_0": p1_0_gates(prim),
         }
 
-    with open(OUT_PRIM, "w", encoding="utf-8") as f:
-        json.dump({
-            "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "layers": "L1 phonological + L2 PolyU anchors (bounds)",
-            "corpus_required": False,
-            "n": len(prims),
-            "primitives": prims,
-        }, f, indent=1, ensure_ascii=False)
-
+    (OUT_PRIM).write_text(json.dumps({
+    "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "layers": "L1 phonological + L2 PolyU anchors (bounds)",
+    "corpus_required": False,
+    "n": len(prims),
+    "primitives": prims,
+}, indent=1, ensure_ascii=False), 'utf-8')
     n_cal = sum(1 for a in anchors.values() if a.get("calibration"))
     print("anchors measured", n_cal, "/", len(anchors))
     for letter, row in list(anchors.items())[:8]:

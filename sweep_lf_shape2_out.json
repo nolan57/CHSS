@@ -1,0 +1,185 @@
+{
+ "stage": "closed-loop LF shape sweep (band acceptance AND gate-detector octave stability)",
+ "instrument": "210 Hz/44.1k band deltas vs certified lf_flow + the verify_eng_f0 HPS tracker on all three gate glides, in-loop",
+ "root_cause": "2-segment Rosenberg sharpening trips single-frame HPS octave-up errors (frozen gate counts any jump as FAIL)",
+ "acceptance": "0 octave jumps on all gate glides AND d(1.5-4k) >= -6 AND |d(0.5-1.5k)| <= 6 AND d(4-10k) >= -20",
+ "rows": [
+  {
+   "label": "2seg-head-ref",
+   "tp": 0.55,
+   "pp": 0.0,
+   "tn": 0.15,
+   "d_0.5-1.5k": 1.28,
+   "d_1.5-4k": -21.01,
+   "d_4-10k": -42.42,
+   "octave_jumps": 2,
+   "jump_detail": [
+    {
+     "80_to_700": 0
+    },
+    {
+     "700_to_80": 0
+    },
+    {
+     "120_to_300": 2
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-a",
+   "tp": 0.45,
+   "pp": 0.4,
+   "tn": 0.05,
+   "d_0.5-1.5k": 3.12,
+   "d_1.5-4k": -5.23,
+   "d_4-10k": -21.8,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-b",
+   "tp": 0.4,
+   "pp": 0.45,
+   "tn": 0.05,
+   "d_0.5-1.5k": 2.78,
+   "d_1.5-4k": -5.2,
+   "d_4-10k": -21.8,
+   "octave_jumps": 17,
+   "jump_detail": [
+    {
+     "80_to_700": 3
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-c",
+   "tp": 0.45,
+   "pp": 0.42,
+   "tn": 0.03,
+   "d_0.5-1.5k": 3.37,
+   "d_1.5-4k": -3.45,
+   "d_4-10k": -12.26,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-d",
+   "tp": 0.5,
+   "pp": 0.35,
+   "tn": 0.04,
+   "d_0.5-1.5k": 3.51,
+   "d_1.5-4k": -4.24,
+   "d_4-10k": -16.47,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-e",
+   "tp": 0.4,
+   "pp": 0.4,
+   "tn": 0.08,
+   "d_0.5-1.5k": 2.28,
+   "d_1.5-4k": -9.2,
+   "d_4-10k": -33.24,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-f",
+   "tp": 0.35,
+   "pp": 0.45,
+   "tn": 0.08,
+   "d_0.5-1.5k": 1.79,
+   "d_1.5-4k": -9.12,
+   "d_4-10k": -33.22,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  },
+  {
+   "label": "3seg-g",
+   "tp": 0.45,
+   "pp": 0.45,
+   "tn": 0.03,
+   "d_0.5-1.5k": 3.45,
+   "d_1.5-4k": -3.47,
+   "d_4-10k": -12.26,
+   "octave_jumps": 16,
+   "jump_detail": [
+    {
+     "80_to_700": 2
+    },
+    {
+     "700_to_80": 2
+    },
+    {
+     "120_to_300": 12
+    }
+   ],
+   "accept": false
+  }
+ ],
+ "recommendation": "NO candidate met dual acceptance — LF/偏闷 fix requires a gate-instrument DR (owner decision); revert LF to HEAD"
+}

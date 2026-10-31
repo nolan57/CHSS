@@ -104,9 +104,7 @@ def main() -> int:
         ),
         "PASS": passed,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in ok_rows:
         print(("OK  " if r["match"] else "MISMATCH  "),
               r["field"], "recorded", r["recorded"], "rederived", r["rederived"])

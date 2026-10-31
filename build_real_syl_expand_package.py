@@ -273,32 +273,28 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_real_syl_expand.html")
-    with open(sheet_path, "w", encoding="utf-8") as f:
-        f.write(html)
-
+    (sheet_path).write_text(html, 'utf-8')
     # keys in a SEPARATE directory (SS12 audit requirement)
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_expand_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": SEED,
-            "semantic_label": "SYLLABLE_MATRIX_RUN",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/real_syl_expand/g1c_real_syl_expand.html",
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(score_ep12p-style); UNATTESTED / colocated "
-                                "evidence must not be cited as human evidence"),
-            "matrix_rule": (
-                "pre-registered reading (DR section 3) computed on the "
-                "REAL-CUT group (the floor instrument) per register; renders "
-                "reported separately. If real-cut n per register >= 20: "
-                "both >= 0.8 -> SYLLABLE_LEVEL_PASS; syl@385 < 0.8 -> "
-                "CHAIN_ISSUE_REGISTER_INDEPENDENT; syl@120 in 0.6-0.8 -> "
-                "DIRECTIONAL_NO_VERDICT (row-4 band, expand before "
-                "concluding); else REGISTER_RESIDUAL. Real-cut n < 20 in "
-                "either register -> NO_VERDICT_INSUFFICIENT_REAL_N."),
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": SEED,
+    "semantic_label": "SYLLABLE_MATRIX_RUN",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/real_syl_expand/g1c_real_syl_expand.html",
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(score_ep12p-style); UNATTESTED / colocated "
+                        "evidence must not be cited as human evidence"),
+    "matrix_rule": (
+        "pre-registered reading (DR section 3) computed on the "
+        "REAL-CUT group (the floor instrument) per register; renders "
+        "reported separately. If real-cut n per register >= 20: "
+        "both >= 0.8 -> SYLLABLE_LEVEL_PASS; syl@385 < 0.8 -> "
+        "CHAIN_ISSUE_REGISTER_INDEPENDENT; syl@120 in 0.6-0.8 -> "
+        "DIRECTIONAL_NO_VERDICT (row-4 band, expand before "
+        "concluding); else REGISTER_RESIDUAL. Real-cut n < 20 in "
+        "either register -> NO_VERDICT_INSUFFICIENT_REAL_N."),
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     # ---- verification (this build; the sheet is NOT scored here) ----
     groups = {}
     for s in stims:
@@ -404,9 +400,7 @@ function exportJSON(){{
                         "semantics DR; no verdict until the principal "
                         "listens and the scorer runs"),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("groups:", groups)
     print("keys (separate dir) ->", keys_path)

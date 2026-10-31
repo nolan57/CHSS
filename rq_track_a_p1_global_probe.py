@@ -196,9 +196,7 @@ def main() -> int:
             "shows material recoverable gain without collateral damage."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("spread GT", round(gt_spread, 1), "cur", round(fd_base, 1),
           "best", round(fd_best, 1), "gain", round(fd_best - fd_base, 1))
     print("e2 base", round(e2_base, 1), "best", round(e2_best, 1),

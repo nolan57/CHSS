@@ -395,10 +395,7 @@ def main() -> int:
         "printed_certificate_a": format_certificate(certs["a"]),
         "PASS": bool(never_collapse),
     }
-    with open(os.path.join(OUT_DIR, "certification_report.json"), "w",
-              encoding="utf-8") as f:
-        json.dump(report, f, indent=1, ensure_ascii=False)
-
+    (os.path.join(OUT_DIR, "certification_report.json")).write_text(json.dumps(report, indent=1, ensure_ascii=False), 'utf-8')
     print(format_certificate(certs["a"]))
     print()
     print("PCA-2 PASS" if report["PASS"] else "PCA-2 FAIL",

@@ -15,6 +15,7 @@ Run:      python -X utf8 build_e2e01_gate.py
 Evidence: build_e2e01_gate_out.json    Package: rq_gt_pair/e2e01/
 """
 import glob
+from pathlib import Path
 import hashlib
 import json
 import os
@@ -559,8 +560,7 @@ def write_trials(final):
             data = open(it["source_path"], "rb").read()
             if sha16_bytes(data) != it["source_sha16"]:
                 raise SystemExit(f"bridge source mutated: {it['source_path']}")
-            with open(os.path.join(PKG, fn), "wb") as f:
-                f.write(data)
+            (Path(PKG) / fn).write_bytes(data)
             entry = {
                 "trial_id": tid, "position": pos, "kind": "bridge",
                 "unit_id": it["unit_id"],
@@ -801,8 +801,8 @@ def main():
                "seed": SEED, "gates": gates,
                "verdict": "GATE_FAIL — HARD STOP before package generation",
                "runtime_s": round(time.time() - t_start, 1)}
-        with open(OUT, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=1)
+        Path(OUT).write_text(
+            json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print("GATE_FAIL:", [k for k, v in gates.items() if not v["ok"]])
         return 1
 
@@ -811,8 +811,7 @@ def main():
     arm_counterbalance(final)
     entries = write_trials(final)
     html = sheet_html(entries)
-    with open(SHEET_PATH, "w", encoding="utf-8") as f:
-        f.write(html)
+    Path(SHEET_PATH).write_text(html, encoding="utf-8")
     keys = {
         "session": "e2e01",
         "kind": "E2E-01 E1 reference-preference + acceptability (DR s7)",
@@ -846,8 +845,8 @@ def main():
         "g2_probe_rule": "the three sentence-class targets",
         "trials": entries,
     }
-    with open(KEYS_PATH, "w", encoding="utf-8") as f:
-        json.dump(keys, f, ensure_ascii=False, indent=1)
+    Path(KEYS_PATH).write_text(
+        json.dumps(keys, ensure_ascii=False, indent=1), encoding="utf-8")
     keys_sha = sha16_file(KEYS_PATH)
 
     g3 = evaluate_g3(entries, keys_sha)
@@ -871,8 +870,8 @@ def main():
            "verdict": "READY_TO_LISTEN" if ready
                       else "GATE_FAIL — see gates",
            "runtime_s": round(time.time() - t_start, 1)}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(OUT).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out["verdict"], {k: v["ok"] for k, v in gates.items()})
     return 0 if ready else 1
 
@@ -886,11 +885,11 @@ if __name__ == "__main__":
         import traceback
         tb = traceback.format_exc()
         try:
-            with open(OUT, "w", encoding="utf-8") as f:
-                json.dump({"gate": "E2E-01 build (DR s10)",
-                           "date": datetime.now(timezone.utc).isoformat(),
-                           "verdict": "BUILDER_CRASH", "traceback": tb},
-                          f, ensure_ascii=False, indent=1)
+            Path(OUT).write_text(
+                json.dumps({"gate": "E2E-01 build (DR s10)",
+                            "date": datetime.now(timezone.utc).isoformat(),
+                            "verdict": "BUILDER_CRASH", "traceback": tb},
+                           ensure_ascii=False, indent=1), encoding="utf-8")
         finally:
             print(tb)
         sys.exit(3)

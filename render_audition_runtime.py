@@ -89,8 +89,14 @@ BURST_START_DB = -6.0
 PLACE_BURST_BAND_HZ = {
     "labial": (400.0, 2500.0),
     "labial_asp": (400.0, 2500.0),
-    "alveolar": (200.0, 2000.0),
-    "alveolar_asp": (200.0, 2000.0),
+    # Alveolar: aspiration split RESTORED per DR
+    # docs/design/DSS_Plosive_Deployment_Retune_DR_2026-10-31.md — the A/B
+    # winning frozen per-token values, re-measured at posture 0.35 in the
+    # registered polyu instrument: d=(80,650) -> 1505 Hz in [1255,1771],
+    # t=(800,2500) -> 3119 Hz in [1743,3845] (sweep_alveolar_band_out.json).
+    # VOT remains the primary aspiration carrier (23.9/63.8 ms unchanged).
+    "alveolar": (80.0, 650.0),
+    "alveolar_asp": (800.0, 2500.0),
     "velar": (600.0, 1800.0),
     "velar_asp": (1200.0, 2400.0),
     "palatal": (2000.0, 4000.0),

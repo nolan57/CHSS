@@ -117,9 +117,7 @@ def main() -> int:
         "invariant": "Renderer quality pass does not redefine Component identity",
         "note": "Single-listener re-listen after Track-A re-render. Multi-cue @120.",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("overall", n_ok, "/", n, "unsure", n_unsure, rate({"ok": n_ok, "n": n}))
     print("id385", id385, rate(id385))
     print("real385", real385, rate(real385))

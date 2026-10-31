@@ -869,9 +869,7 @@ def main(bundle_dir: Optional[str] = None) -> int:
         "note": "Cross-layer compensation forbidden. Failure names its layer."
     }
     
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-    
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     print(f"\nEvidence written to: {OUT}")
     
     return 0 if final_go else 1

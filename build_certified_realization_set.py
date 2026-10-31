@@ -372,9 +372,7 @@ def main() -> int:
         "runtime_s": round(time.time() - t0, 1),
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(artifact, f, indent=1, ensure_ascii=False)
-
+    (args.out).write_text(json.dumps(artifact, indent=1, ensure_ascii=False), 'utf-8')
     # ---- console summary ---------------------------------------------------
     print("PCF-1 sha16:", pcf1_sha, "(stage-1 freeze",
           PCF1_SHA16_STAGE1_FREEZE + ")")

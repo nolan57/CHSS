@@ -214,8 +214,8 @@ def main():
         print(f"[c2s1] built {len(items)} items", flush=True)
         if args.cache_pairs and not os.path.exists(args.cache_pairs):
             import pickle
-            with open(args.cache_pairs, "wb") as f:
-                pickle.dump({"items": items}, f)
+            Path(args.cache_pairs).write_bytes(
+                pickle.dumps({"items": items}))
     bio = BioBatcher(BIO_NPZ, DEV) if BIO_NPZ.exists() else None
     if bio is None:
         print("[c2s1] WARN EGG corpus missing — L_bio disabled", flush=True)
@@ -297,9 +297,8 @@ def main():
     out = {"steps": args.steps, "elapsed_s": round(time.time() - t0, 1),
            "n_skipped": n_skipped, "log": log[-8:],
            "final": log[-1] if log else {}, "n_train_params": n_train}
-    with open(BASE / f"{args.out_prefix}_train_log.json", "w",
-              encoding="utf-8") as f:
-        json.dump(out, f, indent=1)
+    (BASE / f"{args.out_prefix}_train_log.json").write_text(
+        json.dumps(out, indent=1), encoding="utf-8")
     if args.smoke:
         chk = {
             "finite_all": bool(all(np.isfinite(e["fm"]) for e in log)),
@@ -311,9 +310,8 @@ def main():
             "ckpt_roundtrip": bool((BASE / f"{args.out_prefix}_ckpt.pt"
                                      ).exists()),
         }
-        with open(BASE / "train_v42_c2_smoke.json", "w",
-                  encoding="utf-8") as f:
-            json.dump(chk, f, indent=1)
+        (BASE / "train_v42_c2_smoke.json").write_text(
+            json.dumps(chk, indent=1), encoding="utf-8")
         print(f"[c2s1-SMOKE] {sum(chk.values())}/{len(chk)} PASS -> "
               f"train_v42_c2_smoke.json", flush=True)
     print(f"[c2s1] done in {out['elapsed_s']}s, skips={n_skipped}",

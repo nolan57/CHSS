@@ -614,9 +614,7 @@ def process_chunk(chunk_info, spk_id, gender, orig_file, orig_dur,
             "lyrics": None,
         }
 
-        with open(ann_out, "w", encoding="utf-8") as f:
-            json.dump(ann, f, ensure_ascii=False, indent=1)
-
+        (ann_out).write_text(json.dumps(ann, ensure_ascii=False, indent=1), 'utf-8')
         return {"status": "ok", "utt_id": utt_id, "duration_s": dur}
 
     except Exception as e:
@@ -733,9 +731,7 @@ def write_manifest(all_results, metadata, out_dir):
     }
 
     manifest_path = MANIFEST_DIR / "batch_avid_full.json"
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=1)
-
+    (manifest_path).write_text(json.dumps(manifest, ensure_ascii=False, indent=1), 'utf-8')
     print(f"\n  Manifest written: {manifest_path}")
     return manifest
 

@@ -125,9 +125,7 @@ def main() -> int:
         "components": comps,
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(pkg, f, indent=1, ensure_ascii=False)
-
+    (args.out).write_text(json.dumps(pkg, indent=1, ensure_ascii=False), 'utf-8')
     print("adopted certified pair ->", args.out)
     for v in VOWELS:
         c = comps[v]

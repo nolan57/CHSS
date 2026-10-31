@@ -251,24 +251,19 @@ function exportJSON(){{
 }}
 </script>
 </body></html>"""
-    with open(os.path.join(PKG, "g1c_real_syl_120.html"), "w",
-              encoding="utf-8") as f:
-        f.write(html)
-
+    (os.path.join(PKG, "g1c_real_syl_120.html")).write_text(html, 'utf-8')
     # keys in a SEPARATE directory (SS12 audit requirement)
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_120_keys.json")
-    with open(keys_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "seed": SEED,
-            "semantic_label": "REAL_SYL_120_FLOOR",
-            "keys_separated_from_sheet": True,
-            "sheet": "rq_gt_pair/real_syl_120/g1c_real_syl_120.html",
-            "provenance_rule": ("answers must declare BOTH ts and listener "
-                                "(score_ep12p-style); UNATTESTED / colocated "
-                                "evidence must not be cited as human evidence"),
-            "trials": trials,
-        }, f, indent=1, ensure_ascii=False)
-
+    (keys_path).write_text(json.dumps({
+    "seed": SEED,
+    "semantic_label": "REAL_SYL_120_FLOOR",
+    "keys_separated_from_sheet": True,
+    "sheet": "rq_gt_pair/real_syl_120/g1c_real_syl_120.html",
+    "provenance_rule": ("answers must declare BOTH ts and listener "
+                        "(score_ep12p-style); UNATTESTED / colocated "
+                        "evidence must not be cited as human evidence"),
+    "trials": trials,
+}, indent=1, ensure_ascii=False), 'utf-8')
     n_real = sum(1 for s in stims if s["kind"] == "real_cut_120")
     n_rend = sum(1 for s in stims if s["kind"] == "render_120")
     shift_flags = [s["f0_shift_residual_ok"] for s in stims
@@ -312,9 +307,7 @@ function exportJSON(){{
         "claim_bound": ("floor measurement for the syllable-level gate "
                         "semantics DR; directional; no gate verdict"),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("keys (separate dir) ->", payload["keys"])
     print("ready-out ->", OUT)

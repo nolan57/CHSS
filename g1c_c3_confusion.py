@@ -116,9 +116,7 @@ def main() -> int:
         "PASS": True,
         "note": "Diagnostic only. Does not alter G1-C freeze (0.4 FAIL / 0.8 PASS).",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for p in packs:
         print("===", p["tag"], p["f0_regime"], p["summary"])
         for v, c in p["confusion_by_vowel"].items():

@@ -147,28 +147,24 @@ function save(){
 </script>
 """ % len(trials))
     parts.append("</body></html>")
-    with open(ABX_HTML, "w", encoding="utf-8") as f:
-        f.write("\n".join(parts))
-
+    (ABX_HTML).write_text("\n".join(parts), 'utf-8')
     # results schema (empty until human fills)
     if not os.path.exists(RESULTS):
-        with open(RESULTS, "w", encoding="utf-8") as f:
-            json.dump({
-                "schema": "g1c-results-v1",
-                "filled_by": "human listener",
-                "trials": [
-                    {"trial_id": t["trial_id"], "type": t["type"],
-                     "answer": None, "confidence": None}
-                    for t in trials
-                ],
-                "summary": {
-                    "which_is_real_correct": None,
-                    "vowel_distinct": None,
-                    "production_ready_recommendation": None,
-                },
-                "note": "G1-C judges realization quality only; IG-3 remains machine acceptance",
-            }, f, indent=1, ensure_ascii=False)
-
+        (RESULTS).write_text(json.dumps({
+    "schema": "g1c-results-v1",
+    "filled_by": "human listener",
+    "trials": [
+        {"trial_id": t["trial_id"], "type": t["type"],
+         "answer": None, "confidence": None}
+        for t in trials
+    ],
+    "summary": {
+        "which_is_real_correct": None,
+        "vowel_distinct": None,
+        "production_ready_recommendation": None,
+    },
+    "note": "G1-C judges realization quality only; IG-3 remains machine acceptance",
+}, indent=1, ensure_ascii=False), 'utf-8')
     ready = all(c["ok"] for c in checks)
     payload = {
         "gate": "RQ-1/RQ-2 G1-C readiness (Realization Quality Track)",
@@ -185,9 +181,7 @@ function save(){
         "PASS_READINESS": ready,
         "next_human_action": "Open listen_rq_compare/g1c_abx.html, answer trials, export JSON, record in g1c_results.json",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print(f"rq_g1c_abx readiness: {'PASS' if ready else 'FAIL'} "
           f"{sum(c['ok'] for c in checks)}/{len(checks)} trials={len(trials)}")
     print("Open:", ABX_HTML)

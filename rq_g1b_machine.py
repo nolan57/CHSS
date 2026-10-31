@@ -182,9 +182,7 @@ def main() -> int:
         "PASS": bool(all_pass and cert_match),
         "next": "human G1-C on listen_rq_compare/g1c_abx.html",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in rows:
         if r.get("kind") == "render_NSF":
             print(f"F0={int(r['f0'])} F1={r['F1']} R1={r['R1_F1_a_max']} "

@@ -278,9 +278,7 @@ def main() -> int:
         },
         "PASS": True,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("RANKING")
     for s, n, a in ranking:
         print(f"  {n:22s} score={s:7.2f} HF={a['mean_d_hf_3_8k_db']} "

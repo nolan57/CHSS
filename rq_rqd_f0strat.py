@@ -146,9 +146,7 @@ def main() -> int:
         },
         "PASS": True,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("curve_by_f0:")
     for c in curve:
         print(c)

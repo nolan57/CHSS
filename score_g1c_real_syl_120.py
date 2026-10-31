@@ -144,6 +144,7 @@ import json
 import math
 import os
 import sys
+from pathlib import Path
 
 DEFAULT_ANSWERS = os.path.join("rq_gt_pair", "real_syl_120", "g1c_real_syl_120_answers.json")
 DEFAULT_KEYS = os.path.join("rq_gt_pair", "real_syl_120_keys", "g1c_real_syl_120_keys.json")
@@ -359,8 +360,8 @@ def score_expand(args):
                          "execution validity PASS"),
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     for g, s in summary.items():
         print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) "
@@ -549,8 +550,8 @@ def score_natural(args):
                          "execution validity PASS"),
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     for g, s in summary.items():
         print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) "
@@ -777,8 +778,8 @@ def score_ax(args):
                          "execution validity PASS"),
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     for g, s in summary.items():
         print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) "
@@ -1111,8 +1112,8 @@ def score_layer6(args):
         out["verdict_basis"] = {"rule": "no valid session (catch "
                                         "compliance / completeness / "
                                         "provenance); rates still reported"}
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     print("sessions:", [(s["listener"], s["session_valid"],
                          s["catch_compliance"]) for s in sessions])
@@ -1431,8 +1432,8 @@ def score_abx(args):
         out["verdict_basis"] = {"rule": "no valid session (catch "
                                         "compliance / completeness / "
                                         "provenance); rates still reported"}
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     print("sessions:", [(s["listener"], s["session_valid"],
                          s["catch_compliance"]) for s in sessions])
@@ -1565,8 +1566,8 @@ def main() -> int:
         "verdict": "NO GATE VERDICT — directional batch 1; expansion to n>=20 with @385 control column required per the DR matrix",
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(args.out).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {args.out}")
     for g, s in summary.items():
         print(f"{g}: {s['correct']}/{s['n']} = {s['rate']} (chance {s['chance']}) given={s['given_distribution']}")

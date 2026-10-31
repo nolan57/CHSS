@@ -306,9 +306,7 @@ def main() -> int:
         },
         "PASS": calibration_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("BEST β", best["aggregate"]["beta"], "obj", best["aggregate"]["objective"])
     print("interval", interval)
     print("calibration_ok", calibration_ok,

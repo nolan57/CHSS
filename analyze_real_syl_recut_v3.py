@@ -447,9 +447,7 @@ def main() -> int:
         "natural_x": nat_x,
         "instrument": man2["instrument"],
     }
-    with open(MANIFEST_V3, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, ensure_ascii=False)
-
+    (MANIFEST_V3).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     all_feasible = all(pc["triple_match_feasible"]
                        for pc in pair_check.values())
     payload = {
@@ -473,9 +471,7 @@ def main() -> int:
         "PASS": bool(all_feasible and len(anchors) == 10
                      and len(nat_x) == 10),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for e in anchors + nat_x:
         print(f"{e['cut_id']:28s} {e['role'][:8]:8s} {e['pair_id']} "
               f"{e['side']} v={e['vowel']} ons={e['onset']} "

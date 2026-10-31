@@ -159,9 +159,7 @@ report = {
     ],
 }
 
-with open(os.path.join(DATA_ROOT, "M6_06_dataset_merge_report.json"), "w", encoding="utf-8") as f:
-    json.dump(report, f, indent=2, ensure_ascii=False)
-
+(os.path.join(DATA_ROOT, "M6_06_dataset_merge_report.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False), 'utf-8')
 print("=" * 70)
 print("M6.0-06 dataset merge report")
 print("=" * 70)

@@ -84,12 +84,10 @@ def run_cpp(exe, inbin, outbin):
 
 def write_input(path, areas, src):
     B, S = areas.shape[0], src.shape[1]
-    with open(path, "wb") as f:
-        f.write(np.int32(B).tobytes())
-        f.write(np.int32(S).tobytes())
-        f.write(np.ascontiguousarray(areas, dtype=np.float64).tobytes())
-        f.write(np.ascontiguousarray(src, dtype=np.float64).tobytes())
-
+    (path).write_bytes(np.int32(B).tobytes())
+f.write(np.int32(S).tobytes())
+f.write(np.ascontiguousarray(areas, dtype=np.float64).tobytes())
+f.write(np.ascontiguousarray(src, dtype=np.float64).tobytes())
 
 def env_db(y, n_fft=1 << 16):
     H = np.abs(np.fft.rfft(y, n=n_fft, axis=-1))

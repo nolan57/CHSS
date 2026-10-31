@@ -351,9 +351,7 @@ def main() -> int:
             "architectural migration — that is a separate decision."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for arm in (arm_A, arm_B, arm_C):
         print(arm["arm"],
               "e1", round(arm["mean_e1"], 2), "e2", round(arm["mean_e2"], 2),

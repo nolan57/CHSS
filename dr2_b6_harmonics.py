@@ -366,9 +366,7 @@ def main() -> int:
             "must restore (v2.1 §6.9 primary learning target).",
         ],
     }
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-
+    (OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
     # console summary
     print("B6 three-node harmonic tracking — summary")
     print(f"double-render bit checks: {dcheck}")

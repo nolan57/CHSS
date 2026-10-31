@@ -219,9 +219,7 @@ def main() -> int:
             "Then P1-5 regressions. P1-6 ≠ auto 19→44."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("path:")
     for r in rows:
         print("  λ", r["lambda"], "spread", round(r["mid_F1_spread_hz"], 1),

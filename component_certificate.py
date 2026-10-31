@@ -121,9 +121,7 @@ def certificate_to_json(cert: ComponentCertificate) -> dict:
 
 
 def write_certificate(path: str, cert: ComponentCertificate) -> None:
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(asdict(cert), f, indent=1, ensure_ascii=False)
-
+    (path).write_text(json.dumps(asdict(cert), indent=1, ensure_ascii=False), 'utf-8')
 
 def format_certificate(cert: ComponentCertificate) -> str:
     """Human-readable certificate — the /a/ form from the PCA-2 brief."""

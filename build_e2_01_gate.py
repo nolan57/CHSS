@@ -12,6 +12,7 @@ Evidence: build_e2_01_gate_out.json   Package: rq_gt_pair/e2_01/
 """
 import glob
 import json
+from pathlib import Path
 import os
 import re
 import sys
@@ -501,20 +502,18 @@ def main():
                "seed": SEED, "gates": gates,
                "verdict": "GATE_FAIL — HARD STOP before package generation",
                "runtime_s": round(time.time() - t0, 1)}
-        with open(OUT, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=1)
+        Path(OUT).write_text(
+            json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print("GATE_FAIL:", [k for k, v in gates.items() if not v["ok"]])
         return 1
 
     os.makedirs(KEYS_DIR, exist_ok=True)
     entries = write_trials(trials, nats)
     html = sheet_html(entries)
-    with open(SHEET_PATH, "w", encoding="utf-8") as f:
-        f.write(html)
+    Path(SHEET_PATH).write_text(html, encoding="utf-8")
     sheet_sha = e1.sha16_file(SHEET_PATH)   # pristine question-content hash
     html = inject_export(html, "e2_01", sheet_sha)
-    with open(SHEET_PATH, "w", encoding="utf-8") as f:
-        f.write(html)
+    Path(SHEET_PATH).write_text(html, encoding="utf-8")
     keys = {
         "session": "e2_01",
         "kind": "E2-01 Local /di/ vs /da/ verification (DR s4 matrix)",
@@ -539,8 +538,8 @@ def main():
         "sentinel_keys": sent_keys,
         "trials": entries,
     }
-    with open(KEYS_PATH, "w", encoding="utf-8") as f:
-        json.dump(keys, f, ensure_ascii=False, indent=1)
+    Path(KEYS_PATH).write_text(
+        json.dumps(keys, ensure_ascii=False, indent=1), encoding="utf-8")
     keys_sha = e1.sha16_file(KEYS_PATH)
     g3 = evaluate_g3(entries, keys_sha)
     g4 = evaluate_g4(entries, html)
@@ -561,8 +560,8 @@ def main():
                        "n_wavs": sum(len(e["files"]) for e in entries)},
            "verdict": "READY_TO_LISTEN" if ready else "GATE_FAIL — see gates",
            "runtime_s": round(time.time() - t0, 1)}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    Path(OUT).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out["verdict"], {k: v["ok"] for k, v in gates.items()})
     return 0 if ready else 1
 
@@ -576,11 +575,11 @@ if __name__ == "__main__":
         import traceback
         tb = traceback.format_exc()
         try:
-            with open(OUT, "w", encoding="utf-8") as f:
-                json.dump({"gate": "E2-01 build (DR s14)",
-                           "date": datetime.now(timezone.utc).isoformat(),
-                           "verdict": "BUILDER_CRASH", "traceback": tb},
-                          f, ensure_ascii=False, indent=1)
+            Path(OUT).write_text(
+                json.dumps({"gate": "E2-01 build (DR s14)",
+                            "date": datetime.now(timezone.utc).isoformat(),
+                            "verdict": "BUILDER_CRASH", "traceback": tb},
+                           ensure_ascii=False, indent=1), encoding="utf-8")
         finally:
             print(tb)
         sys.exit(3)

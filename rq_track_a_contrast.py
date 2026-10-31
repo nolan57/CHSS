@@ -291,9 +291,7 @@ def main() -> int:
             key=lambda r: -r["score"]["score"],
         )[:5],
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("baseline", base_sc)
     if best:
         print("best", best["params"], best["lf"])

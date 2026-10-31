@@ -228,9 +228,7 @@ def main() -> int:
 
     keys = {"seed": SEED, "layer": "C3", "f0": 120, "matched": True,
             "trials": trials}
-    with open(os.path.join(C3, "g1c_c3_120_keys.json"), "w", encoding="utf-8") as f:
-        json.dump(keys, f, indent=1, ensure_ascii=False)
-
+    (os.path.join(C3, "g1c_c3_120_keys.json")).write_text(json.dumps(keys, indent=1, ensure_ascii=False), 'utf-8')
     parts = [
         "<!DOCTYPE html><html><head><meta charset='utf-8'>",
         "<title>G1-C C3 @120 matched realism</title>",
@@ -261,9 +259,7 @@ def main() -> int:
         "a.download='g1c_c3_120_answers.json';a.click();}"
         "</script></body></html>" % len(trials)
     )
-    with open(os.path.join(C3, "g1c_c3_120.html"), "w", encoding="utf-8") as f:
-        f.write("\n".join(parts))
-
+    (os.path.join(C3, "g1c_c3_120.html")).write_text("\n".join(parts), 'utf-8')
     all_matched = all(r["matched_ok"] for r in pair_rows)
     payload = {
         "gate": "G1-C Task B — C3 matched realism @120 Hz",
@@ -291,9 +287,7 @@ def main() -> int:
             "robustness only (do not reopen identity/geometry/renderer)."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("all_matched_ok", all_matched)
     for r in pair_rows:
         print(r["vowel"], "src_f0", r["f0_real_src_hz"],

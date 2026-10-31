@@ -103,6 +103,13 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     # glottis RAPIDLY: slow opening (tp) + fast closing (tn), tn/tp ~ 0.27,
     # same total open quotient. This is the standard Rosenberg skew, not a
     # listening-tuned value.
+    # LF-sharpening BLOCKED (DR docs/design/DSS_Plosive_Deployment_Retune_DR_
+    # 2026-10-31.md §变更2-BLOCKED): every tightening tested (tn 0.04-0.14,
+    # OQ 0.70/0.85 grids, plus a 3-segment plateau family) meets the band
+    # acceptance but trips single-frame HPS octave-up errors in the frozen
+    # verify_eng_f0 GLIDE gate (isolation-tested; sweep_lf_closing_out.json,
+    # sweep_lf_shape2_out.json). Reverted to the shipped skew pending the
+    # owner's gate-instrument decision.
     tp = 0.55               # opening phase (fraction of period)
     tn = 0.15               # closing phase (rapid — generates the HF band)
     t = phase / (2.0 * np.pi)

@@ -44,9 +44,7 @@ for spk in sorted(TARGET, key=lambda x: int(x)):
 
 # Write final
 out_path = os.path.join(DATA_DIR, "avid_batch2_final.json")
-with open(out_path, "w") as f:
-    json.dump(results, f, indent=2)
-
+(out_path).write_text(json.dumps(results, indent=2), 'utf-8')
 # Summary
 ok = [r for r in results if r["status"] == "downloaded"]
 bad = [r for r in results if r["status"] != "downloaded"]

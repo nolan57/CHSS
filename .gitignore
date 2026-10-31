@@ -255,3 +255,10 @@ b3c2/stim/
 # directory junction exposing b3t under the stop_acc_v02 HTTP root (do not commit)
 stop_acc_v02/b3t/
 b3t/stim/
+
+# Mimosa hook state (session-local, never commit)
+.mimosa/
+# large singing-experiment binaries (data copies stay local; small text constraints are committed)
+yueding_012_data/yueding_441_012.wav
+yueding_012_render/*.wav
+stop_acc_v02/yueding_012_render/

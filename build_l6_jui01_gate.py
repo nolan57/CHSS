@@ -50,6 +50,7 @@ import sys
 import tempfile
 import wave
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 
@@ -363,8 +364,7 @@ def node_check_sheet(html, n_trials, seed=None):
     js = html[s0:s1]
     with tempfile.TemporaryDirectory() as td:
         p = os.path.join(td, "sheet.js")
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(js)
+        (Path(td) / "sheet.js").write_text(js, encoding="utf-8")
         r = subprocess.run(["node", "--check", p], capture_output=True,
                            text=True)
         if r.returncode != 0:
@@ -401,7 +401,7 @@ function makeDom(answers, listener) {
 global.Blob = class { constructor(parts, o) { captured = parts[0]; } };
 global.URL = { createObjectURL() { return 'blob:x'; } };
 global.alert = function (m) { alerts.push(m); };
-eval(js);
+require('vm').runInThisContext(js);
 function run(answers, listener) {
   captured = null; alerts.length = 0; downloads.length = 0;
   global.document = makeDom(answers, listener);
@@ -436,8 +436,7 @@ console.log(JSON.stringify({ pass: Object.values(checks).every(Boolean), checks,
 process.exit(Object.values(checks).every(Boolean) ? 0 : 1);
 '''
         hp = os.path.join(td, "harness.js")
-        with open(hp, "w", encoding="utf-8") as f:
-            f.write(harness)
+        (Path(td) / "harness.js").write_text(harness, encoding="utf-8")
         r2 = subprocess.run(["node", hp, p]
                             + ([str(seed)] if seed is not None else []),
                             capture_output=True, text=True)
@@ -860,9 +859,7 @@ def main():
 
     # ---- sheet + leak check + node check ----------------------------------
     html = sheet_html(rows, SEED)
-    with open(os.path.join(OUT_ROOT, "g1c_l6_jui01.html"), "w",
-              encoding="utf-8") as f:
-        f.write(html)
+    (Path(OUT_ROOT) / "g1c_l6_jui01.html").write_text(html, encoding="utf-8")
     low = html.lower().replace("l6_jui01", "")
     leaks = sorted({tok for tok in LEAK_TOKENS if tok in low})
     nodecheck = node_check_sheet(html, len(rows), SEED)
@@ -968,9 +965,9 @@ def main():
                                                "scorer seed guard is "
                                                "functional (DR s15.3)"},
     }
-    with open(os.path.join(KEYS_DIR, "l6_jui01_keys.json"), "w",
-              encoding="utf-8") as f:
-        json.dump(krec, f, ensure_ascii=False, indent=1, cls=NpEncoder)
+    (Path(KEYS_DIR) / "l6_jui01_keys.json").write_text(
+        json.dumps(krec, ensure_ascii=False, indent=1, cls=NpEncoder),
+        encoding="utf-8")
 
     # ---- evidence ----------------------------------------------------------
     gate_pass = (all(v["gate_pass"] for v in stimuli.values())
@@ -1021,8 +1018,9 @@ def main():
         "counterbalance": krec["counterbalance"],
         "verdict": "READY_FOR_HUMAN_LISTENING" if gate_pass else "GATE_FAIL",
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1, cls=NpEncoder)
+    Path(OUT).write_text(
+        json.dumps(out, ensure_ascii=False, indent=1, cls=NpEncoder),
+        encoding="utf-8")
     print("wrote", OUT)
     for name, g in gate_blocks.items():
         print(f"  {name}: gate_pass={g['pass_all']}")

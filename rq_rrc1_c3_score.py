@@ -136,9 +136,7 @@ def main() -> int:
         },
         "PASS": bool(nat["PASS"] and n120["PASS"] and c1_pass),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for p in packs:
         print(p["tag"], p["score"])
         for r in p["rows"]:

@@ -338,9 +338,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("AGGREGATE")
     for tag, a in agg.items():
         print(tag, a)

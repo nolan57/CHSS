@@ -165,9 +165,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("confusion:", cm)
     print("Q1:", json.dumps(q1))
     print("Q1 findings: masking", masking, "| dark_wrong", dark_wrong)

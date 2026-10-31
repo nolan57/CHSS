@@ -104,9 +104,7 @@ def main() -> int:
                 "here; single-listener/directional conventions unchanged",
         "PASS": all_ok,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in rows:
         print(" ", r["trial_id"], "target", r["f0_target_hz"],
               "measured", r["f0_measured_hz"],

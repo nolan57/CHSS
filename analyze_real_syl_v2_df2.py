@@ -278,9 +278,7 @@ def main() -> int:
         "claim_bound": (f"directional, n={summary['n_cuts']}; no gate verdict; "
                         "human floor measured later via the listening package"),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in rows:
         if "error" in r:
             print("MISS", r["vowel"], r["error"])

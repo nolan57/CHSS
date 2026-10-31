@@ -176,12 +176,8 @@ for fn in ann_files[:100]:
         "spk_id": f"OS_{ann.get('gender', 'unknown')}",
     }
 
-with open(os.path.join(DATA_ROOT, "style_labels", "opensinger_labels.json"), "w", encoding="utf-8") as f:
-    json.dump(style_labels_sample, f, indent=2, ensure_ascii=False)
-
-with open(os.path.join(DATA_ROOT, "style_labels", "avid_labels.json"), "w", encoding="utf-8") as f:
-    json.dump(avid_labels, f, indent=2, ensure_ascii=False)
-
+(os.path.join(DATA_ROOT, "style_labels", "opensinger_labels.json")).write_text(json.dumps(style_labels_sample, indent=2, ensure_ascii=False), 'utf-8')
+(os.path.join(DATA_ROOT, "style_labels", "avid_labels.json")).write_text(json.dumps(avid_labels, indent=2, ensure_ascii=False), 'utf-8')
 summary = {
     "opensinger": {
         "total_utts": len(ann_files),
@@ -206,9 +202,7 @@ summary = {
     },
 }
 
-with open(os.path.join(DATA_ROOT, "style_labels", "data03_summary.json"), "w", encoding="utf-8") as f:
-    json.dump(summary, f, indent=2, ensure_ascii=False)
-
+(os.path.join(DATA_ROOT, "style_labels", "data03_summary.json")).write_text(json.dumps(summary, indent=2, ensure_ascii=False), 'utf-8')
 print(f"\nFiles saved:")
 print(f"  style_labels/opensinger_labels.json ({len(style_labels_sample)} entries)")
 print(f"  style_labels/avid_labels.json ({len(avid_labels)} entries)")

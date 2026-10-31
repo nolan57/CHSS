@@ -243,9 +243,7 @@ def main() -> int:
         "cuts": cuts,
         "instrument": man1["instrument"],
     }
-    with open(MANIFEST_V2, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, ensure_ascii=False)
-
+    (MANIFEST_V2).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     payload = {
         "gate": "expanded real CV-syllable cut set readiness (measurement "
                 "only; directional, no human verdict)",
@@ -261,9 +259,7 @@ def main() -> int:
         "claim_bound": f"directional machine measurement; n = {n_ok} cuts",
         "PASS": n_ok >= 15,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for e in cuts:
         fm = e.get("formants") or {}
         print(f"{e['cut_id']}: v={e['vowel']} ons={e['onset']} "

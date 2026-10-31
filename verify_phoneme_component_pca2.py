@@ -173,9 +173,7 @@ def _write(checks, passed: bool):
         "n_pass": sum(1 for c in checks if c["ok"]),
         "n_total": len(checks),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
 
 if __name__ == "__main__":
     raise SystemExit(main())

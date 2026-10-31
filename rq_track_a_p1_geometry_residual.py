@@ -159,9 +159,7 @@ def main() -> int:
             "identity + multi-cue realization; do not retune instruments."
         ),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("mid spread GT", payload["midvowel_F1_spread_hz"]["gt"],
           "FD", payload["midvowel_F1_spread_hz"]["fd_baseline"],
           "-> refined", payload["midvowel_F1_spread_hz"]["fd_refined"])

@@ -513,9 +513,7 @@ def main() -> int:
     report["PASS"] = bool(n_det == len(rows))
     report["runtime_s"] = round(time.time() - t0, 1)
 
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=1, ensure_ascii=False)
-
+    (OUT).write_text(json.dumps(report, indent=1, ensure_ascii=False), 'utf-8')
     # ---- console summary ----------------------------------------------------
     print("formants_meas F2:",
           {v: round(float(fm[v][1]), 1) for v in VOWELS})
