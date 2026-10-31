@@ -1,0 +1,40 @@
+{
+ "round": 9,
+ "mode": "minimal",
+ "params": {
+  "mode": "minimal: default-inert seams, no swell, plain-RMS match only"
+ },
+ "gain_source": "plain RMS (global gain only, spectrum untouched)",
+ "ltas_gain_summary_db": {
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "bands": {
+  "off": {
+   "0-500Hz": 61.26,
+   "500-1000Hz": 26.85,
+   "1000-2000Hz": 6.58,
+   "2000-4000Hz": 2.76,
+   "4000-8000Hz": 0.92,
+   "centroid_0_8k_hz": 630.0
+  },
+  "on": {
+   "0-500Hz": 58.87,
+   "500-1000Hz": 28.9,
+   "1000-2000Hz": 5.41,
+   "2000-4000Hz": 4.06,
+   "4000-8000Hz": 1.04,
+   "centroid_0_8k_hz": 679.0
+  }
+ },
+ "bands_real": {
+  "0-500Hz": 27.01,
+  "500-1000Hz": 18.83,
+  "1000-2000Hz": 12.18,
+  "2000-4000Hz": 16.98,
+  "4000-8000Hz": 11.1,
+  "centroid_0_8k_hz": 1778.0
+ },
+ "on_vs_off_2k8k_pp": 1.42
+}

@@ -1,0 +1,36 @@
+<!doctype html><meta charset='utf-8'>
+<title>女性变体层 A/B R7 — 闭环调参（源特征 + 能量动态）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>女性变体层 A/B R7</h1>
+<p class='ref'><b>本轮 = 闭环调参第一轮</b>：R6 声学距离测量显示包络已对齐（LTAS L1 2.6 dB），残差在源特征——shimmer 6.6% vs 真人 11.9%（振幅太平直）、voiced_frac 0.93 vs 0.79（无强弱呼吸）→ 听感"声带发紧"。本轮由 <b>tune_female_voice_loop.py</b> 以"与真人的声学距离"为目标自动搜索：闭相松紧 tn、周期 shimmer、音符尾衰减 note_swell（气声不升反降——渲染已比真人噪）。LTAS 增益改由 mean(ON,OFF) 计算（修复 R6 的 ON 1008/1270 Hz 过 boost）。</p>
+<div class='t'><b>① 层 OFF（认证声道）</b><br><audio controls src='render_female_off.wav'></audio></div>
+<div class='t'><b>② 层 ON（女性变体）</b><br><audio controls src='render_female_on.wav'></audio></div>
+<div class='t'><b>③ 真人演唱（参考）</b><br><audio controls src='real.wav'></audio></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'tight',q:'声带发紧感？',opts:['消除','明显减轻','略减轻','不变','加重']},
+ {id:'timbre',q:'ON 相比 OFF：音色差异？',opts:['ON 明显更亮更接近女声','ON 略亮','无差别','ON 更暗']},
+ {id:'loudness',q:'响度 vs 真人？',opts:['相当','仍偏轻','过响']},
+ {id:'natural',q:'自然度（呼吸/强弱起伏）vs R6？',opts:['更好','相同','更差']},
+ {id:'default',q:'女性变体层默认 ON？',opts:['是','否']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:7,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='female_layer_ab_r7.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

@@ -1,0 +1,36 @@
+<!doctype html><meta charset='utf-8'>
+<title>女性变体层 A/B R9 — 极简协议（自然基线 + 纯变体差异）</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>女性变体层 A/B R9</h1>
+<p class='ref'><b>极简协议</b>（按您的裁决：R6–R8 后处理栈否决，首次渲染最自然）：全部谱/动态后处理已撤下。① 是您首次听到的那条渲染，已从提交基线（git HEAD 链）逐字节恢复。②③ 是自然基线（原始链 + R5 起音修复）上<b>仅整体电平对齐</b>的 OFF/ON 对——频谱与动态不做任何处理，唯一差异 = 女性变体几何。④ 真人参考。若 ①≈②（应几乎一致），基线即已恢复；然后请专判 ②vs③ 与 ②vs④。</p>
+<div class='t'><b>① 原始渲染（HEAD 链恢复版，未做响度对齐）</b><br><audio controls src='render_original_recovered.wav'></audio></div>
+<div class='t'><b>② 层 OFF（自然基线，纯电平对齐）</b><br><audio controls src='render_female_off.wav'></audio></div>
+<div class='t'><b>③ 层 ON（女性变体，同链同电平）</b><br><audio controls src='render_female_on.wav'></audio></div>
+<div class='t'><b>④ 真人演唱（参考）</b><br><audio controls src='real.wav'></audio></div>
+<div id='q'></div>
+<p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[
+ {id:'baseline',q:'① vs ②：是否同一自然基线？',opts:['几乎一致','②略差','②明显差']},
+ {id:'timbre',q:'③ vs ②：音色差异？',opts:['③ 明显更亮更接近女声','③ 略亮','无差别','③ 更暗']},
+ {id:'natural',q:'② vs ④：自然度差距？',opts:['接近','有差距但可接受','差距大']},
+ {id:'default',q:'女性变体层默认 ON？',opts:['是','否']}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement('div');
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:9,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='female_layer_ab_r9.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>

@@ -150,11 +150,24 @@ class KLRenderer(Renderer):
             else:
                 # expand frame f0 series to sample rate (linear)
                 f0_traj = f0s.astype(np.float64)
+            # f0t_aspiration seam (2026-10-31, female-song A/B R6): the F0(t)
+            # song path had ZERO breath noise — at F0 ~340 Hz the voiced
+            # render carried no aperiodic energy at all, so the 2-8 kHz band
+            # (28% of the real singer's LTAS, 4% ours) had nothing to lift:
+            # both the loudness gap and the variant's F2/F3 formant shifts
+            # were masked (female_layer_ab R5 numeric forensics).
+            # lf_flow_f0t already owns the `aspiration` parameter (registered
+            # open item "F0(t) glide noise parameter"); default 0.0 keeps
+            # every gated path byte-identical.
             u_g = lf_flow_f0t(
                 f0_traj, n_src, sample_rate=int(ctx.sample_rate),
                 tension=ctrl["tension"], airflow=ctrl["airflow"],
                 omega=ctrl["omega"], larynx_r=ctrl["larynx_r"],
                 attack=ctrl["attack"],
+                aspiration=float(self.params.get("f0t_aspiration", 0.0)),
+                tp=float(self.params.get("lf_tp", 0.55)),
+                tn=float(self.params.get("lf_tn", 0.15)),
+                shimmer=float(self.params.get("lf_shimmer", 0.0)),
             )
         elif self.source_config is not None:
             # A2 arm B seam: fitted singer source (LF pulse + cycle variation
@@ -279,6 +292,18 @@ class KLRenderer(Renderer):
             p_out = torch.from_numpy(
                 p_out_np[:n_src].astype(np.float32))
         y = p_out.squeeze(0).cpu().numpy().astype(np.float64)
+        # radiation_diff seam (2026-10-31, female-song A/B R6): the waveguide
+        # output `rad = (1 + r_lip) * f_plus` is lip VOLUME VELOCITY; far-field
+        # radiated pressure is its time derivative (~+6 dB/oct). Without the
+        # differentiation every render is one octave dark at the top —
+        # measured R5: render centroid 841-910 Hz vs real 3023 Hz, 2-8 kHz
+        # energy 3.7-5.1% vs 28.1%. First-order section y[n] = x[n] - a x[n-1]
+        # (a=0 -> skip -> byte-identical default; 0.93 = physical +6 dB/oct
+        # shelf). Realization-only: geometry, source, waveguide untouched.
+        a_rad = float(self.params.get("radiation_diff", 0.0))
+        if a_rad > 0.0:
+            y = np.diff(y, prepend=y[:1] * 0.0, n=1) if a_rad >= 1.0 else \
+                y - a_rad * np.concatenate(([0.0], y[:-1]))
         peak = float(np.abs(y).max()) if y.size else 0.0
         if peak > 1e-9:
             y = y / peak * 0.8

@@ -1,0 +1,647 @@
+{
+ "objective": "1.0|dH1H2| + 1.0·ltas_l1 + 0.5|dTilt| + 0.5|dHNR| + 0.3|dShimmer| + 5|dVoiced| + 0.25|dComb| (vs real.wav, matched OFF render; literature-grounded after the R7 mis-specification)",
+ "weights": {
+  "h1h2": 1.0,
+  "ltas": 1.0,
+  "tilt": 0.5,
+  "hnr": 0.5,
+  "shimmer": 0.3,
+  "voiced": 5.0,
+  "comb": 0.25
+ },
+ "knob_grids": {
+  "lf_tp": [
+   0.4,
+   0.5,
+   0.55
+  ],
+  "lf_tn": [
+   0.15,
+   0.25
+  ],
+  "lf_shimmer": [
+   0.0,
+   0.05,
+   0.1
+  ],
+  "f0t_aspiration": [
+   0.02,
+   0.05
+  ],
+  "note_swell": [
+   0.0,
+   0.25,
+   0.45
+  ]
+ },
+ "n_evals": 17,
+ "wall_s": 1489.9,
+ "best": {
+  "params": {
+   "f0t_aspiration": 0.02,
+   "radiation_diff": 0.93,
+   "lf_tp": 0.55,
+   "lf_tn": 0.25,
+   "lf_shimmer": 0.1,
+   "note_swell": 0.45
+  },
+  "J": 9.636
+ },
+ "trace": [
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.14,
+    "note_swell": 0.45
+   },
+   "J": 10.053,
+   "dist": {
+    "ltas_l1_db": 2.937,
+    "d_h1h2": 4.87,
+    "d_tilt": 0.22,
+    "d_hnr": 2.2,
+    "d_shimmer": 1.055,
+    "d_voiced": 0.114,
+    "d_comb": 0.6
+   },
+   "metrics": {
+    "voiced_frac": 0.906,
+    "jitter_pct": 1.15,
+    "shimmer_pct": 10.818,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.0,
+    "f0_median_hz": 319.6,
+    "comb_prominence_db": 11.2,
+    "h1_h2_db": 15.62,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.7,
+    "centroid_0_8k_hz": 1745.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.4,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.14,
+    "note_swell": 0.45
+   },
+   "J": 11.916,
+   "dist": {
+    "ltas_l1_db": 2.874,
+    "d_h1h2": 6.97,
+    "d_tilt": 0.21,
+    "d_hnr": 1.9,
+    "d_shimmer": 1.042,
+    "d_voiced": 0.116,
+    "d_comb": 0.5
+   },
+   "metrics": {
+    "voiced_frac": 0.908,
+    "jitter_pct": 1.115,
+    "shimmer_pct": 10.831,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.3,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.3,
+    "h1_h2_db": 17.72,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.71,
+    "centroid_0_8k_hz": 1732.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.5,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.14,
+    "note_swell": 0.45
+   },
+   "J": 10.539,
+   "dist": {
+    "ltas_l1_db": 2.958,
+    "d_h1h2": 5.45,
+    "d_tilt": 0.22,
+    "d_hnr": 2.2,
+    "d_shimmer": 0.936,
+    "d_voiced": 0.118,
+    "d_comb": 0.2
+   },
+   "metrics": {
+    "voiced_frac": 0.91,
+    "jitter_pct": 1.113,
+    "shimmer_pct": 10.937,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.0,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 12.0,
+    "h1_h2_db": 16.2,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.7,
+    "centroid_0_8k_hz": 1740.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.15,
+    "lf_shimmer": 0.14,
+    "note_swell": 0.45
+   },
+   "J": 10.432,
+   "dist": {
+    "ltas_l1_db": 2.974,
+    "d_h1h2": 5.44,
+    "d_tilt": 0.24,
+    "d_hnr": 1.9,
+    "d_shimmer": 0.943,
+    "d_voiced": 0.128,
+    "d_comb": 0.1
+   },
+   "metrics": {
+    "voiced_frac": 0.92,
+    "jitter_pct": 1.03,
+    "shimmer_pct": 10.93,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.3,
+    "f0_median_hz": 319.6,
+    "comb_prominence_db": 11.7,
+    "h1_h2_db": 16.19,
+    "cpps_db": 0.12,
+    "tilt_db_per_oct": -4.68,
+    "centroid_0_8k_hz": 1739.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.25,
+    "lf_shimmer": 0.14,
+    "note_swell": 0.45
+   },
+   "J": 10.067,
+   "dist": {
+    "ltas_l1_db": 2.868,
+    "d_h1h2": 5.01,
+    "d_tilt": 0.18,
+    "d_hnr": 2.3,
+    "d_shimmer": 1.246,
+    "d_voiced": 0.09,
+    "d_comb": 0.5
+   },
+   "metrics": {
+    "voiced_frac": 0.882,
+    "jitter_pct": 1.247,
+    "shimmer_pct": 10.627,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 8.9,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.3,
+    "h1_h2_db": 15.76,
+    "cpps_db": 0.09,
+    "tilt_db_per_oct": -4.74,
+    "centroid_0_8k_hz": 1742.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.0,
+    "note_swell": 0.45
+   },
+   "J": 11.957,
+   "dist": {
+    "ltas_l1_db": 2.595,
+    "d_h1h2": 6.88,
+    "d_tilt": 0.21,
+    "d_hnr": 1.2,
+    "d_shimmer": 3.957,
+    "d_voiced": 0.118,
+    "d_comb": 0.0
+   },
+   "metrics": {
+    "voiced_frac": 0.91,
+    "jitter_pct": 1.06,
+    "shimmer_pct": 7.916,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 10.0,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.8,
+    "h1_h2_db": 17.63,
+    "cpps_db": 0.16,
+    "tilt_db_per_oct": -4.71,
+    "centroid_0_8k_hz": 1748.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.05,
+    "note_swell": 0.45
+   },
+   "J": 11.378,
+   "dist": {
+    "ltas_l1_db": 2.674,
+    "d_h1h2": 6.34,
+    "d_tilt": 0.22,
+    "d_hnr": 1.3,
+    "d_shimmer": 3.331,
+    "d_voiced": 0.116,
+    "d_comb": 0.1
+   },
+   "metrics": {
+    "voiced_frac": 0.908,
+    "jitter_pct": 1.093,
+    "shimmer_pct": 8.542,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.9,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.9,
+    "h1_h2_db": 17.09,
+    "cpps_db": 0.13,
+    "tilt_db_per_oct": -4.7,
+    "centroid_0_8k_hz": 1747.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 9.763,
+   "dist": {
+    "ltas_l1_db": 2.821,
+    "d_h1h2": 4.74,
+    "d_tilt": 0.22,
+    "d_hnr": 1.7,
+    "d_shimmer": 2.208,
+    "d_voiced": 0.111,
+    "d_comb": 0.1
+   },
+   "metrics": {
+    "voiced_frac": 0.903,
+    "jitter_pct": 1.13,
+    "shimmer_pct": 9.665,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.5,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.9,
+    "h1_h2_db": 15.49,
+    "cpps_db": 0.11,
+    "tilt_db_per_oct": -4.7,
+    "centroid_0_8k_hz": 1745.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.05,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 10.196,
+   "dist": {
+    "ltas_l1_db": 2.832,
+    "d_h1h2": 4.75,
+    "d_tilt": 0.21,
+    "d_hnr": 2.4,
+    "d_shimmer": 2.548,
+    "d_voiced": 0.109,
+    "d_comb": 0.0
+   },
+   "metrics": {
+    "voiced_frac": 0.901,
+    "jitter_pct": 1.2,
+    "shimmer_pct": 9.325,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 8.8,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.8,
+    "h1_h2_db": 15.5,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.71,
+    "centroid_0_8k_hz": 1752.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.0
+   },
+   "J": 10.442,
+   "dist": {
+    "ltas_l1_db": 2.779,
+    "d_h1h2": 5.22,
+    "d_tilt": 0.19,
+    "d_hnr": 1.7,
+    "d_shimmer": 2.743,
+    "d_voiced": 0.125,
+    "d_comb": 0.2
+   },
+   "metrics": {
+    "voiced_frac": 0.917,
+    "jitter_pct": 1.163,
+    "shimmer_pct": 9.13,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.5,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 12.0,
+    "h1_h2_db": 15.97,
+    "cpps_db": 0.11,
+    "tilt_db_per_oct": -4.73,
+    "centroid_0_8k_hz": 1763.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.25
+   },
+   "J": 10.169,
+   "dist": {
+    "ltas_l1_db": 2.816,
+    "d_h1h2": 5.03,
+    "d_tilt": 0.21,
+    "d_hnr": 1.7,
+    "d_shimmer": 2.579,
+    "d_voiced": 0.114,
+    "d_comb": 0.1
+   },
+   "metrics": {
+    "voiced_frac": 0.906,
+    "jitter_pct": 1.158,
+    "shimmer_pct": 9.294,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.5,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.9,
+    "h1_h2_db": 15.78,
+    "cpps_db": 0.11,
+    "tilt_db_per_oct": -4.71,
+    "centroid_0_8k_hz": 1753.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.5,
+    "lf_tn": 0.2,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 11.142,
+   "dist": {
+    "ltas_l1_db": 2.842,
+    "d_h1h2": 6.01,
+    "d_tilt": 0.22,
+    "d_hnr": 1.7,
+    "d_shimmer": 2.25,
+    "d_voiced": 0.121,
+    "d_comb": 0.2
+   },
+   "metrics": {
+    "voiced_frac": 0.913,
+    "jitter_pct": 1.11,
+    "shimmer_pct": 9.623,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.5,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 12.0,
+    "h1_h2_db": 16.76,
+    "cpps_db": 0.11,
+    "tilt_db_per_oct": -4.7,
+    "centroid_0_8k_hz": 1740.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.15000000000000002,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 10.875,
+   "dist": {
+    "ltas_l1_db": 2.863,
+    "d_h1h2": 5.8,
+    "d_tilt": 0.24,
+    "d_hnr": 1.5,
+    "d_shimmer": 2.174,
+    "d_voiced": 0.128,
+    "d_comb": 0.2
+   },
+   "metrics": {
+    "voiced_frac": 0.92,
+    "jitter_pct": 1.018,
+    "shimmer_pct": 9.699,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.7,
+    "f0_median_hz": 319.6,
+    "comb_prominence_db": 11.6,
+    "h1_h2_db": 16.55,
+    "cpps_db": 0.13,
+    "tilt_db_per_oct": -4.68,
+    "centroid_0_8k_hz": 1741.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.25,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 9.636,
+   "dist": {
+    "ltas_l1_db": 2.758,
+    "d_h1h2": 4.47,
+    "d_tilt": 0.18,
+    "d_hnr": 1.9,
+    "d_shimmer": 2.328,
+    "d_voiced": 0.104,
+    "d_comb": 0.6
+   },
+   "metrics": {
+    "voiced_frac": 0.896,
+    "jitter_pct": 1.193,
+    "shimmer_pct": 9.545,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.3,
+    "f0_median_hz": 315.0,
+    "comb_prominence_db": 11.2,
+    "h1_h2_db": 15.22,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.74,
+    "centroid_0_8k_hz": 1741.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.25,
+    "lf_shimmer": 0.07500000000000001,
+    "note_swell": 0.45
+   },
+   "J": 10.399,
+   "dist": {
+    "ltas_l1_db": 2.705,
+    "d_h1h2": 5.21,
+    "d_tilt": 0.17,
+    "d_hnr": 1.6,
+    "d_shimmer": 3.012,
+    "d_voiced": 0.109,
+    "d_comb": 0.6
+   },
+   "metrics": {
+    "voiced_frac": 0.901,
+    "jitter_pct": 1.206,
+    "shimmer_pct": 8.861,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.6,
+    "f0_median_hz": 315.0,
+    "comb_prominence_db": 11.2,
+    "h1_h2_db": 15.96,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.75,
+    "centroid_0_8k_hz": 1740.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.035,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.25,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.45
+   },
+   "J": 10.467,
+   "dist": {
+    "ltas_l1_db": 2.768,
+    "d_h1h2": 5.12,
+    "d_tilt": 0.17,
+    "d_hnr": 2.2,
+    "d_shimmer": 2.53,
+    "d_voiced": 0.102,
+    "d_comb": 0.5
+   },
+   "metrics": {
+    "voiced_frac": 0.894,
+    "jitter_pct": 1.213,
+    "shimmer_pct": 9.343,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.0,
+    "f0_median_hz": 317.3,
+    "comb_prominence_db": 11.3,
+    "h1_h2_db": 15.87,
+    "cpps_db": 0.09,
+    "tilt_db_per_oct": -4.75,
+    "centroid_0_8k_hz": 1747.0,
+    "rms_dbfs": -29.97
+   }
+  },
+  {
+   "params": {
+    "f0t_aspiration": 0.02,
+    "radiation_diff": 0.93,
+    "lf_tp": 0.55,
+    "lf_tn": 0.25,
+    "lf_shimmer": 0.1,
+    "note_swell": 0.325
+   },
+   "J": 9.964,
+   "dist": {
+    "ltas_l1_db": 2.763,
+    "d_h1h2": 4.64,
+    "d_tilt": 0.17,
+    "d_hnr": 1.9,
+    "d_shimmer": 2.721,
+    "d_voiced": 0.107,
+    "d_comb": 0.7
+   },
+   "metrics": {
+    "voiced_frac": 0.899,
+    "jitter_pct": 1.161,
+    "shimmer_pct": 9.152,
+    "vibrato_rate_hz": null,
+    "vibrato_depth_cents": null,
+    "hnr_proxy_db": 9.3,
+    "f0_median_hz": 315.0,
+    "comb_prominence_db": 11.1,
+    "h1_h2_db": 15.39,
+    "cpps_db": 0.1,
+    "tilt_db_per_oct": -4.75,
+    "centroid_0_8k_hz": 1746.0,
+    "rms_dbfs": -29.97
+   }
+  }
+ ]
+}

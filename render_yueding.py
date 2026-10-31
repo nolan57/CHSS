@@ -67,12 +67,20 @@ def _variant_geom(final):
     return _variant_cache[f]
 
 
-def build_yue_song(cons, female_variant=True) -> dict:
+def build_yue_song(cons, female_variant=True, note_swell=0.0) -> dict:
+    """note_swell (default 0.0 — byte-identical): nucleus tail decay per
+    syllable. R6 voice-distance evidence: render shimmer 6.6% vs the real
+    singer's 11.9% and voiced_frac 0.93 vs 0.79 — every nucleus is a full-
+    level plateau, which reads as pressed/strained delivery (声带发紧).
+    >0 tapers the envelope to (1 - note_swell) across the last 65% of each
+    nucleus (singing delivery: sustain then release), restoring amplitude
+    micro-dynamics EQ cannot synthesize."""
     tl = _Timeline(base_f0=340.0, component_id="YUEDING_012")
     tl.specs = [dict(s) for s in cons["syllables"]]
     f0_frames, energy_frames = [], []
     stop_segments, burst_events, noise_events = [], [], []
     nasal_segments, coda_segments = [], []
+    nuc_spans = []                        # (k0, k1) frame index spans
     prev_geom = None
     t_ms = 0.0
     render_spans = []
@@ -198,6 +206,8 @@ def build_yue_song(cons, female_variant=True) -> dict:
 
         # ---------- nucleus ----------
         nuc_end = t_ms + n_vow * FRAME_MS
+        nuc_spans.append((int(round(t_ms / FRAME_MS)),
+                          int(round(nuc_end / FRAME_MS))))
         for k in range(n_vow):
             add_frames(1, lambda kk: a_v, Phase.STABLE, 1.0, 0.0)
 
@@ -273,6 +283,18 @@ def build_yue_song(cons, female_variant=True) -> dict:
             s_ = u * u * (3.0 - 2.0 * u)
             env_frames[k] = min(env_frames[k], s_)
 
+    # ---------- nucleus tail decay (note_swell, default 0 -> no-op) ----------
+    if note_swell > 0.0:
+        for k0, k1 in nuc_spans:
+            n = max(2, k1 - k0)
+            for k in range(k0, k1):
+                u = (k - k0 + 1) / n
+                if u > 0.35:               # sustain the first 35 %, then
+                    d_ = (u - 0.35) / 0.65  # taper to (1 - note_swell)
+                    s_ = d_ * d_ * (3.0 - 2.0 * d_)
+                    env_frames[k] = min(env_frames[k],
+                                        1.0 - note_swell * s_)
+
     # ---------- measured singing F0 onto our frame grid ----------
     tl.t_ms = t_ms          # the builder used a local clock; sync it
     total_ms = t_ms
@@ -327,7 +349,14 @@ def build_yue_song(cons, female_variant=True) -> dict:
 def main() -> int:
     cons = json.loads(Path("yueding_012_constraints.json").read_text(
         encoding="utf-8"))
-    built = build_yue_song(cons)
+    # the certified render.wav is the CERTIFIED channel (a44 + posture,
+    # 0.175 m lattice 86500). build_yue_song's default flipped to
+    # female_variant=True during the R5 A/B session, which left main()
+    # broken (variant meta channels at lat_rate 94600 vs the default
+    # renderer lattice 86500 — event_node_t size mismatch). The female
+    # variant render lives in render_female_ab.py; the certified gate
+    # (verify_yueding_render) judges the certified channel.
+    built = build_yue_song(cons, female_variant=False)
     traj = built["traj"]
     from render_sentence_runtime import render_traj
     y, buf, st = render_traj(traj, f0_regime="song")

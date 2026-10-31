@@ -67,7 +67,8 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
 
 def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
                 tension=0.5, airflow=0.4, omega=0.5, larynx_r=0.5, attack=0.3,
-                aspiration=0.0, noise_seed=123):
+                aspiration=0.0, noise_seed=123,
+                tp=0.55, tn=0.15, shimmer=0.0):
     """Phase-continuous glottal flow from F0(t) — no period reset.
 
     Used for continuous glide (Engineering F0(t) gate). Rosenberg-like pulse
@@ -78,6 +79,20 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     (std-matched white noise scaled by `aspiration`; seeded for determinism).
     Closes the registered open item "F0(t) glide noise parameter" without
     touching the default behaviour of verify_eng_f0.
+
+    `tp`/`tn` (defaults 0.55/0.15 — the shipped Rosenberg skew): opening /
+    closing phase fractions. The closed-loop voice tuner
+    (tune_female_voice_loop.py, 2026-10-31) may LOOSEN `tn` — slower glottal
+    closure = warmer source, the "声带发紧" (pressed) counter-knob. The
+    plosive-DR BLOCK covers only TIGHTENING (tn 0.04-0.14 tripping HPS
+    octave-ups in the frozen GLIDE gate); defaults keep every gated path
+    byte-identical.
+
+    `shimmer` (default 0.0 — inert): cycle-to-cycle amplitude perturbation.
+    Per-cycle seeded gain, C0-continuous (linear ramp across each cycle, so
+    no step at the cycle boundary). R6 voice-distance evidence: render
+    shimmer 6.6% vs the real singer's 11.9% — a flat-amplitude tone reads
+    as pressed/strained delivery.
 
     Returns (B=1, n_out) tensor at `sample_rate`.
     """
@@ -110,8 +125,8 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     # verify_eng_f0 GLIDE gate (isolation-tested; sweep_lf_closing_out.json,
     # sweep_lf_shape2_out.json). Reverted to the shipped skew pending the
     # owner's gate-instrument decision.
-    tp = 0.55               # opening phase (fraction of period)
-    tn = 0.15               # closing phase (rapid — generates the HF band)
+    tp = float(tp)          # opening phase (fraction of period)
+    tn = float(tn)          # closing phase (rapid — generates the HF band)
     t = phase / (2.0 * np.pi)
     u = np.zeros_like(t)
     open_m = t < tp
@@ -120,6 +135,19 @@ def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     u[close_m] = 0.5 * (1.0 + np.cos(np.pi * (t[close_m] - tp) / tn))
     # light amplitude from controls (keep scale similar to lf_flow output)
     u = u * float(0.5 + 0.5 * airflow)
+    if shimmer:
+        # SLOW amplitude drift (2026-10-31 audit fix): the real singer's
+        # ~12% frame-level shimmer is slow vibrato-coupled swell, NOT
+        # cycle-to-cycle white noise — the R7 per-cycle white version only
+        # added broadband sidebands (roughness/strain). Smoothed white
+        # (~30 ms moving average, std-normalized) drifts ±shimmer without
+        # spectral contamination; seeded for determinism.
+        rng = np.random.RandomState(int(noise_seed) + 1)
+        w = rng.standard_normal(u.shape)
+        k = max(3, int(0.030 * float(sample_rate)))
+        w = np.convolve(w, np.ones(k) / k, mode="same")
+        w = w / (w.std() + 1e-12)
+        u = u * (1.0 + float(shimmer) * w)
     if aspiration:
         rng = np.random.RandomState(int(noise_seed))
         noise = rng.standard_normal(u.shape)
