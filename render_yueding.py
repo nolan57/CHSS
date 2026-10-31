@@ -142,6 +142,7 @@ def build_yue_song(cons) -> dict:
                 add_frames(1, lambda kk: a_c, Phase.TRANSITION, 0.4, 0.0)
             prev_geom = a_c
         elif ini and ini["class"] == "fricative":
+            pl = ini["place"] or "velar"
             a_c = a_v * 0.9
             h0 = t_ms
             for k in range(n_ini):
@@ -151,7 +152,7 @@ def build_yue_song(cons) -> dict:
                 add_frames(1, lambda kk, g=g: g, Phase.TRANSITION, 0.4, 0.0)
             noise_events.append((h0, t_ms, "laryngeal"
                                  if ini["token"] == "h" else "alveolar",
-                                 _node_of(pl or "velar")))
+                                 _node_of(pl)))
             prev_geom = a_c
         elif n_ini > 0:
             add_frames(n_ini, lambda kk: a_v, Phase.TRANSITION, 0.5, 0.0)

@@ -1,0 +1,48 @@
+{
+ "stage": "aa darkening calibration feasibility probe",
+ "date": "2026-10-31",
+ "baseline_aa_at_f0_371": [
+  709.0,
+  1486.0,
+  2590.8
+ ],
+ "singer_target": {
+  "F1": 524,
+  "F2": 1211,
+  "F3": 1817,
+  "note": "distribution-study aggregate (mixed f0)"
+ },
+ "candidates": {
+  "front-open [24,36]x1.3": [
+   734.8,
+   1484.9,
+   2595.1
+  ],
+  "front-open [24,40]x1.5": [
+   363.5,
+   744.6,
+   1486.3
+  ],
+  "back-narrow [8,20]x0.8": [
+   722.7,
+   1485.4,
+   2594.6
+  ],
+  "lips-spread [40,44]x1.4": [
+   711.5,
+   1490.2,
+   2591.7
+  ],
+  "front+back combo": [
+   442.6,
+   746.3,
+   1421.4
+  ]
+ },
+ "findings": [
+  "the formant measurement is strongly f0-dependent — the probe at fixed f0=371 reads the SAME geometry 250+ Hz away from the distribution study's mixed-f0 aggregate; cross-f0 aggregation requires a fixed-f0 protocol or an f0-response model",
+  "posture responses are NON-LINEAR: [24,40]x1.5 reorders the modes (F1 709->363) instead of shifting smoothly — calibration is a response-surface mapping task, not a single-parameter dial",
+  "F1/F2 alignment on i/o finals is already good — only the a-class darkening needs this work"
+ ],
+ "proposal": "a-class response-surface mapping via the render-time posture layer (M4-class mechanism, switchable, certified geometry untouched) — est. 1-2 sessions"
+}
