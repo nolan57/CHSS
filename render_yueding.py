@@ -178,9 +178,15 @@ def build_yue_song(cons) -> dict:
                            Phase.TRANSITION, 0.6, port)
             tl.nasal_segments.append((t_ms, s0_ms + (n_ini + n_vow
                                                      + n_coda) * FRAME_MS))
+            # the velum closes over the FINAL 30 ms of the coda closure —
+            # a full-open -> detached jump at the span boundary clicks
+            # (3-way junction detaches mid-energy; measured at 3.161 s)
+            n_close = max(1, min(int(0.030 / 0.005), n_coda - n_bl))
             for k in range(n_coda - n_bl):
-                add_frames(1, lambda kk: a_coda, Phase.ONSET, 0.3,
-                           NASAL_PORT_OPEN)
+                remain = (n_coda - n_bl) - k
+                port = (NASAL_PORT_OPEN if remain > n_close
+                        else NASAL_PORT_OPEN * remain / n_close)
+                add_frames(1, lambda kk: a_coda, Phase.ONSET, 0.3, port)
             prev_geom = a_coda
         elif coda and coda["type"] == "stop":
             cpl = "alveolar" if coda["token"] == "t" else "velar"

@@ -551,7 +551,13 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None):
                                                    * LAT_RATE))))
         n_r = max(1, r_out - c1)
         rise = floor * (floor ** (-np.arange(1, n_r + 1) / n_r))
-        sg[c1:r_out] = np.maximum(sg[c1:r_out], rise)
+        # the rise must NOT lift samples already floored by a SUBSEQUENT
+        # stop/affricate closure (2026-10-31: max(sg, rise) spiked the
+        # next closure's floor back to 1.0 — a tick at every
+        # stop-coda -> stop-onset boundary, e.g. 不->出)
+        cur = sg[c1:r_out]
+        sg[c1:r_out] = np.where(cur <= floor * 2.0, floor,
+                                np.maximum(cur, rise))
 
     # events: bursts at stop releases (+ h aspiration noise)
     ev = np.zeros(n_lat, dtype=np.float64)

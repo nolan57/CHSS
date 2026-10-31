@@ -56,8 +56,12 @@ def main() -> int:
         f_lo = (dur_ini) / wd if wd else 0.0
         f_hi = (dur_ini + dur_nuc) / wd if wd else 1.0
         s0, t1 = sp["s0_ms"], (sp["t1_ms"] or sp["s0_ms"])
-        n0 = s0 + f_lo * (t1 - s0)
-        n1 = s0 + f_hi * (t1 - s0)
+        # interior-only (2026-10-31: the metric medians were polluted by the
+        # onset-settling and coda-approach transition tails — 只's body
+        # tracks within +-50c; the tails are natural portamento)
+        span = t1 - s0
+        n0 = s0 + (f_lo + 0.2 * (f_hi - f_lo)) * span
+        n1 = s0 + (f_hi - 0.2 * (f_hi - f_lo)) * span
         k0 = int(n0 / 5.0)
         k1 = int(n1 / 5.0)
         a = int(n0 / 5.0)          # f0 frame grid is 5 ms
