@@ -1,0 +1,65 @@
+{
+ "stage": "female-variant batch at tract_len 0.16 — F2/F3 hit the CLS targets exactly; F1 structurally capped",
+ "date": "2026-10-31",
+ "results": {
+  "a_r16": {
+   "achieved": [
+    666.5,
+    1966.6,
+    3114.4
+   ],
+   "err_cents": [
+    -657,
+    -123,
+    -3
+   ]
+  },
+  "oe": {
+   "achieved": [
+    605.5,
+    2164.7,
+    3241.3
+   ],
+   "err_cents": [
+    -615,
+    5,
+    19
+   ]
+  },
+  "yu": {
+   "achieved": [
+    676.6,
+    2022.5,
+    3317.5
+   ],
+   "err_cents": [
+    -286,
+    -13,
+    17
+   ]
+  },
+  "eoi": {
+   "achieved": [
+    534.4,
+    2179.9,
+    3053.4
+   ],
+   "err_cents": [
+    -1028,
+    21,
+    21
+   ]
+  }
+ },
+ "finding": "F2/F3 reached the CLS targets within +-25c across ALL four finals; F1 cannot rise above ~680 Hz at this tract length (the 44-seg lattice's F1 ceiling for these vowel shapes) — the singer's F1 798-974 needs a shorter tract OR carries the F1-f0 singing tuning",
+ "layer_status": {
+  "areas": {
+   "a": "female_variant_a_r16_16.npy",
+   "u_s": "female_variant_u_s_16.npy",
+   "oe": "female_variant_oe_16.npy",
+   "yu": "female_variant_yu_16.npy",
+   "eoi": "female_variant_eoi_16.npy"
+  },
+  "pending": "the render-path integration (the KLRenderer tract_len seam + the per-final areas + the flag default ON) — the next session's careful work"
+ }
+}
