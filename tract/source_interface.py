@@ -164,6 +164,50 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 
 
+def lf_flow_f0t_rd_dfts(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
+                        airflow=0.4, rd=1.0, aspiration=None,
+                        aspiration_seed=123,
+                        formants_base_hz=None, dfts_overrides=None,
+                        debug_csv=None):
+    """rd-keyed LF flow + Dynamic Formant Towing (DFTS) on the source
+    entering the tract (Technical Directive DFTS 2026-11-01).
+
+    Thin source-interface upgrade over `lf_flow_f0t_rd`: the glottal flow
+    is shaped by the time-varying SOS formant bank of
+    `dynamic_formant_engine.DynamicFormantBank` BEFORE it drives the
+    waveguide — i.e. the modulation is part of the vocal-tract transfer
+    (source enters the tract already towed), not a post-lip EQ. The
+    frozen waveguide / geometry contract (D6/D7) is untouched; at rest
+    (rd >= 0.95, asp <= 0.05) the bank is numerically H(z) = 1.
+
+    `rd`/`aspiration` accept scalars or per-frame trajectories (the
+    per-sample modulation interface). `formants_base_hz` overrides the
+    static tow anchor (Hillenbrand male /a/ default). Returns (B=1,
+    n_out) tensor at `sample_rate`, same shape contract as
+    `lf_flow_f0t_rd`.
+    """
+    u = lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=sample_rate,
+                       airflow=airflow, rd=rd, aspiration=aspiration,
+                       aspiration_seed=aspiration_seed)
+    from dynamic_formant_engine import (
+        DynamicFormantBank, DynamicTractConfig)
+    f0 = np.asarray(f0_t_hz, dtype=np.float64).reshape(-1)
+    if f0.size == 0:
+        f0 = np.zeros(1)
+    cfg = DynamicTractConfig(
+        rd=rd, aspiration=(0.0 if aspiration is None else aspiration),
+        f0=f0, sample_rate=int(sample_rate),
+        overrides=dict(dfts_overrides or {}),
+        debug_csv=debug_csv)
+    if formants_base_hz is not None:
+        cfg.formants_base_hz = tuple(formants_base_hz)
+    bank = DynamicFormantBank(cfg)
+    y = bank.process(u.squeeze(0).detach().cpu().numpy().astype(np.float64))
+    if debug_csv:
+        bank.write_debug_csv(debug_csv)
+    return torch.from_numpy(y.astype(np.float32)).unsqueeze(0)
+
+
 def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
                 tension=0.5, airflow=0.4, omega=0.5, larynx_r=0.5, attack=0.3,
                 aspiration=0.0, noise_seed=123,

@@ -1,0 +1,162 @@
+{
+ "stage": "DFTS acceptance gate (Technical Directive 2026-11-01)",
+ "date_utc": "2026-11-01T03:36:17Z",
+ "config": {
+  "formants_base_hz": [
+   730.0,
+   1090.0,
+   2440.0,
+   3400.0
+  ],
+  "bandwidths_base_hz": [
+   60.0,
+   90.0,
+   120.0,
+   250.0
+  ],
+  "f1_drop_frac_at_rd08": 0.08,
+  "f1_tow_rd_onset": 0.95,
+  "f1_tow_rd_full": 0.8,
+  "f1_floor_frac": 0.85,
+  "bw_shrink_frac_at_rd08": [
+   0.15,
+   0.15,
+   0.0,
+   0.0
+  ],
+  "bw_floor_frac": 0.5,
+  "sf_center_hz": 3000.0,
+  "sf_q": 1.2,
+  "sf_gain_db_at_rd08": 12.0,
+  "sf_rd_onset": 0.9,
+  "sf_rd_full": 0.8,
+  "sf_f0_onset_hz": 180.0,
+  "sf_f0_full_hz": 300.0,
+  "sf_bw_shrink_at_full": [
+   0.0,
+   0.0,
+   0.15,
+   0.35
+  ],
+  "asp_onset": 0.05,
+  "asp_full": 0.12,
+  "bw_widen_frac_at_asp12": [
+   0.0,
+   0.1,
+   0.4,
+   0.6
+  ],
+  "hf_shelf_hz": 5000.0,
+  "hf_shelf_db_at_asp12": -3.0,
+  "ctrl_tau_ms": 30.0,
+  "block": 128,
+  "slew_hz_per_block": 10.0,
+  "rd_clamp": [
+   0.21,
+   3.6
+  ],
+  "asp_clamp": [
+   0.0,
+   0.12
+  ],
+  "f_min_hz": 20.0,
+  "f_max_frac_of_fs": 0.45,
+  "bw_min_hz": 15.0,
+  "bw_max_hz": 2000.0
+ },
+ "S1_legality_table": {
+  "rows": 12,
+  "pass": true
+ },
+ "S2_rest_identity": {
+  "max_abs_delta": 0.0,
+  "pass": true
+ },
+ "S3_analytic": {
+  "dF1_at_rd08_hz": -58.4,
+  "expected_dF1_hz": -58.4,
+  "B_pressed_rd08": [
+   51.0,
+   76.5,
+   120.0,
+   250.0
+  ],
+  "B_pressed_breathed_full": [
+   51.0,
+   85.5,
+   150.0,
+   312.5
+  ],
+  "sf_gain_db_full": 12.0,
+  "hf_shelf_db_full": -3.0,
+  "pass": true
+ },
+ "S4_bank_tow": {
+  "dF1_peak_hz": -77.33,
+  "dE_2800_3200_db": 5.59,
+  "dE_2800_3200_const_endpoints_db": 11.92,
+  "trace_dF1_hz": -56.06,
+  "trace_sf_db_last": 11.28,
+  "pass": true
+ },
+ "formant_base_used": [
+  644.578857421875,
+  1493.7774658203125,
+  2650.5087890625,
+  3400.0
+ ],
+ "S5_chain_sweep": {
+  "f0_110": {
+   "f0_hz": 110.0,
+   "dF1_peak_hz": -60.67,
+   "dE_2800_3200_db": -0.21,
+   "clicks": 10,
+   "clicks_control_dfts_off": 10,
+   "finite": true,
+   "debug_csv": "D:\\Docs\\SS\\DSS_project\\yueding_012_render\\dfts_debug_f0_110.csv",
+   "pass": true
+  },
+  "f0_300": {
+   "f0_hz": 300.0,
+   "dF1_peak_hz": -7.84,
+   "dE_2800_3200_db": 4.05,
+   "clicks": 0,
+   "clicks_control_dfts_off": 0,
+   "finite": true,
+   "debug_csv": "D:\\Docs\\SS\\DSS_project\\yueding_012_render\\dfts_debug_f0_300.csv",
+   "pass": true
+  },
+  "pass": true
+ },
+ "S6_step_zipper": {
+  "clicks": 0,
+  "pass": true
+ },
+ "S7_out_of_bounds": {
+  "finite": true,
+  "peak": 0.8,
+  "pass": true
+ },
+ "S8_debug_csv": {
+  "rows": 690,
+  "dF1_analytic_hz": -49.5,
+  "expected_drop_hz": -51.566,
+  "internal_consistency_hz": 0.0001,
+  "note": "endpoint tolerance 3.5 Hz covers the one-pole ramp lag (v*tau ~ 0.9 Hz) + slew settle; internal consistency closes the trace against formant_targets directly",
+  "pass": true
+ },
+ "S9_seam": {
+  "dfts_on_sha16": "7c480391ad95d6c0",
+  "dfts_on_repeat": "7c480391ad95d6c0",
+  "dfts_off_sha16": "ab4f52d12e1b94e1",
+  "seam_active": true,
+  "deterministic": true,
+  "pass": true
+ },
+ "S10_default_path_vs_head": {
+  "head_sha16": "7b9606ec34316a2a",
+  "current_sha16": "7b9606ec34316a2a",
+  "pass": true
+ },
+ "pass_all": true
+}

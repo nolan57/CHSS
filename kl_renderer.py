@@ -77,7 +77,17 @@ class KLRenderer(Renderer):
                  source_config: Optional[Mapping[str, Any]] = None):
         self.params = dict(DEFAULT_PARAMS)
         if params:
-            self.params.update({k: float(v) for k, v in params.items()})
+            # numeric params keep the historical float() coercion; the
+            # DFTS seam payload (params["dfts"], a dict/True) is a
+            # non-numeric seam value and passes through untouched.
+            for k, v in params.items():
+                if k == "dfts":
+                    self.params[k] = v      # dict or True — never float()
+                    continue
+                try:
+                    self.params[k] = float(v)
+                except (TypeError, ValueError):
+                    self.params[k] = v
         self.lf_controls = {
             "tension": 0.5, "airflow": 0.4, "omega": 0.5,
             "larynx_r": 0.5, "attack": 0.3,
@@ -211,6 +221,44 @@ class KLRenderer(Renderer):
                 sample_rate=int(ctx.sample_rate),
                 noise_bias=self._noise_bias(f0),
             )
+        # DFTS seam (2026-11-01, Dynamic Formant Towing System technical
+        # directive): opt-in time-varying SOS formant bank applied to the
+        # glottal SOURCE as it enters the tract — the vocal-tract transfer
+        # function is modulated (F1 towing / bandwidth narrowing /
+        # singer's-formant cluster / breathiness compensation per
+        # dynamic_formant_engine.py literature config) BEFORE the frozen
+        # KL waveguide, not as a post-lip EQ. Controls come from the
+        # trajectory meta (rd_t / asp_t — the G3 per-word fitted curves)
+        # or the params fallbacks. Absent/False `params["dfts"]` -> this
+        # block never executes -> byte-identical default path (enforced
+        # by verify_a2_arm_b_gate.py G1 prefix-hash reference).
+        dfts_cfg = self.params.get("dfts")
+        if dfts_cfg is None or dfts_cfg is False:
+            dfts_cfg = None
+        elif dfts_cfg is True:
+            dfts_cfg = {}
+        if dfts_cfg is not None:
+            from dynamic_formant_engine import (
+                DynamicFormantBank, DynamicTractConfig)
+            meta = (trajectory.meta or {}) if getattr(
+                trajectory, "meta", None) else {}
+            rd_d = meta.get("rd_t", self.params.get("lf_rd", 1.1))
+            asp_d = meta.get("asp_t", self.params.get("dfts_aspiration", 0.0))
+            f0_d = meta.get("f0_t_hz", f0)
+            dyn = DynamicTractConfig(
+                rd=rd_d, aspiration=asp_d, f0=f0_d,
+                sample_rate=int(ctx.sample_rate),
+                overrides={k: v for k, v in dfts_cfg.items()
+                           if k not in ("debug_csv", "formants_base_hz")},
+                debug_csv=dfts_cfg.get("debug_csv"))
+            if dfts_cfg.get("formants_base_hz") is not None:
+                dyn.formants_base_hz = tuple(dfts_cfg["formants_base_hz"])
+            bank = DynamicFormantBank(dyn)
+            u_np = u_g.squeeze(0).detach().cpu().numpy().astype(np.float64)
+            u_g = torch.from_numpy(
+                bank.process(u_np).astype(np.float32)).unsqueeze(0)
+            if dfts_cfg.get("debug_csv"):
+                bank.write_debug_csv(dfts_cfg["debug_csv"])
         n_lat = int(round(duration_s * wg.sample_rate))
         u_lat = F.interpolate(
             u_g.unsqueeze(1), size=n_lat, mode="linear", align_corners=False
