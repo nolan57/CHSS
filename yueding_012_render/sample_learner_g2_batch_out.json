@@ -1,0 +1,242 @@
+{
+ "gate": "G2 batch acceptance",
+ "n_instances": 12,
+ "rows": [
+  {
+   "key": "w0_明",
+   "final": "i",
+   "theta": {
+    "rd": 1.72,
+    "airflow": 0.4,
+    "aspiration": 0.0441
+   },
+   "shape_dist_db": 10.66,
+   "spread": 0.92,
+   "clicks": 59,
+   "legal": true
+  },
+  {
+   "key": "w1_日",
+   "final": "a",
+   "theta": {
+    "rd": 1.451,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "shape_dist_db": 8.0,
+   "spread": 0.97,
+   "clicks": 64,
+   "legal": true
+  },
+  {
+   "key": "w2_天",
+   "final": "i",
+   "theta": {
+    "rd": 0.932,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "shape_dist_db": 4.52,
+   "spread": 0.291,
+   "clicks": 265,
+   "legal": true
+  },
+  {
+   "key": "w3_地",
+   "final": "ei",
+   "theta": {
+    "rd": 1.656,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 9.01,
+   "spread": 0.856,
+   "clicks": 28,
+   "legal": true
+  },
+  {
+   "key": "w4_只",
+   "final": "i",
+   "theta": {
+    "rd": 1.012,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 4.06,
+   "spread": 0.212,
+   "clicks": 377,
+   "legal": true
+  },
+  {
+   "key": "w5_恐",
+   "final": "u",
+   "theta": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.0297
+   },
+   "shape_dist_db": 25.35,
+   "spread": 0.835,
+   "clicks": 12,
+   "legal": true
+  },
+  {
+   "key": "w6_怕",
+   "final": "a",
+   "theta": {
+    "rd": 1.699,
+    "airflow": 0.4,
+    "aspiration": 0.0497
+   },
+   "shape_dist_db": 11.82,
+   "spread": 0.899,
+   "clicks": 270,
+   "legal": true
+  },
+  {
+   "key": "w7_認",
+   "final": "i",
+   "theta": {
+    "rd": 1.692,
+    "airflow": 0.4,
+    "aspiration": 0.0577
+   },
+   "shape_dist_db": 5.06,
+   "spread": 0.892,
+   "clicks": 68,
+   "legal": true
+  },
+  {
+   "key": "w8_不",
+   "final": "a",
+   "theta": {
+    "rd": 1.528,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 6.26,
+   "spread": 0.728,
+   "clicks": 331,
+   "legal": true
+  },
+  {
+   "key": "w9_出",
+   "final": "eoi",
+   "theta": {
+    "rd": 1.62,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 9.01,
+   "spread": 0.82,
+   "clicks": 197,
+   "legal": true
+  },
+  {
+   "key": "w10_自",
+   "final": "i",
+   "theta": {
+    "rd": 1.594,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "shape_dist_db": 5.46,
+   "spread": 0.527,
+   "clicks": 297,
+   "legal": true
+  },
+  {
+   "key": "w11_己",
+   "final": "ei",
+   "theta": {
+    "rd": 1.93,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 11.13,
+   "spread": 1.122,
+   "clicks": 43,
+   "legal": true
+  }
+ ],
+ "v7": {
+  "per_phoneme": {
+   "nucleus:i": {
+    "rd": {
+     "mean": 1.39,
+     "std": 0.3448,
+     "min": 0.932,
+     "max": 1.72,
+     "n": 5
+    },
+    "airflow": {
+     "mean": 0.4,
+     "std": 0.0,
+     "min": 0.4,
+     "max": 0.4,
+     "n": 5
+    },
+    "aspiration": {
+     "mean": 0.0444,
+     "std": 0.0444,
+     "min": 0.0,
+     "max": 0.12,
+     "n": 5
+    }
+   },
+   "nucleus:a": {
+    "rd": {
+     "mean": 1.5593,
+     "std": 0.1036,
+     "min": 1.451,
+     "max": 1.699,
+     "n": 3
+    },
+    "airflow": {
+     "mean": 0.4,
+     "std": 0.0,
+     "min": 0.4,
+     "max": 0.4,
+     "n": 3
+    },
+    "aspiration": {
+     "mean": 0.0566,
+     "std": 0.0492,
+     "min": 0.0,
+     "max": 0.12,
+     "n": 3
+    }
+   },
+   "nucleus:ei": {
+    "rd": {
+     "mean": 1.793,
+     "std": 0.137,
+     "min": 1.656,
+     "max": 1.93,
+     "n": 2
+    },
+    "airflow": {
+     "mean": 0.4,
+     "std": 0.0,
+     "min": 0.4,
+     "max": 0.4,
+     "n": 2
+    },
+    "aspiration": {
+     "mean": 0.12,
+     "std": 0.0,
+     "min": 0.12,
+     "max": 0.12,
+     "n": 2
+    }
+   }
+  },
+  "verdict": "CLUSTERED — rd is phoneme-conditional knowledge",
+  "within_phoneme_rd_std": 0.195,
+  "cross_phoneme_rd_std": 0.342
+ },
+ "v11_clicks_total": 2011,
+ "v13_legal_all": true,
+ "store": "yueding_012_render\\sample_learner_store.json",
+ "status": "G2 evidence recorded; V10 (A/B listen) pending; G3 next"
+}

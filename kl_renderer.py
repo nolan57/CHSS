@@ -151,14 +151,23 @@ class KLRenderer(Renderer):
             # breathy axis, the 声带发紧 counter-knob). Default 0.0 keeps
             # the Rosenberg path byte-identical for every gated render.
             rd_key = float(self.params.get("lf_rd", 0.0))
-            if rd_key > 0.0:
+            meta_rd_t = None
+            if getattr(trajectory, "meta", None):
+                meta_rd_t = (trajectory.meta or {}).get("rd_t")
+            if rd_key > 0.0 or meta_rd_t is not None:
                 if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
                     f0_traj = np.asarray(trajectory.meta["f0_t_hz"], dtype=np.float64)
                 else:
                     f0_traj = f0s.astype(np.float64)
+                rd_val = (np.asarray(meta_rd_t, dtype=np.float64)
+                          if meta_rd_t is not None else rd_key)
+                meta_asp_t = (trajectory.meta or {}).get("asp_t") \
+                    if getattr(trajectory, "meta", None) else None
                 u_g = lf_flow_f0t_rd(
                     f0_traj, n_src, sample_rate=int(ctx.sample_rate),
-                    airflow=ctrl["airflow"], rd=rd_key,
+                    airflow=ctrl["airflow"], rd=rd_val,
+                    aspiration=(np.asarray(meta_asp_t, dtype=np.float64)
+                                if meta_asp_t is not None else None),
                 )
             else:
                 if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):

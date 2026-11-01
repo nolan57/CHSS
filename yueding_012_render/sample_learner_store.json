@@ -1,8 +1,304 @@
 {
  "schema": "dss-sample-learner-store/1",
  "initial_rd": 1.1,
- "instances": [],
- "per_phoneme_variance": {},
+ "instances": [
+  {
+   "instance_id": "w0_明",
+   "phoneme_key": "nucleus:i",
+   "theta": {
+    "rd": 1.72,
+    "airflow": 0.4,
+    "aspiration": 0.0441
+   },
+   "confidence": 0.484,
+   "flags": [
+    "nasal_coda",
+    "nasal_onset"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 10.66,
+    "multi_init_spread": 0.92
+   },
+   "timestamp": "2026-11-01T09:40:39"
+  },
+  {
+   "instance_id": "w1_日",
+   "phoneme_key": "nucleus:a",
+   "theta": {
+    "rd": 1.451,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "confidence": 0.556,
+   "flags": [
+    "stop_coda"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 8.0,
+    "multi_init_spread": 0.97
+   },
+   "timestamp": "2026-11-01T09:40:41"
+  },
+  {
+   "instance_id": "w2_天",
+   "phoneme_key": "nucleus:i",
+   "theta": {
+    "rd": 0.932,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "confidence": 0.689,
+   "flags": [
+    "nasal_coda"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 4.52,
+    "multi_init_spread": 0.291
+   },
+   "timestamp": "2026-11-01T09:40:42"
+  },
+  {
+   "instance_id": "w3_地",
+   "phoneme_key": "nucleus:ei",
+   "theta": {
+    "rd": 1.656,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "confidence": 0.526,
+   "flags": [],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 9.01,
+    "multi_init_spread": 0.856
+   },
+   "timestamp": "2026-11-01T09:40:44"
+  },
+  {
+   "instance_id": "w4_只",
+   "phoneme_key": "nucleus:i",
+   "theta": {
+    "rd": 1.012,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "confidence": 0.711,
+   "flags": [
+    "affricate"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 4.06,
+    "multi_init_spread": 0.212
+   },
+   "timestamp": "2026-11-01T09:40:46"
+  },
+  {
+   "instance_id": "w5_恐",
+   "phoneme_key": "nucleus:u",
+   "theta": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.0297
+   },
+   "confidence": 0.283,
+   "flags": [
+    "nasal_coda",
+    "fricative"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 25.35,
+    "multi_init_spread": 0.835
+   },
+   "timestamp": "2026-11-01T09:40:47"
+  },
+  {
+   "instance_id": "w6_怕",
+   "phoneme_key": "nucleus:a",
+   "theta": {
+    "rd": 1.699,
+    "airflow": 0.4,
+    "aspiration": 0.0497
+   },
+   "confidence": 0.458,
+   "flags": [],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 11.82,
+    "multi_init_spread": 0.899
+   },
+   "timestamp": "2026-11-01T09:40:49"
+  },
+  {
+   "instance_id": "w7_認",
+   "phoneme_key": "nucleus:i",
+   "theta": {
+    "rd": 1.692,
+    "airflow": 0.4,
+    "aspiration": 0.0577
+   },
+   "confidence": 0.664,
+   "flags": [
+    "nasal_coda"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 5.06,
+    "multi_init_spread": 0.892
+   },
+   "timestamp": "2026-11-01T09:40:50"
+  },
+  {
+   "instance_id": "w8_不",
+   "phoneme_key": "nucleus:a",
+   "theta": {
+    "rd": 1.528,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "confidence": 0.615,
+   "flags": [
+    "stop_coda"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 6.26,
+    "multi_init_spread": 0.728
+   },
+   "timestamp": "2026-11-01T09:40:52"
+  },
+  {
+   "instance_id": "w9_出",
+   "phoneme_key": "nucleus:eoi",
+   "theta": {
+    "rd": 1.62,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "confidence": 0.526,
+   "flags": [
+    "stop_coda",
+    "affricate"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 9.01,
+    "multi_init_spread": 0.82
+   },
+   "timestamp": "2026-11-01T09:40:53"
+  },
+  {
+   "instance_id": "w10_自",
+   "phoneme_key": "nucleus:i",
+   "theta": {
+    "rd": 1.594,
+    "airflow": 0.4,
+    "aspiration": 0.0
+   },
+   "confidence": 0.647,
+   "flags": [
+    "affricate"
+   ],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 5.46,
+    "multi_init_spread": 0.527
+   },
+   "timestamp": "2026-11-01T09:40:55"
+  },
+  {
+   "instance_id": "w11_己",
+   "phoneme_key": "nucleus:ei",
+   "theta": {
+    "rd": 1.93,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "confidence": 0.473,
+   "flags": [],
+   "legality": "pass",
+   "observables": {
+    "comb_shape_dist_db": 11.13,
+    "multi_init_spread": 1.122
+   },
+   "timestamp": "2026-11-01T09:40:57"
+  }
+ ],
+ "per_phoneme_variance": {
+  "nucleus:i": {
+   "rd": {
+    "mean": 1.39,
+    "std": 0.3448,
+    "min": 0.932,
+    "max": 1.72,
+    "n": 5
+   },
+   "airflow": {
+    "mean": 0.4,
+    "std": 0.0,
+    "min": 0.4,
+    "max": 0.4,
+    "n": 5
+   },
+   "aspiration": {
+    "mean": 0.0444,
+    "std": 0.0444,
+    "min": 0.0,
+    "max": 0.12,
+    "n": 5
+   }
+  },
+  "nucleus:a": {
+   "rd": {
+    "mean": 1.5593,
+    "std": 0.1036,
+    "min": 1.451,
+    "max": 1.699,
+    "n": 3
+   },
+   "airflow": {
+    "mean": 0.4,
+    "std": 0.0,
+    "min": 0.4,
+    "max": 0.4,
+    "n": 3
+   },
+   "aspiration": {
+    "mean": 0.0566,
+    "std": 0.0492,
+    "min": 0.0,
+    "max": 0.12,
+    "n": 3
+   }
+  },
+  "nucleus:ei": {
+   "rd": {
+    "mean": 1.793,
+    "std": 0.137,
+    "min": 1.656,
+    "max": 1.93,
+    "n": 2
+   },
+   "airflow": {
+    "mean": 0.4,
+    "std": 0.0,
+    "min": 0.4,
+    "max": 0.4,
+    "n": 2
+   },
+   "aspiration": {
+    "mean": 0.12,
+    "std": 0.0,
+    "min": 0.12,
+    "max": 0.12,
+    "n": 2
+   }
+  }
+ },
  "note": "schema-validation roundtrip done (WP7 smoke); instances empty — the first real instance enters only after G1 (V2 decoupling + V3 legality) per the ruling gate chain",
  "target_semantics": "H2-H1 fit semantics (G1 Amendment 01): match the source-controllable RELATIVE comb structure (spectral-tilt shape across harmonics). Do NOT chase the absolute level, and do NOT chase speaker-specific formant amplification. The absolute human anchor is a reference, not an acceptance threshold.",
  "amendment": "G1_Amendment_01 (re-anchor H2-H1; structural limit = pseudo-problem)",

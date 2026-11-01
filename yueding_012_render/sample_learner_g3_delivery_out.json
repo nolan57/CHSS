@@ -1,0 +1,85 @@
+{
+ "gate": "G3 delivery upgrade",
+ "rd_t_words": {
+  "w0_明": {
+   "rd": 1.72,
+   "airflow": 0.4,
+   "aspiration": 0.0441
+  },
+  "w1_日": {
+   "rd": 1.451,
+   "airflow": 0.4,
+   "aspiration": 0.0
+  },
+  "w2_天": {
+   "rd": 0.932,
+   "airflow": 0.4,
+   "aspiration": 0.0
+  },
+  "w3_地": {
+   "rd": 1.656,
+   "airflow": 0.4,
+   "aspiration": 0.12
+  },
+  "w4_只": {
+   "rd": 1.012,
+   "airflow": 0.4,
+   "aspiration": 0.12
+  },
+  "w5_恐": {
+   "rd": 0.8,
+   "airflow": 0.4,
+   "aspiration": 0.0297
+  },
+  "w6_怕": {
+   "rd": 1.699,
+   "airflow": 0.4,
+   "aspiration": 0.0497
+  },
+  "w7_認": {
+   "rd": 1.692,
+   "airflow": 0.4,
+   "aspiration": 0.0577
+  },
+  "w8_不": {
+   "rd": 1.528,
+   "airflow": 0.4,
+   "aspiration": 0.12
+  },
+  "w9_出": {
+   "rd": 1.62,
+   "airflow": 0.4,
+   "aspiration": 0.12
+  },
+  "w10_自": {
+   "rd": 1.594,
+   "airflow": 0.4,
+   "aspiration": 0.0
+  },
+  "w11_己": {
+   "rd": 1.93,
+   "airflow": 0.4,
+   "aspiration": 0.12
+  }
+ },
+ "v11_clicks": 0,
+ "v13": {
+  "legal_violations": [],
+  "finite": true,
+  "peak": 0.8,
+  "pass": true
+ },
+ "v10": {
+  "verdict": "NOT PASSED as-is",
+  "owner_findings": [
+   "B louder than A (spectral shaping works)",
+   "lyric articulation LESS intelligible than A (regression)",
+   "far from REAL: missing HF overtone complexity + formant fullness",
+   "melody correct"
+  ],
+  "owner_directive": "Dynamic Formant Towing System (DFTS) — four-phase GO",
+  "note": "V10 fail does not roll back G0-G2; the articulation regression (per-word aspiration/rd variation) is a DFTS input to fix"
+ },
+ "ab_sheet": "yueding_012_render\\sheet_g3_ab.html",
+ "g1_g2_g3_note": "G0 CLOSED / G1 PASS (re-anchored) / G2 CLUSTERED / G3 V10 pending listener"
+}

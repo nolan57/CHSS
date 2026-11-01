@@ -68,7 +68,8 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
 
 
 def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
-                   airflow=0.4, rd=1.0, noise_seed=123):
+                   airflow=0.4, rd=1.0, noise_seed=123,
+                   aspiration=None, aspiration_seed=123):
     """LF-family glottal FLOW keyed to the global waveshape parameter Rd
     (Fant 1995, "The LF-model revisited") — the pressed(-low Rd) to
     breathy(-high Rd) axis, the 声带发紧/费力 counter-knob.
@@ -103,10 +104,18 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     x_dst = np.linspace(0.0, 1.0, int(n_out))
     f0_n = np.interp(x_dst, x_src, f0)
     f0_n = np.clip(f0_n, 40.0, 2000.0)
-    rd = float(min(max(rd, 0.21), 3.6))
-    fx = (3.0 - 2.0 * rd + math.sqrt(4.0 * rd * rd - 2.0 * rd + 5.0)) \
+    rd = np.asarray(rd, dtype=np.float64)
+    if rd.ndim == 0:
+        rd = rd.reshape(1)
+    rd = np.clip(rd, 0.21, 3.6)
+    if rd.size == 1:
+        rd = np.full(f0_n.shape, float(rd[0]))
+    else:
+        x_src = np.linspace(0.0, 1.0, rd.size)
+        rd = np.interp(x_dst, x_src, rd)          # per-sample Rd trajectory
+    fx = (3.0 - 2.0 * rd + np.sqrt(4.0 * rd * rd - 2.0 * rd + 5.0)) \
         / (6.0 * (1.0 + rd))
-    oq = float(min(max(1.0 - fx, 0.40), 0.85))
+    oq = np.clip(1.0 - fx, 0.40, 0.85)
     # LF-family FLOW with THREE independent phases (the 2026-11-01
     # harmonic-comb evidence: the real singer's H2/H3 sit +3/+6 dB ABOVE
     # H1 — a formant-magnified, harmonics-rich source; the whole rendered
@@ -116,8 +125,8 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     #   tp  rise (sin^2) — SHORT at low Rd (pressed = fast opening)
     #   te  open end (oq·T0)
     #   tau exponential return — SHORT at low Rd (sharp closure)
-    ta_frac = float(min(max(0.02 + 0.06 * (rd - 0.8), 0.02), 0.25))
-    tp_frac = float(min(max(0.35 - 0.10 * rd, 0.15), 0.35))
+    ta_frac = np.clip(0.02 + 0.06 * (rd - 0.8), 0.02, 0.25)
+    tp_frac = np.clip(0.35 - 0.10 * rd, 0.15, 0.35)
     T0_n = 1.0 / f0_n
     tp_n = tp_frac * T0_n
     te_n = oq * T0_n
@@ -133,6 +142,25 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
                        / (0.30 * T0_n[m_hold]))
     u[m_ret] = np.exp(-(t_cyc[m_ret] - te_n[m_ret]) / tau_n[m_ret])
     u = u * float(0.5 + 0.5 * airflow)
+    if aspiration is not None:
+        # source-layer aspiration (Sample Learner G3): per-sample level
+        # trajectory (fitted per word), FIR-lowpassed noise, seeded.
+        asp = np.clip(np.asarray(aspiration, dtype=np.float64), 0.0, 0.12)
+        if asp.ndim == 0:
+            asp = np.full(u.shape, float(asp))
+        else:
+            asp = np.interp(x_dst, np.linspace(0.0, 1.0, asp.size), asp)
+        if float(asp.max()) > 1e-6:
+            rng = np.random.default_rng(int(aspiration_seed))
+            noise = rng.standard_normal(u.shape[0])
+            n_f = 31
+            m = np.arange(n_f) - (n_f - 1) / 2
+            kern = np.sinc(2.0 * 3500.0 / float(sample_rate) * m) \
+                * np.hanning(n_f)
+            kern = kern / kern.sum()
+            lp = np.convolve(noise, kern, mode="same")
+            lp = lp / (lp.std() + 1e-9)
+            u = u + asp * lp * (u.std() + 1e-9)
     return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 
 

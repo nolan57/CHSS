@@ -1,0 +1,28 @@
+<!doctype html><meta charset='utf-8'>
+<title>G3 V10 盲听 — A/B 逐字拟合源 vs 正典 vs 真人</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>G3 V10 盲听 — A/B 逐字拟合源 vs 正典 vs 真人</h1>
+<div class='t'><b>A</b><br><audio controls src='render_original_recovered.wav'></audio></div>
+<div class='t'><b>B</b><br><audio controls src='render_fit.wav'></audio></div>
+<div class='t'><b>E</b><br><audio controls src='real.wav'></audio></div>
+<div id='q'></div><p><button onclick='ex()'>导出裁决 JSON</button></p>
+<pre id='o'></pre>
+<script>
+var Q=[{"id": "prefer", "q": "整体偏好（除 E 外）", "opts": ["A", "B"]}, {"id": "effort", "q": "哪个更不费力（发紧/压胸感更少）", "opts": ["A", "B", "相当"]}, {"id": "natural", "q": "哪个更自然", "opts": ["A", "B", "相当"]}];
+var q=document.getElementById('q');
+Q.forEach(function(qq){
+ var d=document.createElement('div');d.className='t';
+ var b=document.createElement('b');b.textContent=qq.q;d.appendChild(b);
+ var sel=document.createElement('select');sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement('option');
+   op.textContent=o;sel.appendChild(op);});
+ d.appendChild(sel);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:13,verdicts:o},null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='ab_round_13.json';a.click();
+ document.getElementById('o').textContent='exported';}
+</script>
