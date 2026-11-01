@@ -1,0 +1,33 @@
+{
+ "date_utc": "2026-11-01T07:17:59Z",
+ "renders": {
+  "off": {
+   "file": "full_dfts_off.wav",
+   "sha16": "04fb9cf24d10355a",
+   "peak": 0.8
+  },
+  "geo_on": {
+   "file": "full_dfts_geo_on.wav",
+   "sha16": "b8b2604d9601a290",
+   "peak": 0.8
+  }
+ },
+ "controls": {
+  "rd_range": [
+   0.8,
+   1.93
+  ],
+  "asp_range": [
+   0.0,
+   0.12
+  ],
+  "f0_range_hz": [
+   186.8,
+   491.0
+  ]
+ },
+ "legal_violations": [],
+ "finite": true,
+ "note": "A/B differs ONLY by the DFTS filter + D6/D7 geometry seams (shared fitted rd/asp + measured f0); the fitted theta legality is asserted per word (V13)",
+ "pass": true
+}

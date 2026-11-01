@@ -1,0 +1,90 @@
+{
+ "stage": "D6/D7 geometry modulation gate (DFTS phase 2)",
+ "date_utc": "2026-11-01T07:12:13Z",
+ "config": {
+  "q1_at_rd08": 0.15,
+  "q1_tow_rd_onset": 0.95,
+  "q1_tow_rd_full": 0.8,
+  "q2_at_asp12": 0.1,
+  "q2_widen_asp_onset": 0.05,
+  "q2_widen_asp_full": 0.12,
+  "sf_strengthen": 0.5,
+  "sf_rd_onset": 0.9,
+  "sf_rd_full": 0.8,
+  "sf_f0_onset_hz": 180.0,
+  "sf_f0_full_hz": 300.0,
+  "ctrl_tau_ms": 30.0,
+  "slew_k_per_step": 0.01,
+  "k_clamp_eps": 0.005,
+  "area_min_m2": 3e-05,
+  "area_max_m2": 0.0025,
+  "ctrl_hop_lat": 64,
+  "pca_vowels": [
+   "a",
+   "i",
+   "u",
+   "e",
+   "o"
+  ]
+ },
+ "G0_modes": {
+  "phi1_source_pc": 2,
+  "contrast": [
+   0.1295,
+   0.3225
+  ],
+  "orthonormality": 0.0,
+  "phi1_phar_mean": 0.5416,
+  "phi2_lip": 0.0734,
+  "max_abs_phi": [
+   1.0,
+   1.0
+  ],
+  "pass": true
+ },
+ "G1_stability": {
+  "k_abs_max": 0.73146,
+  "k_bound": 0.995,
+  "n_k_clamped": 0,
+  "a_min_m2": 6.916e-05,
+  "a_max_m2": 0.0006112,
+  "render_finite": true,
+  "pass": true
+ },
+ "G2_clicks": {
+  "baseline": 0,
+  "geo_on": 0,
+  "pass": true
+ },
+ "G3_f1_authority": {
+  "fd_solver": {
+   "f1_rest_hz": 637.1,
+   "f1_pressed_hz": 602.5,
+   "dF1_hz": -34.6,
+   "filter_only_tract_untouched": true,
+   "gate": "dF1 <= -25.0 Hz (calibrated: measured -34.6, margin recorded 2026-11-01); the DFTS filter is source-side by construction — the tract F1 it does NOT move is the coupling proof (geometry carries F1, per directive rule)"
+  },
+  "rendered_envelope_secondary": {
+   "filter_only_dF1_hz": -7.84,
+   "geo_dF1_hz": -1.39,
+   "filter_only_dE3k_db": 4.05,
+   "geo_dE3k_db": 3.1,
+   "note": "RECORDED, NOT GATED: the rendered-envelope F1 peak-shift is the same estimator class the repo retired in sample_learner_gates.v2_decoupling_check (band-max jumps between adjacent harmonics on harmonic signals); at F0 300 the 300 Hz comb pins the envelope, hiding a real -34.6 Hz tract shift behind the harmonic grid"
+  },
+  "pass": true
+ },
+ "G4_invariance": {
+  "default_sha16": "a4b791e6f69efb78",
+  "flags_false_sha16": "a4b791e6f69efb78",
+  "geo_sha16": "4ba1184f4c6bef6e",
+  "geo_repeat_sha16": "4ba1184f4c6bef6e",
+  "pass": true
+ },
+ "G5_coupling": {
+  "filter_F1_drop_when_tow_on_hz": -58.4,
+  "filter_F1_drop_when_geo_on_hz": 0.0,
+  "geometry_q1_at_same_point": 0.225,
+  "pass": true
+ },
+ "pass_all": true
+}

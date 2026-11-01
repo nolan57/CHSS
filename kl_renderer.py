@@ -78,10 +78,11 @@ class KLRenderer(Renderer):
         self.params = dict(DEFAULT_PARAMS)
         if params:
             # numeric params keep the historical float() coercion; the
-            # DFTS seam payload (params["dfts"], a dict/True) is a
-            # non-numeric seam value and passes through untouched.
+            # DFTS seam payloads (params["dfts"], params["dfts_geometry"],
+            # dicts/True) are non-numeric seam values and pass through
+            # untouched.
             for k, v in params.items():
-                if k == "dfts":
+                if k in ("dfts", "dfts_geometry"):
                     self.params[k] = v      # dict or True — never float()
                     continue
                 try:
@@ -129,6 +130,14 @@ class KLRenderer(Renderer):
         if f0 >= f_hi:
             return b_hi
         return b_lo + (b_hi - b_lo) * (f0 - f_lo) / (f_hi - f_lo)
+
+    @staticmethod
+    def _meta_controls(trajectory):
+        """rd/asp/f0 control trajectories shared by the DFTS filter seam
+        and the D6/D7 geometry seam (one extraction, one semantics)."""
+        meta = (trajectory.meta or {}) if getattr(
+            trajectory, "meta", None) else {}
+        return meta
 
     def render(self, trajectory, ctx: RuntimeContext,
                state: RuntimeState) -> AudioBuffer:
@@ -237,19 +246,32 @@ class KLRenderer(Renderer):
             dfts_cfg = None
         elif dfts_cfg is True:
             dfts_cfg = {}
+        # D6/D7 geometry modulation flag (dynamic_geometry_engine): opt-in
+        # tract reshaping driven by the SAME rd/asp/f0 controls; normalized
+        # here because the two seams interact (no double-applied F1).
+        geo_cfg = self.params.get("dfts_geometry")
+        if geo_cfg is None or geo_cfg is False:
+            geo_cfg = None
+        elif geo_cfg is True:
+            geo_cfg = {}
         if dfts_cfg is not None:
             from dynamic_formant_engine import (
                 DynamicFormantBank, DynamicTractConfig)
-            meta = (trajectory.meta or {}) if getattr(
-                trajectory, "meta", None) else {}
+            meta = self._meta_controls(trajectory)
             rd_d = meta.get("rd_t", self.params.get("lf_rd", 1.1))
             asp_d = meta.get("asp_t", self.params.get("dfts_aspiration", 0.0))
             f0_d = meta.get("f0_t_hz", f0)
+            overrides = {k: v for k, v in dfts_cfg.items()
+                         if k not in ("debug_csv", "formants_base_hz")}
+            if geo_cfg is not None and "f1_drop_frac_at_rd08" not in overrides:
+                # coupling rule (directive 3): geometry carries the F1
+                # movement when active — the filter bank keeps bandwidth /
+                # singer's-formant / breathiness only (no double tow).
+                overrides["f1_drop_frac_at_rd08"] = 0.0
             dyn = DynamicTractConfig(
                 rd=rd_d, aspiration=asp_d, f0=f0_d,
                 sample_rate=int(ctx.sample_rate),
-                overrides={k: v for k, v in dfts_cfg.items()
-                           if k not in ("debug_csv", "formants_base_hz")},
+                overrides=overrides,
                 debug_csv=dfts_cfg.get("debug_csv"))
             if dfts_cfg.get("formants_base_hz") is not None:
                 dyn.formants_base_hz = tuple(dfts_cfg["formants_base_hz"])
@@ -295,6 +317,35 @@ class KLRenderer(Renderer):
             w = (idx - i0)[:, None]
             areas_lat = geoms[i0] * (1.0 - w) + geoms[i1] * w
         areas_lat = np.clip(areas_lat.astype(np.float32), 0.3e-4, None)
+
+        # D6/D7 geometry modulation seam (2026-11-01, DFTS phase 2): opt-in
+        # two-mode log-area warp of the NEUTRAL frame geometry driven by the
+        # shared rd/asp/f0 controls (dynamic_geometry_engine.py). The frozen
+        # 19-node -> B-spline -> 44-seg adapter contract is untouched — this
+        # is a downstream realization warp; hop=64 in the engine matches the
+        # forward_varying update_every=64 cadence below (keep in sync).
+        # Absent/False `params["dfts_geometry"]` -> byte-identical path.
+        if geo_cfg is not None:
+            from dynamic_geometry_engine import (
+                DynamicGeometryModulator, GeometryModConfig)
+            meta_g = self._meta_controls(trajectory)
+            rd_g = meta_g.get("rd_t", self.params.get("lf_rd", 1.1))
+            asp_g = meta_g.get("asp_t",
+                               self.params.get("dfts_aspiration", 0.0))
+            f0_g = meta_g.get("f0_t_hz", f0)
+            gcfg = GeometryModConfig(
+                rd=rd_g, aspiration=asp_g, f0=f0_g,
+                sample_rate=int(ctx.sample_rate),
+                overrides={k: v for k, v in geo_cfg.items()
+                           if not k.startswith("debug_")})
+            mod = DynamicGeometryModulator(gcfg)
+            areas_lat, _geo_trace = mod.modulate(areas_lat, wg.sample_rate)
+            if any(geo_cfg.get(k) for k in ("debug_trace_csv",
+                                            "debug_areas_csv",
+                                            "debug_k_csv")):
+                mod.write_debug_csvs(geo_cfg.get("debug_trace_csv"),
+                                     geo_cfg.get("debug_areas_csv"),
+                                     geo_cfg.get("debug_k_csv"))
 
         # Nasal branch (DR DSS_Nasal_Branch_Sentence_Extension_DR_2026-10-30
         # §3.2): optional trajectory-level nasal profile series. Frame-rate
