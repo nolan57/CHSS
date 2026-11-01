@@ -144,13 +144,29 @@ class KLRenderer(Renderer):
                     (trajectory.meta or {}).get("f0_t_hz"))
         )
         if use_f0t:
-            from tract.source_interface import lf_flow_f0t
-            if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
-                f0_traj = np.asarray(trajectory.meta["f0_t_hz"], dtype=np.float64)
+            from tract.source_interface import lf_flow_f0t, lf_flow_f0t_rd
+            # lf_rd seam (2026-11-01, LF-RD source round): >0 routes the
+            # F0(t) song source through lf_flow_f0t_rd (LF-family flow
+            # keyed to the global waveshape parameter Rd — the pressed/
+            # breathy axis, the 声带发紧 counter-knob). Default 0.0 keeps
+            # the Rosenberg path byte-identical for every gated render.
+            rd_key = float(self.params.get("lf_rd", 0.0))
+            if rd_key > 0.0:
+                if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
+                    f0_traj = np.asarray(trajectory.meta["f0_t_hz"], dtype=np.float64)
+                else:
+                    f0_traj = f0s.astype(np.float64)
+                u_g = lf_flow_f0t_rd(
+                    f0_traj, n_src, sample_rate=int(ctx.sample_rate),
+                    airflow=ctrl["airflow"], rd=rd_key,
+                )
             else:
-                # expand frame f0 series to sample rate (linear)
-                f0_traj = f0s.astype(np.float64)
-            # f0t_aspiration seam (2026-10-31, female-song A/B R6): the F0(t)
+                if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
+                    f0_traj = np.asarray(trajectory.meta["f0_t_hz"], dtype=np.float64)
+                else:
+                    # expand frame f0 series to sample rate (linear)
+                    f0_traj = f0s.astype(np.float64)
+                # f0t_aspiration seam (2026-10-31, female-song A/B R6): the F0(t)
             # song path had ZERO breath noise — at F0 ~340 Hz the voiced
             # render carried no aperiodic energy at all, so the 2-8 kHz band
             # (28% of the real singer's LTAS, 4% ours) had nothing to lift:
@@ -159,16 +175,16 @@ class KLRenderer(Renderer):
             # lf_flow_f0t already owns the `aspiration` parameter (registered
             # open item "F0(t) glide noise parameter"); default 0.0 keeps
             # every gated path byte-identical.
-            u_g = lf_flow_f0t(
-                f0_traj, n_src, sample_rate=int(ctx.sample_rate),
-                tension=ctrl["tension"], airflow=ctrl["airflow"],
-                omega=ctrl["omega"], larynx_r=ctrl["larynx_r"],
-                attack=ctrl["attack"],
-                aspiration=float(self.params.get("f0t_aspiration", 0.0)),
-                tp=float(self.params.get("lf_tp", 0.55)),
-                tn=float(self.params.get("lf_tn", 0.15)),
-                shimmer=float(self.params.get("lf_shimmer", 0.0)),
-            )
+                u_g = lf_flow_f0t(
+                    f0_traj, n_src, sample_rate=int(ctx.sample_rate),
+                    tension=ctrl["tension"], airflow=ctrl["airflow"],
+                    omega=ctrl["omega"], larynx_r=ctrl["larynx_r"],
+                    attack=ctrl["attack"],
+                    aspiration=float(self.params.get("f0t_aspiration", 0.0)),
+                    tp=float(self.params.get("lf_tp", 0.55)),
+                    tn=float(self.params.get("lf_tn", 0.15)),
+                    shimmer=float(self.params.get("lf_shimmer", 0.0)),
+                )
         elif self.source_config is not None:
             # A2 arm B seam: fitted singer source (LF pulse + cycle variation
             # + band-aware aspiration) from the loaded configuration. Source

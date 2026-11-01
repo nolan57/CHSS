@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8">
+<title>LF-RD 源层盲听 A/B R12 — 费力感与自然度</title>
+<style>body{font:15px/1.6 system-ui;max-width:840px;margin:2em auto;padding:0 1em}
+.t{border-top:1px solid #ddd;padding:14px 0}audio{width:100%}
+.hint{color:#666;font-size:13px}.ref{background:#eef7ee;padding:8px;border-radius:6px;margin:6px 0}</style>
+<h1>LF-RD 源层盲听 A/B R12</h1>
+<p class="ref"><b>盲听协议</b>：A/B/C/D 为四个渲染（同一约束链，仅声源形态不同），E 为真人。请勿猜测对应关系，按听感裁决。映射在裁决导出后揭晓。维度：费力感（声带发紧/胸口压气）、自然度、气声感、整体偏好。</p>
+<div class="t"><b>A</b><br><audio controls src="render_original_recovered.wav"></audio></div>
+<div class="t"><b>B</b><br><audio controls src="lf_rd_scan/ab_B.wav"></audio></div>
+<div class="t"><b>C</b><br><audio controls src="lf_rd_scan/ab_C.wav"></audio></div>
+<div class="t"><b>D</b><br><audio controls src="lf_rd_scan/ab_D.wav"></audio></div>
+<div class="t"><b>E（真人参考）</b><br><audio controls src="real.wav"></audio></div>
+<div id="q"></div>
+<p><button onclick="ex()">导出裁决 JSON</button></p>
+<pre id="o"></pre>
+<script>
+var Q=[
+ {id:"effort",q:"哪个最不费力（无发紧/压胸感）？",opts:["A","B","C","D","E"]},
+ {id:"natural",q:"哪个整体最自然？",opts:["A","B","C","D","E"]},
+ {id:"breath",q:"哪个气声感最接近 E？",opts:["A","B","C","D","E"]},
+ {id:"prefer",q:"整体偏好（除 E 外）",opts:["A","B","C","D"]},
+ {id:"note",q:"其他听感备注",opts:["无"]}];
+var q=document.getElementById("q");
+Q.forEach(function(qq){
+ var d=document.createElement("div");d.className="t";
+ var b=document.createElement("b");b.textContent=qq.q;d.appendChild(b);
+ var na=document.createElement("div");
+ var sel=document.createElement("select");sel.id=qq.id;
+ qq.opts.forEach(function(o){var op=document.createElement("option");
+   op.textContent=o;sel.appendChild(op);});
+ na.appendChild(sel);d.appendChild(na);q.appendChild(d);});
+function ex(){
+ var o={};Q.forEach(function(qq){o[qq.id]=document.getElementById(qq.id).value;});
+ var b=new Blob([JSON.stringify({round:12,blind:true,verdicts:o},null,1)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);
+ a.download="lf_rd_ab_evidence.json";a.click();
+ document.getElementById("o").textContent="exported";}
+</script>

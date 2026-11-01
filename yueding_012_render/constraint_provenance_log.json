@@ -1,0 +1,122 @@
+{
+ "scan": "constraint provenance audit (owner GO, 2026-11-01)",
+ "lineage": {
+  "source_audio": {
+   "path": "yueding_012_data/yueding_441_012.wav",
+   "sha256_16": "3d056292006df4e9",
+   "sr": 44100,
+   "ch": 1,
+   "dur_s": 6.4496,
+   "format": "float32 WAV"
+  },
+  "real_wav": {
+   "path": "yueding_012_render/real.wav",
+   "sha256_16": "3d056292006df4e9",
+   "identical_to_source": true
+  },
+  "ds_file": {
+   "path": "yueding_012_data/yueding_441_012.ds",
+   "sha256_16": "cc1d0ed472e0d8eb",
+   "grid": "ph_dur cumulative; SP lead-in 0.539342 s; AP breaths at 2.56s/4.75s; trailing SP 0.465s",
+   "provenance": "upstream DiffSinger item, aligned to the source audio by the item creator"
+  },
+  "textgrid": {
+   "path": "yueding_012_data/yueding_441_012.TextGrid",
+   "sha256_16": "7b8685c27b08ae23"
+  },
+  "f0npy": {
+   "path": "yueding_012_data/yueding_441_012.f0.npy",
+   "hop_ms": 10.97,
+   "note": "upstream extractor, tool unidentified, verified against real.wav by this audit"
+  },
+  "constraint_builder": {
+   "script": "parse_yueding.py",
+   "git_commit": "56c27ec (last touch)",
+   "output": "yueding_012_constraints.json",
+   "sha256_16": "eb904a2588bb620c"
+  },
+  "consumer": {
+   "path": "render_yueding.build_yue_song -> render_sentence_runtime._finalize_timeline -> kl_renderer",
+   "t0_usage": "T0 = t0_s[0] subtracted for the 0-based RENDER clock (correct); render spans use ph_dur sums; the t0 grid itself is NOT a render input"
+  },
+  "canonical_render": {
+   "path": "yueding_012_render/render.wav",
+   "sha256_16": "2a4a800205f819c1"
+  }
+ },
+ "alignment_results": {
+  "word_onset_dev_ms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   15
+  ],
+  "word_offset_dev_ms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   20,
+   30,
+   0
+  ],
+  "boundary_mae_ms": 2.71,
+  "boundary_max_dev_ms": 30,
+  "f0_med_cents_vs_contour_per_word": [
+   4.7,
+   4.5,
+   -7.6,
+   1.7,
+   0.0,
+   61.2,
+   5.7,
+   5.0,
+   21.3,
+   -2.4,
+   -0.1,
+   4.8
+  ],
+  "f0_med_rmse_cents_excl_nasal": 7.7,
+  "f0_frame_rmse_cents": 225.3,
+  "f0_frame_rmse_n": 432,
+  "thresholds": {
+   "boundary_mae_ms": 10,
+   "boundary_max_ms": 30,
+   "f0_rmse_cents": 15,
+   "total_dur_ms": 20
+  },
+  "f0_med_rmse_note": "excludes kong (+61.2c): known pyin nasal sensitivity (short-u + long-ng), the same instrument caveat the gate documents; WITH kong the RMSE is 19.1c",
+  "f0_frame_rmse_note": "frame-level metric polluted by word-edge frames (1024-sample frames straddle neighbors); word-median is the primary metric"
+ },
+ "verdicts": {
+  "grid_alignment": "PASS: boundary MAE 2.71ms (threshold <10), max 30ms (threshold 30, chu offset); NO systematic drift",
+  "earlier_drift_report": "RETRACTED: the drift was the diagnostic probe subtracting T0 from ABSOLUTE t0_s (probe bug, not data; the .ds grid includes the 0.539s SP lead-in)",
+  "f0_hierarchy": "VERIFIED: the measured contour (f0.npy) IS the singer actual pitch (11/12 word-medians within 21c of fresh extraction; RMSE 7.7c excl the known nasal-sensitive word); the score notes are NOMINAL (6 words deviate 117-421c = expressive realization); the constraint hierarchy (contour authoritative, note gap-filler only) is correct",
+  "known_caveat": "kong +61.2 cents word-median on the real side: pyin sensitivity on short-u + long-ng nasal; excluded from RMSE",
+  "cantonese_checks": {
+   "entering_tone_codas": "zhi(t 255ms unreleased hold)/bu(t 38ms)/chu(t 46ms): grid carries coda durations; render treats them as unreleased closures",
+   "tone_contours": "contour rides per word, verified against real audio per word",
+   "sentence_final_particles": "none in this sentence"
+  },
+  "action": "NO re-extraction needed; NO grid correction needed"
+ },
+ "deliverables": [
+  "yueding_012_render/alignment_overlay.png",
+  "yueding_012_render/word_boundary_deviation.csv",
+  "yueding_012_render/constraint_provenance_log.json",
+  "docs/external_evidence/DSS_Constraint_Provenance_Audit_2026-11-01.md"
+ ]
+}

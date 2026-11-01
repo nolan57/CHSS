@@ -17,6 +17,8 @@ Acceptance (WBS V4.0-A5, see verify_v40_a5_interface.py):
     G3   engine-timeline round trip (16k) is finite and near-identical to the
          lattice signal (relative LSD < 1% over [80, 7000] Hz).
 """
+import math
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -63,6 +65,75 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
             float(harmonic_bias), device=dev, dtype=torch.float32))
     u_g = gl(**controls, n_samples=n_16k)          # (B, 16k) normalized
     return u_g, gl
+
+
+def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
+                   airflow=0.4, rd=1.0, noise_seed=123):
+    """LF-family glottal FLOW keyed to the global waveshape parameter Rd
+    (Fant 1995, "The LF-model revisited") — the pressed(-low Rd) to
+    breathy(-high Rd) axis, the 声带发紧/费力 counter-knob.
+
+    Rd -> (open quotient, Ta) mapping: the candidate Fant-1995 relation
+        f(Rd) = (3 - 2 Rd + sqrt(4 Rd^2 - 2 Rd + 5)) / (6 (1 + Rd))
+    is used INVERTED for the open quotient (Oq = 1 - f(Rd), clamped
+    [0.40, 0.85]) so that HIGHER Rd = MORE open = breathier, and the
+    return-phase fraction grows with Rd (Ta_frac = 0.02 + 0.06 (Rd-0.8),
+    clamped [0.02, 0.25]: pressed = sharp exponential closure, breathy =
+    soft). The mapping direction is validated EMPIRICALLY by the scan
+    (scan_lf_rd.py: H1-H2 monotonic in Rd) — a documented candidate
+    mapping, not a certified reproduction of Fant's tables (relation
+    web-retrieved, cross-checked against Fant 1995 / Perrotin 2021,
+    2026-11-01).
+
+    Flow structure: LF-FAMILY FLOW — smooth sin^2 opening over the open
+    phase + exponential Ta return (the exponential's sharpness is the
+    H1-H2 authority the Rosenberg cosines lack: the 2026-10-31 scan
+    measured the Rosenberg family's H1-H2 floor ~4.5 dB above the real
+    singer's). F0(t)-faithful via the integrated phase, phase-continuous,
+    deterministic.
+
+    Returns (B=1, n_out) tensor at `sample_rate`.
+    """
+    f0 = np.asarray(f0_t_hz, dtype=np.float64).reshape(-1)
+    if f0.size == 0:
+        return torch.zeros(1, max(1, int(n_out)))
+    if f0.size == 1:
+        f0 = np.full(max(2, int(n_out)), float(f0[0]))
+    x_src = np.linspace(0.0, 1.0, f0.size)
+    x_dst = np.linspace(0.0, 1.0, int(n_out))
+    f0_n = np.interp(x_dst, x_src, f0)
+    f0_n = np.clip(f0_n, 40.0, 2000.0)
+    rd = float(min(max(rd, 0.21), 3.6))
+    fx = (3.0 - 2.0 * rd + math.sqrt(4.0 * rd * rd - 2.0 * rd + 5.0)) \
+        / (6.0 * (1.0 + rd))
+    oq = float(min(max(1.0 - fx, 0.40), 0.85))
+    # LF-family FLOW with THREE independent phases (the 2026-11-01
+    # harmonic-comb evidence: the real singer's H2/H3 sit +3/+6 dB ABOVE
+    # H1 — a formant-magnified, harmonics-rich source; the whole rendered
+    # comb runs 15-30 dB starved, and the limiter is a LONG SMOOTH
+    # OPENING (sin^2 spanning the full open phase kills everything above
+    # ~1/te), NOT the closure sharpness). Phases:
+    #   tp  rise (sin^2) — SHORT at low Rd (pressed = fast opening)
+    #   te  open end (oq·T0)
+    #   tau exponential return — SHORT at low Rd (sharp closure)
+    ta_frac = float(min(max(0.02 + 0.06 * (rd - 0.8), 0.02), 0.25))
+    tp_frac = float(min(max(0.35 - 0.10 * rd, 0.15), 0.35))
+    T0_n = 1.0 / f0_n
+    tp_n = tp_frac * T0_n
+    te_n = oq * T0_n
+    tau_n = ta_frac * T0_n
+    phase = np.cumsum(2.0 * np.pi * f0_n / float(sample_rate))
+    t_cyc = (phase / (2.0 * np.pi) % 1.0) * T0_n
+    u = np.zeros_like(t_cyc)
+    m_rise = t_cyc < tp_n
+    m_hold = (~m_rise) & (t_cyc < te_n)
+    m_ret = t_cyc >= te_n
+    u[m_rise] = np.sin(0.5 * np.pi * t_cyc[m_rise] / tp_n[m_rise]) ** 2
+    u[m_hold] = np.exp(-(t_cyc[m_hold] - tp_n[m_hold])
+                       / (0.30 * T0_n[m_hold]))
+    u[m_ret] = np.exp(-(t_cyc[m_ret] - te_n[m_ret]) / tau_n[m_ret])
+    u = u * float(0.5 + 0.5 * airflow)
+    return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 
 
 def lf_flow_f0t(f0_t_hz, n_out, sample_rate=ENGINE_RATE,

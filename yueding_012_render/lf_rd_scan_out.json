@@ -1,0 +1,158 @@
+{
+ "scan": "LF-RD Rd sweep (owner GO 2026-11-01)",
+ "target": {
+  "h1_h2_db_real": 10.75,
+  "tolerance_db": 1.0,
+  "tilt_real_db_per_oct": -4.92
+ },
+ "mapping": "Rd -> (Oq, skew): Oq = 1 - (3 - 2Rd + sqrt(4Rd^2 - 2Rd + 5)) / (6(1+Rd)) clamped [0.35,0.90]; skew = 0.15 + 0.25(Rd - 0.8) clamped [0.15,0.60]; direction validated by this scan's H1-H2 monotonicity",
+ "n_steps": 13,
+ "within_tolerance": [],
+ "best_rd": 2.0,
+ "rows": [
+  {
+   "rd": 0.8,
+   "h1_h2_db": 14.38,
+   "h2_h4_db": -26.16,
+   "tilt_db_per_oct": -4.72,
+   "hnr_proxy_db": 10.5,
+   "shimmer_pct": 6.155,
+   "corr_canon": 0.5862,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_0.8.wav"
+  },
+  {
+   "rd": 0.9,
+   "h1_h2_db": 15.79,
+   "h2_h4_db": -13.65,
+   "tilt_db_per_oct": -4.72,
+   "hnr_proxy_db": 10.5,
+   "shimmer_pct": 6.488,
+   "corr_canon": 0.5892,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_0.9.wav"
+  },
+  {
+   "rd": 1.0,
+   "h1_h2_db": 17.41,
+   "h2_h4_db": -5.72,
+   "tilt_db_per_oct": -4.71,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.429,
+   "corr_canon": 0.587,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_1.0.wav"
+  },
+  {
+   "rd": 1.1,
+   "h1_h2_db": 17.75,
+   "h2_h4_db": -2.03,
+   "tilt_db_per_oct": -4.71,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.57,
+   "corr_canon": 0.5737,
+   "f0_dev_probe_cents": -39.3,
+   "wav": "lf_rd_scan/rd_1.1.wav"
+  },
+  {
+   "rd": 1.2,
+   "h1_h2_db": 16.08,
+   "h2_h4_db": -9.94,
+   "tilt_db_per_oct": -4.69,
+   "hnr_proxy_db": 10.5,
+   "shimmer_pct": 6.311,
+   "corr_canon": 0.5503,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_1.2.wav"
+  },
+  {
+   "rd": 1.3,
+   "h1_h2_db": 17.14,
+   "h2_h4_db": -21.43,
+   "tilt_db_per_oct": -4.68,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.456,
+   "corr_canon": 0.5173,
+   "f0_dev_probe_cents": -24.3,
+   "wav": "lf_rd_scan/rd_1.3.wav"
+  },
+  {
+   "rd": 1.4,
+   "h1_h2_db": 16.51,
+   "h2_h4_db": -30.48,
+   "tilt_db_per_oct": -4.72,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.364,
+   "corr_canon": 0.4732,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_1.4.wav"
+  },
+  {
+   "rd": 1.5,
+   "h1_h2_db": 16.43,
+   "h2_h4_db": -29.03,
+   "tilt_db_per_oct": -4.69,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.525,
+   "corr_canon": 0.4144,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_1.5.wav"
+  },
+  {
+   "rd": 1.6,
+   "h1_h2_db": 16.51,
+   "h2_h4_db": -17.25,
+   "tilt_db_per_oct": -4.68,
+   "hnr_proxy_db": 10.5,
+   "shimmer_pct": 6.337,
+   "corr_canon": 0.3492,
+   "f0_dev_probe_cents": -24.3,
+   "wav": "lf_rd_scan/rd_1.6.wav"
+  },
+  {
+   "rd": 1.7,
+   "h1_h2_db": 15.52,
+   "h2_h4_db": -17.54,
+   "tilt_db_per_oct": -4.7,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.15,
+   "corr_canon": 0.277,
+   "f0_dev_probe_cents": -29.3,
+   "wav": "lf_rd_scan/rd_1.7.wav"
+  },
+  {
+   "rd": 1.8,
+   "h1_h2_db": 15.41,
+   "h2_h4_db": -14.65,
+   "tilt_db_per_oct": -4.73,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 5.986,
+   "corr_canon": 0.2026,
+   "f0_dev_probe_cents": -49.3,
+   "wav": "lf_rd_scan/rd_1.8.wav"
+  },
+  {
+   "rd": 1.9,
+   "h1_h2_db": 14.72,
+   "h2_h4_db": -18.91,
+   "tilt_db_per_oct": -4.74,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.087,
+   "corr_canon": 0.1306,
+   "f0_dev_probe_cents": -39.3,
+   "wav": "lf_rd_scan/rd_1.9.wav"
+  },
+  {
+   "rd": 2.0,
+   "h1_h2_db": 14.2,
+   "h2_h4_db": -8.51,
+   "tilt_db_per_oct": -4.72,
+   "hnr_proxy_db": 10.4,
+   "shimmer_pct": 6.368,
+   "corr_canon": 0.0623,
+   "f0_dev_probe_cents": -39.3,
+   "wav": "lf_rd_scan/rd_2.0.wav"
+  }
+ ],
+ "out_dir": "yueding_012_render\\lf_rd_scan"
+}

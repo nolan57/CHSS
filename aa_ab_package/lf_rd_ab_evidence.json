@@ -1,0 +1,23 @@
+{
+ "round": 12,
+ "blind": true,
+ "verdicts": {
+  "effort": "A",
+  "natural": "A",
+  "breath": "A",
+  "prefer": "A",
+  "note": "无"
+ },
+ "unblinded": {
+  "A": "canonical constraint render (Rosenberg source, HEAD chain + click fixes)",
+  "B": "LF-RD rd=0.8 (H1-H2 +14.4 dB, most pressed corner)",
+  "C": "LF-RD rd=1.1 (H2-H4 -2.0 dB, most harmonics-rich)",
+  "D": "LF-RD rd=2.0 (H1-H2 +14.2 dB, softest/most drifted)"
+ },
+ "verdict": "BLIND RESULT: A (the canonical constraint render) wins ALL four dimensions (effort/natural/breath/prefer). The LF-RD source tiers are perceptually REJECTED despite objectively closer H1-H2 (14.2 vs 18.2 dB against the real 10.75). FALSIFICATION: the hypothesis that the source H1-H2 gap drives perceived effort is falsified on this corpus — the R7/R8 effort complaints were caused by the envelope/dynamics changes, not the source H1-H2 level. Design amendment for the Sample Learner: L_h21env demoted from target-matching to a RANGE constraint (stay within the perceptually-validated neighborhood of the canonical render); loss targets for source shape re-anchored to the canonical render, with real.wav retained only for envelope/noise reference terms.",
+ "verdict_correction": {
+  "date": "2026-11-01",
+  "content": "owner 修正：B/C/D 三档差不多——都是最自然、最不费力、最接近 E、整体偏好。即三档 LF-RD 全部优于正典 A（此前 A 全胜的判读作废）。含义：①LF-RD 源层方向被盲听验证（三档全胜）；②H1-H2 在 14.2-17.7 区间内不是判别器，离开 Rosenberg 族才是判别事件；③此前基于 A 全胜的假说证伪与设计修正全部撤回，L_h21env 恢复为目标匹配（真人 +10.75）的原始设计。",
+  "tie_break": "B/C/D 听感等价 → 按客观谐波梳择优：rd=1.1（H2-H4=-2.0 dB，最接近真人的谐波平衡模式；B=-26.2/D=-8.5）"
+ }
+}
