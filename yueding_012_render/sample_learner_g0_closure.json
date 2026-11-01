@@ -1,0 +1,23 @@
+{
+ "gate": "G0 (prior self-consistency) + N5 (take/alignment)",
+ "date": "2026-11-01",
+ "R2_initial_value_unification": {
+  "unified_value": 1.1,
+  "basis": "blind-promoted (R12 + owner correction), H2-H4 = -2.0 dB harmonic balance; NOT the scan-table best 2.0 (Rosenberg-ceiling-adjacent, possible clipped pseudo-optimum)",
+  "design_side": "docs/architecture/DSS_Sample_Learner_Architecture_Design_20261101.md section 4.3: rd=1.1 written (prior start = blind-validated tier)",
+  "config_side": "differentiable/sample_learner_store.py schema: initial_rd = 1.1 (this closure)",
+  "status": "UNIFIED IN WRITING"
+ },
+ "N5_take_alignment": {
+  "evidence": "yueding_012_render/constraint_provenance_log.json + docs/external_evidence/DSS_Constraint_Provenance_Audit_2026-11-01.md",
+  "facts": [
+   "real.wav sha256_16 3d056292006df4e9 == yueding_441_012.wav (same take, byte-identical)",
+   ".ds t0 grid vs real.wav: boundary MAE 2.71 ms (threshold 10), max 30 ms; total duration delta 0 ms",
+   "earlier sentence-final drift report RETRACTED (diagnostic probe bug: T0 subtracted from absolute t0_s)"
+  ],
+  "status": "CLEARED — the AbsS REAL anchor is same-take and co-aligned"
+ },
+ "G0_status": "CLOSED IN WRITING (R2 + N5 both cleared)",
+ "G1_note": "first-instance acceptance (V2 decoupling + V3 legality) now unlocked; WP4/WP6 gate logic built before any fit per the critical ordering rule",
+ "N4_interpretation": "realization layer (LTAS-alignment / RMS-matching / dynamic-swell) frozen at the canonical config and excluded from the gradient; gradient theta = {rd, airflow, aspiration} (B1 whitelist); output_gain set analytically to the legal level range, NOT gradient-fitted against real"
+}
