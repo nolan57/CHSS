@@ -1,6 +1,6 @@
 {
  "stage": "DFTS acceptance gate (Technical Directive 2026-11-01)",
- "date_utc": "2026-11-01T07:15:08Z",
+ "date_utc": "2026-11-01T08:27:51Z",
  "config": {
   "formants_base_hz": [
    730.0,
@@ -15,6 +15,11 @@
    250.0
   ],
   "f1_drop_frac_at_rd08": 0.08,
+  "soft_landing_full": 0.8,
+  "soft_landing_onset": 1.0,
+  "soft_landing_tail": 0.15,
+  "soft_landing_end": 2.0,
+  "soft_landing_end_tail": 0.075,
   "f1_tow_rd_onset": 0.95,
   "f1_tow_rd_full": 0.8,
   "f1_floor_frac": 0.85,
@@ -68,8 +73,15 @@
   "rows": 12,
   "pass": true
  },
- "S2_rest_identity": {
-  "max_abs_delta": 0.0,
+ "S2_engagement_bounded": {
+  "operating_point": "rd=1.1 modal (canonical lf_rd)",
+  "w_soft_landing": 0.1479,
+  "engaged": true,
+  "f1_engaged_hz": 721.36,
+  "trace_f1_first_hz": 721.36,
+  "output_peak": 4.8086,
+  "finite": true,
+  "note": "RE-REGISTERED 2026-11-01: soft landing means rd=1.1 is no longer rest; byte-identity at rest is now S10 (flags off == HEAD). S2 gates ENGAGED + BOUNDED + finite + the closed-form F1 matches the realized trace.",
   "pass": true
  },
  "S3_analytic": {
@@ -92,11 +104,12 @@
   "pass": true
  },
  "S4_bank_tow": {
-  "dF1_peak_hz": -77.33,
-  "dE_2800_3200_db": 5.59,
-  "dE_2800_3200_const_endpoints_db": 11.92,
-  "trace_dF1_hz": -56.06,
-  "trace_sf_db_last": 11.28,
+  "dF1_peak_hz": -38.05,
+  "dE_2800_3200_db": 8.24,
+  "dE_2800_3200_const_endpoints_db": 10.21,
+  "trace_dF1_hz": -49.96,
+  "trace_sf_db_last": 11.97,
+  "dF1_expected_hz": -50.1,
   "pass": true
  },
  "formant_base_used": [
@@ -108,9 +121,9 @@
  "S5_chain_sweep": {
   "f0_110": {
    "f0_hz": 110.0,
-   "dF1_peak_hz": -60.67,
-   "dE_2800_3200_db": -0.21,
-   "clicks": 10,
+   "dF1_peak_hz": -62.84,
+   "dE_2800_3200_db": -0.22,
+   "clicks": 1,
    "clicks_control_dfts_off": 10,
    "finite": true,
    "debug_csv": "D:\\Docs\\SS\\DSS_project\\yueding_012_render\\dfts_debug_f0_110.csv",
@@ -118,8 +131,8 @@
   },
   "f0_300": {
    "f0_hz": 300.0,
-   "dF1_peak_hz": -7.84,
-   "dE_2800_3200_db": 4.05,
+   "dF1_peak_hz": -8.5,
+   "dE_2800_3200_db": 7.05,
    "clicks": 0,
    "clicks_control_dfts_off": 0,
    "finite": true,
@@ -139,8 +152,8 @@
  },
  "S8_debug_csv": {
   "rows": 690,
-  "dF1_analytic_hz": -49.5,
-  "expected_drop_hz": -51.566,
+  "dF1_analytic_hz": -44.117,
+  "expected_drop_hz": -44.117,
   "internal_consistency_hz": 0.0001,
   "note": "endpoint tolerance 3.5 Hz covers the one-pole ramp lag (v*tau ~ 0.9 Hz) + slew settle; internal consistency closes the trace against formant_targets directly",
   "pass": true

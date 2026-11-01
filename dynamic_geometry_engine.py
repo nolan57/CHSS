@@ -29,17 +29,20 @@ of vocal-tract area functions):
           certified PCF-1 vowels a/i/u/e/o — deterministic, identity-
           sourced. TODO: replace with speaker-specific MRI/CT-derived
           modes (Story 2005 corpus) under a new decision record.)
-  q1(t)   front/back constriction: pressed rd (< 0.95) widens the
-          pharynx and narrows the front third (Story & Titze 1998:
-          pharyngeal widening lowers F1); strengthened x(1+0.5*w_sf)
-          under the singer's-formant condition (rd < 0.90 & F0 >
-          180-300 Hz). TODO: a dedicated epilaryngeal mode (3rd PC)
-          would carry the sf posture natively; with 2 modes it is a
-          q1 gain (Sundberg 1987 ch. 7 ring posture).
-  q2(t)   breathy widening: asp (> 0.05) widens the lip region; with a
-          2-mode vowel PCA the lip axis carries a slight pharyngeal
-          narrowing component (documented, magnitudes are small — the
-          acoustic breathiness is owned by the DFTS filter shelf).
+  q1(t)   front/back constriction — FULL-RD SOFT-LANDING ("option a+",
+          remap 2026-11-01): q1 = Q1 * w_soft(rd) * (1 + sf_strengthen *
+          w_sf) * f0_boost(F0). w_soft = 1.0 at rd<=0.80, smoothstep to
+          0.15 at modal rd=1.00, 0.075 at breathy rd=2.0 — the old hard
+          0.95 gate idled the tract for 88% of the yueding take (median
+          fitted rd 1.594), which defeats engineering deployment. rd
+          stays the primary controller (smaller rd -> tighter closure ->
+          larger q1 -> more F1 lowering) but never fully releases.
+          f0_boost scales q1/q2 up to x2.0 above F0=300 Hz so the upper
+          register keeps projection. w_sf = the singer's-formant gate
+          (rd soft-landing x F0 180-300 ramp) adds extra q1 stiffening.
+  q2(t)   breathy widening: asp (> 0.05) widens the lip region, also
+          f0_boost-scaled; with a 2-mode vowel PCA the lip axis carries
+          a slight pharyngeal narrowing component (documented).
 
 KL integration (tract/waveguide.py refresh()): the waveguide derives
 junction reflections r = (A[:-1]-A[1:])/(A[:-1]+A[1:]) from the area
@@ -76,6 +79,8 @@ from typing import Optional, Sequence, Union
 import numpy as np
 from scipy.signal import lfilter
 
+from dynamic_formant_engine import f0_boost_w, soft_landing_w
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 ArrayLike = Union[float, np.ndarray, Sequence[float]]
@@ -91,8 +96,25 @@ DGEOM_CONFIG = {
     # of this order between adjacent vowels; realized F1 effect gated
     # empirically in verify_dfts_geometry G3).
     "q1_at_rd08": 0.15,
-    "q1_tow_rd_onset": 0.95,        # same pressed onset as the DFTS F1 tow
-    "q1_tow_rd_full": 0.80,
+    # full-RD SOFT-LANDING pressed axis (remap 2026-11-01, "option a+") —
+    # shared semantics with the DFTS filter (soft_landing_w is imported
+    # from dynamic_formant_engine; ONE definition, both engines). Full
+    # engagement rd<=0.80 (anchors unchanged), 15% at modal rd=1.00,
+    # 7.5% at the breathy legal end rd=2.0.
+    "soft_landing_full": 0.80,
+    "soft_landing_onset": 1.00,
+    "soft_landing_tail": 0.15,
+    "soft_landing_end": 2.0,
+    "soft_landing_end_tail": 0.075,
+    # F0-dependent projection weighting ("option a+", directive): above
+    # 300 Hz the q1/q2 gains scale up to x2.0 at 450 Hz — higher
+    # registers need stronger resonance support to cut through. Applied
+    # ONLY here (tract side); the filter's 12 dB sf anchor is untouched.
+    "f0_boost_onset_hz": 300.0,
+    "f0_boost_full_hz": 450.0,
+    "f0_boost_max": 1.0,
+    "q1_tow_rd_onset": 0.95,        # superseded by soft landing (kept
+    "q1_tow_rd_full": 0.80,         # for the S3/S4 anchor documentation)
     "q2_at_asp12": 0.10,
     "q2_widen_asp_onset": 0.05,     # same breathiness onset as DFTS
     "q2_widen_asp_full": 0.12,
@@ -150,15 +172,17 @@ def q_targets(rd: float, asp: float, f0: float, cfg: dict):
     """Closed-form deformation amplitudes at one instant.
 
     Returns (q1, q2, sf_w): q1 = pressed front/back constriction (>= 0,
-    sf-strengthened), q2 = breathy lip widening (>= 0), sf_w = the
-    singer's-formant gate weight actually applied.
+    sf-strengthened, soft-landing across the FULL rd range), q2 =
+    breathy lip widening (>= 0, f0-boosted), sf_w = the singer's-formant
+    gate weight actually applied.
     """
-    w_rd = ramp01(rd, cfg["q1_tow_rd_onset"], cfg["q1_tow_rd_full"])
-    w_sf = (ramp01(rd, cfg["sf_rd_onset"], cfg["sf_rd_full"])
-            * ramp01(f0, cfg["sf_f0_onset_hz"], cfg["sf_f0_full_hz"]))
-    q1 = cfg["q1_at_rd08"] * w_rd * (1.0 + cfg["sf_strengthen"] * w_sf)
+    w_rd = soft_landing_w(rd, cfg)            # full-RD soft landing (a+)
+    w_sf = w_rd * ramp01(f0, cfg["sf_f0_onset_hz"], cfg["sf_f0_full_hz"])
+    g_f0 = f0_boost_w(f0, cfg)                # projection boost above 300
+    q1 = (cfg["q1_at_rd08"] * w_rd
+          * (1.0 + cfg["sf_strengthen"] * w_sf) * g_f0)
     w_asp = ramp01(asp, cfg["q2_widen_asp_onset"], cfg["q2_widen_asp_full"])
-    q2 = cfg["q2_at_asp12"] * w_asp
+    q2 = cfg["q2_at_asp12"] * w_asp * g_f0
     return float(q1), float(q2), float(w_sf)
 
 

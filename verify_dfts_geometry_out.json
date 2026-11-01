@@ -1,8 +1,16 @@
 {
  "stage": "D6/D7 geometry modulation gate (DFTS phase 2)",
- "date_utc": "2026-11-01T07:12:13Z",
+ "date_utc": "2026-11-01T08:17:30Z",
  "config": {
   "q1_at_rd08": 0.15,
+  "soft_landing_full": 0.8,
+  "soft_landing_onset": 1.0,
+  "soft_landing_tail": 0.15,
+  "soft_landing_end": 2.0,
+  "soft_landing_end_tail": 0.075,
+  "f0_boost_onset_hz": 300.0,
+  "f0_boost_full_hz": 450.0,
+  "f0_boost_max": 1.0,
   "q1_tow_rd_onset": 0.95,
   "q1_tow_rd_full": 0.8,
   "q2_at_asp12": 0.1,
@@ -43,11 +51,11 @@
   "pass": true
  },
  "G1_stability": {
-  "k_abs_max": 0.73146,
+  "k_abs_max": 0.73147,
   "k_bound": 0.995,
   "n_k_clamped": 0,
-  "a_min_m2": 6.916e-05,
-  "a_max_m2": 0.0006112,
+  "a_min_m2": 7.059e-05,
+  "a_max_m2": 0.0007639,
   "render_finite": true,
   "pass": true
  },
@@ -58,17 +66,17 @@
  },
  "G3_f1_authority": {
   "fd_solver": {
-   "f1_rest_hz": 637.1,
+   "f1_rest_hz": 633.7,
    "f1_pressed_hz": 602.5,
-   "dF1_hz": -34.6,
+   "dF1_hz": -31.2,
    "filter_only_tract_untouched": true,
    "gate": "dF1 <= -25.0 Hz (calibrated: measured -34.6, margin recorded 2026-11-01); the DFTS filter is source-side by construction — the tract F1 it does NOT move is the coupling proof (geometry carries F1, per directive rule)"
   },
   "rendered_envelope_secondary": {
-   "filter_only_dF1_hz": -7.84,
-   "geo_dF1_hz": -1.39,
-   "filter_only_dE3k_db": 4.05,
-   "geo_dE3k_db": 3.1,
+   "filter_only_dF1_hz": -8.5,
+   "geo_dF1_hz": -1.44,
+   "filter_only_dE3k_db": 7.05,
+   "geo_dE3k_db": 5.78,
    "note": "RECORDED, NOT GATED: the rendered-envelope F1 peak-shift is the same estimator class the repo retired in sample_learner_gates.v2_decoupling_check (band-max jumps between adjacent harmonics on harmonic signals); at F0 300 the 300 Hz comb pins the envelope, hiding a real -34.6 Hz tract shift behind the harmonic grid"
   },
   "pass": true
@@ -76,8 +84,8 @@
  "G4_invariance": {
   "default_sha16": "a4b791e6f69efb78",
   "flags_false_sha16": "a4b791e6f69efb78",
-  "geo_sha16": "4ba1184f4c6bef6e",
-  "geo_repeat_sha16": "4ba1184f4c6bef6e",
+  "geo_sha16": "17f4f5952ba952c2",
+  "geo_repeat_sha16": "17f4f5952ba952c2",
   "pass": true
  },
  "G5_coupling": {

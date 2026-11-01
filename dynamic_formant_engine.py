@@ -39,8 +39,14 @@ per-key provenance; NO magic numbers in the renderer):
 
 Transfer functions (w_rd/w_asp/w_f0 are unit ramps with clamps):
 
-  F1(rd)     = F1_0 * (1 - 0.08 * w_rd(rd; 0.95 -> 0.80))
-               => rd 1.0 -> 0.8 drops F1 by 0.08*F1_0 = 58.4 Hz @ 730 Hz
+  w_rd(rd)  = SOFT-LANDING pressed axis (remap 2026-11-01, "option a+"):
+               1.0 for rd<=0.80 (anchor unchanged), smoothstep decay to
+               0.15 at rd=1.00 (modal), 0.075 at rd=2.0 (breathy end).
+               The old hard 0.95 gate idled the engine for 88% of the
+               yueding take (median fitted rd 1.594) — rd remains the
+               primary controller but never fully releases.
+  F1(rd)     = F1_0 * (1 - 0.08 * w_rd)
+               => rd 0.80 drops F1 by 0.08*F1_0 = 58.4 Hz @ 730 Hz
                   (identity-safe floor: F1 >= 0.85 * F1_0)
   Fk(rd)     = Fk_0                        (k >= 2 — no center tow)
   Bn(rd,asp) = Bn_0 * clip(1 - k_n*w_rd - s_n*w_sf + omega_n*w_asp,
@@ -48,11 +54,15 @@ Transfer functions (w_rd/w_asp/w_f0 are unit ramps with clamps):
                k = (0.15, 0.15, 0, 0)  wall-tension B1/B2 shrink (rd)
                s = (0, 0, 0.15, 0.35)  F3/F4 cluster narrow (sf-gated)
                omega = (0, 0.10, 0.40, 0.60)  breathiness widen (asp)
-  G_sf       = +12 dB * w_rd(rd; 0.90 -> 0.80) * w_f0(F0; 180 -> 300 Hz)
+  G_sf       = +12 dB * w_rd * w_f0(F0; 180 -> 300 Hz)
                peaking section, 3000 Hz center, Q = 1.2 (cluster gain;
                12 dB = midpoint of Sundberg's measured 10-20 dB trained
                peak — recalibrated after the S4 inter-formant-loss
-               measurement, evidence verify_dfts_out.json)
+               measurement, evidence verify_dfts_out.json). The rd part
+               rides the soft landing, so the ring is no longer a
+               pressed-only feature; the F0>300 projection boost lives
+               in the GEOMETRY engine's q1/q2 (f0_boost_w) — the 12 dB
+               full-engagement anchor is deliberately NOT multiplied.
   G_hf       = -3 dB * w_asp(asp; 0.05 -> 0.12)   high shelf @ 5 kHz
 
 Physical section (formant MOVE, not EQ): each formant n is realized by
@@ -113,8 +123,22 @@ DFTS_CONFIG = {
     # (Story & Titze 1998 area-function logic). 8% at rd=0.8 = 58.4 Hz
     # at the 730 Hz male /a/ anchor.
     "f1_drop_frac_at_rd08": 0.08,
-    "f1_tow_rd_onset": 0.95,
-    "f1_tow_rd_full": 0.80,
+    # pressed-axis FULL-RD SOFT-LANDING remap (2026-11-01, directive
+    # follow-up "option a+"): the original hard 0.95 gate left the whole
+    # engine dormant on modal/breathy takes — measured q1>0.01 on only
+    # 12.2% of the yueding control rows (median fitted rd 1.594, G2
+    # store). rd stays the PRIMARY controller: full engagement at
+    # rd<=0.80 (anchors unchanged), smooth decay to 15% at rd=1.00
+    # (modal; directive band 10-20%), continued gentle decay to 7.5% at
+    # the legal breathy end rd=2.0. Every rd-driven axis (F1 tow, B1/B2
+    # shrink, singer's-formant gate) now rides this curve.
+    "soft_landing_full": 0.80,
+    "soft_landing_onset": 1.00,
+    "soft_landing_tail": 0.15,
+    "soft_landing_end": 2.0,
+    "soft_landing_end_tail": 0.075,
+    "f1_tow_rd_onset": 0.95,        # superseded by soft landing (kept
+    "f1_tow_rd_full": 0.80,         # for the S3/S4 anchor documentation)
     "f1_floor_frac": 0.85,
     # Bandwidth narrowing vs rd — wall-tension hypothesis (directive
     # Phase I 2.2; Titze 2008 wall-damping term). Fractions of B_n
@@ -271,21 +295,66 @@ def _ramp(x: float, onset: float, full: float) -> float:
     return float(min(max(v, 0.0), 1.0))
 
 
+def _smoothstep(u: float) -> float:
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3.0 - 2.0 * u)
+
+
+def soft_landing_w(x: float, cfg: dict) -> float:
+    """FULL-RD soft-landing pressed-axis weight (remap 2026-11-01).
+
+    1.0 at x <= soft_landing_full (0.80, pressed — anchor unchanged);
+    smoothstep decay to soft_landing_tail (0.15) at the modal point
+    soft_landing_onset (1.00); continued smoothstep decay to
+    soft_landing_end_tail (0.075) at the legal breathy end
+    soft_landing_end (2.0); floor beyond. This replaces the hard 0.95
+    gate that idled the engine on modal/breathy takes (88% of the
+    yueding take). Shared by BOTH engines (geometry imports this) so
+    the filter and the tract always agree on how hard rd is pressing.
+    """
+    x_full = float(cfg["soft_landing_full"])
+    x_on = float(cfg["soft_landing_onset"])
+    tail = float(cfg["soft_landing_tail"])
+    x_end = float(cfg["soft_landing_end"])
+    end_tail = float(cfg["soft_landing_end_tail"])
+    if x <= x_full:
+        return 1.0
+    if x <= x_on:
+        return 1.0 + (tail - 1.0) * _smoothstep((x - x_full) / (x_on - x_full))
+    if x <= x_end:
+        return tail + (end_tail - tail) * _smoothstep(
+            (x - x_on) / (x_end - x_on))
+    return end_tail
+
+
+def f0_boost_w(f0: float, cfg: dict) -> float:
+    """F0-dependent projection weighting ("option a+", directive):
+    higher registers need stronger resonance support to cut through —
+    above f0_boost_onset_hz (300 Hz) the control gains scale up
+    linearly to 1+f0_boost_max (x2.0) at f0_boost_full_hz (450 Hz).
+    Used by the GEOMETRY engine on q1/q2; the filter's 12 dB singer's-
+    formant anchor at full engagement is deliberately NOT multiplied
+    (S3/S4 anchor discipline — projection boost = tract-side only).
+    """
+    onset = float(cfg["f0_boost_onset_hz"])
+    full = float(cfg["f0_boost_full_hz"])
+    return 1.0 + float(cfg["f0_boost_max"]) * _ramp(f0, onset, full)
+
+
 def formant_targets(rd: float, asp: float, f0: float, cfg: dict,
                     f_base: Sequence[float], b_base: Sequence[float]):
     """Analytic DFTS transfer at one instant.
 
     Returns (F_towed[4], B_towed[4], sf_gain_db, hf_shelf_db).
     """
-    w_rd = _ramp(rd, cfg["f1_tow_rd_onset"], cfg["f1_tow_rd_full"])
+    w_rd = soft_landing_w(rd, cfg)           # full-RD soft landing (a+)
     w_asp = 0.0 if asp <= cfg["asp_onset"] else min(
         max((asp - cfg["asp_onset"]) / (cfg["asp_full"] - cfg["asp_onset"]),
             0.0), 1.0)
-    w_rd_sf = _ramp(rd, cfg["sf_rd_onset"], cfg["sf_rd_full"])
     w_f0 = 0.0 if f0 <= cfg["sf_f0_onset_hz"] else min(
         max((f0 - cfg["sf_f0_onset_hz"])
             / (cfg["sf_f0_full_hz"] - cfg["sf_f0_onset_hz"]), 0.0), 1.0)
-    w_sf = w_rd_sf * w_f0                    # singer's-formant condition
+    w_sf = w_rd * w_f0                        # singer's-formant condition
     f_t = list(map(float, f_base))
     f_t[0] = f_base[0] * (1.0 - cfg["f1_drop_frac_at_rd08"] * w_rd)
     f_t[0] = max(f_t[0], cfg["f1_floor_frac"] * f_base[0])
