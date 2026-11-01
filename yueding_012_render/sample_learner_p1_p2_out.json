@@ -1,0 +1,560 @@
+{
+ "instance": "w6_怕",
+ "p1": {
+  "variants": {
+   "base": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 10.3459,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_mrstftx0.5": {
+    "weights": {
+     "L_mrstft": 0.5,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 9.4385,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_mrstftx2.0": {
+    "weights": {
+     "L_mrstft": 2.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 12.1607,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_h21envx0.5": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.25,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 6.5335,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_h21envx2.0": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 1.0,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 17.9707,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_envx0.5": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.15,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 10.3105,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_envx2.0": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.6,
+     "L_smooth": 0.1,
+     "L_tilt": 0.2
+    },
+    "loss_final": 10.4168,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_smoothx0.5": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.05,
+     "L_tilt": 0.2
+    },
+    "loss_final": 10.3231,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_smoothx2.0": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.2,
+     "L_tilt": 0.2
+    },
+    "loss_final": 10.3915,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_tiltx0.5": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.1
+    },
+    "loss_final": 9.951,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   },
+   "L_tiltx2.0": {
+    "weights": {
+     "L_mrstft": 1.0,
+     "L_h21env": 0.5,
+     "L_env": 0.3,
+     "L_smooth": 0.1,
+     "L_tilt": 0.4
+    },
+    "loss_final": 11.1358,
+    "theta": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "violations": 1,
+    "cert_h21_env_db": 13.12,
+    "cert_h21_dist_to_real": 15.25
+   }
+  },
+  "chosen": "base",
+  "chosen_weights": {
+   "L_mrstft": 1.0,
+   "L_h21env": 0.5,
+   "L_env": 0.3,
+   "L_smooth": 0.1,
+   "L_tilt": 0.2
+  },
+  "real_anchor_db": -2.13
+ },
+ "multi_init": {
+  "runs": [
+   {
+    "init_rd": 0.8,
+    "theta_final": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "loss_final": 10.3459,
+    "trace": [
+     {
+      "loss": 10.6577,
+      "L_mrstft": 1.8913,
+      "L_h21env": 15.2809,
+      "L_env": 0.2078,
+      "L_smooth": 0.5526,
+      "L_tilt": 5.0419,
+      "rd": 0.8,
+      "aspiration": 0.05
+     },
+     {
+      "loss": 10.3689,
+      "L_mrstft": 1.8218,
+      "L_h21env": 15.2523,
+      "L_env": 0.2319,
+      "L_smooth": 0.4656,
+      "L_tilt": 4.024,
+      "rd": 0.462,
+      "aspiration": 0.112
+     },
+     {
+      "loss": 10.3459,
+      "L_mrstft": 1.8148,
+      "L_h21env": 15.2496,
+      "L_env": 0.2361,
+      "L_smooth": 0.4561,
+      "L_tilt": 3.9495,
+      "rd": 0.461,
+      "aspiration": 0.126
+     }
+    ],
+    "legality_violations": 1
+   },
+   {
+    "init_rd": 1.1,
+    "theta_final": {
+     "rd": 0.8,
+     "airflow": 0.4,
+     "aspiration": 0.12
+    },
+    "loss_final": 10.3459,
+    "trace": [
+     {
+      "loss": 13.7402,
+      "L_mrstft": 1.9038,
+      "L_h21env": 21.3101,
+      "L_env": 0.3685,
+      "L_smooth": 0.3177,
+      "L_tilt": 5.1952,
+      "rd": 1.1,
+      "aspiration": 0.05
+     },
+     {
+      "loss": 10.399,
+      "L_mrstft": 1.8197,
+      "L_h21env": 15.3347,
+      "L_env": 0.2631,
+      "L_smooth": 0.4304,
+      "L_tilt": 3.9497,
+      "rd": 0.803,
+      "aspiration": 0.153
+     },
+     {
+      "loss": 10.3459,
+      "L_mrstft": 1.8148,
+      "L_h21env": 15.2496,
+      "L_env": 0.2361,
+      "L_smooth": 0.4561,
+      "L_tilt": 3.9495,
+      "rd": -0.535,
+      "aspiration": 0.617
+     }
+    ],
+    "legality_violations": 1
+   },
+   {
+    "init_rd": 1.7,
+    "theta_final": {
+     "rd": 1.699,
+     "airflow": 0.4,
+     "aspiration": 0.0494
+    },
+    "loss_final": 14.2591,
+    "trace": [
+     {
+      "loss": 14.2694,
+      "L_mrstft": 1.9011,
+      "L_h21env": 22.3205,
+      "L_env": 0.2937,
+      "L_smooth": 0.6206,
+      "L_tilt": 5.2893,
+      "rd": 1.7,
+      "aspiration": 0.05
+     },
+     {
+      "loss": 14.8226,
+      "L_mrstft": 1.9507,
+      "L_h21env": 23.2571,
+      "L_env": 0.3438,
+      "L_smooth": 0.5961,
+      "L_tilt": 5.4029,
+      "rd": 1.527,
+      "aspiration": -0.177
+     },
+     {
+      "loss": 14.4065,
+      "L_mrstft": 1.9239,
+      "L_h21env": 22.5509,
+      "L_env": 0.2839,
+      "L_smooth": 0.6118,
+      "L_tilt": 5.3041,
+      "rd": 1.678,
+      "aspiration": 0.022
+     },
+     {
+      "loss": 14.3082,
+      "L_mrstft": 1.9056,
+      "L_h21env": 22.3659,
+      "L_env": 0.293,
+      "L_smooth": 0.6196,
+      "L_tilt": 5.3487,
+      "rd": 1.698,
+      "aspiration": 0.047
+     },
+     {
+      "loss": 14.2686,
+      "L_mrstft": 1.9012,
+      "L_h21env": 22.32,
+      "L_env": 0.2937,
+      "L_smooth": 0.6205,
+      "L_tilt": 5.2859,
+      "rd": 1.7,
+      "aspiration": 0.05
+     },
+     {
+      "loss": 14.2673,
+      "L_mrstft": 1.9015,
+      "L_h21env": 22.3177,
+      "L_env": 0.2936,
+      "L_smooth": 0.6201,
+      "L_tilt": 5.2843,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2596,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.3432,
+      "L_env": 0.2934,
+      "L_smooth": 0.6189,
+      "L_tilt": 5.1784,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2596,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.3432,
+      "L_env": 0.2934,
+      "L_smooth": 0.6189,
+      "L_tilt": 5.1784,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2595,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.3432,
+      "L_env": 0.2934,
+      "L_smooth": 0.6189,
+      "L_tilt": 5.1784,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2595,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.3431,
+      "L_env": 0.2934,
+      "L_smooth": 0.6189,
+      "L_tilt": 5.1784,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2958,
+      "L_mrstft": 1.9037,
+      "L_h21env": 22.3641,
+      "L_env": 0.2931,
+      "L_smooth": 0.6196,
+      "L_tilt": 5.3013,
+      "rd": 1.697,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2595,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.343,
+      "L_env": 0.2934,
+      "L_smooth": 0.6189,
+      "L_tilt": 5.1784,
+      "rd": 1.699,
+      "aspiration": 0.049
+     },
+     {
+      "loss": 14.2591,
+      "L_mrstft": 1.9024,
+      "L_h21env": 22.3425,
+      "L_env": 0.2933,
+      "L_smooth": 0.6188,
+      "L_tilt": 5.1783,
+      "rd": 1.699,
+      "aspiration": 0.049
+     }
+    ],
+    "legality_violations": 0
+   }
+  ],
+  "finals": [
+   0.8,
+   0.8,
+   1.699
+  ],
+  "final_rd_spread": 0.899,
+  "under_constraint_verdict": "WIDE — flat-region under-constraint suspected; more terms/data needed"
+ },
+ "p2": {
+  "comb_floor_db": 4.0,
+  "real_comb_2_4k_db": 27.63,
+  "sweep": [
+   {
+    "aspiration": 0.12,
+    "comb_db": 14.68,
+    "clamped": true
+   },
+   {
+    "aspiration": 0.12,
+    "comb_db": 14.68,
+    "clamped": true
+   },
+   {
+    "aspiration": 0.12,
+    "comb_db": 14.68,
+    "clamped": true
+   },
+   {
+    "aspiration": 0.12,
+    "comb_db": 14.68,
+    "clamped": true
+   }
+  ]
+ },
+ "authority_per_term": {
+  "rd": {
+   "L_mrstft": {
+    "swing": 0.0005,
+    "has_authority": false
+   },
+   "L_h21env": {
+    "swing": 2.7771,
+    "has_authority": true
+   },
+   "L_env": {
+    "swing": 0.0142,
+    "has_authority": true
+   },
+   "L_smooth": {
+    "swing": 0.2014,
+    "has_authority": true
+   },
+   "L_tilt": {
+    "swing": 0.0083,
+    "has_authority": true
+   }
+  },
+  "airflow": {
+   "L_mrstft": {
+    "swing": 0.0,
+    "has_authority": false
+   },
+   "L_h21env": {
+    "swing": 0.0,
+    "has_authority": false
+   },
+   "L_env": {
+    "swing": 0.0,
+    "has_authority": false
+   },
+   "L_smooth": {
+    "swing": 0.0,
+    "has_authority": false
+   },
+   "L_tilt": {
+    "swing": 0.0,
+    "has_authority": false
+   }
+  },
+  "aspiration": {
+   "L_mrstft": {
+    "swing": 0.0107,
+    "has_authority": true
+   },
+   "L_h21env": {
+    "swing": 0.0026,
+    "has_authority": true
+   },
+   "L_env": {
+    "swing": 0.0003,
+    "has_authority": false
+   },
+   "L_smooth": {
+    "swing": 0.0021,
+    "has_authority": true
+   },
+   "L_tilt": {
+    "swing": 0.2506,
+    "has_authority": true
+   }
+  }
+ },
+ "gate_status": "G0 CLOSED; P1/P2 landed; G1 first-instance acceptance next (V2 decoupling + V3 legality)",
+ "findings": {
+  "P1_degenerate": "ALL 11 weight variants converged to the SAME legality-corner theta (rd=0.8 lower bound, aspiration=0.12 upper bound, viol=1) — cert H2-H1 identical +13.12 dB across variants. The weight ablation is DEGENERATE on this instance: weights are NOT selectable; they stay at base (provisional per exemption policy), to be re-run on a richer instance after the structural finding is addressed.",
+  "multi_init_defense_fired": "finals [0.8, 0.8, 1.699], spread 0.899 -> WIDE: the rd flat-region under-constraint disguise was CAUGHT by the multi-init defense exactly as the owner predicted (init 1.7 barely moved = flat region; inits 0.8/1.1 fell to the bound).",
+  "structural_reachability_limit": "the real anchor (H2-H1 = -2.13 dB on the real word) is UNREACHABLE by the source alone on the certified tract: even the pressed corner (rd=0.8) cert-side reads +13.12 dB. The real singer H2/H3 richness partly lives in THEIR tract (formant magnification) — a certified-geometry structural limit, not a source defect. The comb gap cannot be closed by source params alone.",
+  "airflow_no_authority_structural": "airflow has ZERO authority on every loss term under the gain-invariant loss design (CMN + normalized envelope cancel uniform gain) — airflow is DROPPED from the fitting set (held at canonical 0.4), recorded per the owner per-term-log directive.",
+  "p2_guard_not_fired": "the comb at aspiration=0.12 stayed 14.68 dB (>= floor 4.0) because the pressed corner dominates — the P2 linkage rule did not need to fire; re-test on a non-cornered fit.",
+  "G1_status": "BLOCKED — the first instance cannot honestly enter G1 acceptance with a corner-clamped degenerate fit. G0 stays closed; the engine/guards WORKED (both owner-predicted failure modes detected by the built defenses).",
+  "next_options": [
+   "(a) tract-side: extend the fitting to include formant-magnification on the certified geometry (a DR-level question: geometry is constitution-frozen)",
+   "(b) richer instance: multi-word fitting (more data against under-constraint)",
+   "(c) re-anchor the observable: envelope-H2-H1 is a RATIO — compare against the RATIO structure rather than the absolute anchor"
+  ]
+ },
+ "verdict": "P1/P2 EXECUTED — ablation degenerate (corner-clamped), multi-init defense fired (WIDE), structural reachability limit identified. Per R-6: no success declaration; G1 blocked pending the owner decision on next options."
+}

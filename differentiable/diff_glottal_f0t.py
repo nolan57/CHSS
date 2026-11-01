@@ -36,11 +36,15 @@ class DifferentiableGlottalModelF0T(nn.Module):
     as tensors with requires_grad (B2/B3/B4).
     """
 
-    def __init__(self, sample_rate: int = 22050, rd_init: float = 1.1):
+    def __init__(self, sample_rate: int = 22050, rd_init: float = 1.1,
+                 aspiration_init: float = 0.05):
         super().__init__()
         self.sample_rate = int(sample_rate)
         self.rd_raw = nn.Parameter(torch.tensor(float(rd_init)))
         self.airflow_raw = nn.Parameter(torch.tensor(0.4))
+        # source-layer breath level (B1 whitelist); the realization-layer
+        # EQ stays frozen (N4). Legal domain [0, 0.12] (C2).
+        self.aspiration_raw = nn.Parameter(torch.tensor(float(aspiration_init)))
 
     # ---- legal-domain mapping (C2/C3; identical to the certified numpy) --
     def mapped_params(self):
@@ -88,7 +92,26 @@ class DifferentiableGlottalModelF0T(nn.Module):
 
         u = torch.where(t_cyc < tp, rise,
                         torch.where(t_cyc < te, hold, ret))
-        return u * (0.5 + 0.5 * af)
+        u = u * (0.5 + 0.5 * af)
+        # source-layer aspiration (B1): lowpassed noise mixed on the voiced
+        # flow — VECTORALIZED FIR lowpass (a Python EMA loop would detach
+        # the aspiration gradient); deterministic (seeded) so fits are
+        # reproducible.
+        asp = torch.clamp(self.aspiration_raw, 0.0, 0.12)
+        if float(asp.detach()) > 1e-6:
+            gen = torch.Generator().manual_seed(123)
+            noise = torch.randn(u.shape[0], generator=gen)
+            n_f = 31
+            m = torch.arange(n_f) - (n_f - 1) / 2
+            kern = torch.sinc(2.0 * 3500.0 / sr * m) \
+                * torch.hann_window(n_f)
+            kern = kern / kern.sum()
+            lp = torch.nn.functional.conv1d(
+                noise[None, None, :], kern[None, None, :],
+                padding=n_f // 2)[0, 0]
+            lp = lp / (lp.std() + 1e-9)
+            u = u + asp * lp[:u.shape[0]] * (u.std() + 1e-9)
+        return u
 
     @torch.no_grad()
     def effective(self) -> dict:
