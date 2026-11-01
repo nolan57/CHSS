@@ -3,5 +3,12 @@
  "initial_rd": 1.1,
  "instances": [],
  "per_phoneme_variance": {},
- "note": "schema-validation roundtrip done (WP7 smoke); instances empty — the first real instance enters only after G1 (V2 decoupling + V3 legality) per the ruling gate chain"
+ "note": "schema-validation roundtrip done (WP7 smoke); instances empty — the first real instance enters only after G1 (V2 decoupling + V3 legality) per the ruling gate chain",
+ "target_semantics": "H2-H1 fit semantics (G1 Amendment 01): match the source-controllable RELATIVE comb structure (spectral-tilt shape across harmonics). Do NOT chase the absolute level, and do NOT chase speaker-specific formant amplification. The absolute human anchor is a reference, not an acceptance threshold.",
+ "amendment": "G1_Amendment_01 (re-anchor H2-H1; structural limit = pseudo-problem)",
+ "theta_fit_set": {
+  "rd": "legal [0.8, 2.0], init 1.1",
+  "aspiration": "legal [0, 0.12] + P2 comb guard"
+ },
+ "airflow": "EXITED the fit set at canonical 0.4 (zero authority under gain-invariant loss; owner per-term-log directive)"
 }

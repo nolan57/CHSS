@@ -1,0 +1,425 @@
+{
+ "instance": "w6_怕",
+ "reanchored": true,
+ "runs": [
+  {
+   "init_rd": 0.8,
+   "theta_final": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.0743
+   },
+   "loss_final": 9.5346,
+   "trace": [
+    {
+     "loss": 9.573,
+     "L_mrstft": 1.8913,
+     "L_h21env": 13.1115,
+     "L_env": 0.2078,
+     "L_smooth": 0.5526,
+     "L_tilt": 5.0419,
+     "rd": 0.8,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.5574,
+     "L_mrstft": 1.8814,
+     "L_h21env": 13.1734,
+     "L_env": 0.2091,
+     "L_smooth": 0.5411,
+     "L_tilt": 4.8625,
+     "rd": 0.408,
+     "aspiration": 0.058
+    },
+    {
+     "loss": 9.54,
+     "L_mrstft": 1.8732,
+     "L_h21env": 13.2288,
+     "L_env": 0.2105,
+     "L_smooth": 0.5315,
+     "L_tilt": 4.6803,
+     "rd": 0.408,
+     "aspiration": 0.064
+    },
+    {
+     "loss": 9.5436,
+     "L_mrstft": 1.848,
+     "L_h21env": 13.4356,
+     "L_env": 0.2175,
+     "L_smooth": 0.5004,
+     "L_tilt": 4.3125,
+     "rd": 0.407,
+     "aspiration": 0.086
+    },
+    {
+     "loss": 9.5348,
+     "L_mrstft": 1.8635,
+     "L_h21env": 13.3009,
+     "L_env": 0.2123,
+     "L_smooth": 0.52,
+     "L_tilt": 4.5258,
+     "rd": 0.407,
+     "aspiration": 0.072
+    },
+    {
+     "loss": 9.5348,
+     "L_mrstft": 1.8632,
+     "L_h21env": 13.3035,
+     "L_env": 0.2123,
+     "L_smooth": 0.5196,
+     "L_tilt": 4.5207,
+     "rd": 0.407,
+     "aspiration": 0.073
+    },
+    {
+     "loss": 9.5347,
+     "L_mrstft": 1.8627,
+     "L_h21env": 13.3075,
+     "L_env": 0.2124,
+     "L_smooth": 0.519,
+     "L_tilt": 4.5131,
+     "rd": 0.407,
+     "aspiration": 0.073
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8618,
+     "L_h21env": 13.3147,
+     "L_env": 0.2126,
+     "L_smooth": 0.5179,
+     "L_tilt": 4.4995,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8614,
+     "L_h21env": 13.3176,
+     "L_env": 0.2126,
+     "L_smooth": 0.5174,
+     "L_tilt": 4.494,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8612,
+     "L_h21env": 13.3191,
+     "L_env": 0.2127,
+     "L_smooth": 0.5172,
+     "L_tilt": 4.4912,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8612,
+     "L_h21env": 13.3198,
+     "L_env": 0.2127,
+     "L_smooth": 0.5171,
+     "L_tilt": 4.4899,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8611,
+     "L_h21env": 13.3203,
+     "L_env": 0.2127,
+     "L_smooth": 0.517,
+     "L_tilt": 4.489,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8612,
+     "L_h21env": 13.3198,
+     "L_env": 0.2127,
+     "L_smooth": 0.5171,
+     "L_tilt": 4.4898,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8612,
+     "L_h21env": 13.3198,
+     "L_env": 0.2127,
+     "L_smooth": 0.5171,
+     "L_tilt": 4.4899,
+     "rd": 0.407,
+     "aspiration": 0.074
+    },
+    {
+     "loss": 9.5346,
+     "L_mrstft": 1.8612,
+     "L_h21env": 13.3198,
+     "L_env": 0.2127,
+     "L_smooth": 0.5171,
+     "L_tilt": 4.4899,
+     "rd": 0.407,
+     "aspiration": 0.074
+    }
+   ],
+   "legality_violations": 1
+  },
+  {
+   "init_rd": 1.1,
+   "theta_final": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "loss_final": 9.6299,
+   "trace": [
+    {
+     "loss": 13.6556,
+     "L_mrstft": 1.9038,
+     "L_h21env": 21.1409,
+     "L_env": 0.3685,
+     "L_smooth": 0.3177,
+     "L_tilt": 5.1952,
+     "rd": 1.1,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.6299,
+     "L_mrstft": 1.8148,
+     "L_h21env": 13.8174,
+     "L_env": 0.2361,
+     "L_smooth": 0.4561,
+     "L_tilt": 3.9495,
+     "rd": 0.793,
+     "aspiration": 0.143
+    }
+   ],
+   "legality_violations": 1
+  },
+  {
+   "init_rd": 1.7,
+   "theta_final": {
+    "rd": 1.699,
+    "airflow": 0.4,
+    "aspiration": 0.0497
+   },
+   "loss_final": 8.9983,
+   "trace": [
+    {
+     "loss": 9.0108,
+     "L_mrstft": 1.9011,
+     "L_h21env": 11.8033,
+     "L_env": 0.2937,
+     "L_smooth": 0.6206,
+     "L_tilt": 5.2893,
+     "rd": 1.7,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.2409,
+     "L_mrstft": 1.9319,
+     "L_h21env": 12.2085,
+     "L_env": 0.2777,
+     "L_smooth": 0.4809,
+     "L_tilt": 5.367,
+     "rd": 1.59,
+     "aspiration": -0.24
+    },
+    {
+     "loss": 9.1029,
+     "L_mrstft": 1.9465,
+     "L_h21env": 11.898,
+     "L_env": 0.2809,
+     "L_smooth": 0.5786,
+     "L_tilt": 5.3263,
+     "rd": 1.674,
+     "aspiration": -0.018
+    },
+    {
+     "loss": 9.0689,
+     "L_mrstft": 1.91,
+     "L_h21env": 11.8316,
+     "L_env": 0.2935,
+     "L_smooth": 0.6218,
+     "L_tilt": 5.4644,
+     "rd": 1.695,
+     "aspiration": 0.036
+    },
+    {
+     "loss": 9.0117,
+     "L_mrstft": 1.9026,
+     "L_h21env": 11.7959,
+     "L_env": 0.2936,
+     "L_smooth": 0.6201,
+     "L_tilt": 5.3049,
+     "rd": 1.699,
+     "aspiration": 0.048
+    },
+    {
+     "loss": 9.0095,
+     "L_mrstft": 1.9016,
+     "L_h21env": 11.8009,
+     "L_env": 0.2937,
+     "L_smooth": 0.6204,
+     "L_tilt": 5.2864,
+     "rd": 1.7,
+     "aspiration": 0.049
+    },
+    {
+     "loss": 9.0092,
+     "L_mrstft": 1.9015,
+     "L_h21env": 11.8009,
+     "L_env": 0.2937,
+     "L_smooth": 0.6204,
+     "L_tilt": 5.2854,
+     "rd": 1.7,
+     "aspiration": 0.049
+    },
+    {
+     "loss": 9.0085,
+     "L_mrstft": 1.9013,
+     "L_h21env": 11.8008,
+     "L_env": 0.2937,
+     "L_smooth": 0.6202,
+     "L_tilt": 5.2835,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.008,
+     "L_mrstft": 1.9013,
+     "L_h21env": 11.8001,
+     "L_env": 0.2936,
+     "L_smooth": 0.6201,
+     "L_tilt": 5.283,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.0421,
+     "L_mrstft": 1.9034,
+     "L_h21env": 11.86,
+     "L_env": 0.2932,
+     "L_smooth": 0.62,
+     "L_tilt": 5.2939,
+     "rd": 1.698,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.008,
+     "L_mrstft": 1.9013,
+     "L_h21env": 11.8,
+     "L_env": 0.2936,
+     "L_smooth": 0.6201,
+     "L_tilt": 5.283,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 8.9989,
+     "L_mrstft": 1.9021,
+     "L_h21env": 11.8228,
+     "L_env": 0.2934,
+     "L_smooth": 0.619,
+     "L_tilt": 5.1774,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 9.0377,
+     "L_mrstft": 1.9041,
+     "L_h21env": 11.8609,
+     "L_env": 0.2973,
+     "L_smooth": 0.6227,
+     "L_tilt": 5.2583,
+     "rd": 1.696,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 8.9988,
+     "L_mrstft": 1.9021,
+     "L_h21env": 11.8226,
+     "L_env": 0.2934,
+     "L_smooth": 0.619,
+     "L_tilt": 5.1774,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 8.9984,
+     "L_mrstft": 1.9021,
+     "L_h21env": 11.822,
+     "L_env": 0.2934,
+     "L_smooth": 0.6188,
+     "L_tilt": 5.1771,
+     "rd": 1.699,
+     "aspiration": 0.05
+    },
+    {
+     "loss": 8.9983,
+     "L_mrstft": 1.9021,
+     "L_h21env": 11.8219,
+     "L_env": 0.2934,
+     "L_smooth": 0.6188,
+     "L_tilt": 5.177,
+     "rd": 1.699,
+     "aspiration": 0.05
+    }
+   ],
+   "legality_violations": 0
+  }
+ ],
+ "finals": [
+  0.8,
+  0.8,
+  1.699
+ ],
+ "final_rd_spread": 0.899,
+ "under_constraint_verdict": "WIDE — flat-region under-constraint suspected; more terms/data needed",
+ "shape_scores": [
+  {
+   "theta": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.0743
+   },
+   "shape_dist_db": 13.32
+  },
+  {
+   "theta": {
+    "rd": 0.8,
+    "airflow": 0.4,
+    "aspiration": 0.12
+   },
+   "shape_dist_db": 13.82
+  },
+  {
+   "theta": {
+    "rd": 1.699,
+    "airflow": 0.4,
+    "aspiration": 0.0497
+   },
+   "shape_dist_db": 11.82
+  }
+ ],
+ "g1": {
+  "pass": true,
+  "v2": {
+   "comb_shape_move_db": 3.33,
+   "tract_fingerprint_identical": true,
+   "deprecated_instrument_note": "1/3-oct band-max peak-shift retired: jumps between adjacent harmonics under source tilt are an estimator artifact",
+   "pass": true
+  },
+  "v3": {
+   "violations": [],
+   "pass": true
+  },
+  "best_theta": {
+   "rd": 1.699,
+   "airflow": 0.4,
+   "aspiration": 0.0497
+  },
+  "comb_shape_dist_db": 11.82,
+  "note": "G1 first-instance acceptance under the re-anchored target (Amendment 01); G2/G3 remain locked in order"
+ }
+}

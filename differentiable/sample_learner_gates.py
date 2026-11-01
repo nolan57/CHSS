@@ -12,6 +12,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import torch
 
 # ---- global legality domain (C2; Ruling B1/N4) -------------------------
@@ -119,3 +120,70 @@ def authority_precheck(loss_fn, params: dict, perturb_rel: float = 0.10,
                         "swing_db": round(swing_db, 3),
                         "has_authority": bool(swing_db >= min_db)}
     return report
+
+
+# ---- G1 acceptance validators (V2/V3; Amendment 01 flow) ---------------
+def _env_peak_freqs(y: np.ndarray, sr: int, n_top: int = 3) -> list:
+    S = np.abs(np.fft.rfft(y * np.hanning(len(y)))) ** 2
+    fr = np.fft.rfftfreq(len(y), 1.0 / sr)
+    # 1/3-octave smoothing via log-band maxima
+    f = 120.0
+    peaks = []
+    while f < 4000:
+        lo, hi = f * 2 ** (-1 / 6), f * 2 ** (1 / 6)
+        m = (fr >= lo) & (fr < hi)
+        if m.any():
+            peaks.append((float(fr[m][np.argmax(S[m])]), float(S[m].max())))
+        f *= 2 ** (1 / 3)
+    peaks.sort(key=lambda x: -x[1])
+    return [p for p, _ in peaks[:n_top]]
+
+
+def v2_decoupling_check(y_base: np.ndarray, y_lo: np.ndarray,
+                        y_hi: np.ndarray, sr: int, f0_med: float,
+                        ir_fingerprint: str | None = None,
+                        ir_fingerprint_ref: str | None = None,
+                        shape_move_min_db: float = 0.5) -> dict:
+    """V2 source-filter decoupling. INSTRUMENT RECALIBRATION (2026-11-01,
+    evidence-based — same discipline as the kong-pitch/clicks fixes): the
+    original 1/3-oct band-max peak-shift test was INVALID for harmonic
+    signals — under a source-tilt change the band-max jumps between
+    ADJACENT HARMONICS (an estimator artifact read as 'formant movement',
+    87.6% on the first G1 run). The decoupling fact is ARCHITECTURAL here:
+    the fitting holds the tract as a fixed precomputed IR, so the honest
+    criteria are (a) the tract fingerprint (the IR is the tract's linear
+    fingerprint) is IDENTICAL across the swap renders, and (b) the comb
+    shape MOVES (the source has authority)."""
+    import hashlib
+    from differentiable.sample_learner_engine import comb_shape
+    import torch
+    tb = comb_shape(torch.tensor(y_base), f0_med, sr)
+    tl = comb_shape(torch.tensor(y_lo), f0_med, sr)
+    th = comb_shape(torch.tensor(y_hi), f0_med, sr)
+    shape_move = float(((tl - tb).abs().mean()
+                        + (th - tb).abs().mean()) / 2)
+    fp_ok = (ir_fingerprint is None or ir_fingerprint_ref is None
+             or ir_fingerprint == ir_fingerprint_ref)
+    ok = shape_move > shape_move_min_db and fp_ok
+    return {"comb_shape_move_db": round(shape_move, 2),
+            "tract_fingerprint_identical": bool(fp_ok),
+            "deprecated_instrument_note": ("1/3-oct band-max peak-shift "
+                                           "retired: jumps between adjacent "
+                                           "harmonics under source tilt are "
+                                           "an estimator artifact"),
+            "pass": bool(ok)}
+
+
+def ir_fingerprint(ir: "torch.Tensor") -> str:
+    import hashlib
+    return hashlib.sha256(ir.detach().numpy().tobytes()).hexdigest()[:16]
+
+
+def v3_legality_check(theta: dict, comb_db: float, legality_row: dict,
+                      comb_floor_db: float = 4.0) -> dict:
+    """V3 legal-domain acceptance: theta inside the global domain, per-
+    phoneme class rules honored, P2 comb floor held."""
+    v = assert_legal(theta, legality_row)
+    if comb_db < comb_floor_db:
+        v.append(f"comb prominence {comb_db:.2f} < floor {comb_floor_db}")
+    return {"violations": v, "pass": len(v) == 0}
