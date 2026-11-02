@@ -1,0 +1,38 @@
+{
+ "date": "2026-11-02T13:25:10.251116+00:00",
+ "factorial": "te-repair x tail-release (2x2)",
+ "tail": {
+  "span_s": 0.25,
+  "end_gain": 0.4
+ },
+ "renders": {
+  "p1_legacy_baseline": {
+   "name": "p1_legacy_baseline",
+   "wav": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "sha16": "bbd45cd30e281424",
+   "params": {
+    "lf_te_step_legacy": true
+   }
+  },
+  "p2_tefix": {
+   "name": "p2_tefix",
+   "wav": "yueding_012_render/blind_pressed_render/p2_tefix.wav",
+   "sha16": "f5d58b206e0dbebc",
+   "params": {}
+  },
+  "p3_legacy_tail": {
+   "name": "p3_legacy_tail",
+   "wav": "yueding_012_render/blind_pressed_render/p3_legacy_tail.wav",
+   "sha16": "fbf42d7e77c0875f",
+   "params": {
+    "lf_te_step_legacy": true
+   }
+  },
+  "p4_tefix_tail": {
+   "name": "p4_tefix_tail",
+   "wav": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "sha16": "b00ec250c5b9ecc3",
+   "params": {}
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "analysis": "analyze_pressed_axis (Hypopharynx DR §8 forensics)",
+ "date": "2026-11-02T12:46:12.592700+00:00",
+ "a_te_step_source": [
+  {
+   "rd": 0.8,
+   "n_cycles": 218,
+   "step_mean": 0.2991,
+   "step_max": 0.4667,
+   "step_mean_over_peak": 0.4273
+  },
+  {
+   "rd": 1.1,
+   "n_cycles": 218,
+   "step_mean": 0.4457,
+   "step_max": 0.5442,
+   "step_mean_over_peak": 0.6367
+  },
+  {
+   "rd": 1.5,
+   "n_cycles": 218,
+   "step_mean": 0.5187,
+   "step_max": 0.5816,
+   "step_mean_over_peak": 0.741
+  },
+  {
+   "rd": 2.0,
+   "n_cycles": 218,
+   "step_mean": 0.5727,
+   "step_max": 0.6158,
+   "step_mean_over_peak": 0.8181
+  }
+ ],
+ "b_tail_profiles": {
+  "real": {
+   "hop_s": 0.011609977324263039,
+   "notes": [
+    {
+     "hanzi": "明",
+     "tail_rms_slope_db_per_s": 567.0,
+     "tail_harm_end": 0.914,
+     "tail_harm_start": 0.576,
+     "after_rms_drop_db": 2.7,
+     "after_harm_mean": 0.909
+    },
+    {
+     "hanzi": "日",
+     "tail_rms_slope_db_per_s": -27.8,
+     "tail_harm_end": 0.922,
+     "tail_harm_start": 0.891,
+     "after_rms_drop_db": -11.9,
+     "after_harm_mean": 0.724
+    },
+    {
+     "hanzi": "天",
+     "tail_rms_slope_db_per_s": -50.7,
+     "tail_harm_end": 0.862,
+     "tail_harm_start": 0.919,
+     "after_rms_drop_db": 0.1,
+     "after_harm_mean": 0.78
+    },
+    {
+     "hanzi": "地",
+     "tail_rms_slope_db_per_s": -364.2,
+     "tail_harm_end": 0.846,
+     "tail_harm_start": 0.711,
+     "after_rms_drop_db": -16.3,
+     "after_harm_mean": 0.594
+    },
+    {
+     "hanzi": "只",
+     "tail_rms_slope_db_per_s": -600.2,
+     "tail_harm_end": 0.772,
+     "tail_harm_start": 0.893,
+     "after_rms_drop_db": -0.9,
+     "after_harm_mean": 0.873
+    },
+    {
+     "hanzi": "恐",
+     "tail_rms_slope_db_per_s": -245.8,
+     "tail_harm_end": 0.854,
+     "tail_harm_start": 0.936,
+     "after_rms_drop_db": -0.9,
+     "after_harm_mean": 0.881
+    },
+    {
+     "hanzi": "怕",
+     "tail_rms_slope_db_per_s": 69.9,
+     "tail_harm_end": 0.914,
+     "tail_harm_start": 0.93,
+     "after_rms_drop_db": -0.4,
+     "after_harm_mean": 0.927
+    },
+    {
+     "hanzi": "認",
+     "tail_rms_slope_db_per_s": -113.3,
+     "tail_harm_end": 0.924,
+     "tail_harm_start": 0.934,
+     "after_rms_drop_db": 1.1,
+     "after_harm_mean": 0.924
+    },
+    {
+     "hanzi": "不",
+     "tail_rms_slope_db_per_s": -517.0,
+     "tail_harm_end": 0.342,
+     "tail_harm_start": 0.876,
+     "after_rms_drop_db": 5.0,
+     "after_harm_mean": 0.894
+    },
+    {
+     "hanzi": "出",
+     "tail_rms_slope_db_per_s": -904.9,
+     "tail_harm_end": 0.794,
+     "tail_harm_start": 0.914,
+     "after_rms_drop_db": -8.5,
+     "after_harm_mean": 0.226
+    }
+   ],
+   "mean_tail_harm_end": 0.814,
+   "mean_after_harm": 0.773
+  },
+  "render": {
+   "hop_s": 0.011609977324263039,
+   "notes": [
+    {
+     "hanzi": "明",
+     "tail_rms_slope_db_per_s": -2251.0,
+     "tail_harm_end": 0.881,
+     "tail_harm_start": 0.935,
+     "after_rms_drop_db": -37.6,
+     "after_harm_mean": 0.762
+    },
+    {
+     "hanzi": "日",
+     "tail_rms_slope_db_per_s": 1425.3,
+     "tail_harm_end": 0.765,
+     "tail_harm_start": 0.574,
+     "after_rms_drop_db": -2.2,
+     "after_harm_mean": 0.66
+    },
+    {
+     "hanzi": "天",
+     "tail_rms_slope_db_per_s": 729.3,
+     "tail_harm_end": 0.878,
+     "tail_harm_start": 0.847,
+     "after_rms_drop_db": 3.2,
+     "after_harm_mean": 0.876
+    },
+    {
+     "hanzi": "地",
+     "tail_rms_slope_db_per_s": 320.0,
+     "tail_harm_end": 0.87,
+     "tail_harm_start": 0.897,
+     "after_rms_drop_db": 12.9,
+     "after_harm_mean": 0.923
+    },
+    {
+     "hanzi": "只",
+     "tail_rms_slope_db_per_s": 125.8,
+     "tail_harm_end": 0.909,
+     "tail_harm_start": 0.561,
+     "after_rms_drop_db": 4.1,
+     "after_harm_mean": 0.893
+    },
+    {
+     "hanzi": "恐",
+     "tail_rms_slope_db_per_s": -120.8,
+     "tail_harm_end": 0.812,
+     "tail_harm_start": 0.921,
+     "after_rms_drop_db": 7.8,
+     "after_harm_mean": 0.911
+    },
+    {
+     "hanzi": "怕",
+     "tail_rms_slope_db_per_s": -759.0,
+     "tail_harm_end": 0.757,
+     "tail_harm_start": 0.917,
+     "after_rms_drop_db": -2.7,
+     "after_harm_mean": 0.905
+    },
+    {
+     "hanzi": "認",
+     "tail_rms_slope_db_per_s": -211.7,
+     "tail_harm_end": 0.919,
+     "tail_harm_start": 0.883,
+     "after_rms_drop_db": -0.6,
+     "after_harm_mean": 0.878
+    },
+    {
+     "hanzi": "不",
+     "tail_rms_slope_db_per_s": 9.4,
+     "tail_harm_end": 0.771,
+     "tail_harm_start": 0.878,
+     "after_rms_drop_db": -14.6,
+     "after_harm_mean": 0.642
+    },
+    {
+     "hanzi": "出",
+     "tail_rms_slope_db_per_s": 1088.8,
+     "tail_harm_end": 0.629,
+     "tail_harm_start": 0.661,
+     "after_rms_drop_db": 8.5,
+     "after_harm_mean": 0.741
+    }
+   ],
+   "mean_tail_harm_end": 0.819,
+   "mean_after_harm": 0.819
+  }
+ },
+ "c_subharmonic": {
+  "real": {
+   "frames_voiced": 333,
+   "diplophonia_rate": 0.0,
+   "subband_f0half_over_f0_med": 0.00192
+  },
+  "render": {
+   "frames_voiced": 377,
+   "diplophonia_rate": 0.0053,
+   "subband_f0half_over_f0_med": 0.00202
+  }
+ },
+ "d_voice_metrics": {
+  "real": {
+   "voiced_frac": 0.797,
+   "jitter_pct": 1.14,
+   "shimmer_pct": 11.055,
+   "vibrato_rate_hz": null,
+   "vibrato_depth_cents": null,
+   "hnr_proxy_db": 11.7,
+   "f0_median_hz": 331.6,
+   "comb_prominence_db": 11.2,
+   "h1_h2_db": 10.45,
+   "cpps_db": 0.23,
+   "tilt_db_per_oct": -4.54,
+   "centroid_0_8k_hz": 1888.0,
+   "rms_dbfs": -29.27
+  },
+  "render": {
+   "voiced_frac": 0.95,
+   "jitter_pct": 0.951,
+   "shimmer_pct": 6.641,
+   "vibrato_rate_hz": null,
+   "vibrato_depth_cents": null,
+   "hnr_proxy_db": 10.3,
+   "f0_median_hz": 319.6,
+   "comb_prominence_db": 13.9,
+   "h1_h2_db": 17.56,
+   "cpps_db": 0.36,
+   "tilt_db_per_oct": -4.72,
+   "centroid_0_8k_hz": 1846.0,
+   "rms_dbfs": -29.97
+  }
+ }
+}
