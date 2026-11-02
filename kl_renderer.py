@@ -187,6 +187,22 @@ class KLRenderer(Renderer):
                     airflow=ctrl["airflow"], rd=rd_val,
                     aspiration=(np.asarray(meta_asp_t, dtype=np.float64)
                                 if meta_asp_t is not None else None),
+                    # Phase A aperiodic seams (2026-11-02, Hypopharynx +
+                    # Aperiodic Source DR): per-cycle OQ-gated aspiration
+                    # + jitter/shimmer. All default 0.0/absent -> the
+                    # call is byte-identical to the pre-Phase-A renderer
+                    # (enforced by verify_source_aperiodic.py G1).
+                    asp_oq_mod=float(self.params.get("lf_asp_oq_mod", 0.0)),
+                    asp_gate_peak=float(self.params.get(
+                        "lf_asp_gate_peak", 1.0)),
+                    asp_gate_width=float(self.params.get(
+                        "lf_asp_gate_width", 0.30)),
+                    jitter=float(self.params.get("lf_jitter", 0.0)),
+                    shimmer=float(self.params.get("lf_shimmer", 0.0)),
+                    # pressed-axis A/B arm switch (DR §9; removed after
+                    # the blind ruling): True renders the PRE-repair flow
+                    te_step_legacy=bool(self.params.get(
+                        "lf_te_step_legacy", False)),
                 )
             else:
                 if getattr(trajectory, "meta", None) and (trajectory.meta or {}).get("f0_t_hz"):
@@ -368,6 +384,33 @@ class KLRenderer(Renderer):
                              + nasal_frames[i1] * w)
             nasal_lat = np.clip(nasal_lat.astype(np.float32), 0.0, None)
 
+        # Hypopharynx seams (DR DSS_Hypopharynx_Aperiodic_Source_DR_
+        # 2026-11-02), both opt-in and byte-identical when absent:
+        # (a) epilarynx tube warp — plateau narrowing of the FINAL lattice
+        #     geometry (downstream of the frozen adapter, DFTS-phase-2
+        #     precedent; DR-calibrated segs 1..5 @ 0.25 cm^2). Absent/0.0
+        #     "epilarynx_gain" -> untouched areas_lat.
+        # (b) piriform fossa side branch — constant lumped-branch profile
+        #     rows fed to forward_varying. Absent/0.0 "piriform_port_cm2"
+        #     -> no piriform argument -> bit-identical renderer.
+        epi_gain = float(self.params.get("epilarynx_gain", 0.0))
+        if epi_gain > 0.0:
+            from tract.tract_geometry import epilarynx_warp
+            areas_lat = epilarynx_warp(
+                torch.from_numpy(areas_lat), gain=epi_gain,
+                seg_lo=int(self.params.get("epilarynx_lo", 1)),
+                seg_hi=int(self.params.get("epilarynx_hi", 5)),
+                a_epi_cm2=float(self.params.get("epilarynx_area_cm2", 0.25)),
+                ramp=int(self.params.get("epilarynx_ramp", 1))).numpy()
+        pir_port = float(self.params.get("piriform_port_cm2", 0.0))
+        pir_areas_t = None
+        if pir_port > 0.0:
+            from tract.tract_geometry import piriform_branch_areas
+            pir_prof = piriform_branch_areas(
+                port_area_cm2=pir_port).astype(np.float32)
+            pir_areas_t = torch.from_numpy(
+                np.tile(pir_prof, (n_lat, 1)))
+
         # optional event source from trajectory meta (consonant bursts)
         ev_lat = trajectory.meta.get("event_source") if getattr(trajectory, "meta", None) else None
         ev_node = trajectory.meta.get("event_node") if getattr(trajectory, "meta", None) else None
@@ -398,6 +441,8 @@ class KLRenderer(Renderer):
                 event_node=ev_node_arg,
                 nasal_areas_t=(torch.from_numpy(nasal_lat)
                                if nasal_lat is not None else None),
+                piriform_areas_t=pir_areas_t,
+                piriform_idx=int(self.params.get("piriform_idx", 4)),
             )
             # anti-aliased downsample 86.5 kHz -> ctx rate (2026-10-31
             # crackle fix): linear interpolation aliased the lattice's

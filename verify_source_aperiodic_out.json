@@ -1,0 +1,102 @@
+{
+ "gate": "verify_source_aperiodic",
+ "date": "2026-11-02T12:49:39.169530+00:00",
+ "all_pass": true,
+ "n_checks": 7,
+ "n_pass": 7,
+ "checks": {
+  "g1_default_bit_exact": {
+   "ok": true,
+   "detail": {
+    "n": 16000,
+    "max_abs_diff": 0.0
+   }
+  },
+  "g1_explicit_zero_bit_exact": {
+   "ok": true,
+   "detail": {
+    "max_abs_diff": 0.0
+   }
+  },
+  "g2_oq_gate_effective": {
+   "ok": true,
+   "detail": {
+    "corr_gate": 0.9677,
+    "mu": 0.7171,
+    "argmax_bin_x": 0.7292,
+    "flat_profile_rel_std": 0.0697,
+    "finite": true
+   }
+  },
+  "g3_rd_authority_preserved": {
+   "ok": true,
+   "detail": {
+    "rd": [
+     0.8,
+     1.2,
+     1.6,
+     2.0
+    ],
+    "h1h2_db_clean": [
+     11.5,
+     7.09,
+     5.74,
+     5.42
+    ],
+    "h1h2_db_jitter_shimmer": [
+     12.63,
+     8.21,
+     6.85,
+     6.53
+    ],
+    "h1h2_db_plus_gated_asp": [
+     12.59,
+     8.2,
+     6.84,
+     6.52
+    ],
+    "max_dh1h2_harmonic_knobs_db": 1.13,
+    "dh1h2_spread_harmonic_knobs_db": 0.02,
+    "max_dh1h2_with_gated_asp_db": 1.11,
+    "domain_note": "raw-source H1-H2 is U-shaped in rd; rendered chain curve peaks at rd=1.1 (see docstring DOMAIN NOTE) — gate pins mapping invariance"
+   }
+  },
+  "g4_jitter_shimmer_measured": {
+   "ok": true,
+   "detail": {
+    "jitter_setting": 0.02,
+    "measured_f0_rel_std": 0.01975,
+    "shimmer_setting": 0.08,
+    "measured_envelope_rel_std": 0.07317,
+    "intrinsic_env_rel_std": 0.028367,
+    "added_shimmer_quadrature": 0.06745,
+    "baseline_f0_rel_std": 0.0,
+    "finite": true
+   }
+  },
+  "g5_preset_profiles_distinct": {
+   "ok": true,
+   "detail": {
+    "aperiodic_frac_3k_8k": {
+     "open": 0.10329,
+     "closure": 0.10614
+    },
+    "argmax_cycle_phase": {
+     "open": 0.354,
+     "closure": 0.729
+    },
+    "profile_l1_open_vs_closure": 1.7149,
+    "note": "informational: preset choice is a listening decision (Phase A DR); this gate requires the two presets to distribute aperiodic energy differently over the cycle and records the 3-8 kHz fractions"
+   }
+  },
+  "g6_twin_gate": {
+   "ok": true,
+   "detail": {
+    "twin_deterministic": true,
+    "corr_gate_energy": 0.9867,
+    "gradient_path_ok": true,
+    "finite": true
+   }
+  }
+ }
+}

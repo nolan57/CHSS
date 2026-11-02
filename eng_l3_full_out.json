@@ -1,7 +1,7 @@
 {
  "suite": "ENG-L3-02/03/04/05 C++ port gates",
  "ok": true,
- "date": "2026-09-19 12:33:05",
+ "date": "2026-11-02 17:33:17",
  "results": {
   "gates": [
    {
@@ -37,7 +37,7 @@
    {
     "name": "G5 MT/SIMD recorded (B=32, 1 s audio, fast build)",
     "ok": true,
-    "detail": "wall 1t 0.105s -> 8t 0.0448s (speedup 2.34x; RTF/voice 0.00140)"
+    "detail": "wall 1t 0.097s -> 8t 0.0434s (speedup 2.24x; RTF/voice 0.00136)"
    },
    {
     "name": "G6 determinism 5-run SHA-256 equal",
@@ -48,13 +48,13 @@
  },
  "metrics": {
   "bench_mt_B32": {
-   "t1": 0.105,
-   "t2": 0.0696,
-   "t4": 0.0533,
-   "t8": 0.0448
+   "t1": 0.097,
+   "t2": 0.0647,
+   "t4": 0.0513,
+   "t8": 0.0434
   },
-  "speedup_8t": 2.34
+  "speedup_8t": 2.24
  },
- "elapsed_s": 7.3,
+ "elapsed_s": 8.1,
  "notes": "LF oscillator NOT ported (torch-RNG noise); u_g passed in — module split mirrors the real engine. Parity references are NumPy IEEE mirrors (D1 amendment)."
 }

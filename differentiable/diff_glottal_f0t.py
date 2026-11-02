@@ -37,7 +37,9 @@ class DifferentiableGlottalModelF0T(nn.Module):
     """
 
     def __init__(self, sample_rate: int = 22050, rd_init: float = 1.1,
-                 aspiration_init: float = 0.05):
+                 aspiration_init: float = 0.05,
+                 asp_oq_mod: float = 0.0, asp_gate_peak: float = 1.0,
+                 asp_gate_width: float = 0.30):
         super().__init__()
         self.sample_rate = int(sample_rate)
         self.rd_raw = nn.Parameter(torch.tensor(float(rd_init)))
@@ -45,6 +47,17 @@ class DifferentiableGlottalModelF0T(nn.Module):
         # source-layer breath level (B1 whitelist); the realization-layer
         # EQ stays frozen (N4). Legal domain [0, 0.12] (C2).
         self.aspiration_raw = nn.Parameter(torch.tensor(float(aspiration_init)))
+        # Per-cycle open-quotient aspiration gate (Phase A DR 2026-11-02).
+        # Plain floats, NOT parameters: no gradient path, no fitting
+        # surface. RNG CONVENTION (Phase A DR §fit): this twin is the
+        # LBFGS fitting operator — jitter/shimmer are deliberately NOT
+        # implemented here (a true-random term would inject gradient
+        # noise and make fits unreproducible); they live only in the
+        # numpy render path (tract/source_interface.lf_flow_f0t_rd).
+        # Defaults keep the fitted path byte-identical.
+        self.asp_oq_mod = float(asp_oq_mod)
+        self.asp_gate_peak = float(asp_gate_peak)
+        self.asp_gate_width = float(asp_gate_width)
 
     # ---- legal-domain mapping (C2/C3; identical to the certified numpy) --
     def mapped_params(self):
@@ -110,6 +123,18 @@ class DifferentiableGlottalModelF0T(nn.Module):
                 noise[None, None, :], kern[None, None, :],
                 padding=n_f // 2)[0, 0]
             lp = lp / (lp.std() + 1e-9)
+            if self.asp_oq_mod > 0.0:
+                # per-cycle open-quotient gate — vectorized twin of the
+                # numpy path (tract/source_interface.lf_flow_f0t_rd):
+                # Gaussian bump on within-cycle phase at mu = peak*OQ,
+                # sigma = width*OQ, blended against the frame-flat level.
+                x_cyc = torch.remainder(phase / TWO_PI, 1.0)
+                mu = self.asp_gate_peak * oq
+                sig = torch.clamp(self.asp_gate_width * oq,
+                                  min=2.0 * f0_n / sr + 1e-12)
+                gate = torch.exp(-0.5 * ((x_cyc - mu) / sig) ** 2)
+                gate = (1.0 - self.asp_oq_mod) + self.asp_oq_mod * gate
+                lp = lp[:u.shape[0]] * gate
             u = u + asp * lp[:u.shape[0]] * (u.std() + 1e-9)
         return u
 
@@ -118,4 +143,5 @@ class DifferentiableGlottalModelF0T(nn.Module):
         rd, af, oq, ta, tp = self.mapped_params()
         return {"rd": round(float(rd), 3), "airflow": round(float(af), 3),
                 "oq": round(float(oq), 3), "ta_frac": round(float(ta), 3),
-                "tp_frac": round(float(tp), 3)}
+                "tp_frac": round(float(tp), 3),
+                "asp_oq_mod": round(self.asp_oq_mod, 3)}

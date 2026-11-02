@@ -1,0 +1,84 @@
+{
+ "date": "2026-11-02T10:36:41.847837+00:00",
+ "chain": "render_dfts_full.build_song_controls (G2 store rd/asp) + render_traj song path",
+ "renders": {
+  "a_baseline": {
+   "name": "blind_a_baseline",
+   "wav": "yueding_012_render/blind_song_render/blind_a_baseline.wav",
+   "sha16": "927ea1b5d3fb6eef",
+   "params": {}
+  },
+  "a_asp_closure": {
+   "name": "blind_a_asp_closure",
+   "wav": "yueding_012_render/blind_song_render/blind_a_asp_closure.wav",
+   "sha16": "12f0c6bdec881904",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 1.0,
+    "lf_asp_gate_width": 0.15
+   }
+  },
+  "a_asp_open": {
+   "name": "blind_a_asp_open",
+   "wav": "yueding_012_render/blind_song_render/blind_a_asp_open.wav",
+   "sha16": "618840f61d8c968b",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 0.5,
+    "lf_asp_gate_width": 0.35
+   }
+  },
+  "a_jitter_shimmer": {
+   "name": "blind_a_jitter_shimmer",
+   "wav": "yueding_012_render/blind_song_render/blind_a_jitter_shimmer.wav",
+   "sha16": "118c5515c8d68b1d",
+   "params": {
+    "lf_jitter": 0.015,
+    "lf_shimmer": 0.08
+   }
+  },
+  "a_closure_js": {
+   "name": "blind_a_closure_js",
+   "wav": "yueding_012_render/blind_song_render/blind_a_closure_js.wav",
+   "sha16": "766716ac58ce7749",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 1.0,
+    "lf_asp_gate_width": 0.15,
+    "lf_jitter": 0.015,
+    "lf_shimmer": 0.08
+   }
+  },
+  "b_baseline": {
+   "name": "blind_b_baseline",
+   "wav": "yueding_012_render/blind_song_render/blind_b_baseline.wav",
+   "sha16": "927ea1b5d3fb6eef",
+   "params": {}
+  },
+  "b_epilarynx": {
+   "name": "blind_b_epilarynx",
+   "wav": "yueding_012_render/blind_song_render/blind_b_epilarynx.wav",
+   "sha16": "15490344e40d80eb",
+   "params": {
+    "epilarynx_gain": 1.0
+   }
+  },
+  "b_piriform": {
+   "name": "blind_b_piriform",
+   "wav": "yueding_012_render/blind_song_render/blind_b_piriform.wav",
+   "sha16": "fdde28e86b14d8ca",
+   "params": {
+    "piriform_port_cm2": 0.3
+   }
+  },
+  "b_both": {
+   "name": "blind_b_both",
+   "wav": "yueding_012_render/blind_song_render/blind_b_both.wav",
+   "sha16": "db74e996511c47f4",
+   "params": {
+    "epilarynx_gain": 1.0,
+    "piriform_port_cm2": 0.3
+   }
+  }
+ }
+}

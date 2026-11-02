@@ -69,7 +69,11 @@ def lf_flow(f0, tension, airflow, omega, larynx_r, attack, n_16k,
 
 def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
                    airflow=0.4, rd=1.0, noise_seed=123,
-                   aspiration=None, aspiration_seed=123):
+                   aspiration=None, aspiration_seed=123,
+                   asp_oq_mod=0.0, asp_gate_peak=1.0, asp_gate_width=0.30,
+                   jitter=0.0, jitter_seed=130,
+                   shimmer=0.0, shimmer_seed=134,
+                   te_step_legacy=False):
     """LF-family glottal FLOW keyed to the global waveshape parameter Rd
     (Fant 1995, "The LF-model revisited") — the pressed(-low Rd) to
     breathy(-high Rd) axis, the 声带发紧/费力 counter-knob.
@@ -87,11 +91,58 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     2026-11-01).
 
     Flow structure: LF-FAMILY FLOW — smooth sin^2 opening over the open
-    phase + exponential Ta return (the exponential's sharpness is the
-    H1-H2 authority the Rosenberg cosines lack: the 2026-10-31 scan
-    measured the Rosenberg family's H1-H2 floor ~4.5 dB above the real
-    singer's). F0(t)-faithful via the integrated phase, phase-continuous,
-    deterministic.
+    phase + exponential Ta return that CONTINUES DOWNWARD from the
+    hold-end value at te (te-continuity repair, Hypopharynx DR §9
+    2026-11-02: the pre-repair flow restarted the return at 1.0 — a
+    per-period upward step of ~0.64*peak at rd=1.1, a fundamental-rate
+    broadband spike train = buzz/压喉; forensics
+    pressed_axis_forensics_out.json §A) plus a half-cosine cycle-wrap
+    fade over the final 4% (kills the high-rd wrap step). The
+    exponential's sharpness remains the H1-H2 authority the Rosenberg
+    cosines lack. F0(t)-faithful via the integrated phase,
+    phase-continuous, deterministic. NOTE: this repair re-bases the
+    rd->spectral authority (scan_lf_rd rerun records the new mapping)
+    and nominally dates the G2 store thetas (not refitted this DR).
+
+    Aperiodic realism knobs (2026-11-02, Hypopharynx+Aperiodic DR —
+    ALL default 0.0 / inert so every gated path stays byte-identical):
+
+    `asp_oq_mod` ∈ [0, 1]: per-cycle OPEN-QUOTIENT aspiration gating.
+    0.0 = the shipped frame-flat aspiration level (untouched); 1.0 = the
+    aspiration noise is fully gated by a per-cycle bump so the turbulence
+    concentrates where the vocal-tract coupling is strongest instead of
+    smearing uniformly over the period (WORLD-style open-phase noise
+    modulation — a reference implementation, NOT a physical law; the
+    bump shape is deliberately parameterized, see the two knobs below).
+
+    `asp_gate_peak` ∈ (0, 1]: bump-peak POSITION as a fraction of the open
+    quotient (0.5 = mid-open phase, 1.0 = at the closing instant te —
+    physiologically plausible: flow velocity high, glottal gap narrow).
+    `asp_gate_width` ∈ (0, 1]: bump WIDTH as a fraction of the open
+    quotient (0.15 = sharp rolloff, 0.35 = wide). The gate is a Gaussian
+    on the within-cycle phase x = t_cyc/T0 at mu = peak*OQ, sigma =
+    width*OQ. Two registered presets: "open"  = (peak=0.5, width=0.35),
+    "closure" = (peak=1.0, width=0.15). Calibration renders both,
+    3-8 kHz aperiodic-energy distribution + listening decide the DR value.
+
+    `jitter` ∈ [0, 0.03]: relative F0 perturbation (fraction). Slow
+    smoothed white drift (30 ms moving average, std-normalized, seeded)
+    multiplies f0 BEFORE the phase integration — continuous, no cycle
+    segmentation, same smoothing convention as `shimmer`. Seeded
+    (jitter_seed=130) for determinism.
+
+    `shimmer` ∈ [0, 0.12]: cycle-scale amplitude perturbation as an
+    AMPLITUDE RATIO (u *= 1 + shimmer*w; ±shimmer fraction, NOT dB —
+    same caliber as lf_flow_f0t's shimmer and the R6 voice-distance
+    evidence). 30 ms MA smoothed white drift, seeded (shimmer_seed=134).
+    Ported from the Rosenberg path per the R6 finding (render 6.6% vs
+    real singer 11.9% — flat amplitude reads as pressed delivery).
+
+    RNG CONVENTION (Phase A DR §fit): in the differentiable twin
+    (differentiable/diff_glottal_f0t.py, LBFGS Sample Learner path)
+    jitter/shimmer MUST stay 0 during fitting — a true-random term would
+    inject gradient noise and make fits unreproducible. Noise here is
+    only enabled at final render, always from fixed seeds.
 
     Returns (B=1, n_out) tensor at `sample_rate`.
     """
@@ -113,6 +164,16 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     else:
         x_src = np.linspace(0.0, 1.0, rd.size)
         rd = np.interp(x_dst, x_src, rd)          # per-sample Rd trajectory
+    if jitter > 0.0:
+        # per-cycle-scale F0 perturbation (Phase A DR): 30 ms MA smoothed
+        # white, applied BEFORE the phase integration so the perturbation
+        # is a true frequency modulation (phase-continuous). Seeded.
+        rng_j = np.random.default_rng(int(jitter_seed))
+        w = rng_j.standard_normal(f0_n.shape[0])
+        k_j = max(3, int(0.030 * float(sample_rate)))
+        w = np.convolve(w, np.ones(k_j) / k_j, mode="same")
+        w = w / (w.std() + 1e-12)
+        f0_n = f0_n * (1.0 + float(jitter) * w)
     fx = (3.0 - 2.0 * rd + np.sqrt(4.0 * rd * rd - 2.0 * rd + 5.0)) \
         / (6.0 * (1.0 + rd))
     oq = np.clip(1.0 - fx, 0.40, 0.85)
@@ -140,8 +201,42 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
     u[m_rise] = np.sin(0.5 * np.pi * t_cyc[m_rise] / tp_n[m_rise]) ** 2
     u[m_hold] = np.exp(-(t_cyc[m_hold] - tp_n[m_hold])
                        / (0.30 * T0_n[m_hold]))
-    u[m_ret] = np.exp(-(t_cyc[m_ret] - te_n[m_ret]) / tau_n[m_ret])
+    # te-CONTINUITY REPAIR (Hypopharynx DR §9, 2026-11-02): the return
+    # phase previously RESTARTED at 1.0 — a per-period UPWARD step of
+    # ~0.64*peak at rd=1.1 (forensics: pressed_axis_forensics_out.json
+    # §A) — a fundamental-rate broadband spike train (buzz/压喉). The LF
+    # return must CONTINUE DOWNWARD from the hold-end value.
+    # `te_step_legacy=True` renders the PRE-REPAIR flow — A/B arm switch
+    # for the pressed-axis blind package ONLY (removed after the ruling).
+    if te_step_legacy:
+        u[m_ret] = np.exp(-(t_cyc[m_ret] - te_n[m_ret]) / tau_n[m_ret])
+    else:
+        u_te = np.exp(-(te_n - tp_n) / (0.30 * T0_n))
+        u[m_ret] = u_te[m_ret] * np.exp(-(t_cyc[m_ret] - te_n[m_ret])
+                                        / tau_n[m_ret])
+    # cycle-wrap smooth: the return tail may still hold residual flow at
+    # x->1 (large at high rd: exp(-(1-oq)/tau) = 0.15 at rd 2.0) and the
+    # next rise starts at 0 — a half-cosine fade over the last 4% of the
+    # cycle removes the wrap step without touching the open phase (the
+    # rise is 0 at x=0, and at rd<=1.1 the tail is already <1e-3 there).
+    x_norm = t_cyc / T0_n
+    fade = np.ones_like(u)
+    m_fade = x_norm >= 0.96
+    fade[m_fade] = 0.5 * (1.0 + np.cos(np.pi * (x_norm[m_fade] - 0.96)
+                                       / 0.04))
+    u = u * fade
     u = u * float(0.5 + 0.5 * airflow)
+    if shimmer > 0.0:
+        # AMPLITUDE-RATIO shimmer (±shimmer fraction, NOT dB — same caliber
+        # as lf_flow_f0t): slow smoothed white amplitude drift, seeded.
+        # Applied to the harmonic flow BEFORE aspiration is added, so the
+        # perturbation rides the periodic carrier only.
+        rng_s = np.random.default_rng(int(shimmer_seed))
+        w = rng_s.standard_normal(u.shape[0])
+        k_s = max(3, int(0.030 * float(sample_rate)))
+        w = np.convolve(w, np.ones(k_s) / k_s, mode="same")
+        w = w / (w.std() + 1e-12)
+        u = u * (1.0 + float(shimmer) * w)
     if aspiration is not None:
         # source-layer aspiration (Sample Learner G3): per-sample level
         # trajectory (fitted per word), FIR-lowpassed noise, seeded.
@@ -160,6 +255,18 @@ def lf_flow_f0t_rd(f0_t_hz, n_out, sample_rate=ENGINE_RATE,
             kern = kern / kern.sum()
             lp = np.convolve(noise, kern, mode="same")
             lp = lp / (lp.std() + 1e-9)
+            if asp_oq_mod > 0.0:
+                # per-cycle open-quotient gate (Phase A DR): Gaussian bump
+                # on the within-cycle phase x = t_cyc/T0 at mu = peak*OQ,
+                # sigma = width*OQ. Blended against the frame-flat level
+                # so asp_oq_mod interpolates [flat .. fully gated].
+                x_cyc = t_cyc / T0_n
+                mu = float(asp_gate_peak) * oq
+                sig = np.maximum(float(asp_gate_width) * oq,
+                                 2.0 / T0_n / float(sample_rate) + 1e-12)
+                gate = np.exp(-0.5 * ((x_cyc - mu) / sig) ** 2)
+                gate = (1.0 - float(asp_oq_mod)) + float(asp_oq_mod) * gate
+                lp = lp * gate
             u = u + asp * lp * (u.std() + 1e-9)
     return torch.from_numpy(u.astype(np.float32)).unsqueeze(0)
 

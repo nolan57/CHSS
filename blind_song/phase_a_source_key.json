@@ -1,0 +1,60 @@
+{
+ "package": "phase_a_source",
+ "title": "Phase A 声源非周期层",
+ "seed": 20261103,
+ "note": "OWNER: judge first, open this file only after the sheet is complete",
+ "key": [
+  {
+   "code": "A",
+   "config": "blind_a_jitter_shimmer",
+   "params": {
+    "lf_jitter": 0.015,
+    "lf_shimmer": 0.08
+   },
+   "sha16": "118c5515c8d68b1d",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_jitter_shimmer.wav"
+  },
+  {
+   "code": "B",
+   "config": "blind_a_asp_open",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 0.5,
+    "lf_asp_gate_width": 0.35
+   },
+   "sha16": "618840f61d8c968b",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_asp_open.wav"
+  },
+  {
+   "code": "C",
+   "config": "blind_a_closure_js",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 1.0,
+    "lf_asp_gate_width": 0.15,
+    "lf_jitter": 0.015,
+    "lf_shimmer": 0.08
+   },
+   "sha16": "766716ac58ce7749",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_closure_js.wav"
+  },
+  {
+   "code": "D",
+   "config": "blind_a_asp_closure",
+   "params": {
+    "lf_asp_oq_mod": 1.0,
+    "lf_asp_gate_peak": 1.0,
+    "lf_asp_gate_width": 0.15
+   },
+   "sha16": "12f0c6bdec881904",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_asp_closure.wav"
+  },
+  {
+   "code": "E",
+   "config": "blind_a_baseline",
+   "params": {},
+   "sha16": "927ea1b5d3fb6eef",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_baseline.wav"
+  }
+ ]
+}

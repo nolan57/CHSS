@@ -21,6 +21,86 @@ import torch.nn.functional as F
 
 N_SEG = 44
 N_NASAL = 28          # nasal branch segments (A4)
+N_PIRIFORM = 5        # piriform fossa branch segments (2026-11-02 DR)
+
+
+def piriform_branch_areas(n=N_PIRIFORM, port_area_cm2=0.30):
+    """Lumped piriform-fossa side branch (m^2), port at index 0, closed
+    (mucosal-wall) end at index n-1 (Hypopharynx DR 2026-11-02).
+
+    The bilateral fossae are lumped into ONE branch (the waveguide couples
+    them at a single 3-way junction). n=5 lattice segments at dx =
+    TRACT_LEN/44 gives a ~2.0 cm branch -> quarter-wave antiresonance
+    ~4.3 kHz (the 4-5 kHz spectral notch + HF envelope tilt the DR
+    targets). LENGTH sets the notch position; the port area mainly sets
+    the notch depth — retune length first, port second (DR calibration
+    order). Control points are our own parametric construction informed
+    by Dang & Honda (1997) fossa dimensions, NOT copied from any
+    external codebase. Profile is relative to the port area.
+    """
+    control = [(0.00, 1.00),          # junction port
+               (0.35, 1.35),          # fossa widening
+               (0.70, 1.10),
+               (1.00, 0.55)]          # closed mucosal end (soft closure)
+    x = np.asarray([p[0] for p in control], dtype=np.float64)
+    a = np.asarray([p[1] for p in control], dtype=np.float64)
+    xs = np.linspace(0.0, 1.0, n)
+    prof = np.interp(xs, x, a) * float(port_area_cm2)
+    return np.clip(prof, 1e-5, None) * 1e-4   # m^2 (min 0.1 cm^2)
+
+
+def epilarynx_warp(areas, gain=0.0, seg_lo=1, seg_hi=5, a_epi_cm2=0.25,
+                   ramp=1, a_min=5e-6, a_max=2.0e-3):
+    """Epilarynx tube narrowing (Hypopharynx DR 2026-11-02 calibration).
+
+    Plateau warp of the FINAL 44-seg profile: segments [seg_lo..seg_hi]
+    (plus `ramp`-segment linear approaches) are pulled down toward
+    `a_epi_cm2`, forming the semi-closed ~2 cm laryngeal-vestibule tube
+    upstream of the wide pharynx — the singer's-formant mechanism
+    (Sundberg 1974). A downstream realization warp exactly in the
+    dynamic_geometry_engine precedent: the frozen 19-node -> B-spline ->
+    GeometryAdapter -> 44-seg chain is untouched, gain=0 is bit-identical,
+    frozen a44 identity vectors are never rewritten.
+
+    CALIBRATION (ref_fd_solver on the frozen /a/ a44, 2026-11-02): a
+    Gaussian-dip form was FALSIFIED (smooth dip never produced a distinct
+    epilarynx resonance); the abrupt plateau form places the envelope's
+    relative-amplification hump at ~3.0 kHz with +6.3 dB prominence
+    (seg 1..5, 0.25 cm^2, 1-seg ramp — the adopted DR value). The
+    literal "F3-F4/F4-F5 spacing < 600 Hz" cluster criterion was
+    falsified across a 36-combination sweep (minimum spacing ~850 Hz on
+    the frozen /a/) — the gate pins the amplification-hump criterion
+    instead (see verify_hypopharynx_geometry.py G4).
+
+    gain: blend toward the tube (0 = identity, 1 = full calibrated tube;
+    values >1 clamp to 1).
+    """
+    a = torch.as_tensor(areas) if not torch.is_tensor(areas) else areas
+    if float(gain) == 0.0:
+        return a
+    g = min(float(gain), 1.0)
+    n = a.shape[-1]
+    a_np = a.detach().cpu().numpy().astype(np.float64)
+    a_epi = float(a_epi_cm2) * 1e-4
+    lo = max(int(seg_lo) - int(ramp), 0)
+    hi = min(int(seg_hi) + int(ramp), n - 1)
+    # per-segment weight along the LAST axis: 1 inside the plateau,
+    # tapering linearly to 0 across the ramp segments (denominator
+    # ramp+1 so the outermost ramp segment gets 1/(ramp+1), never full
+    # weight). Broadcasts over any batch shape (..., N).
+    wgt = np.zeros(n, dtype=np.float64)
+    wgt[int(seg_lo):int(seg_hi) + 1] = 1.0
+    ramp_d = float(int(ramp) + 1)
+    for i in range(lo, int(seg_lo)):
+        wgt[i] = (i - lo + 1) / ramp_d
+    for i in range(int(seg_hi) + 1, hi + 1):
+        wgt[i] = (hi - i + 1) / ramp_d
+    # flat profile: pull every weighted segment toward the tube area
+    flat = np.minimum(a_np, a_epi)
+    out = a_np * (1.0 - wgt * g) + flat * (wgt * g)
+    out = np.clip(out, float(a_min), float(a_max))
+    res = torch.from_numpy(out.astype(a_np.dtype)).to(a.dtype)
+    return res.to(a.device) if a.is_cuda else res
 
 
 def nasal_branch_areas(n=N_NASAL):

@@ -1,0 +1,120 @@
+{
+ "gate": "verify_hypopharynx_geometry",
+ "date": "2026-11-02T10:22:09.099689+00:00",
+ "all_pass": true,
+ "n_checks": 6,
+ "n_pass": 6,
+ "checks": {
+  "g1_renderer_default_off_bit_exact": {
+   "ok": true,
+   "detail": {
+    "absent_sha16": "8782fca498f28550",
+    "explicit_zero_sha16": "8782fca498f28550",
+    "deterministic_rerun": true
+   }
+  },
+  "g2_closed_port_bit_exact": {
+   "ok": true,
+   "detail": {
+    "static_closed": true,
+    "varying_zero_rows": true,
+    "varying_closed_rows": true
+   }
+  },
+  "g3_stability": {
+   "ok": true,
+   "detail": {
+    "finite": true,
+    "peak": 41894.07421875,
+    "peak_baseline": 72805.4296875,
+    "tail_growth": 0.0
+   }
+  },
+  "g4_singers_formant_hump": {
+   "ok": true,
+   "detail": {
+    "hump_hz": 3152.5,
+    "hump_db": 14.11,
+    "prominence_db": 5.85,
+    "adopted": {
+     "gain": 1.0,
+     "seg_lo": 1,
+     "seg_hi": 5,
+     "a_epi_cm2": 0.25,
+     "ramp": 1
+    },
+    "formants_baseline_a": [
+     638.0,
+     1495.0,
+     2648.0,
+     3488.0,
+     4638.0
+    ],
+    "formants_tube_a": [
+     725.0,
+     1628.0,
+     2780.0,
+     3182.0,
+     4242.0
+    ],
+    "criterion_note": "literal F3-F4/F4-F5 < 600 Hz cluster falsified on frozen /a/ (36-combination sweep, min spacing ~850 Hz); the amplification-hump criterion is the DR-pinned observable"
+   }
+  },
+  "g5_lsd_and_baseline_oracle": {
+   "ok": true,
+   "detail": {
+    "lsd_db": {
+     "a_base": 0.0054,
+     "a_tube": 0.004,
+     "u_base": 0.0063
+    },
+    "formants_baseline_a": [
+     638.0,
+     1495.0,
+     2648.0,
+     3488.0,
+     4638.0
+    ],
+    "formants_baseline_u": [
+     460.0,
+     1310.0,
+     2768.0,
+     3288.0,
+     4502.0
+    ],
+    "oracle_zh_a": [
+     645.0,
+     1494.0,
+     2651.0
+    ],
+    "oracle_zh_u": [
+     462.0,
+     1305.0,
+     2769.0
+    ],
+    "oracle_a_pass": true,
+    "oracle_u_pass": true,
+    "formants_tube_a": [
+     725.0,
+     1628.0,
+     2780.0,
+     3182.0,
+     4242.0
+    ],
+    "recalibration_note": "v40_a1 INFO windows are parametric-geometry-scoped; frozen pcf1 profiles anchor to the D-YUE-01 zh oracle"
+   }
+  },
+  "g6_piriform_antiresonance": {
+   "ok": true,
+   "detail": {
+    "notch_hz_joint": 4782.8,
+    "notch_depth_db_joint": -29.5,
+    "notch_hz_alone": 4772.2,
+    "notch_depth_db_alone": -23.6,
+    "n_piriform": 5,
+    "port_cm2": 0.3,
+    "note": "position is length-set (N_PIRIFORM), depth is port-area-set; joint calibration order fixed in the DR"
+   }
+  }
+ }
+}

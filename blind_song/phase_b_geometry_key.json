@@ -1,0 +1,43 @@
+{
+ "package": "phase_b_geometry",
+ "title": "Phase B 喉下几何层",
+ "seed": 20261103,
+ "note": "OWNER: judge first, open this file only after the sheet is complete",
+ "key": [
+  {
+   "code": "A",
+   "config": "blind_b_both",
+   "params": {
+    "epilarynx_gain": 1.0,
+    "piriform_port_cm2": 0.3
+   },
+   "sha16": "db74e996511c47f4",
+   "source_wav": "yueding_012_render/blind_song_render/blind_b_both.wav"
+  },
+  {
+   "code": "B",
+   "config": "blind_b_baseline",
+   "params": {},
+   "sha16": "927ea1b5d3fb6eef",
+   "source_wav": "yueding_012_render/blind_song_render/blind_a_baseline.wav"
+  },
+  {
+   "code": "C",
+   "config": "blind_b_piriform",
+   "params": {
+    "piriform_port_cm2": 0.3
+   },
+   "sha16": "fdde28e86b14d8ca",
+   "source_wav": "yueding_012_render/blind_song_render/blind_b_piriform.wav"
+  },
+  {
+   "code": "D",
+   "config": "blind_b_epilarynx",
+   "params": {
+    "epilarynx_gain": 1.0
+   },
+   "sha16": "15490344e40d80eb",
+   "source_wav": "yueding_012_render/blind_song_render/blind_b_epilarynx.wav"
+  }
+ ]
+}

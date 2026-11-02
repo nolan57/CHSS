@@ -244,7 +244,9 @@ def main() -> int:
         ),
         "PASS": bool(rtf_ok and glide_ok),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    import pathlib
+    pathlib.Path(OUT).write_text(
+        json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("RTF", rtf_ok, [(r["f0"], r["rtf"], r["PASS"]) for r in rtf_rows])
     print("glide", glide_ok, [(r["name"], r["octave_jumps"], r["mean_rel_err"], r["PASS"])
                               for r in glide_rows])
