@@ -18,6 +18,8 @@
 | tilt | LTS slope 500–4000 Hz, dB/kHz (the C0 chain) | phase evidence | dB/oct numbers converted by hand |
 | intelligibility | Qwen3-ASR Cantonese, the 7 Phase-B sequences (DR-2 §12 protocol) | phase evidence | a different ASR's 0/7 |
 | envelope distance | descriptive ONLY (C1-A proved it source-insensitive) | phase evidence | **never as a gate** |
+| playback level | loudness-normalised + peak guard; declare the actual ~SPL | phase evidence | ratings from a different level (G-SRC-14) |
+| octave-band share | 2048 Hanning / 512 hop on one common frame set, dB re total | phase evidence | per-file frame sets (they are not comparable) |
 
 ---
 
@@ -43,6 +45,7 @@
 **Preconditions (hard):**
 - [x] **S1.0** `pressed_axis_p1` collected and read (2026-12-06): reliability **PASS** (duplicate mean |Δ| 0.07); **no arm promoted**; canonical unchanged; pressed axis **OPEN**; machine gates invert 4/6 against the listener (DR §12). SRC-B unblocked.
 - [ ] **S1.1** Held-out list frozen (pitch / vowel / tone / coda / register) and written into the phase evidence **before** any arm render.
+- [ ] **S1.1b** **Sensitivity calibration (G-SRC-13/14).** Before the SRC-B main run: (a) calibrate the LUFS target and declare the playback level; (b) build ≥1 pre-registered **known-different anchor** (a deliberately degraded render, e.g. ±6 dB local level or ±10 dB 4–8 kHz) plus the real reference; (c) the listener must separate the anchor. If they do not, the session has no arm-level power and its "no difference" is void. Rationale: `pressed_axis_p1` rated a **20 dB** 1–16 kHz difference as identical (DR §12.4).
 
 **Build (single mechanism — closure/energy envelope only; pulse family and noise law untouched):**
 - [ ] **S1.2** `differentiable/source_arms_temporal.py` implements `src_b_temporal`, registered via `register_source` (not active by default).
@@ -60,7 +63,8 @@
 - [ ] **S1.10** G-SRC-10: the 7 Phase-B sequences through Qwen3-ASR; baseline is SRC-A's **0/7**. Any repeatable non-zero is the first real step; a repeat of 0/7 falsifies `LF_TEMPORAL_STRUCTURE_DEFICIT`.
 - [ ] **S1.11** G-SRC-8: Entry Spec Gate 0 → 1 → 2 in order (any failure blocks the next).
 - [ ] **S1.12** G-SRC-9: panel N ≥ 5 ATTESTED if Gate 2 passes.
-- [ ] **S1.13** Decision note: pass → propose wiring (Phase 3, separate approval); fail → **first-class negative result**, close the hypothesis, do not re-open as a knob.
+- [ ] **S1.13** Decision note: pass → propose wiring (Phase 3, separate approval); fail → **first-class negative result**, close the hypothesis, do not re-open as a knob. A fail is only valid if S1.1b passed on the same session.
+- [ ] **S1.14** `breathiness` and `pressed_phonation` are **ADVISORY** here (DR §12.2, §12.4); neither may gate or justify SRC-B.
 
 **Exit:** every box above has a committed evidence JSON; verdict in the DECISION_LOG.
 
@@ -103,7 +107,7 @@
 | Phase | State | Blocker |
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
-| 1 SRC-B | started — preconditions done | held-out freeze (S1.1) |
+| 1 SRC-B | started — S1.0 done, S1.1b added | held-out freeze (S1.1) + sensitivity calibration (S1.1b) |
 | 2 SRC-C | not started | Phase 1 verdict |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |

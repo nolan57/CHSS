@@ -43,6 +43,36 @@ PENDING_CALIBRATION, single listener, same song (spec §11 different-songs
 requirement unmet). These weaken arm-vs-arm power; they do not explain the 4/4
 inversion.
 
+**Addendum — the listener's own reading, reconciled against the audio.** The
+listener reported: real voice 100 everywhere; the synthetic arms share the same
+defects; what actually differed was *pitch or loudness*. `analyze_pressed_axis_audibility.py`
+(`pressed_axis_audibility_out.json`, one common frame set, sample-aligned)
+puts numbers on that, and they overturn the first reading of §12.1:
+
+- the te-fix arms (E/B) sit **9–21 dB below** legacy (A/D) across 1–16 kHz
+  (2–4 kHz −8.8, 4–8 kHz −19.7, 8–16 kHz −18.6; whole-signal difference −11.2 dB),
+  yet `breathiness` stayed at **0** and `naturalness` at **80** on every arm.
+  A 20 dB change moved no rating: the four-arm tie is **instrument insensitivity**,
+  not evidence of acoustic identity.
+- the only measurable difference on the axes the listener named is **local level**
+  (100 ms p95 = 3.1 / 5.4 / 6.0 dB for E/D/B). F0 differs by p95 <= 0.25 st
+  (median 0.000), so a literal pitch difference is absent — the "pitch" is most
+  likely the brightness shift from the missing HF.
+- at the declared ~40 dB SPL the discriminating band is **below threshold**
+  (4–8 kHz: A 15.3 dB SPL, E −4.4, real voice 19.5). The arms do differ; at this
+  level the difference is inaudible.
+- A's HF is not clicky: the 2–8 kHz envelope burstiness is 11.5 dB for A with no
+  excursion above +20 dB (real voice 16.2). te-fix removed *sustained* HF, not
+  artefacts.
+
+**Rulings added (DR §12.4):** `breathiness` joins `pressed_phonation` as
+ADVISORY (saturated); **G-SRC-13** — every session needs a pre-registered
+known-different anchor that the listener can separate, or its "no difference"
+verdict is void; **G-SRC-14** — the LUFS target must be calibrated before further
+listening. SRC-B is unchanged in design, but its stimulus must exceed the local-level
+just-noticeable difference, which is currently unmeasured, so the checklist gains
+**S1.1b sensitivity calibration** ahead of the main run.
+
 ## 2026-12-06 — Source Layer Unfreeze DR / FE-SRC-01 (APPROVED; Phase 0 seam landed)
 
 **Status:** **APPROVED 2026-12-06 (rev2)** — D1–D5 ruled as recommended, plus D6
