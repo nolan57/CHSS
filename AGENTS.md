@@ -26,7 +26,8 @@ Verification-driven research monorepo. There is no package manager, pytest suite
 
 Indices (do not re-derive from memory):
 
-- `README.md` — entry + full validation decision log + doc map
+- `README.md` — entry point + doc map (short since 2026-12-06)
+- `docs/status/DECISION_LOG.md` — the full validation decision log (moved verbatim out of README)
 - `PROJECT_ARTIFACT_INDEX.md` — every code/data/log/checkpoint and its governing doc
 - `VERIFICATION_CRITERIA_INDEX.md` — every gate threshold (G0–G15, F1–F4, milestone tables)
 
