@@ -1,0 +1,49 @@
+{
+ "gate": "engineering smoke tier (fast contract + hygiene)",
+ "schema": 1,
+ "generated_utc": "2026-12-06T00:35:36.825061+00:00",
+ "elapsed_s": 0.308,
+ "checks": [
+  {
+   "id": "PHN_DIM",
+   "ok": true,
+   "detail": "derived PHN_DIM=58 (frozen contract = 58)"
+  },
+  {
+   "id": "A12_ALPHA",
+   "ok": true,
+   "detail": "ALPHA_MAX=0.3 (hard bound 0.3)"
+  },
+  {
+   "id": "GEOMETRY_19_44",
+   "ok": true,
+   "detail": "shape=(44, 19) row_sum_mean=1.000000 min=0"
+  },
+  {
+   "id": "RUNTIME_DEFAULTS",
+   "ok": true,
+   "detail": "sr=44100 lang=yue renderer=kl44"
+  },
+  {
+   "id": "DETERMINISM",
+   "ok": true,
+   "detail": "default_rng(seed) reproducible; first=-0.223280"
+  },
+  {
+   "id": "EVIDENCE_JSON",
+   "ok": true,
+   "detail": "canonical joint-graph evidence parses; verdict=True passed=28/28"
+  },
+  {
+   "id": "REPO_HYGIENE",
+   "ok": true,
+   "detail": "6321 tracked files, 0 violations"
+  },
+  {
+   "id": "IMPORTS",
+   "ok": true,
+   "detail": "10 core modules compile"
+  }
+ ],
+ "PASS": true
+}

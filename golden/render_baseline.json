@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "gate": "canonical render golden baseline",
+ "blessed_utc": "2026-12-06T00:38:13.438279+00:00",
+ "script": [
+  {
+   "onset": "m",
+   "final": "a",
+   "tone": 1
+  },
+  {
+   "onset": "n",
+   "final": "ei",
+   "tone": 5
+  },
+  {
+   "onset": "h",
+   "final": "ou",
+   "tone": 2
+  }
+ ],
+ "base_f0": 340.0,
+ "sentence_id": "GOLDEN_CANONICAL",
+ "determinism": "two-run bit-identical at bless time",
+ "sha256_float32": "29ca16351a9506c0ce397b132026ca7ab27efbfebaa079b26d95838eee4ba09c",
+ "n_samples": 36382,
+ "sample_rate": 44100,
+ "duration_s": 0.824989,
+ "peak": 0.8,
+ "rms": 0.159058
+}
