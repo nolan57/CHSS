@@ -8,6 +8,47 @@
 
 ## Entries
 
+## 2026-12-06 — PROPOSED (not in force): Source Layer Unfreeze DR / FE-SRC-01
+
+**Status:** draft awaiting principal ruling — **authorizes no code change and
+asserts no gate pass.** Draft: `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md`.
+
+**Why drafted:** a full re-read of `docs/architecture` (28) + `docs/design` (98)
++ `Diagrams_and_Visuals` (3) overturned three earlier readings:
+1. A12 (alpha<=0.3) is **one bound on one L4 channel**, not the project's first
+   decision variable — v4.1 D-A1 carries a second, separate L4 channel bounded
+   by the 7.59 dB chain-family ceiling.
+2. The architecture **already contains seven learnable/neural compensation
+   channels across L2/L3-source/L3-tract/L4** (v4.0 Plan §4.2–§4.5, v4.1 D-A1).
+   What is missing is execution, not permission: five of the seven are still
+   design/plan/pending.
+3. "Sounds good overall" is **already the primary criterion** in the docs
+   (`Rendering_Quality_Experiment_Entry_Spec` Gate 0->3; V4.1-01 dMOS >= +0.5
+   with CI lower bound > 0; V4.2-05 MOS > 3.5; EP-15 Perception the only NO-GO;
+   v4.0 §4.5 anti-circularity clause). The defect is that the NO-GO was treated
+   as a status line instead of a stop order.
+
+**What the evidence points at:** the source, not the tract. DR-2 Phase 0 was
+re-judged (F2_REGION_SALIENCE_DEFICIT, not excitation collapse), harmonic-
+amplitude ablation NOT PASSED with FLAT/CAL peak positions identical, B7
+BANDWIDTH_NORMAL ("tract side fully exonerated"), waveguide loss excluded;
+PRIME SUSPECT registered as the LF source signal definition (no per-period
+closure/energy envelope). The LF-RD family's own scan lands at H1-H2
+17.58-18.83 dB vs 10.75 dB natural, `within_tolerance = []` (0/13), while
+tilt already matches (-4.7 vs -4.92 dB/oct).
+
+**Consequence for CHIMERA:** replacing the engine with CHIMERA's FDTD is a
+tract-side upgrade at a moment when the tract has been excluded by DSS's own
+audits. CHIMERA's remaining legitimate roles: Language-layer reference
+implementation, donor of the `compare <run>` acceptance pattern, and an
+optional L3-tract branch only if a source-tract coupling hypothesis survives.
+
+**Requested:** freeze exception **FE-SRC-01** — reframe the frozen object from
+"LF-RD single pulse family" to "source layer is replaceable", with a
+`SourceModel` protocol seam, A/B/C arms pre-registered, default arm
+byte-identical (G-SRC-0), identity guard d_id <= 0.10, held-out generalization,
+and Gate 0-3 restored as blocking.
+
 ## 2026-12-06 — Engineering baseline pass (docs versioned, smoke/CI, engine contract, golden render, repo hygiene, playable surface)
 
 **Trigger:** comparison against `D:\docs\chimera-vocal-synth` (CHIMERA) found
