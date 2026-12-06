@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "version": "cantonese-anchors-v0",
+ "spec": "docs/engineering/Perceptual-Gated Synthesis Loop Technical Specification.md (sections 4.3, 5.3, 8, 10)",
+ "created_utc": "2026-11-03T00:00:00+00:00",
+ "storage_root": "blind_song/anchors/cantonese/",
+ "acceptance_rules": {
+  "audio": "SUNG native-speaker recordings only; spoken recordings are NOT accepted as anchors without explicit cross-domain validation (spec 8.1/8.2)",
+  "discriminativity": "each anchor must be extreme on its target dimension and within distribution on the others (spec 4.3 distinction check); record check result in 'distinctness_checked'",
+  "reference_pairs": "reference anchors for coda integrity are sung minimal pairs (e.g. baa3/baat3, gaa3/gap1, bak1); deviation anchors carry a deviation_mode",
+  "no_synthetic_anchors": "rendered audio may never serve as a reference anchor; rendered deviation demos may be registered with role 'deviation_demo' and are excluded from threshold calibration"
+ },
+ "manifest_fields": ["id", "wav", "sha16", "role", "dimension", "deviation_mode", "coda_type", "tone_class", "melody_direction", "coherence_label", "syllable", "recorded_by", "recorded_date", "distinctness_checked", "provenance_note"],
+ "anchors": [],
+ "sentinel_anchors": [],
+ "sentinel_note": "frozen sentinel anchors (spec 5.3) are fixed audio samples kept across all versions to measure pipeline drift; they are registered here once recorded and never re-calibrated",
+ "counts": {"anchors": 0, "per_dimension": {"pressed_phonation": 0, "breathiness": 0, "tail_truncation": 0, "entering_tone_coda_integrity": 0, "tone_contour_fidelity": 0, "tone_melody_coherence": 0}},
+ "gate_binding": "a dimension's gate activates only when its per-deviation-mode anchor minimum is met (default >=5/mode, PENDING_CONFIRMATION, spec 5.2); until then gates stay ADVISORY per listening_gate_lifecycle.json",
+ "next_actions": [
+  "record sung entering-tone minimal-pair anchors (baat3/gap1/bak1 family) for coda integrity",
+  "record sung nine-tone fixed-pitch minimal set for the tone-contour classifier test sentences (spec 8.2)",
+  "select 2-3 sentinel anchors from the first recorded batch and freeze them"
+ ]
+}

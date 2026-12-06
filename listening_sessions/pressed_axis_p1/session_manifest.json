@@ -1,0 +1,250 @@
+{
+ "schema_version": 1,
+ "protocol_version": "perceptual-gated-v0.1",
+ "session_id": "pressed_axis_p1",
+ "title": "压喉/气泡音轴 · 协议化会话 P1（整曲：月定 012）",
+ "created_utc": "2026-11-02T17:03:48.587820+00:00",
+ "seed": 20261104,
+ "lufs_target": -16.0,
+ "lufs_target_status": "PENDING_CALIBRATION",
+ "playback": {
+  "headphone_model": null,
+  "approx_spl_db": null,
+  "note": "fill at session time (spec 4.1)"
+ },
+ "randomization": {
+  "method": "seeded shuffle",
+  "seed": 20261104
+ },
+ "reliability": {
+  "intra_session_duplicates": 2,
+  "hidden_references": 1,
+  "test_retest_subset": null,
+  "status": "PENDING_CALIBRATION"
+ },
+ "scale": {
+  "type": "continuous 0-100 per dimension",
+  "note": "single-listener protocol: test-retest is the minimum reliability constraint (spec 4.2)"
+ },
+ "dimensions": [
+  {
+   "key": "pressed_phonation",
+   "label": "喉部挤压/压喉 (0=严重 100=放松)"
+  },
+  {
+   "key": "breathiness",
+   "label": "气声/呼吸感自然度"
+  },
+  {
+   "key": "tail_truncation",
+   "label": "词尾自然度 (截尾/膨胀)"
+  },
+  {
+   "key": "coda_integrity",
+   "label": "入声字完整性 (日/不/出)"
+  },
+  {
+   "key": "tone_contour",
+   "label": "声调/音高忠实度"
+  },
+  {
+   "key": "coherence",
+   "label": "协音/拗音 (字调与旋律是否打架)"
+  },
+  {
+   "key": "naturalness",
+   "label": "整体自然度 (像真人)"
+  }
+ ],
+ "codes": [
+  "A",
+  "E",
+  "D",
+  "B",
+  "C",
+  "G",
+  "F"
+ ],
+ "loudness_reports": {
+  "A": {
+   "measurement": {
+    "integrated_lufs": -17.41214070550235,
+    "momentary_min_lufs": -39.09394181236789,
+    "momentary_max_lufs": -10.75059821455681,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.53382418280265,
+   "measurement_after": {
+    "integrated_lufs": -16.53382418280265,
+    "momentary_min_lufs": -38.215625289678385,
+    "momentary_max_lufs": -9.872281691857053,
+    "true_peak_dbtp": -0.5283389357318102,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "equalization_db": -0.358,
+   "source": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "sha16": "5afe1bc0c0cbee66"
+  },
+  "E": {
+   "measurement": {
+    "integrated_lufs": -17.770528530115048,
+    "momentary_min_lufs": -40.646762070633855,
+    "momentary_max_lufs": -11.255340826613384,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.53382418280262,
+   "measurement_after": {
+    "integrated_lufs": -16.53382418280262,
+    "momentary_min_lufs": -39.410057723249466,
+    "momentary_max_lufs": -10.018636479300872,
+    "true_peak_dbtp": -0.169951111119034,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "source": "yueding_012_render/blind_pressed_render/p2_tefix.wav",
+   "sha16": "9831b17a7ab54dd7"
+  },
+  "D": {
+   "measurement": {
+    "integrated_lufs": -17.425807778875676,
+    "momentary_min_lufs": -40.224503873359886,
+    "momentary_max_lufs": -10.750595038202857,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.533824182802576,
+   "measurement_after": {
+    "integrated_lufs": -16.533824182802576,
+    "momentary_min_lufs": -39.33252027725595,
+    "momentary_max_lufs": -9.85861144212974,
+    "true_peak_dbtp": -0.514671862358324,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "equalization_db": -0.345,
+   "source": "yueding_012_render/blind_pressed_render/p3_legacy_tail.wav",
+   "sha16": "d280c03e71126b16"
+  },
+  "B": {
+   "measurement": {
+    "integrated_lufs": -17.631597056802306,
+    "momentary_min_lufs": -41.99995326171663,
+    "momentary_max_lufs": -11.255338582091047,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.533824182802682,
+   "measurement_after": {
+    "integrated_lufs": -16.533824182802682,
+    "momentary_min_lufs": -40.9021803878356,
+    "momentary_max_lufs": -10.157565708091374,
+    "true_peak_dbtp": -0.3088825844318671,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "equalization_db": -0.139,
+   "source": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "sha16": "cf1a1cb909ce8c09"
+  },
+  "C": {
+   "measurement": {
+    "integrated_lufs": -29.65127307614373,
+    "momentary_min_lufs": -71.8409141813834,
+    "momentary_max_lufs": -24.731201738816978,
+    "true_peak_dbtp": -15.515322965304534,
+    "n_blocks": 61,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": false,
+   "effective_lufs": -16.533824182802647,
+   "measurement_after": {
+    "integrated_lufs": -16.533824182802647,
+    "momentary_min_lufs": -58.72346528804229,
+    "momentary_max_lufs": -11.613752845475938,
+    "true_peak_dbtp": -2.3978740719634204,
+    "n_blocks": 61,
+    "too_quiet": false
+   },
+   "equalization_db": -0.534,
+   "source": "yueding_012_data/yueding_441_012.wav",
+   "sha16": "df2793845844939d"
+  },
+  "G": {
+   "measurement": {
+    "integrated_lufs": -17.41214070550235,
+    "momentary_min_lufs": -39.09394181236789,
+    "momentary_max_lufs": -10.75059821455681,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.53382418280265,
+   "measurement_after": {
+    "integrated_lufs": -16.53382418280265,
+    "momentary_min_lufs": -38.215625289678385,
+    "momentary_max_lufs": -9.872281691857053,
+    "true_peak_dbtp": -0.5283389357318102,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "equalization_db": -0.358,
+   "source": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "sha16": "5afe1bc0c0cbee66"
+  },
+  "F": {
+   "measurement": {
+    "integrated_lufs": -17.631597056802306,
+    "momentary_min_lufs": -41.99995326171663,
+    "momentary_max_lufs": -11.255338582091047,
+    "true_peak_dbtp": -1.4066554584314868,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "target_lufs": -16.0,
+   "target_status": "PENDING_CALIBRATION",
+   "peak_guard_applied": true,
+   "effective_lufs": -16.533824182802682,
+   "measurement_after": {
+    "integrated_lufs": -16.533824182802682,
+    "momentary_min_lufs": -40.9021803878356,
+    "momentary_max_lufs": -10.157565708091374,
+    "true_peak_dbtp": -0.3088825844318671,
+    "n_blocks": 46,
+    "too_quiet": false
+   },
+   "equalization_db": -0.139,
+   "source": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "sha16": "cf1a1cb909ce8c09"
+  }
+ },
+ "unblinding_rule": "open session_key.json only after the response file is complete",
+ "source_pack_equivalence": {
+  "supersedes": "blind_song/pressed_axis (2026-11-02 pack, sheet unfilled -> superseded, not judged)",
+  "byte_identity_verified": "sha16 of pack A-D == named renders p1-p4 (verified 2026-11-03)",
+  "reblind_reason": "old pack code->config chain surfaced during handover; fresh seed keeps new codes blind"
+ }
+}

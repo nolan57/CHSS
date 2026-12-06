@@ -1,0 +1,63 @@
+{
+ "session_id": "pressed_axis_p1",
+ "seed": 20261104,
+ "note": "OWNER: judge first, open this file only after the response file is complete",
+ "key": [
+  {
+   "code": "A",
+   "name": "render_p1_legacy",
+   "role": "candidate",
+   "dup_of": null,
+   "source_wav": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "sha16": "5afe1bc0c0cbee66"
+  },
+  {
+   "code": "E",
+   "name": "render_p2_tefix",
+   "role": "candidate",
+   "dup_of": null,
+   "source_wav": "yueding_012_render/blind_pressed_render/p2_tefix.wav",
+   "sha16": "9831b17a7ab54dd7"
+  },
+  {
+   "code": "D",
+   "name": "render_p3_legacy_tail",
+   "role": "candidate",
+   "dup_of": null,
+   "source_wav": "yueding_012_render/blind_pressed_render/p3_legacy_tail.wav",
+   "sha16": "d280c03e71126b16"
+  },
+  {
+   "code": "B",
+   "name": "render_p4_tefix_tail",
+   "role": "candidate",
+   "dup_of": null,
+   "source_wav": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "sha16": "cf1a1cb909ce8c09"
+  },
+  {
+   "code": "C",
+   "name": "reference_real",
+   "role": "hidden_reference",
+   "dup_of": null,
+   "source_wav": "yueding_012_data/yueding_441_012.wav",
+   "sha16": "df2793845844939d"
+  },
+  {
+   "code": "G",
+   "name": "dup_p1",
+   "role": "duplicate",
+   "dup_of": "render_p1_legacy",
+   "source_wav": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "sha16": "5afe1bc0c0cbee66"
+  },
+  {
+   "code": "F",
+   "name": "dup_p4",
+   "role": "duplicate",
+   "dup_of": "render_p4_tefix_tail",
+   "source_wav": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "sha16": "cf1a1cb909ce8c09"
+  }
+ ]
+}

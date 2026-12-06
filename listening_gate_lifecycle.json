@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "spec": "docs/engineering/Perceptual-Gated Synthesis Loop Technical Specification.md (section 3.2 gate lifecycle)",
+ "updated_utc": "2026-11-03T00:00:00+00:00",
+ "note": "ADVISORY is a staging state, not a resting place (spec 2.7): every dimension carries an owner and a target date for the next class-upgrade decision. Listener-judgment evidence lands via listening_sessions/*/listening_collect_out.json; signal evidence via verify_perceptual_gates_v1_out.json.",
+ "dimensions": {
+  "pressed_phonation": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "ADVISORY->SOFT: >=5 anchors per deviation mode, failure paths defined, hold-out specificity >= 0.75 over two cycles (spec 3.2)",
+   "current_evidence": {"anchor_count": 0, "signal_gates_run": "verify_perceptual_gates_v1_out.json (2026-11-03, 6 items)", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2026-11-30"
+  },
+  "breathiness": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "ADVISORY->SOFT: >=5 anchors per deviation mode, failure paths defined, hold-out specificity >= 0.75 over two cycles",
+   "current_evidence": {"anchor_count": 0, "signal_gates_run": "verify_perceptual_gates_v1_out.json (2026-11-03; F0-reliability UNMEASURABLE path exercised)", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2026-11-30"
+  },
+  "tail_truncation": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "ADVISORY->SOFT: >=5 anchors per deviation mode + hold-out specificity >= 0.75 over two cycles; shares signal infrastructure with coda closure detection (spec 7.3)",
+   "current_evidence": {"anchor_count": 0, "signal_gates_run": "verify_perceptual_gates_v1_out.json (2026-11-03: 60 render/ref token pairs, corroborates analyze_pressed_axis forensics)", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2026-11-30"
+  },
+  "entering_tone_coda_integrity": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "ADVISORY->SOFT: >=5 anchors per deviation mode (coda loss / overshoot / place confusion => ~15 total), coda place classifier >= 90% on labeled set, failure paths defined (spec 8.1)",
+   "current_evidence": {"anchor_count": 0, "song_targets": "3 entering-tone syllables in yueding/012 (日 jat6 / 不 bat1 / 出 ceot1)", "coda_place_classifier": "NOT_BUILT", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2026-12-15"
+  },
+  "tone_contour_fidelity": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "ADVISORY->SOFT: sung nine-tone fixed-pitch minimal-set anchors recorded, tone classifier validated on singing material (spec 8.2), >=5 anchors per deviation mode",
+   "current_evidence": {"anchor_count": 0, "signal_gates_run": "verify_perceptual_gates_v1_out.json (2026-11-03: full-song DTW-RMSE 1.5-1.9% of ref mean, r>0.996 on 5 renders)", "fixed_pitch_test_set": "NOT_BUILT", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2026-12-15"
+  },
+  "tone_melody_coherence": {
+   "current_class": "ADVISORY",
+   "upgrade_criteria": "spec 8.3: >=100 native-annotated coherent/incoherent syllables AND finalized operational definition of lexical F0 excursion over sung pitch; runs phrase/line level only",
+   "current_evidence": {"anchor_count": 0, "operational_definition": "v0 declared in verify_perceptual_gates_v1.py (PENDING_FINALIZATION)", "holdout_agreement": null},
+   "last_validation": null,
+   "owner": "DSS core",
+   "target_date": "2027-01-31"
+  },
+  "naturalness": {
+   "current_class": "LISTENER",
+   "upgrade_criteria": "LISTENER dimensions do not upgrade; decided by periodic pure-listener review only (spec 3.1/7.4)",
+   "current_evidence": {"mechanism": "0-100 rating column in every protocol session sheet", "sessions": ["listening_sessions/pressed_axis_p1"]},
+   "last_validation": null,
+   "owner": "owner (primary listener)",
+   "target_date": null
+  }
+ }
+}

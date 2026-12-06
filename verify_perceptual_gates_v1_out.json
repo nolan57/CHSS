@@ -1,0 +1,2422 @@
+{
+ "schema_version": 1,
+ "protocol_version": "perceptual-gated-v0.1",
+ "spec": "docs/engineering/Perceptual-Gated Synthesis Loop Technical Specification.md (sections 6-8)",
+ "generated_utc": "2026-11-02T17:03:49.852108+00:00",
+ "seed": 20261103,
+ "material": [
+  {
+   "name": "reference_real",
+   "wav": "yueding_012_data/yueding_441_012.wav",
+   "role": "reference",
+   "sha16": "3d056292006df4e9"
+  },
+  {
+   "name": "render_baseline",
+   "wav": "yueding_012_render/blind_song_render/blind_a_baseline.wav",
+   "role": "render",
+   "sha16": "927ea1b5d3fb6eef"
+  },
+  {
+   "name": "render_p1_legacy",
+   "wav": "yueding_012_render/blind_pressed_render/p1_legacy_baseline.wav",
+   "role": "render",
+   "sha16": "bbd45cd30e281424"
+  },
+  {
+   "name": "render_p2_tefix",
+   "wav": "yueding_012_render/blind_pressed_render/p2_tefix.wav",
+   "role": "render",
+   "sha16": "f5d58b206e0dbebc"
+  },
+  {
+   "name": "render_p3_legacy_tail",
+   "wav": "yueding_012_render/blind_pressed_render/p3_legacy_tail.wav",
+   "role": "render",
+   "sha16": "fbf42d7e77c0875f"
+  },
+  {
+   "name": "render_p4_tefix_tail",
+   "wav": "yueding_012_render/blind_pressed_render/p4_tefix_tail.wav",
+   "role": "render",
+   "sha16": "b00ec250c5b9ecc3"
+  }
+ ],
+ "alignment": {
+  "method": "DTW on voiced pyin F0; TextGrid boundaries mapped ref->render via DTW path",
+  "sr": 44100,
+  "hop": 512
+ },
+ "gates": [
+  {
+   "dimension": "pressed_phonation",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "hnr_db_median": "two-sided (lower may indicate breathiness, higher may indicate pressed)",
+    "spectral_tilt_db_per_khz": "two-sided"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "reference_real": {
+     "hnr_db_median": 6.67,
+     "spectral_tilt_db_per_khz": -4.65,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.797,
+     "n_frames": 436
+    },
+    "render_baseline": {
+     "hnr_db_median": 6.08,
+     "spectral_tilt_db_per_khz": -3.74,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.42,
+     "n_frames": 375
+    },
+    "render_p1_legacy": {
+     "hnr_db_median": 5.96,
+     "spectral_tilt_db_per_khz": -3.6,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.407,
+     "n_frames": 422
+    },
+    "render_p2_tefix": {
+     "hnr_db_median": 6.95,
+     "spectral_tilt_db_per_khz": -6.02,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.406,
+     "n_frames": 422
+    },
+    "render_p3_legacy_tail": {
+     "hnr_db_median": 5.94,
+     "spectral_tilt_db_per_khz": -3.59,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.53,
+     "n_frames": 422
+    },
+    "render_p4_tefix_tail": {
+     "hnr_db_median": 6.84,
+     "spectral_tilt_db_per_khz": -6.02,
+     "jitter_pct_median": 0.579,
+     "shimmer_db_median": 0.513,
+     "n_frames": 422
+    }
+   },
+   "summary": {
+    "hnr_db_median_items": [
+     6.67,
+     6.08,
+     5.96,
+     6.95,
+     5.94,
+     6.84
+    ],
+    "hnr_ci95": [
+     6.108208333333334,
+     6.735083333333334
+    ]
+   },
+   "note": null
+  },
+  {
+   "dimension": "breathiness",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "hnr_db_median": "two-sided (lower may indicate breathiness, higher may indicate pressed)",
+    "spectral_tilt_db_per_khz": "two-sided"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "reference_real": {
+     "hnr_db_median": 6.67,
+     "spectral_tilt_db_per_khz": -4.65,
+     "f0_reliability": 0.784,
+     "status": "OK"
+    },
+    "render_baseline": {
+     "hnr_db_median": 6.08,
+     "spectral_tilt_db_per_khz": -3.74,
+     "f0_reliability": 0.881,
+     "status": "OK"
+    },
+    "render_p1_legacy": {
+     "hnr_db_median": 5.96,
+     "spectral_tilt_db_per_khz": -3.6,
+     "f0_reliability": 0.991,
+     "status": "OK"
+    },
+    "render_p2_tefix": {
+     "hnr_db_median": 6.95,
+     "spectral_tilt_db_per_khz": -6.02,
+     "f0_reliability": 0.991,
+     "status": "OK"
+    },
+    "render_p3_legacy_tail": {
+     "hnr_db_median": 5.94,
+     "spectral_tilt_db_per_khz": -3.59,
+     "f0_reliability": 0.991,
+     "status": "OK"
+    },
+    "render_p4_tefix_tail": {
+     "hnr_db_median": 6.84,
+     "spectral_tilt_db_per_khz": -6.02,
+     "f0_reliability": 0.991,
+     "status": "OK"
+    }
+   },
+   "summary": {
+    "hnr_db_median_items": [
+     6.67,
+     6.08,
+     5.96,
+     6.95,
+     5.94,
+     6.84
+    ],
+    "hnr_ci95": [
+     6.108208333333334,
+     6.735083333333334
+    ]
+   },
+   "note": null
+  },
+  {
+   "dimension": "tail_truncation",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "deviation_db_s": "upper-bound (positive = render decays less / swells into word-ends vs reference)"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "per_token": [
+     {
+      "item": "render_baseline",
+      "token": "明",
+      "render_slope_db_s": 10.4,
+      "ref_slope_db_s": 4.9,
+      "deviation_db_s": 5.5
+     },
+     {
+      "item": "render_baseline",
+      "token": "日",
+      "render_slope_db_s": 163.2,
+      "ref_slope_db_s": -70.9,
+      "deviation_db_s": 234.1
+     },
+     {
+      "item": "render_baseline",
+      "token": "天",
+      "render_slope_db_s": 40.0,
+      "ref_slope_db_s": -10.7,
+      "deviation_db_s": 50.7
+     },
+     {
+      "item": "render_baseline",
+      "token": "地",
+      "render_slope_db_s": -139.3,
+      "ref_slope_db_s": -26.1,
+      "deviation_db_s": -113.2
+     },
+     {
+      "item": "render_baseline",
+      "token": "只",
+      "render_slope_db_s": 10.8,
+      "ref_slope_db_s": -68.6,
+      "deviation_db_s": 79.4
+     },
+     {
+      "item": "render_baseline",
+      "token": "恐",
+      "render_slope_db_s": -30.2,
+      "ref_slope_db_s": -69.6,
+      "deviation_db_s": 39.4
+     },
+     {
+      "item": "render_baseline",
+      "token": "怕",
+      "render_slope_db_s": -2.6,
+      "ref_slope_db_s": 7.0,
+      "deviation_db_s": -9.6
+     },
+     {
+      "item": "render_baseline",
+      "token": "認",
+      "render_slope_db_s": -104.6,
+      "ref_slope_db_s": 16.2,
+      "deviation_db_s": -120.8
+     },
+     {
+      "item": "render_baseline",
+      "token": "不",
+      "render_slope_db_s": -214.8,
+      "ref_slope_db_s": -20.9,
+      "deviation_db_s": -193.9
+     },
+     {
+      "item": "render_baseline",
+      "token": "出",
+      "render_slope_db_s": -12.4,
+      "ref_slope_db_s": -121.3,
+      "deviation_db_s": 108.9
+     },
+     {
+      "item": "render_baseline",
+      "token": "自",
+      "render_slope_db_s": 23.5,
+      "ref_slope_db_s": -129.9,
+      "deviation_db_s": 153.4
+     },
+     {
+      "item": "render_baseline",
+      "token": "己",
+      "render_slope_db_s": -8.8,
+      "ref_slope_db_s": -63.9,
+      "deviation_db_s": 55.1
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "明",
+      "render_slope_db_s": 10.5,
+      "ref_slope_db_s": 4.9,
+      "deviation_db_s": 5.6
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "日",
+      "render_slope_db_s": 2.4,
+      "ref_slope_db_s": -70.9,
+      "deviation_db_s": 73.3
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "天",
+      "render_slope_db_s": 94.9,
+      "ref_slope_db_s": -10.7,
+      "deviation_db_s": 105.6
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "地",
+      "render_slope_db_s": -145.3,
+      "ref_slope_db_s": -26.1,
+      "deviation_db_s": -119.2
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "只",
+      "render_slope_db_s": 10.8,
+      "ref_slope_db_s": -68.6,
+      "deviation_db_s": 79.4
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "恐",
+      "render_slope_db_s": -30.2,
+      "ref_slope_db_s": -69.6,
+      "deviation_db_s": 39.4
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "怕",
+      "render_slope_db_s": -7.0,
+      "ref_slope_db_s": 7.0,
+      "deviation_db_s": -14.0
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "認",
+      "render_slope_db_s": 29.5,
+      "ref_slope_db_s": 16.2,
+      "deviation_db_s": 13.3
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "不",
+      "render_slope_db_s": -36.0,
+      "ref_slope_db_s": -20.9,
+      "deviation_db_s": -15.1
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "出",
+      "render_slope_db_s": 10.2,
+      "ref_slope_db_s": -121.3,
+      "deviation_db_s": 131.5
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "自",
+      "render_slope_db_s": 24.6,
+      "ref_slope_db_s": -129.9,
+      "deviation_db_s": 154.5
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "己",
+      "render_slope_db_s": 1.7,
+      "ref_slope_db_s": -63.9,
+      "deviation_db_s": 65.6
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "明",
+      "render_slope_db_s": 9.3,
+      "ref_slope_db_s": 4.9,
+      "deviation_db_s": 4.4
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "日",
+      "render_slope_db_s": 2.2,
+      "ref_slope_db_s": -70.9,
+      "deviation_db_s": 73.1
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "天",
+      "render_slope_db_s": -13.5,
+      "ref_slope_db_s": -10.7,
+      "deviation_db_s": -2.8
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "地",
+      "render_slope_db_s": -149.7,
+      "ref_slope_db_s": -26.1,
+      "deviation_db_s": -123.6
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "只",
+      "render_slope_db_s": 6.0,
+      "ref_slope_db_s": -68.6,
+      "deviation_db_s": 74.6
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "恐",
+      "render_slope_db_s": -31.5,
+      "ref_slope_db_s": -69.6,
+      "deviation_db_s": 38.1
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "怕",
+      "render_slope_db_s": 1.1,
+      "ref_slope_db_s": 7.0,
+      "deviation_db_s": -5.9
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "認",
+      "render_slope_db_s": 37.9,
+      "ref_slope_db_s": 16.2,
+      "deviation_db_s": 21.7
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "不",
+      "render_slope_db_s": -34.4,
+      "ref_slope_db_s": -20.9,
+      "deviation_db_s": -13.5
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "出",
+      "render_slope_db_s": -2.7,
+      "ref_slope_db_s": -121.3,
+      "deviation_db_s": 118.6
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "自",
+      "render_slope_db_s": 23.8,
+      "ref_slope_db_s": -129.9,
+      "deviation_db_s": 153.7
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "己",
+      "render_slope_db_s": 2.1,
+      "ref_slope_db_s": -63.9,
+      "deviation_db_s": 66.0
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "明",
+      "render_slope_db_s": 10.5,
+      "ref_slope_db_s": 4.9,
+      "deviation_db_s": 5.6
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "日",
+      "render_slope_db_s": 38.8,
+      "ref_slope_db_s": -70.9,
+      "deviation_db_s": 109.7
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "天",
+      "render_slope_db_s": 84.1,
+      "ref_slope_db_s": -10.7,
+      "deviation_db_s": 94.8
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "地",
+      "render_slope_db_s": -126.0,
+      "ref_slope_db_s": -26.1,
+      "deviation_db_s": -99.9
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "只",
+      "render_slope_db_s": -14.2,
+      "ref_slope_db_s": -68.6,
+      "deviation_db_s": 54.4
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "恐",
+      "render_slope_db_s": -30.2,
+      "ref_slope_db_s": -69.6,
+      "deviation_db_s": 39.4
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "怕",
+      "render_slope_db_s": -17.3,
+      "ref_slope_db_s": 7.0,
+      "deviation_db_s": -24.3
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "認",
+      "render_slope_db_s": 53.5,
+      "ref_slope_db_s": 16.2,
+      "deviation_db_s": 37.3
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "不",
+      "render_slope_db_s": -39.9,
+      "ref_slope_db_s": -20.9,
+      "deviation_db_s": -19.0
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "出",
+      "render_slope_db_s": 27.5,
+      "ref_slope_db_s": -121.3,
+      "deviation_db_s": 148.8
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "自",
+      "render_slope_db_s": 37.0,
+      "ref_slope_db_s": -129.9,
+      "deviation_db_s": 166.9
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "己",
+      "render_slope_db_s": 16.5,
+      "ref_slope_db_s": -63.9,
+      "deviation_db_s": 80.4
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "明",
+      "render_slope_db_s": 9.2,
+      "ref_slope_db_s": 4.9,
+      "deviation_db_s": 4.3
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "日",
+      "render_slope_db_s": 38.5,
+      "ref_slope_db_s": -70.9,
+      "deviation_db_s": 109.4
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "天",
+      "render_slope_db_s": -53.4,
+      "ref_slope_db_s": -10.7,
+      "deviation_db_s": -42.7
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "地",
+      "render_slope_db_s": -118.8,
+      "ref_slope_db_s": -26.1,
+      "deviation_db_s": -92.7
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "只",
+      "render_slope_db_s": -10.8,
+      "ref_slope_db_s": -68.6,
+      "deviation_db_s": 57.8
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "恐",
+      "render_slope_db_s": -31.5,
+      "ref_slope_db_s": -69.6,
+      "deviation_db_s": 38.1
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "怕",
+      "render_slope_db_s": -5.7,
+      "ref_slope_db_s": 7.0,
+      "deviation_db_s": -12.7
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "認",
+      "render_slope_db_s": 62.3,
+      "ref_slope_db_s": 16.2,
+      "deviation_db_s": 46.1
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "不",
+      "render_slope_db_s": -27.1,
+      "ref_slope_db_s": -20.9,
+      "deviation_db_s": -6.2
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "出",
+      "render_slope_db_s": 34.5,
+      "ref_slope_db_s": -121.3,
+      "deviation_db_s": 155.8
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "自",
+      "render_slope_db_s": 36.1,
+      "ref_slope_db_s": -129.9,
+      "deviation_db_s": 166.0
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "己",
+      "render_slope_db_s": 17.4,
+      "ref_slope_db_s": -63.9,
+      "deviation_db_s": 81.3
+     }
+    ]
+   },
+   "summary": {
+    "n_pairs": 60,
+    "deviation_mean_db_s": 38.5,
+    "deviation_max_db_s": 234.1,
+    "deviation_ci95": [
+     18.6355,
+     57.87025
+    ]
+   },
+   "note": null
+  },
+  {
+   "dimension": "entering_tone_coda_integrity",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "duration_ratio": "two-sided",
+    "closure_slope_db_s": "lower-bound (spec suggests >= 70 % of ref)",
+    "burst_excess_db": "upper-bound (spec suggests < floor + 3 dB)",
+    "vowel_end_f1_f2": "two-sided"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "per_syllable": [
+     {
+      "item": "reference_real",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.389,
+      "closure_slope_db_s": -185.2,
+      "floor_db": -50.4,
+      "burst_excess_db": 22.56,
+      "vowel_end_f1_hz": 339.9,
+      "vowel_end_f2_hz": 1106.7,
+      "status": "OK"
+     },
+     {
+      "item": "reference_real",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.43,
+      "closure_slope_db_s": -96.9,
+      "floor_db": -45.1,
+      "burst_excess_db": 17.53,
+      "vowel_end_f1_hz": 275.6,
+      "vowel_end_f2_hz": 1085.4,
+      "status": "OK"
+     },
+     {
+      "item": "reference_real",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.395,
+      "closure_slope_db_s": -85.1,
+      "floor_db": -55.3,
+      "burst_excess_db": 16.73,
+      "vowel_end_f1_hz": 307.4,
+      "vowel_end_f2_hz": 1104.4,
+      "status": "OK"
+     },
+     {
+      "item": "render_baseline",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.488,
+      "closure_slope_db_s": 449.8,
+      "floor_db": -53.1,
+      "burst_excess_db": 22.46,
+      "vowel_end_f1_hz": 294.5,
+      "vowel_end_f2_hz": 1681.6,
+      "status": "OK"
+     },
+     {
+      "item": "render_baseline",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.348,
+      "closure_slope_db_s": 604.0,
+      "floor_db": -50.7,
+      "burst_excess_db": 13.0,
+      "vowel_end_f1_hz": 302.4,
+      "vowel_end_f2_hz": 856.2,
+      "status": "OK"
+     },
+     {
+      "item": "render_baseline",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.325,
+      "closure_slope_db_s": -403.1,
+      "floor_db": -69.4,
+      "burst_excess_db": -8.9,
+      "vowel_end_f1_hz": 278.8,
+      "vowel_end_f2_hz": 1941.0,
+      "status": "OK"
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.406,
+      "closure_slope_db_s": -32.2,
+      "floor_db": -35.0,
+      "burst_excess_db": 4.37,
+      "vowel_end_f1_hz": 477.5,
+      "vowel_end_f2_hz": 939.0,
+      "status": "OK"
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.441,
+      "closure_slope_db_s": -263.2,
+      "floor_db": -40.3,
+      "burst_excess_db": 4.86,
+      "vowel_end_f1_hz": 254.8,
+      "vowel_end_f2_hz": 1045.5,
+      "status": "OK"
+     },
+     {
+      "item": "render_p1_legacy",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.383,
+      "closure_slope_db_s": 79.5,
+      "floor_db": -38.2,
+      "burst_excess_db": 2.36,
+      "vowel_end_f1_hz": 287.9,
+      "vowel_end_f2_hz": 1973.3,
+      "status": "OK"
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.406,
+      "closure_slope_db_s": -77.9,
+      "floor_db": -36.7,
+      "burst_excess_db": 4.55,
+      "vowel_end_f1_hz": 309.2,
+      "vowel_end_f2_hz": 960.6,
+      "status": "OK"
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.441,
+      "closure_slope_db_s": -243.1,
+      "floor_db": -40.6,
+      "burst_excess_db": 5.63,
+      "vowel_end_f1_hz": 263.2,
+      "vowel_end_f2_hz": 1182.3,
+      "status": "OK"
+     },
+     {
+      "item": "render_p2_tefix",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.348,
+      "closure_slope_db_s": 62.5,
+      "floor_db": -41.8,
+      "burst_excess_db": 6.58,
+      "vowel_end_f1_hz": 276.7,
+      "vowel_end_f2_hz": 2118.2,
+      "status": "OK"
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.406,
+      "closure_slope_db_s": -32.2,
+      "floor_db": -35.0,
+      "burst_excess_db": 4.36,
+      "vowel_end_f1_hz": 477.5,
+      "vowel_end_f2_hz": 939.0,
+      "status": "OK"
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.441,
+      "closure_slope_db_s": -281.9,
+      "floor_db": -41.6,
+      "burst_excess_db": 4.41,
+      "vowel_end_f1_hz": 253.6,
+      "vowel_end_f2_hz": 1045.4,
+      "status": "OK"
+     },
+     {
+      "item": "render_p3_legacy_tail",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.383,
+      "closure_slope_db_s": 79.5,
+      "floor_db": -38.2,
+      "burst_excess_db": 2.36,
+      "vowel_end_f1_hz": 287.9,
+      "vowel_end_f2_hz": 1973.3,
+      "status": "OK"
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "日",
+      "coda": "t",
+      "dur_s": 0.406,
+      "closure_slope_db_s": -77.9,
+      "floor_db": -36.7,
+      "burst_excess_db": 4.54,
+      "vowel_end_f1_hz": 309.2,
+      "vowel_end_f2_hz": 960.6,
+      "status": "OK"
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "不",
+      "coda": "t",
+      "dur_s": 0.43,
+      "closure_slope_db_s": -251.1,
+      "floor_db": -41.7,
+      "burst_excess_db": 4.85,
+      "vowel_end_f1_hz": 263.1,
+      "vowel_end_f2_hz": 1041.6,
+      "status": "OK"
+     },
+     {
+      "item": "render_p4_tefix_tail",
+      "token": "出",
+      "coda": "t",
+      "dur_s": 0.36,
+      "closure_slope_db_s": 62.5,
+      "floor_db": -41.8,
+      "burst_excess_db": 6.58,
+      "vowel_end_f1_hz": 276.7,
+      "vowel_end_f2_hz": 2118.3,
+      "status": "OK"
+     }
+    ],
+    "n_entering_targets": 3,
+    "coda_place_classifier": "NOT_BUILT (open dependency, spec 8.1)"
+   },
+   "summary": {
+    "n_measured": 18,
+    "burst_excess_db_values": [
+     22.56,
+     17.53,
+     16.73,
+     22.46,
+     13.0,
+     -8.9,
+     4.37,
+     4.86,
+     2.36,
+     4.55,
+     5.63,
+     6.58,
+     4.36,
+     4.41,
+     2.36,
+     4.54,
+     4.85,
+     6.58
+    ],
+    "burst_ci95": [
+     4.694180555555555,
+     11.296430555555554
+    ]
+   },
+   "note": null
+  },
+  {
+   "dimension": "tone_contour_fidelity",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "dtw_rmse_pct_of_ref_mean": "upper-bound (spec suggests < 15 %)",
+    "f0_corr_log": "lower-bound (spec suggests > 0.85)",
+    "register_compression_pct": "upper-bound (spec suggests < 30 %)"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "reference_real": {
+     "status": "REFERENCE"
+    },
+    "render_baseline": {
+     "status": "OK",
+     "dtw_rmse_hz": 5.89,
+     "dtw_rmse_pct_of_ref_mean": 1.83,
+     "f0_corr_log": 0.9969,
+     "register_span_ref_hz": [
+      245.5,
+      416.5
+     ],
+     "register_span_hz": [
+      229.6,
+      414.1
+     ],
+     "register_compression_pct": -7.9,
+     "n_pairs": 498
+    },
+    "render_p1_legacy": {
+     "status": "OK",
+     "dtw_rmse_hz": 4.72,
+     "dtw_rmse_pct_of_ref_mean": 1.47,
+     "f0_corr_log": 0.9978,
+     "register_span_ref_hz": [
+      245.5,
+      416.5
+     ],
+     "register_span_hz": [
+      246.2,
+      414.1
+     ],
+     "register_compression_pct": 1.8,
+     "n_pairs": 511
+    },
+    "render_p2_tefix": {
+     "status": "OK",
+     "dtw_rmse_hz": 6.17,
+     "dtw_rmse_pct_of_ref_mean": 1.92,
+     "f0_corr_log": 0.9966,
+     "register_span_ref_hz": [
+      245.5,
+      416.5
+     ],
+     "register_span_hz": [
+      245.7,
+      414.1
+     ],
+     "register_compression_pct": 1.5,
+     "n_pairs": 527
+    },
+    "render_p3_legacy_tail": {
+     "status": "OK",
+     "dtw_rmse_hz": 4.82,
+     "dtw_rmse_pct_of_ref_mean": 1.5,
+     "f0_corr_log": 0.9976,
+     "register_span_ref_hz": [
+      245.5,
+      416.5
+     ],
+     "register_span_hz": [
+      246.2,
+      414.1
+     ],
+     "register_compression_pct": 1.8,
+     "n_pairs": 509
+    },
+    "render_p4_tefix_tail": {
+     "status": "OK",
+     "dtw_rmse_hz": 6.14,
+     "dtw_rmse_pct_of_ref_mean": 1.91,
+     "f0_corr_log": 0.9967,
+     "register_span_ref_hz": [
+      245.5,
+      416.5
+     ],
+     "register_span_hz": [
+      245.7,
+      414.1
+     ],
+     "register_compression_pct": 1.5,
+     "n_pairs": 528
+    }
+   },
+   "summary": {
+    "n_items_ok": 5,
+    "dtw_rmse_pct_values": [
+     1.83,
+     1.47,
+     1.92,
+     1.5,
+     1.91
+    ],
+    "rmse_ci95": [
+     1.56,
+     1.8960000000000001
+    ]
+   },
+   "note": null
+  },
+  {
+   "dimension": "tone_melody_coherence",
+   "gate_class": "ADVISORY",
+   "calibration_status": "PENDING_CALIBRATION",
+   "status": "EVIDENCE_ONLY",
+   "directionality": {
+    "direction_consistency": "lower-bound (spec suggests >= 90 %)",
+    "magnitude_ratio": "two-sided (spec suggests [0.5, 2.0])"
+   },
+   "threshold": null,
+   "threshold_note": "PENDING_CALIBRATION - advisory evidence only (spec 5.4)",
+   "per_item": {
+    "render_baseline": {
+     "rows": [
+      {
+       "token": "明",
+       "lexical_tone": 4,
+       "lexical_direction": "fall",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 180.2,
+       "ref_excursion_cents": 173.3,
+       "magnitude_ratio": 1.04,
+       "status": "OK"
+      },
+      {
+       "token": "日",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 499.1,
+       "ref_excursion_cents": 547.6,
+       "magnitude_ratio": 0.91,
+       "status": "OK"
+      },
+      {
+       "token": "天",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 117.8,
+       "ref_excursion_cents": 221.8,
+       "magnitude_ratio": 0.53,
+       "status": "OK"
+      },
+      {
+       "token": "地",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 214.9,
+       "magnitude_ratio": 0.87,
+       "status": "OK"
+      },
+      {
+       "token": "只",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 291.1,
+       "ref_excursion_cents": 180.2,
+       "magnitude_ratio": 1.62,
+       "status": "OK"
+      },
+      {
+       "token": "恐",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 249.5,
+       "ref_excursion_cents": 270.3,
+       "magnitude_ratio": 0.92,
+       "status": "OK"
+      },
+      {
+       "token": "怕",
+       "lexical_tone": 3,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 76.2,
+       "ref_excursion_cents": 90.1,
+       "magnitude_ratio": 0.85,
+       "status": "OK"
+      },
+      {
+       "token": "認",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 180.2,
+       "ref_excursion_cents": 76.2,
+       "magnitude_ratio": 2.36,
+       "status": "OK"
+      },
+      {
+       "token": "不",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 131.7,
+       "ref_excursion_cents": 235.7,
+       "magnitude_ratio": 0.56,
+       "status": "OK"
+      },
+      {
+       "token": "出",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 90.1,
+       "ref_excursion_cents": 104.0,
+       "magnitude_ratio": 0.87,
+       "status": "OK"
+      },
+      {
+       "token": "自",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 194.1,
+       "ref_excursion_cents": 187.1,
+       "magnitude_ratio": 1.04,
+       "status": "OK"
+      },
+      {
+       "token": "己",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 318.8,
+       "ref_excursion_cents": 346.6,
+       "magnitude_ratio": 0.92,
+       "status": "OK"
+      }
+     ],
+     "direction_consistency": 0.917,
+     "n_tokens": 12
+    },
+    "render_p1_legacy": {
+     "rows": [
+      {
+       "token": "明",
+       "lexical_tone": 4,
+       "lexical_direction": "fall",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 180.2,
+       "ref_excursion_cents": 173.3,
+       "magnitude_ratio": 1.04,
+       "status": "OK"
+      },
+      {
+       "token": "日",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 519.9,
+       "ref_excursion_cents": 547.6,
+       "magnitude_ratio": 0.95,
+       "status": "OK"
+      },
+      {
+       "token": "天",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 221.8,
+       "magnitude_ratio": 0.84,
+       "status": "OK"
+      },
+      {
+       "token": "地",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 194.1,
+       "ref_excursion_cents": 214.9,
+       "magnitude_ratio": 0.9,
+       "status": "OK"
+      },
+      {
+       "token": "只",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 291.1,
+       "ref_excursion_cents": 180.2,
+       "magnitude_ratio": 1.62,
+       "status": "OK"
+      },
+      {
+       "token": "恐",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 242.6,
+       "ref_excursion_cents": 270.3,
+       "magnitude_ratio": 0.9,
+       "status": "OK"
+      },
+      {
+       "token": "怕",
+       "lexical_tone": 3,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 76.2,
+       "ref_excursion_cents": 90.1,
+       "magnitude_ratio": 0.85,
+       "status": "OK"
+      },
+      {
+       "token": "認",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 173.3,
+       "ref_excursion_cents": 76.2,
+       "magnitude_ratio": 2.27,
+       "status": "OK"
+      },
+      {
+       "token": "不",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 228.7,
+       "ref_excursion_cents": 235.7,
+       "magnitude_ratio": 0.97,
+       "status": "OK"
+      },
+      {
+       "token": "出",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 97.0,
+       "ref_excursion_cents": 104.0,
+       "magnitude_ratio": 0.93,
+       "status": "OK"
+      },
+      {
+       "token": "自",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "level",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 228.7,
+       "ref_excursion_cents": 187.1,
+       "magnitude_ratio": 1.22,
+       "status": "OK"
+      },
+      {
+       "token": "己",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 284.2,
+       "ref_excursion_cents": 346.6,
+       "magnitude_ratio": 0.82,
+       "status": "OK"
+      }
+     ],
+     "direction_consistency": 0.917,
+     "n_tokens": 12
+    },
+    "render_p2_tefix": {
+     "rows": [
+      {
+       "token": "明",
+       "lexical_tone": 4,
+       "lexical_direction": "fall",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 173.3,
+       "magnitude_ratio": 1.08,
+       "status": "OK"
+      },
+      {
+       "token": "日",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 512.9,
+       "ref_excursion_cents": 547.6,
+       "magnitude_ratio": 0.94,
+       "status": "OK"
+      },
+      {
+       "token": "天",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 131.7,
+       "ref_excursion_cents": 221.8,
+       "magnitude_ratio": 0.59,
+       "status": "OK"
+      },
+      {
+       "token": "地",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 138.6,
+       "ref_excursion_cents": 214.9,
+       "magnitude_ratio": 0.65,
+       "status": "OK"
+      },
+      {
+       "token": "只",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 173.3,
+       "ref_excursion_cents": 180.2,
+       "magnitude_ratio": 0.96,
+       "status": "OK"
+      },
+      {
+       "token": "恐",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 249.5,
+       "ref_excursion_cents": 270.3,
+       "magnitude_ratio": 0.92,
+       "status": "OK"
+      },
+      {
+       "token": "怕",
+       "lexical_tone": 3,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 90.1,
+       "ref_excursion_cents": 90.1,
+       "magnitude_ratio": 1.0,
+       "status": "OK"
+      },
+      {
+       "token": "認",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 159.4,
+       "ref_excursion_cents": 76.2,
+       "magnitude_ratio": 2.09,
+       "status": "OK"
+      },
+      {
+       "token": "不",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 235.7,
+       "ref_excursion_cents": 235.7,
+       "magnitude_ratio": 1.0,
+       "status": "OK"
+      },
+      {
+       "token": "出",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 180.2,
+       "ref_excursion_cents": 104.0,
+       "magnitude_ratio": 1.73,
+       "status": "OK"
+      },
+      {
+       "token": "自",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 214.9,
+       "ref_excursion_cents": 187.1,
+       "magnitude_ratio": 1.15,
+       "status": "OK"
+      },
+      {
+       "token": "己",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 325.8,
+       "ref_excursion_cents": 346.6,
+       "magnitude_ratio": 0.94,
+       "status": "OK"
+      }
+     ],
+     "direction_consistency": 0.917,
+     "n_tokens": 12
+    },
+    "render_p3_legacy_tail": {
+     "rows": [
+      {
+       "token": "明",
+       "lexical_tone": 4,
+       "lexical_direction": "fall",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 180.2,
+       "ref_excursion_cents": 173.3,
+       "magnitude_ratio": 1.04,
+       "status": "OK"
+      },
+      {
+       "token": "日",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 519.9,
+       "ref_excursion_cents": 547.6,
+       "magnitude_ratio": 0.95,
+       "status": "OK"
+      },
+      {
+       "token": "天",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 221.8,
+       "magnitude_ratio": 0.84,
+       "status": "OK"
+      },
+      {
+       "token": "地",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 194.1,
+       "ref_excursion_cents": 214.9,
+       "magnitude_ratio": 0.9,
+       "status": "OK"
+      },
+      {
+       "token": "只",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 173.3,
+       "ref_excursion_cents": 180.2,
+       "magnitude_ratio": 0.96,
+       "status": "OK"
+      },
+      {
+       "token": "恐",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 242.6,
+       "ref_excursion_cents": 270.3,
+       "magnitude_ratio": 0.9,
+       "status": "OK"
+      },
+      {
+       "token": "怕",
+       "lexical_tone": 3,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 76.2,
+       "ref_excursion_cents": 90.1,
+       "magnitude_ratio": 0.85,
+       "status": "OK"
+      },
+      {
+       "token": "認",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 131.7,
+       "ref_excursion_cents": 76.2,
+       "magnitude_ratio": 1.73,
+       "status": "OK"
+      },
+      {
+       "token": "不",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 228.7,
+       "ref_excursion_cents": 235.7,
+       "magnitude_ratio": 0.97,
+       "status": "OK"
+      },
+      {
+       "token": "出",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 194.1,
+       "ref_excursion_cents": 104.0,
+       "magnitude_ratio": 1.87,
+       "status": "OK"
+      },
+      {
+       "token": "自",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 228.7,
+       "ref_excursion_cents": 187.1,
+       "magnitude_ratio": 1.22,
+       "status": "OK"
+      },
+      {
+       "token": "己",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 284.2,
+       "ref_excursion_cents": 346.6,
+       "magnitude_ratio": 0.82,
+       "status": "OK"
+      }
+     ],
+     "direction_consistency": 0.917,
+     "n_tokens": 12
+    },
+    "render_p4_tefix_tail": {
+     "rows": [
+      {
+       "token": "明",
+       "lexical_tone": 4,
+       "lexical_direction": "fall",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 173.3,
+       "magnitude_ratio": 1.08,
+       "status": "OK"
+      },
+      {
+       "token": "日",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 512.9,
+       "ref_excursion_cents": 547.6,
+       "magnitude_ratio": 0.94,
+       "status": "OK"
+      },
+      {
+       "token": "天",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 145.6,
+       "ref_excursion_cents": 221.8,
+       "magnitude_ratio": 0.66,
+       "status": "OK"
+      },
+      {
+       "token": "地",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 124.8,
+       "ref_excursion_cents": 214.9,
+       "magnitude_ratio": 0.58,
+       "status": "OK"
+      },
+      {
+       "token": "只",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 235.7,
+       "ref_excursion_cents": 180.2,
+       "magnitude_ratio": 1.31,
+       "status": "OK"
+      },
+      {
+       "token": "恐",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 249.5,
+       "ref_excursion_cents": 270.3,
+       "magnitude_ratio": 0.92,
+       "status": "OK"
+      },
+      {
+       "token": "怕",
+       "lexical_tone": 3,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 90.1,
+       "ref_excursion_cents": 90.1,
+       "magnitude_ratio": 1.0,
+       "status": "OK"
+      },
+      {
+       "token": "認",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 145.6,
+       "ref_excursion_cents": 76.2,
+       "magnitude_ratio": 1.91,
+       "status": "OK"
+      },
+      {
+       "token": "不",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 235.7,
+       "ref_excursion_cents": 235.7,
+       "magnitude_ratio": 1.0,
+       "status": "OK"
+      },
+      {
+       "token": "出",
+       "lexical_tone": 1,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "fall",
+       "render_excursion_cents": 187.1,
+       "ref_excursion_cents": 104.0,
+       "magnitude_ratio": 1.8,
+       "status": "OK"
+      },
+      {
+       "token": "自",
+       "lexical_tone": 6,
+       "lexical_direction": "level",
+       "render_dir_sign": "fall",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 214.9,
+       "ref_excursion_cents": 187.1,
+       "magnitude_ratio": 1.15,
+       "status": "OK"
+      },
+      {
+       "token": "己",
+       "lexical_tone": 2,
+       "lexical_direction": "rise",
+       "render_dir_sign": "rise",
+       "ref_dir_sign": "rise",
+       "render_excursion_cents": 325.8,
+       "ref_excursion_cents": 346.6,
+       "magnitude_ratio": 0.94,
+       "status": "OK"
+      }
+     ],
+     "direction_consistency": 0.917,
+     "n_tokens": 12
+    }
+   },
+   "summary": {
+    "dimension": "tone_melody_coherence",
+    "gate_class": "ADVISORY",
+    "calibration_status": "PENDING_CALIBRATION",
+    "level": "phrase/line (does not block single syllables, spec 8.3)",
+    "operational_definition": {
+     "direction": "sign of linear F0 slope (cents/s) over the DTW-mapped token span",
+     "magnitude_ratio": "render excursion / reference excursion in cents over the token span (v0 definition, PENDING_FINALIZATION)"
+    },
+    "per_item": {
+     "render_baseline": {
+      "rows": [
+       {
+        "token": "明",
+        "lexical_tone": 4,
+        "lexical_direction": "fall",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 180.2,
+        "ref_excursion_cents": 173.3,
+        "magnitude_ratio": 1.04,
+        "status": "OK"
+       },
+       {
+        "token": "日",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 499.1,
+        "ref_excursion_cents": 547.6,
+        "magnitude_ratio": 0.91,
+        "status": "OK"
+       },
+       {
+        "token": "天",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 117.8,
+        "ref_excursion_cents": 221.8,
+        "magnitude_ratio": 0.53,
+        "status": "OK"
+       },
+       {
+        "token": "地",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 214.9,
+        "magnitude_ratio": 0.87,
+        "status": "OK"
+       },
+       {
+        "token": "只",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 291.1,
+        "ref_excursion_cents": 180.2,
+        "magnitude_ratio": 1.62,
+        "status": "OK"
+       },
+       {
+        "token": "恐",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 249.5,
+        "ref_excursion_cents": 270.3,
+        "magnitude_ratio": 0.92,
+        "status": "OK"
+       },
+       {
+        "token": "怕",
+        "lexical_tone": 3,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 76.2,
+        "ref_excursion_cents": 90.1,
+        "magnitude_ratio": 0.85,
+        "status": "OK"
+       },
+       {
+        "token": "認",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 180.2,
+        "ref_excursion_cents": 76.2,
+        "magnitude_ratio": 2.36,
+        "status": "OK"
+       },
+       {
+        "token": "不",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 131.7,
+        "ref_excursion_cents": 235.7,
+        "magnitude_ratio": 0.56,
+        "status": "OK"
+       },
+       {
+        "token": "出",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 90.1,
+        "ref_excursion_cents": 104.0,
+        "magnitude_ratio": 0.87,
+        "status": "OK"
+       },
+       {
+        "token": "自",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 194.1,
+        "ref_excursion_cents": 187.1,
+        "magnitude_ratio": 1.04,
+        "status": "OK"
+       },
+       {
+        "token": "己",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 318.8,
+        "ref_excursion_cents": 346.6,
+        "magnitude_ratio": 0.92,
+        "status": "OK"
+       }
+      ],
+      "direction_consistency": 0.917,
+      "n_tokens": 12
+     },
+     "render_p1_legacy": {
+      "rows": [
+       {
+        "token": "明",
+        "lexical_tone": 4,
+        "lexical_direction": "fall",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 180.2,
+        "ref_excursion_cents": 173.3,
+        "magnitude_ratio": 1.04,
+        "status": "OK"
+       },
+       {
+        "token": "日",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 519.9,
+        "ref_excursion_cents": 547.6,
+        "magnitude_ratio": 0.95,
+        "status": "OK"
+       },
+       {
+        "token": "天",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 221.8,
+        "magnitude_ratio": 0.84,
+        "status": "OK"
+       },
+       {
+        "token": "地",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 194.1,
+        "ref_excursion_cents": 214.9,
+        "magnitude_ratio": 0.9,
+        "status": "OK"
+       },
+       {
+        "token": "只",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 291.1,
+        "ref_excursion_cents": 180.2,
+        "magnitude_ratio": 1.62,
+        "status": "OK"
+       },
+       {
+        "token": "恐",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 242.6,
+        "ref_excursion_cents": 270.3,
+        "magnitude_ratio": 0.9,
+        "status": "OK"
+       },
+       {
+        "token": "怕",
+        "lexical_tone": 3,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 76.2,
+        "ref_excursion_cents": 90.1,
+        "magnitude_ratio": 0.85,
+        "status": "OK"
+       },
+       {
+        "token": "認",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 173.3,
+        "ref_excursion_cents": 76.2,
+        "magnitude_ratio": 2.27,
+        "status": "OK"
+       },
+       {
+        "token": "不",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 228.7,
+        "ref_excursion_cents": 235.7,
+        "magnitude_ratio": 0.97,
+        "status": "OK"
+       },
+       {
+        "token": "出",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 97.0,
+        "ref_excursion_cents": 104.0,
+        "magnitude_ratio": 0.93,
+        "status": "OK"
+       },
+       {
+        "token": "自",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "level",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 228.7,
+        "ref_excursion_cents": 187.1,
+        "magnitude_ratio": 1.22,
+        "status": "OK"
+       },
+       {
+        "token": "己",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 284.2,
+        "ref_excursion_cents": 346.6,
+        "magnitude_ratio": 0.82,
+        "status": "OK"
+       }
+      ],
+      "direction_consistency": 0.917,
+      "n_tokens": 12
+     },
+     "render_p2_tefix": {
+      "rows": [
+       {
+        "token": "明",
+        "lexical_tone": 4,
+        "lexical_direction": "fall",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 173.3,
+        "magnitude_ratio": 1.08,
+        "status": "OK"
+       },
+       {
+        "token": "日",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 512.9,
+        "ref_excursion_cents": 547.6,
+        "magnitude_ratio": 0.94,
+        "status": "OK"
+       },
+       {
+        "token": "天",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 131.7,
+        "ref_excursion_cents": 221.8,
+        "magnitude_ratio": 0.59,
+        "status": "OK"
+       },
+       {
+        "token": "地",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 138.6,
+        "ref_excursion_cents": 214.9,
+        "magnitude_ratio": 0.65,
+        "status": "OK"
+       },
+       {
+        "token": "只",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 173.3,
+        "ref_excursion_cents": 180.2,
+        "magnitude_ratio": 0.96,
+        "status": "OK"
+       },
+       {
+        "token": "恐",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 249.5,
+        "ref_excursion_cents": 270.3,
+        "magnitude_ratio": 0.92,
+        "status": "OK"
+       },
+       {
+        "token": "怕",
+        "lexical_tone": 3,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 90.1,
+        "ref_excursion_cents": 90.1,
+        "magnitude_ratio": 1.0,
+        "status": "OK"
+       },
+       {
+        "token": "認",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 159.4,
+        "ref_excursion_cents": 76.2,
+        "magnitude_ratio": 2.09,
+        "status": "OK"
+       },
+       {
+        "token": "不",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 235.7,
+        "ref_excursion_cents": 235.7,
+        "magnitude_ratio": 1.0,
+        "status": "OK"
+       },
+       {
+        "token": "出",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 180.2,
+        "ref_excursion_cents": 104.0,
+        "magnitude_ratio": 1.73,
+        "status": "OK"
+       },
+       {
+        "token": "自",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 214.9,
+        "ref_excursion_cents": 187.1,
+        "magnitude_ratio": 1.15,
+        "status": "OK"
+       },
+       {
+        "token": "己",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 325.8,
+        "ref_excursion_cents": 346.6,
+        "magnitude_ratio": 0.94,
+        "status": "OK"
+       }
+      ],
+      "direction_consistency": 0.917,
+      "n_tokens": 12
+     },
+     "render_p3_legacy_tail": {
+      "rows": [
+       {
+        "token": "明",
+        "lexical_tone": 4,
+        "lexical_direction": "fall",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 180.2,
+        "ref_excursion_cents": 173.3,
+        "magnitude_ratio": 1.04,
+        "status": "OK"
+       },
+       {
+        "token": "日",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 519.9,
+        "ref_excursion_cents": 547.6,
+        "magnitude_ratio": 0.95,
+        "status": "OK"
+       },
+       {
+        "token": "天",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 221.8,
+        "magnitude_ratio": 0.84,
+        "status": "OK"
+       },
+       {
+        "token": "地",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 194.1,
+        "ref_excursion_cents": 214.9,
+        "magnitude_ratio": 0.9,
+        "status": "OK"
+       },
+       {
+        "token": "只",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 173.3,
+        "ref_excursion_cents": 180.2,
+        "magnitude_ratio": 0.96,
+        "status": "OK"
+       },
+       {
+        "token": "恐",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 242.6,
+        "ref_excursion_cents": 270.3,
+        "magnitude_ratio": 0.9,
+        "status": "OK"
+       },
+       {
+        "token": "怕",
+        "lexical_tone": 3,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 76.2,
+        "ref_excursion_cents": 90.1,
+        "magnitude_ratio": 0.85,
+        "status": "OK"
+       },
+       {
+        "token": "認",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 131.7,
+        "ref_excursion_cents": 76.2,
+        "magnitude_ratio": 1.73,
+        "status": "OK"
+       },
+       {
+        "token": "不",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 228.7,
+        "ref_excursion_cents": 235.7,
+        "magnitude_ratio": 0.97,
+        "status": "OK"
+       },
+       {
+        "token": "出",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 194.1,
+        "ref_excursion_cents": 104.0,
+        "magnitude_ratio": 1.87,
+        "status": "OK"
+       },
+       {
+        "token": "自",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 228.7,
+        "ref_excursion_cents": 187.1,
+        "magnitude_ratio": 1.22,
+        "status": "OK"
+       },
+       {
+        "token": "己",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 284.2,
+        "ref_excursion_cents": 346.6,
+        "magnitude_ratio": 0.82,
+        "status": "OK"
+       }
+      ],
+      "direction_consistency": 0.917,
+      "n_tokens": 12
+     },
+     "render_p4_tefix_tail": {
+      "rows": [
+       {
+        "token": "明",
+        "lexical_tone": 4,
+        "lexical_direction": "fall",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 173.3,
+        "magnitude_ratio": 1.08,
+        "status": "OK"
+       },
+       {
+        "token": "日",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 512.9,
+        "ref_excursion_cents": 547.6,
+        "magnitude_ratio": 0.94,
+        "status": "OK"
+       },
+       {
+        "token": "天",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 145.6,
+        "ref_excursion_cents": 221.8,
+        "magnitude_ratio": 0.66,
+        "status": "OK"
+       },
+       {
+        "token": "地",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 124.8,
+        "ref_excursion_cents": 214.9,
+        "magnitude_ratio": 0.58,
+        "status": "OK"
+       },
+       {
+        "token": "只",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 235.7,
+        "ref_excursion_cents": 180.2,
+        "magnitude_ratio": 1.31,
+        "status": "OK"
+       },
+       {
+        "token": "恐",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 249.5,
+        "ref_excursion_cents": 270.3,
+        "magnitude_ratio": 0.92,
+        "status": "OK"
+       },
+       {
+        "token": "怕",
+        "lexical_tone": 3,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 90.1,
+        "ref_excursion_cents": 90.1,
+        "magnitude_ratio": 1.0,
+        "status": "OK"
+       },
+       {
+        "token": "認",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 145.6,
+        "ref_excursion_cents": 76.2,
+        "magnitude_ratio": 1.91,
+        "status": "OK"
+       },
+       {
+        "token": "不",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 235.7,
+        "ref_excursion_cents": 235.7,
+        "magnitude_ratio": 1.0,
+        "status": "OK"
+       },
+       {
+        "token": "出",
+        "lexical_tone": 1,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "fall",
+        "render_excursion_cents": 187.1,
+        "ref_excursion_cents": 104.0,
+        "magnitude_ratio": 1.8,
+        "status": "OK"
+       },
+       {
+        "token": "自",
+        "lexical_tone": 6,
+        "lexical_direction": "level",
+        "render_dir_sign": "fall",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 214.9,
+        "ref_excursion_cents": 187.1,
+        "magnitude_ratio": 1.15,
+        "status": "OK"
+       },
+       {
+        "token": "己",
+        "lexical_tone": 2,
+        "lexical_direction": "rise",
+        "render_dir_sign": "rise",
+        "ref_dir_sign": "rise",
+        "render_excursion_cents": 325.8,
+        "ref_excursion_cents": 346.6,
+        "magnitude_ratio": 0.94,
+        "status": "OK"
+       }
+      ],
+      "direction_consistency": 0.917,
+      "n_tokens": 12
+     }
+    }
+   },
+   "note": null
+  }
+ ],
+ "notes": [
+  "All gates ADVISORY + PENDING_CALIBRATION; evidence only, never blocks promotion.",
+  "naturalness = LISTENER class, no signal gate (spec 3.1).",
+  "lexical tone labels: jyutping readings of 月定012 lyric, PENDING re-anchor to yue_identity registry."
+ ]
+}

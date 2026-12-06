@@ -1,0 +1,180 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-11-02T17:09:17.001421+00:00",
+ "session_id": "pressed_axis_p1",
+ "verdict_basis": "machine-proxy (owner-delegated round 2026-11-03; owner may overturn by listening -- R12 verdict_correction precedent; protocol session listening_sessions/pressed_axis_p1 stays live)",
+ "instruments": "perceptual-gated signal gates (verify_perceptual_gates_v1_out.json), all ADVISORY + PENDING_CALIBRATION",
+ "composite_v0": "1.0*tail_dev/100 + 0.5*|dHNR| + 0.5*max(0, burst_excess_max - burst_ref_max)/6 + 1.0*rmse_pct/15 + 2.0*(1-direction_consistency) (PENDING_CALIBRATION)",
+ "blind_ranking_codes": [
+  "E",
+  "B",
+  "A",
+  "D"
+ ],
+ "scores": {
+  "A": {
+   "score": 1.0522,
+   "parts": {
+    "tail": 0.4332,
+    "hnr": 0.355,
+    "burst": 0.0,
+    "tone": 0.098,
+    "coherence": 0.166
+   },
+   "raw": {
+    "tail_mean_dev_db_s": 43.3,
+    "hnr_db_median": 5.96,
+    "burst_excess_max_db": 4.86,
+    "dtw_rmse_pct": 1.47,
+    "direction_consistency": 0.917
+   }
+  },
+  "E": {
+   "score": 0.771,
+   "parts": {
+    "tail": 0.337,
+    "hnr": 0.14,
+    "burst": 0.0,
+    "tone": 0.128,
+    "coherence": 0.166
+   },
+   "raw": {
+    "tail_mean_dev_db_s": 33.7,
+    "hnr_db_median": 6.95,
+    "burst_excess_max_db": 6.58,
+    "dtw_rmse_pct": 1.92,
+    "direction_consistency": 0.917
+   }
+  },
+  "D": {
+   "score": 1.1261,
+   "parts": {
+    "tail": 0.4951,
+    "hnr": 0.365,
+    "burst": 0.0,
+    "tone": 0.1,
+    "coherence": 0.166
+   },
+   "raw": {
+    "tail_mean_dev_db_s": 49.5,
+    "hnr_db_median": 5.94,
+    "burst_excess_max_db": 4.41,
+    "dtw_rmse_pct": 1.5,
+    "direction_consistency": 0.917
+   }
+  },
+  "B": {
+   "score": 0.7987,
+   "parts": {
+    "tail": 0.4204,
+    "hnr": 0.085,
+    "burst": 0.0,
+    "tone": 0.1273,
+    "coherence": 0.166
+   },
+   "raw": {
+    "tail_mean_dev_db_s": 42.0,
+    "hnr_db_median": 6.84,
+    "burst_excess_max_db": 6.58,
+    "dtw_rmse_pct": 1.91,
+    "direction_consistency": 0.917
+   }
+  }
+ },
+ "unblinded_ranking": [
+  {
+   "rank": 1,
+   "code": "E",
+   "name": "render_p2_tefix",
+   "config": {
+    "te_step": "fix",
+    "tail_release": false
+   },
+   "score": 0.771
+  },
+  {
+   "rank": 2,
+   "code": "B",
+   "name": "render_p4_tefix_tail",
+   "config": {
+    "te_step": "fix",
+    "tail_release": true
+   },
+   "score": 0.7987
+  },
+  {
+   "rank": 3,
+   "code": "A",
+   "name": "render_p1_legacy",
+   "config": {
+    "te_step": "legacy",
+    "tail_release": false
+   },
+   "score": 1.0522
+  },
+  {
+   "rank": 4,
+   "code": "D",
+   "name": "render_p3_legacy_tail",
+   "config": {
+    "te_step": "legacy",
+    "tail_release": true
+   },
+   "score": 1.1261
+  }
+ ],
+ "winner": {
+  "rank": 1,
+  "code": "E",
+  "name": "render_p2_tefix",
+  "config": {
+   "te_step": "fix",
+   "tail_release": false
+  },
+  "score": 0.771
+ },
+ "parallel_cross_check": {
+  "source": "pressed_arms_machine_eval_out.json",
+  "their_blind_ranking_old_codes": [
+   "B",
+   "C",
+   "A",
+   "D"
+  ],
+  "their_config_ranking": [
+   "p3_legacy_tail",
+   "p4_tefix_tail",
+   "p1_legacy_baseline",
+   "p2_tefix"
+  ],
+  "my_config_ranking": [
+   {
+    "te_step": "fix",
+    "tail_release": false
+   },
+   {
+    "te_step": "fix",
+    "tail_release": true
+   },
+   {
+    "te_step": "legacy",
+    "tail_release": false
+   },
+   {
+    "te_step": "legacy",
+    "tail_release": true
+   }
+  ],
+  "top2_overlap": [
+   "p4_tefix_tail"
+  ],
+  "top2_equal": false,
+  "note": "two independent machine batteries DISAGREE on the tail axis (theirs favors tail-release arms, mine favors te-fix-only arms) -- machine-proxy verdict is WEAK; owner listening is decisive (overturn path)"
+ },
+ "verdict": {
+  "statement": "machine-proxy INCONCLUSIVE on the tail axis: two independent objective batteries disagree on arm ordering; only p4 (tefix_tail) is common to both top-2 sets",
+  "confidence": "LOW",
+  "decisive_step": "owner protocol listening round (listening_sessions/pressed_axis_p1)"
+ },
+ "overturn_path": "owner fills listening_sessions/pressed_axis_p1/response_template.json (0-100 per dimension) -> listening_collect.py -> analyze_listening_agreement.py"
+}
