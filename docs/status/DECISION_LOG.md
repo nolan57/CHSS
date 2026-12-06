@@ -8,6 +8,60 @@
 
 ## Entries
 
+## 2026-12-06 — DIRECTION RULING: continue DSS; no architecture or engine swap; CHIMERA is a bounded option
+
+**Question put to the principal:** keep improving DSS, replace it with CHIMERA
+(`D:\docs\chimera-vocal-synth`), or merge the two.
+
+**Criterion (fixed before the question was asked):** the target stated in
+`docs/architecture/DSS_Architecture_v3.0.md`, with **"sounds good overall" as a
+hard requirement** — layered `G_singing` acceptance is necessary, not
+sufficient. The criterion is already in force in the docs (Entry Spec Gate 0->3,
+V4.1-01, V4.2-05, EP-15, v4.0 §4.5 anti-loop); this entry does not add a new one.
+
+**Ruled (owner-accepted 2026-12-06):**
+
+1. **No architecture swap, no engine swap.** Route-B stays: phoneme -> 19-node
+   geometry -> `GeometryAdapter` -> 44-segment L3 Kelly-Lochbaum -> `y_dsp`,
+   plus the bounded L4 residual (A12 alpha <= 0.3). All frozen contracts stand
+   (PHN_DIM 58, 19->44, A12, Zbio `7fbbc64d`, C3 seam, D-YUE-01 yue default).
+2. **CHIMERA is not a replacement.** It has no phoneme->geometry path, no
+   Cantonese identity layer, and no M5/M6 residual; adopting it would discard
+   D-YUE-01 and the frozen identity contracts to buy an FDTD tract.
+3. **Three bounded roles for CHIMERA** (DR §5.4): (i) an **L3-tract experiment**
+   only if source-tract coupling evidence appears after a source-layer change;
+   (ii) the **Language layer reference implementation**; (iii) the
+   **criteria/paradigm donor** (`compare <run>` style goldens, blessed-baseline
+   discipline).
+4. **What is adopted from it is engineering only**, and it landed in the
+   2026-12-06 baseline pass: versioned docs, smoke tier, golden render hash,
+   engine contract, repo hygiene, playable surface.
+5. **What is not adopted:** owner-listens-is-the-verdict (DSS keeps the
+   pre-registered panel), and decision history living only in git log.
+
+**Consequence for the roadmap:** the remaining distance to "sounds good overall"
+is a **perceptual-instrument problem plus a source/tract quality problem**, not
+an architecture problem. The instrument defect is now measured (this file, next
+entry: a 20 dB 1-16 kHz change moved no rating), so instrument repair precedes
+the next source arm.
+
+**Registered next work after this ruling (in order, blocking links marked):**
+
+| # | Item | Blocked by |
+|:--|:--|:--|
+| 1 | **S1.1b** listening-rig recalibration: LUFS target + pre-registered known-different anchor (G-SRC-13/14) | nothing — **blocks 3** |
+| 2 | **S1.1** held-out freeze (pitch / vowel / tone / coda / register) | nothing |
+| 3 | **SRC-B** build + measure + judge (per-cycle closure/energy envelope, single mechanism) | 1, 2 |
+| 4 | **SRC-C** (noise OQ-phase placement), only after the SRC-B verdict | 3 |
+| 5 | pressed-axis localization (te-step and tail release excluded; cause unknown) | a registered hypothesis |
+| 6 | EP-15 Perception NO-GO (0.5 vs 0.8) formal re-run | the instrument itself |
+| 7 | N >= 5 panel on frozen stimuli (scaffolded, unlistened) | instrument + stimuli |
+| 8 | epilarynx-only formal promotion package (candidate canonical) | owner listening |
+| 9 | evidence gaps carried forward: HIL (M5.2+M6.2) has code but no evidence; Track C not started; M6.0 MOS >= 0.5 unmet | — |
+| 10 | **G_word / G_syllable** instrument (§14.8 gap) — 1,657 Cantonese TextGrids at `D:\Docs\CLS` available | instrument design |
+| 11 | player upgrade to static session hosting (no ruling needed; render path untouched) | nothing |
+| 12 | 126 MB pack history rewrite | owner approval (changes every hash) |
+
 ## 2026-12-06 — pressed_axis_p1 COLLECTED: reliability PASS, no promotion, and four of six gates invert against the listener
 
 **Collected:** `listening_sessions/pressed_axis_p1/response.json` (listener 001,

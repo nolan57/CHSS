@@ -1,7 +1,7 @@
 # AI Singing (SS) — Project Index & Verification Decision Log
 
 > **Maintenance note:** This file is the project entry point. Conclusions of all validation stages take the decision log (`docs/status/DECISION_LOG.md`, full history) + the consolidating reports (`docs/reports/`) as authoritative; original stage reports live in `docs/reports/`.
-> **Last updated:** 2026-12-06 - engineering-baseline pass (docs versioned, smoke/CI, engine contract, golden render, repo hygiene, minimal player). Current state: see [`docs/status/DSS_Progress_Brief.md`](docs/status/DSS_Progress_Brief.md); full history: [`docs/status/DECISION_LOG.md`](docs/status/DECISION_LOG.md). Prior summary (2026-11-02): hypopharynx + aperiodic-source Phase A/B landed; epilarynx-only candidate canonical; pressed-axis listening pending; Cantonese stop acceptance deployed (HEAD + alveolar retune).
+> **Last updated:** 2026-12-06 - engineering-baseline pass (docs versioned, smoke/CI, engine contract, golden render, repo hygiene, minimal player) + source-layer DR rev2 (FE-SRC-01 APPROVED, Phase 0 seam gated 7/7) + `pressed_axis_p1` collected and audited (the listening instrument is shown insensitive to a 20 dB change) + **direction ruling: DSS continues, CHIMERA is a donor not a successor**. Current state: see [`docs/status/DSS_Progress_Brief.md`](docs/status/DSS_Progress_Brief.md); full history: [`docs/status/DECISION_LOG.md`](docs/status/DECISION_LOG.md). Prior summary (2026-11-02): hypopharynx + aperiodic-source Phase A/B landed; epilarynx-only candidate canonical; pressed-axis listening pending; Cantonese stop acceptance deployed (HEAD + alveolar retune).
 
 ---
 
@@ -25,7 +25,9 @@ entry point again. Three new documents record the engineering loop:
 |:--|:--|
 | [`docs/engineering/DSS_Engine_Contract.md`](docs/engineering/DSS_Engine_Contract.md) | enforced invariants (C1–C7, G1, H1) + `verify_contract.py` |
 | [`docs/engineering/LARGE_ARTIFACTS.md`](docs/engineering/LARGE_ARTIFACTS.md) | index-excluded artifacts, sha256 manifest, restore/regeneration |
-| [`docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md`](docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md) | the comparison that triggered the baseline pass |
+| [`docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md`](docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md) | the comparison that triggered the baseline pass; **§9 = direction disposition** (DSS continues; CHIMERA = L3-tract option / Language reference / criteria donor) |
+| [`docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md`](docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md) | **FE-SRC-01 (rev2, APPROVED)** — source layer replaceable behind a protocol seam; arms single-mechanism SRC-B / SRC-C; gates G-SRC-0…14 |
+| [`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`](docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md) | SRC-2026-12 execution checklist (Phase 0 done; Phase 1 blocked on S1.1b recalibration + S1.1 held-out freeze) |
 
 Fast loop: `verify_smoke.py` (<1 s, CI-enforced), `verify_contract.py` (~40 s),
 `verify_render_golden.py` (+ `--bless`), and the local player

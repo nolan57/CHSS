@@ -4,7 +4,9 @@
 > `D:\docs\chimera-vocal-synth` (CHIMERA, a shipping physical-modeling voice
 > synthesizer) with this repository (DSS), diagnose the engineering gap, and
 > record what was adopted. **Status:** dispositions implemented same day; see
-> `docs/status/DECISION_LOG.md` (2026-12-06 entry).
+> `docs/status/DECISION_LOG.md` (2026-12-06 entries). §9 records the
+> architecture-level disposition: DSS continues, CHIMERA is a donor, not a
+> successor.
 
 ## 1. One-line verdict
 
@@ -100,3 +102,33 @@ epilarynx / piriform / open-quotient machinery independently corroborates the
 2. Back-fill the player with a C++/wasm fast path (RTF 0.683 already measured).
 3. Add golden hashes to the C++ `eng_*` binaries once their build is
    reproducible on CI.
+
+## 9. Direction disposition (2026-12-06) — CHIMERA is a donor, not a successor
+
+This section records the architecture-level answer that §5 intentionally left
+open: *should DSS be replaced by CHIMERA?* Full ruling:
+`docs/status/DECISION_LOG.md` (2026-12-06 direction ruling).
+
+**Ruled: continue DSS. No architecture swap, no engine swap.** CHIMERA has no
+phoneme -> geometry path, no Cantonese identity layer, and no M5/M6 residual;
+swapping would trade the frozen identity contracts (D-YUE-01, PHN_DIM 58,
+19->44, A12) for an FDTD tract. The comparison's own numbers do not support a
+swap either: §2 measures the gap in *engineering practice* (docs, CI, goldens,
+hygiene, surface), not in *what the engine can represent*.
+
+**Three bounded roles CHIMERA keeps** (mirrors
+`docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` §5.4):
+
+| Role | Condition | Status |
+|:--|:--|:--|
+| L3-tract experiment | only if source-tract coupling evidence appears after a source-layer change | **not triggered** — C1-A measured the tract counterfactual *further* away (+7.70 dB) |
+| Language-layer reference | independent implementation for the §14.3 Language layer | registered, not started |
+| Criteria/paradigm donor | `compare <run>` goldens, blessed-baseline discipline | **adopted** (this pass) |
+
+**Because the direction question is settled, §8's three items are not the
+critical path.** The project's blocking item is the perceptual instrument: the
+2026-12-06 pressed-axis session rated a 20 dB (1-16 kHz) difference as
+identical, and at its declared ~40 dB SPL the discriminating band sat at or
+below threshold. Instrument repair (LUFS target + a pre-registered
+known-different anchor) now precedes the next source arm. See the decision-log
+direction ruling for the ordered next-work table.
