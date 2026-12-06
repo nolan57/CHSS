@@ -1,0 +1,265 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-12-06T02:50:55.355061+00:00",
+ "session": "pressed_axis_p1",
+ "instrument": {
+  "band_share": "10*log10(band power / total power), Hann 2048 @ 512 hop, one common frame set (top 60% energy frames of arm A)",
+  "difference": "RMS of (arm - A) relative to RMS of A; lag is the integer sample shift minimising the difference",
+  "band_spl_estimate": "declared overall SPL + band share dB (sum of shares = 1 by construction)",
+  "burstiness": "2-8 kHz bandpassed signal, 10 ms RMS envelope, p99 - median in dB",
+  "local": "100 ms windows, F0 in semitones and broadband level in dB, vs arm A on the same window",
+  "f0": "Praat autocorrelation, 0.01 s step, floor 75 Hz, ceiling 600 Hz"
+ },
+ "wav_sha16": {
+  "A": "5afe1bc0c0cbee66",
+  "E": "9831b17a7ab54dd7",
+  "D": "d280c03e71126b16",
+  "B": "cf1a1cb909ce8c09",
+  "C": "df2793845844939d"
+ },
+ "difference_vs_A": {
+  "E": {
+   "lag_samples": -2,
+   "diff_rms_rel_A_db": -11.19
+  },
+  "D": {
+   "lag_samples": 0,
+   "diff_rms_rel_A_db": -19.84
+  },
+  "B": {
+   "lag_samples": -2,
+   "diff_rms_rel_A_db": -10.75
+  },
+  "C": {
+   "lag_samples": -1684,
+   "diff_rms_rel_A_db": 3.63
+  }
+ },
+ "band_share_db": {
+  "frame_set": 254,
+  "bands": [
+   "0-125",
+   "125-250",
+   "250-500",
+   "500-1000",
+   "1000-2000",
+   "2000-4000",
+   "4000-8000",
+   "8000-16000",
+   "16000-22050"
+  ],
+  "arms": {
+   "A": {
+    "0-125": -9.84,
+    "125-250": -29.21,
+    "250-500": -1.52,
+    "500-1000": -7.6,
+    "1000-2000": -21.13,
+    "2000-4000": -24.32,
+    "4000-8000": -24.67,
+    "8000-16000": -27.33,
+    "16000-22050": -34.32,
+    "lts_centroid_hz": 449.8
+   },
+   "E": {
+    "0-125": -11.37,
+    "125-250": -27.51,
+    "250-500": -1.12,
+    "500-1000": -8.28,
+    "1000-2000": -24.19,
+    "2000-4000": -33.07,
+    "4000-8000": -44.35,
+    "8000-16000": -45.9,
+    "16000-22050": -52.76,
+    "lts_centroid_hz": 390.9
+   },
+   "D": {
+    "0-125": -9.84,
+    "125-250": -29.42,
+    "250-500": -1.52,
+    "500-1000": -7.59,
+    "1000-2000": -21.48,
+    "2000-4000": -24.69,
+    "4000-8000": -24.87,
+    "8000-16000": -27.64,
+    "16000-22050": -34.55,
+    "lts_centroid_hz": 445.4
+   },
+   "B": {
+    "0-125": -11.37,
+    "125-250": -27.77,
+    "250-500": -1.12,
+    "500-1000": -8.26,
+    "1000-2000": -24.56,
+    "2000-4000": -33.46,
+    "4000-8000": -44.7,
+    "8000-16000": -46.35,
+    "16000-22050": -53.42,
+    "lts_centroid_hz": 390.0
+   },
+   "C": {
+    "0-125": -34.87,
+    "125-250": -35.93,
+    "250-500": -1.85,
+    "500-1000": -6.26,
+    "1000-2000": -14.16,
+    "2000-4000": -12.5,
+    "4000-8000": -20.47,
+    "8000-16000": -22.36,
+    "16000-22050": -57.74,
+    "lts_centroid_hz": 743.8
+   }
+  }
+ },
+ "band_delta_vs_A_db": {
+  "E": {
+   "0-125": -1.53,
+   "125-250": 1.7,
+   "250-500": 0.4,
+   "500-1000": -0.68,
+   "1000-2000": -3.06,
+   "2000-4000": -8.75,
+   "4000-8000": -19.68,
+   "8000-16000": -18.57,
+   "16000-22050": -18.44,
+   "lts_centroid_hz": -58.9
+  },
+  "D": {
+   "0-125": 0.0,
+   "125-250": -0.21,
+   "250-500": 0.0,
+   "500-1000": 0.01,
+   "1000-2000": -0.35,
+   "2000-4000": -0.37,
+   "4000-8000": -0.2,
+   "8000-16000": -0.31,
+   "16000-22050": -0.23,
+   "lts_centroid_hz": -4.4
+  },
+  "B": {
+   "0-125": -1.53,
+   "125-250": 1.44,
+   "250-500": 0.4,
+   "500-1000": -0.66,
+   "1000-2000": -3.43,
+   "2000-4000": -9.14,
+   "4000-8000": -20.03,
+   "8000-16000": -19.02,
+   "16000-22050": -19.1,
+   "lts_centroid_hz": -59.8
+  },
+  "C": {
+   "0-125": -25.03,
+   "125-250": -6.72,
+   "250-500": -0.33,
+   "500-1000": 1.34,
+   "1000-2000": 6.97,
+   "2000-4000": 11.82,
+   "4000-8000": 4.2,
+   "8000-16000": 4.97,
+   "16000-22050": -23.42,
+   "lts_centroid_hz": 294.0
+  }
+ },
+ "playback": {
+  "approx_spl_db": 40.0,
+  "headphone_model": "喇叭",
+  "band_spl_estimate": {
+   "A": {
+    "500-1000": 32.4,
+    "1000-2000": 18.9,
+    "2000-4000": 15.7,
+    "4000-8000": 15.3,
+    "8000-16000": 12.7
+   },
+   "E": {
+    "500-1000": 31.7,
+    "1000-2000": 15.8,
+    "2000-4000": 6.9,
+    "4000-8000": -4.4,
+    "8000-16000": -5.9
+   },
+   "D": {
+    "500-1000": 32.4,
+    "1000-2000": 18.5,
+    "2000-4000": 15.3,
+    "4000-8000": 15.1,
+    "8000-16000": 12.4
+   },
+   "B": {
+    "500-1000": 31.7,
+    "1000-2000": 15.4,
+    "2000-4000": 6.5,
+    "4000-8000": -4.7,
+    "8000-16000": -6.4
+   },
+   "C": {
+    "500-1000": 33.7,
+    "1000-2000": 25.8,
+    "2000-4000": 27.5,
+    "4000-8000": 19.5,
+    "8000-16000": 17.6
+   }
+  }
+ },
+ "hf_burstiness_2_8k": {
+  "A": {
+   "crest_p99_minus_median_db": 11.47,
+   "frac_above_median_plus_20db": 0.0
+  },
+  "E": {
+   "crest_p99_minus_median_db": 12.82,
+   "frac_above_median_plus_20db": 0.002
+  },
+  "D": {
+   "crest_p99_minus_median_db": 12.8,
+   "frac_above_median_plus_20db": 0.0
+  },
+  "B": {
+   "crest_p99_minus_median_db": 13.25,
+   "frac_above_median_plus_20db": 0.002
+  },
+  "C": {
+   "crest_p99_minus_median_db": 16.2,
+   "frac_above_median_plus_20db": 0.0
+  }
+ },
+ "local_deltas_vs_A": {
+  "E": {
+   "f0_co_voiced_frames": 368,
+   "f0_delta_st_median": 0.0003,
+   "f0_delta_st_p95_abs": 0.207,
+   "f0_delta_st_max_abs": 1.157,
+   "level_delta_db_median": -0.383,
+   "level_delta_db_p95_abs": 3.107,
+   "level_delta_db_max_abs": 4.694
+  },
+  "D": {
+   "f0_co_voiced_frames": 398,
+   "f0_delta_st_median": -0.0,
+   "f0_delta_st_p95_abs": 0.01,
+   "f0_delta_st_max_abs": 0.618,
+   "level_delta_db_median": -0.034,
+   "level_delta_db_p95_abs": 5.38,
+   "level_delta_db_max_abs": 6.21
+  },
+  "B": {
+   "f0_co_voiced_frames": 323,
+   "f0_delta_st_median": 0.0004,
+   "f0_delta_st_p95_abs": 0.23,
+   "f0_delta_st_max_abs": 0.614,
+   "level_delta_db_median": -1.112,
+   "level_delta_db_p95_abs": 5.983,
+   "level_delta_db_max_abs": 7.553
+  },
+  "C": {
+   "f0_co_voiced_frames": 329,
+   "f0_delta_st_median": 1.3597,
+   "f0_delta_st_p95_abs": 7.312,
+   "f0_delta_st_max_abs": 8.893,
+   "level_delta_db_median": 8.823,
+   "level_delta_db_p95_abs": 150.561,
+   "level_delta_db_max_abs": 229.424
+  }
+ }
+}
