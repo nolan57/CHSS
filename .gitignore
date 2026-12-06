@@ -277,3 +277,28 @@ stop_acc_v02/aa_ab_package/
 blind_song/**/*.wav
 yueding_012_render/blind_song_render/*.wav
 yueding_012_render/blind_pressed_render/*.wav
+
+# 2026-11-03 perceptual-gated listening sessions (protocol listening_protocol.py;
+# manifests + keys + sheets + responses committed, wavs re-renderable/re-normalizable
+# local-only, sha16 pinned in session_manifest.json)
+listening_sessions/**/*.wav
+listening_sessions/**/rating_page.html
+
+
+# -- 2026-12-06 engineering baseline: global binary/build ignores ----------
+# Previously only cpp/ ignored these; the audit found 326 tracked build
+# artifacts. Index-excluded files are listed in artifacts_manifest.json
+# (sha256) and remain on disk. See docs/engineering/LARGE_ARTIFACTS.md.
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.dll
+*.lib
+*.onnx
+*.pyc
+*.pyo
+__pycache__/
+*.pth
+*.pt
+*.ckpt

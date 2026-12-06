@@ -1,0 +1,297 @@
+{
+ "schema": 1,
+ "generated": "2026-12-06",
+ "policy": "AGENTS.md Git size policy: binary/build artifacts are index-excluded; files remain on disk and are listed here with sha256.",
+ "count": 48,
+ "total_bytes": 43786685,
+ "artifacts": [
+  {
+   "path": "__pycache__/dss_config.cpython-310.pyc",
+   "bytes": 1482,
+   "sha256": "c9ee49c3428d76c6ecd82bd98541c0043e74a9300751cce540f29ebdd4dedd58",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_control_stream.cpython-310.pyc",
+   "bytes": 7796,
+   "sha256": "526c2096ce17d61692076bb88a061eed7aa77322b280c16d3a33e699badc9287",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_data.cpython-310.pyc",
+   "bytes": 6116,
+   "sha256": "7460c79689d23b8e84f1eed47ae4a78e83c36c27494e9bb45a508e35cc2ac254",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_evaluate.cpython-310.pyc",
+   "bytes": 13704,
+   "sha256": "88d21ac1ba96a0e082873871aec7c7beca0b6eac7bb839c90011968c3770a55c",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model.cpython-310.pyc",
+   "bytes": 11365,
+   "sha256": "b968d7442356ff1e9d84c8f24bd5b986fe0f24aa2bf79dac7ffb8764b6e97896",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_patched.cpython-310.pyc",
+   "bytes": 6722,
+   "sha256": "bb869144ec39f7079fd11691d39a0db22e44587a4f0b04779e9350c49bcd6b6d",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v2.cpython-310.pyc",
+   "bytes": 6162,
+   "sha256": "fca246980097961eef7538a0531438708fe13d94bc3c2f455b5aa9a923245317",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v3.cpython-310.pyc",
+   "bytes": 6382,
+   "sha256": "998a7d0f9431dd9082b7211a59c2cd4e134e06af945fcd959fa896a5c7646ef7",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v3lf.cpython-310.pyc",
+   "bytes": 5431,
+   "sha256": "2e5b7bd28fbc267280ba42bec024673a3c85eb9f8c19eadd0644268df8cc8faf",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v4.cpython-310.pyc",
+   "bytes": 5575,
+   "sha256": "e809eea668606eaf52e6f6ac0a680ccf311d945d4bb39744d2dd7eaa7423f9a6",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v5.cpython-310.pyc",
+   "bytes": 7503,
+   "sha256": "5adba8c4448b4f0602e815215d8693cdd9fc2879817c6dc4003291f8a9672a62",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_model_v6.cpython-310.pyc",
+   "bytes": 6031,
+   "sha256": "020239b5546e6e2a98d2a6d8d2e445e4de9b15218396174ff970c516cef1a5ab",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/dss_train.cpython-310.pyc",
+   "bytes": 12936,
+   "sha256": "8e7b1cda120e2d7906773f9f2eec9563f3991cb055d0ffa63c990137da9e2650",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/enhancement_layer.cpython-310.pyc",
+   "bytes": 3595,
+   "sha256": "7c0f3c3d0b6eac7094b2c5d8fb38f8f76e4842a5008cb5ef77e54dcef00ee1bf",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/eval_phase1.cpython-310.pyc",
+   "bytes": 10276,
+   "sha256": "e56e5fa9f47c6b6ac364ffb44c946ade043c361f5daa8659deae1d758a122891",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "__pycache__/run_phase1.cpython-310.pyc",
+   "bytes": 9258,
+   "sha256": "da45466d95c137285cf52ff9c2c7d8c77519b6e41016927c7a3f56093db80445",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/ai03_assets.bin",
+   "bytes": 1920940,
+   "sha256": "f0e467c036669b3906b16d9db3f044f9aebd09585ecab7b3d9792861226d99ad",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "cpp/ai_bio_enc.onnx",
+   "bytes": 516466,
+   "sha256": "ba63e63f3faeab1c82ad05f38be912fd68283942a471e314e65938b06d122d9c",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/ai_enc.onnx",
+   "bytes": 435165,
+   "sha256": "29b4ac71b56a408a202d72712f61d0ce9e3c8cd6622d3efad1f530f31f407199",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/ai_vel.onnx",
+   "bytes": 6178726,
+   "sha256": "4a9441ebec18778e97dae54959a2a11978ec26e57131da62d0d0da34b378fe22",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/ai_vel_int8.onnx",
+   "bytes": 1998633,
+   "sha256": "48a3f563dc348f475e20d228d1495c5ea60b5ad9bed73a03f6c45834eb9484ee",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_ai03_f.exe",
+   "bytes": 329216,
+   "sha256": "5bd5a346162cf1b1644559db13ef21e774a91faf3043a5ef58a08af5d0cb39d8",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_ai03_p.exe",
+   "bytes": 182272,
+   "sha256": "def09b445b0c9e5d1a19e755ecb847921dea1cc9236587295f1e197895755ad1",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_ai_p.exe",
+   "bytes": 198656,
+   "sha256": "b45ba6c725fc1ad34dcc9ea9481866c6dfc7998e7e201723f22fc7a71778d027",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_ctrl_f.exe",
+   "bytes": 467968,
+   "sha256": "f870ded63dbd1ecabd88ea131749e8488497e134919a93e9b27b9f3d5fe1846e",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_ctrl_p.exe",
+   "bytes": 308224,
+   "sha256": "a4240185ab92cc0a57b713afa36cec9ec9f7b6970fe4b7757b37914249893292",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l306_f.exe",
+   "bytes": 196608,
+   "sha256": "36a9e8fbf91ea3114490e4f0d0e2996de7b407758db8f93186b5804c84f8b8d4",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l306_p.exe",
+   "bytes": 184320,
+   "sha256": "9081a4938abdf4a989b9014ae76bb515034a10e44efbd10b02b12fe4627f61cf",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l3_bench.exe",
+   "bytes": 151552,
+   "sha256": "c8612be18ea3fafe84b40c5ee98d64bd5d3390f41d3e0a22ef221c8e41d78908",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l3_fast.exe",
+   "bytes": 163328,
+   "sha256": "2bf25a023cf2dfe4f29b764caffa78d042eb147ea5199d037a5e7cbc1cf579c8",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l3_full_f.exe",
+   "bytes": 207360,
+   "sha256": "1e4a11e425ef1d0a948e339d859f7f0c1a0b881cad6633dc6f16640495774605",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l3_full_p.exe",
+   "bytes": 207360,
+   "sha256": "4b631031cba5f4fef9faf65cd7e1071c10d342a2e123e7c54358de5670ab8be3",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_l3_parity.exe",
+   "bytes": 166400,
+   "sha256": "3a98babf70c9f3b21099f47a23ef2d5de8277914300f8d95a67286264decc3af",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_sys03_f.exe",
+   "bytes": 193536,
+   "sha256": "4329929c9e6e3ec98516ee52e161f224651743b41258bb2218f476dfdaaea38b",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_sys03_p.exe",
+   "bytes": 195072,
+   "sha256": "a19c891dc382550ec474c75222ab7dc949adabbea78bd0823b6a1c086441db07",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_voice_f.exe",
+   "bytes": 251392,
+   "sha256": "9387669918a41dfbddb160c9a20129504782a39822e9a3c8840f8dad0a1c0d1a",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/eng_voice_p.exe",
+   "bytes": 252416,
+   "sha256": "d180789e43798c8012a6c53ae0c07f1ebe560fba4f1466aa01dda0bcc1563db9",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/fdtd_webster_f.exe",
+   "bytes": 360960,
+   "sha256": "24d583eba445ecb56cc645ecb827aa3b6979b48ff7bed34c6825202a183e30cf",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/fdtd_webster_p.exe",
+   "bytes": 200192,
+   "sha256": "54a40b3dade59e929bfdda8ae310295fd1c0a473ddf259d820c4d6e32c583cd8",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "cpp/split_test.exe",
+   "bytes": 164864,
+   "sha256": "e07831ce0d5bd709222c6c22a984a63c253d69903dfc545fa483f8560868ce19",
+   "reason": "build/runtime binary"
+  },
+  {
+   "path": "data_pipeline/data03_b1_geo_labels/geo_proxy_labels_v1.npz",
+   "bytes": 1259198,
+   "sha256": "c7b670cb6025afecc3b59f883be31516ee6e1fce1a2fb221158ac927f9f53cb0",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/data03_stg2_real_geo/geo_library.npz",
+   "bytes": 2359871,
+   "sha256": "67b9dc1a20ddd439c5f8be9ae2abf5d33aad4400be41711e9b00122931d3fc6c",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/data03_stg2_real_geo/stg2_corpus_real.npz",
+   "bytes": 3535137,
+   "sha256": "8f835a193397634a4bc4c199e26546ecd25f6235e9c5eaf7f42d221acadf677c",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/data03_stg2_real_geo_merged/stg2_corpus_merged.npz",
+   "bytes": 7213437,
+   "sha256": "ae97a9baaf7694bd6a49c6bb1e714969af008df352dc645cd76f74f70c8c9888",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/data03_stg2_real_geo_os/stg2_corpus_real.npz",
+   "bytes": 1274521,
+   "sha256": "dffe5a012b46c3d6b23d2f6da1d24434305e3085782af307fbc90a6ef7990fa2",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/measured_corpus.npz",
+   "bytes": 7706373,
+   "sha256": "ca2aaec7e877b4aa3b6666beffcdfa0ab6e4d17d8400190b4770ffd64e2fe91e",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "data_pipeline/measured_corpus_v42.npz",
+   "bytes": 4880956,
+   "sha256": "7ab970d878a01eed5bcd9bae12619de876a25fdfda1b26c075efa3cbac794d5c",
+   "reason": "oversize artifact >1MB"
+  },
+  {
+   "path": "differentiable/__pycache__/diff_glottal.cpython-310.pyc",
+   "bytes": 5232,
+   "sha256": "6bc82cd768bddd37f40bc65bc155a9737da9235453499ae00373137b56d4c759",
+   "reason": "build/runtime binary"
+  }
+ ]
+}
