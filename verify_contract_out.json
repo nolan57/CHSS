@@ -1,8 +1,8 @@
 {
  "gate": "engine contract (sample-rate / determinism / A12 / PHN_DIM / geometry / runtime)",
  "schema": 1,
- "generated_utc": "2026-12-06T00:37:22.023090+00:00",
- "elapsed_s": 37.719,
+ "generated_utc": "2026-12-06T00:43:33.867646+00:00",
+ "elapsed_s": 36.72,
  "checks": [
   {
    "id": "SAMPLE_RATE_ROBUSTNESS",
@@ -37,7 +37,7 @@
   {
    "id": "CONTINUOUS_BUFFER",
    "ok": true,
-   "detail": "one mono buffer, n=13671 (no per-phoneme wav concatenation)"
+   "detail": "one mono float32 buffer, n=13671 (no per-phoneme wav concatenation)"
   }
  ],
  "PASS": true
