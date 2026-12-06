@@ -22,6 +22,32 @@ every push.
 - Small `.npz` / gate JSON / manifests stay in git.
 - The manifest itself, gate evidence and train logs stay in git.
 
+## Git LFS (2026-12-06) — two tracked artifacts migrated
+
+The baseline pass left two **generated** artifacts tracked in plain git. GitHub
+flagged the larger one on the first push (54.16 MB, above the 50 MB
+recommendation). Both were migrated to **Git LFS**, with a history rewrite:
+
+| Path | Size | Why |
+|:--|--:|:--|
+| `data_pipeline/s2_failure_review.html` | 56.8 MB | generated report; never hand-edited |
+| `data_pipeline/s2_alignment_report.json` | 7.2 MB | generated alignment report |
+
+- Tracking rule (in `DSS_project/.gitattributes`, path-scoped, not a glob):
+  `<path> filter=lfs diff=lfs merge=lfs -text`
+- **A clone needs Git LFS installed and enabled** (`git lfs install`), otherwise
+  these two files materialise as 133-byte pointer stubs and anything reading
+  them silently sees the pointer.
+- History was rewritten (`git lfs migrate import --everything`), so **every
+  commit hash changed**. The pre-rewrite history is preserved outside the repo
+  as `D:\Docs\DSS_project_pre_lfs_2026-12-06.bundle` (127.7 MB, `git bundle`),
+  and the old→new hash map for all 401 commits is committed at
+  `docs/hygiene/commit_hash_map_lfs_2026-12-06.json`.
+- Still in plain git and above 2 MB (deliberately, so evidence stays diffable):
+  `.npz` caches (26 MB total), `.csv` 9.6 MB, generated `.json` 9.6 MB, one
+  `.onnx` 6.2 MB. Extending the migration is a one-command repeat of the same
+  procedure.
+
 ## Restoring a removed file
 
 The file is already in the working tree. For a fresh clone, use the manifest

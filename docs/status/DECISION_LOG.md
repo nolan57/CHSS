@@ -8,6 +8,56 @@
 
 ## Entries
 
+## 2026-12-06 — DSS_project history rewritten: two generated artifacts moved to Git LFS
+
+**Trigger:** the first push to `https://github.com/nolan57/CHSS.git` produced a
+GitHub warning for `data_pipeline/s2_failure_review.html` (54.16 MB, above the
+50 MB recommendation). Owner instruction: move it to LFS.
+
+**Executed (both paths, path-scoped rules, not extension globs):**
+
+| Path | Size | Rule added to `DSS_project/.gitattributes` |
+|:--|--:|:--|
+| `data_pipeline/s2_failure_review.html` | 56.8 MB | `filter=lfs diff=lfs merge=lfs -text` |
+| `data_pipeline/s2_alignment_report.json` | 7.2 MB | same |
+
+Procedure: `git bundle create` backup -> `git lfs migrate import --include=...
+--everything` -> `git lfs push --all origin` -> `git push --force origin master`.
+
+**Verification:**
+
+- Working-tree content restored and byte-sized (`git lfs checkout` after the
+  migration left pointer stubs; caught and fixed the same minute).
+- `git lfs ls-files`: exactly the two paths (`a4c826503d`, `f07a41159e`).
+- Remote `master` force-updated to `74dab78`; **64 MB of LFS objects uploaded**
+  (3 objects). Local pack 126 MB -> 88 MB.
+- No source file reads either path (grep over `*.py`: 0 hits), so no gate or
+  render path is affected.
+
+**Consequence — every commit hash changed.** `--everything` rewrote all 401
+commits (not only those after the file was added). The affected docs citations
+are updated in place (`5b81686` -> `e916592`, `e24f13b` -> `123ad54`,
+`cbecb78` -> `f0cbba6`, `cbad9f3` -> `74dab78`). For older citations:
+
+- **old -> new map for all 401 commits:**
+  `docs/hygiene/commit_hash_map_lfs_2026-12-06.json`
+  (verified: 401 unique pairs, 0 subject/date mismatches).
+- **pre-rewrite history preserved outside the repo:**
+  `D:\Docs\DSS_project_pre_lfs_2026-12-06.bundle` (127.7 MB, `git bundle`).
+  Restore with `git clone <bundle>`; it still contains the old hashes.
+- Rule going forward: a commit hash cited in docs before this entry refers to
+  the pre-rewrite numbering; resolve it through the map, do not "fix" it by
+  guessing.
+
+**Clone requirement (new):** `git lfs install` before use. Without it the two
+paths appear as 133-byte pointer stubs; nothing in the current code reads them,
+but a future reader could be misled.
+
+**Residual, deliberately not migrated (still plain git, still diffable):**
+`.npz` 26 MB total, `.csv` 9.6 MB, generated `.json` 9.6 MB, one `.onnx`
+6.2 MB. Extending the migration repeats the same procedure; it is a separate
+owner decision because it rewrites history again.
+
 ## 2026-12-06 — DIRECTION DISPOSITION: DSS continues; the CHIMERA swap is DEFERRED (neither adopted nor closed)
 
 **Question put to the principal:** keep improving DSS, replace it with CHIMERA
