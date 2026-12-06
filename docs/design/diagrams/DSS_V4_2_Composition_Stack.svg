@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 720" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="500">DSS V4.2 — Executable composition stack (frozen contracts)</text>
+  <text x="340" y="48" text-anchor="middle" font-size="11" fill="#555">Identity sinks · trajectory lifts · Acoustic F0-free · ABI not frozen</text>
+
+  <!-- Singing -->
+  <rect x="180" y="70" width="320" height="56" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1"/>
+  <text x="340" y="92" text-anchor="middle" font-size="13">Singing Body v0</text>
+  <text x="340" y="112" text-anchor="middle" font-size="11" fill="#444">notes · F0(t) · vibrato · dynamics · phrasing</text>
+
+  <line x1="340" y1="126" x2="340" y2="150" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Sentence -->
+  <rect x="180" y="150" width="320" height="56" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1"/>
+  <text x="340" y="172" text-anchor="middle" font-size="13">Sentence Body</text>
+  <text x="340" y="192" text-anchor="middle" font-size="11" fill="#444">word relation · timing · prosody F0(t) · prominence</text>
+
+  <line x1="340" y1="206" x2="340" y2="230" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Word -->
+  <rect x="180" y="230" width="320" height="56" rx="8" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1"/>
+  <text x="340" y="252" text-anchor="middle" font-size="13">Word Body</text>
+  <text x="340" y="272" text-anchor="middle" font-size="11" fill="#444">syllable relation · stress · word timing · schedule</text>
+
+  <line x1="340" y1="286" x2="340" y2="310" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Syllable -->
+  <rect x="180" y="310" width="320" height="56" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1"/>
+  <text x="340" y="332" text-anchor="middle" font-size="13">Syllable Body</text>
+  <text x="340" y="352" text-anchor="middle" font-size="11" fill="#444">timing · transition · schedule</text>
+
+  <line x1="340" y1="366" x2="340" y2="390" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Phoneme -->
+  <rect x="140" y="390" width="400" height="88" rx="8" fill="#F3E8FD" stroke="#A142F4" stroke-width="1"/>
+  <text x="340" y="412" text-anchor="middle" font-size="13">Phoneme Body</text>
+  <text x="340" y="432" text-anchor="middle" font-size="11" fill="#444">Identity · Geometry · Acoustic (F0-free) · Source · Realization</text>
+  <text x="340" y="452" text-anchor="middle" font-size="11" fill="#A142F4">AcousticState = H(f) formants · formants_meas authority</text>
+  <text x="340" y="468" text-anchor="middle" font-size="10" fill="#666">Single-Memory-Body · relocatable · I1–I6</text>
+
+  <line x1="340" y1="478" x2="340" y2="510" stroke="#666" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Renderer -->
+  <rect x="180" y="510" width="320" height="56" rx="8" fill="#E8EAED" stroke="#5F6368" stroke-width="1"/>
+  <text x="340" y="532" text-anchor="middle" font-size="13">Renderer (KL / AudioSpan)</text>
+  <text x="340" y="552" text-anchor="middle" font-size="11" fill="#444">continuous 44.1/48 kHz · no phoneme wav concat</text>
+
+  <!-- Forbidden arrows -->
+  <path d="M520 100 C600 100, 620 400, 520 430" fill="none" stroke="#EA4335" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="620" y="260" text-anchor="middle" font-size="11" fill="#EA4335">Singing ─X→ Acoustic</text>
+  <text x="620" y="276" text-anchor="middle" font-size="11" fill="#EA4335">Identity / Geometry</text>
+
+  <path d="M160 180 C80 180, 60 400, 160 430" fill="none" stroke="#EA4335" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="70" y="260" text-anchor="middle" font-size="11" fill="#EA4335">Prosody ─X→ Acoustic</text>
+
+  <!-- Status -->
+  <rect x="40" y="590" width="600" height="100" rx="8" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1"/>
+  <text x="340" y="612" text-anchor="middle" font-size="12" font-weight="500">Status 2026-10-03</text>
+  <text x="340" y="632" text-anchor="middle" font-size="11" fill="#333">P0/P1 CLOSED · SYL/WORD/SENT/SING-C CLOSED · D-RTF CLOSED_ALL_MET</text>
+  <text x="340" y="650" text-anchor="middle" font-size="11" fill="#333">G1-C OPEN (C3_new articulation · R1 = REALISM_TASK) · SING-2 WAIT · ABI NOT FROZEN</text>
+  <text x="340" y="672" text-anchor="middle" font-size="11" fill="#555">Next: C3_new human ≥ 0.8 → C1–C8 → SING-2A</text>
+  <text x="340" y="686" text-anchor="middle" font-size="10" fill="#A142F4">Runtime Contract (EP-12 FROZEN)</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#666"/>
+    </marker>
+  </defs>
+</svg>

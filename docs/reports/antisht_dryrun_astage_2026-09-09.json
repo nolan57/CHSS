@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-09-09",
+  "model": "checkpoints/m6_final.pth (smoke test)",
+  "n_test_pairs": 50,
+  "tests": {
+    "identity_collapse": {
+      "passed": false,
+      "score": 0.993193119764328,
+      "threshold": 0.95
+    },
+    "zbio_sensitivity": {
+      "passed": false,
+      "score": 0.0051911951645589975,
+      "threshold": 0.1
+    },
+    "residual_magnitude": {
+      "passed": false,
+      "score": 2.3695484733581544,
+      "threshold": [
+        0.01,
+        2.0
+      ]
+    },
+    "conditional_independence": {
+      "passed": true,
+      "score": 0.1714569420274347,
+      "threshold": 0.01
+    }
+  },
+  "overall_pass": false
+}

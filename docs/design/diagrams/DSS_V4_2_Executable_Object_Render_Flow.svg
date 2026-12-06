@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1080" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00ACC1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="840" height="990" fill="#FFFFFF"/>
+  <text x="420" y="26" text-anchor="middle" font-size="14" font-weight="500">DSS V4.2 — Executable object flow: input → objects → rendered output</text>
+  <text x="420" y="46" text-anchor="middle" font-size="11" fill="#555">code-accurate: PCA-3 ExecutablePhoneme · PCA-R DSSRuntime · KLRenderer kl44 · rev 2026-10-05 (+CertifiedRealizationSet, 103f2c1)</text>
+
+  <!-- ============ INPUTS (left column) ============ -->
+  <rect x="30" y="78" width="170" height="58" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1"/>
+  <text x="115" y="98" text-anchor="middle" font-size="12" font-weight="500">phonology</text>
+  <text x="115" y="115" text-anchor="middle" font-size="10" fill="#444">jyutping / pinyin</text>
+  <text x="115" y="128" text-anchor="middle" font-size="10" fill="#444">→ phoneme stream (PHN1)</text>
+
+  <rect x="30" y="272" width="170" height="70" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1"/>
+  <text x="115" y="292" text-anchor="middle" font-size="12" font-weight="500">text · lyrics · score</text>
+  <text x="115" y="309" text-anchor="middle" font-size="10" fill="#444">notes · F0(t) · duration</text>
+  <text x="115" y="322" text-anchor="middle" font-size="10" fill="#444">dynamics · vibrato · phrasing</text>
+
+  <rect x="30" y="598" width="170" height="70" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1"/>
+  <text x="115" y="618" text-anchor="middle" font-size="12" font-weight="500">6D expression controls</text>
+  <text x="115" y="635" text-anchor="middle" font-size="10" fill="#444">tension · airflow · omega</text>
+  <text x="115" y="648" text-anchor="middle" font-size="10" fill="#444">larynx_r · attack (+ f0)</text>
+
+  <!-- input arrows -->
+  <line x1="200" y1="107" x2="230" y2="120" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="200" y1="307" x2="230" y2="320" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="200" y1="633" x2="230" y2="652" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- ============ MAIN SPINE ============ -->
+  <!-- Registry -->
+  <rect x="230" y="78" width="420" height="88" rx="8" fill="#F3E8FD" stroke="#A142F4" stroke-width="1"/>
+  <text x="440" y="98" text-anchor="middle" font-size="13" font-weight="500">PhonemePrimitive registry — L1 inventory × 26</text>
+  <text x="440" y="116" text-anchor="middle" font-size="10.5" fill="#333">ArticulatoryState · a44 + formants_meas — identity authority (FROZEN)</text>
+  <text x="440" y="132" text-anchor="middle" font-size="10.5" fill="#333">pcf1 canonical freeze → PhonemeComponent + P13IdentityContract</text>
+  <text x="440" y="148" text-anchor="middle" font-size="10" fill="#555">certificates: PCA-0/1/2 CLOSED · C1 identity 6/6 · 26/26 P1-0</text>
+
+  <!-- CertifiedRealizationSet: normative closed-loop certification (DR 2026-10-05, 103f2c1) -->
+  <rect x="666" y="96" width="150" height="56" rx="6" fill="#F3E8FD" stroke="#A142F4" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <text x="741" y="112" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6A1FA3">CertifiedRealizationSet</text>
+  <text x="741" y="126" text-anchor="middle" font-size="8.5" fill="#444">a19 re-derived · certified</text>
+  <text x="741" y="138" text-anchor="middle" font-size="8.5" fill="#444">C1–C5 · adopted PCF-1</text>
+  <text x="741" y="150" text-anchor="middle" font-size="8.5" fill="#444">G1–G7 PASS · e-o 0.9827</text>
+  <line x1="650" y1="122" x2="666" y2="122" stroke="#A142F4" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+  <line x1="440" y1="166" x2="440" y2="188" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- AcousticState -->
+  <rect x="230" y="190" width="420" height="58" rx="8" fill="#E0F7FA" stroke="#00ACC1" stroke-width="1"/>
+  <text x="440" y="211" text-anchor="middle" font-size="13" font-weight="500">AcousticState — F0-free (I1)</text>
+  <text x="440" y="229" text-anchor="middle" font-size="10.5" fill="#333">identity = continuous H(f) from geometry · sha16</text>
+  <text x="440" y="242" text-anchor="middle" font-size="10" fill="#555">acoustic_state_from_geometry(v, a44) — no F0 parameter by construction</text>
+
+  <line x1="440" y1="248" x2="440" y2="270" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- future C++ single memory body group (checklist v1.0 §36/§45) -->
+  <rect x="222" y="264" width="436" height="318" rx="10" fill="none" stroke="#F9AB00" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="470" y="256" width="186" height="16" rx="4" fill="#FEF7E0" stroke="#F9AB00" stroke-width="0.8"/>
+  <text x="563" y="267" text-anchor="middle" font-size="9" fill="#B06000">→ future C++ single memory body</text>
+
+  <!-- Composition -->
+  <rect x="230" y="272" width="420" height="96" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1"/>
+  <text x="440" y="292" text-anchor="middle" font-size="13" font-weight="500">DSSRuntime composition — references only</text>
+  <text x="440" y="310" text-anchor="middle" font-size="10.5" fill="#333">lifecycle: initialize → load_plan → prepare → step/render → finalize</text>
+  <text x="440" y="327" text-anchor="middle" font-size="10.5" fill="#333">SingingNote → Sentence → Word → Syllable → PhonemeInstance</text>
+  <text x="440" y="344" text-anchor="middle" font-size="10" fill="#555">plan kinds: phoneme | syllable | word | sentence | note — timing · stress · schedule only</text>
+
+  <line x1="440" y1="368" x2="440" y2="390" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="450" y="383" font-size="9.5" fill="#555">instances: component_id · start · duration</text>
+
+  <!-- Executable phoneme -->
+  <rect x="230" y="392" width="420" height="100" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1"/>
+  <text x="440" y="412" text-anchor="middle" font-size="13" font-weight="500">ExecutablePhoneme (PCA-3)</text>
+  <text x="440" y="430" text-anchor="middle" font-size="10.5" fill="#333">articulation state unit — not a mini-renderer · same component_id @ 120/385/600</text>
+  <text x="440" y="447" text-anchor="middle" font-size="10.5" fill="#333">initialize → plan(duration) → step(dt) → transition(next) → validate → execute()</text>
+  <text x="440" y="464" text-anchor="middle" font-size="10" fill="#555">Phase state machine: onset → stable → transition → offset</text>
+  <text x="440" y="480" text-anchor="middle" font-size="10" fill="#555">C+V: closure → release → vowel frames (+ event_source burst via meta)</text>
+
+  <line x1="440" y1="492" x2="440" y2="514" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Trajectory -->
+  <rect x="230" y="516" width="420" height="58" rx="8" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1"/>
+  <text x="440" y="537" text-anchor="middle" font-size="13" font-weight="500">PhonemeTrajectory — execute() output, NOT wav</text>
+  <text x="440" y="555" text-anchor="middle" font-size="10.5" fill="#333">geometry_series (T × 44 m²) · f0_series (Realization only, I2) · phase_timeline</text>
+
+  <line x1="440" y1="574" x2="440" y2="596" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="450" y="589" font-size="9.5" fill="#555">geoms + f0s → one continuous source</text>
+
+  <!-- Renderer -->
+  <rect x="230" y="598" width="420" height="148" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1"/>
+  <text x="440" y="618" text-anchor="middle" font-size="13" font-weight="500">KLRenderer (kl44) — render(trajectory, ctx, state) → AudioBuffer</text>
+  <text x="440" y="637" text-anchor="middle" font-size="10.5" fill="#333">one continuous LF source — F0(t) glide 80–700 Hz, 0 octave jumps → u_lat</text>
+  <text x="440" y="654" text-anchor="middle" font-size="10.5" fill="#333">TractWaveguide 44-seg lattice ≈ 86.5 kHz (loss_alpha · r_lip · a_glottis) → f_lip</text>
+  <text x="440" y="671" text-anchor="middle" font-size="10.5" fill="#333">lip radiation (1 + r_lip) = 0.05 flat gain → p_out</text>
+  <text x="440" y="688" text-anchor="middle" font-size="10.5" fill="#333">resample → ctx.sample_rate → peak-norm</text>
+  <text x="440" y="708" text-anchor="middle" font-size="10" fill="#555">HF attribution: darkness = source + tube transfer, not radiation (R0→R1)</text>
+  <text x="440" y="724" text-anchor="middle" font-size="10" fill="#555">C++ counterpart: cpp/eng_l3_full.cpp (ENG-L3-02..05, bit-exact vs NumPy mirrors,</text>
+  <text x="440" y="738" text-anchor="middle" font-size="10" fill="#555">u_g input — LF source not ported) · this flow calls no exe (pure Python)</text>
+
+  <line x1="440" y1="746" x2="440" y2="768" stroke="#5F6368" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Output -->
+  <rect x="230" y="770" width="420" height="64" rx="8" fill="#DADCE0" stroke="#3C4043" stroke-width="1.2"/>
+  <text x="440" y="792" text-anchor="middle" font-size="13" font-weight="500">AudioBuffer — continuous 44.1 / 48 kHz (no wav concat)</text>
+  <text x="440" y="810" text-anchor="middle" font-size="10.5" fill="#333">→ wav · manifest: buf.sha16 + identity_sha16 (nucleus)</text>
+
+  <!-- dashed identity-sha line (AcousticState → output manifest) -->
+  <polyline points="650,219 662,219 662,802 652,802" fill="none" stroke="#00ACC1" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrowB)"/>
+  <text x="668" y="500" font-size="9" fill="#00838F" transform="rotate(-90 668 500)" text-anchor="middle">identity sha16 → manifest</text>
+
+  <!-- ============ INVARIANT PANEL (right) ============ -->
+  <rect x="676" y="190" width="150" height="58" rx="6" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1"/>
+  <text x="751" y="208" text-anchor="middle" font-size="10" font-weight="500" fill="#00838F">Gate B 50/50</text>
+  <text x="751" y="223" text-anchor="middle" font-size="9.5" fill="#444">identity sha16 constant</text>
+  <text x="751" y="237" text-anchor="middle" font-size="9.5" fill="#444">across F0 80–700 Hz</text>
+
+  <rect x="676" y="272" width="150" height="96" rx="6" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1"/>
+  <text x="751" y="290" text-anchor="middle" font-size="10" font-weight="500" fill="#188038">SING-0 forbidden edges:</text>
+  <text x="751" y="306" text-anchor="middle" font-size="9.5" fill="#444">Singing ✗→ Acoustic ·</text>
+  <text x="751" y="320" text-anchor="middle" font-size="9.5" fill="#444">Identity · Geometry</text>
+  <text x="751" y="338" text-anchor="middle" font-size="9.5" fill="#444">SYL-C / WORD-C /</text>
+  <text x="751" y="352" text-anchor="middle" font-size="9.5" fill="#444">SENT-C / SING-C CLOSED</text>
+
+  <rect x="676" y="516" width="150" height="58" rx="6" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1"/>
+  <text x="751" y="534" text-anchor="middle" font-size="10" font-weight="500" fill="#B06000">I2 boundary</text>
+  <text x="751" y="549" text-anchor="middle" font-size="9.5" fill="#444">F0(t) lives on Realization</text>
+  <text x="751" y="563" text-anchor="middle" font-size="9.5" fill="#444">only — Acoustic never does</text>
+
+  <rect x="676" y="598" width="150" height="148" rx="6" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1"/>
+  <text x="751" y="616" text-anchor="middle" font-size="10" font-weight="500" fill="#C5221F">Renderer FAIL ≠</text>
+  <text x="751" y="630" text-anchor="middle" font-size="10" font-weight="500" fill="#C5221F">Component FAIL</text>
+  <text x="751" y="647" text-anchor="middle" font-size="9.5" fill="#444">C1 identity gate 6/6</text>
+  <text x="751" y="662" text-anchor="middle" font-size="9.5" fill="#444">quality → RQD / RRC-1 /</text>
+  <text x="751" y="676" text-anchor="middle" font-size="9.5" fill="#444">Case B (diagnostic only)</text>
+  <text x="751" y="692" text-anchor="middle" font-size="9.5" fill="#444">D-RTF CLOSED_ALL_MET</text>
+  <text x="751" y="706" text-anchor="middle" font-size="9.5" fill="#444">B1–B6 · GPU 0.042 ≤ 0.05</text>
+  <text x="751" y="720" text-anchor="middle" font-size="9.5" fill="#444">(eng_voice / eng_sys03)</text>
+
+  <!-- ============ FOOTER CHIPS ============ -->
+  <rect x="230" y="848" width="420" height="56" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1"/>
+  <text x="440" y="867" text-anchor="middle" font-size="10.5" font-weight="500" fill="#188038">FROZEN — identity authority (geo-lib formants_meas) · composition boundary</text>
+  <text x="440" y="883" text-anchor="middle" font-size="10" fill="#444">geometry family (5-D official · 19→44 DEFERRED) · Acoustic F0-free (I1)</text>
+  <text x="440" y="897" text-anchor="middle" font-size="9.5" fill="#555">authorities: foundation freeze 04d9ca7 · P0/P1 7f8ac67 · composition 6ca9393</text>
+
+  <rect x="230" y="916" width="420" height="46" rx="8" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1"/>
+  <text x="440" y="934" text-anchor="middle" font-size="10.5" font-weight="500" fill="#B06000">NOT FROZEN — Runtime ABI · C3_new human listen OPEN</text>
+  <text x="440" y="950" text-anchor="middle" font-size="10" fill="#444">renderer realization quality (RQD cascade) · SING-2 WAIT</text>
+
+  <rect x="230" y="974" width="420" height="72" rx="8" fill="#FFFFFF" stroke="#F9AB00" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="440" y="991" text-anchor="middle" font-size="10" font-weight="500" fill="#B06000">C++ single memory body target (checklist v1.0 §36/§45): DSSRuntime objects ·</text>
+  <text x="440" y="1006" text-anchor="middle" font-size="9.5" fill="#444">ExecutablePhoneme · Trajectory → AudioBuffer · Renderer migrates LAST via Python adapter (§46)</text>
+  <text x="440" y="1021" text-anchor="middle" font-size="9.5" fill="#444">present: phoneme_memory_body.h v0 EXPERIMENTAL S0–S6 (not ABI) · ABI unfrozen (§37)</text>
+  <text x="440" y="1036" text-anchor="middle" font-size="9.5" fill="#444">eng chain: lattice 86.5k kept; 16k source/output → 44.1k = renderer stage (D-RTF re-baseline)</text>
+<text x="440" y="1066" text-anchor="middle" font-size="10" fill="#555">Rev 2026-10-30: audition/runtime render path gained the M4 stop-posture parameter + per-place burst bands (render_audition_runtime.py) for the Cantonese stop-acceptance arc — gates per VERIFICATION_CRITERIA_INDEX §28; HEAD composite GATES_FAIL (A8), open decision = human listening</text>
+</svg>

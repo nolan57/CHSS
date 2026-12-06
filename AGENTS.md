@@ -1,0 +1,92 @@
+# AGENTS.md — AI Singing (SS) / DSS
+
+Verification-driven research monorepo. There is no package manager, pytest suite, lint, typecheck, or CI. Work is accepted by **gate scripts** that write evidence JSON, then by README / report updates.
+
+## Layout (what is actually the repo)
+
+| Path | Role |
+|:--|:--|
+| `D:\Docs\SS\` (cwd) | Docs + indices. **Not a git repo.** |
+| `DSS_project/` | **The git repo** — engine, gates, C++, data pipeline. All code work starts here. |
+| `docs/` | **Single document tree (2026-10-10 reorg)** — 14 subdirs: `architecture design reports checklists runbooks reviews rulings modules engineering external_evidence status legacy protocols hygiene` |
+| `docs/reports/` | Finalized stage reports (authority for past results) |
+| `docs/legacy/` | Negated/superseded docs kept as evidence (VITS-era, Phase2.x, v1.9–v3.0 ladder) |
+| `Diagrams_and_Visuals/` | Figures (svg/png), not markdown — unchanged by the docs reorg |
+| `M1_verification/`, `M2_training/`, `M2.1_project/` | Legacy VITS path (negated; keep as evidence) |
+| `OpenSiner/` | Corpus tarball only; stays outside git |
+
+**Do not modify:** `M1_verification/vits-main/` (untouched upstream VITS clone).
+
+## Authority order (when docs disagree)
+
+1. Executable: gate scripts, evidence `*_out.json` / `v40_*_results.json`
+2. README decision log (root `README.md`)
+3. Consolidating reports in `docs/reports/`
+4. Checklists / WBS / index prose
+
+Indices (do not re-derive from memory):
+
+- `README.md` — entry + full validation decision log + doc map
+- `PROJECT_ARTIFACT_INDEX.md` — every code/data/log/checkpoint and its governing doc
+- `VERIFICATION_CRITERIA_INDEX.md` — every gate threshold (G0–G15, F1–F4, milestone tables)
+
+## Commands
+
+```bash
+# Always from DSS_project/ unless noted. -X utf8 is mandatory (Windows + phoneme tokens).
+cd DSS_project
+python -X utf8 verify_v42_c1_joint_graph.py                 # example gate
+python -X utf8 verify_kan_a2.py --quick --seed 7            # smoke where --quick exists
+python -X utf8 verify_kan_a2.py --out verify_kan_a2_out.json # full suite + evidence
+
+# Checklists often document exact flags/runtime; follow the report, not a guess.
+# Some suites take 5–80 minutes CPU — check the report before assuming instant.
+```
+
+- Env historically: conda `soulxsinger` (Python 3.10, **PyTorch CPU-only**). Most `verify_*` are CPU. GPU training used AutoDL runbooks under `docs/runbooks/`.
+- No global `python -m pytest`. “Unit tests” are `test_*.py` / gate scripts; run only the one that covers your change.
+- C++ Phase-1: `DSS_project\cpp\build_eng_phase1.bat parity|fast|both` (MSVC dual-fp: `/fp:precise` vs `/fp:fast /arch:AVX2`; hardcodes `D:\Applications\VisualStudio\...vcvars64.bat`). Then the matching `verify_eng_*.py`.
+- Root `debris_cleanup.py`: dry-run by default; `--execute` to delete. Prefer it over ad-hoc deletes.
+
+There is **no** ordered `lint → typecheck → test`. After a code change: re-run the **affected** `verify_*` gate(s), commit evidence JSON with the code, update README / checklist / report if the result is new.
+
+## Architecture (current main path — do not re-litigate)
+
+**Route-B (B-b) ADOPTED (2026-09-20):** phoneme → tract geometry → **L3 physical vowels**. Authority: `docs/reports/DSS_RouteB_PhonemeToTractGeometry_Decision_Record.md` (rev 2.11) + B-b-02/03/04 reports.
+
+**Suspended / terminated (do not revive without a new decision):**
+
+- **V4.2-C2 full-GPU no-phoneme lyric route SUSPENDED** (6D/flow tuple has no phoneme).
+- **M6B GAN track TERMINATED** (2026-09-15) — negative evidence only; primary path is physics-first flow-match (`m6_flowmatch.py`).
+- **B-b-04 Stage-2 corpus build TERMINATED + re-targeted** to real geometry (`DSS Route-B Improvement Guidance — …md`).
+
+**Joint compute graph** (`joint_graph_v42.py`): L1 frozen 6-D controls → M5 `BioLatentVAE` (Zbio 32-D) → L3 frozen `DirectControlMap` + v6 LF + Kelly–Lochbaum `TractWaveguide` → `y_dsp` → L4 flow-M6, residual `y_final = y_dsp + α·v` with **A12 hard bound α ∈ [0, 0.3]**.
+
+**Geometry contract (D6 frozen, D7 locked):** always 19-node / B-spline → `GeometryAdapter` → 44-seg L3. No alternate geometry representation.
+
+**Shipping control engine:** `dss_model_v6.py` (v1–v5 are history).
+
+**Identity authority (D-YUE-01):** default profile = Cantonese (`yue`); PolyU CLC = normative for yue v1, geo-lib frozen oracle = zh; dual-language resolver `yue_identity.resolve(language, token)` (registry v1.0, 29 entries; gates: `verify_yue_p1.py` §21).
+
+## Hard locks (agents break these)
+
+- **Stage-2 seams:** `PHN_DIM = 58`; the **only** permitted Stage-2 edit is the conditioning seam at `m6_flowmatch.py:334`. Geometry 19→44 and the L3 physics family stay unchanged unless a new decision record says so.
+- **KAN ensemble:** production `EnsembledKANResp.area` uses adopted **`arith_u`** (mean in A-space + unified clamp [−6, −0.9]). Do **not** revert to log-space mean without re-running P1 + A4 re-cert.
+- **Frozen Zbio identity:** `bio_latent_final.pth` sha256_16 `7fbbc64d3ae38b54` (v1.1). Training scripts assert this; do not replace casually.
+- **Cantonese-primary identity (D-YUE-01, 2026-10-09):** default `target_language` is `yue` — `dss_runtime.py` and `cpp/runtime_contract.h` are a mirrored pair, keep both in sync. The 7 vowel identity anchors come from `yue_identity.py` → `data_pipeline/yue_identity_registry.json` (authority `polyu_clc_reference_yue_v1`); `yue_identity.LEGACY_ZH_VOWELS` are the frozen geo-lib zh oracle — never edit those tuples, never use PolyU as a Mandarin target. Any identity/anchor change → regen registry + `polyu_calibrate_vowels.py` + P1-0 + `verify_yue_p1.py` + EP-13 (gates index §21).
+- **Git size policy:** evidence JSON / small npz / manifests **in**; corpora, `*.pth`/`*.pt` >1MB, wave dumps, C++ `.exe/.obj/.dll` **out** (see `DSS_project/.gitignore`). Oversize weights stay local; commit `*_train_log.json` / gate JSON instead.
+- **Evidence chain:** every accepted gate writes a committed `*_out.json` or `*_results.json` next to the script. Never claim a pass without regenerating that file.
+- **Shell scripts:** LF only (`.gitattributes`: `*.sh text eol=lf`); invoke as `bash run_autodl_setup.sh` on cloud boxes.
+
+## Naming / file conventions
+
+- Prefixes: `train_*`, `verify_*`, `test_*`, `eval_*`, `run_*`, `preflight_*`, `analyze_*`, `download_*`.
+- Logs: `*_run.log` = console; `*_train_log.json` = curves; `*_{eval_,}results.json` / `*_out.json` = evaluation/gates; `*.tag.json` = freeze markers.
+- Keep artifacts colocated with their script under `DSS_project/` (do-not-move rule). Move docs only under the `docs/` reorg rules already in the indices.
+
+## Workflow reminders
+
+- Prefer **editing evidence + README/checklist status** over inventing new top-level markdown reports.
+- Gate recalibrations are normal (oracle-relative windows, evidence-based). Record the recalibration in the gate suite and the report; do not silently loosen thresholds.
+- Failed / falsified arms are first-class results — keep the negative evidence JSON and the decision-log line.
+- When starting a multi-step change, re-read the relevant section of `docs/checklists/Project_Causality_V4_Execution_Checklist.md` (or the Route-B improvement guidance) for current task state before coding.

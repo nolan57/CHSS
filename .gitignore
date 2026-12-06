@@ -1,0 +1,231 @@
+# DSS Project Causality — Git Ignore Rules
+# Generated: 2026-09-08
+# Purpose: Prevent debris (logs, caches, large binaries) from entering git
+
+# ── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.nox/
+
+# ── Jupyter ─────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ── IDE / Editor ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+
+# ── Logs (historical run logs — debris) ─────────────────────────────────
+# Root-level debris
+phase1_5_run.log
+tune_e.log
+
+# DSS_project debris logs (historical phase runs)
+DSS_project/phase1_*.log
+DSS_project/phase2_*.log
+DSS_project/eval_v*.log
+DSS_project/m3_verify.log
+DSS_project/preflight_v*.log
+DSS_project/analyze_*.log
+DSS_project/verify_out*.log
+DSS_project/bio_latent_run*.log
+DSS_project/adapter_*.log
+DSS_project/tune_e.log
+DSS_project/verify_m55_*_run.log
+
+# M2_training debris logs
+M2_training/train_run.log
+M2_training/verify_run.log
+M2_training/side_run.log
+M2_training/verify_side_run.log
+
+# M2.1_project debris logs
+M2.1_project/train_r*.log
+M2.1_project/verify_r*.log
+
+# Data pipeline logs
+DSS_project/data_pipeline/opensinger_full_run.log
+DSS_project/data_pipeline/opensinger_extract.log
+DSS_project/data_pipeline/bio_latent_run.log
+DSS_project/data_pipeline/data02_full.log
+DSS_project/data_pipeline/batch1.log
+DSS_project/data_pipeline/avid_batch.log
+DSS_project/data_pipeline/avid_download.log
+
+# All .log files (catch-all after specific rules above)
+*.log
+*.log.gz
+
+# ── Model Checkpoints (large binaries) ─────────────────────────────────
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+
+# Checkpoint directories
+DSS_project/checkpoints/
+M2_training/ckpt/
+M2.1_project/ckpt/
+
+# Training curve CSVs (regeneratable from logs)
+DSS_project/*training_log.csv
+M2_training/*training_log.csv
+M2_training/*_log.csv
+
+# ── Audio / Corpus Data (large binary files) ───────────────────────────
+# Raw audio (regeneratable/downloadable)
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.opus
+*.aiff
+*.aif
+
+# AVID corpus WAV files
+DSS_project/data_pipeline/avid_Spk*.wav
+DSS_project/data_pipeline/avid_spk*.wav
+
+# OpenSinger extracted (regeneratable from tarball)
+DSS_project/data_pipeline/opensinger_extracted/
+
+# Track-B tarball
+OpenSiner/
+
+# VITS runtime (large 3rd-party bundle)
+M1_verification/vits_runtime/
+M1_verification/vits_samples/
+M1_verification/samples/
+M1_verification/vits-main/
+
+# ── Processed Data Outputs (regeneratable) ─────────────────────────────
+# Data pipeline outputs — these are derived artifacts
+DSS_project/data_pipeline/data02_out/
+DSS_project/data_pipeline/data02_out_opensinger/
+DSS_project/data_pipeline/data03_out*/
+DSS_project/data_pipeline/trackb_opencpop/
+
+# BUT keep manifests (small text, reference files)
+!DSS_project/data_pipeline/*/manifests/
+!DSS_project/data_pipeline/*/manifests/*.json
+
+# Style labels (regeneratable)
+DSS_project/data_pipeline/style_labels/*.json
+
+# Caches
+*.npy
+*.npz
+*.pkl
+*.pickle
+.pyc
+DSS_project/data_pipeline/pf3_*.npy
+
+# ── Temporary Batch Files (regenerated each run) ───────────────────────
+*_batch.json
+*_batch_*_done.json
+*_batch_*.json
+!DSS_project/data_pipeline/data02_out_opensinger/manifests/batch_opensinger_full.json
+
+# AVID batch state files
+DSS_project/data_pipeline/avid_batch_done.json
+DSS_project/data_pipeline/avid_batch2_done.json
+DSS_project/data_pipeline/avid_batch2_final.json
+
+# ── Extract Zips (regeneratable) ───────────────────────────────────────
+DSS_project/data_pipeline/opensinger_zips/
+DSS_project/data_pipeline/avid_zips/
+
+# ── Ablation / Temp Dirs ────────────────────────────────────────────────
+DSS_project/eval_samples/
+DSS_project/eval_samples_v*/
+DSS_project/v*_precheck/
+DSS_project/abx_*/
+DSS_project/listen_test/
+DSS_project/differentiable/
+DSS_project/bio_latent/
+
+# ── Cache / Build Dirs ─────────────────────────────────────────────────
+.cache/
+node_modules/
+.next/
+.next/
+.turbo/
+dist/
+build/
+*.egg-info/
+
+# ── OS / Temp Files ─────────────────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+nul
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ── Environment / Secrets ───────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Coverage Reports ────────────────────────────────────────────────────
+coverage.xml
+.coverage.*
+coverage/
+htmlcov/
+
+# ── Verification Outputs (regeneratable) ───────────────────────────────
+DSS_project/verify_out/
+DSS_project/verify_runs/
+
+# ── Specific Keep Rules (override above patterns) ─────────────────────
+# Keep project documentation
+!docs/
+!README.md
+!PROJECT_ARTIFACT_INDEX.md
+!*.md
+
+# Keep Python source code (not logs or caches)
+!DSS_project/*.py
+!DSS_project/**/*.py
+!M2_training/*.py
+!M2.1_project/*.py
+!M1_verification/*.py
