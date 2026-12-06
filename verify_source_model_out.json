@@ -1,0 +1,204 @@
+{
+ "gate": "verify_source_model",
+ "date": "2026-12-06T01:48:00.607956+00:00",
+ "dr": "docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md (rev2)",
+ "experiment_identity": "SRC-2026-12 Phase 0",
+ "all_pass": true,
+ "n_checks": 7,
+ "n_pass": 7,
+ "checks": [
+  {
+   "check": "G-SRC-0a_default_sample_identical",
+   "pass": true,
+   "detail": {
+    "n_cases": 8,
+    "cases": [
+     {
+      "case": "default_rd1.0",
+      "identical": true,
+      "sha16_direct": "b299b58d81b239ca",
+      "sha16_via_seam": "b299b58d81b239ca",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "canonical_rd1.1",
+      "identical": true,
+      "sha16_direct": "d8b0cd758baaf05a",
+      "sha16_via_seam": "d8b0cd758baaf05a",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "glide_rd1.1",
+      "identical": true,
+      "sha16_direct": "55b90dc92c724419",
+      "sha16_via_seam": "55b90dc92c724419",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "glide_aspiration",
+      "identical": true,
+      "sha16_direct": "d7f9d82581c7129b",
+      "sha16_via_seam": "d7f9d82581c7129b",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "asp_oq_mod_open",
+      "identical": true,
+      "sha16_direct": "d8b0cd758baaf05a",
+      "sha16_via_seam": "d8b0cd758baaf05a",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "cycle_variation",
+      "identical": true,
+      "sha16_direct": "71781711de2b0af2",
+      "sha16_via_seam": "71781711de2b0af2",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "te_step_legacy",
+      "identical": true,
+      "sha16_direct": "cf3c8feae659d06a",
+      "sha16_via_seam": "cf3c8feae659d06a",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       16000
+      ]
+     },
+     {
+      "case": "sr_44100",
+      "identical": true,
+      "sha16_direct": "98cbc97377172d28",
+      "sha16_via_seam": "98cbc97377172d28",
+      "dtype": "torch.float32",
+      "shape": [
+       1,
+       44100
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-0b_default_route",
+   "pass": true,
+   "detail": {
+    "default": "if_rd",
+    "active": [
+     "if_rd"
+    ],
+    "known": [
+     "if_rd",
+     "singer_config"
+    ],
+    "implicit_matches_explicit": true
+   }
+  },
+  {
+   "check": "G-SRC-0c_fail_closed",
+   "pass": true,
+   "detail": {
+    "cases": [
+     {
+      "case": "unregistered_arm",
+      "raised": true,
+      "exc": "KeyError"
+     },
+     {
+      "case": "activate_unknown",
+      "raised": true,
+      "exc": "KeyError"
+     },
+     {
+      "case": "known_but_inactive",
+      "raised": true,
+      "exc": "KeyError"
+     },
+     {
+      "case": "reserved_control_key",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "bad_n_out",
+      "raised": true,
+      "exc": "ValueError"
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-0d_source_pin",
+   "pass": true,
+   "detail": {
+    "pins": [
+     {
+      "pin": "const340_rd1.1",
+      "expected": "d8b0cd758baaf05a",
+      "got": "d8b0cd758baaf05a",
+      "match": true
+     },
+     {
+      "pin": "glide300_380_rd1.1_asp0.02",
+      "expected": "d7f9d82581c7129b",
+      "got": "d7f9d82581c7129b",
+      "match": true
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-0e_no_renderer_import",
+   "pass": true,
+   "detail": {
+    "kl_renderer_imported": false,
+    "seam_modules": [
+     "tract.source_interface",
+     "tract.source_model"
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-0f_golden_unchanged",
+   "pass": true,
+   "detail": {
+    "golden_sha256": "29ca16351a9506c0ce397b132026ca7ab27efbfebaa079b26d95838eee4ba09c",
+    "expected": "29ca16351a9506c0ce397b132026ca7ab27efbfebaa079b26d95838eee4ba09c",
+    "blessed_utc": "2026-12-06T00:38:13.438279+00:00"
+   }
+  },
+  {
+   "check": "G-SRC-0g_determinism",
+   "pass": true,
+   "detail": {
+    "sha16": "d8b0cd758baaf05a",
+    "sha16_rep2": "d8b0cd758baaf05a"
+   }
+  }
+ ]
+}
