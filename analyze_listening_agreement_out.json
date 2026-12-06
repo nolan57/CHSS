@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-12-06T02:13:46.270957+00:00",
+ "session_id": "pressed_axis_p1",
+ "data_status": "REAL",
+ "listener_flag_rule": "rating < 50 (below neutral on 0-100)",
+ "gate_flag_rules": {
+  "pressed_phonation": {
+   "rule": "hnr_dev_from_ref_gt",
+   "threshold": 5.0,
+   "status": "PENDING_CALIBRATION"
+  },
+  "breathiness": {
+   "rule": "hnr_dev_from_ref_gt",
+   "threshold": 5.0,
+   "status": "PENDING_CALIBRATION"
+  },
+  "tail_truncation": {
+   "rule": "deviation_db_s_gt",
+   "threshold": 100.0,
+   "status": "PENDING_CALIBRATION"
+  },
+  "coda_integrity": {
+   "rule": "burst_excess_db_gt",
+   "threshold": 3.0,
+   "status": "PENDING_CALIBRATION"
+  },
+  "tone_contour": {
+   "rule": "dtw_rmse_pct_gt",
+   "threshold": 15.0,
+   "status": "PENDING_CALIBRATION"
+  },
+  "coherence": {
+   "rule": "direction_consistency_lt",
+   "threshold": 0.9,
+   "status": "PENDING_CALIBRATION"
+  }
+ },
+ "holdout_sampling_rule": {
+  "required": "different songs and different parameter regions than the anchor set; near-duplicates excluded by embedding-distance threshold (spec 11)",
+  "current_material": "same song (yueding/012), different render configurations - DOES NOT yet satisfy the different-songs requirement",
+  "status": "LIMITATION_RECORDED"
+ },
+ "per_dimension": {
+  "pressed_phonation": {
+   "sensitivity": 0.0,
+   "specificity": null,
+   "agreement": 0.0,
+   "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "tn": 0,
+    "unmeasurable": 0
+   }
+  },
+  "breathiness": {
+   "sensitivity": 0.0,
+   "specificity": null,
+   "agreement": 0.0,
+   "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "tn": 0,
+    "unmeasurable": 0
+   }
+  },
+  "tail_truncation": {
+   "sensitivity": null,
+   "specificity": 0.0,
+   "agreement": 0.0,
+   "counts": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 0,
+    "tn": 0,
+    "unmeasurable": 0
+   }
+  },
+  "coda_integrity": {
+   "sensitivity": null,
+   "specificity": 0.0,
+   "agreement": 0.0,
+   "counts": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 0,
+    "tn": 0,
+    "unmeasurable": 0
+   }
+  },
+  "tone_contour": {
+   "sensitivity": null,
+   "specificity": 1.0,
+   "agreement": 1.0,
+   "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "unmeasurable": 0
+   }
+  },
+  "coherence": {
+   "sensitivity": null,
+   "specificity": 1.0,
+   "agreement": 1.0,
+   "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "unmeasurable": 0
+   }
+  }
+ },
+ "n_scored_items": 4
+}

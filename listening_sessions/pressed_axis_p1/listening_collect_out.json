@@ -1,0 +1,194 @@
+{
+ "schema_version": 1,
+ "protocol_version": "perceptual-gated-v0.1",
+ "session_id": "pressed_axis_p1",
+ "collected_utc": "2026-12-06T02:13:45.433159+00:00",
+ "listener_id": "001",
+ "playback": {
+  "headphone_model": "喇叭",
+  "approx_spl_db": 40
+ },
+ "response_file": "listening_sessions/pressed_axis_p1/response.json",
+ "completeness": {
+  "complete": true,
+  "missing": [],
+  "out_of_range": []
+ },
+ "n_items": 7,
+ "n_dims": 7,
+ "reliability": {
+  "intra_session_duplicates": {
+   "n_pairs": 2,
+   "mean_abs_delta": 0.07,
+   "discard_threshold": 25.0,
+   "threshold_status": "PENDING_CALIBRATION",
+   "per_pair": [
+    {
+     "pair": "A/G",
+     "dim": "pressed_phonation",
+     "delta": 0
+    },
+    {
+     "pair": "A/G",
+     "dim": "breathiness",
+     "delta": 0
+    },
+    {
+     "pair": "A/G",
+     "dim": "tail_truncation",
+     "delta": 0
+    },
+    {
+     "pair": "A/G",
+     "dim": "coda_integrity",
+     "delta": 0
+    },
+    {
+     "pair": "A/G",
+     "dim": "tone_contour",
+     "delta": 1
+    },
+    {
+     "pair": "A/G",
+     "dim": "coherence",
+     "delta": 0
+    },
+    {
+     "pair": "A/G",
+     "dim": "naturalness",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "pressed_phonation",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "breathiness",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "tail_truncation",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "coda_integrity",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "tone_contour",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "coherence",
+     "delta": 0
+    },
+    {
+     "pair": "B/F",
+     "dim": "naturalness",
+     "delta": 0
+    }
+   ]
+  },
+  "hidden_reference": {
+   "n_hidden": 1,
+   "rows": [
+    {
+     "code": "C",
+     "rank_per_dim": {
+      "pressed_phonation": 1,
+      "breathiness": 1,
+      "tail_truncation": 5,
+      "coda_integrity": 1,
+      "tone_contour": 5,
+      "coherence": 5,
+      "naturalness": 1
+     },
+     "note": "rank 1 on a dimension = listener placed the real reference first"
+    }
+   ]
+  }
+ },
+ "ratings": {
+  "A": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 99,
+   "coherence": 100,
+   "naturalness": 80
+  },
+  "E": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 80
+  },
+  "D": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 80
+  },
+  "B": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 80
+  },
+  "C": {
+   "pressed_phonation": 100,
+   "breathiness": 100,
+   "tail_truncation": 100,
+   "coda_integrity": 100,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 100
+  },
+  "G": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 80
+  },
+  "F": {
+   "pressed_phonation": 0,
+   "breathiness": 0,
+   "tail_truncation": 100,
+   "coda_integrity": 70,
+   "tone_contour": 100,
+   "coherence": 100,
+   "naturalness": 80
+  }
+ },
+ "ranking": [
+  "C",
+  "G",
+  "D",
+  "A",
+  "E",
+  "B",
+  "F"
+ ],
+ "notes": "压喉、紧",
+ "session_discard_recommended": false,
+ "status": "COLLECTED"
+}
