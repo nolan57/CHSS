@@ -44,13 +44,13 @@
 
 **Preconditions (hard):**
 - [x] **S1.0** `pressed_axis_p1` collected and read (2026-12-06): reliability **PASS** (duplicate mean |Δ| 0.07); **no arm promoted**; canonical unchanged; pressed axis **OPEN**; machine gates invert 4/6 against the listener (DR §12). SRC-B unblocked.
-- [ ] **S1.1** Held-out list frozen (pitch / vowel / tone / coda / register) and written into the phase evidence **before** any arm render.
+- [x] **S1.1** Held-out list frozen (pitch / vowel / tone / coda / register) and written into the phase evidence **before** any arm render. — `DSS_project/src_b_harness.py` → `src_b_heldout_out.json`, 40 items in 5 groups (register×vowel 15, six tones 12, codas 4, register extremes 2, 7 registered Phase-B sequences), `battery_sha256 998da942394520e6…`, `status: FROZEN`. No arm render existed at freeze time (`differentiable/source_arms_temporal.py` written after). The file also freezes the decision rule (owner verdict, `level: matched | not matched`, no re-tune on heard items) and the no-fit statement (DR §3.2/§3.3).
 - [ ] **S1.1b** **(OPTIONAL — does not block SRC-B since 2026-12-06.)** Sensitivity ritual: calibrate the LUFS target and declare the playback level; include ≥1 known-different anchor (e.g. ±6 dB local level or ±10 dB 4–8 kHz) plus the real reference. Rationale: `pressed_axis_p1` rated a **20 dB** 1–16 kHz difference as identical (DR §12.4). Under the **PERCEPTUAL AUTHORITY** ruling this is recommended, not required — the owner's verdict stands without it; the only hard requirement is that the verdict record states `level: matched | not matched`.
 
 **Build (single mechanism — closure/energy envelope only; pulse family and noise law untouched):**
-- [ ] **S1.2** `differentiable/source_arms_temporal.py` implements `src_b_temporal`, registered via `register_source` (not active by default).
-- [ ] **S1.3** Its only difference from `if_rd`: per-cycle closure instant (te position / closing steepness) and per-cycle energy envelope. **No** rd refit, **no** jitter/shimmer, **no** new noise term.
-- [ ] **S1.4** `activate_source("src_b_temporal")` only inside the measurement harness; `kl_renderer.py` remains unmodified.
+- [x] **S1.2** `differentiable/source_arms_temporal.py` implements `src_b_temporal`, registered via `register_source` (not active by default). — gated by `verify_src_b_arm.py` G-SRC-B-1: name known, `activate_source`/`deactivate_source` round-trip clean, `active_sources() == ("if_rd",)` before and after, default render unchanged.
+- [x] **S1.3** Its only difference from `if_rd`: per-cycle closure instant (te position / closing steepness) and per-cycle energy envelope. **No** rd refit, **no** jitter/shimmer, **no** new noise term. — `verify_src_b_arm.py` G-SRC-B-2 (jitter/shimmer/`asp_oq_mod`/`asp_gate_*`/`te_step_legacy`/unknown controls/out-of-bounds depths all fail closed) and G-SRC-B-3 (closure=steep=peak=0 is **bit-identical** to `lf_flow_f0t_rd` on 6 cases incl. rd trajectory, aspiration and 44.1 kHz — proves pulse family + noise law untouched). G-SRC-B-4: each knob moves the waveform, closing-edge F0 delta ≤ 0.5 ¢.
+- [x] **S1.4** `activate_source("src_b_temporal")` only inside the measurement harness; `kl_renderer.py` remains unmodified. — `verify_src_b_arm.py` G-SRC-B-6 records `kl_renderer` **not imported** by the arm/gate and its sha256; `verify_source_model.py` G-SRC-0e and `verify_render_golden.py` (`29ca1635…` vs golden) still PASS. Evidence: `verify_src_b_arm_out.json` 7/7.
 
 **Measure (STOP group first, then SIGNAL):**
 - [ ] **S1.5** G-SRC-1a/1b: solver picks identical, geometry hash unchanged, solver `d_id = 0` (5/5 vowels).
@@ -107,7 +107,7 @@
 | Phase | State | Blocker |
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
-| 1 SRC-B | **ready to build** — S1.0 done; S1.1b now optional (PERCEPTUAL AUTHORITY) | held-out freeze (S1.1) only |
+| 1 SRC-B | **built, not yet measured** — S1.0–S1.4 done (arm + held-out freeze + 7/7 build gate); S1.1b optional | S1.5–S1.13 measurement, then owner A/B verdict |
 | 2 SRC-C | not started | Phase 1 verdict |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |
