@@ -229,3 +229,19 @@ DSS_project/verify_runs/
 !M2_training/*.py
 !M2.1_project/*.py
 !M1_verification/*.py
+# -- 2026-12-06 docs-repo scope -------------------------------------------
+# This repository versions the documentation tree and root indices only.
+# DSS_project is a nested git repo; corpora/legacy trees are not tracked here.
+/DSS_project/
+/M1_verification/
+/M2_training/
+/M2.1_project/
+/OpenSiner/
+/Diagrams_and_Visuals/
+/.mimosa/
+/.workbuddy/
+/.zcode/
+/.idea/
+/*.py
+/*.json
+/*.txt
