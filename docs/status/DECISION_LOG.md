@@ -8,6 +8,67 @@
 
 ## Entries
 
+## 2026-12-06 — PERCEPTUAL AUTHORITY: owner listening is the verdict (CHIMERA's model adopted)
+
+**Directive (owner, 2026-12-06):** adopt CHIMERA's rule — *the owner listens and
+decides*. Stated reason: the acceptance criterion is one person's product
+judgment ("sounds good overall"), and the panel/instrument path had become the
+critical path. Speed of substantive progress outranks statistical formality.
+
+This **supersedes** the direction entry's item 5 ("what is not adopted") and the
+review's §7 first bullet, both written earlier the same day.
+
+**What changes — the JUDGMENT tier only:**
+
+| Before | After |
+|:--|:--|
+| A perceptual claim needed a pre-registered N and stopped at that N | The owner's verdict is the verdict; no N rule |
+| Single-listener results labelled *directional only* | Single-listener (owner) results are decisive |
+| EP-15 Perception MOS >= 0.8 was a NO-GO | ADVISORY |
+| G-SRC-9 / N >= 5 ATTESTED panel was a gate | ADVISORY (available on request) |
+| G-SRC-13 known-different anchor mandatory, else the session is void | RECOMMENDED ritual; absence does not void the verdict |
+| G-SRC-14 LUFS target mandatory before a valid verdict | RECOMMENDED; if levels are not matched the record says so |
+| S1.1b instrument recalibration blocks SRC-B | optional; does not block |
+
+**What does not change:**
+
+- **STOP gates still stop.** Geometry 19->44, PHN_DIM 58, A12 alpha <= 0.3, Zbio
+  `7fbbc64d`, determinism, bit-exact canonical render, LFS/hygiene. That is
+  contract integrity, not taste; an owner verdict cannot override it.
+- **SIGNAL measurements are still taken and reported.** They lose the veto, not
+  the duty to report. If a measurement contradicts the verdict, both are recorded.
+- **G-SRC-12 survives as a reporting rule:** a proxy measured at zero sensitivity
+  may not be cited as proof that "there is no audible difference". It is not a veto.
+- **No fabricated or back-filled evidence.** This changes who judges, not what is
+  measured or written down.
+
+**Verdict record — one block per comparison, no pre-registration of thresholds:**
+
+    question:   A vs B (or arm vs canonical)
+    stimuli:    session dir / file list
+    level:      matched | not matched (declared SPL if known)
+    gates:      any STOP failure = cannot be judged; SIGNAL inversions listed
+    verdict:    ACCEPT | REJECT | UNDECIDED
+    date:       owner, listener id
+
+The `level` and `gates` lines exist so the verdict is *informed*, not so that it
+can be overruled.
+
+**Consequence — SRC-B is unblocked now.** The instrument repair that this file
+had made the blocking step (S1.1b) becomes an optional ritual; SRC-B can be
+built, measured and judged by ear. SRC-C still waits for the SRC-B verdict.
+
+**The instrument finding is kept, not erased.** `pressed_axis_p1` measured a
+20 dB change at 1-16 kHz that moved no rating, and at the declared ~40 dB SPL the
+discriminating band sat below threshold. That stays in the record as a caveat on
+what an ear can hear on loudspeakers at that level — not as a licence to claim
+"no difference". If the arms need separating, raise the level; the finding says
+where the limit is, not that the limit is acceptable.
+
+**Reversal trigger (T5, added to the direction entry):** if the same frozen pair
+reverses verdict twice (test-retest instability), or an arm the owner accepted is
+rejected by an external listener on delivery, this authority rule is re-opened.
+
 ## 2026-12-06 — DSS_project history rewritten twice for Git LFS (13 paths, pack 126 -> 58 MB)
 
 **Triggers:** (1) the first push to `https://github.com/nolan57/CHSS.git` produced
@@ -120,44 +181,45 @@ and a render that mixes them has no attribution.
 4. **What is adopted from it is engineering only**, and it landed in the
    2026-12-06 baseline pass: versioned docs, smoke tier, golden render hash,
    engine contract, repo hygiene, playable surface.
-5. **What is not adopted:** owner-listens-is-the-verdict (DSS keeps the
-   pre-registered panel), and decision history living only in git log.
+5. **What is not adopted:** ~~owner-listens-is-the-verdict~~ — **reversed the
+   same day: ADOPTED** (see the PERCEPTUAL AUTHORITY entry below). Decision
+   history living only in git log is still not adopted.
 
 **Re-entry triggers (any one re-opens the direction question; no other route
 re-opens it):**
 
 | Trigger | Condition | Who raises |
 |:--|:--|:--|
-| **T1** instrument then arm | G-SRC-13/14 repaired (LUFS target + known-different anchor) and a registered source or tract arm still fails to move "sounds good overall" | evidence |
+| **T1** arm exhaustion | three registered parametric arms (SRC-B, SRC-C and one more) are REJECTED by the owner under the owner-verdict rule | evidence |
 | **T2** coupling | source-tract coupling evidence appears after a source-layer change (the original CHIMERA L3 condition) | evidence |
 | **T3** architectural gap | the perceptual gap survives the registered source/tract attempts — i.e. it is architectural, not parametric | principal, on the evidence |
 | **T4** cost/roadmap | owner decides the remaining parametric route is not worth its cost | owner |
+| **T5** verdict instability | the same frozen pair reverses verdict twice (test-retest), or an arm the owner accepted is rejected by an external listener on delivery | evidence |
 
-Review point: at the next principal ruling, or when T1–T4 fires, whichever comes
+Review point: at the next principal ruling, or when T1–T5 fires, whichever comes
 first. Until then this entry authorizes **no** CHIMERA code, port or FDTD work.
 
 **Consequence for the roadmap (while deferred):** the remaining distance to
-"sounds good overall" is a **perceptual-instrument problem plus a source/tract
-quality problem**, not an architecture problem. The instrument defect is now measured (this file, next
-entry: a 20 dB 1-16 kHz change moved no rating), so instrument repair precedes
-the next source arm.
+"sounds good overall" is a **source/tract quality problem judged by the owner's
+ear**, not an architecture problem. The instrument defect measured here (a 20 dB
+1-16 kHz change moved no rating) is recorded as a **playback-level caveat**, not
+as a blocking repair — the PERCEPTUAL AUTHORITY entry below supersedes that step.
 
 **Registered next work after this ruling (in order, blocking links marked):**
 
 | # | Item | Blocked by |
 |:--|:--|:--|
-| 1 | **S1.1b** listening-rig recalibration: LUFS target + pre-registered known-different anchor (G-SRC-13/14) | nothing — **blocks 3** |
-| 2 | **S1.1** held-out freeze (pitch / vowel / tone / coda / register) | nothing |
-| 3 | **SRC-B** build + measure + judge (per-cycle closure/energy envelope, single mechanism) | 1, 2 |
-| 4 | **SRC-C** (noise OQ-phase placement), only after the SRC-B verdict | 3 |
-| 5 | pressed-axis localization (te-step and tail release excluded; cause unknown) | a registered hypothesis |
-| 6 | EP-15 Perception NO-GO (0.5 vs 0.8) formal re-run | the instrument itself |
-| 7 | N >= 5 panel on frozen stimuli (scaffolded, unlistened) | instrument + stimuli |
-| 8 | epilarynx-only formal promotion package (candidate canonical) | owner listening |
-| 9 | evidence gaps carried forward: HIL (M5.2+M6.2) has code but no evidence; Track C not started; M6.0 MOS >= 0.5 unmet | — |
-| 10 | **G_word / G_syllable** instrument (§14.8 gap) — 1,657 Cantonese TextGrids at `D:\Docs\CLS` available | instrument design |
-| 11 | player upgrade to static session hosting (no ruling needed; render path untouched) | nothing |
-| 12 | 126 MB pack history rewrite | owner approval (changes every hash) |
+| 1 | **SRC-B** build + measure + owner-judged (per-cycle closure/energy envelope, single mechanism) | **S1.1 held-out list** (choose before rendering; cheap) |
+| 2 | **SRC-C** (noise OQ-phase placement), only after the SRC-B verdict | 1 |
+| 3 | wiring of a passing arm (Phase 3, separate approval) + store refit | 1/2 + owner ACCEPT |
+| 4 | pressed-axis localization (te-step and tail release excluded; cause unknown) | a registered hypothesis |
+| 5 | epilarynx-only formal promotion package (candidate canonical) | owner listening |
+| 6 | **G_word / G_syllable** instrument (§14.8 gap) — 1,657 Cantonese TextGrids at `D:\Docs\CLS` available | instrument design |
+| 7 | player upgrade to static session hosting (no ruling needed; render path untouched) | nothing |
+| 8 | evidence gaps carried forward: HIL (M5.2+M6.2) has code but no evidence; Track C not started; M6.0 MOS >= 0.5 unmet | — |
+| 9 | optional instrument ritual S1.1b (LUFS target + known-different anchor) — **no longer blocking** | optional |
+| 10 | EP-15 / N >= 5 panel — **ADVISORY**, run only on owner request | advisory |
+| 11 | pack history rewrite | **done 2026-12-06** (twice, LFS) |
 
 ## 2026-12-06 — pressed_axis_p1 COLLECTED: reliability PASS, no promotion, and four of six gates invert against the listener
 
@@ -223,6 +285,10 @@ verdict is void; **G-SRC-14** — the LUFS target must be calibrated before furt
 listening. SRC-B is unchanged in design, but its stimulus must exceed the local-level
 just-noticeable difference, which is currently unmeasured, so the checklist gains
 **S1.1b sensitivity calibration** ahead of the main run.
+
+> **Superseded later the same day** by the PERCEPTUAL AUTHORITY entry: G-SRC-13/14
+> are now ADVISORY (recommended ritual, absence does not void a verdict) and
+> S1.1b does not block SRC-B. The audibility finding itself stands.
 
 ## 2026-12-06 — Source Layer Unfreeze DR / FE-SRC-01 (APPROVED; Phase 0 seam landed)
 
@@ -337,9 +403,10 @@ playable surface. Full analysis:
    `player_render.py` + `jyutping.py`; end-to-end HTTP test rendered
    `ma1 nei5` -> 0.616 s wav, served as `audio/wav`.
 7. **Policy recorded.** Judges frozen during tuning; instrument repair and
-   threshold change are separate DRs; perception requires pre-registered N
-   (single-listener results stay *directional*); negative results keep JSON +
-   log line. See engine-contract doc §3-§6.
+   threshold change are separate DRs; negative results keep JSON + log line.
+   See engine-contract doc §3-§6. *(The perceptual half — "perception requires
+   pre-registered N" — was superseded later the same day by the PERCEPTUAL
+   AUTHORITY entry: owner listening is the verdict.)*
 8. **Path -> check table** added to `AGENTS.md`; artifact/gate indices updated.
 
 **Not changed:** no renderer, model, threshold, PHN_DIM, geometry or identity

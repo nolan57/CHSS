@@ -112,6 +112,7 @@ The full 156-gate acceptance suite is unchanged and still governs research resul
 
 ## Workflow reminders
 
+- **Perceptual acceptance is the owner's ear** (2026-12-06, PERCEPTUAL AUTHORITY in `docs/status/DECISION_LOG.md`). A listening decision is recorded as ACCEPT / REJECT / UNDECIDED with `level: matched | not matched` and any inverted SIGNAL gate listed. Do **not** re-introduce an N≥5 panel, EP-15 MOS bar, or pre-registered-anchor requirement as a blocker without a new principal ruling. STOP gates (geometry, PHN_DIM, A12, Zbio, determinism, golden render) still stop.
 - Prefer **editing evidence + README/checklist status** over inventing new top-level markdown reports.
 - Gate recalibrations are normal (oracle-relative windows, evidence-based). Record the recalibration in the gate suite and the report; do not silently loosen thresholds.
 - Failed / falsified arms are first-class results — keep the negative evidence JSON and the decision-log line.

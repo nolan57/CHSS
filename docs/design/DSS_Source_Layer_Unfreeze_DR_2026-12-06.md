@@ -175,14 +175,16 @@ build_*_trajectory  ->  meta / LF 参数
 | **G-SRC-6** 确定性 | STOP | 同 seed bit-identical；`Var(f0\|seed)<5¢`、`Var(timing\|seed)<1 ms` | 全满足 | 待跑（V4.1-09 机型） |
 | **G-SRC-7** 性能 | SIGNAL | 源层不使整链 RTF 劣化 >10% | ≤10% | 待跑（`[PROPOSED]`） |
 | **G-SRC-8** 入口四门 | JUDGMENT | Gate 0 自检 ≥80% → Gate 1 词识别 ≥0.85 → Gate 2 快速听 ≥0.70 | 既有 | **既有门槛**（Entry Spec，顺序阻断） |
-| **G-SRC-9** 正式面板 | JUDGMENT | N≥5 ATTESTED，识别率 ≥0.70 或预注册改进目标 | 按 EP-14 | **既有门槛** |
+| **G-SRC-9** 正式面板 | ~~JUDGMENT~~ → **ADVISORY**（2026-12-06 PERCEPTUAL AUTHORITY） | N≥5 ATTESTED，识别率 ≥0.70 或预注册改进目标；仅在 owner 要求时运行，不阻断 | 按 EP-14 | **既有门槛 → 建议** |
 | **G-SRC-10** 序列级可懂 | JUDGMENT | 7 条 Phase-B 序列，Qwen3-ASR；相对 SRC-A 的 0/7 出现**非零且可重复** | >0/7 | 待跑（DR-2 P2 同协议） |
 | **G-SRC-11** 反循环 | 治理 | 机器指标不得单独定义「更好听」；v4.0 §4.5 条款原样适用 | — | 常设 |
 | **G-SRC-12** 代理一致性前置 | 治理 | 某相位的刺激上，若某机器代理与听者 agreement = 0 或方向相反，该相位不得引用它作支持证据，只可记录 | agreement>0 | **本轮生效**（§12.2） |
-| **G-SRC-13** 听测灵敏度 | JUDGMENT | 每个 session 必须含 ≥1 条**已知不同**锚点（预注册的退化渲染），且该锚点必须被听者分开；否则该 session 的「无差异」结果作废 | 锚点可辨 | **下次听测起强制**（§12.4） |
-| **G-SRC-14** 播放电平 | 治理 | LUFS 靶标定前，听测结论只能记「电平未标定」；跨 session 不得直接比评分 | LUFS 靶已定 | **下次听测起强制**（§12.4） |
+| **G-SRC-13** 听测灵敏度 | ~~JUDGMENT~~ → **ADVISORY**（2026-12-06 PERCEPTUAL AUTHORITY） | 建议每个 session 含 ≥1 条**已知不同**锚点（退化渲染），供听者自检灵敏度；缺失不使结论作废 | 建议 | **建议**（§12.4） |
+| **G-SRC-14** 播放电平 | ~~治理~~ → **ADVISORY**（2026-12-06 PERCEPTUAL AUTHORITY） | 建议标定 LUFS 靶并在结论里注明 `level: matched / not matched`；未标定不再使结论作废 | 建议 | **建议**（§12.4） |
 
 **读法：** STOP 组任一失败 = 停止，不解释、不重跑掩盖。SIGNAL 组给方向。JUDGMENT 组才有判定权。**没有任何单一机器指标可以 pass 本 DR。**
+
+> **2026-12-06 修正（PERCEPTUAL AUTHORITY）：** JUDGMENT 组的裁决权已移交 **owner 试听**（`DECISION_LOG` 同日条目）。G-SRC-8 保留为入口自检顺序；G-SRC-9（N≥5 面板）、G-SRC-13（已知不同锚点）、G-SRC-14（LUFS 靶）降为 **ADVISORY/建议**，不阻断、不作废结论。STOP/SIGNAL 不变；G-SRC-12 仍有约束力但只作「不得引用失灵代理作支持」的记录规则。行内原文保留以便追溯。
 
 ---
 
@@ -343,6 +345,8 @@ A(legacy) / E(te-fix) / D(legacy+tail) / B(te-fix+tail)：7 维中 **5 维完全
 4. **A 的高频不是咔哒。** HF 包络爆发度 A = 11.5 dB，无任何 >+20 dB 的爆发；te-fix 去掉的是**持续**高频（气声/噪声），不是伪迹。真人 C 反而最"爆发"（16.2 dB）。⇒ 不能用"te-fix 修掉了咔哒"来解释这个差。
 
 **由此新增的裁决：**
+
+> **2026-12-06 同日修正：** 下列 7/8/9 已被 **PERCEPTUAL AUTHORITY** 取代 —— G-SRC-13/14 降为建议、S1.1b 不再阻断 SRC-B、owner 试听即裁决。原文保留以追溯当时的推理。
 
 6. **`breathiness` 维度饱和**（20 dB 高频改变 = 0 分变化），与 `pressed_phonation` 同处 **ADVISORY**，不得作门或裁决依据，直至换用可分辨的估计器。
 7. **G-SRC-13（听测灵敏度）强制**：任何 session 必须内置 ≥1 条**预注册的已知不同锚点**，且该锚点必须被听者分开；否则该 session 的"无差异"结论作废。本会话缺此锚点，故其对"臂间差异"的判定**作废**（对 §12.2 的门反转判定不受影响——那是"门与听者反向"，不依赖灵敏度）。

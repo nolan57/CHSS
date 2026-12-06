@@ -81,17 +81,22 @@ epilarynx / piriform / open-quotient machinery independently corroborates the
 
 - **Judges are frozen during tuning.** A threshold change is an instrument
   repair with its own DR; it never rides along with a tuning experiment.
-- **Perception is not decided by one listener.** Any new perceptual claim must
-  pre-register N and stop at the registered N; single-listener results stay
-  labelled *directional*.
+- **Perception is decided by the owner's ear** (changed later on 2026-12-06:
+  CHIMERA's owner-listens-is-the-verdict model was adopted — `DECISION_LOG`,
+  PERCEPTUAL AUTHORITY entry). The panel rule stated here earlier the same day
+  was retired: N >= 5 and EP-15 are ADVISORY, single-listener verdicts are
+  decisive. STOP gates still stop, and SIGNAL measurements are still reported.
 - **Instrument repair != gate loosening.** Both are recorded, but in separate
   entries with separate evidence.
 - **Negative results keep their JSON and their decision-log line.**
 
 ## 7. What was deliberately NOT copied
 
-- Owner-listens-is-the-verdict (CHIMERA's model): DSS needs the statistical
-  panel.
+- ~~Owner-listens-is-the-verdict (CHIMERA's model): DSS needs the statistical
+  panel.~~ — **initially not copied, adopted later the same day** (PERCEPTUAL
+  AUTHORITY entry in `DECISION_LOG`). Kept here as history: the first read was
+  that DSS needed the statistical panel; the owner's ruling is that one person's
+  product judgment *is* the criterion and the panel had become the bottleneck.
 - Decision history in git log only: DSS's rulings are an asset; they were
   indexed, not deleted.
 - History rewrite to shrink the pack: needs owner approval (changes every hash).
@@ -133,10 +138,9 @@ Reasons the swap is not the next step — reasons, not prohibitions:
 | Language-layer reference | independent implementation for the §14.3 Language layer | registered, not started |
 | Criteria/paradigm donor | `compare <run>` goldens, blessed-baseline discipline | **adopted** (this pass) |
 
-**Because the direction question is deferred pending T1–T4, §8's three items are
-still not the critical path.** The project's blocking item is the perceptual instrument: the
-2026-12-06 pressed-axis session rated a 20 dB (1-16 kHz) difference as
-identical, and at its declared ~40 dB SPL the discriminating band sat at or
-below threshold. Instrument repair (LUFS target + a pre-registered
-known-different anchor) now precedes the next source arm. See the decision-log
-direction ruling for the ordered next-work table.
+**Because the direction question is deferred pending T1–T5, §8's three items are
+still not the critical path.** The critical path is now the **owner's ear on the
+next arm**: under the PERCEPTUAL AUTHORITY ruling (same day, later), the
+press-axis instrument finding is a caveat on playback level, not a blocking
+repair. The N ≥ 5 panel in §8 item 1 is ADVISORY. See the decision-log direction
+entry for the ordered next-work table.
