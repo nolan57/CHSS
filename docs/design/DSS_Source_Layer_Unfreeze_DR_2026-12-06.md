@@ -1,224 +1,273 @@
 # Decision Record — 源层解冻与源模型替换（Source Layer Unfreeze / Source-Model Substitution）
 
-- **Date:** 2026-12-06
-- **Status:** **PROPOSED — 待 principal 裁决。本文件不授权任何代码改动，不宣称任何 gate 通过。**
-- **Freeze Exception requested:** **FE-SRC-01**（体例沿用 FE-AE-01）
-- **Parent architecture:** v3.0 四层因果栈 / v4.0 Plan §4.3–§4.4；Route-B（B-b）音素→几何→L3 物理元音；`tract/waveguide.py`（44-seg KL）+ `tract/source_interface.lf_flow_f0t_rd`（rd=1.1 canonical）
-- **Preceding decisions (binding):** DR-2 Constrained Learning Residual（residual-only；identity/F0/formant/boundary 冻结）；Source-Filter Rendering Quality Audit（arm B STOP）；Speaker-Conditioned Glottal Source Modeling（设计件，未执行）；Sample Learner Step 4（设计稿，未写实现）；Hypopharynx + Aperiodic Source DR（源层 knobs 两次独立负结果）；Pressed-axis DR（te-step 修复 + tail release，听测待裁）
-- **Scope note:** Python-first。C++（`cpp/`、`runtime_contract.h`、EP-13）、tract 几何、D6/D7、A12/ALPHA_MAX、L4/m6_flowmatch、PCF 身份向量、G2 store 数值，**本 DR 一律不动**。C++ 移植在候选配置被正式升格之前不授权。
+- **Date:** 2026-12-06（rev1 草案同日；rev2 = 核实修订）
+- **Status:** **APPROVED — principal ruling 2026-12-06（D1–D5 按建议裁决）。** 本文件现在授权 §2.1 范围内的改动；**不宣称任何 gate 通过**，未跑的门仍为空白。
+- **Freeze Exception:** **FE-SRC-01 — GRANTED**（体例沿用 FE-AE-01；冻结对象重述见 §1.5）
+- **Experiment identity:** **SRC-2026-12**（新身份，非 arm-B 复用；依据 Source-Filter Study DR 的 2026-10-24 principal ruling item 2）
+- **Parent architecture:** v3.0 四层因果栈 / v4.0 Plan §4.3–§4.4；Route-B（B-b）；`tract/waveguide.py`（44-seg KL）+ `tract/source_interface.lf_flow_f0t_rd`（rd=1.1 canonical）
+- **Preceding decisions (binding):**
+  - DR-2 Constrained Learning Residual：residual-only；identity/F0/formant/boundary 冻结在物理链
+  - Source-Filter Rendering Quality Audit Study DR：**arm B TERMINATED as defined**（2026-10-24 ruling item 2）；**no simultaneous new LF + cycle-variation + noise mechanisms**（ruling item 4）；instrument authority LAYERED（ruling item 1）
+  - Hypopharynx + Aperiodic Source DR：源层 knobs 实现门 PASS、感知收益负
+  - Speaker-Conditioned Glottal Source Modeling：设计件，未执行；拟合残差不得作验收
+  - Sample Learner Ruling 2026-11-01：theta fit set = {rd, aspiration}，airflow 退出；store schema `dss-sample-learner-store/1`
+- **Scope note:** Python-first。C++（`cpp/`、`runtime_contract.h`、EP-13）、tract 几何、D6/D7、A12/ALPHA_MAX、L4/m6_flowmatch、PCF 身份向量、store 数值，**本 DR 一律不动**。生产渲染路径**本阶段不改**（§3.1：只新增协议模块，`kl_renderer.py` 保持原样）。
 
 ---
 
-## 0. 一句话裁决请求
+## 0. 一句话裁决（已批准）
 
-> 请求把冻结对象从「LF-RD 单脉冲族」精确改为「源层可替换」，允许在**同一 seam** 后接入一个**新的源生成器**（A/B/C 三臂预注册，default = LFRD ⇒ 规范渲染 byte-identical），以便检验现有证据指向的唯一未检验假设：**源的时间结构（逐周期闭合/能量包络）+ 噪声成形，而非声道或几何，是当前音质缺口的载体。**
+> 把冻结对象从「LF-RD 单脉冲族」精确改为「源层可替换」，在**同一 seam** 后接入新源生成器；default 仍为 canonical `lf_flow_f0t_rd`（逐样本相等）；用**单机制、串行**的臂检验唯一未被检验的假设：**源的时间结构（逐周期闭合/能量包络 + 噪声相位定位）缺失，而非声道、几何或源谱形状。**
 
 ---
 
-## 1. 为什么需要这次解冻：证据链
+## 1. 证据链（rev2 = 已逐条核实到文件与字段）
 
-### 1.1 归因台账（全部来自已提交证据，非本 DR 新增测量）
+### 1.1 归因台账
 
-| 步骤 | 证据 | 结论 |
-|:--|:--|:--|
-| DR-2 Phase 0 | `dr2_v0_envelope_out.json` | 原判 `EXCITATION_SPECTRAL_COLLAPSE` 被复检**改判**为 `F2_REGION_SALIENCE_DEFICIT`；906 Hz「坍缩」主要是取峰仪器伪影 |
-| 谐波幅度消融 | `dr2_v0_ablation_out.json`（`dr2_v0_ablation.py`） | **NOT PASSED**；决定性对照：FLAT 与 CAL 的 F2 带峰位**相同** ⇒ 峰位由 tract 决定，源幅度搬不动 |
-| B7 带宽诊断 | DR-2 §14 | **BANDWIDTH_NORMAL** —— 「the tract side is now fully exonerated on all three registered parameters」 |
-| 波导损耗 | B2/B3 等增益；Phase B C-arm 0/8 | 排除 |
-| 词级可懂 | DR-2 §12 P2 | CAL 0/7、PROD 0/7；两者都是「uniform sustained-vowel percept」 ⇒ 缺的是**时域结构**，不是静态频谱形状 |
-| 主嫌登记 | DR-2 §12 fallback item 6 | **PRIME SUSPECT: LF source signal definition** —— 静态正弦堆「carries no glottal-pulse temporal structure (no per-period closure/energy envelope, no consonant onsets)」 |
+| # | 证据文件 | 关键字段（实测） | 读数 | 与 rev1 草案的差异 |
+|:--|:--|:--|:--|:--|
+| E1 | `dr2_v0_ablation_out.json` | `verdict` = "PARTIAL — envelope restores (P1) but word ASR stays 0 (P2)"; `p0_all_pass=true`; `p1_restored_count=4`; `p2_cal_any_positive=false`; `p2_prod_any_positive=false`; `p2_sequences` n=7，`cal_char_rate` / `prod_char_rate` 全 0.0 | **P0 5/5 精确命中；P1 4/5 峰位恢复；P2 0/7（两臂）** | rev1 只写 "NOT PASSED"，漏了 P0/P1 的事实。**修正**：§6.10.3 的 gate 判词仍是 NOT PASSED，但正确读法是「静态幅度已精确可控、峰值已恢复，序列级仍全灭」——这比「失败」更强 |
+| E2 | `dr2_v0_envelope_out.json` | 仅 `source_profiles_dB` / `picks` / `P1_restored="1/5"` | 源谱表本身 | rev1 把它当作"改判 F2_REGION_SALIENCE_DEFICIT 的证据"——**错**：该字符串不在本文件。改判登记在 DR-2 文档 §12.1（v2.2 ruling mirror） |
+| E3 | DR-2 文档 §12 P2 与 §14 | "CAL: 嗯。×6, 啊！×1 — one uniform sustained-vowel percept"；"Verdict (§6.10.3): ablation gate NOT PASSED" | 序列级"均匀持续元音体感" | 与本 DR 草案一致（引文已核） |
+| E4 | `a2_arm_b_stop_diagnostics_out.json` | `stop_event`: d_id(armB vs armA) = **0.3056 > 0.10**；`D2_ablation`: A hnr 16.965 / B0 9.423 / B1 8.357 / B2 8.357；B0 d_id 0.3127；`D1`: 几何 bit-identical、solver d_id = 0.0（5/5 元音） | **已被终止的 arm B 把 HNR 从 16.97 推到 8.36（−8.6 dB，跌落自然带下沿 10.7）**，同时 d_id 0.31 | rev1 只用 0.3056 作身份守卫论据，**漏了 HNR 崩塌**——这是对"拟合 LF"路径最硬的一次否定 |
+| E5 | 同上 `D3_fresh_arm_a_baseline` | HNR 16.97 / 22.81 / 26.70 / 18.85 / 19.81 dB（a/i/u/e/o @385）；`hnr_in_natural_band` = 4/5；`ap_4k_8k` 0.744–0.787 | **fresh 基线的持续元音源已落在自然带内**（u 超 2.3 dB） | rev1 引 E2-1 的「−8.3…−11.1 dB」与本节并存而未加区分——**两套仪器相差 ~25 dB，必须分离**（见 §4.0） |
+| E6 | DR-2 §14 | "BANDWIDTH_NORMAL … The tract side is now fully exonerated on all three registered parameters: formant positions (certified solver d_id 0.006), gains (B2/B3 equal-gain), and bandwidths (B7)" | 声道三参数（位置/增益/带宽）排除 | 一致（原文已核） |
+| E7 | `c1a_ablation_out.json` + Study DR §C1-A | reading **`SOURCE_INSENSITIVE__TRACT_COUNTERFACTUAL_FARTHER`**；ΔD_source = −0.044 dB（S2 与 default 仅差 0.82 dB 脉冲谱距离）；ΔD_tract = **+7.70 dB AWAY**；I = −0.07 dB | 在**测试到的**族内对比下，源谱不可见；换成 certified-formant 级联只更远 | **rev1 完全没引 C1-A**——这是本 DR 最严重的引用缺口。§4.0/§4.2 已据此改写 |
+| E8 | Study DR Post-C1A ruling | "aca552e rules out two NARROW hypotheses UNDER THE TESTED CONDITIONS only … does NOT identify a unique root cause"；S3 Rosenberg（30.5 dB 对比）**DEFERRED 未跑** | 源不敏感的结论**有界**：仅覆盖 0.82 dB 族内对比 | 必须随结论一起引用，否则会重犯「过度外推」 |
+| E9 | Study DR §13.2（C0 recheck） | tilt **`NOT_REPRODUCED`**：fresh −0.07…−2.60 dB/kHz vs A1 声称 −7.84…−6.63；envelope **`DEFICIT_REPRODUCED` 4/5**（7.47–14.16 dB，跨歌手 caveat）；`c1_started_this_turn:false`, `re_registration_needed:true` | 倾斜亏损不成立；包络距离成立但受跨歌手混淆 | rev1 引 HNR −8.3…−11.1 时把"渲染比自然差很多"当作既定事实——**与 E5/E9 冲突**，已降级为仪器分离问题 |
+| E10 | `pressed_axis_forensics_out.json` | `a_te_step_source`: rd=1.1 → `step_mean_over_peak = 0.6367`（= 0.64×）；`b_tail_profiles` real vs dss 反向 | te-step 台阶与 tail 反转已量化 | 一致 |
+| E11 | `lf_rd_scan_out.json` / `_prerepair_archive` / `_rosenberg_ceiling` | `best_rd` 0.9 / 2.0 / 1.9；三者 `within_tolerance = []`（0/13 各）；target `h1_h2_db_real 10.75 ± 1.0` | LF-RD 族内无解（三份扫描一致） | 一致 |
+| E12 | `verify_source_aperiodic_out.json` / `verify_hypopharynx_geometry_out.json` | `all_pass: true`，7/7 与 6/6，2026-11-02 | **实现门 PASS** | rev1 标成"两次负结果"——**错**。负的是感知收益（Phase A 盲包排名 E>D>C>B>A），不是这两个门 |
 
-### 1.2 rd 扫描：现有源族自身的天花板
+### 1.2 三次被证伪的"源谱"路径（这条时间线必须按顺序读）
 
-`yueding_012_render/lf_rd_scan_out.json`（owner GO 2026-11-01，13 步，rd 0.8–2.0）：
-
-| 量 | 现有 LF-RD 族 | 真人目标 | 差 |
+| 轮次 | 源侧改动幅度 | 结果 | 边界 |
 |:--|:--|:--|:--|
-| **H1−H2** | **17.58 – 18.83 dB** | **10.75 dB**（tol ±1.0） | **+6.8 … +8.1 dB** |
-| `within_tolerance` | **`[]`（0/13）** | — | 族内无解 |
-| 频谱倾斜 | −4.65 … −4.80 dB/oct | −4.92 dB/oct | 0.1–0.3（**已对上**） |
-| HNR proxy | 11.3 – 11.4 dB（平坦） | — | rd 不是该轴的旋钮 |
+| C1-A（2026-10-24） | 0.82 dB 族内脉冲谱距离（Ra 0.3→0.5） | 包络距离 Δ −0.044 dB | 只有族内小对比；S3 大对比 deferred |
+| arm B（2026-10-24） | 拟合 LF 脉冲 + 逐周期变化 + HF 噪声 | **STOP**：d_id 0.3056；HNR 16.97→8.36 | 被告终止；不得以本臂身份复活 |
+| DR-2 v0（2026-10-25） | 谐波幅度包络（>24 dB 级） | P2 **0/7** | 静态谱形状被彻底排除 |
 
-**读法：倾斜已经对上了，差的只有低阶谐波平衡（H1 vs H2）。** 这不是「斜率没调好」，是**声门脉冲的形状/闭合过程**缺席。族内 13 个点全部落空，且 R12 已裁该轴不可分辨 ⇒ **继续调 rd 已被证伪，不是未试。**
+**三次都动了谱，三次都没到可懂。** 唯一没被任何一次覆盖的维度是**时间结构**（逐周期闭合过程、能量包络、噪声的相位定位）——DR-2 §12 fallback item 6 把它登记为 `LF_TEMPORAL_STRUCTURE_DEFICIT`（v2.2 ruling 新增 HYPOTHESIS 标签）。
 
-### 1.3 两次独立负结果：knob 策略已被证伪
+### 1.3 现有源族自身的天花板
 
-| 轮次 | 范围 | 结果 |
-|:--|:--|:--|
-| R7 / R8（README :631） | 源层 knob 组合 | 负结果，首类证据 |
-| Phase A（2026-11-02，全曲盲包） | `asp_oq_mod` 预设 / `jitter` / `shimmer` / closure+js | 排名 **E(base) > D > C > B > A**，全部判分相同；**所有源 knob 均不优于基线**，jitter+shimmer 垫底 |
+`lf_rd_scan_out.json`（rd 0.8–2.0，13 步）：H1−H2 = 17.58–18.83 dB vs 真人 10.75 ± 1.0；`within_tolerance = []`（0/13）；倾斜 −4.65…−4.80 dB/oct vs −4.92（已对上）；HNR proxy 11.3–11.4 平坦（rd 不是该轴旋钮）。
 
-⇒ **本 DR 不得再提「再加一个 knob」。** 要动的是**模型族**，不是参数档位。这与 DR-2「residual-only、机制不许接管」是同一纪律的另一侧。
+**但**：该扫描的 H1−H2 与 tilt 均在引擎源上测量，E9 的 tilt 在同一渲染上给出 −0.07…−2.60 dB/kHz 的不同数——**族内结论（0/13）可用，绝对数值不可跨仪器搬运**（§4.0）。
 
-### 1.4 所以冻结的到底是什么
+### 1.4 冻结的到底是什么
 
-不是「源」，而是「**LF-RD 单脉冲族作为唯一源实现**」。要检验 1.1 / 1.2 指向的假设，必须能**换族**；换族在现状下是 freeze violation。这就是 FE-SRC-01 的全部内容。
+不是「源」，而是「**LF-RD 单脉冲族作为唯一源实现**」。要检验 1.2 的唯一剩余维度，必须能**换族**；换族在现状下是 freeze violation。这就是 FE-SRC-01。
+
+### 1.5 与 2026-10-24 principal ruling 的合规映射（强制）
+
+| ruling 条款 | 本 DR 的遵守方式 |
+|:--|:--|
+| item 1 — instrument authority LAYERED | §4.0 把门分三层：STOP（几何/哈希）、SIGNAL（声学量，命名仪器）、JUDGMENT（听测/ASR）。LPC `d_id` 超阈 = **flag「acoustic-measurement difference pending attribution」**，不是自动失败 |
+| item 2 — arm B TERMINATED as defined；重开需 **NEW hypothesis + NEW experiment identity** | 本 DR 身份 = **SRC-2026-12**；**不重用** arm-B identity，不做 LF 参数拟合（那也是 §5.3 的前置未满足项） |
+| item 4 — **no simultaneous new LF + cycle-variation + noise mechanisms** | §3.2 的臂是**单机制串行**；rev1 的"C = B + 逐周期变化 + 噪声"**违反本条，已删除** |
+| item 4 — Neural Renderer stays frozen；certified geometry untouched | §2.2 Prohibited + §6 回滚 |
+| Post-C1A — 「do NOT keep modifying models for the 7.5–14 dB number; audit metric-perception alignment first」 | §4.2 明确规定：**包络距离不得作为本 DR 的判定门**（C1-A 已证其源不敏感），只作描述性记录 |
 
 ---
 
-## 2. 裁决请求（逐字，FE-AE-01 体例）
+## 2. 裁决内容（FE-SRC-01，GRANTED）
 
 ### 2.1 Permitted（仅此范围）
 
-1. 在 `tract/source_interface.py` 引入 **`SourceModel` 协议**（`u(t) → 激励波形`），并把现有 `lf_flow_f0t_rd` 作为**其中一个实现**注册进去；**默认实现不变**。
-2. 新增一个**源生成器实现**（§3 的 B/C 臂），其输出作为 KL 的激励输入；**不改变 KL 内部、不改变几何、不改变 F0 轨迹所有权**。
-3. 源生成器**内部**允许：逐周期闭合相位建模、周期能量/包络成形、OQ 门控送气、受语料约束的 cycle-to-cycle 微变化与噪声成形、按目标歌手条件化的少量参数（沿用 Sample Learner 的 4 维口径：`rd / airflow / output_gain / aspiration`，可扩展但需在 §3 登记）。
-4. 一个 **A/B 臂开关**（沿用 `te_step_legacy` 先例），默认关闭新臂。
-5. 伴随的**离线拟合脚本**（Sample-Learner 式 L-BFGS / 逆滤波 + LF 拟合），只在拟合期运行，不进渲染路径。
+1. 新增 **`tract/source_model.py`**：`SourceSpec` / `SourceModel` 协议 / 注册表，把 canonical `lf_flow_f0t_rd` 注册为 `if_rd`（默认实现，逐样本相等）；把既有 `differentiable/singer_source.singer_source_u16k` 注册为 `singer_config`（precedent 适配器，**永不默认激活**）。
+2. 新增门脚本 `verify_source_model.py` + 证据 `verify_source_model_out.json`（G-SRC-0 族）。
+3. 在**新模块内**实现单机制臂生成器（§3.2 的 SRC-B / SRC-C），输出作为 KL 的激励输入；**不改变 KL 内部、不改变几何、不改变 F0 轨迹所有权**。
+4. 源生成器**内部**允许：逐周期闭合相位/能量包络建模（SRC-B）；噪声的 OQ 相位定位（SRC-C）。二者**不得同臂**。
+5. 一个 registered switch（沿用 `te_step_legacy` 体例），默认关闭；开关状态写入 evidence，不写入 audio metadata。
+6. 离线拟合/分析脚本（只读语料、只在分析期运行、不进渲染路径）。
 
 ### 2.2 Prohibited（明确禁止）
 
-- tract 几何：`a19` / `a44` / B-spline 系数 / 44-seg 面积 / `epilarynx_warp` / `piriform_branch_areas`（几何侧一律不动；epilarynx 的候选升格是**另一条**待裁事项）。
+- `kl_renderer.py` 在生产路径上的任何行为改动（本阶段只允许"未使用的协议模块"）；`dss_runtime.py`、`cpp/`、`runtime_contract.h`、EP-13。
+- tract 几何：`a19` / `a44` / B-spline 系数 / 44-seg 面积 / `epilarynx_warp` / `piriform_branch_areas`。
 - D6/D7 表示、`GeometryAdapter`、`pcf1_canonical_phonemes.json`、D-YUE-01 的 7 个元音身份锚点。
-- A12 / `ALPHA_MAX` / `m6_flowmatch.py` / L4 任何通道（含 D-A1 的 mel 域补全与 NSF vocoder）。
+- A12 / `ALPHA_MAX` / `m6_flowmatch.py` / L4 任何通道（含 D-A1 的 mel 补全与 NSF vocoder）。
 - F0 轨迹所有权、时长、共articulation 参数、`PhonemeState` 语义、`energy` 字段含义。
-- 输出级归一化、`EVENT_GAIN`、辐射模型、`source_gain_t` 的重新解释（FE-AE-01 的语义保持原样）。
-- **跨层补偿**（EP-15 的 FORBIDDEN 条款仍有效）：不得用高层（L4）去掩盖 L3 源层的缺陷。
-- C++ 移植、ABI 冻结、G2 store 数值覆写（refit 需单独登记，见 §5.3）。
-- 以「拟合残差下降」作为任何验收依据（Speaker-Conditioned §IV 的明令）。
+- 输出级归一化、`EVENT_GAIN`、辐射模型、`source_gain_t` 语义（FE-AE-01 保持原样）。
+- **LF 参数拟合（rd/aspiration 重拟）**：属 arm-B 身份且依赖 §5.3 的 store refit，本 DR 不授权。
+- **同臂叠加 LF + cycle-variation + noise**（ruling item 4）。
+- 跨层补偿（EP-15 FORBIDDEN）：不得用 L4 掩盖 L3 源层缺陷。
+- 以「拟合残差下降」或「包络距离改善」作为验收依据。
 
-### 2.3 继承 DR-2 §1 的硬约束（不可协商）
+### 2.3 继承 DR-2 §1 硬约束
 
-> identity（发音身份）、**F0**、**formant positions**、**phoneme boundaries** 由物理链提供；学习/新源只允许补**源层**这一段的残差与结构。
-
-本 DR 的 B/C 臂因此**不是波形残差**（那是 DR-2 / D-A1 的地盘），而是**源生成器**。
+> identity、**F0**、**formant positions**、**phoneme boundaries** 由物理链提供；学习/新源只允许补**源层**这一段的残差与结构。
 
 ---
 
-## 3. 设计：一条 seam，三个臂
+## 3. 设计：一条 seam，单机制臂
 
-### 3.1 Seam（唯一改动点）
+### 3.1 Seam（本阶段唯一落地物）
 
 ```text
 build_*_trajectory  ->  meta / LF 参数
                           |
-                   SourceModel (protocol)          <- 新增协议，仅此一处
-                     |-- LFRDModel        (默认；= 现有 lf_flow_f0t_rd，byte-identical)
-                     |-- FittedLFModel    (B 臂)
-                     |-- StructuredModel  (C 臂)
+                   tract.source_model (NEW; protocol + registry)
+                     |-- if_rd          (default; = lf_flow_f0t_rd, sample-exact)
+                     |-- singer_config  (precedent adapter; never default)
+                     |-- src_b_temporal (Phase 1; single mechanism)
+                     |-- src_c_noise    (Phase 2; single mechanism)
                           |
                           v  u(t)
-                   TractWaveguide (44-seg KL)      <- 不动
+                   TractWaveguide (44-seg KL)      <- untouched
                           |
                           v
                         y_dsp
 ```
 
-- 默认走 `LFRDModel`，其输出必须与今日 `lf_flow_f0t_rd` **逐样本相等**（由 G-SRC-0 强制）。
-- `golden/render_baseline.json` 在**默认路径下不得移动**；移动即视为违规，不是「重新 bless」。
+- **Phase 0 不改 `kl_renderer.py`**：渲染器仍然直接调 `lf_flow_f0t_rd`。协议模块是可被调用的**旁路**，由 `verify_source_model.py` 证明 `registry.render("if_rd", ...)` 与直接调用逐样本相等。
+- 只有当臂通过 SIGNAL 门、且 principal 批准 Phase N 接线时，才修改 `kl_renderer.py` 的**一个分支**（新增 registered switch，默认关）。
+- `golden/render_baseline.json`（sha256 `29ca1635…`）在默认路径下不得移动；移动即违规，不是「重新 bless」。
 
-### 3.2 三臂（预注册）
+### 3.2 臂（单机制 · 串行 · 不同臂不同时）
 
-| 臂 | 内容 | 目的 | 来源 |
+| 臂 | 唯一改动机制 | 目的 | 状态 |
 |:--|:--|:--|:--|
-| **A** | 现有 `lf_flow_f0t_rd`，rd=1.1，canonical | 基线，唯一允许的对照 | 现状 |
-| **B** | 目标歌手条件化的 LF 拟合（逐歌手一份 source configuration；三层：身份 / 条件 / 周期） | 检验「族内无解」是否只是「参数不可达」 | Speaker-Conditioned §I/§III |
-| **C** | B + **受语料约束的逐周期时域结构 + 噪声成形**（闭合相位、周期能量包络、OQ 门控送气、cycle-to-cycle 微变化） | 检验 DR-2 的 PRIME SUSPECT：缺的是时间结构 | Speaker-Conditioned §IV.C；Hypopharynx 的 `asp_oq_mod` 作为**组件**复用 |
+| **SRC-A** | 无（canonical `lf_flow_f0t_rd`, rd=1.1） | 基线；唯一对照 | 已存在 |
+| **SRC-B** | **逐周期闭合/能量包络**（te 位置、闭合陡度、周期峰值包络），脉冲族与噪声律**不变** | 检验 `LF_TEMPORAL_STRUCTURE_DEFICIT` 的主体 | 待实现（Phase 1） |
+| **SRC-C** | **噪声 OQ 相位定位**（`asp_oq_mod` 族作为组件，单机制），闭合/包络**不变** | 检验"噪声位置 vs 噪声量" | 待实现（Phase 2，仅在 B 之后） |
 
-**纪律：** `jitter` / `shimmer` 只能作为 C 臂配置的**组成**进入，**不得单独成臂**（Phase A 已单独证伪）。
+**明确不做**：LF 参数重拟（arm-B 身份）；B 与 C 同臂；任何"再加一个 knob"（R7/R8、Phase A 已证伪）。
 
 ### 3.3 泛化（强制）
 
-拟合集与验收集必须按 **pitch / vowel / tone / coda / register** 留出；`held-out` 清单在拟合前冻结并写入 evidence。**拟合集上的波形重建误差不是验收指标。**
+拟合/调参集与验收集按 **pitch / vowel / tone / coda / register** 留出；`held-out` 清单在跑任何臂之前冻结并写入 evidence。**拟合集上的波形重建误差不是验收指标。**
 
 ---
 
-## 4. 预注册 gate（**全部为 PROPOSED，需 principal 批准后方可执行；当前无任何结论**）
+## 4. 门（三层仪器权限，沿用 2026-10-24 ruling item 1）
 
-> 阈值凡标 `[PROPOSED]` 者均为本 DR 提议，**不是既有门槛**；批准前不得据此宣称通过或失败。
+### 4.0 仪器分离（本轮核实强制新增）
 
-| Gate | 判据 | 阈值 | 状态 |
-|:--|:--|:--|:--|
-| **G-SRC-0** 默认不变 | A 臂输出与今日 `lf_flow_f0t_rd` 逐样本相等；`verify_render_golden.py` PASS 且 hash 不动 | bit-exact | 既有机制，直接沿用 |
-| **G-SRC-1** 身份守卫 | 音频侧 LPC `d_id(B/C vs A) <= 0.10`（沿用 arm-B STOP 门槛）；且落在 EP-11 观测带内（0.0017–0.0086）为佳 | <=0.10 | **既有门槛**（Source-Filter Study §12.3） |
-| **G-SRC-2** 低阶谐波 | H1−H2 进入 10.75 ± 1.5 dB | ±1.5 dB | `[PROPOSED]`（tol 由 ±1.0 放宽 0.5，需批准；理由：单帧估计器已登记误差） |
-| **G-SRC-3** 倾斜不退化 | `tilt` 保持 −4.92 ± 0.35 dB/oct | ±0.35 | `[PROPOSED]` |
-| **G-SRC-4** 噪声/周期性 | HNR 与 CPP 相对 A 臂改善 >= 3 dB（E2-1 审计：渲染 −8.3…−11.1 dB vs 自然 +4.4…+4.9 dB） | >=3 dB | `[PROPOSED]` |
-| **G-SRC-5** 共振峰不漂移 | 同几何下 F1/F2/F3 相对 A 臂 <= 10 Hz | <=10 Hz | `[PROPOSED]`（防源偷偷改声道） |
-| **G-SRC-6** 确定性 | 同 seed bit-identical；A17 契约（`Var(f0|seed)<5c`、`Var(timing|seed)<1 ms`） | 全满足 | 既有机型（V4.1-09） |
-| **G-SRC-7** 性能 | 源层不使整链 RTF 劣化 >10% | <=10% | `[PROPOSED]` |
-| **G-SRC-8** 入口四门 | Gate 0 自检 >=80% -> Gate 1 词识别 >=0.85 -> Gate 2 快速听 >=0.70 | 按 Entry Spec 顺序 | **既有门槛**（`Rendering_Quality_Experiment_Entry_Spec`） |
-| **G-SRC-9** 正式面板 | N>=5 ATTESTED，识别率 >=0.70 或预注册改进目标 | 按 EP-14 模板 | **既有门槛** |
+| 量 | 唯一登记仪器 | 禁止 |
+|:--|:--|:--|
+| tract 漂移 | certified `_WaveguideFormantSolver` picks + 几何哈希 + buffer 位比较 | 用 audio-LPC 判定 tract 改动 |
+| audio 身份差 | FE-AE-01 `lpc_formants` `d_id` | 跨版本/跨臂比较绝对值 |
+| HNR / CPP | **每次实验固定一套**（A1/D3 Praat Harmonicity cc, 0.01 s, min pitch 75 Hz, silence 0.1, ppw 4.5；区间 [0.08,0.40] s）；只比 **Δ vs SRC-A 同仪器** | 把 E2-1 的 −8.3…−11.1 dB 与本表的 +16.97 dB 混用（E5 vs E1.1 差 ~25 dB，是仪器差，不是声音差） |
+| H1−H2 / tilt | 每次实验声明一条：**H1−H2 = 谐波回归 k≤10**；**tilt = LTS 500–4000 Hz**（与 C0 同链） | 在 dB/oct 与 dB/kHz 之间换算后对比 |
+| 可懂 | Qwen3-ASR Cantonese，7 条 Phase-B 序列（DR-2 §12 同协议） | 换 ASR 后与 0/7 直接比 |
+| 包络距离 | 仅作描述（C1-A 已证源不敏感） | **作判定门** |
 
-**读法约束（重要）：** G-SRC-2/4 是**信号证据**；G-SRC-8/9 是**判定权**。机器指标不得单独定义「更好听」，与 v4.0 §4.5 的反循环条款一致。
+### 4.1 门表
+
+| Gate | 类型 | 判据 | 阈值 | 状态 |
+|:--|:--|:--|:--|:--|
+| **G-SRC-0a** 默认样本级不变 | STOP | `registry.render("if_rd", spec)` 与直接 `lf_flow_f0t_rd(...)` **逐样本相等**（多组参数矩阵） | bit-exact | **本轮执行** |
+| **G-SRC-0b** 默认路由 | STOP | 未指定名字时解析为 `if_rd`；无臂默认激活 | 断言 | **本轮执行** |
+| **G-SRC-0c** 失败关闭 | STOP | 未知臂名 → 抛错，不静默回落 | 断言 | **本轮执行** |
+| **G-SRC-0d** 源波形钉 | STOP | canonical 参数下 `u` 的 sha256_16 与本 DR 钉的值一致 | 固定值 | **本轮执行** |
+| **G-SRC-0e** 规范渲染不动 | STOP | `verify_render_golden.py` PASS，`golden/render_baseline.json` sha 不动 | 既有 | 既有门 |
+| **G-SRC-1a** 几何零漂 | STOP | solver picks 与 SRC-A **完全相同**；几何哈希不变 | exact | 待跑 |
+| **G-SRC-1b** 物理身份 | STOP | solver `d_id = 0`（5/5 元音） | 0 | 待跑 |
+| **G-SRC-1c** 音频身份 | FLAG | FE-AE-01 `d_id(SRC-X vs A)`；>0.10 → 记「pending attribution」+ 必进听测项 | 记录 | 待跑 |
+| **G-SRC-2** H1−H2 | SIGNAL | 与 SRC-A **同仪器**测量；目标带 10.75 ± 1.5 | ±1.5 | 待跑（`[PROPOSED]`，principal 已接受 D3） |
+| **G-SRC-3** 倾斜不退化 | SIGNAL | LTS 500–4000 Hz；Δ vs SRC-A 同仪器 ≤ 0.35 dB/kHz | ±0.35 | 待跑（`[PROPOSED]`） |
+| **G-SRC-4** 噪声/周期性 | SIGNAL | HNR 与 CPP 的 **Δ vs SRC-A**（同仪器）≥ 3 dB，且落回自然带 [10.7, 24.4] | ≥3 dB | 待跑（`[PROPOSED]`） |
+| **G-SRC-5** 共振峰不漂移 | SIGNAL | 同几何下 F1/F2/F3 相对 SRC-A ≤ 10 Hz（solver picks） | ≤10 Hz | 待跑（`[PROPOSED]`） |
+| **G-SRC-6** 确定性 | STOP | 同 seed bit-identical；`Var(f0\|seed)<5¢`、`Var(timing\|seed)<1 ms` | 全满足 | 待跑（V4.1-09 机型） |
+| **G-SRC-7** 性能 | SIGNAL | 源层不使整链 RTF 劣化 >10% | ≤10% | 待跑（`[PROPOSED]`） |
+| **G-SRC-8** 入口四门 | JUDGMENT | Gate 0 自检 ≥80% → Gate 1 词识别 ≥0.85 → Gate 2 快速听 ≥0.70 | 既有 | **既有门槛**（Entry Spec，顺序阻断） |
+| **G-SRC-9** 正式面板 | JUDGMENT | N≥5 ATTESTED，识别率 ≥0.70 或预注册改进目标 | 按 EP-14 | **既有门槛** |
+| **G-SRC-10** 序列级可懂 | JUDGMENT | 7 条 Phase-B 序列，Qwen3-ASR；相对 SRC-A 的 0/7 出现**非零且可重复** | >0/7 | 待跑（DR-2 P2 同协议） |
+| **G-SRC-11** 反循环 | 治理 | 机器指标不得单独定义「更好听」；v4.0 §4.5 条款原样适用 | — | 常设 |
+
+**读法：** STOP 组任一失败 = 停止，不解释、不重跑掩盖。SIGNAL 组给方向。JUDGMENT 组才有判定权。**没有任何单一机器指标可以 pass 本 DR。**
 
 ---
 
-## 5. 判定权、时序与依赖
+## 5. 时序、依赖与治理
 
 ### 5.1 判定权
 
-按 2026-11-03 的治理仪器升级：`listening_sessions/` 的 Perceptual-Gated 协议 session 是**唯一 accept authority**；machine-proxy 仅为佐证 SIGNAL；owner 听测可推翻机器（R12 `verdict_correction` 先例）。
+`listening_sessions/` 的 Perceptual-Gated 协议 session 是**唯一 accept authority**；machine-proxy 仅 SIGNAL；owner 听测可推翻机器（R12 `verdict_correction` 先例）。
 
 ### 5.2 时序（不得并行堆叠）
 
-1. **Pressed-axis 判决必须先落。** `listening_sessions/pressed_axis_p1/` 待裁；其结果决定 te-step 与 tail-release 是否进 canonical。在它落地前，本 DR 的 B/C 臂**只许 build + measure，不许进 canonical**。
-2. 之后才允许本 DR 的 A/B/C 盲包。
+1. **pressed-axis 判决必须先落**：`listening_sessions/pressed_axis_p1/`（A–G.wav + `listening_sheet.md` + `session_manifest.json` 齐备，待裁）。在此之前 SRC-B/C **只许 build + measure，不许进 canonical、不许做盲包**。
+2. **SRC-B 单独跑完**（含 G-SRC-10）→ 出结论 → 才允许 SRC-C。
+3. 两臂结论都落地后，才讨论是否把任一方接线进 `kl_renderer.py`。
 
-理由：两个变更叠加时，任何感知差异都无法归因 —— 这正是 B1p55 归因（频带 vs posture）用掉的教训。
+理由：两个变更叠加时感知差异不可归因（B1p55 教训）。
 
-### 5.3 依赖：G2 store 已「过期」
+### 5.3 依赖：store 已「过期」
 
-te-step 修复使 `G2 store` 的 thetas 名义上对旧映射拟合（DR §9.2：「refit deferred — comb target shifts」）。**本 DR 的 B 臂拟合必须以 refit 后的 thetas 为前提**；refit 作为**单独登记**的步骤，不在本 DR 内授权。
+te-step 修复使 `yueding_012_render/sample_learner_store.json`（schema `dss-sample-learner-store/1`，`theta_fit_set` = rd∈[0.8,2.0]、aspiration∈[0,0.12]，airflow 已退出）的 thetas 名义上对旧映射拟合（`source_interface.py:105` 原文："nominally dates the G2 store thetas (not refitted this DR)"）。**本 DR 不做 LF 拟合，故 store refit 不是本 DR 的前置；但任何将来启用 SRC-B/C 的 rd/aspiration 条件化之前，必须先 refit**，且 refit 单独登记。
 
-### 5.4 与 CHIMERA 的关系（记录排除项）
+### 5.4 与 CHIMERA 的关系（记录排除项，含边界）
 
-已考虑并**排除**「换用 CHIMERA 的 FDTD 声道」作为本问题的解：其可替换对象是 **tract**，而 B7 已经把 tract 三个参数全部排除。FDTD 只在「源-声道非线性耦合」假设成立时才成为候选，且那需要**先**有源层变更造成的耦合证据。CHIMERA 在本 DR 中的合法位置只有：Language 层参考实现、判据架构捐赠者（`compare <run>` 范式）。
+C1-A 已证「换成 certified-formant 级联」使包络距离 **+7.70 dB 更远**；Post-C1A ruling 明确这**不等于**"formant 位置无关"，也不排除带宽/损耗/源-声门耦合。因此：
+
+- **不支持**在此时把 tract 换成 FDTD（CHIMERA）：可替换对象是 tract，而现有证据（B7 + C1-A）在 tract 侧指向的是"当前波导已比标准源-滤波更近"，不是"tract 需要换代"。
+- CHIMERA 的合法位置：① §14.3 Language 层参考实现；② 判据架构捐赠者（`compare <run>` 范式）；③ 仅当源层变更后出现**源-声道耦合**证据时，FDTD 才成为假设驱动的候选分支。
 
 ---
 
 ## 6. 回滚与不变性
 
-- 新臂默认关闭；关闭时全链 byte-identical（G-SRC-0）。
-- A/B 开关沿用 `te_step_legacy` 的 registered-switch 体例；开关状态写入 evidence，不写入 audio metadata。
-- 任何 gate 意外翻转 → STOP，不解释、不重跑掩盖。
-- 若 B/C 均未过 G-SRC-2 / G-SRC-8：记录为**一等公民负结果**（源族替换假设被证伪），本 DR 关闭，不得再以 knob 形式复活。
+- 新臂默认关闭；关闭时全链 byte-identical（G-SRC-0a/0b/0e）。
+- registered switch 沿用 `te_step_legacy` 体例；状态入 evidence，不入 audio metadata。
+- 任何 STOP 门意外翻转 → STOP。
+- 若 SRC-B 未过 G-SRC-2 / G-SRC-8 / G-SRC-10：记录为**一等公民负结果**（`LF_TEMPORAL_STRUCTURE_DEFICIT` 被证伪），本 DR 关闭该假设，**不得换 knob 复活**。
 
 ---
 
 ## 7. 历史证据标注（强制）
 
-本 DR 执行前产出的全部听测证据标注为 **「Historical Evidence — Pre-Source-Model-Substitution」**，包含：E1/E2 系列、L6 DVI/JUI、EP-15 的 C3_new 0.5、pressed-axis 之前的全部盲包。它们仍作为**旧刺激**的档案有效；**不得**与替换后的刺激交叉解读。
+本 DR 执行前产出的听测证据标注 **「Historical Evidence — Pre-SRC-2026-12」**：E1/E2 系列、L6 DVI/JUI、EP-15 的 C3_new 0.5、pressed-axis 之前的全部盲包。仍作旧刺激档案有效；**不得**与替换后刺激交叉解读。特别地：**C1-A 的 `SOURCE_INSENSITIVE` 结论不得被引用为"源层不重要"**——其登记边界只覆盖 0.82 dB 族内谱对比，且 Post-C1A ruling 已明文限定。
 
 ---
 
 ## 8. 本 DR 不决定什么
 
-1. 不决定任何一臂升格为 canonical（那需要独立的升格包 + owner 听测）。
-2. 不决定 A12、L4、D-A1 的任何改动（各自独立 DR）。
-3. 不决定 C++ 移植、ABI、runtime contract（EP-12 不变）。
-4. 不决定 tract 侧任何事项（含 epilarynx 的候选升格、piriform 的负结果处置）。
-5. 不修改任何既有阈值；§4 中 `[PROPOSED]` 项在批准前不存在。
+1. 不决定任何一臂升格 canonical（需独立升格包 + owner 听测）。
+2. 不决定 A12 / L4 / D-A1。
+3. 不决定 C++ 移植、ABI、runtime contract。
+4. 不决定 tract 侧任何事项。
+5. 不决定 store refit（§5.3 单独登记）。
+6. 不修改任何既有阈值；§4 中标 `[PROPOSED]` 者按 D3 已获 principal 接受，其余保持既有。
 
 ---
 
-## 9. 待 principal 裁决的决策项
+## 9. 裁决记录（2026-12-06，principal）
 
-| # | 问题 | 本 DR 的建议 |
+| # | 决策项 | 裁决 | 落点 |
+|:--|:--|:--|:--|
+| D1 | 先源层还是直接 L4（AI-05） | **先源层** | §3、§5.2 |
+| D2 | B 臂目标歌手/语料 | **yueding/012 + CLS 对齐集**（保持与既有盲包可比） | §3.3、§5.3 |
+| D3 | G-SRC-2 用 ±1.5 dB 而非 ±1.0 | **接受，理由记录** | §4.1 |
+| D4 | pressed-axis 先裁、SRC 后测 | **接受串行时序** | §5.2 |
+| D5 | store refit 作前置 | **是（对任何条件化启用而言）**；本 DR 不做 LF 拟合，故不阻塞 Phase 0/1 | §5.3 |
+| D6 | rev1 的 B/C 臂是否保留 | **否——违反 2026-10-24 ruling item 4**；改为 SRC-B/SRC-C 单机制串行 | §1.5、§3.2 |
+
+---
+
+## 10. 证据索引（已核实存在与字段）
+
+| 文件 | 状态 | 用途 |
 |:--|:--|:--|
-| D1 | 是否授权源层替换（FE-SRC-01），还是直接跳到 L4 完整训练（AI-05）？ | 先源层。理由：L4 的职责是「补人类质感」，而 DR-2 已证明当前缺口是**周期结构缺席**；L4 补不了「不存在的闭合过程」，且 A12 与 P-c 双上限下 L4 无法解释 6.8–8.1 dB 的 H1−H2 缺口 |
-| D2 | B 臂的目标歌手与语料选谁？ | 沿用 yueding/012 的参考歌手 + CLS 对齐集，以保持与既有盲包可比 |
-| D3 | G-SRC-2 的 ±1.5 dB 是否接受（相对既有 ±1.0）？ | 接受并记录理由；否则 0/13 的族内现实会让 gate 恒失败 |
-| D4 | 是否接受「pressed-axis 先裁、本 DR 后测」的串行时序？ | 接受；并行会使归因不可解 |
-| D5 | G2 refit 是否作为本 DR 的前置条件？ | 是；否则 B 臂拟合目标本身就是错的 |
-
----
-
-## 10. 证据索引（既有，全部已提交）
-
-| 文件 | 用途 |
-|:--|:--|
-| `yueding_012_render/lf_rd_scan_out.json` | H1−H2 族内现实（17.58–18.83；`within_tolerance=[]`） |
-| `yueding_012_render/lf_rd_scan_out_prerepair_archive.json` | te-step 修复前的 rd 权威（对照） |
-| `yueding_012_render/lf_rd_scan_rosenberg_ceiling_out.json` | Rosenberg 参数化上限被证伪 |
-| `dr2_v0_envelope_out.json` / `dr2_v0_ablation_out.json` | Phase 0 改判 + 消融 NOT PASSED + FLAT 对照 |
-| `a2_arm_b_stop_diagnostics_out.json` | arm B STOP（d_id 0.3056 > 0.10） |
-| `pressed_axis_forensics_out.json` | te-step 0.64x 峰值台阶；tail 反向 |
-| `listening_sessions/pressed_axis_p1/` | 待裁的治理仪器 session |
-| `verify_source_aperiodic_out.json` / `verify_hypopharynx_geometry_out.json` | 源层 knobs 的两次负结果与 geometry seam |
-| `docs/architecture/DSS_Speaker_Conditioned_Glottal_Source_Modeling_20261024.md` | B/C 臂的方法论与三组对照（§IV） |
-| `docs/design/DSS_DR2_Constrained_Learning_Residual_DR_2026-10-25.md` | residual-only 纪律与 PRIME SUSPECT 登记 |
-| `docs/design/DSS_Renderer_Freeze_Exception_Amplitude_Envelope_DR_2026-10-06.md` | FE 体例（FE-AE-01）与 `source_gain_t` 语义 |
+| `yueding_012_render/lf_rd_scan_out.json` | 存在 3,728 B | H1−H2 族内现实；`within_tolerance=[]` |
+| `yueding_012_render/lf_rd_scan_out_prerepair_archive.json` | 存在 3,721 B | te-step 修复前对照（best_rd 2.0） |
+| `yueding_012_render/lf_rd_scan_rosenberg_ceiling_out.json` | 存在 3,730 B | Rosenberg 上限（best_rd 1.9，仍 0/13） |
+| `dr2_v0_envelope_out.json` | 存在 1,343 B | 源谱表（P1 1/5） |
+| `dr2_v0_ablation_out.json` | 存在 16,301 B | P0 5/5、P1 4/5、P2 0/7 |
+| `a2_arm_b_stop_diagnostics_out.json` | 存在 4,424 B | STOP d_id 0.3056；HNR 16.97→8.36；solver d_id 0.0 |
+| `pressed_axis_forensics_out.json` | 存在 6,064 B | te-step 0.6367；tail 反向 |
+| `verify_source_aperiodic_out.json` | 存在 2,297 B，all_pass 7/7 | knobs 实现门 PASS（感知收益负另记） |
+| `verify_hypopharynx_geometry_out.json` | 存在 2,580 B，all_pass 6/6 | geometry seam |
+| `c1a_ablation_out.json` / `c1a_phase1_comparability_out.json` | 存在 | SOURCE_INSENSITIVE / TRACT_FARTHER |
+| `listening_sessions/pressed_axis_p1/` | 12 文件齐备 | 待裁治理 session |
+| `golden/render_baseline.json` | 存在 597 B，sha256 `29ca1635…`，PASS | 规范渲染钉 |
+| `yueding_012_render/sample_learner_store.json` | 存在 6,520 B，schema v1，12 instances | store（refit 未做） |
+| `docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md` | 存在 | arm-B 终止与仪器分层权威 |
+| `docs/architecture/DSS_Speaker_Conditioned_Glottal_Source_Modeling_20261024.md` | 存在 | 三层源配置方法论（残差不得作验收） |
+| `docs/design/DSS_DR2_Constrained_Learning_Residual_DR_2026-10-25.md` | 存在 | residual-only 纪律、PRIME SUSPECT、改判记录 |
 
 ---
 
@@ -226,6 +275,29 @@ te-step 修复使 `G2 store` 的 thetas 名义上对旧映射拟合（DR §9.2�
 
 | 项 | 值 |
 |:--|:--|
-| 草案 | 2026-12-06，PROPOSED |
-| 生效条件 | principal 书面批准 FE-SRC-01 + §4 阈值 |
-| 批准后需同步 | `docs/status/DECISION_LOG.md` 一条；`PROJECT_ARTIFACT_INDEX.md` 登记；`AGENTS.md` 的 Change→check 表加一行（改 `tract/source_interface.py` → `verify_source_aperiodic.py` + `verify_render_golden.py`） |
+| rev1 | 2026-12-06，PROPOSED |
+| rev2 | 2026-12-06，**APPROVED**（principal ruling；含 12 条证据核实与 6 处纠正） |
+| 生效范围 | §2.1；其余为记录 |
+| 已同步 | `docs/status/DECISION_LOG.md`；`PROJECT_ARTIFACT_INDEX.md`（本轮登记）；`AGENTS.md` Change→check 行（改 `tract/source_model.py` → `verify_source_model.py` + `verify_render_golden.py`） |
+
+---
+
+## 附录 A — 本轮核实发现并纠正的 6 处（rev1 → rev2）
+
+| # | rev1 说法 | 核实结果 | 处置 |
+|:--|:--|:--|:--|
+| A1 | 「谐波幅度消融 NOT PASSED」 | JSON `verdict` = **PARTIAL**（P0 5/5、P1 4/5、P2 0/7）；§6.10.3 的 gate 判词才是 NOT PASSED | §1.1 E1 双写，避免把"部分成功"读成"什么都没发生" |
+| A2 | 「改判 `F2_REGION_SALIENCE_DEFICIT`」引 `dr2_v0_envelope_out.json` | 该 JSON 无此字符串；改判在 DR-2 §12.1 | 改引文档 |
+| A3 | 「两次独立负结果」引 `verify_source_aperiodic_out.json` / `verify_hypopharynx_geometry_out.json` | 两者 `all_pass = true`（7/7、6/6）——**实现门 PASS** | 改为"实现门 PASS / 感知收益负"，负结果改引 Phase A 盲包 |
+| A4 | 缺 C1-A | `SOURCE_INSENSITIVE__TRACT_COUNTERFACTUAL_FARTHER`（有界：0.82 dB 对比） | §1.1 E7/E8、§4.0、§4.2、§5.4 |
+| A5 | G-SRC-4 引 E2-1「HNR −8.3…−11.1」 | 同实验内 arm A 的 HNR = **+16.97 dB**（另一仪器）；两者不可混 | §1.1 E5、§4.0 仪器分离："只比 Δ vs SRC-A 同仪器" |
+| A6 | rev1 的 B/C 臂 = 拟合 LF + 逐周期变化 + 噪声 | 与 **TERMINATED arm B** 同身份，且**违反 ruling item 4**（不得同时引入 LF+变化+噪声） | §3.2 改为 SRC-B（仅时间结构）/ SRC-C（仅噪声相位），串行 |
+| A7 | G-SRC-1 = "d_id ≤ 0.10" 作门 | ruling item 1：LPC d_id 超阈是 **flag**，不是自动失败；tract 权威是 solver + 哈希 | 拆为 G-SRC-1a/1b（STOP）+ 1c（FLAG） |
+| A8 | G-SRC-3 tilt "−4.92 ± 0.35 dB/oct" | 扫描（dB/oct，H1..H20 回归）与 C0（LTS 500–4000 Hz，dB/kHz）给出不同数 | §4.0 固定仪器为 LTS dB/kHz，靶改为"Δ vs SRC-A" |
+
+## 附录 B — 本 DR 不覆盖的既有空白（登记，避免被误读为已解决）
+
+1. `hil_01_feedback_mapper.py` / `hil_03_guardrail.py` 有代码无 evidence → **HIL 未认证**（M5.2+M6.2 未认证）。
+2. Track C 未开始；`G_singing` 分层验收缺 `G_word/G_syllable` 仪器（可用 `D:\Docs\CLS` 1,657 个 TextGrid 建）。
+3. M6.0（MOS ≥0.5）未达；V4.1 九门未验收。
+4. EP-15 Perception NO-GO（0.5 vs 0.8）未重跑 —— 任何质量宣称在它被正式重跑前无效。

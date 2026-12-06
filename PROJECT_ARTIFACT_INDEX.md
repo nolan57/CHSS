@@ -785,3 +785,7 @@ Verification scripts (top-level, M5.5 round): `verify_m55_engine_link.py` (M5.5-
 | `tools/player_render.py` | Offline phrase renderer used by the player (subprocess, wav output) | same |
 | `tools/player_server.py` | Local playable surface: one HTML page, POST /api/render, cached wavs, `/audio/<sha>.wav` | same |
 | `docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md` | CHIMERA comparison + dispositions | decision log 2026-12-06 |
+| `tract/source_model.py` | Source-layer seam: `SourceSpec` / `SourceModel` / registry; canonical `if_rd` adapter (default), `singer_config` precedent (never active). No arm implementation. | `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` §3.1 (FE-SRC-01) |
+| `verify_source_model.py` + `verify_source_model_out.json` | G-SRC-0 gate (7 checks): default sample identity over 8 parameter cases, default routing, fail-closed registry, source waveform pins, no renderer import, golden not re-blessed, determinism | same §4.1 |
+| `docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md` | SRC-2026-12 execution checklist (Phase 0 done; Phase 1 blocked on the pressed-axis ruling) | same |
+| `yueding_012_render/sample_learner_store.json` (existing) | Sample-Learner theta store, schema `dss-sample-learner-store/1`; thetas still dated to the pre-te-step mapping — refit is a separately registered prerequisite | `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` §5.3 |

@@ -8,10 +8,14 @@
 
 ## Entries
 
-## 2026-12-06 — PROPOSED (not in force): Source Layer Unfreeze DR / FE-SRC-01
+## 2026-12-06 — Source Layer Unfreeze DR / FE-SRC-01 (APPROVED; Phase 0 seam landed)
 
-**Status:** draft awaiting principal ruling — **authorizes no code change and
-asserts no gate pass.** Draft: `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md`.
+**Status:** **APPROVED 2026-12-06 (rev2)** — D1–D5 ruled as recommended, plus D6
+(rev1's stacked arms rejected as a violation of the 2026-10-24 ruling). DR:
+`docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md`. Checklist:
+`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`. Phase 0 is
+implemented and gated **7/7**; no arm is active, the production renderer is
+untouched, and no quality gate is claimed.
 
 **Why drafted:** a full re-read of `docs/architecture` (28) + `docs/design` (98)
 + `Diagrams_and_Visuals` (3) overturned three earlier readings:
@@ -43,11 +47,45 @@ audits. CHIMERA's remaining legitimate roles: Language-layer reference
 implementation, donor of the `compare <run>` acceptance pattern, and an
 optional L3-tract branch only if a source-tract coupling hypothesis survives.
 
-**Requested:** freeze exception **FE-SRC-01** — reframe the frozen object from
-"LF-RD single pulse family" to "source layer is replaceable", with a
-`SourceModel` protocol seam, A/B/C arms pre-registered, default arm
-byte-identical (G-SRC-0), identity guard d_id <= 0.10, held-out generalization,
-and Gate 0-3 restored as blocking.
+**Requested (rev1):** freeze exception **FE-SRC-01** — reframe the frozen
+object from "LF-RD single pulse family" to "source layer is replaceable", with a
+`SourceModel` protocol seam, arms pre-registered, default arm byte-identical
+(G-SRC-0), held-out generalization, and Gate 0-3 restored as blocking.
+
+**Ruled 2026-12-06 (rev2):** FE-SRC-01 **GRANTED**; D1–D5 as recommended; **D6 —
+rev1's arms rejected.** Verification of all 12 cited evidence items (existence +
+fields) forced 8 corrections, of which two are material:
+1. The 2026-10-24 principal ruling **terminated arm B as defined** and forbids
+   *simultaneous* new LF + cycle-variation + noise mechanisms. rev1's "B" and
+   "C" were that terminated identity and that forbidden stack. Arms are now
+   **single-mechanism and serial**: SRC-B = per-cycle closure/energy envelope
+   only; SRC-C = noise OQ-phase placement only; no LF refit (that stays dead).
+2. **C1-A was missing from rev1.** It reads
+   `SOURCE_INSENSITIVE__TRACT_COUNTERFACTUAL_FARTHER` (source swap ΔD = −0.044 dB;
+   formant-cascade counterfactual +7.70 dB **away**), bounded to a 0.82 dB
+   within-family contrast with the large Rosenberg contrast deferred. Consequence
+   written into the DR: **envelope distance may never be a gate** here (it cannot
+   see source changes), and the source hypothesis is narrowed to *temporal
+   structure* — the one dimension none of the three source attempts touched.
+Other corrections: the harmonic ablation JSON verdict is `PARTIAL` (P0 5/5, P1
+4/5, P2 0/7), not a flat "not passed"; the F2 re-judgment lives in the DR-2
+document, not in `dr2_v0_envelope_out.json`; `verify_source_aperiodic_out.json`
+(7/7) and `verify_hypopharynx_geometry_out.json` (6/6) are gate **PASSes**, not
+negative results; audio-LPC `d_id` over threshold is a **flag** under the
+2026-10-24 instrument layering, not an auto-fail; and HNR may only be compared
+as Δ against the same instrument (the −8.3…−11.1 dB and +16.97 dB figures come
+from different estimators, ~25 dB apart).
+
+**Phase 0 executed (committed with the DR):** `tract/source_model.py` —
+`SourceSpec` / `SourceModel` / registry, canonical `if_rd` registered as the
+default, the terminated arm-B seam kept only as the known-but-inactive
+`singer_config` precedent. `verify_source_model.py` **7/7 PASS**: sample
+identity across 8 parameter cases (torch.float32 `[1, n]` preserved), default
+routing, fail-closed on unknown/unactivated names and reserved spec keys, source
+waveform pins (`d8b0cd758baaf05a` / `d7f9d82581c7129b`), no `kl_renderer` import,
+golden baseline un-re-blessed, determinism. `verify_smoke.py` 8/8 and
+`verify_render_golden.py` PASS; the production renderer is untouched and no arm
+is active.
 
 ## 2026-12-06 — Engineering baseline pass (docs versioned, smoke/CI, engine contract, golden render, repo hygiene, playable surface)
 

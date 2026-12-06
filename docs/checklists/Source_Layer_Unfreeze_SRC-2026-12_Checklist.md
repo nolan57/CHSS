@@ -1,0 +1,109 @@
+# Checklist — SRC-2026-12 Source-Layer Unfreeze (FE-SRC-01)
+
+- **Governing DR:** `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` (rev2, APPROVED 2026-12-06)
+- **Binding precedent:** `docs/design/DSS_Source_Filter_Rendering_Quality_Audit_Study_DR_2026-10-24.md` — principal ruling items 1 (instrument layering), 2 (arm B terminated), 4 (no simultaneous LF + cycle-variation + noise; Neural Renderer frozen)
+- **Identity:** `SRC-2026-12` — a NEW experiment identity. It is **not** a revival of arm B.
+- **Rule of the road:** a box is ticked only when the evidence JSON exists and is committed. Prose is not evidence.
+
+---
+
+## Instrument registry (fill BEFORE measuring anything; freeze per phase)
+
+| Quantity | Registered instrument | Recorded in | Must NOT be compared against |
+|:--|:--|:--|:--|
+| tract drift | certified `_WaveguideFormantSolver` picks + geometry hash + buffer compare | phase evidence | audio-side LPC |
+| audio identity | FE-AE-01 `lpc_formants` `d_id` | phase evidence | other experiments' absolute values |
+| HNR / CPP | Praat Harmonicity (cc), 0.01 s, min pitch 75 Hz, silence 0.1, ppw 4.5; window [0.08, 0.40] s | phase evidence | the E2-1 numbers (−8.3…−11.1 dB) |
+| H1−H2 | harmonic regression, k ≤ 10, on the interior window | phase evidence | the rd-scan rows (different window) |
+| tilt | LTS slope 500–4000 Hz, dB/kHz (the C0 chain) | phase evidence | dB/oct numbers converted by hand |
+| intelligibility | Qwen3-ASR Cantonese, the 7 Phase-B sequences (DR-2 §12 protocol) | phase evidence | a different ASR's 0/7 |
+| envelope distance | descriptive ONLY (C1-A proved it source-insensitive) | phase evidence | **never as a gate** |
+
+---
+
+## Phase 0 — Seam (no behaviour change)
+
+- [x] **S0.1** `tract/source_model.py`: `SourceSpec`, `SourceModel`, registry (`register/activate/deactivate/get/render`), canonical `LFRDSource`, precedent `SingerConfigSource` (known, never active).
+- [x] **S0.2** Canonical adapter is sample-identical to `lf_flow_f0t_rd` across 8 parameter cases — **G-SRC-0a PASS** (torch.float32 `[1, n]` preserved; no dtype coercion).
+- [x] **S0.3** Default routing resolves to `if_rd`; `active_sources() == ("if_rd",)` — **G-SRC-0b PASS**.
+- [x] **S0.4** Fail-closed: unregistered arm, unknown activation, known-but-inactive name, reserved control key, bad `n_out` all raise — **G-SRC-0c PASS**.
+- [x] **S0.5** Source waveform pin: `const340_rd1.1` → `d8b0cd758baaf05a`; `glide300_380_rd1.1_asp0.02` → `d7f9d82581c7129b` — **G-SRC-0d PASS**.
+- [x] **S0.6** Seam does not import `kl_renderer` — **G-SRC-0e PASS**.
+- [x] **S0.7** Golden baseline not re-blessed (`29ca1635…`) — **G-SRC-0f PASS**; `verify_render_golden.py` PASS on its own.
+- [x] **S0.8** Determinism (same spec twice, bit-identical) — **G-SRC-0g PASS**.
+- [x] **S0.9** `verify_smoke.py` 8/8 PASS after the seam landed.
+- Evidence: `DSS_project/verify_source_model_out.json` (7/7).
+
+**Exit:** production renderer untouched, default path bit-exact, seam available for arms. ✅
+
+---
+
+## Phase 1 — SRC-B: temporal structure only
+
+**Preconditions (hard):**
+- [ ] **S1.0** `listening_sessions/pressed_axis_p1/` ruling recorded in the DECISION_LOG. Until then: **build + measure only, no canonical, no blind pack**.
+- [ ] **S1.1** Held-out list frozen (pitch / vowel / tone / coda / register) and written into the phase evidence **before** any arm render.
+
+**Build (single mechanism — closure/energy envelope only; pulse family and noise law untouched):**
+- [ ] **S1.2** `differentiable/source_arms_temporal.py` implements `src_b_temporal`, registered via `register_source` (not active by default).
+- [ ] **S1.3** Its only difference from `if_rd`: per-cycle closure instant (te position / closing steepness) and per-cycle energy envelope. **No** rd refit, **no** jitter/shimmer, **no** new noise term.
+- [ ] **S1.4** `activate_source("src_b_temporal")` only inside the measurement harness; `kl_renderer.py` remains unmodified.
+
+**Measure (STOP group first, then SIGNAL):**
+- [ ] **S1.5** G-SRC-1a/1b: solver picks identical, geometry hash unchanged, solver `d_id = 0` (5/5 vowels).
+- [ ] **S1.6** G-SRC-1c: audio LPC `d_id` recorded; > 0.10 → flag "pending attribution" + must become a listening item (never auto-fail, never auto-dismiss).
+- [ ] **S1.7** G-SRC-2/3/4/5: H1−H2 (10.75 ± 1.5), tilt Δ ≤ 0.35 dB/kHz, HNR/CPP Δ ≥ 3 dB and back inside 10.7–24.4, formant drift ≤ 10 Hz.
+- [ ] **S1.8** G-SRC-6: determinism (same seed bit-identical; `Var(f0|seed) < 5¢`, `Var(timing|seed) < 1 ms`).
+- [ ] **S1.9** G-SRC-7: RTF degradation ≤ 10 %.
+
+**Judge:**
+- [ ] **S1.10** G-SRC-10: the 7 Phase-B sequences through Qwen3-ASR; baseline is SRC-A's **0/7**. Any repeatable non-zero is the first real step; a repeat of 0/7 falsifies `LF_TEMPORAL_STRUCTURE_DEFICIT`.
+- [ ] **S1.11** G-SRC-8: Entry Spec Gate 0 → 1 → 2 in order (any failure blocks the next).
+- [ ] **S1.12** G-SRC-9: panel N ≥ 5 ATTESTED if Gate 2 passes.
+- [ ] **S1.13** Decision note: pass → propose wiring (Phase 3, separate approval); fail → **first-class negative result**, close the hypothesis, do not re-open as a knob.
+
+**Exit:** every box above has a committed evidence JSON; verdict in the DECISION_LOG.
+
+---
+
+## Phase 2 — SRC-C: noise phase placement only
+
+- [ ] **S2.0** Starts **only after** Phase 1's verdict is logged. Single mechanism: OQ-gated noise placement (`asp_oq_mod` family as a component). Closure/envelope unchanged from SRC-A.
+- [ ] **S2.1** Same measure/judge set as S1.5–S1.13.
+
+---
+
+## Phase 3 — Wiring (separate approval)
+
+- [ ] **S3.0** Only a passing arm may be wired. One registered switch in `kl_renderer.py` (default off), `te_step_legacy` precedent.
+- [ ] **S3.1** After wiring: `verify_contract.py`, `verify_render_golden.py` (default path unchanged), plus the phase gates.
+- [ ] **S3.2** C++ port is **out of scope** until a candidate is promoted canonical.
+
+---
+
+## Phase 4 — Store refit (before any conditionality)
+
+- [ ] **P4.0** `yueding_012_render/sample_learner_store.json` thetas are dated to the pre-te-step mapping (`source_interface.py:105`). Any rd/aspiration conditioning requires a separately registered refit first.
+
+---
+
+## Explicit non-goals (do not drift into these)
+
+- No LF parameter refit inside this DR (that is the terminated arm-B identity).
+- No stacking of mechanisms in one arm (ruling item 4).
+- No envelope-distance gate (C1-A: source-insensitive).
+- No L4/A12/D-A1 changes; no tract/geometry changes; no C++/ABI changes.
+- No "one more knob" — R7/R8 and Phase A already falsified that route.
+- No quality claim while EP-15's Perception NO-GO (0.5 vs 0.8) has not been formally re-run.
+
+---
+
+## Status board
+
+| Phase | State | Blocker |
+|:--|:--|:--|
+| 0 Seam | **DONE 2026-12-06** (7/7) | — |
+| 1 SRC-B | not started | pressed-axis ruling (S1.0); held-out freeze (S1.1) |
+| 2 SRC-C | not started | Phase 1 verdict |
+| 3 Wiring | not started | a passing arm + principal approval |
+| 4 Store refit | not started | any conditionality decision |

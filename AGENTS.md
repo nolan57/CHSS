@@ -66,6 +66,7 @@ python -X utf8 tools/player_server.py --open          # local playable surface (
 |:--|:--|
 | anything at all | `python -X utf8 verify_smoke.py` |
 | `kl_renderer.py`, `tract/`, `render_*.py`, `dss_runtime.py` | `verify_contract.py` then the affected `verify_*` gate |
+| `tract/source_model.py` (source seam, FE-SRC-01) | `verify_source_model.py` then `verify_render_golden.py` |
 | any canonical sound path (`render_sentence_runtime.py`, LF source, geometry, posture) | `verify_render_golden.py`; re-bless only for an intended change and say why in the commit |
 | `stg2_cloud_prep.py` (PHN_DIM/vocab), `m6_resnet.py` (ALPHA_MAX) | `verify_smoke.py` + the owning gate (do not edit without a DR) |
 | docs / indices | nothing (docs live in the parent `D:\Docs\SS` git repo) |
