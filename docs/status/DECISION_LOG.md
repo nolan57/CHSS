@@ -8,55 +8,79 @@
 
 ## Entries
 
-## 2026-12-06 — DSS_project history rewritten: two generated artifacts moved to Git LFS
+## 2026-12-06 — DSS_project history rewritten twice for Git LFS (13 paths, pack 126 -> 58 MB)
 
-**Trigger:** the first push to `https://github.com/nolan57/CHSS.git` produced a
-GitHub warning for `data_pipeline/s2_failure_review.html` (54.16 MB, above the
-50 MB recommendation). Owner instruction: move it to LFS.
+**Triggers:** (1) the first push to `https://github.com/nolan57/CHSS.git` produced
+a GitHub warning for `data_pipeline/s2_failure_review.html` (54.16 MB, above the
+50 MB recommendation) — owner instruction: move it to LFS; (2) owner then
+instructed to finish the job now rather than leave a second rewrite for later.
 
-**Executed (both paths, path-scoped rules, not extension globs):**
+Both passes used the same procedure: `git bundle create` backup ->
+`git lfs migrate import --include=... --everything` -> `git lfs checkout` ->
+`git lfs push --all origin` -> `git push --force origin master` -> reflog
+expire + `git gc --prune=now`.
 
-| Path | Size | Rule added to `DSS_project/.gitattributes` |
-|:--|--:|:--|
-| `data_pipeline/s2_failure_review.html` | 56.8 MB | `filter=lfs diff=lfs merge=lfs -text` |
-| `data_pipeline/s2_alignment_report.json` | 7.2 MB | same |
+**Rules are path-scoped, never extension globs** (in `DSS_project/.gitattributes`):
+`<path> filter=lfs diff=lfs merge=lfs -text`.
 
-Procedure: `git bundle create` backup -> `git lfs migrate import --include=...
---everything` -> `git lfs push --all origin` -> `git push --force origin master`.
+| Pass | Paths | Uploaded | Pack |
+|:--|--:|--:|:--|
+| 1 | 2 generated reports (56.8 + 7.2 MB) | 64 MB / 3 objects | 126 -> 88 MB |
+| 2 | 11 paths > 2 MB anywhere in history (46.7 MB distinct; 7 history-only) | 117 MB / 17 objects | 88 -> 58 MB |
 
-**Verification:**
+Pass-2 paths: `measured_corpus.npz` (7.3), `stg2_corpus_merged.npz` (6.9),
+`cpp/ai_vel.onnx` (5.9), `opensinger_full_run.log` (5.3),
+`measured_corpus_v42.npz` (4.7), `stg2_corpus_real.npz` (3.4),
+`avid_meta_Metadata_with_labels_SENT.csv` (3.3),
+`yueding_012_render/full_dfts_geo_k.csv` (2.9), `pf3_audios_cache.npy` (2.4),
+`avid_zip_index.json` (2.3), `geo_library.npz` (2.3). Full table with
+"at HEAD / deleted" status: `docs/engineering/LARGE_ARTIFACTS.md` §Git LFS.
 
-- Working-tree content restored and byte-sized (`git lfs checkout` after the
-  migration left pointer stubs; caught and fixed the same minute).
-- `git lfs ls-files`: exactly the two paths (`a4c826503d`, `f07a41159e`).
-- Remote `master` force-updated to `74dab78`; **64 MB of LFS objects uploaded**
-  (3 objects). Local pack 126 MB -> 88 MB.
-- No source file reads either path (grep over `*.py`: 0 hits), so no gate or
-  render path is affected.
+**Verification (both passes):**
 
-**Consequence — every commit hash changed.** `--everything` rewrote all 401
-commits (not only those after the file was added). The affected docs citations
-are updated in place (`5b81686` -> `e916592`, `e24f13b` -> `123ad54`,
-`cbecb78` -> `f0cbba6`, `cbad9f3` -> `74dab78`). For older citations:
+- `git lfs ls-files` = exactly the migrated paths, all smudged (`*`) after
+  `git lfs checkout`; working-tree sizes restored byte-sized
+  (56,787,389 / 7,150,901 / 3,432,764 / 3,081,208 / 2,560,128 / 2,447,376 ...).
+- **Pointer-stub trap hit both times:** `migrate` leaves 132-133-byte pointers in
+  the working tree; `git lfs checkout` fixes it. Registered as a failure mode.
+- Pack 126 -> 88 -> 58 MB. The 88 MB intermediate survived one `gc` because the
+  stale `refs/remotes/origin/master` still pointed at pre-pass-2 commits; updating
+  that ref and re-running `gc --prune=now` released the 30 MB.
+- No source file reads any migrated path (grep over `*.py`: 0 hits), so no gate
+  or render path is affected. `verify_smoke.py` 8/8, 0 tracked violations after
+  both passes (tracked blobs are pointers; `.npz` > 1 MB that remain are
+  history-only).
 
-- **old -> new map for all 401 commits:**
-  `docs/hygiene/commit_hash_map_lfs_2026-12-06.json`
-  (verified: 401 unique pairs, 0 subject/date mismatches).
-- **pre-rewrite history preserved outside the repo:**
-  `D:\Docs\DSS_project_pre_lfs_2026-12-06.bundle` (127.7 MB, `git bundle`).
-  Restore with `git clone <bundle>`; it still contains the old hashes.
-- Rule going forward: a commit hash cited in docs before this entry refers to
-  the pre-rewrite numbering; resolve it through the map, do not "fix" it by
-  guessing.
+**Consequence — every commit hash changed twice.** `--everything` rewrote all
+commits, not only those after a file was added: 401 originals -> 401 after pass 1
+-> 402 after pass 2 (+ the pass-1 smoke evidence commit). Current citations:
 
-**Clone requirement (new):** `git lfs install` before use. Without it the two
-paths appear as 133-byte pointer stubs; nothing in the current code reads them,
-but a future reader could be misled.
+| Cited as (pre-rewrite) | Current |
+|:--|:--|
+| `5b81686` (FE-SRC-01 Phase 0 seam) | `44f6c983a` |
+| `e24f13b` (pressed_axis collected) | `27deaa73a` |
+| `cbecb78` (audibility evidence) | `04d2d7b1b` |
+| `cbad9f3` (listening toolchain) | `e05ba7085` |
+| `master` after pass 2 | `e9d0651` |
 
-**Residual, deliberately not migrated (still plain git, still diffable):**
-`.npz` 26 MB total, `.csv` 9.6 MB, generated `.json` 9.6 MB, one `.onnx`
-6.2 MB. Extending the migration repeats the same procedure; it is a separate
-owner decision because it rewrites history again.
+- **Full chain for all 402 commits (original -> lfs1 -> final):**
+  `docs/hygiene/commit_hash_map_lfs_2026-12-06.json` (verified: 0 subject/date
+  mismatches at either join).
+- **Pre-rewrite history preserved outside the repo:**
+  `D:\Docs\DSS_project_pre_lfs_2026-12-06.bundle` (127.7 MB, original hashes)
+  and `D:\Docs\DSS_project_pre_lfs2_2026-12-06.bundle` (87.6 MB, post-pass-1
+  hashes). Restore with `git clone <bundle>`.
+- Rule going forward: a hash cited in docs before this entry refers to the
+  pre-rewrite numbering; resolve it through the map, do not "fix" it by guessing.
+  Commits created after pass 2 keep their hashes.
+
+**Clone requirement (new):** `git lfs install` before use — otherwise 13 paths
+appear as pointer stubs and a reader silently sees the pointer, not the report.
+
+**Residual, deliberately left in plain git:** everything below 2 MB — the
+(1,2] MB bucket is 5 paths / 8.0 MB, the (0.5,1] MB bucket 18 paths / 12.6 MB.
+They are evidence that must stay diffable, and the pack win is small. Migrating
+them is a repeat of the same procedure and would rewrite history a third time.
 
 ## 2026-12-06 — DIRECTION DISPOSITION: DSS continues; the CHIMERA swap is DEFERRED (neither adopted nor closed)
 
