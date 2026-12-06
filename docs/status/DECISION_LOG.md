@@ -8,7 +8,7 @@
 
 ## Entries
 
-## 2026-12-06 — DIRECTION RULING: continue DSS; no architecture or engine swap; CHIMERA is a bounded option
+## 2026-12-06 — DIRECTION DISPOSITION: DSS continues; the CHIMERA swap is DEFERRED (neither adopted nor closed)
 
 **Question put to the principal:** keep improving DSS, replace it with CHIMERA
 (`D:\docs\chimera-vocal-synth`), or merge the two.
@@ -18,30 +18,53 @@
 hard requirement** — layered `G_singing` acceptance is necessary, not
 sufficient. The criterion is already in force in the docs (Entry Spec Gate 0->3,
 V4.1-01, V4.2-05, EP-15, v4.0 §4.5 anti-loop); this entry does not add a new one.
+The three candidates were: (a) continue DSS, (b) replace it with CHIMERA,
+(c) run both merged. **(a) is current, (b) is deferred, (c) is excluded.**
 
-**Ruled (owner-accepted 2026-12-06):**
+**Disposed (owner, 2026-12-06): DEFERRED.** The swap is **neither adopted nor
+closed**. DSS continues as the working line; a CHIMERA-based route stays on the
+table and is re-entered only through the triggers in the next block. **MERGE is
+excluded**, not deferred: the two engines carry incompatible identity contracts,
+and a render that mixes them has no attribution.
 
-1. **No architecture swap, no engine swap.** Route-B stays: phoneme -> 19-node
-   geometry -> `GeometryAdapter` -> 44-segment L3 Kelly-Lochbaum -> `y_dsp`,
-   plus the bounded L4 residual (A12 alpha <= 0.3). All frozen contracts stand
+1. **No swap this round; the swap remains an open option.** Route-B continues as
+   the working line: phoneme -> 19-node geometry -> `GeometryAdapter` ->
+   44-segment L3 Kelly-Lochbaum -> `y_dsp`, plus the bounded L4 residual
+   (A12 alpha <= 0.3). All frozen contracts stand while DSS is the working line
    (PHN_DIM 58, 19->44, A12, Zbio `7fbbc64d`, C3 seam, D-YUE-01 yue default).
-2. **CHIMERA is not a replacement.** It has no phoneme->geometry path, no
-   Cantonese identity layer, and no M5/M6 residual; adopting it would discard
-   D-YUE-01 and the frozen identity contracts to buy an FDTD tract.
-3. **Three bounded roles for CHIMERA** (DR §5.4): (i) an **L3-tract experiment**
-   only if source-tract coupling evidence appears after a source-layer change;
-   (ii) the **Language layer reference implementation**; (iii) the
-   **criteria/paradigm donor** (`compare <run>` style goldens, blessed-baseline
-   discipline).
+   Nothing in this entry forecloses replacing the engine later.
+2. **Reasons the swap is not the next step (reasons, not prohibitions).** CHIMERA
+   has no phoneme->geometry path, no Cantonese identity layer, and no M5/M6
+   residual. A swap now would discard D-YUE-01 and the frozen identity contracts
+   to buy an FDTD tract, and the comparison measured the gap in *engineering
+   practice*, not in *what the engine can represent*.
+3. **While deferred, CHIMERA keeps three bounded roles** (DR §5.4): (i) an
+   **L3-tract experiment** once source-tract coupling evidence appears after a
+   source-layer change; (ii) the **Language layer reference implementation**;
+   (iii) the **criteria/paradigm donor** (`compare <run>` style goldens,
+   blessed-baseline discipline).
 4. **What is adopted from it is engineering only**, and it landed in the
    2026-12-06 baseline pass: versioned docs, smoke tier, golden render hash,
    engine contract, repo hygiene, playable surface.
 5. **What is not adopted:** owner-listens-is-the-verdict (DSS keeps the
    pre-registered panel), and decision history living only in git log.
 
-**Consequence for the roadmap:** the remaining distance to "sounds good overall"
-is a **perceptual-instrument problem plus a source/tract quality problem**, not
-an architecture problem. The instrument defect is now measured (this file, next
+**Re-entry triggers (any one re-opens the direction question; no other route
+re-opens it):**
+
+| Trigger | Condition | Who raises |
+|:--|:--|:--|
+| **T1** instrument then arm | G-SRC-13/14 repaired (LUFS target + known-different anchor) and a registered source or tract arm still fails to move "sounds good overall" | evidence |
+| **T2** coupling | source-tract coupling evidence appears after a source-layer change (the original CHIMERA L3 condition) | evidence |
+| **T3** architectural gap | the perceptual gap survives the registered source/tract attempts — i.e. it is architectural, not parametric | principal, on the evidence |
+| **T4** cost/roadmap | owner decides the remaining parametric route is not worth its cost | owner |
+
+Review point: at the next principal ruling, or when T1–T4 fires, whichever comes
+first. Until then this entry authorizes **no** CHIMERA code, port or FDTD work.
+
+**Consequence for the roadmap (while deferred):** the remaining distance to
+"sounds good overall" is a **perceptual-instrument problem plus a source/tract
+quality problem**, not an architecture problem. The instrument defect is now measured (this file, next
 entry: a 20 dB 1-16 kHz change moved no rating), so instrument repair precedes
 the next source arm.
 

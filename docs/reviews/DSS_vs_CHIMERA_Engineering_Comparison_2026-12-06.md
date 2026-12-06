@@ -103,18 +103,26 @@ epilarynx / piriform / open-quotient machinery independently corroborates the
 3. Add golden hashes to the C++ `eng_*` binaries once their build is
    reproducible on CI.
 
-## 9. Direction disposition (2026-12-06) — CHIMERA is a donor, not a successor
+## 9. Direction disposition (2026-12-06) — DSS continues; the swap is DEFERRED
 
 This section records the architecture-level answer that §5 intentionally left
 open: *should DSS be replaced by CHIMERA?* Full ruling:
 `docs/status/DECISION_LOG.md` (2026-12-06 direction ruling).
 
-**Ruled: continue DSS. No architecture swap, no engine swap.** CHIMERA has no
-phoneme -> geometry path, no Cantonese identity layer, and no M5/M6 residual;
-swapping would trade the frozen identity contracts (D-YUE-01, PHN_DIM 58,
-19->44, A12) for an FDTD tract. The comparison's own numbers do not support a
-swap either: §2 measures the gap in *engineering practice* (docs, CI, goldens,
-hygiene, surface), not in *what the engine can represent*.
+**Disposed: DEFERRED.** DSS continues as the working line; a CHIMERA-based
+route is neither adopted nor closed, and is re-entered only through the
+registered triggers T1–T4 in the decision log. **Merge is excluded** (the two
+engines carry incompatible identity contracts and a mixed render has no
+attribution).
+
+Reasons the swap is not the next step — reasons, not prohibitions:
+
+- CHIMERA has no phoneme -> geometry path, no Cantonese identity layer, and no
+  M5/M6 residual; swapping now would trade the frozen identity contracts
+  (D-YUE-01, PHN_DIM 58, 19->44, A12) for an FDTD tract.
+- This comparison's own numbers do not support a swap either: §2 measures the
+  gap in *engineering practice* (docs, CI, goldens, hygiene, surface), not in
+  *what the engine can represent*.
 
 **Three bounded roles CHIMERA keeps** (mirrors
 `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` §5.4):
@@ -125,8 +133,8 @@ hygiene, surface), not in *what the engine can represent*.
 | Language-layer reference | independent implementation for the §14.3 Language layer | registered, not started |
 | Criteria/paradigm donor | `compare <run>` goldens, blessed-baseline discipline | **adopted** (this pass) |
 
-**Because the direction question is settled, §8's three items are not the
-critical path.** The project's blocking item is the perceptual instrument: the
+**Because the direction question is deferred pending T1–T4, §8's three items are
+still not the critical path.** The project's blocking item is the perceptual instrument: the
 2026-12-06 pressed-axis session rated a 20 dB (1-16 kHz) difference as
 identical, and at its declared ~40 dB SPL the discriminating band sat at or
 below threshold. Instrument repair (LUFS target + a pre-registered
