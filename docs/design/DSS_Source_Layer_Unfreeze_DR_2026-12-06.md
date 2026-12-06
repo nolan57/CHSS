@@ -282,6 +282,40 @@ C1-A 已证「换成 certified-formant 级联」使包络距离 **+7.70 dB 更�
 
 ---
 
+## 12. 听测裁决登记 — pressed-axis（2026-12-06）
+
+`listening_sessions/pressed_axis_p1/response.json`（listener 001，喇叭回放，≈40 dB SPL）已收。
+`listening_collect.py` → `listening_collect_out.json`：**status = COLLECTED，complete = true，discard_recommended = false**；重复对 2 组（A/G、F/B）**mean |Δ| = 0.07**（丢弃阈 25.0）⇒ **会话内一致性 PASS**。
+
+### 12.1 四个候选臂不可区分
+
+A(legacy) / E(te-fix) / D(legacy+tail) / B(te-fix+tail)：7 维中 **5 维完全相同**（pressed 0、breathiness 0、tail 100、coherence 100、naturalness 80），tone 差 1 分，coda 全 70。排名 `[C,G,D,A,E,B,F]` 与评分自相矛盾（G≡A、F≡B 是同一 wav 的两份拷贝，却排在第 2 与第 4 / 第 6 与第 7）。⇒ **本会话不能在四臂之间作裁决**；te-step 修复与 tail release **对听感零可见**。
+
+### 12.2 三个门与听者完全反转（本次会话的主要产出）
+
+`analyze_listening_agreement.py`（`data_status = REAL`，n = 4）：
+
+| 维度 | 计数 | 读法 |
+|:--|:--|:--|
+| pressed_phonation | fn = 4 | 门判 pass，听者 **4/4 判 fail**（0 分） |
+| breathiness | fn = 4 | 同上 |
+| tail_truncation | fp = 4 | 门 FLAG，听者 **4/4 判正常**（100） |
+| coda_integrity | fp = 4 | 门 FLAG，听者 4/4 判基本正常（70） |
+| tone_contour | tn = 4 | 一致 |
+| coherence | tn = 4 | 一致 |
+
+**4/6 维 agreement = 0.0 且方向相反。** 这不是功效不足（4/4 全部反转，不是 2/4），是**判据与感知不对齐**——正是 Post-C1A ruling 要求先做的那件审计。
+
+### 12.3 由此产生的裁决
+
+1. **S1.0 CLOSED。** pressed-axis：**不升格任何臂**，canonical 不变。轴本身 **OPEN** —— 压喉感在四种配置下同样存在 ⇒ 成因不在 te-step、不在 tail release。
+2. **G-SRC-4（HNR/CPP Δ）由 SIGNAL 降为 ADVISORY。** 本会话已证 HNR 型门与本听者反向，不能作声质证据。
+3. **新增 G-SRC-12（前置条件）**：任何机器代理（HNR / tilt / tail / coda）在某相位的刺激上若与听者 agreement = 0 或方向相反，该相位**不得**引用它作支持证据，只可记录。
+4. **SRC-B 不再被 S1.0 阻塞**（canonical 未变，无叠加风险）；但 SRC-B 的听测必须把 `pressed_phonation` 作为**非退化项**，且不得用 §12.2 中被证伪的门自证。
+5. 混淆登记：喇叭回放 ≈40 dB SPL、LUFS 靶 `PENDING_CALIBRATION`、单听者、同一首歌（不满足 spec §11 的 different-songs 要求）。对"臂间差异"功效低；对 §12.2 的反转不构成解释。
+
+---
+
 ## 附录 A — 本轮核实发现并纠正的 6 处（rev1 → rev2）
 
 | # | rev1 说法 | 核实结果 | 处置 |

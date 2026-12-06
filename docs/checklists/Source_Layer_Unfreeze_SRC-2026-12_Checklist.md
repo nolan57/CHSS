@@ -41,7 +41,7 @@
 ## Phase 1 — SRC-B: temporal structure only
 
 **Preconditions (hard):**
-- [ ] **S1.0** `listening_sessions/pressed_axis_p1/` ruling recorded in the DECISION_LOG. Until then: **build + measure only, no canonical, no blind pack**.
+- [x] **S1.0** `pressed_axis_p1` collected and read (2026-12-06): reliability **PASS** (duplicate mean |Δ| 0.07); **no arm promoted**; canonical unchanged; pressed axis **OPEN**; machine gates invert 4/6 against the listener (DR §12). SRC-B unblocked.
 - [ ] **S1.1** Held-out list frozen (pitch / vowel / tone / coda / register) and written into the phase evidence **before** any arm render.
 
 **Build (single mechanism — closure/energy envelope only; pulse family and noise law untouched):**
@@ -52,7 +52,7 @@
 **Measure (STOP group first, then SIGNAL):**
 - [ ] **S1.5** G-SRC-1a/1b: solver picks identical, geometry hash unchanged, solver `d_id = 0` (5/5 vowels).
 - [ ] **S1.6** G-SRC-1c: audio LPC `d_id` recorded; > 0.10 → flag "pending attribution" + must become a listening item (never auto-fail, never auto-dismiss).
-- [ ] **S1.7** G-SRC-2/3/4/5: H1−H2 (10.75 ± 1.5), tilt Δ ≤ 0.35 dB/kHz, HNR/CPP Δ ≥ 3 dB and back inside 10.7–24.4, formant drift ≤ 10 Hz.
+- [ ] **S1.7** G-SRC-2/3/5: H1−H2 (10.75 ± 1.5), tilt Δ ≤ 0.35 dB/kHz, formant drift ≤ 10 Hz. **G-SRC-4 (HNR/CPP Δ) is ADVISORY only** (DR §12.2), and **G-SRC-12 applies**: a proxy that disagrees with the listener on this phase's stimuli may not be cited as support.
 - [ ] **S1.8** G-SRC-6: determinism (same seed bit-identical; `Var(f0|seed) < 5¢`, `Var(timing|seed) < 1 ms`).
 - [ ] **S1.9** G-SRC-7: RTF degradation ≤ 10 %.
 
@@ -103,7 +103,7 @@
 | Phase | State | Blocker |
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
-| 1 SRC-B | not started | pressed-axis ruling (S1.0); held-out freeze (S1.1) |
+| 1 SRC-B | started — preconditions done | held-out freeze (S1.1) |
 | 2 SRC-C | not started | Phase 1 verdict |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |

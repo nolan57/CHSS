@@ -8,6 +8,41 @@
 
 ## Entries
 
+## 2026-12-06 — pressed_axis_p1 COLLECTED: reliability PASS, no promotion, and four of six gates invert against the listener
+
+**Collected:** `listening_sessions/pressed_axis_p1/response.json` (listener 001,
+loudspeaker, ~40 dB SPL) -> `listening_collect_out.json`: status COLLECTED,
+complete, discard not recommended; intra-session duplicates mean |d| = **0.07**
+(threshold 25) -> **reliability PASS**. `analyze_listening_agreement_out.json`
+regenerated with `data_status = REAL`; the committed version was a
+`SYNTHETIC_SELFTEST` placeholder that only exercised the machinery.
+
+**Reading 1 — the four candidates are indistinguishable.** A (legacy),
+E (te-fix), D (legacy+tail), B (te-fix+tail) tie on 5 of 7 dimensions
+(pressed 0, breathiness 0, tail 100, coherence 100, naturalness 80), differ by
+1 point on tone and 0 on coda; and the ranking contradicts its own scores
+(G = A, F = B are byte-identical duplicates of A and B, yet are ranked 2nd vs
+4th and 6th vs 7th). **No promotion; canonical unchanged.** The pressed percept
+survives both the te-step repair and the tail release, so its cause is neither.
+
+**Reading 2 — four of six gates invert against the listener.** pressed_phonation
+fn = 4, breathiness fn = 4 (gate passes, listener fails 4/4 at 0);
+tail_truncation fp = 4, coda_integrity fp = 4 (gate flags, listener rates
+100 / 70); tone and coherence agree (tn = 4). Agreement **0.0 with opposite
+direction on 4/6 dimensions**. Not a power problem (4/4, not 2/4): it is the
+metric–perception misalignment the Post-C1A ruling asked to audit first.
+
+**Consequences (DR §12):** S1.0 closed; the pressed axis stays **OPEN**.
+**G-SRC-4 (HNR/CPP delta) demoted SIGNAL -> ADVISORY**; **G-SRC-12** added — a
+machine proxy that disagrees with the listener on a phase's own stimuli may not
+be cited as support there. **SRC-B is unblocked** (canonical unchanged, so
+nothing stacks), carrying `pressed_phonation` as a non-regression item.
+
+**Confounds recorded:** loudspeaker at ~40 dB SPL, LUFS target
+PENDING_CALIBRATION, single listener, same song (spec §11 different-songs
+requirement unmet). These weaken arm-vs-arm power; they do not explain the 4/4
+inversion.
+
 ## 2026-12-06 — Source Layer Unfreeze DR / FE-SRC-01 (APPROVED; Phase 0 seam landed)
 
 **Status:** **APPROVED 2026-12-06 (rev2)** — D1–D5 ruled as recommended, plus D6
