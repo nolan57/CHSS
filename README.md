@@ -15,6 +15,22 @@
 
 All documentation is centralized under `docs/` — single tree, 14 subdirs: `architecture/` (guides + superseded architecture ladder), `design/` (plans/DRs/specs), `reports/` (finalized stage reports — authority for past results), `checklists/`, `runbooks/`, `reviews/` (third-party assessments), `rulings/` (principal rulings), `modules/` (per-module design docs), `engineering/`, `external_evidence/`, `status/` (living brief), `legacy/` (negated/superseded, kept as evidence), `protocols/`, `hygiene/`. Root keeps only: `README.md`, `AGENTS.md`, `PROJECT_ARTIFACT_INDEX.md`, `VERIFICATION_CRITERIA_INDEX.md`.
 
+**Engineering baseline (2026-12-06):** the documentation tree is now under
+version control (this directory is its own git repo; `DSS_project/` is a nested
+repo). The full historical decision log moved verbatim to
+[`docs/status/DECISION_LOG.md`](docs/status/DECISION_LOG.md); this README is an
+entry point again. Three new documents record the engineering loop:
+
+| Document | Purpose |
+|:--|:--|
+| [`docs/engineering/DSS_Engine_Contract.md`](docs/engineering/DSS_Engine_Contract.md) | enforced invariants (C1–C7, G1, H1) + `verify_contract.py` |
+| [`docs/engineering/LARGE_ARTIFACTS.md`](docs/engineering/LARGE_ARTIFACTS.md) | index-excluded artifacts, sha256 manifest, restore/regeneration |
+| [`docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md`](docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md) | the comparison that triggered the baseline pass |
+
+Fast loop: `verify_smoke.py` (<1 s, CI-enforced), `verify_contract.py` (~40 s),
+`verify_render_golden.py` (+ `--bless`), and the local player
+`tools/player_server.py`.
+
 | Document | Location | Nature | Status |
 |:--|:--|:--|:--|
 | **README.md** (this file) | root | index + decision log | living document |

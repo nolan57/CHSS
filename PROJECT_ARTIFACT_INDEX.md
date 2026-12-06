@@ -771,3 +771,17 @@ Verification scripts (top-level, M5.5 round): `verify_m55_engine_link.py` (M5.5-
 | `listening_sessions/pressed_axis_p1/` + `_machine_readout.md` | re-blinded protocol session (SEED 20261104) + post-judging machine readout (no code->config mapping) | same |
 | `evaluate_pressed_arms.py` + `pressed_arms_machine_eval_out.json` | parallel-session machine-proxy blind eval of the same arms (preserved per 2026-10-31 precedent; committed in the 2026-11-22 evidence batch) | parallel session 2026-11-03 |
 | `build_rating_page.py` + `listening_sessions/*/rating_page.html` | offline HTML rating page generator (codes-only embedding, blinding guard, localStorage autosave, response.json export; browser smoke-tested) | Perceptual-Gated spec + runbook §2b |
+
+## 2026-12-06 engineering baseline
+
+| Artifact | Role | Governing doc |
+|:--|:--|:--|
+| `verify_smoke.py` + `verify_smoke_out.json` | Fast contract + hygiene tier (PHN_DIM, A12, geometry, runtime defaults, determinism, canonical evidence, repo hygiene, imports); CI-enforced | `docs/engineering/DSS_Engine_Contract.md` §2 |
+| `verify_contract.py` + `verify_contract_out.json` | Engine contract gate C1–C7 (sample-rate robustness, determinism, A12, PHN_DIM, geometry, runtime defaults, continuous buffer) | same §1–§2 |
+| `verify_render_golden.py` + `golden/render_baseline.json` + `verify_render_golden_out.json` | Canonical render hash; two-run `--bless` required for intended changes | same §1 (G1) |
+| `artifacts_manifest.json` | sha256 manifest of the 48 index-excluded build/oversize files (43.8 MB) | `docs/engineering/LARGE_ARTIFACTS.md` |
+| `.github/workflows/checks.yml` | CI: smoke + compileall on every push/PR | `docs/engineering/DSS_Engine_Contract.md` §2 |
+| `tools/jyutping.py` | Minimal Jyutping -> sentence-spec parser for the demo player (supported inventory only) | `docs/engineering/DSS_Engine_Contract.md` (non-goals) |
+| `tools/player_render.py` | Offline phrase renderer used by the player (subprocess, wav output) | same |
+| `tools/player_server.py` | Local playable surface: one HTML page, POST /api/render, cached wavs, `/audio/<sha>.wav` | same |
+| `docs/reviews/DSS_vs_CHIMERA_Engineering_Comparison_2026-12-06.md` | CHIMERA comparison + dispositions | decision log 2026-12-06 |

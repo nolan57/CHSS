@@ -6,7 +6,7 @@ Verification-driven research monorepo. There is no package manager, pytest suite
 
 | Path | Role |
 |:--|:--|
-| `D:\Docs\SS\` (cwd) | Docs + indices. **Not a git repo.** |
+| `D:\Docs\SS\` (cwd) | Docs + indices — **its own git repo since 2026-12-06** (docs/, README, AGENTS, the two indices). `DSS_project/` is a nested repo. |
 | `DSS_project/` | **The git repo** — engine, gates, C++, data pipeline. All code work starts here. |
 | `docs/` | **Single document tree (2026-10-10 reorg)** — 14 subdirs: `architecture design reports checklists runbooks reviews rulings modules engineering external_evidence status legacy protocols hygiene` |
 | `docs/reports/` | Finalized stage reports (authority for past results) |
@@ -50,6 +50,28 @@ python -X utf8 verify_kan_a2.py --out verify_kan_a2_out.json # full suite + evid
 
 There is **no** ordered `lint → typecheck → test`. After a code change: re-run the **affected** `verify_*` gate(s), commit evidence JSON with the code, update README / checklist / report if the result is new.
 
+```bash
+# Fast engineering loop (2026-12-06 baseline)
+python -X utf8 verify_smoke.py                        # <1 s, no torch: contracts + repo hygiene
+python -X utf8 verify_contract.py                     # ~40 s: sample-rate/determinism/A12/geometry
+python -X utf8 verify_render_golden.py                # canonical render hash vs golden/
+python -X utf8 verify_render_golden.py --bless        # intended sound change: renders twice, must match
+python -X utf8 tools/player_server.py --open          # local playable surface (Jyutping demo)
+```
+
+## Change → check (fast loop)
+
+| When you touch | Run (from `DSS_project/`) |
+|:--|:--|
+| anything at all | `python -X utf8 verify_smoke.py` |
+| `kl_renderer.py`, `tract/`, `render_*.py`, `dss_runtime.py` | `verify_contract.py` then the affected `verify_*` gate |
+| any canonical sound path (`render_sentence_runtime.py`, LF source, geometry, posture) | `verify_render_golden.py`; re-bless only for an intended change and say why in the commit |
+| `stg2_cloud_prep.py` (PHN_DIM/vocab), `m6_resnet.py` (ALPHA_MAX) | `verify_smoke.py` + the owning gate (do not edit without a DR) |
+| docs / indices | nothing (docs live in the parent `D:\Docs\SS` git repo) |
+| `tools/player_*` | `python -X utf8 tools/player_server.py` and render one example end-to-end |
+
+The full 156-gate acceptance suite is unchanged and still governs research results; the fast loop above only prevents silent engineering drift.
+
 ## Architecture (current main path — do not re-litigate)
 
 **Route-B (B-b) ADOPTED (2026-09-20):** phoneme → tract geometry → **L3 physical vowels**. Authority: `docs/reports/DSS_RouteB_PhonemeToTractGeometry_Decision_Record.md` (rev 2.11) + B-b-02/03/04 reports.
@@ -76,6 +98,7 @@ There is **no** ordered `lint → typecheck → test`. After a code change: re-r
 - **Cantonese-primary identity (D-YUE-01, 2026-10-09):** default `target_language` is `yue` — `dss_runtime.py` and `cpp/runtime_contract.h` are a mirrored pair, keep both in sync. The 7 vowel identity anchors come from `yue_identity.py` → `data_pipeline/yue_identity_registry.json` (authority `polyu_clc_reference_yue_v1`); `yue_identity.LEGACY_ZH_VOWELS` are the frozen geo-lib zh oracle — never edit those tuples, never use PolyU as a Mandarin target. Any identity/anchor change → regen registry + `polyu_calibrate_vowels.py` + P1-0 + `verify_yue_p1.py` + EP-13 (gates index §21).
 - **Git size policy:** evidence JSON / small npz / manifests **in**; corpora, `*.pth`/`*.pt` >1MB, wave dumps, C++ `.exe/.obj/.dll` **out** (see `DSS_project/.gitignore`). Oversize weights stay local; commit `*_train_log.json` / gate JSON instead.
 - **Evidence chain:** every accepted gate writes a committed `*_out.json` or `*_results.json` next to the script. Never claim a pass without regenerating that file.
+- **Fast loop evidence:** `verify_smoke_out.json`, `verify_contract_out.json`, `verify_render_golden_out.json` and `golden/render_baseline.json` are committed. `verify_smoke.py` also enforces the git-size policy (0 tracked build artifacts / >1 MB binaries).
 - **Shell scripts:** LF only (`.gitattributes`: `*.sh text eol=lf`); invoke as `bash run_autodl_setup.sh` on cloud boxes.
 
 ## Naming / file conventions

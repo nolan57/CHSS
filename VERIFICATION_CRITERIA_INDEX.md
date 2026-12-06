@@ -1722,3 +1722,23 @@ Authority: `docs/engineering/Perceptual-Gated Synthesis Loop Technical Specifica
 |:--|:--|:--|
 | G16 `verify_perceptual_gates_v1.py` | signal gates on real renders: pressed/breathiness (HNR, tilt, jitter, shimmer), tail truncation (per-token RMS decay slope vs reference, DTW-mapped), entering-tone coda integrity (duration/closure slope/burst excess, TextGrid phones tier), tone contour (DTW-RMSE%, log-F0 corr, register compression), tone–melody coherence (direction consistency + v0 magnitude ratio, phrase level); UNMEASURABLE and NOT_APPLICABLE are first-class states; naturalness = LISTENER, no signal gate | thresholds null while PENDING_CALIBRATION; directionality declared per dimension; bootstrap CI95 on summary scalars; evidence `verify_perceptual_gates_v1_out.json` (first run 2026-11-03: 6 gates EVIDENCE_ONLY on 6 items; tail mean dev +38.5 dB/s corroborates pressed-axis forensics; coherence 0.917) |
 | G17 `listening_protocol.py` + `listening_collect.py` | session protocol compliance: BS.1770 integrated LUFS normalization + session equalization (all items at identical effective LUFS, no limiting), seeded randomized order, hidden reference in rotation, intra-session duplicate items, blind codes with separate key, response completeness, duplicate |Δ| discard flag, hidden-ref rank report, blinded test–retest deltas | LUFS target −16 (PENDING); discard mean |Δ| > 25 (PENDING); effective-LUFS spread across items must be ≤ 0.05 LU (measured 0.000); session manifest + key + collect evidence committed, wavs local-only |
+
+## 30. Engineering baseline gates (added 2026-12-06)
+
+Authority: `docs/engineering/DSS_Engine_Contract.md` + `DSS_project/verify_smoke.py`
+/ `verify_contract.py` / `verify_render_golden.py`. These are **engineering**
+gates, not perceptual acceptance; they run in addition to the 156 acceptance
+suites and never replace EP-15 / case A/B/C.
+
+| Gate | Check | Threshold | Evidence |
+|:--|:--|:--|:--|
+| SMOKE | PHN_DIM, A12 alpha, 44x19 geometry, yue/44100/kl44 defaults, RNG determinism, canonical evidence parse, 0 tracked build artifacts / >1 MB binaries, core modules compile | all 8 checks PASS; runtime < 10 s | `verify_smoke_out.json` |
+| CONTRACT-C1 | Renderer at 16 / 22.05 / 44.1 / 48 kHz | finite, peak > 1e-3, duration within 15% | `verify_contract_out.json` |
+| CONTRACT-C2 | Two identical 44.1 kHz renders | bit-identical | same |
+| CONTRACT-C3 | Flow-M6 A12 residual | ALPHA_MAX = 0.3 and initial alpha in [0, 0.3] | same |
+| CONTRACT-C4 | Stage-2 vocabulary | PHN_DIM = 58 | same |
+| CONTRACT-C5 | Geometry contract | B-spline 44x19, row sums 1, 44-seg floor 0.3e-4 m^2 | same |
+| CONTRACT-C6 | Runtime defaults | yue primary, 44100 Hz, kl44 | same |
+| CONTRACT-C7 | Sentence buffer | one continuous mono float32 buffer | same |
+| GOLDEN-G1 | Canonical render hash | equals `golden/render_baseline.json`; any intended change requires two-run `--bless` | `verify_render_golden_out.json` |
+| HYGIENE-H1 | Git index | 0 build artifacts and 0 files > 1 MB among `.pth/.pt/.npz/.bin` | `verify_smoke_out.json` |
