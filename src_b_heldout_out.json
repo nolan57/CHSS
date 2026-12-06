@@ -1,0 +1,703 @@
+{
+ "schema": 1,
+ "gate": "src_b_heldout_freeze (S1.1)",
+ "experiment_identity": "SRC-2026-12",
+ "phase": "Phase 1 -- SRC-B (temporal structure only)",
+ "dr": "docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md (rev2)",
+ "checklist": "docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md S1.1",
+ "no_fit_statement": "SRC-B fits no parameter to any audio (DR s3.2/s3.3). The envelope depths and rates are registered constants in differentiable/source_arms_temporal.py, chosen from vocal-fold/pressure coupling reasoning, not from this battery. The battery is therefore an evaluation set, not a held-out split of a fit; the freeze protects evaluation integrity (no re-tune on heard items).",
+ "decision_rule": {
+  "authority": "PERCEPTUAL AUTHORITY (DECISION_LOG 2026-12-06) -- the owner listens and decides; no N rule",
+  "verdicts": [
+   "ACCEPT",
+   "REJECT",
+   "UNDECIDED"
+  ],
+  "record_fields": [
+   "question (SRC-A vs SRC-B, stimulus ids)",
+   "level: matched | not matched",
+   "verdict + date",
+   "SIGNAL gates that inverted (reported, not vetoing)"
+  ],
+  "single_pass": "one owner listening pass per frozen battery; a REJECT closes LF_TEMPORAL_STRUCTURE_DEFICIT for this arm instead of triggering a depth re-tune on the same items",
+  "allowed_before_the_pass": [
+   "bug fixes that restore the arm to its registered parameterisation"
+  ],
+  "not_allowed": [
+   "re-tuning depth/rate parameters after hearing the frozen items",
+   "dropping items whose result is inconvenient",
+   "quoting a proxy that inverted against the listener (G-SRC-12)"
+  ]
+ },
+ "n_items": 40,
+ "groups": {
+  "register_vowel": 15,
+  "tone": 12,
+  "coda": 4,
+  "register_extreme": 2,
+  "phase_b_sequence": 7
+ },
+ "battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+ "geometry_source": {
+  "pcf1": "pcf1_canonical_phonemes.json",
+  "pcf1_sha256": "61a2cc3b5a2fbb58ff4a7a41b478dc26c01121089a93067fc38fff6adb300180"
+ },
+ "harness_sha256": "7b11b61b8b0132e0674910ed5c1a27b49671af7347263a8d4918e822357d3986",
+ "excluded": [
+  {
+   "item": "爸侶再",
+   "reason": "再 (zoi) is not in the certified PCF1 set (DR-2 Amendment 8)"
+  }
+ ],
+ "battery": [
+  {
+   "id": "RV-220-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 220.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-220-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 220.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-220-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 220.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-220-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "e",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 220.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-220-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 220.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-340-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-340-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-340-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-340-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "e",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-340-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-480-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 480.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-480-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 480.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-480-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 480.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-480-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "e",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 480.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "RV-480-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 480.0,
+   "sample_rate": 44100,
+   "notes": "isolates vowel identity and register; level tone"
+  },
+  {
+   "id": "T1-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T2-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 2,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T3-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 3,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T4-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 4,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T5-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 5,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T6-a",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 6,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T1-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T2-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 2,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T3-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 3,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T4-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 4,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T5-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 5,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "T6-i",
+   "group": "tone",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "i",
+     "tone": 6,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "Cantonese tone contour on a sustained final"
+  },
+  {
+   "id": "C-none",
+   "group": "coda",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "coda inventory on /a/"
+  },
+  {
+   "id": "C-m",
+   "group": "coda",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "m"
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "coda inventory on /a/"
+  },
+  {
+   "id": "C-n",
+   "group": "coda",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "coda inventory on /a/"
+  },
+  {
+   "id": "C-ŋ",
+   "group": "coda",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "base_f0": 340.0,
+   "sample_rate": 44100,
+   "notes": "coda inventory on /a/"
+  },
+  {
+   "id": "RE-160",
+   "group": "register_extreme",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 160.0,
+   "sample_rate": 44100,
+   "notes": "low/high edge of the registered register range"
+  },
+  {
+   "id": "RE-520",
+   "group": "register_extreme",
+   "kind": "sentence",
+   "syllables": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": null
+    }
+   ],
+   "base_f0": 520.0,
+   "sample_rate": 44100,
+   "notes": "low/high edge of the registered register range"
+  },
+  {
+   "id": "PB-0-回拋兆",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "回拋兆",
+   "finals": [
+    "ui",
+    "aau",
+    "iu"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-1-回拋侶",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "回拋侶",
+   "finals": [
+    "ui",
+    "aau",
+    "eoi"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-2-得不拋",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "得不拋",
+   "finals": [
+    "e",
+    "u",
+    "aau"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-3-回做侶",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "回做侶",
+   "finals": [
+    "ui",
+    "ou",
+    "eoi"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-4-兆不地",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "兆不地",
+   "finals": [
+    "iu",
+    "u",
+    "i"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-5-回波不",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "回波不",
+   "finals": [
+    "ui",
+    "o",
+    "u"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  },
+  {
+   "id": "PB-6-地拋做",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "chars": "地拋做",
+   "finals": [
+    "i",
+    "aau",
+    "ou"
+   ],
+   "unit_ms": 450.0,
+   "transition_ms": 60.0,
+   "f0_mode": "constant",
+   "f0_hz": 385.0,
+   "sample_rate": 44100,
+   "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept"
+  }
+ ],
+ "frozen_utc": "2026-12-06T04:27:04.673888+00:00",
+ "status": "FROZEN"
+}

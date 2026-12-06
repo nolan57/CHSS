@@ -1,0 +1,260 @@
+{
+ "gate": "verify_src_b_arm",
+ "date": "2026-12-06T04:31:01.826757+00:00",
+ "dr": "docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md (rev2)",
+ "experiment_identity": "SRC-2026-12 Phase 1 (S1.2-S1.4)",
+ "arm": "src_b_temporal",
+ "arm_defaults": {
+  "closure_depth": 0.12,
+  "steep_depth": 0.14,
+  "peak_depth": 0.25,
+  "drift_hz": 0.35,
+  "drift_weight": 0.55,
+  "motion_weight": 0.45,
+  "motion_ref_st_per_s": 12.0,
+  "motion_smooth_s": 0.04
+ },
+ "arm_bounds": {
+  "closure_depth": [
+   0.0,
+   0.3
+  ],
+  "steep_depth": [
+   0.0,
+   0.3
+  ],
+  "peak_depth": [
+   0.0,
+   0.35
+  ],
+  "drift_hz": [
+   0.0,
+   2.0
+  ],
+  "drift_weight": [
+   0.0,
+   1.0
+  ],
+  "motion_weight": [
+   0.0,
+   1.0
+  ]
+ },
+ "arm_defaults_sha256": "38de958f77d49ed858e7772661cedea324c9d5e417e6912217938a98cc145930",
+ "all_pass": true,
+ "n_checks": 7,
+ "n_pass": 7,
+ "checks": [
+  {
+   "check": "G-SRC-B-1_registration_not_active",
+   "pass": true,
+   "detail": {
+    "known": [
+     "if_rd",
+     "singer_config",
+     "src_b_temporal"
+    ],
+    "active_before": [
+     "if_rd"
+    ],
+    "inactive_raises": true,
+    "explicit_activation": true,
+    "active_after": [
+     "if_rd"
+    ],
+    "default_renders": true
+   }
+  },
+  {
+   "check": "G-SRC-B-2_single_mechanism_fail_closed",
+   "pass": true,
+   "detail": {
+    "cases": [
+     {
+      "case": "jitter",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "shimmer",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "asp_oq_mod",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "asp_gate_peak",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "te_step_legacy",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "unknown_control",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "closure_out_of_bounds",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "steep_out_of_bounds",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "peak_out_of_bounds",
+      "raised": true,
+      "exc": "ValueError"
+     },
+     {
+      "case": "drift_out_of_bounds",
+      "raised": true,
+      "exc": "ValueError"
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-B-3_zero_depth_bit_identical",
+   "pass": true,
+   "detail": {
+    "cases": [
+     {
+      "case": "const340_rd1.1",
+      "bit_identical": true,
+      "sha16_direct": "d8b0cd758baaf05a",
+      "sha16_arm": "d8b0cd758baaf05a"
+     },
+     {
+      "case": "glide_rd1.1",
+      "bit_identical": true,
+      "sha16_direct": "55b90dc92c724419",
+      "sha16_arm": "55b90dc92c724419"
+     },
+     {
+      "case": "glide_asp0.02",
+      "bit_identical": true,
+      "sha16_direct": "d7f9d82581c7129b",
+      "sha16_arm": "d7f9d82581c7129b"
+     },
+     {
+      "case": "rd_trajectory",
+      "bit_identical": true,
+      "sha16_direct": "cf3e25e1ea541a30",
+      "sha16_arm": "cf3e25e1ea541a30"
+     },
+     {
+      "case": "default_rd1.0",
+      "bit_identical": true,
+      "sha16_direct": "b299b58d81b239ca",
+      "sha16_arm": "b299b58d81b239ca"
+     },
+     {
+      "case": "sr_44100",
+      "bit_identical": true,
+      "sha16_direct": "e796289c0f159b0e",
+      "sha16_arm": "e796289c0f159b0e"
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-B-4_knobs_act_f0_untouched",
+   "pass": true,
+   "detail": {
+    "cases": [
+     {
+      "case": "closure_only",
+      "max_abs_diff": 0.09430206194519997,
+      "moved": true,
+      "epoch_f0_base_hz": 770.0217703460095,
+      "epoch_f0_arm_hz": 770.0574393181397,
+      "f0_delta_cents": 0.0801924195463464
+     },
+     {
+      "case": "steep_only",
+      "max_abs_diff": 0.004204168915748596,
+      "moved": true,
+      "epoch_f0_base_hz": 770.0217703460095,
+      "epoch_f0_arm_hz": 770.0217703460095,
+      "f0_delta_cents": 0.0
+     },
+     {
+      "case": "peak_only",
+      "max_abs_diff": 0.09622079133987427,
+      "moved": true,
+      "epoch_f0_base_hz": 770.0217703460095,
+      "epoch_f0_arm_hz": 770.0217703460095,
+      "f0_delta_cents": 0.0
+     },
+     {
+      "case": "all_default",
+      "max_abs_diff": 0.09622079133987427,
+      "moved": true,
+      "epoch_f0_base_hz": 770.0217703460095,
+      "epoch_f0_arm_hz": 770.0574393181397,
+      "f0_delta_cents": 0.0801924195463464
+     }
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-B-5_determinism",
+   "pass": true,
+   "detail": {
+    "sha16": "65a53de3be8e7576",
+    "sha16_rep2": "65a53de3be8e7576"
+   }
+  },
+  {
+   "check": "G-SRC-B-6_renderer_not_imported",
+   "pass": true,
+   "detail": {
+    "kl_renderer_imported": false,
+    "kl_renderer_sha256": "00c2e9653585e7852d19c5e978073a22d5f40107a21bc5bcec8cce402a6667b6",
+    "arm_modules": [
+     "differentiable.source_arms_temporal"
+    ]
+   }
+  },
+  {
+   "check": "G-SRC-B-7_envelope_report",
+   "pass": true,
+   "detail": {
+    "material": "Phase-B style: 1.35 s constant 385 Hz, rd=1.1",
+    "n_cycles": 520,
+    "effort_range": [
+     0.0015496867006683855,
+     0.5499978319751115
+    ],
+    "effort_abs_p95": 0.5483804650559247,
+    "oop_factor_range": [
+     0.9340002601629867,
+     0.9998140375959198
+    ],
+    "tau_factor_range": [
+     0.9230003035234844,
+     0.9997830438619064
+    ],
+    "peak_factor_range": [
+     1.0003874216751671,
+     1.1374994579937778
+    ],
+    "local_level_delta_p95_db": 1.0725932941312655,
+    "local_level_delta_max_db": 1.0769902290422468,
+    "share_2_8k_delta_db": 0.5395045119849158,
+    "tilt_delta_db_per_khz": -0.23179208505940974,
+    "note": "SIGNAL only. Per G-SRC-12 this report may not be cited as support for 'no difference' if it inverts against the owner."
+   }
+  }
+ ]
+}
