@@ -73,7 +73,7 @@
 
 ## Phase 2 — SRC-C: noise phase placement only
 
-- [ ] **S2.0** Starts **only after** Phase 1's verdict is logged. Single mechanism: OQ-gated noise placement (`asp_oq_mod` family as a component). Closure/envelope unchanged from SRC-A. — **Eligible since 2026-12-09 (Phase 1 verdict logged: REJECT).** Mandatory Research Audit completed first: `docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`. Audit finding: SRC-C's mechanism is 2000-era prior art (Lu & Smith 2000, LF + per-cycle amplitude-modulated aspiration noise for singing) with an expected effect below one A/B session's resolution (SRC-B: 11/11 identical); do **not** start S2.1 until the owner has chosen the goal framing — **(i) "best inside the physics chain"** (SRC-C then is a completeness arm) or **(ii) "sounds good overall"** (audit + D-A9 point to a learned component / stronger control layer, i.e. the CHIMERA-deferred question reopens). Audit-recommended next measurement is sequence-level diagnosis + `G_word/G_syllable` instrumentation, not another source arm.
+- [ ] **S2.0** Starts **only after** Phase 1's verdict is logged. — **NOT STARTED, and blocked behind the measurement track.** On 2026-12-10 the owner chose **instrument-first**（「先做仪器+诊断，口径诊断后再定」）: `docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md` (`MEAS-2026-12`) authorizes only G_syllable / G_word calibration on real Cantonese singing; SRC-C and the goal framing (i)/(ii) are deferred until the diagnostic numbers exist. Mandatory Research Audit: `docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md` (SRC-C mechanism is 2000-era prior art; expected effect below one A/B session's resolution).
 - [ ] **S2.1** Same measure/judge set as S1.5–S1.13.
 
 ---

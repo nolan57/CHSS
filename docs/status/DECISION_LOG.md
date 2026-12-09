@@ -8,6 +8,18 @@
 
 ## Entries
 
+## 2026-12-10 — Owner route ruling: **instrument-first** (`MEAS-2026-12`), SRC-C stays not started
+
+**Decision (owner, answering the audit's framing question):** 「先做仪器+诊断，口径诊断后再定」 —— 不选 (i)/(ii) 的目标口径；先把 G_syllable / G_word 仪器校准出来，结合序列归因的数值再定路线。
+
+**DR:** `docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md`（APPROVED for the measurement track only）。
+
+**What this authorizes:** Step 1 calibration on real Cantonese singing — ASR content scoring (Qwen3-ASR-1.7B, Cantonese), shuffled-lyric / noise controls, and forced alignment (MFA/SOFA) on `D:\Docs\target\yueding` (full song with word + phone ground truth), producing `measure_gword_calibration_out.json`. Gates are frozen only **after** Step 1, from the measured real-vs-real ceiling.
+
+**What this does NOT authorize:** any source-layer/rendering arm; SRC-C / S2.0 stays "eligible, not started"; no renderer, geometry, A12, Zbio, D-YUE-01 change; the instrument is **diagnostic only** — not an acceptance gate, and it does not override the owner's ear (2026-10-30 ASR-retirement + PERCEPTUAL AUTHORITY unchanged).
+
+**Known constraint recorded up front:** `nat_asr_validity_out.json` shows the same ASR collapsing on **real** audio too; `D:\Docs\CLS` holds 1,656 Cantonese TextGrids but **no local audio**; `real_singing_bench` is Mandarin and cannot serve as Cantonese validity evidence. If the real-vs-real ceiling has no headroom, the instrument is reported INVALID and no DSS G_word number may be issued.
+
 ## 2026-12-09 — Research Audit（前置强制）：序列可懂度路线「第三方做过吗」—— 有，方法层几乎全部有先作
 
 **触发：** owner「在按推荐路线继续前，要先明确，路线上的工作是否已有第三方做过了」。按 `Research_and_Mechanism_Alignment_Pre_Requirement.md` §5.1/§5.4 执行。
