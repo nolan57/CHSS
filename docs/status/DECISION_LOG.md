@@ -18,7 +18,7 @@
 - **R2 序列归因 = `[S]` 已判定。** 可懂度承载在过渡/landmark 与协同发音，不在源层微结构 —— 「单音节高、序列低」是可预测结果；Birkholz 2007/2013（gestural score + C-V 协同发音）、van Niekerk 2022、Kröger 2026 已给成熟解。故本项只能做「本系统偏离量」量化，不得再当假设检验。
 - **R3 G_word/G_syllable = `[A]` 适配。** ASR-WER/CER 已是 SVS 常规评测（SemBridge 2026、VocalRender 2026；Krug 2021 在发音合成上即用 ASR-WER）；粤语侧有 WenetSpeech-Yue 2025、IPAPACK/CLAP-IPA 2024、MFA 粤语对齐、以及临床 CSIT/CUCHILD/失语症评估先例。**不自研指标。**
 - **R4 SRC-C = `[A]` 有直接先作。** Lu & Smith 2000 (ICMC) 已做 LF + 逐周期幅度调制高斯噪声（气声）用于唱歌合成；气声感知本身信度低（Labuschagne & Ciocca 2016）。预期效应低于一轮 A/B 分辨率（SRC-B 11/11 全同已演示）。
-- **决定性外部天花板。** Krug/Stone/Birkholz 2021 (SSW)：VTL-TTS（物理 SOTA，带自动 G2P）自然度 **1.51/5**、WER 中位 **0.04**（均值仍在 0.17–0.25 组），而神经 TTS 自然度 4.53/4.17、WER 中位 0.00。与 D-A9（DDSP-SVC 每轮 3/3 全胜、差距 1.33）同量级 —— 是路线的结构性位置，不是实现缺陷。**并且 WER 在好的一端饱和 ⇒ 平均 WER 阈值不可作门（与 DR §5.13 同向）。**
+- **决定性外部天花板。** Krug/Stone/Birkholz 2021 (SSW)：VTL-TTS（物理 SOTA，带自动 G2P）自然度 **1.51/5**；可懂度落在最差五组（该组 WER 中位 0.04–0.14、均值 0.17–0.25，**论文未单列 VTL 值，0.04 属 dfki-unit**），而神经 TTS 自然度 4.53/4.17、WER 中位 0.00。对照 D-A9：DSS 混合链路（含学习式补全）3.67/5 高于 VTL 纯物理的 1.51，但仍差 DDSP-SVC 1.33 —— 纯物理天花板低，现有分数靠学习式分量，剩余差距在控制/补全层而非源层旋钮。**并且 WER 在好的一端饱和 ⇒ 平均 WER 阈值不可作门（与 DR2 v2.5 §5.13 仪器覆盖完整性同向）。** 反向证据同时记下：VTL 作者自己把「噪声源建模」列为三条改进起点之一。
 
 **Disposition（不改既有 ruling，只改优先级）：** SRC-C 的 S2.0 入口条件已满足（Phase 1 verdict 已落），但**不自动启动**。需 owner 先选目标口径：**(i) 物理链路内做到最好**（SRC-C 作完备性臂）或 **(ii) 整体好听**（审计 + D-A9 指向引入学习型分量/更强控制层，CHIMERA DEFERRED 重新上桌）。审计推荐的下一步是**序列级诊断 + `G_word/G_syllable` 仪器**（先做仪器有效性 real-vs-real / oracle），不是第三个源层臂。checklist S2.0 / 状态板已同步。
 
