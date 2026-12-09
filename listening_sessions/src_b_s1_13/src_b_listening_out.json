@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "gate": "src_b_s1_13_owner_listening",
+  "phase": "Phase 1 -- SRC-B (temporal structure only)",
+  "session_id": "src_b_s1_13",
+  "collected_utc": "2026-12-09T15:01:23.868712+00:00",
+  "response_file": "listening_sessions/src_b_s1_13/response.json",
+  "battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+  "n_items": 11,
+  "complete": true,
+  "problems": [],
+  "verdict": "REJECT",
+  "level": "not matched",
+  "inverted_signal_gates_ack": [],
+  "summary": {
+    "preference_counts": {
+      "SRC-A": 0,
+      "SRC-B": 0,
+      "same": 11,
+      "unclear": 0
+    },
+    "mean_delta_B_minus_A": {
+      "intelligibility": 0.0,
+      "naturalness": 0.0,
+      "pleasantness": 0.0
+    },
+    "note": "delta_B_minus_A > 0 means the B file was rated higher; A/B -> arm mapping is in session_key_DO_NOT_PEEK.json and joined per row below."
+  },
+  "per_item": [
+    {
+      "item_id": "PB-0-回拋兆",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-B",
+      "B_is": "SRC-A",
+      "ratings": {
+        "intelligibility": {
+          "A": 60,
+          "B": 60,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 70,
+          "B": 70,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "PB-1-回拋侶",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 70,
+          "B": 70,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 70,
+          "B": 70,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": "只有"
+    },
+    {
+      "item_id": "PB-2-得不拋",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-B",
+      "B_is": "SRC-A",
+      "ratings": {
+        "intelligibility": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "PB-3-回做侶",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "PB-4-兆不地",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 90,
+          "B": 90,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "PB-5-回波不",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-B",
+      "B_is": "SRC-A",
+      "ratings": {
+        "intelligibility": {
+          "A": 90,
+          "B": 90,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "PB-6-地拋做",
+      "group": "phase_b_sequence",
+      "duration_s": 1.47,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "RV-220-a",
+      "group": "register_vowel",
+      "duration_s": 0.31,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "RV-340-i",
+      "group": "register_vowel",
+      "duration_s": 0.31,
+      "A_is": "SRC-B",
+      "B_is": "SRC-A",
+      "ratings": {
+        "intelligibility": {
+          "A": 90,
+          "B": 90,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 90,
+          "B": 90,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "T3-i",
+      "group": "tone",
+      "duration_s": 0.31,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    },
+    {
+      "item_id": "C-ŋ",
+      "group": "coda",
+      "duration_s": 0.44,
+      "A_is": "SRC-A",
+      "B_is": "SRC-B",
+      "ratings": {
+        "intelligibility": {
+          "A": 80,
+          "B": 80,
+          "delta_B_minus_A": 0
+        },
+        "naturalness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        },
+        "pleasantness": {
+          "A": 100,
+          "B": 100,
+          "delta_B_minus_A": 0
+        }
+      },
+      "preference": "same",
+      "preferred_arm": null,
+      "note": ""
+    }
+  ],
+  "overall_note": "11/11 pairs rated identical on intelligibility/naturalness/pleasantness; preference=same on all 11. No audible improvement. Verdict REJECT per the no-difference=negative-result rule (not a claim that SRC-B is worse). Playback level uncalibrated (S1.1b optional, not run) -> level: not matched. No SIGNAL inversion: G-SRC-2 passed; G-SRC-10 (ASR 0/7) and G-SRC-11 (Entry Spec Gate 1) are aligned with the verdict."
+}

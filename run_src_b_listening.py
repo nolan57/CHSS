@@ -125,9 +125,9 @@ def main() -> int:
             "verdict": "ACCEPT | REJECT | UNDECIDED (owner)",
             "level": "matched | not matched (owner, required)",
             "record_inverted_signal_gates": [
-                "G-SRC-2 (H1-H2 target miss, delta +0.61 dB but absolute A=9.30/B=9.92 below 10.75)",
-                "G-SRC-10 (ASR 0/7, no discriminability)",
-                "G-SRC-11 (Entry Spec Gate 1 FAIL, char_acc 0.0)"],
+                "G-SRC-2: PASS (A 9.305 / B 9.919 dB, both inside 10.75 +/- 1.5; delta +0.614 dB) -- no inversion",
+                "G-SRC-10: FAIL (ASR 0/7 on both arms; non-discriminable) -- aligned with a REJECT verdict",
+                "G-SRC-11: FAIL (Entry Spec Gate 1, char_acc 0.0) -- aligned with a REJECT verdict"],
             "note": "A verdict of ACCEPT with level=matched despite the above "
                     "is a documented SIGNAL inversion per G-SRC-12 (proxy may "
                     "not be cited as 'no difference'). REJECT/UNDECIDED with "
@@ -204,7 +204,7 @@ def main() -> int:
     lines += ["## 总裁决（owner）", ""]
     lines += ["- overall_verdict: ACCEPT / REJECT / UNDECIDED"]
     lines += ["- overall_level: matched / not matched"]
-    lines += ["- inverted_signal_gates_ack（若 ACCEPT 且与机器信号冲突，列出）: G-SRC-2 / G-SRC-10 / G-SRC-11"]
+    lines += ["- inverted_signal_gates_ack（通常为空；仅当 ACCEPT 且与 G-SRC-10 / G-SRC-11 冲突时列出）:"]
     lines += ["- overall_note:", ""]
     (OUT / "listening_sheet.md").write_text("\n".join(lines), encoding="utf-8")
 

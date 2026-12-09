@@ -82,5 +82,5 @@
 
 - overall_verdict: ACCEPT / REJECT / UNDECIDED
 - overall_level: matched / not matched（定义：本次播放电平是否与标定/声明一致；S1.1b 可选，未标定选 not matched，不影响裁决效力，只作 caveat）
-- inverted_signal_gates_ack（若 ACCEPT 且与机器信号冲突，列出）: G-SRC-2 / G-SRC-10 / G-SRC-11
+- inverted_signal_gates_ack（通常为空；仅当 ACCEPT 且与 G-SRC-10 / G-SRC-11 冲突时列出）:
 - overall_note:
