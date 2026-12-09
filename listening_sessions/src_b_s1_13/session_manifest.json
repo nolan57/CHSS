@@ -292,7 +292,8 @@
     "utc": "2026-12-09T14:36:57.643044+00:00",
     "old_seed": 20261209,
     "new_seed": 20262510,
-    "n_swapped": 8,
-    "reason": "key mapping was printed in the build transcript before listening; selected a seed whose 11 A/B assignments all differ from the leaked mapping (pressed_axis_p1 re-blind precedent)."
+    "reason": "key mapping was printed in the build transcript before listening; selected a seed whose 11 A/B assignments all differ from the leaked mapping (pressed_axis_p1 re-blind precedent).",
+    "n_swapped_this_step": 8,
+    "n_changed_vs_leaked": 11
   }
 }
