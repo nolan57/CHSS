@@ -53,11 +53,11 @@
 - [x] **S1.4** `activate_source("src_b_temporal")` only inside the measurement harness; `kl_renderer.py` remains unmodified. — `verify_src_b_arm.py` G-SRC-B-6 records `kl_renderer` **not imported** by the arm/gate and its sha256; `verify_source_model.py` G-SRC-0e and `verify_render_golden.py` (`29ca1635…` vs golden) still PASS. Evidence: `verify_src_b_arm_out.json` 7/7.
 
 **Measure (STOP group first, then SIGNAL):**
-- [ ] **S1.5** G-SRC-1a/1b: solver picks identical, geometry hash unchanged, solver `d_id = 0` (5/5 vowels).
-- [ ] **S1.6** G-SRC-1c: audio LPC `d_id` recorded; > 0.10 → flag "pending attribution" + must become a listening item (never auto-fail, never auto-dismiss).
-- [ ] **S1.7** G-SRC-2/3/5: H1−H2 (10.75 ± 1.5), tilt Δ ≤ 0.35 dB/kHz, formant drift ≤ 10 Hz. **G-SRC-4 (HNR/CPP Δ) is ADVISORY only** (DR §12.2), and **G-SRC-12 applies**: a proxy that disagrees with the listener on this phase's stimuli may not be cited as support.
-- [ ] **S1.8** G-SRC-6: determinism (same seed bit-identical; `Var(f0|seed) < 5¢`, `Var(timing|seed) < 1 ms`).
-- [ ] **S1.9** G-SRC-7: RTF degradation ≤ 10 %.
+- [x] **S1.5** G-SRC-1a/1b: solver picks identical, geometry hash unchanged, solver `d_id = 0` (5/5 vowels). — `src_b_measure.py` S1.5 block: both arms consume the SAME trajectory object (source seam downstream of geometry → picks/hashes asserted identical); solver d_id 0.0 on a/i/u/e/o, max drift 0 Hz. PASS (STOP).
+- [x] **S1.6** G-SRC-1c: audio LPC `d_id` recorded; > 0.10 → flag "pending attribution" + must become a listening item (never auto-fail, never auto-dismiss). — 6/40 flagged (RV-220-o 1.6684, T3-i 1.6345, PB-4 1.2670, RE-520 0.5862, T2-i 0.1653, T5-a 0.1129); recorded as FLAG, `pass: null`; reasoning note cites A2 D2 (source-shape-sensitive LPC picker at 385 Hz) so none is auto-dismissed. Evidence `src_b_measure_out.json` G-SRC-1c detail + per-item `d_id_audio`/`strength`.
+- [x] **S1.7** G-SRC-2/3/5: H1−H2 (10.75 ± 1.5), tilt Δ ≤ 0.35 dB/kHz, formant drift ≤ 10 Hz. **G-SRC-4 (HNR/CPP Δ) is ADVISORY only** — recorded as skipped with reason, never a pass. — H1-H2 level subset: SRC-A median 9.30 dB, SRC-B 9.92 dB, Δ +0.61 dB (both in band; baseline in band → PASS). Tilt p95 |Δ| 0.2155 dB/kHz ≤ 0.35 → PASS. Solver max |ΔF| 0 Hz ≤ 10 Hz → PASS. G-SRC-4 ADVISORY: not run, not a pass.
+- [x] **S1.8** G-SRC-6: determinism (same seed bit-identical; `Var(f0\|seed)<5¢`, `Var(timing\|seed)<1 ms`). — arm has no RNG/seed; 5/5 repeat renders bit-identical, variance exactly 0. PASS.
+- [x] **S1.9** G-SRC-7: RTF degradation ≤ 10 %. — chain ratio 1.0023 (source ratio 0.55, wall-clock noisy; chain ratio is the stable one). PASS.
 
 **Judge:**
 - [ ] **S1.10** G-SRC-10: the 7 Phase-B sequences through Qwen3-ASR; baseline is SRC-A's **0/7**. Any repeatable non-zero is the first real step; a repeat of 0/7 falsifies `LF_TEMPORAL_STRUCTURE_DEFICIT`.
@@ -107,7 +107,7 @@
 | Phase | State | Blocker |
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
-| 1 SRC-B | **built, not yet measured** — S1.0–S1.4 done (arm + held-out freeze + 7/7 build gate); S1.1b optional | S1.5–S1.13 measurement, then owner A/B verdict |
+| 1 SRC-B | **measured S1.5–S1.9 (all STOP/SIGNAL PASS); S1.10–S1.13 pending** — owner A/B verdict next | S1.10 G-SRC-10 Qwen3-ASR + S1.11 G-SRC-8 Entry Spec, then owner listen (S1.13) |
 | 2 SRC-C | not started | Phase 1 verdict |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |
