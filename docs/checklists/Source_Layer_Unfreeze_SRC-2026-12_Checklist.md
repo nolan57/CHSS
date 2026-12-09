@@ -73,7 +73,7 @@
 
 ## Phase 2 — SRC-C: noise phase placement only
 
-- [ ] **S2.0** Starts **only after** Phase 1's verdict is logged. Single mechanism: OQ-gated noise placement (`asp_oq_mod` family as a component). Closure/envelope unchanged from SRC-A.
+- [ ] **S2.0** Starts **only after** Phase 1's verdict is logged. Single mechanism: OQ-gated noise placement (`asp_oq_mod` family as a component). Closure/envelope unchanged from SRC-A. — **Eligible since 2026-12-09 (Phase 1 verdict logged: REJECT).** Mandatory Research Audit completed first: `docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`. Audit finding: SRC-C's mechanism is 2000-era prior art (Lu & Smith 2000, LF + per-cycle amplitude-modulated aspiration noise for singing) with an expected effect below one A/B session's resolution (SRC-B: 11/11 identical); do **not** start S2.1 until the owner has chosen the goal framing — **(i) "best inside the physics chain"** (SRC-C then is a completeness arm) or **(ii) "sounds good overall"** (audit + D-A9 point to a learned component / stronger control layer, i.e. the CHIMERA-deferred question reopens). Audit-recommended next measurement is sequence-level diagnosis + `G_word/G_syllable` instrumentation, not another source arm.
 - [ ] **S2.1** Same measure/judge set as S1.5–S1.13.
 
 ---
@@ -109,6 +109,6 @@
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
 | 1 SRC-B | **S1.5-S1.11 done — NEGATIVE RESULT** — all STOP/SIGNAL PASS; S1.10 G-SRC-10 FAIL (0/7 repeated, `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified); S1.11 Gate 0 PASS, Gate 1 FAIL (0.0 < 0.85), Gate 2 pending owner | Owner A/B listen verdict (S1.13); do not re-open the hypothesis |
-| 2 SRC-C | not started | Phase 1 verdict |
+| 2 SRC-C | **eligible, not started** | owner goal-framing decision per the 2026-12-09 Research Audit (`docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`) + S2.0 |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |

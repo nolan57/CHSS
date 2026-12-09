@@ -8,6 +8,20 @@
 
 ## Entries
 
+## 2026-12-09 — Research Audit（前置强制）：序列可懂度路线「第三方做过吗」—— 有，方法层几乎全部有先作
+
+**触发：** owner「在按推荐路线继续前，要先明确，路线上的工作是否已有第三方做过了」。按 `Research_and_Mechanism_Alignment_Pre_Requirement.md` §5.1/§5.4 执行。
+
+**Report:** `docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`（assessment-only；不改 gate / 阈值 / 冻结契约 / SRC-B REJECT）。
+
+**Findings:**
+- **R2 序列归因 = `[S]` 已判定。** 可懂度承载在过渡/landmark 与协同发音，不在源层微结构 —— 「单音节高、序列低」是可预测结果；Birkholz 2007/2013（gestural score + C-V 协同发音）、van Niekerk 2022、Kröger 2026 已给成熟解。故本项只能做「本系统偏离量」量化，不得再当假设检验。
+- **R3 G_word/G_syllable = `[A]` 适配。** ASR-WER/CER 已是 SVS 常规评测（SemBridge 2026、VocalRender 2026；Krug 2021 在发音合成上即用 ASR-WER）；粤语侧有 WenetSpeech-Yue 2025、IPAPACK/CLAP-IPA 2024、MFA 粤语对齐、以及临床 CSIT/CUCHILD/失语症评估先例。**不自研指标。**
+- **R4 SRC-C = `[A]` 有直接先作。** Lu & Smith 2000 (ICMC) 已做 LF + 逐周期幅度调制高斯噪声（气声）用于唱歌合成；气声感知本身信度低（Labuschagne & Ciocca 2016）。预期效应低于一轮 A/B 分辨率（SRC-B 11/11 全同已演示）。
+- **决定性外部天花板。** Krug/Stone/Birkholz 2021 (SSW)：VTL-TTS（物理 SOTA，带自动 G2P）自然度 **1.51/5**、WER 中位 **0.04**（均值仍在 0.17–0.25 组），而神经 TTS 自然度 4.53/4.17、WER 中位 0.00。与 D-A9（DDSP-SVC 每轮 3/3 全胜、差距 1.33）同量级 —— 是路线的结构性位置，不是实现缺陷。**并且 WER 在好的一端饱和 ⇒ 平均 WER 阈值不可作门（与 DR §5.13 同向）。**
+
+**Disposition（不改既有 ruling，只改优先级）：** SRC-C 的 S2.0 入口条件已满足（Phase 1 verdict 已落），但**不自动启动**。需 owner 先选目标口径：**(i) 物理链路内做到最好**（SRC-C 作完备性臂）或 **(ii) 整体好听**（审计 + D-A9 指向引入学习型分量/更强控制层，CHIMERA DEFERRED 重新上桌）。审计推荐的下一步是**序列级诊断 + `G_word/G_syllable` 仪器**（先做仪器有效性 real-vs-real / oracle），不是第三个源层臂。checklist S2.0 / 状态板已同步。
+
 ## 2026-12-09 — SRC-B S1.13 owner verdict: REJECT (`not matched`) — Phase 1 negative result closed
 
 **Evidence:** `DSS_project/listening_sessions/src_b_s1_13/src_b_listening_out.json` (collector), `DSS_project/listening_sessions/src_b_s1_13/response.json` (owner), `DSS_project/listening_sessions/src_b_s1_13/session_manifest.json` (battery/seed/rebind), `DSS_project/listening_sessions/src_b_s1_13/session_key_DO_NOT_PEEK.json`.
@@ -17,6 +31,8 @@
 **SIGNAL inversions:** none. G-SRC-2 PASS (H1−H2 A 9.305 / B 9.919 dB, Δ +0.614, both in 10.75 ± 1.5 band) — not inverted. G-SRC-10 FAIL (ASR 0/7 both arms, non-discriminable) and G-SRC-11 FAIL (Entry Spec Gate 1, char_acc 0.0) — aligned with REJECT, not inverted.
 
 **Disposition:** SRC-B Phase 1 is a **first-class negative result**. `LF_TEMPORAL_STRUCTURE_DEFICIT` remains falsified; the arm is not re-tuned and no knob is changed to revive it (DR §4). No Phase 3 wiring. SRC-C (Phase 2) is now unblocked by a logged Phase-1 verdict per S2.0, but starting it is a separate decision. T1 has not fired (one arm judged).
+
+**On the absolute scores (interpretation note, does not change the verdict):** the 0–100 ratings have descriptive/diagnostic value only — they profile the current baseline and locate the gap. They cannot serve as comparative evidence for SRC-B (both arms scored identically) and cannot move `REJECT`. The high values come from short anchors/single syllables (`RV-220-a`, `T3-i` at 100); sequence-level intelligibility 60–90 and naturalness 70–80 are where the deficit sits, matching the ASR result (0/7 both arms).
 
 ## 2026-12-09 — SRC-B machine measurement complete: `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified (first-class negative result)
 
