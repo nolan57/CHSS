@@ -60,8 +60,9 @@
 - [x] **S1.9** G-SRC-7: RTF degradation ≤ 10 %. — chain ratio 1.0023 (source ratio 0.55, wall-clock noisy; chain ratio is the stable one). PASS.
 
 **Judge:**
-- [ ] **S1.10** G-SRC-10: the 7 Phase-B sequences through Qwen3-ASR; baseline is SRC-A's **0/7**. Any repeatable non-zero is the first real step; a repeat of 0/7 falsifies `LF_TEMPORAL_STRUCTURE_DEFICIT`.
-- [ ] **S1.11** G-SRC-8: Entry Spec Gate 0 → 1 → 2 in order (any failure blocks the next).
+- [x] **S1.10** G-SRC-10: the 7 Phase-B sequences through Qwen3-ASR; baseline is SRC-A's **0/7**. Any repeatable non-zero is the first real step; a repeat of 0/7 falsifies `LF_TEMPORAL_STRUCTURE_DEFICIT`. — **FAIL (first-class negative result).** SRC-A 0/7 confirmed; SRC-B 0/7 repeated (all transcripts collapse to single char '我。'/'嗯。'/'哦。', char_acc 0.000; repA=repB=True on all 7). `LF_TEMPORAL_STRUCTURE_DEFICIT` is **falsified**. Evidence: `DSS_project/src_b_asr_entry_out.json` G-SRC-10 detail + per-sequence rows. Per DR s4: close the hypothesis, do not re-open as a knob.
+
+- [x] **S1.11** G-SRC-8: Entry Spec Gate 0 → 1 → 2 in order (any failure blocks the next). — Gate 0 self-check **PASS** (1.0/1.0 ≥ 0.80; all 14 renders finite, no clipping, duration match). Gate 1 recognition **FAIL** (best char_acc 0.0 < 0.85 on SRC-B) → blocks Gate 2. Gate 2 quick listen **PENDING_OWNER_LISTEN** (PERCEPTUAL AUTHORITY; no machine proxy). Evidence: `DSS_project/src_b_asr_entry_out.json` G-SRC-8 checks.
 - [ ] **S1.12** G-SRC-9 is **ADVISORY** since 2026-12-06: run the N≥5 ATTESTED panel only if the owner asks; it does not block the SRC-B verdict (PERCEPTUAL AUTHORITY).
 - [ ] **S1.13** Decision note: pass → propose wiring (Phase 3, separate approval); fail → **first-class negative result**, close the hypothesis, do not re-open as a knob. The verdict is the **owner's** (PERCEPTUAL AUTHORITY); the record must state `level: matched | not matched` and list any SIGNAL gate that inverted.
 - [ ] **S1.14** `breathiness` and `pressed_phonation` are **ADVISORY** here (DR §12.2, §12.4); neither may gate or justify SRC-B.
@@ -107,7 +108,7 @@
 | Phase | State | Blocker |
 |:--|:--|:--|
 | 0 Seam | **DONE 2026-12-06** (7/7) | — |
-| 1 SRC-B | **measured S1.5–S1.9 (all STOP/SIGNAL PASS); S1.10–S1.13 pending** — owner A/B verdict next | S1.10 G-SRC-10 Qwen3-ASR + S1.11 G-SRC-8 Entry Spec, then owner listen (S1.13) |
+| 1 SRC-B | **S1.5-S1.11 done — NEGATIVE RESULT** — all STOP/SIGNAL PASS; S1.10 G-SRC-10 FAIL (0/7 repeated, `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified); S1.11 Gate 0 PASS, Gate 1 FAIL (0.0 < 0.85), Gate 2 pending owner | Owner A/B listen verdict (S1.13); do not re-open the hypothesis |
 | 2 SRC-C | not started | Phase 1 verdict |
 | 3 Wiring | not started | a passing arm + principal approval |
 | 4 Store refit | not started | any conditionality decision |
