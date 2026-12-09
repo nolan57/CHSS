@@ -1,0 +1,1846 @@
+{
+ "gate": "src_b_measure (S1.5-S1.9)",
+ "date": "2026-12-09T13:36:48.601394+00:00",
+ "dr": "docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md (rev2)",
+ "checklist": "docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md S1.5-S1.9",
+ "experiment_identity": "SRC-2026-12 Phase 1 (SRC-B machine phase)",
+ "heldout_battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+ "n_items": 40,
+ "arms": {
+  "A": "if_rd (registry; == lf_flow_f0t_rd)",
+  "B": "src_b_temporal"
+ },
+ "registered_source_settings": {
+  "rd": 1.1,
+  "airflow": 0.4,
+  "aspiration": 0.02
+ },
+ "chain": "dr2_v0_ablation.render_with_source (DR-2 P2 downstream: KL waveguide frozen constants, GLOTTAL_FLOW_GAIN, 0.8 normalisation); kl_renderer.py not imported",
+ "stop_failures": [],
+ "signal_failures": [],
+ "checks": [
+  {
+   "gate": "G-SRC-1a_geometry_zero_drift",
+   "level": "STOP",
+   "pass": true,
+   "detail": {
+    "vowels": [
+     {
+      "vowel": "a",
+      "geometry_sha16": "e3a06d39090edc2c",
+      "geometry_identical": true,
+      "solver_f123": [
+       529.23,
+       1288.97,
+       2589.49
+      ],
+      "solver_d_id": 0.0,
+      "solver_max_abs_drift_hz": 0.0,
+      "solver_drift_within_10hz": true
+     },
+     {
+      "vowel": "i",
+      "geometry_sha16": "cac73c14e68571b4",
+      "geometry_identical": true,
+      "solver_f123": [
+       399.74,
+       1489.74,
+       2628.46
+      ],
+      "solver_d_id": 0.0,
+      "solver_max_abs_drift_hz": 0.0,
+      "solver_drift_within_10hz": true
+     },
+     {
+      "vowel": "u",
+      "geometry_sha16": "97c68827abdbf499",
+      "geometry_identical": true,
+      "solver_f123": [
+       369.74,
+       1159.23,
+       2749.23
+      ],
+      "solver_d_id": 0.0,
+      "solver_max_abs_drift_hz": 0.0,
+      "solver_drift_within_10hz": true
+     },
+     {
+      "vowel": "e",
+      "geometry_sha16": "06ceba3323d72f8f",
+      "geometry_identical": true,
+      "solver_f123": [
+       459.49,
+       1319.23,
+       2698.97
+      ],
+      "solver_d_id": 0.0,
+      "solver_max_abs_drift_hz": 0.0,
+      "solver_drift_within_10hz": true
+     },
+     {
+      "vowel": "o",
+      "geometry_sha16": "85ad5d5987a709b2",
+      "geometry_identical": true,
+      "solver_f123": [
+       449.23,
+       1209.74,
+       2679.74
+      ],
+      "solver_d_id": 0.0,
+      "solver_max_abs_drift_hz": 0.0,
+      "solver_drift_within_10hz": true
+     }
+    ],
+    "axion": "both arms consume the SAME trajectory object; the source seam is downstream of geometry, so picks/hashes CANNOT differ -- asserted rather than assumed"
+   }
+  },
+  {
+   "gate": "G-SRC-1b_solver_d_id_zero",
+   "level": "STOP",
+   "pass": true,
+   "detail": {
+    "d_id_5_vowels": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "passes": "5/5"
+   }
+  },
+  {
+   "gate": "G-SRC-1c_audio_lpc_d_id",
+   "level": "FLAG",
+   "pass": null,
+   "detail": {
+    "threshold": 0.1,
+    "flagged_item_ids": [
+     "RV-220-o",
+     "T5-a",
+     "T2-i",
+     "T3-i",
+     "RE-520",
+     "PB-4-兆不地"
+    ],
+    "n_flagged": 6,
+    "n_items": 40,
+    "median_d_id": 0.0211,
+    "max_d_id": 1.6684,
+    "note": "FLAG, not a failure: an audio-side LPC d_id over threshold is 'pending attribution' and must become a listening item (ruling item 1 / DR s4). The A2 arm-B STOP showed this instrument is source-shape sensitive at 385 Hz."
+   }
+  },
+  {
+   "gate": "G-SRC-2_h1_minus_h2",
+   "level": "SIGNAL",
+   "pass": true,
+   "detail": {
+    "target_db": 10.75,
+    "tol_db": 1.5,
+    "median_H1_minus_H2_A_db": 9.305,
+    "median_H1_minus_H2_B_db": 9.919,
+    "delta_B_minus_A_db": 0.614,
+    "baseline_SRC_A_in_band": true,
+    "n_level_items": 22,
+    "n_used": 22
+   }
+  },
+  {
+   "gate": "G-SRC-3_tilt_not_degraded",
+   "level": "SIGNAL",
+   "pass": true,
+   "detail": {
+    "instrument": "LTS 500-4000 Hz, dB/kHz, same function both arms",
+    "p95_abs_delta_db_per_khz": 0.2155,
+    "bar_db_per_khz": 0.35,
+    "n_items": 40,
+    "per_item_abs_delta_p50": 0.0452,
+    "max_abs_delta": 0.3386
+   }
+  },
+  {
+   "gate": "G-SRC-4_hnr_cpp",
+   "level": "ADVISORY",
+   "pass": null,
+   "detail": {
+    "measured": false,
+    "reason": "ADVISORY since the 2026-12-06 principal ruling (DR s12.2): HNR-type gates inverted against the listener on this phase's material, so they may only be recorded. Not run; not a pass."
+   }
+  },
+  {
+   "gate": "G-SRC-5_formant_no_drift",
+   "level": "SIGNAL",
+   "pass": true,
+   "detail": {
+    "instrument": "_WaveguideFormantSolver (F0-independent, certified)",
+    "max_abs_drift_hz": 0.0,
+    "bar_hz": 10.0,
+    "per_vowel": [
+     {
+      "vowel": "a",
+      "solver_f123": [
+       529.23,
+       1288.97,
+       2589.49
+      ],
+      "solver_max_abs_drift_hz": 0.0
+     },
+     {
+      "vowel": "i",
+      "solver_f123": [
+       399.74,
+       1489.74,
+       2628.46
+      ],
+      "solver_max_abs_drift_hz": 0.0
+     },
+     {
+      "vowel": "u",
+      "solver_f123": [
+       369.74,
+       1159.23,
+       2749.23
+      ],
+      "solver_max_abs_drift_hz": 0.0
+     },
+     {
+      "vowel": "e",
+      "solver_f123": [
+       459.49,
+       1319.23,
+       2698.97
+      ],
+      "solver_max_abs_drift_hz": 0.0
+     },
+     {
+      "vowel": "o",
+      "solver_f123": [
+       449.23,
+       1209.74,
+       2679.74
+      ],
+      "solver_max_abs_drift_hz": 0.0
+     }
+    ],
+    "audio_lpc_drift_hz_p95": 586.43,
+    "note": "solver drift is the gate; audio LPC drift is recorded for attribution only (G-SRC-1c / A2 D2)."
+   }
+  },
+  {
+   "gate": "G-SRC-6_determinism",
+   "level": "STOP",
+   "pass": true,
+   "detail": {
+    "items": [
+     {
+      "id": "RV-220-a",
+      "arm_repeat_bit_identical": true,
+      "sha16": "59174473a08d0844",
+      "sha16_repeat": "59174473a08d0844",
+      "audio_sha16_A": "9dbfdea509b2e8a7",
+      "f0_var_cents": 0.0,
+      "timing_var_ms": 0.0
+     },
+     {
+      "id": "RV-220-i",
+      "arm_repeat_bit_identical": true,
+      "sha16": "4be617bb45042865",
+      "sha16_repeat": "4be617bb45042865",
+      "audio_sha16_A": "451983d2e084f232",
+      "f0_var_cents": 0.0,
+      "timing_var_ms": 0.0
+     },
+     {
+      "id": "RV-220-u",
+      "arm_repeat_bit_identical": true,
+      "sha16": "7131475bcf2af0f3",
+      "sha16_repeat": "7131475bcf2af0f3",
+      "audio_sha16_A": "5a43182b47cb60fe",
+      "f0_var_cents": 0.0,
+      "timing_var_ms": 0.0
+     },
+     {
+      "id": "RV-220-e",
+      "arm_repeat_bit_identical": true,
+      "sha16": "7fceb54b6a939b3f",
+      "sha16_repeat": "7fceb54b6a939b3f",
+      "audio_sha16_A": "e1bf17c0e6f8370f",
+      "f0_var_cents": 0.0,
+      "timing_var_ms": 0.0
+     },
+     {
+      "id": "RV-220-o",
+      "arm_repeat_bit_identical": true,
+      "sha16": "b77946a3fe3963d2",
+      "sha16_repeat": "b77946a3fe3963d2",
+      "audio_sha16_A": "159aab8067838656",
+      "f0_var_cents": 0.0,
+      "timing_var_ms": 0.0
+     }
+    ],
+    "same_seed_bit_identical": "5/5",
+    "f0_var_cents": 0.0,
+    "timing_var_ms": 0.0,
+    "note": "the arm has no RNG and no seed; repeat renders must be bit-identical, and the f0/timing variance over repeats is therefore exactly 0."
+   }
+  },
+  {
+   "gate": "G-SRC-7_rtf",
+   "level": "SIGNAL",
+   "pass": true,
+   "detail": {
+    "chain_s_A": 173.462,
+    "chain_s_B": 173.856,
+    "ratio": 1.0023,
+    "bar_ratio": 1.1,
+    "n_items": 40,
+    "source_s_A": 0.284,
+    "source_s_B": 0.157,
+    "source_ratio": 0.5532
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "RV-220-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 215.6,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "9dbfdea509b2e8a7",
+   "audio_sha16_B": "59174473a08d0844",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    495.33466438436653,
+    1279.7646727728707,
+    2600.15027381872
+   ],
+   "lpc_f123_B": [
+    502.63774746236527,
+    1279.2934171339878,
+    2594.4286869858242
+   ],
+   "d_id_audio": 0.012255107498320908,
+   "h1_minus_h2_A_db": -1.022,
+   "h1_minus_h2_B_db": -0.67,
+   "tilt_A_db_per_khz": -5.6001,
+   "tilt_B_db_per_khz": -5.5977,
+   "render_s_A": 2.7261,
+   "render_s_B": 2.7234,
+   "source_s_A": 0.173,
+   "source_s_B": 0.0022,
+   "strength": {
+    "n_cycles": 68,
+    "effort_abs_max": 0.3029,
+    "effort_abs_p95": 0.2891,
+    "level_delta_p95_db": 0.5742,
+    "level_delta_max_db": 0.6082
+   }
+  },
+  {
+   "id": "RV-220-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 215.6,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "451983d2e084f232",
+   "audio_sha16_B": "4be617bb45042865",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    432.62150795680975,
+    1501.2906408320669,
+    2618.1480555905273
+   ],
+   "lpc_f123_B": [
+    432.2551975247649,
+    1502.4732876707244,
+    2634.9852307540655
+   ],
+   "d_id_audio": 0.011178058507804935,
+   "h1_minus_h2_A_db": -3.523,
+   "h1_minus_h2_B_db": -3.17,
+   "tilt_A_db_per_khz": -4.9306,
+   "tilt_B_db_per_khz": -4.9334,
+   "render_s_A": 2.6793,
+   "render_s_B": 3.012,
+   "source_s_A": 0.0018,
+   "source_s_B": 0.0033,
+   "strength": {
+    "n_cycles": 68,
+    "effort_abs_max": 0.3029,
+    "effort_abs_p95": 0.2891,
+    "level_delta_p95_db": 0.4354,
+    "level_delta_max_db": 0.4657
+   }
+  },
+  {
+   "id": "RV-220-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 215.6,
+   "geometry_sha16": "97c68827abdbf499",
+   "geometry_rebuild_sha16": "97c68827abdbf499",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "5a43182b47cb60fe",
+   "audio_sha16_B": "7131475bcf2af0f3",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    414.6477743521227,
+    2748.2919128052813,
+    3344.8507172907216
+   ],
+   "lpc_f123_B": [
+    410.90820763184126,
+    2768.024242133798,
+    3360.788889876203
+   ],
+   "d_id_audio": 0.029090177289673582,
+   "h1_minus_h2_A_db": 1.99,
+   "h1_minus_h2_B_db": 2.344,
+   "tilt_A_db_per_khz": -4.83,
+   "tilt_B_db_per_khz": -4.8831,
+   "render_s_A": 2.5072,
+   "render_s_B": 2.6214,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0021,
+   "strength": {
+    "n_cycles": 68,
+    "effort_abs_max": 0.3029,
+    "effort_abs_p95": 0.2891,
+    "level_delta_p95_db": 0.6022,
+    "level_delta_max_db": 0.6273
+   }
+  },
+  {
+   "id": "RV-220-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 215.6,
+   "geometry_sha16": "06ceba3323d72f8f",
+   "geometry_rebuild_sha16": "06ceba3323d72f8f",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "e1bf17c0e6f8370f",
+   "audio_sha16_B": "7fceb54b6a939b3f",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    434.56399613153746,
+    1296.1008360190726,
+    2687.346177137487
+   ],
+   "lpc_f123_B": [
+    437.09800941381803,
+    1295.8287950939578,
+    2700.5305285206286
+   ],
+   "d_id_audio": 0.010877547609771974,
+   "h1_minus_h2_A_db": -6.254,
+   "h1_minus_h2_B_db": -5.901,
+   "tilt_A_db_per_khz": -5.1565,
+   "tilt_B_db_per_khz": -5.1616,
+   "render_s_A": 2.5753,
+   "render_s_B": 2.6572,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 68,
+    "effort_abs_max": 0.3029,
+    "effort_abs_p95": 0.2891,
+    "level_delta_p95_db": 0.3891,
+    "level_delta_max_db": 0.4191
+   }
+  },
+  {
+   "id": "RV-220-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 215.6,
+   "geometry_sha16": "85ad5d5987a709b2",
+   "geometry_rebuild_sha16": "85ad5d5987a709b2",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "159aab8067838656",
+   "audio_sha16_B": "b77946a3fe3963d2",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    434.5783404667127,
+    1143.2690848437564,
+    2671.484035086861
+   ],
+   "lpc_f123_B": [
+    434.8036694976604,
+    2687.4660919757494,
+    3466.793638336933
+   ],
+   "d_id_audio": 1.6684215508631466,
+   "h1_minus_h2_A_db": -7.331,
+   "h1_minus_h2_B_db": -6.979,
+   "tilt_A_db_per_khz": -5.2722,
+   "tilt_B_db_per_khz": -5.2275,
+   "render_s_A": 2.5002,
+   "render_s_B": 2.5577,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0021,
+   "strength": {
+    "n_cycles": 68,
+    "effort_abs_max": 0.3029,
+    "effort_abs_p95": 0.2891,
+    "level_delta_p95_db": 0.3594,
+    "level_delta_max_db": 0.3858
+   }
+  },
+  {
+   "id": "RV-340-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ab2254425f32360a",
+   "audio_sha16_B": "a3a5f5d447ac10f6",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    602.5692277070717,
+    1327.704682287984,
+    2660.9476375794625
+   ],
+   "lpc_f123_B": [
+    596.5168769470151,
+    1325.74391413683,
+    2639.7410999212443
+   ],
+   "d_id_audio": 0.020977415777536073,
+   "h1_minus_h2_A_db": 5.024,
+   "h1_minus_h2_B_db": 5.373,
+   "tilt_A_db_per_khz": -6.2923,
+   "tilt_B_db_per_khz": -6.3024,
+   "render_s_A": 2.5303,
+   "render_s_B": 2.5152,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.4163,
+    "level_delta_max_db": 0.4535
+   }
+  },
+  {
+   "id": "RV-340-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "e8d48587e8690b8f",
+   "audio_sha16_B": "a8f74d41a423ff07",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    350.63958430699324,
+    1300.8426297096048,
+    2671.9131755687754
+   ],
+   "lpc_f123_B": [
+    348.30645730992376,
+    1298.111194516199,
+    2658.225357001524
+   ],
+   "d_id_audio": 0.01284685974714598,
+   "h1_minus_h2_A_db": 19.754,
+   "h1_minus_h2_B_db": 20.11,
+   "tilt_A_db_per_khz": -6.0635,
+   "tilt_B_db_per_khz": -6.0145,
+   "render_s_A": 2.5841,
+   "render_s_B": 2.5896,
+   "source_s_A": 0.0015,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.8039,
+    "level_delta_max_db": 0.8497
+   }
+  },
+  {
+   "id": "RV-340-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "97c68827abdbf499",
+   "geometry_rebuild_sha16": "97c68827abdbf499",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ee0a946520f7be9f",
+   "audio_sha16_B": "ad41edc0ec4d0108",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    340.5339631828024,
+    1097.4599748567211,
+    2694.1762771225585
+   ],
+   "lpc_f123_B": [
+    339.70935168217295,
+    1083.195561909252,
+    2709.916183037016
+   ],
+   "d_id_audio": 0.021287256970011888,
+   "h1_minus_h2_A_db": 23.051,
+   "h1_minus_h2_B_db": 23.408,
+   "tilt_A_db_per_khz": -6.18,
+   "tilt_B_db_per_khz": -6.1851,
+   "render_s_A": 2.5109,
+   "render_s_B": 2.5209,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.8272,
+    "level_delta_max_db": 0.8724
+   }
+  },
+  {
+   "id": "RV-340-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "06ceba3323d72f8f",
+   "geometry_rebuild_sha16": "06ceba3323d72f8f",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "d307886df73f19c7",
+   "audio_sha16_B": "6f9b3c9dc59bf782",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    453.8385923672073,
+    1335.1983924921756,
+    2684.055645917868
+   ],
+   "lpc_f123_B": [
+    449.3790432940985,
+    1334.1737563586282,
+    2681.7300641115544
+   ],
+   "d_id_audio": 0.007376622347257057,
+   "h1_minus_h2_A_db": 12.185,
+   "h1_minus_h2_B_db": 12.538,
+   "tilt_A_db_per_khz": -5.7196,
+   "tilt_B_db_per_khz": -5.698,
+   "render_s_A": 2.6199,
+   "render_s_B": 2.6984,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0018,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.5004,
+    "level_delta_max_db": 0.5455
+   }
+  },
+  {
+   "id": "RV-340-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "85ad5d5987a709b2",
+   "geometry_rebuild_sha16": "85ad5d5987a709b2",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "73b74e4d32af8b35",
+   "audio_sha16_B": "a63d6d5e79f0590f",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    402.2862255004043,
+    1219.6879105998405,
+    2683.756850811396
+   ],
+   "lpc_f123_B": [
+    392.14389558715146,
+    1200.0020008479466,
+    2686.706531876883
+   ],
+   "d_id_audio": 0.028905067669651525,
+   "h1_minus_h2_A_db": 13.324,
+   "h1_minus_h2_B_db": 13.676,
+   "tilt_A_db_per_khz": -5.8075,
+   "tilt_B_db_per_khz": -5.8316,
+   "render_s_A": 2.5195,
+   "render_s_B": 2.5104,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0023,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.5219,
+    "level_delta_max_db": 0.5693
+   }
+  },
+  {
+   "id": "RV-480-a",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 470.4,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "217e13f731934be6",
+   "audio_sha16_B": "913418c20a7aea40",
+   "audio_bit_identical": false,
+   "lpc_f123_A": null,
+   "lpc_f123_B": null,
+   "d_id_audio": null,
+   "h1_minus_h2_A_db": 19.155,
+   "h1_minus_h2_B_db": 19.516,
+   "tilt_A_db_per_khz": -7.4638,
+   "tilt_B_db_per_khz": -7.4915,
+   "render_s_A": 2.5344,
+   "render_s_B": 2.6871,
+   "source_s_A": 0.0021,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 148,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2895,
+    "level_delta_p95_db": 0.8285,
+    "level_delta_max_db": 0.8715
+   }
+  },
+  {
+   "id": "RV-480-i",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 470.4,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "5dc982551d09ac15",
+   "audio_sha16_B": "9105f4b0dde4895b",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    476.6697912251693,
+    1419.4774523218257,
+    3774.440601643016
+   ],
+   "lpc_f123_B": [
+    475.631057766718,
+    1413.5141301170092,
+    3796.7715019853285
+   ],
+   "d_id_audio": 0.018894387438576268,
+   "h1_minus_h2_A_db": 22.522,
+   "h1_minus_h2_B_db": 22.888,
+   "tilt_A_db_per_khz": -6.5765,
+   "tilt_B_db_per_khz": -6.5511,
+   "render_s_A": 2.5201,
+   "render_s_B": 2.5757,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 148,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2895,
+    "level_delta_p95_db": 0.817,
+    "level_delta_max_db": 0.8532
+   }
+  },
+  {
+   "id": "RV-480-u",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 470.4,
+   "geometry_sha16": "97c68827abdbf499",
+   "geometry_rebuild_sha16": "97c68827abdbf499",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "0e1b236a19f1afec",
+   "audio_sha16_B": "be96c7e91c68d446",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    479.8117705773167,
+    1081.6820206983944,
+    3330.97254746402
+   ],
+   "lpc_f123_B": [
+    479.0620427768111,
+    1089.8519818565776,
+    3322.178878170949
+   ],
+   "d_id_audio": 0.012389750402748671,
+   "h1_minus_h2_A_db": 15.822,
+   "h1_minus_h2_B_db": 16.189,
+   "tilt_A_db_per_khz": -6.4787,
+   "tilt_B_db_per_khz": -6.3293,
+   "render_s_A": 2.5016,
+   "render_s_B": 2.5049,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 148,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2895,
+    "level_delta_p95_db": 0.7703,
+    "level_delta_max_db": 0.8003
+   }
+  },
+  {
+   "id": "RV-480-e",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 470.4,
+   "geometry_sha16": "06ceba3323d72f8f",
+   "geometry_rebuild_sha16": "06ceba3323d72f8f",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "6d2f5be5c6518dd8",
+   "audio_sha16_B": "00b46eadc45041e6",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    473.8088077141381,
+    1383.5823785568562,
+    3809.198821710372
+   ],
+   "lpc_f123_B": null,
+   "d_id_audio": null,
+   "h1_minus_h2_A_db": 26.505,
+   "h1_minus_h2_B_db": 26.867,
+   "tilt_A_db_per_khz": -6.5863,
+   "tilt_B_db_per_khz": -6.5931,
+   "render_s_A": 2.6333,
+   "render_s_B": 2.4961,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 148,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2895,
+    "level_delta_p95_db": 0.8335,
+    "level_delta_max_db": 0.8741
+   }
+  },
+  {
+   "id": "RV-480-o",
+   "group": "register_vowel",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 470.4,
+   "geometry_sha16": "85ad5d5987a709b2",
+   "geometry_rebuild_sha16": "85ad5d5987a709b2",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "e1c48b4105a3d559",
+   "audio_sha16_B": "212003eba1a2bbe5",
+   "audio_bit_identical": false,
+   "lpc_f123_A": null,
+   "lpc_f123_B": [
+    473.9470342612623,
+    1151.3499349918584,
+    3287.376824121079
+   ],
+   "d_id_audio": null,
+   "h1_minus_h2_A_db": 23.482,
+   "h1_minus_h2_B_db": 23.847,
+   "tilt_A_db_per_khz": -6.5421,
+   "tilt_B_db_per_khz": -6.5163,
+   "render_s_A": 2.4897,
+   "render_s_B": 2.5338,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0021,
+   "strength": {
+    "n_cycles": 148,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2895,
+    "level_delta_p95_db": 0.8319,
+    "level_delta_max_db": 0.8723
+   }
+  },
+  {
+   "id": "T1-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ab2254425f32360a",
+   "audio_sha16_B": "a3a5f5d447ac10f6",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    602.5692277070717,
+    1327.704682287984,
+    2660.9476375794625
+   ],
+   "lpc_f123_B": [
+    596.5168769470151,
+    1325.74391413683,
+    2639.7410999212443
+   ],
+   "d_id_audio": 0.020977415777536073,
+   "h1_minus_h2_A_db": 5.024,
+   "h1_minus_h2_B_db": 5.373,
+   "tilt_A_db_per_khz": -6.2923,
+   "tilt_B_db_per_khz": -6.3024,
+   "render_s_A": 2.5969,
+   "render_s_B": 2.5888,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0021,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.4163,
+    "level_delta_max_db": 0.4535
+   }
+  },
+  {
+   "id": "T2-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 346.8,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "21651ba6e00d47d9",
+   "audio_sha16_B": "edb95c99959bcc36",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    597.7159943042832,
+    1282.168213930178,
+    2591.5663179541984
+   ],
+   "lpc_f123_B": [
+    589.642928293903,
+    1275.0739315647465,
+    2602.5888832684195
+   ],
+   "d_id_audio": 0.021389130836445794,
+   "h1_minus_h2_A_db": 13.723,
+   "h1_minus_h2_B_db": 15.28,
+   "tilt_A_db_per_khz": -10.1323,
+   "tilt_B_db_per_khz": -10.2258,
+   "render_s_A": 2.5551,
+   "render_s_B": 2.5376,
+   "source_s_A": 0.0015,
+   "source_s_B": 0.0021,
+   "strength": {
+    "n_cycles": 92,
+    "effort_abs_max": 0.7423,
+    "effort_abs_p95": 0.731,
+    "level_delta_p95_db": 0.4173,
+    "level_delta_max_db": 0.4505
+   }
+  },
+  {
+   "id": "T3-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 292.4,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "0bfb4ed9c813eab3",
+   "audio_sha16_B": "36b7b84df1563862",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    579.7366269116378,
+    1178.4285378795557,
+    2579.880921766078
+   ],
+   "lpc_f123_B": [
+    579.1874565991073,
+    1173.5966275952646,
+    2623.189752631258
+   ],
+   "d_id_audio": 0.02969010533404681,
+   "h1_minus_h2_A_db": -2.357,
+   "h1_minus_h2_B_db": -2.021,
+   "tilt_A_db_per_khz": -5.8901,
+   "tilt_B_db_per_khz": -5.9804,
+   "render_s_A": 2.5091,
+   "render_s_B": 2.7091,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 92,
+    "effort_abs_max": 0.297,
+    "effort_abs_p95": 0.2826,
+    "level_delta_p95_db": 0.465,
+    "level_delta_max_db": 0.4769
+   }
+  },
+  {
+   "id": "T4-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 197.2,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "523a6eea18d15761",
+   "audio_sha16_B": "4b6fc827e8df899f",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    491.2097246554915,
+    1260.3799003891545,
+    2590.2428481818674
+   ],
+   "lpc_f123_B": [
+    487.0973088184463,
+    1261.0895868994999,
+    2598.832252955949
+   ],
+   "d_id_audio": 0.010380450145577999,
+   "h1_minus_h2_A_db": 10.077,
+   "h1_minus_h2_B_db": 9.972,
+   "tilt_A_db_per_khz": -9.3085,
+   "tilt_B_db_per_khz": -9.5332,
+   "render_s_A": 2.527,
+   "render_s_B": 2.5064,
+   "source_s_A": 0.0015,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 73,
+    "effort_abs_max": 0.3847,
+    "effort_abs_p95": 0.3695,
+    "level_delta_p95_db": 0.7935,
+    "level_delta_max_db": 0.8113
+   }
+  },
+  {
+   "id": "T5-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 272.0,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ba9ff2495c63d576",
+   "audio_sha16_B": "5b0777428e888ef7",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    517.5215344881539,
+    1136.7116078736947,
+    2582.1008723781397
+   ],
+   "lpc_f123_B": [
+    521.2966411003993,
+    1273.6313031401116,
+    2585.054731528793
+   ],
+   "d_id_audio": 0.11292647158154522,
+   "h1_minus_h2_A_db": -3.521,
+   "h1_minus_h2_B_db": -2.123,
+   "tilt_A_db_per_khz": -5.615,
+   "tilt_B_db_per_khz": -5.6663,
+   "render_s_A": 2.5733,
+   "render_s_B": 2.5255,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 77,
+    "effort_abs_max": 0.6486,
+    "effort_abs_p95": 0.6361,
+    "level_delta_p95_db": 0.3417,
+    "level_delta_max_db": 0.3494
+   }
+  },
+  {
+   "id": "T6-a",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 244.8,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "8aaacef4f9511b17",
+   "audio_sha16_B": "5e333301d8146760",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    492.72106188655835,
+    1108.035243116986,
+    2609.369166568252
+   ],
+   "lpc_f123_B": [
+    493.7997737979132,
+    1128.872276812049,
+    2633.455175536533
+   ],
+   "d_id_audio": 0.03155428047441817,
+   "h1_minus_h2_A_db": -6.299,
+   "h1_minus_h2_B_db": -5.981,
+   "tilt_A_db_per_khz": -6.6255,
+   "tilt_B_db_per_khz": -6.645,
+   "render_s_A": 2.6817,
+   "render_s_B": 2.7497,
+   "source_s_A": 0.0015,
+   "source_s_B": 0.0023,
+   "strength": {
+    "n_cycles": 77,
+    "effort_abs_max": 0.287,
+    "effort_abs_p95": 0.2723,
+    "level_delta_p95_db": 0.4125,
+    "level_delta_max_db": 0.4303
+   }
+  },
+  {
+   "id": "T1-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "e8d48587e8690b8f",
+   "audio_sha16_B": "a8f74d41a423ff07",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    350.63958430699324,
+    1300.8426297096048,
+    2671.9131755687754
+   ],
+   "lpc_f123_B": [
+    348.30645730992376,
+    1298.111194516199,
+    2658.225357001524
+   ],
+   "d_id_audio": 0.01284685974714598,
+   "h1_minus_h2_A_db": 19.754,
+   "h1_minus_h2_B_db": 20.11,
+   "tilt_A_db_per_khz": -6.0635,
+   "tilt_B_db_per_khz": -6.0145,
+   "render_s_A": 2.5325,
+   "render_s_B": 2.4857,
+   "source_s_A": 0.0024,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.8039,
+    "level_delta_max_db": 0.8497
+   }
+  },
+  {
+   "id": "T2-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 346.8,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "aa2d5c9aa0cae527",
+   "audio_sha16_B": "b3a5e1858f18954a",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    347.73200693090735,
+    1257.038987695615,
+    2625.221213165452
+   ],
+   "lpc_f123_B": [
+    346.02463406028266,
+    1455.5398328134393,
+    2639.4433831746687
+   ],
+   "d_id_audio": 0.16525889021598747,
+   "h1_minus_h2_A_db": 31.404,
+   "h1_minus_h2_B_db": 32.618,
+   "tilt_A_db_per_khz": -5.5063,
+   "tilt_B_db_per_khz": -5.8449,
+   "render_s_A": 2.5815,
+   "render_s_B": 2.568,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 92,
+    "effort_abs_max": 0.7423,
+    "effort_abs_p95": 0.731,
+    "level_delta_p95_db": 0.5018,
+    "level_delta_max_db": 0.5368
+   }
+  },
+  {
+   "id": "T3-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 292.4,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "f938b23849318ab3",
+   "audio_sha16_B": "0a3aaef846c28229",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    341.5245434169983,
+    2630.2345122269057,
+    3710.202322118236
+   ],
+   "lpc_f123_B": [
+    355.32179233577494,
+    1350.7144687018742,
+    2647.244339031483
+   ],
+   "d_id_audio": 1.634537563848887,
+   "h1_minus_h2_A_db": 13.632,
+   "h1_minus_h2_B_db": 13.97,
+   "tilt_A_db_per_khz": -6.715,
+   "tilt_B_db_per_khz": -6.6532,
+   "render_s_A": 2.5193,
+   "render_s_B": 2.4859,
+   "source_s_A": 0.002,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 92,
+    "effort_abs_max": 0.297,
+    "effort_abs_p95": 0.2826,
+    "level_delta_p95_db": 0.5472,
+    "level_delta_max_db": 0.584
+   }
+  },
+  {
+   "id": "T4-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 197.2,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "40b843c824b97434",
+   "audio_sha16_B": "db10fc2c9fb9ba30",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    434.0691413233926,
+    1496.6181736053275,
+    2612.5724178629025
+   ],
+   "lpc_f123_B": [
+    434.43312436806207,
+    1494.328244795554,
+    2610.1787037476574
+   ],
+   "d_id_audio": 0.003608692325644346,
+   "h1_minus_h2_A_db": 4.378,
+   "h1_minus_h2_B_db": 4.211,
+   "tilt_A_db_per_khz": -4.9376,
+   "tilt_B_db_per_khz": -5.0149,
+   "render_s_A": 2.5808,
+   "render_s_B": 2.5965,
+   "source_s_A": 0.0016,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 73,
+    "effort_abs_max": 0.3847,
+    "effort_abs_p95": 0.3695,
+    "level_delta_p95_db": 0.7946,
+    "level_delta_max_db": 0.8108
+   }
+  },
+  {
+   "id": "T5-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 272.0,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "26b210caae9c792c",
+   "audio_sha16_B": "54327b267ee6c649",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    453.12583113753846,
+    1492.4895917984982,
+    2640.6049134109153
+   ],
+   "lpc_f123_B": [
+    434.55313408259997,
+    1437.1715509290432,
+    2619.1879846822144
+   ],
+   "d_id_audio": 0.07722320407469103,
+   "h1_minus_h2_A_db": 12.936,
+   "h1_minus_h2_B_db": 14.345,
+   "tilt_A_db_per_khz": -5.0741,
+   "tilt_B_db_per_khz": -4.9581,
+   "render_s_A": 2.5361,
+   "render_s_B": 2.5299,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0018,
+   "strength": {
+    "n_cycles": 77,
+    "effort_abs_max": 0.6486,
+    "effort_abs_p95": 0.6361,
+    "level_delta_p95_db": 0.4264,
+    "level_delta_max_db": 0.4616
+   }
+  },
+  {
+   "id": "T6-i",
+   "group": "tone",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 244.8,
+   "geometry_sha16": "cac73c14e68571b4",
+   "geometry_rebuild_sha16": "cac73c14e68571b4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "c8f4368effbb729d",
+   "audio_sha16_B": "1d6939c9b11af9d5",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    460.8495602470804,
+    1468.8397974389875,
+    2660.114082998893
+   ],
+   "lpc_f123_B": [
+    458.2434110673762,
+    1470.6540318836057,
+    2675.5048200803294
+   ],
+   "d_id_audio": 0.013450188466685387,
+   "h1_minus_h2_A_db": 5.126,
+   "h1_minus_h2_B_db": 5.444,
+   "tilt_A_db_per_khz": -5.1851,
+   "tilt_B_db_per_khz": -5.1916,
+   "render_s_A": 2.5934,
+   "render_s_B": 2.558,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.002,
+   "strength": {
+    "n_cycles": 77,
+    "effort_abs_max": 0.287,
+    "effort_abs_p95": 0.2723,
+    "level_delta_p95_db": 0.6505,
+    "level_delta_max_db": 0.6788
+   }
+  },
+  {
+   "id": "C-none",
+   "group": "coda",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 333.2,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ab2254425f32360a",
+   "audio_sha16_B": "a3a5f5d447ac10f6",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    602.5692277070717,
+    1327.704682287984,
+    2660.9476375794625
+   ],
+   "lpc_f123_B": [
+    596.5168769470151,
+    1325.74391413683,
+    2639.7410999212443
+   ],
+   "d_id_audio": 0.020977415777536073,
+   "h1_minus_h2_A_db": 5.024,
+   "h1_minus_h2_B_db": 5.373,
+   "tilt_A_db_per_khz": -6.2923,
+   "tilt_B_db_per_khz": -6.3024,
+   "render_s_A": 2.6574,
+   "render_s_B": 2.4627,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 105,
+    "effort_abs_max": 0.3035,
+    "effort_abs_p95": 0.2896,
+    "level_delta_p95_db": 0.4163,
+    "level_delta_max_db": 0.4535
+   }
+  },
+  {
+   "id": "C-m",
+   "group": "coda",
+   "kind": "sentence",
+   "duration_s": 0.44,
+   "f0_hz": 333.2,
+   "geometry_sha16": "237766d6578006fc",
+   "geometry_rebuild_sha16": "237766d6578006fc",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "64d5dcae21a652d7",
+   "audio_sha16_B": "ee21cff1c4f79054",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    359.8688729206081,
+    1248.3102022525218,
+    2576.2609144289427
+   ],
+   "lpc_f123_B": null,
+   "d_id_audio": null,
+   "h1_minus_h2_A_db": 5.843,
+   "h1_minus_h2_B_db": 6.424,
+   "tilt_A_db_per_khz": -5.2872,
+   "tilt_B_db_per_khz": -5.2651,
+   "render_s_A": 3.5766,
+   "render_s_B": 3.6611,
+   "source_s_A": 0.002,
+   "source_s_B": 0.0027,
+   "strength": {
+    "n_cycles": 149,
+    "effort_abs_max": 0.4228,
+    "effort_abs_p95": 0.408,
+    "level_delta_p95_db": 0.9204,
+    "level_delta_max_db": 0.9801
+   }
+  },
+  {
+   "id": "C-n",
+   "group": "coda",
+   "kind": "sentence",
+   "duration_s": 0.44,
+   "f0_hz": 333.2,
+   "geometry_sha16": "6fb411198d9edf4a",
+   "geometry_rebuild_sha16": "6fb411198d9edf4a",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "90b7bc1ab970994c",
+   "audio_sha16_B": "b649db9181826c37",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    599.8468151964921,
+    1332.5217583745057,
+    2678.591450029534
+   ],
+   "lpc_f123_B": [
+    591.5187229518452,
+    1331.9483787487734,
+    2674.3872922213
+   ],
+   "d_id_audio": 0.012638370453262042,
+   "h1_minus_h2_A_db": 4.8,
+   "h1_minus_h2_B_db": 5.323,
+   "tilt_A_db_per_khz": -6.5538,
+   "tilt_B_db_per_khz": -6.546,
+   "render_s_A": 3.7088,
+   "render_s_B": 3.8625,
+   "source_s_A": 0.0025,
+   "source_s_B": 0.0025,
+   "strength": {
+    "n_cycles": 149,
+    "effort_abs_max": 0.4228,
+    "effort_abs_p95": 0.408,
+    "level_delta_p95_db": 0.8825,
+    "level_delta_max_db": 0.9111
+   }
+  },
+  {
+   "id": "C-ŋ",
+   "group": "coda",
+   "kind": "sentence",
+   "duration_s": 0.44,
+   "f0_hz": 333.2,
+   "geometry_sha16": "635ab4491a80db11",
+   "geometry_rebuild_sha16": "635ab4491a80db11",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "5d5f387811542b26",
+   "audio_sha16_B": "8c3e9de83bb87b95",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    611.9289072612416,
+    1331.577553041979,
+    2690.1574095357805
+   ],
+   "lpc_f123_B": [
+    605.4316597913728,
+    1329.4433587423675,
+    2688.184684146301
+   ],
+   "d_id_audio": 0.010406557515060172,
+   "h1_minus_h2_A_db": 4.505,
+   "h1_minus_h2_B_db": 5.026,
+   "tilt_A_db_per_khz": -6.4746,
+   "tilt_B_db_per_khz": -6.4628,
+   "render_s_A": 3.7129,
+   "render_s_B": 3.665,
+   "source_s_A": 0.0018,
+   "source_s_B": 0.0025,
+   "strength": {
+    "n_cycles": 149,
+    "effort_abs_max": 0.4228,
+    "effort_abs_p95": 0.408,
+    "level_delta_p95_db": 0.5346,
+    "level_delta_max_db": 0.5471
+   }
+  },
+  {
+   "id": "RE-160",
+   "group": "register_extreme",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 156.8,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "3a7348e87355bf8e",
+   "audio_sha16_B": "2b55e1768a5489ad",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    486.86951071042114,
+    1275.8000809889645,
+    2607.2777608281217
+   ],
+   "lpc_f123_B": [
+    485.5291640210142,
+    1282.8448472936325,
+    2614.866724789641
+   ],
+   "d_id_audio": 0.011488857124613859,
+   "h1_minus_h2_A_db": 4.029,
+   "h1_minus_h2_B_db": 4.382,
+   "tilt_A_db_per_khz": -5.4806,
+   "tilt_B_db_per_khz": -5.4489,
+   "render_s_A": 2.5806,
+   "render_s_B": 2.5075,
+   "source_s_A": 0.0014,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 50,
+    "effort_abs_max": 0.3037,
+    "effort_abs_p95": 0.2915,
+    "level_delta_p95_db": 0.7596,
+    "level_delta_max_db": 0.7831
+   }
+  },
+  {
+   "id": "RE-520",
+   "group": "register_extreme",
+   "kind": "sentence",
+   "duration_s": 0.31,
+   "f0_hz": 509.6,
+   "geometry_sha16": "e3a06d39090edc2c",
+   "geometry_rebuild_sha16": "e3a06d39090edc2c",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "ce5e1d1013823545",
+   "audio_sha16_B": "9c059a84350e6630",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    512.0432037288411,
+    1116.6085486478592,
+    3569.9351320857418
+   ],
+   "lpc_f123_B": [
+    513.459718400917,
+    1118.5569597935544,
+    2571.2974015751242
+   ],
+   "d_id_audio": 0.5861575535759188,
+   "h1_minus_h2_A_db": 23.194,
+   "h1_minus_h2_B_db": 23.554,
+   "tilt_A_db_per_khz": -7.3746,
+   "tilt_B_db_per_khz": -7.3289,
+   "render_s_A": 2.4957,
+   "render_s_B": 2.5426,
+   "source_s_A": 0.0013,
+   "source_s_B": 0.0019,
+   "strength": {
+    "n_cycles": 160,
+    "effort_abs_max": 0.3034,
+    "effort_abs_p95": 0.289,
+    "level_delta_p95_db": 0.8369,
+    "level_delta_max_db": 0.8713
+   }
+  },
+  {
+   "id": "PB-0-回拋兆",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "527242e6a1c5ca9e",
+   "geometry_rebuild_sha16": "527242e6a1c5ca9e",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "a244c328807b3fb6",
+   "audio_sha16_B": "57340dfa5cef9744",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    584.9172751983327,
+    1179.9007652553119,
+    3427.603330190318
+   ],
+   "lpc_f123_B": [
+    561.5181866634211,
+    1165.5498635119452,
+    3466.6450786648393
+   ],
+   "d_id_audio": 0.061313611064444114,
+   "h1_minus_h2_A_db": 4.803,
+   "h1_minus_h2_B_db": 5.417,
+   "tilt_A_db_per_khz": -3.3903,
+   "tilt_B_db_per_khz": -3.2224,
+   "render_s_A": 12.3323,
+   "render_s_B": 12.2107,
+   "source_s_A": 0.0111,
+   "source_s_B": 0.0147,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 0.6326,
+    "level_delta_max_db": 0.7054
+   }
+  },
+  {
+   "id": "PB-1-回拋侶",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "1401071eb8daaa1e",
+   "geometry_rebuild_sha16": "1401071eb8daaa1e",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "0fe3a5f65867f8d0",
+   "audio_sha16_B": "2fb18b8434d2df56",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    584.9172751982999,
+    1179.9007652552848,
+    3427.603330190344
+   ],
+   "lpc_f123_B": [
+    561.518186663464,
+    1165.5498635120366,
+    3466.6450786648434
+   ],
+   "d_id_audio": 0.06131361106425071,
+   "h1_minus_h2_A_db": 4.803,
+   "h1_minus_h2_B_db": 5.417,
+   "tilt_A_db_per_khz": -3.3903,
+   "tilt_B_db_per_khz": -3.2224,
+   "render_s_A": 12.3302,
+   "render_s_B": 12.2065,
+   "source_s_A": 0.0091,
+   "source_s_B": 0.0111,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 0.6843,
+    "level_delta_max_db": 0.7844
+   }
+  },
+  {
+   "id": "PB-2-得不拋",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "28bc34896ad4673a",
+   "geometry_rebuild_sha16": "28bc34896ad4673a",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "dcccc76d08330e8c",
+   "audio_sha16_B": "2f082a4ac85956cf",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    571.019597575124,
+    1522.2813860578317,
+    2754.4532387805107
+   ],
+   "lpc_f123_B": [
+    567.8217707899063,
+    1513.1253724569237,
+    2696.928206867999
+   ],
+   "d_id_audio": 0.04442277800485198,
+   "h1_minus_h2_A_db": 9.065,
+   "h1_minus_h2_B_db": 9.679,
+   "tilt_A_db_per_khz": -4.4574,
+   "tilt_B_db_per_khz": -4.2424,
+   "render_s_A": 12.1573,
+   "render_s_B": 12.0534,
+   "source_s_A": 0.0087,
+   "source_s_B": 0.0121,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 1.2375,
+    "level_delta_max_db": 1.3326
+   }
+  },
+  {
+   "id": "PB-3-回做侶",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "9041ff8bf0091e19",
+   "geometry_rebuild_sha16": "9041ff8bf0091e19",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "7be3fc8f1bb1ce36",
+   "audio_sha16_B": "b41d40db3935e271",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    584.9172751983107,
+    1179.9007652553014,
+    3427.603330190335
+   ],
+   "lpc_f123_B": [
+    561.5181866634558,
+    1165.5498635120082,
+    3466.645078664842
+   ],
+   "d_id_audio": 0.06131361106431244,
+   "h1_minus_h2_A_db": 4.803,
+   "h1_minus_h2_B_db": 5.417,
+   "tilt_A_db_per_khz": -3.3903,
+   "tilt_B_db_per_khz": -3.2224,
+   "render_s_A": 12.3019,
+   "render_s_B": 12.0338,
+   "source_s_A": 0.0083,
+   "source_s_B": 0.0126,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 1.2359,
+    "level_delta_max_db": 1.401
+   }
+  },
+  {
+   "id": "PB-4-兆不地",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "f1b8efecf2798f18",
+   "geometry_rebuild_sha16": "f1b8efecf2798f18",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "4e2d49a5186f9dba",
+   "audio_sha16_B": "d467ab10d8eed627",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    503.16764293186657,
+    3085.4316169099725,
+    3584.332524192408
+   ],
+   "lpc_f123_B": [
+    508.11305380059565,
+    1562.4457262460053,
+    3457.786767589833
+   ],
+   "d_id_audio": 1.2669510322285509,
+   "h1_minus_h2_A_db": 9.545,
+   "h1_minus_h2_B_db": 10.159,
+   "tilt_A_db_per_khz": -1.6237,
+   "tilt_B_db_per_khz": -1.4375,
+   "render_s_A": 12.0532,
+   "render_s_B": 12.2573,
+   "source_s_A": 0.009,
+   "source_s_B": 0.0127,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 1.2185,
+    "level_delta_max_db": 1.3832
+   }
+  },
+  {
+   "id": "PB-5-回波不",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "58f73b6296c441a4",
+   "geometry_rebuild_sha16": "58f73b6296c441a4",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "b8b129399115f991",
+   "audio_sha16_B": "f462f2682de870cf",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    584.9172751983189,
+    1179.9007652553037,
+    3427.6033301903285
+   ],
+   "lpc_f123_B": [
+    561.5181866634822,
+    1165.5498635120666,
+    3466.6450786648315
+   ],
+   "d_id_audio": 0.061313611064245106,
+   "h1_minus_h2_A_db": 4.803,
+   "h1_minus_h2_B_db": 5.417,
+   "tilt_A_db_per_khz": -3.3903,
+   "tilt_B_db_per_khz": -3.2224,
+   "render_s_A": 12.1439,
+   "render_s_B": 12.103,
+   "source_s_A": 0.007,
+   "source_s_B": 0.0128,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 0.9107,
+    "level_delta_max_db": 1.0777
+   }
+  },
+  {
+   "id": "PB-6-地拋做",
+   "group": "phase_b_sequence",
+   "kind": "phase_b_sequence",
+   "duration_s": 1.47,
+   "f0_hz": 385.0,
+   "geometry_sha16": "109bde4aede3b2a6",
+   "geometry_rebuild_sha16": "109bde4aede3b2a6",
+   "geometry_identical_across_arms": true,
+   "audio_sha16_A": "1b3bb18ac503da42",
+   "audio_sha16_B": "4dadba3750eb597a",
+   "audio_bit_identical": false,
+   "lpc_f123_A": [
+    429.92916776393787,
+    1530.7593532100473,
+    2717.1123695529504
+   ],
+   "lpc_f123_B": [
+    427.7278573664868,
+    1526.8100041290832,
+    2699.538323374261
+   ],
+   "d_id_audio": 0.015901715943968366,
+   "h1_minus_h2_A_db": 15.285,
+   "h1_minus_h2_B_db": 15.899,
+   "tilt_A_db_per_khz": -5.777,
+   "tilt_B_db_per_khz": -5.6238,
+   "render_s_A": 12.1925,
+   "render_s_B": 12.245,
+   "source_s_A": 0.0086,
+   "source_s_B": 0.0124,
+   "strength": {
+    "n_cycles": 566,
+    "effort_abs_max": 0.55,
+    "effort_abs_p95": 0.5481,
+    "level_delta_p95_db": 1.0422,
+    "level_delta_max_db": 1.084
+   }
+  }
+ ],
+ "elapsed_s": 411.86
+}
