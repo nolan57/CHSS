@@ -124,7 +124,8 @@ TEMPLATE = r"""<!doctype html>
   <h1>SRC-B S1.13 · Owner A/B 听测</h1>
   <div class="sub">
     盲测：A/B 顺序逐条随机（seed 20261209），key 在 <code>session_key_DO_NOT_PEEK.json</code>，全部填完再看。<br>
-    重点听 7 条 Phase-B 序列（1.47 s，有完整力度包络）；单音节锚点 0.31 s，差异预期很小。可反复听。
+    重点听 7 条 Phase-B 序列（1.47 s，有完整力度包络）；单音节锚点 0.31 s，差异预期很小。可反复听。<br>
+    <b>level</b> = 本次播放电平是否与标定/声明一致（S1.1b 未标定 → 选 <code>not matched</code>；不影响裁决效力，只作 caveat）。
   </div>
 </header>
 <main>__CARDS__</main>

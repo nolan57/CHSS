@@ -12,7 +12,8 @@
       "G-SRC-10 (ASR 0/7, no discriminability)",
       "G-SRC-11 (Entry Spec Gate 1 FAIL, char_acc 0.0)"
     ],
-    "note": "A verdict of ACCEPT with level=matched despite the above is a documented SIGNAL inversion per G-SRC-12 (proxy may not be cited as 'no difference'). REJECT/UNDECIDED with level=not matched confirms the negative result."
+    "note": "A verdict of ACCEPT with level=matched despite the above is a documented SIGNAL inversion per G-SRC-12 (proxy may not be cited as 'no difference'). REJECT/UNDECIDED with level=not matched confirms the negative result.",
+    "level_definition": "level: matched = playback level matched the declared/calibrated level; not matched = uncalibrated (S1.1b optional, not run) or different. not matched does not invalidate the verdict; it is a playback caveat."
   },
   "caveats": [
     "Single-syllable anchors are 0.31 s (EffMax ~0.30; measured level delta p95 0.55-0.80 dB) -- subtle, expect small/no audible difference on anchors.",
