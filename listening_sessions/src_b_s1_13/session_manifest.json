@@ -15,8 +15,8 @@
     "note": "A verdict of ACCEPT with level=matched despite the above is a documented SIGNAL inversion per G-SRC-12 (proxy may not be cited as 'no difference'). REJECT/UNDECIDED with level=not matched confirms the negative result."
   },
   "caveats": [
-    "Single-syllable anchors are 0.31 s (effort envelope reaches ~11% of the 0.35 Hz drift cycle; EffMax ~0.30, level delta p95 ~0.36 dB) -- expect subtle/no audible difference on anchors.",
-    "Phase-B sequences are 1.47 s (full drift cycle; EffMax ~0.55, level delta p95 ~1.2 dB) -- these are the primary diagnostic material (same material as G-SRC-10).",
+    "Single-syllable anchors are 0.31 s (EffMax ~0.30; measured level delta p95 0.55-0.80 dB) -- subtle, expect small/no audible difference on anchors.",
+    "Phase-B sequences are 1.47 s (EffMax ~0.55; measured level delta p95 0.63-1.24 dB) -- these are the primary diagnostic material (same material as G-SRC-10).",
     "No loudness normalization was applied across arms (shared 0.8 peak norm only) so the arm's own level envelope is audible; this is intentional.",
     "Mechanism is single: closure timing/steepness + energy envelope only. No rd refit, no jitter/shimmer, no noise-law change.",
     "ASR (Qwen3-ASR-1.7B) could not discriminate the two arms (0/7 both) -- that is a machine non-discriminability result, not a listening verdict."

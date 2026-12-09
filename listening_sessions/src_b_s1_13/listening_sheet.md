@@ -2,7 +2,7 @@
 
 - 目的：对 SRC-B（逐周期闭合时序/陡度 + 能量包络）vs SRC-A（if_rd 基线）给出 owner 裁决。
 - 规则：先听再看 key。每个条目有 A/B 两个文件（盲化，随机）。可反复听。
-- 重点：7 条 Phase-B 序列（1.47 s，有完整力度包络）；4 条单音节锚点仅作参考（0.31 s，差异预期很小）。
+- 重点：7 条 Phase-B 序列（1.47 s，有完整力度包络，电平 Δp95 0.63–1.24 dB）；4 条单音节锚点仅作参考（0.31 s，EffMax~0.30，电平 Δp95 0.55–0.80 dB，差异预期很小）。
 - 判决写入 `response.json`（复制 `response_template.json` 填写，或用 `rating_page.html` 导出）：`overall_verdict` = ACCEPT/REJECT/UNDECIDED，`overall_level` = matched/not matched，并列出你认为被推翻的 SIGNAL 门。
 - 填完后运行：`python -X utf8 src_b_listening_collect.py --session listening_sessions/src_b_s1_13 --response listening_sessions/src_b_s1_13/response.json`（生成 `src_b_listening_out.json` 证据）。
 
