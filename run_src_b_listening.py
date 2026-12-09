@@ -12,6 +12,12 @@ Builds a blinded A/B package for the owner's PERCEPTUAL AUTHORITY verdict.
 - Writes: listening_sessions/src_b_s1_13/<item_id>/A.wav, B.wav, manifest,
   key (do-not-peek), sheet, response_template.json.
 
+Re-blind note (2026-12-09): the first build used SEED=20261209; the key mapping
+was printed in the build transcript before listening, so the live session was
+re-blinded to seed 20262510 (see session_manifest.json "rebind"). The committed
+manifest/key are authoritative; re-running this script with the SEED below
+reproduces the *initial* build, not the live re-blinded session.
+
 Run:  python -X utf8 run_src_b_listening.py
 """
 from __future__ import annotations
