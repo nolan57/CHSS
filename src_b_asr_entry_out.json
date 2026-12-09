@@ -1,0 +1,428 @@
+{
+ "gate": "src_b_asr_entry (S1.10-S1.11)",
+ "date": "2026-12-09T13:56:21.480820+00:00",
+ "dr": "docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md (rev2)",
+ "checklist": "docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md S1.10-S1.11",
+ "experiment_identity": "SRC-2026-12 Phase 1 (SRC-B ASR + Entry Spec)",
+ "heldout_battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+ "n_sequences": 7,
+ "asr_model": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B",
+ "asr_load_s": 7.45,
+ "registered_source_settings": {
+  "rd": 1.1,
+  "airflow": 0.4,
+  "aspiration": 0.02
+ },
+ "chain": "render_with_source (DR-2 P2 downstream: KL waveguide, GLOTTAL_FLOW_GAIN, 0.8 normalisation)",
+ "all_pass": false,
+ "checks": [
+  {
+   "gate": "G-SRC-10_sequence_intelligibility",
+   "level": "JUDGMENT",
+   "pass": false,
+   "detail": {
+    "baseline_SRC_A_0_7": "0/7 nonzero",
+    "SRC_B_nonzero": "0/7",
+    "SRC_B_repeatable_nonzero": "0/7",
+    "SRC_B_better_than_A": "0/7",
+    "A_char_acc": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "B_char_acc": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdict": "FAIL: 0/7 repeated -> LF_TEMPORAL_STRUCTURE_DEFICIT falsified",
+    "note": "SRC-B repeats 0/7 on Phase-B -> falsifies LF_TEMPORAL_STRUCTURE_DEFICIT"
+   }
+  },
+  {
+   "gate": "G-SRC-8_entry_gate0_selfcheck",
+   "level": "JUDGMENT",
+   "pass": true,
+   "detail": {
+    "rate": 1.0,
+    "bar": 0.8,
+    "items_passing": "7/7",
+    "per_item": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "gate": "G-SRC-8_entry_gate1_recognition",
+   "level": "JUDGMENT",
+   "pass": false,
+   "detail": {
+    "best_char_acc": 0.0,
+    "bar": 0.85,
+    "all_sequences_clear": false,
+    "per_sequence": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "note": "Ordered after Gate 0; not evaluated if Gate 0 fails."
+   }
+  },
+  {
+   "gate": "G-SRC-8_entry_gate2_quick_listen",
+   "level": "JUDGMENT",
+   "pass": null,
+   "detail": {
+    "status": "PENDING_OWNER_LISTEN",
+    "bar": 0.7,
+    "note": "Gate 2 (quick listen >= 0.70) is an owner-listening judgment under PERCEPTUAL AUTHORITY; no machine proxy substitutes for it. Blocked until Gate 1 passes.",
+    "blocked_by": [
+     "Gate 1"
+    ]
+   }
+  }
+ ],
+ "sequences": [
+  {
+   "si": 0,
+   "chars": "回拋兆",
+   "truth": "回拋兆",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "我。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 2.081
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.162333,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "我。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.898
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.165414,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 1,
+   "chars": "回拋侶",
+   "truth": "回拋侶",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "我。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.939
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.195203,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "我。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.891
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.199517,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 2,
+   "chars": "得不拋",
+   "truth": "得不拋",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.933
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.263406,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.897
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.260969,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 3,
+   "chars": "回做侶",
+   "truth": "回做侶",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "哦。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.966
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.261965,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "哦。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.897
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.258578,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 4,
+   "chars": "兆不地",
+   "truth": "兆不地",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.947
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.270383,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.991
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.267035,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 5,
+   "chars": "回波不",
+   "truth": "回波不",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.994
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.264731,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.918
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.256462,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  },
+  {
+   "si": 6,
+   "chars": "地拋做",
+   "truth": "地拋做",
+   "dur_s": 1.47,
+   "A": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.732
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.240889,
+     "ok": true
+    }
+   },
+   "B": {
+    "asr": {
+     "hyp": "嗯。",
+     "cer": 3,
+     "char_acc": 0.0,
+     "n_ref": 3,
+     "n_hyp": 2,
+     "asr_s": 1.681
+    },
+    "repeatable": true,
+    "selfcheck": {
+     "finite": true,
+     "no_clip": true,
+     "duration_match": true,
+     "peak": 0.8,
+     "rms": 0.257418,
+     "ok": true
+    }
+   },
+   "gate0_pass": true,
+   "delta_char_acc": 0.0
+  }
+ ],
+ "elapsed_s": 719.48
+}
