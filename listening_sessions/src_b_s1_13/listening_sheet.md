@@ -8,7 +8,7 @@
 
 ## 快速播放
 
-打开 `rating_page.html`（浏览器）即可逐条 A/B 播放。也可直接播放各子目录下的 `A.wav` / `B.wav`。
+打开 `rating_page.html`（浏览器）即可逐条 A/B 播放（音频已内嵌，file:// 直接可用）。也可直接播放各子目录下的 `A.wav` / `B.wav`。页面可重建：`python -X utf8 build_src_b_rating_page.py`。
 
 ## 条目
 
