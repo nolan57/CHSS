@@ -8,6 +8,16 @@
 
 ## Entries
 
+## 2026-12-09 — SRC-B S1.13 owner verdict: REJECT (`not matched`) — Phase 1 negative result closed
+
+**Evidence:** `DSS_project/listening_sessions/src_b_s1_13/src_b_listening_out.json` (collector), `DSS_project/listening_sessions/src_b_s1_13/response.json` (owner), `DSS_project/listening_sessions/src_b_s1_13/session_manifest.json` (battery/seed/rebind), `DSS_project/listening_sessions/src_b_s1_13/session_key_DO_NOT_PEEK.json`.
+
+**Verdict (PERCEPTUAL AUTHORITY, owner):** `REJECT`, `level: not matched` (playback uncalibrated; S1.1b optional, not run — caveat only, does not affect verdict). 11/11 blinded A/B pairs rated identical on intelligibility/naturalness/pleasantness (`preference = same` on all 11; mean delta B−A = 0.0/0.0/0.0). No audible improvement over SRC-A.
+
+**SIGNAL inversions:** none. G-SRC-2 PASS (H1−H2 A 9.305 / B 9.919 dB, Δ +0.614, both in 10.75 ± 1.5 band) — not inverted. G-SRC-10 FAIL (ASR 0/7 both arms, non-discriminable) and G-SRC-11 FAIL (Entry Spec Gate 1, char_acc 0.0) — aligned with REJECT, not inverted.
+
+**Disposition:** SRC-B Phase 1 is a **first-class negative result**. `LF_TEMPORAL_STRUCTURE_DEFICIT` remains falsified; the arm is not re-tuned and no knob is changed to revive it (DR §4). No Phase 3 wiring. SRC-C (Phase 2) is now unblocked by a logged Phase-1 verdict per S2.0, but starting it is a separate decision. T1 has not fired (one arm judged).
+
 ## 2026-12-09 — SRC-B machine measurement complete: `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified (first-class negative result)
 
 **Evidence:** `DSS_project/src_b_asr_entry_out.json` (S1.10-S1.11), `DSS_project/src_b_measure_out.json` (S1.5-S1.9), `DSS_project/verify_src_b_arm_out.json` (S1.2-S1.4), `DSS_project/src_b_heldout_out.json` (S1.1).
@@ -18,7 +28,7 @@
 - S1.10 G-SRC-10: **FAIL** — SRC-A 0/7 baseline confirmed; SRC-B **0/7 repeated** (all Qwen3-ASR-1.7B Cantonese transcripts collapse to single char `'我。'`/`'嗯。'`/`'哦。'`, char_acc 0.000; repeat renders bit-identical on all 7). `LF_TEMPORAL_STRUCTURE_DEFICIT` is **falsified**.
 - S1.11 G-SRC-8 Entry Spec: Gate 0 self-check **PASS** (1.0/1.0 ≥ 0.80); Gate 1 recognition **FAIL** (best char_acc 0.0 < 0.85) → Gate 2 blocked; Gate 2 quick listen **PENDING_OWNER_LISTEN** (PERCEPTUAL AUTHORITY).
 
-**Disposition:** first-class negative result. The hypothesis is closed; per DR s4 the arm is **not** re-tuned and no knob is changed to revive it. SRC-B awaits the owner's listening verdict (S1.13, PERCEPTUAL AUTHORITY: record `level: matched | not matched`, list any SIGNAL inversion) before any Phase-3 wiring discussion. SRC-C remains blocked on the SRC-B verdict. T1 (arm exhaustion) has not fired — only one of the three registered arms has been owner-judged (none yet).
+**Disposition:** first-class negative result. The hypothesis is closed; per DR s4 the arm is **not** re-tuned and no knob is changed to revive it. SRC-B awaited the owner's listening verdict (S1.13, PERCEPTUAL AUTHORITY); that verdict is recorded in the entry above. SRC-C was blocked on the SRC-B verdict. T1 (arm exhaustion) had not fired.
 
 ## 2026-12-06 — PERCEPTUAL AUTHORITY: owner listening is the verdict (CHIMERA's model adopted)
 
