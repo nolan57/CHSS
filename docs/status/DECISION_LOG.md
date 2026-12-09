@@ -8,6 +8,18 @@
 
 ## Entries
 
+## 2026-12-09 — SRC-B machine measurement complete: `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified (first-class negative result)
+
+**Evidence:** `DSS_project/src_b_asr_entry_out.json` (S1.10-S1.11), `DSS_project/src_b_measure_out.json` (S1.5-S1.9), `DSS_project/verify_src_b_arm_out.json` (S1.2-S1.4), `DSS_project/src_b_heldout_out.json` (S1.1).
+
+**Result:** SRC-B (per-cycle closure/energy envelope, single mechanism; never active by default) measured against the frozen 40-item held-out battery (`battery_sha256 998da942394520e6`, frozen before any render):
+
+- S1.5-S1.9 machine phase: all STOP/SIGNAL gates PASS — geometry zero-drift (same trajectory object both arms), solver `d_id = 0` on 5/5 vowels (max drift 0 Hz), H1−H2 SRC-A med 9.30 / SRC-B 9.92 dB (Δ +0.61, target 10.75 ± 1.5), tilt p95 |Δ| 0.2155 dB/kHz ≤ 0.35, solver formant drift 0 Hz ≤ 10 Hz, determinism 5/5 bit-identical (no RNG/seed), RTF ratio 1.0023 ≤ 1.10. G-SRC-4 HNR/CPP ADVISORY skipped with reason; G-SRC-1c FLAGGED 6/40 items (audio LPC d_id > 0.10) — recorded as pending attribution per DR s4 / A2 D2, not auto-fail.
+- S1.10 G-SRC-10: **FAIL** — SRC-A 0/7 baseline confirmed; SRC-B **0/7 repeated** (all Qwen3-ASR-1.7B Cantonese transcripts collapse to single char `'我。'`/`'嗯。'`/`'哦。'`, char_acc 0.000; repeat renders bit-identical on all 7). `LF_TEMPORAL_STRUCTURE_DEFICIT` is **falsified**.
+- S1.11 G-SRC-8 Entry Spec: Gate 0 self-check **PASS** (1.0/1.0 ≥ 0.80); Gate 1 recognition **FAIL** (best char_acc 0.0 < 0.85) → Gate 2 blocked; Gate 2 quick listen **PENDING_OWNER_LISTEN** (PERCEPTUAL AUTHORITY).
+
+**Disposition:** first-class negative result. The hypothesis is closed; per DR s4 the arm is **not** re-tuned and no knob is changed to revive it. SRC-B awaits the owner's listening verdict (S1.13, PERCEPTUAL AUTHORITY: record `level: matched | not matched`, list any SIGNAL inversion) before any Phase-3 wiring discussion. SRC-C remains blocked on the SRC-B verdict. T1 (arm exhaustion) has not fired — only one of the three registered arms has been owner-judged (none yet).
+
 ## 2026-12-06 — PERCEPTUAL AUTHORITY: owner listening is the verdict (CHIMERA's model adopted)
 
 **Directive (owner, 2026-12-06):** adopt CHIMERA's rule — *the owner listens and
@@ -209,7 +221,7 @@ as a blocking repair — the PERCEPTUAL AUTHORITY entry below supersedes that st
 
 | # | Item | Blocked by |
 |:--|:--|:--|
-| 1 | **SRC-B** build + measure + owner-judged (per-cycle closure/energy envelope, single mechanism) | **S1.1 held-out list** (choose before rendering; cheap) |
+| 1 | **SRC-B** build + measure + owner-judged (per-cycle closure/energy envelope, single mechanism) | **S1.1 held-out list** (choose before rendering; cheap) — **S1.5-S1.11 measured; S1.10 G-SRC-10 FAIL (0/7 repeated, `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified); awaiting owner listen verdict (S1.13)** |
 | 2 | **SRC-C** (noise OQ-phase placement), only after the SRC-B verdict | 1 |
 | 3 | wiring of a passing arm (Phase 3, separate approval) + store refit | 1/2 + owner ACCEPT |
 | 4 | pressed-axis localization (te-step and tail release excluded; cause unknown) | a registered hypothesis |
