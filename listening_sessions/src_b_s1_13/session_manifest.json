@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "session_id": "src_b_s1_13",
+  "title": "SRC-B S1.13 owner A/B listening (Phase 1, SRC-2026-12)",
+  "created_utc": "2026-12-09T14:25:36.566518+00:00",
+  "purpose": "Owner PERCEPTUAL AUTHORITY verdict for SRC-B (single mechanism: cycle-wise closure timing/steepness + energy envelope) vs SRC-A (if_rd). Decides whether LF_TEMPORAL_STRUCTURE_DEFICIT remains falsified-by-ear or is overturned by a clear perceptual improvement.",
+  "decision_rule": {
+    "verdict": "ACCEPT | REJECT | UNDECIDED (owner)",
+    "level": "matched | not matched (owner, required)",
+    "record_inverted_signal_gates": [
+      "G-SRC-2 (H1-H2 target miss, delta +0.61 dB but absolute A=9.30/B=9.92 below 10.75)",
+      "G-SRC-10 (ASR 0/7, no discriminability)",
+      "G-SRC-11 (Entry Spec Gate 1 FAIL, char_acc 0.0)"
+    ],
+    "note": "A verdict of ACCEPT with level=matched despite the above is a documented SIGNAL inversion per G-SRC-12 (proxy may not be cited as 'no difference'). REJECT/UNDECIDED with level=not matched confirms the negative result."
+  },
+  "caveats": [
+    "Single-syllable anchors are 0.31 s (effort envelope reaches ~11% of the 0.35 Hz drift cycle; EffMax ~0.30, level delta p95 ~0.36 dB) -- expect subtle/no audible difference on anchors.",
+    "Phase-B sequences are 1.47 s (full drift cycle; EffMax ~0.55, level delta p95 ~1.2 dB) -- these are the primary diagnostic material (same material as G-SRC-10).",
+    "No loudness normalization was applied across arms (shared 0.8 peak norm only) so the arm's own level envelope is audible; this is intentional.",
+    "Mechanism is single: closure timing/steepness + energy envelope only. No rd refit, no jitter/shimmer, no noise-law change.",
+    "ASR (Qwen3-ASR-1.7B) could not discriminate the two arms (0/7 both) -- that is a machine non-discriminability result, not a listening verdict."
+  ],
+  "seed": 20261209,
+  "battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+  "n_items": 11,
+  "dimensions": [
+    {
+      "key": "intelligibility",
+      "label": "字音可懂度 (0=完全听不出 100=清楚可懂)"
+    },
+    {
+      "key": "naturalness",
+      "label": "整体自然度 (0=明显合成/坏 100=自然)"
+    },
+    {
+      "key": "pleasantness",
+      "label": "整体好听度 (0=难听 100=好听)"
+    },
+    {
+      "key": "preference",
+      "label": "相对偏好: A更好写A / B更好写B / same写same (填在备注)"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "PB-0-回拋兆",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-0-回拋兆/A.wav",
+        "B": "PB-0-回拋兆/B.wav"
+      },
+      "sha16": {
+        "A": "2139e27b34f11203",
+        "B": "872e7433f8085d72"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 0.6326,
+        "level_delta_max_db": 0.7054
+      }
+    },
+    {
+      "item_id": "PB-1-回拋侶",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-1-回拋侶/A.wav",
+        "B": "PB-1-回拋侶/B.wav"
+      },
+      "sha16": {
+        "A": "531d6db3160f7f97",
+        "B": "a091e0250000fa0a"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 0.6843,
+        "level_delta_max_db": 0.7844
+      }
+    },
+    {
+      "item_id": "PB-2-得不拋",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-2-得不拋/A.wav",
+        "B": "PB-2-得不拋/B.wav"
+      },
+      "sha16": {
+        "A": "cd6117b8b9b77fb2",
+        "B": "13e21da30c584cd0"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 1.2375,
+        "level_delta_max_db": 1.3326
+      }
+    },
+    {
+      "item_id": "PB-3-回做侶",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-3-回做侶/A.wav",
+        "B": "PB-3-回做侶/B.wav"
+      },
+      "sha16": {
+        "A": "48190e8cd7ddd357",
+        "B": "08d1995f4fe7e7fd"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 1.2359,
+        "level_delta_max_db": 1.401
+      }
+    },
+    {
+      "item_id": "PB-4-兆不地",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-4-兆不地/A.wav",
+        "B": "PB-4-兆不地/B.wav"
+      },
+      "sha16": {
+        "A": "cffa6626d12155e9",
+        "B": "460e834e8b1a4e56"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 1.2185,
+        "level_delta_max_db": 1.3832
+      }
+    },
+    {
+      "item_id": "PB-5-回波不",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-5-回波不/A.wav",
+        "B": "PB-5-回波不/B.wav"
+      },
+      "sha16": {
+        "A": "108c582ba65baed1",
+        "B": "65fce48154594f08"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 0.9107,
+        "level_delta_max_db": 1.0777
+      }
+    },
+    {
+      "item_id": "PB-6-地拋做",
+      "group": "phase_b_sequence",
+      "kind": "phase_b_sequence",
+      "duration_s": 1.47,
+      "notes": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+      "files": {
+        "A": "PB-6-地拋做/A.wav",
+        "B": "PB-6-地拋做/B.wav"
+      },
+      "sha16": {
+        "A": "7719b8b00b4b70dd",
+        "B": "7ed3ecfd6f494587"
+      },
+      "effort": {
+        "n_cycles": 566,
+        "effort_abs_max": 0.55,
+        "effort_abs_p95": 0.5481,
+        "level_delta_p95_db": 1.0422,
+        "level_delta_max_db": 1.084
+      }
+    },
+    {
+      "item_id": "RV-220-a",
+      "group": "register_vowel",
+      "kind": "sentence",
+      "duration_s": 0.31,
+      "notes": "isolates vowel identity and register; level tone",
+      "files": {
+        "A": "RV-220-a/A.wav",
+        "B": "RV-220-a/B.wav"
+      },
+      "sha16": {
+        "A": "88c2983c7a5f5908",
+        "B": "858e6d64db43d6cc"
+      },
+      "effort": {
+        "n_cycles": 68,
+        "effort_abs_max": 0.3029,
+        "effort_abs_p95": 0.2891,
+        "level_delta_p95_db": 0.5742,
+        "level_delta_max_db": 0.6082
+      }
+    },
+    {
+      "item_id": "RV-340-i",
+      "group": "register_vowel",
+      "kind": "sentence",
+      "duration_s": 0.31,
+      "notes": "isolates vowel identity and register; level tone",
+      "files": {
+        "A": "RV-340-i/A.wav",
+        "B": "RV-340-i/B.wav"
+      },
+      "sha16": {
+        "A": "2991d31944fe4691",
+        "B": "afb49d38b6c3fe24"
+      },
+      "effort": {
+        "n_cycles": 105,
+        "effort_abs_max": 0.3035,
+        "effort_abs_p95": 0.2896,
+        "level_delta_p95_db": 0.8039,
+        "level_delta_max_db": 0.8497
+      }
+    },
+    {
+      "item_id": "T3-i",
+      "group": "tone",
+      "kind": "sentence",
+      "duration_s": 0.31,
+      "notes": "Cantonese tone contour on a sustained final",
+      "files": {
+        "A": "T3-i/A.wav",
+        "B": "T3-i/B.wav"
+      },
+      "sha16": {
+        "A": "b38e31d8310a7d05",
+        "B": "7c64fa5f3147995c"
+      },
+      "effort": {
+        "n_cycles": 92,
+        "effort_abs_max": 0.297,
+        "effort_abs_p95": 0.2826,
+        "level_delta_p95_db": 0.5472,
+        "level_delta_max_db": 0.584
+      }
+    },
+    {
+      "item_id": "C-ŋ",
+      "group": "coda",
+      "kind": "sentence",
+      "duration_s": 0.44,
+      "notes": "coda inventory on /a/",
+      "files": {
+        "A": "C-ŋ/A.wav",
+        "B": "C-ŋ/B.wav"
+      },
+      "sha16": {
+        "A": "48e7f1af9b857a15",
+        "B": "b7ac239fcaa92b68"
+      },
+      "effort": {
+        "n_cycles": 149,
+        "effort_abs_max": 0.4228,
+        "effort_abs_p95": 0.408,
+        "level_delta_p95_db": 0.5346,
+        "level_delta_max_db": 0.5471
+      }
+    }
+  ]
+}
