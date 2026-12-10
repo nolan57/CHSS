@@ -62,7 +62,7 @@
 | 项 | 内容 |
 |:--|:--|
 | Mechanism Principles | 可懂度分层可测（phoneme / syllable / word / sentence）；单一聚合指标会掩盖错误类型（DR2 v2.5 §5.13 已立法：仪器覆盖完整性，未审计不得作为判定依据 `[V]`）。 |
-| Literature Solutions | ASR-WER/CER 作为 SVS 内容准确度指标已是常规：SemBridge 2026 用 WER/CER 评 SVS `[V]`；VocalRender 2026 以 intelligibility 为卖点 `[V]`；Krug 2021 在发音合成上直接用 ASR-WER 做可懂度 `[V]`。粤语侧：WenetSpeech-Yue 2025（大规模、多维标注、含 TTS 用途）`[V]`；IPAPACK / CLAP-IPA 2024（任意语言开放词表强制对齐）`[V]`；**MFA 已有专门的粤语模型，但在自发口语上只有元音边界「尚可」，连读与粤语特有音段仍是主要困难（So/Xu/Cao 2025 `[V]`）**；临床侧有 CSIT（Cantonese Sentence Intelligibility Test，见 Hui 2021 `[V]`）、CUCHILD 2020 `[V]`、粤语失语症自动评估 Qin/Wu/Lee 2020 `[V]`。 |
+| Literature Solutions | ASR-WER/CER 作为 SVS 内容准确度指标已是常规：SemBridge 2026 用 WER/CER 评 SVS `[V]`；VocalRender 2026 以 intelligibility 为卖点 `[V]`；Krug 2021 在发音合成上直接用 ASR-WER 做可懂度 `[V]`。粤语侧：WenetSpeech-Yue 2025（大规模、多维标注、含 TTS 用途）`[V]`；IPAPACK / CLAP-IPA 2024（任意语言开放词表强制对齐）`[V]`；**MFA 在粤语上已有专门研究（So et al. 2025 自建两个粤语 MFA 模型）：元音边界与人工标注「满意地一致」，但粤语特有音段与连读仍是主要困难** `[V 摘要]`；注意这不是 MFA 官方模型仓的一部分（本机 `mfa model download acoustic cantonese` 实测无此模型），自建模型不在本机；临床侧有 CSIT（Cantonese Sentence Intelligibility Test，见 Hui 2021 `[V]`）、CUCHILD 2020 `[V]`、粤语失语症自动评估 Qin/Wu/Lee 2020 `[V]`。 |
 | Determinable in advance | 仪器本身不需要研究：对齐 + 计分是工程。**不要自研可懂度指标。** |
 | Still needs quantification | 仪器在本系统上的**有效性**：real-vs-real 上限、oracle 下限，以及 S1.10 那种「全部塌成单字」到底是渲染塌陷还是识别器失败。本仓库有先例：path-⑦ 仪器 37%→71% 升级后才 VALID。 |
 | Engineering risk | 粤语 ASR 本身弱（CantoASR 2025 明说 Whisper 在粤语 WER 高 `[V]`）→ **绝对 WER 不得与 Krug 的数字跨语种/跨仪器比较**；只能同仪器、同电池相对比较，并把 ASR 模型名/版本/哈希钉进 evidence。**本仓库已有一条更强的既有 ruling（2026-10-30，`DSS_Progress_Brief.md` §4(3)）：ASR 不是物理渲染的有效裁判，54 条件域差证据已永久退役 ASR-based acceptance for the waveguide path。** 因此 G_word 只能建成**经有效性校准的诊断仪器**（real-vs-real 上限 / oracle 下限），不得当验收门，也不得覆盖 owner 试听。`[V 本仓库]` |
@@ -127,7 +127,7 @@
 | `[V]` | MMGenre, Interspeech 2026, DOI 10.21437/interspeech.2026-137 | SVS「诊断型」基准已存在 |
 | `[V]` | WenetSpeech-Yue 2025, arXiv 2509.03959 | 粤语大规模语料 |
 | `[V]` | Zhu et al. 2024, *The taste of IPA* (IPAPACK / CLAP-IPA), NAACL 2024, DOI 10.18653/v1/2024.naacl-long.43 | 任意语言强制对齐 |
-| `[V]` | So, Xu & Cao 2025, *Performance of Montreal Forced Aligner on Cantonese Spontaneous Speech*, Interspeech 2025, DOI 10.21437/interspeech.2025-1882 | 粤语对齐可用但连读/特有音段仍是难点 |
+| `[V]` | So, Xu, Cao & Mok 2025, *Performance of Montreal Forced Aligner on Cantonese Spontaneous Speech*, Interspeech 2025, DOI 10.21437/interspeech.2025-1882 | 粤语对齐：自建模型在元音边界与人工标注一致，连读/粤语特有音段仍是难点 |
 | `[V]` | Zhang et al. 2025, Sensors 25:4288, DOI 10.3390/s25144288 | 粤语 ASR 在 Common Voice 50 h 上 CER 26.2%→16.x% —— ASR 绝对水平低 |
 | `[V]` | CantoASR 2025, arXiv 2511.04139 | 粤语 ASR 弱 → 绝对 WER 不可跨仪器比较 |
 | `[V]` | Qin, Wu & Lee 2020, *An End-to-End Approach to Automatic Speech Assessment for Cantonese-speaking People with Aphasia*, J. Signal Process. Syst., DOI 10.1007/s11265-019-01511-3 | 粤语分层（含声调）评估先例 |

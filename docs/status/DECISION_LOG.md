@@ -8,6 +8,26 @@
 
 ## Entries
 
+## 2026-12-10 — `MEAS-2026-12` Step 1 + Step 2: the content instrument is **VALID** (real CER 5.3%), and the S1.10 `0/7` is a **battery-domain artifact**
+
+**Result (executable, evidence committed):**
+
+| Artifact | Number |
+|:--|:--|
+| `measure_gword_calibration_out.json` | real Cantonese singing, 42 lines / 283 chars / 132.9 s: **CER 0.053** (micro); shuffled-same-line control **0.774**; other-line control 1.385; determinism **42/42**; white-noise control CER 1.0 (no hallucinated lyrics) |
+| `verify_gword_gsyllable_out.json` | **V1 PASS** (14.6× relative, 0.721 absolute; thresholds 3× / 0.15), **V2 PASS** (0.053 ≤ 0.20), **V3 PASS** (1.0 ≥ 0.95), **V4 DEGRADED** (no independent Cantonese boundary reference: MFA ships no Cantonese acoustic model — `mfa model download acoustic cantonese` fails on 3.3.9; the only local Cantonese aligner is the SOFA checkpoint, and the existing yueding TextGrid is SOFA-derived so it cannot be its own reference) → **VERDICT: VALID**, content/event tier only, no boundary MAE |
+| `measure_gword_sequence_diag_out.json` | re-scoring the S1.13 A/B audio: 7/7 phase-B sequences, both arms, collapse to 1 char, CER 1.0, len_ratio 0.333 |
+
+**Consequence 1 — the instrument exists and has headroom.** Real singing scores 0.053; the distance to random (1.0) is 0.947. Any DSS content failure is now visible rather than saturating the scale. Authority unchanged: this is a **diagnostic** instrument; it does not gate acceptance and does not override the owner's ear (2026-10-30 ASR retirement, PERCEPTUAL AUTHORITY).
+
+**Consequence 2 — `G-SRC-10`'s `0/7` cannot indict the renderer.** The Phase-B battery is `src_b_heldout_out.json` → `phase_b_sequence`: three **final-vowel nuclei only** (e.g. `ui / aau / iu`), 450 ms each, 60 ms transitions, **constant F0 = 385 Hz, no onset/coda phonemes**. The intended lyric is therefore unidentifiable from the audio by construction — for any renderer, human or ASR. A non-zero score was impossible. This is exactly what the Research Audit §R2 predicted (content lives in transitions/onsets/codas, not in steady-state vowel spectra).
+
+**What survives unchanged:** the SRC-B A/B negative result. Both arms carried the same phoneme domain, so 11/11 identical ratings and 0/7-on-both-sides still falsify `LF_TEMPORAL_STRUCTURE_DEFICIT` and still close the hypothesis. SRC-B stays REJECT; SRC-C stays not started.
+
+**What must change:** "the renderer cannot produce intelligible sequences" was **never measured**. Any future G_word/G_syllable claim requires a battery with real onsets/codas (full syllables, real durations), scored against this validated instrument. Recorded as the next measurement step, not as a renderer verdict.
+
+**Corrected citation:** So, Xu, Cao & Mok 2025 (Interspeech, DOI 10.21437/interspeech.2025-1882) *built* two Cantonese MFA models; they are not in the official MFA model zoo (locally verified) — the audit doc has been corrected accordingly.
+
 ## 2026-12-10 — Owner route ruling: **instrument-first** (`MEAS-2026-12`), SRC-C stays not started
 
 **Decision (owner, answering the audit's framing question):** 「先做仪器+诊断，口径诊断后再定」 —— 不选 (i)/(ii) 的目标口径；先把 G_syllable / G_word 仪器校准出来，结合序列归因的数值再定路线。

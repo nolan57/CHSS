@@ -50,9 +50,9 @@ SRC-B 的教训是「臂与旋钮都不是瓶颈，测量才是」：
 | 项 | 定义 |
 |:--|:--|
 | 输入 | 渲染音频（16 kHz 单声道重采样）+ 已知字/音素序列 |
-| 对齐 | MFA 粤语模型（首选）与/或 SOFA（仓库已在用，`D:\Docs\CLS\.sofa_batch_logs`） |
+| 对齐 | SOFA 粤语 checkpoint（本机唯一可用：`D:\Docs\SOFA\ckpt\cantonese`）。~~MFA 粤语模型~~ —— MFA 3.3.9 官方仓无粤语声学模型；So et al. 2025 的粤语 MFA 模型是论文自建、不在本机（2026-12-10 实测） |
 | 指标 | 边界误差 MAE / p95（ms）、音节数误差、onset/coda 命中率（容差窗口先测后定） |
-| 真值 | 真实歌的 TextGrid（人工/半自动，见 §4） |
+| 真值 | 真实歌的**独立**边界参照（人工或非 SOFA 来源，见 §4）—— 现有 `yueding_441.TextGrid` 由 SOFA 产出，不能自评 |
 
 ### 3.2 G_word — 词/内容层
 
@@ -103,7 +103,7 @@ SRC-B 的教训是「臂与旋钮都不是瓶颈，测量才是」：
 - **V1 敏感性**：`CER(real)` 必须显著优于打乱控制（相对改善 ≥ 3×，且绝对差 ≥ 0.15）；否则仪器不具备区分内容的能力。
 - **V2 余量**：`CER(real)` 必须低到能看见 DSS 的退化（若 real 已接近随机，仪器无 headroom）。
 - **V3 确定性**：两次运行逐句相同（或差异 ≤ 1 字）。
-- **V4 对齐**：真实歌上边界误差中位/p95 记录在案；超出 MFA 文献量级（So/Xu/Cao 2025）时降级为「仅音节数/事件级」。
+- **V4 对齐**：真实歌上边界误差中位/p95 记录在案；超出 MFA 文献量级（So, Xu, Cao & Mok 2025）时降级为「仅音节数/事件级」。**若本机无独立边界参照，直接降级并记录理由**（2026-12-10 即此情形）。
 
 **V1/V2 任一失败 ⇒ 仪器 INVALID，不得出 DSS 数值**；升级路径（约束解码 / 音素级评分 / 换识别器）后重跑 Step 1。
 
@@ -117,22 +117,62 @@ SRC-B 的教训是「臂与旋钮都不是瓶颈，测量才是」：
 | 粤语 ASR 绝对水平低 | CantoASR 2025；Zhang 2025 在 Common Voice 50 h 上 CER 仍 16%+ | 绝不跨语种/跨仪器比较；只做同仪器相对比较，模型哈希入 evidence |
 | 唱歌 ASR 更难（F0 拉长、旋律） | 文献与 VTL 结果均显示序列层困难 | real-vs-real 上限就是上限；上限低则如实报告「仪器不足」 |
 | ASR 曾对 waveguide 被判无效 | 2026-10-30 ruling | 仪器只做诊断；不得写进验收门；结论必须与 owner 听测并列 |
-| 对齐器在连读/粤语特有音段上弱 | So/Xu/Cao 2025：元音边界尚可，连读与 checked syllable 仍难 | 对齐指标分级报告；不用对齐率单独判可懂度 |
+| 对齐器在连读/粤语特有音段上弱 | So, Xu, Cao & Mok 2025：自建粤语 MFA 模型在元音边界与人工标注一致，连读与 checked syllable 仍难 | 对齐指标分级报告；不用对齐率单独判可懂度；无独立参照就不报边界 MAE（本机情形） |
 
 ---
 
 ## 7. 产物与边界
 
-- **脚本（计划）**：`DSS_project/measure_gword_calibration.py`（Step 1，只读数据）；后续 `verify_gword_gsyllable.py`（Step 2 门）。
-- **证据**：`measure_gword_calibration_out.json`（含模型路径、权重 sha、电池 sha、逐句行、汇总）。
+- **脚本（已执行）**：`DSS_project/measure_gword_calibration.py`（Step 1，只读数据）；`DSS_project/verify_gword_gsyllable.py`（Step 2 门）；`DSS_project/measure_gword_sequence_diag.py`（诊断，只读已有渲染）。
+- **证据（已提交）**：`measure_gword_calibration_out.json`、`verify_gword_gsyllable_out.json`、`measure_gword_sequence_diag_out.json`（均含模型路径、权重 manifest sha、电池 sha、逐句行）。
 - **不改**：`kl_renderer.py`、tract/source、几何、A12、Zbio、D-YUE-01、`dss_runtime.py`、C++；不新增 156-gate 验收门。
 - **负结果**：仪器 INVALID 是一等公民结果，写进 DECISION_LOG，不掩盖。
 
 ---
 
-## 8. 未决问题（需 owner 决定，不阻塞 Step 1）
+## 8. Step 1 / Step 2 结果（2026-12-10 执行）
 
-1. 若 V2 余量不足（真实歌 CER 过高），是否授权获取 WenetSpeech-Yue 或其它粤语语料扩充校准集？
+### Step 1 — 真实粤语演唱上的仪器校准
+
+数据 `D:\Docs\target\yueding`（`yueding_441.wav`，`transcriptions.csv` 字/音素真值），按 SP/AP 切句得 **42 行 / 283 字 / 132.9 s**；Qwen3-ASR-1.7B（Cantonese，CPU，float32），每行两遍。
+
+| 指标 | 值 |
+|:--|:--|
+| real-vs-real CER（micro） | **0.053**（mean 0.0631） |
+| 打乱同句字序控制 | **0.774** |
+| 换句真值控制 | 1.385 |
+| 确定性（两遍逐字相同） | **42/42 = 1.000** |
+| 白噪声控制 | 3/3 行都输出「系啊」，CER 1.0（不幻觉歌词） |
+
+典型真实演唱错误：`那樣輕快` → `阳轻快`（CER 0.50）、`凝住眼淚` → `在今世看`（0.75）、`剪影的你輪` → `剪影的你轮廓`（0.20）。**真实演唱本身在整句层面几乎完全可识别**，与 S1.10 的单字坍缩形成对照——后者是短刺激/无辅音材料造成的。
+
+### Step 2 — 门（随后冻结）
+
+| 门 | 阈值（预登记） | 实测 | 结果 |
+|:--|:--|:--|:--|
+| V1 判别力 | 相对 ≥ 3× 且绝对 ≥ 0.15 | 14.6× / 0.721 | **PASS** |
+| V2 余量 | real CER ≤ 0.20 | 0.053（距随机 0.947） | **PASS** |
+| V3 确定性 | ≥ 0.95 行两遍一致 | 1.000 | **PASS** |
+| V4 对齐层级 | 有独立边界参照才可用边界 MAE | 无（见下） | **DEGRADED → 事件/音节级** |
+
+V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不含粤语声学模型**（`mfa model download acoustic cantonese` 失败）；So et al. 2025 的两个粤语 MFA 模型是论文自建、不在本机；本机唯一粤语对齐器是 SOFA 的 `ckpt/cantonese`，而 `yueding_441.TextGrid` / `transcriptions.csv` 本身由 SOFA 产出，**不能给自己当参照**。故仪器只到「内容 + 事件/音节」层，不报边界 MAE。
+
+**裁决：`G_word` 仪器 VALID**（`verify_gword_gsyllable_out.json`），可出诊断数值，不得作验收门、不得覆盖 owner 试听。
+
+### 诊断 — 用已校准仪器复核 S1.13 的 A/B 音频
+
+`measure_gword_sequence_diag_out.json`：7 条 phase-B 序列、两臂共 14 段，全部坍缩为 1 字（CER 1.0，len_ratio 0.333）。
+
+**关键归因（新事实，纠正既有记录）**：`src_b_heldout_out.json` 的 `phase_b_sequence` 条目是 **纯韵母核**（`ui / aau / iu` 等），每段 450 ms、过渡 60 ms、**F0 恒为 385 Hz、无 onset/coda 音素**。因此目标歌词在该音频里**原理上不可识别**，0/7 是电池域的产物，不是渲染器缺陷的证据。这正是审计 §R2 的预测（内容承载在过渡/onset/coda，不在稳态元音谱）。
+
+- **不变的**：SRC-B 的 A/B 负结果（两臂同域，11/11 同分）与 `LF_TEMPORAL_STRUCTURE_DEFICIT` 证伪。
+- **必须改的**：「渲染器无法产出可懂序列」从未被测过；任何未来 G_word 声明都必须用**含真实 onset/coda 的整音节电池**、以本仪器计分。
+
+---
+
+## 8b. 未决问题（需 owner 决定，不阻塞已完成的 Step 1/2）
+
+1. 若要把 G_word 推进到「渲染器可懂度」，是否授权构建**整音节粤语电池**（真实 onset/coda + 真实时长，取自 `transcriptions.csv` 的 `ph_seq`/`ph_dur`）？
 2. 是否要第二 ASR 读者（只作一致性，不作门）？
 3. G_tone 是否纳入 v1 主报告，还是留到序列归因阶段？
 
@@ -141,5 +181,6 @@ SRC-B 的教训是「臂与旋钮都不是瓶颈，测量才是」：
 ## 9. 登记
 
 - Owner 裁决：2026-12-10（「先做仪器+诊断，口径诊断后再定」）。
+- Step 1/2 执行：2026-12-10，结果见 §8；DECISION_LOG 同日条目。
 - 与 SRC-2026-12 的关系：S2.0 / SRC-C **不启动**；SRC-B 的 REJECT 与 `LF_TEMPORAL_STRUCTURE_DEFICIT` 证伪不变。
 - 相关：`docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`、`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`。
