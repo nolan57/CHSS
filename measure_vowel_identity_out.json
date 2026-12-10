@@ -1,0 +1,587 @@
+{
+ "schema": "meas/vowel-identity/3",
+ "experiment": "MEAS-2026-12 follow-up — physical vowel space vs Cantonese targets and real singing",
+ "date": "2026-12-10T21:28:15",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "method": {
+  "geometry": {
+   "estimator": "FDTD reference transfer on the certified 44-seg area profile fed to the waveguide (a44_of), peak picking",
+   "validation": "uniform tube: closed form 491.4/1474.3/2457.1 Hz -> solver 491/1474/2457 Hz"
+  },
+  "real": {
+   "estimator": "LPC",
+   "sample_rate": 16000,
+   "order": 18,
+   "frame_samples": 400,
+   "hop_samples": 160,
+   "max_bandwidth_hz": 500.0,
+   "window": "middle 50% of each vowel-nucleus phone",
+   "validation": {
+    "dF1_hz": 34,
+    "dF2_hz": 55,
+    "note": "synthetic pulse-train vowels, F0=220"
+   }
+  },
+  "render": {
+   "estimator": "200-Hz band energy (dB) + 40-bin log-mel",
+   "note": "LPC is deliberately not applied to the render: at F0=220 the harmonic spacing exceeds the F1-F2 separation, so LPC estimates track F0 (704 Hz at 220 Hz, 501 Hz at 120 Hz) and are not formants.",
+   "dss_base_f0": 220.0
+  },
+  "identity": "Lobanov z-score on F1 and F2, pooled over both sides (removes speaker scale), then nearest neighbour"
+ },
+ "counts": {
+  "finals_certified": 13,
+  "finals_shared_with_real": 11,
+  "real_occurrences": {
+   "ei": 49,
+   "eoi": 4,
+   "u": 1,
+   "ai": 7,
+   "au": 10,
+   "iu": 6,
+   "o": 12,
+   "i": 9,
+   "a": 10,
+   "ou": 6,
+   "ui": 3
+  },
+  "missing_in_real": [
+   "aau",
+   "e"
+  ],
+  "polyu_anchors_not_renderable": [
+   {
+    "vowel": "oe",
+    "reason": "not in runtime inventory"
+   },
+   {
+    "vowel": "yu",
+    "reason": "not in runtime inventory"
+   }
+  ]
+ },
+ "geometry_realises_legacy_zh": {
+  "rule": "a44_of() formants vs yue_identity.LEGACY_ZH_VOWELS",
+  "max_abs_delta_hz": 8.0,
+  "rows": [
+   {
+    "vowel": "a",
+    "geometry": [
+     637.0,
+     1494.0,
+     2646.0
+    ],
+    "legacy_zh": [
+     645.0,
+     1494.0,
+     2651.0
+    ],
+    "abs_delta_hz": [
+     8.0,
+     0.0,
+     5.0
+    ]
+   },
+   {
+    "vowel": "e",
+    "geometry": [
+     552.0,
+     1483.0,
+     2769.0
+    ],
+    "legacy_zh": [
+     548.0,
+     1481.0,
+     2766.0
+    ],
+    "abs_delta_hz": [
+     4.0,
+     2.0,
+     3.0
+    ]
+   },
+   {
+    "vowel": "i",
+    "geometry": [
+     493.0,
+     1593.0,
+     2738.0
+    ],
+    "legacy_zh": [
+     490.0,
+     1593.0,
+     2745.0
+    ],
+    "abs_delta_hz": [
+     3.0,
+     0.0,
+     7.0
+    ]
+   },
+   {
+    "vowel": "o",
+    "geometry": [
+     583.0,
+     1333.0,
+     2710.0
+    ],
+    "legacy_zh": [
+     580.0,
+     1329.0,
+     2709.0
+    ],
+    "abs_delta_hz": [
+     3.0,
+     4.0,
+     1.0
+    ]
+   },
+   {
+    "vowel": "u",
+    "geometry": [
+     459.0,
+     1310.0,
+     2768.0
+    ],
+    "legacy_zh": [
+     462.0,
+     1305.0,
+     2769.0
+    ],
+    "abs_delta_hz": [
+     3.0,
+     5.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "geometry_vs_polyu_cantonese": {
+  "authority": "polyu_clc_reference_yue_v1 (yue_identity.vowel_anchor)",
+  "note": "positive dF1/dF2 = the tract sits above the normative anchor; `inward` = the tract is closer to 1300 Hz than the anchor is, i.e. under-articulated",
+  "rows": [
+   {
+    "vowel": "a",
+    "final": "a",
+    "polyu_f1_f2": [
+     1037.0,
+     1469.0
+    ],
+    "geometry_f1_f2": [
+     637.0,
+     1494.0
+    ],
+    "dF1_hz": -400.0,
+    "dF2_hz": 25.0,
+    "inward": false
+   },
+   {
+    "vowel": "e",
+    "final": "e",
+    "polyu_f1_f2": [
+     642.0,
+     1874.0
+    ],
+    "geometry_f1_f2": [
+     552.0,
+     1483.0
+    ],
+    "dF1_hz": -90.0,
+    "dF2_hz": -391.0,
+    "inward": true
+   },
+   {
+    "vowel": "i",
+    "final": "i",
+    "polyu_f1_f2": [
+     259.0,
+     2670.0
+    ],
+    "geometry_f1_f2": [
+     493.0,
+     1593.0
+    ],
+    "dF1_hz": 234.0,
+    "dF2_hz": -1077.0,
+    "inward": true
+   },
+   {
+    "vowel": "o",
+    "final": "o",
+    "polyu_f1_f2": [
+     598.0,
+     936.0
+    ],
+    "geometry_f1_f2": [
+     583.0,
+     1333.0
+    ],
+    "dF1_hz": -15.0,
+    "dF2_hz": 397.0,
+    "inward": true
+   },
+   {
+    "vowel": "u",
+    "final": "u",
+    "polyu_f1_f2": [
+     313.0,
+     872.0
+    ],
+    "geometry_f1_f2": [
+     459.0,
+     1310.0
+    ],
+    "dF1_hz": 146.0,
+    "dF2_hz": 438.0,
+    "inward": true
+   }
+  ],
+  "f2_span_hz": {
+   "geometry": 283.0,
+   "polyu": 1798.0
+  },
+  "mean_abs_dF2_hz": 466.0
+ },
+ "identity_vs_real_singing": {
+  "chance": 0.091,
+  "accuracy": 0.273,
+  "correct": "3/11",
+  "confusions": [
+   {
+    "final": "a",
+    "nearest_real": "au"
+   },
+   {
+    "final": "ai",
+    "nearest_real": "au"
+   },
+   {
+    "final": "au",
+    "nearest_real": "a"
+   },
+   {
+    "final": "eoi",
+    "nearest_real": "iu"
+   },
+   {
+    "final": "i",
+    "nearest_real": "au"
+   },
+   {
+    "final": "iu",
+    "nearest_real": "au"
+   },
+   {
+    "final": "u",
+    "nearest_real": "ou"
+   },
+   {
+    "final": "ui",
+    "nearest_real": "o"
+   }
+  ],
+  "ordering": {
+   "F1_spearman": 0.673,
+   "F2_spearman": 0.573,
+   "F1_pearson": 0.593,
+   "F2_pearson": 0.605
+  },
+  "span_hz": {
+   "F1": {
+    "geometry": 418.0,
+    "real": 498.0
+   },
+   "F2": {
+    "geometry": 1041.0,
+    "real": 1541.0
+   }
+  }
+ },
+ "render_follows_geometry": {
+  "rule": "dominant 300-2600 Hz band within 300 Hz of geometry F1",
+  "agree": "13/13",
+  "rows": [
+   {
+    "final": "a",
+    "geometry_F1_hz": 637.0,
+    "render_peak_band_hz": 700,
+    "within_300hz": true
+   },
+   {
+    "final": "aau",
+    "geometry_F1_hz": 849.0,
+    "render_peak_band_hz": 900,
+    "within_300hz": true
+   },
+   {
+    "final": "ai",
+    "geometry_F1_hz": 581.0,
+    "render_peak_band_hz": 700,
+    "within_300hz": true
+   },
+   {
+    "final": "au",
+    "geometry_F1_hz": 820.0,
+    "render_peak_band_hz": 900,
+    "within_300hz": true
+   },
+   {
+    "final": "e",
+    "geometry_F1_hz": 552.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "ei",
+    "geometry_F1_hz": 449.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "eoi",
+    "geometry_F1_hz": 431.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "i",
+    "geometry_F1_hz": 493.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "iu",
+    "geometry_F1_hz": 556.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "o",
+    "geometry_F1_hz": 583.0,
+    "render_peak_band_hz": 700,
+    "within_300hz": true
+   },
+   {
+    "final": "ou",
+    "geometry_F1_hz": 469.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "u",
+    "geometry_F1_hz": 459.0,
+    "render_peak_band_hz": 500,
+    "within_300hz": true
+   },
+   {
+    "final": "ui",
+    "geometry_F1_hz": 592.0,
+    "render_peak_band_hz": 700,
+    "within_300hz": true
+   }
+  ]
+ },
+ "headroom_probe": {
+  "question": "can this tract model reach the PolyU /i/ F2 at all?",
+  "config": "idealised 17.5 cm tube, 3 cm^2, one 0.3 cm^2 constriction at 13 cm (textbook /i/), same solver",
+  "peaks_hz": [
+   285.0,
+   1535.0,
+   2477.0
+  ],
+  "polyu_i_f1_f2": [
+   259.0,
+   2670.0
+  ],
+  "verdict": "inconclusive — a single textbook configuration is not a basis for a ceiling claim; it is recorded because the gap (F2 ~700 Hz low for /i/) is large enough that a structural cause must be ruled out next."
+ },
+ "dss_internal_spread_mel": {
+  "note": "same voice / same F0, so mel is comparable within DSS only",
+  "n": 13,
+  "mean_pairwise_distance": 0.0559,
+  "max_pairwise_distance": 0.1694
+ },
+ "per_final": [
+  {
+   "final": "a",
+   "geometry": [
+    637.0,
+    1494.0,
+    2646.0
+   ],
+   "real": [
+    744.3,
+    1633.8,
+    3574.3
+   ],
+   "nearest_real": "au"
+  },
+  {
+   "final": "aau",
+   "geometry": [
+    849.0,
+    1707.0,
+    2555.0
+   ],
+   "real": null,
+   "nearest_real": null
+  },
+  {
+   "final": "ai",
+   "geometry": [
+    581.0,
+    1868.0,
+    3151.0
+   ],
+   "real": [
+    698.1,
+    1155.1,
+    2678.7
+   ],
+   "nearest_real": "au"
+  },
+  {
+   "final": "au",
+   "geometry": [
+    820.0,
+    1637.0,
+    2611.0
+   ],
+   "real": [
+    596.0,
+    1656.1,
+    3642.4
+   ],
+   "nearest_real": "a"
+  },
+  {
+   "final": "e",
+   "geometry": [
+    552.0,
+    1483.0,
+    2769.0
+   ],
+   "real": null,
+   "nearest_real": null
+  },
+  {
+   "final": "ei",
+   "geometry": [
+    449.0,
+    2272.0,
+    2491.0
+   ],
+   "real": [
+    508.6,
+    2371.9,
+    3012.3
+   ],
+   "nearest_real": "ei"
+  },
+  {
+   "final": "eoi",
+   "geometry": [
+    431.0,
+    1975.0,
+    3068.0
+   ],
+   "real": [
+    373.4,
+    2276.8,
+    3175.4
+   ],
+   "nearest_real": "iu"
+  },
+  {
+   "final": "i",
+   "geometry": [
+    493.0,
+    1593.0,
+    2738.0
+   ],
+   "real": [
+    365.1,
+    2620.5,
+    3216.8
+   ],
+   "nearest_real": "au"
+  },
+  {
+   "final": "iu",
+   "geometry": [
+    556.0,
+    1812.0,
+    3030.0
+   ],
+   "real": [
+    365.2,
+    1916.1,
+    3349.6
+   ],
+   "nearest_real": "au"
+  },
+  {
+   "final": "o",
+   "geometry": [
+    583.0,
+    1333.0,
+    2710.0
+   ],
+   "real": [
+    625.5,
+    1238.5,
+    1938.8
+   ],
+   "nearest_real": "o"
+  },
+  {
+   "final": "ou",
+   "geometry": [
+    469.0,
+    1231.0,
+    3183.0
+   ],
+   "real": [
+    489.0,
+    1079.1,
+    1775.5
+   ],
+   "nearest_real": "ou"
+  },
+  {
+   "final": "u",
+   "geometry": [
+    459.0,
+    1310.0,
+    2768.0
+   ],
+   "real": [
+    246.4,
+    1723.3,
+    3440.5
+   ],
+   "nearest_real": "ou"
+  },
+  {
+   "final": "ui",
+   "geometry": [
+    592.0,
+    1266.0,
+    3437.0
+   ],
+   "real": [
+    530.8,
+    1197.5,
+    3317.2
+   ],
+   "nearest_real": "o"
+  }
+ ],
+ "caveats": [
+  "Diagnostic only; not a gate, not a substitute for the ear.",
+  "The real side is ONE singer (F0 320-484 Hz); Lobanov removes the global scale but not every voice-quality effect.",
+  "Real occurrences are uneven (ei 49, ui 3, eoi 4): low-count finals carry a wide uncertainty.",
+  "Diphthongs are compared by their centroid.",
+  "The PolyU anchors are medians of two speakers (M/F) per vowel."
+ ]
+}
