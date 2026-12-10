@@ -8,6 +8,23 @@
 
 ## Entries
 
+## 2026-12-10 — Owner goal ruling: **overall pleasantness is the goal, an extreme physical basis is the path**
+
+**Decision (owner, verbatim):** 「物理优先和整体好听不是矛盾，极致的物理基础上可以建立起整体好听，整体好听依然是目标，但保持项目架构，并不完全排斥架构外的构件。」
+
+**Operational reading:**
+
+| | Content |
+|:--|:--|
+| Goal (what "done" means) | **整体好听** — judged by the owner's ear alone (PERCEPTUAL AUTHORITY, 2026-12-06). No measurement instrument, MOS bar or ASR number is an acceptance gate. |
+| Path (how it is built) | Push the **physical chain** to its practical limit. Physics is the trunk, not an option. Content/identity/prosody are physical problems first. |
+| Hard constraint | The project architecture stays: Route-B (phoneme → tract geometry → L3 physical vowels), 19-node → 44-seg geometry, `PHN_DIM = 58`, A12 α ∈ [0, 0.3], Zbio `7fbbc64d3ae38b54`, D-YUE-01, canonical golden render. |
+| Exception channel | Out-of-architecture components (learned / concatenative / external models) are **not pre-excluded**. Each one still needs its own case: stated gap, motivation, rollback path, and a principal ruling. Nothing is slipped in silently. |
+
+**This closes the earlier framing question.** The 2026-12-10 `MEAS-2026-12` entry deferred 「口径诊断后再定」 between (i) physical-first and (ii) overall-pleasantness. That was a false dichotomy: (ii) is the goal, (i) is how it is reached. Measurement numbers now serve *ranking and triage of work*, not the choice of a goal.
+
+**Not changed:** every STOP gate (geometry, `PHN_DIM`, A12, Zbio, determinism, golden render); SRC-B REJECT and the `LF_TEMPORAL_STRUCTURE_DEFICIT` falsification; SRC-C / S2.0 "eligible, not started"; the content instrument stays diagnostic-only.
+
 ## 2026-12-10 — `MEAS-2026-12` Step 1 + Step 2: the content instrument is **VALID** (real CER 5.3%), and the S1.10 `0/7` is a **battery-domain artifact**
 
 **Result (executable, evidence committed):**
@@ -27,6 +44,25 @@
 **What must change:** "the renderer cannot produce intelligible sequences" was **never measured**. Any future G_word/G_syllable claim requires a battery with real onsets/codas (full syllables, real durations), scored against this validated instrument. Recorded as the next measurement step, not as a renderer verdict.
 
 **Corrected citation:** So, Xu, Cao & Mok 2025 (Interspeech, DOI 10.21437/interspeech.2025-1882) *built* two Cantonese MFA models; they are not in the official MFA model zoo (locally verified) — the audit doc has been corrected accordingly.
+
+### Consequence 3 — the renderer's side of the number now exists (full-syllable battery)
+
+`DSS_project/measure_dss_gword.py` builds the battery the `0/7` question actually needs: real Cantonese **syllables with onset + nucleus + coda**, restricted to what `render_sentence_runtime.build_sentence` can actually produce, then scores three arms with the frozen instrument (real singing / DSS render / same syllables shuffled).
+
+| Arm | `yueding` fragments (n=6, has real audio) | CLS lyric fragments (n=40) |
+|:--|:--:|:--:|
+| real singing | **CER 0.000** (6/6 exact) | — |
+| DSS render | **CER 1.000**, 6/6 collapse to one filler ("嗯") | **CER 1.000**, 39/40 "嗯", 1/40 "但系" |
+| DSS, syllables shuffled | **CER 1.000**, 6/6 collapse | **CER 1.000**, 40/40 collapse |
+| text-information gain (perm − dss) | **0.000** | **0.000** |
+
+Evidence: `measure_dss_gword_yueding_out.json`, `measure_dss_gword_cls_out.json`. The renders are healthy audio (1.35 s, peak 0.80, RMS 0.163, non-silent, no NaN), and a probe across 2–10 syllables at 150 Hz / 300 Hz collapses to one filler every time — so this is not a length, register or silence artifact.
+
+**Reading:** on material the renderer *can* produce, its output is **not distinguishable from a syllable-shuffled control** by the validated instrument — i.e. no measurable text content — against 0.000 on the same real fragments and 0.053 on real full-song singing. Diagnostic only: not a gate, not a substitute for the ear.
+
+**Scope limit (must not be dropped when quoting this):** the renderer covers ~52.5 % of the `yueding` syllable tokens (163/305) and ~40.4 % of CLS lyric tokens (7723/19134). Missing: affricates z/c, fricatives s/f, lateral l, **all** `ng` onsets, final stops p/t/k, and the yu/oe finals. The 1.000 above is measured **inside the renderable subset**, so it is not a penalty for absent phones — it is the best case the current inventory allows.
+
+**Recorded defect (not fixed here):** `tools/jyutping.py` maps an `ng` onset to `"?"`, but `render_sentence_runtime.build_sentence` raises `ValueError: unsupported onset: '?'` (`NASAL_PLACE` has only m/n/ŋ). The local player therefore fails on any ng-initial syllable (我 / 眼 / 屋 …), which the `"ma1 nei5 hou2"` example never exercises.
 
 ## 2026-12-10 — Owner route ruling: **instrument-first** (`MEAS-2026-12`), SRC-C stays not started
 
