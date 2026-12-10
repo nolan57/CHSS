@@ -1,0 +1,574 @@
+{
+ "schema": "meas/dss-gword/1",
+ "experiment": "MEAS-2026-12 diagnosis — full-syllable battery vs real",
+ "date": "2026-12-10T20:03:25",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "instrument": {
+  "gate_verdict": "VALID",
+  "gate_real_singing_cer": 0.053,
+  "asr_model": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B"
+ },
+ "battery": {
+  "source": "yueding",
+  "source_ref": "D:\\Docs\\target\\yueding\\yueding_441.ds",
+  "lexicon": null,
+  "wav": "D:\\Docs\\target\\yueding\\yueding_441.wav",
+  "ds_sha256_16": "2dfc8d86a72341ef",
+  "min_syllables": 4,
+  "gap_break_s": 0.25,
+  "seed": 20261210,
+  "n_lines": 6,
+  "tone": "all syllables rendered with tone=1 (dataset has no tone labels here): this battery tests articulation/content, not tone",
+  "register": "base_f0 = median F0 of the real segment (pyin)",
+  "inventory": "render_sentence_runtime.build_sentence only (onsets b p d t g k m n ng h w j; finals a aau ai au e ei eoi i iu o ou u ui; codas m n ng)"
+ },
+ "summary": {
+  "real_reference": {
+   "n": 6,
+   "cer_micro": 0.0,
+   "cer_mean": 0.0,
+   "collapsed": "0/6",
+   "len_ratio_mean": 1.0
+  },
+  "dss": {
+   "n": 6,
+   "cer_micro": 1.0,
+   "cer_mean": 1.0,
+   "collapsed": "6/6",
+   "len_ratio_mean": 0.233
+  },
+  "dss_permuted": {
+   "n": 6,
+   "cer_micro": 1.0,
+   "cer_mean": 1.0,
+   "collapsed": "6/6",
+   "len_ratio_mean": 0.233
+  },
+  "text_information_gain_mean": 0.0,
+  "real_singing_baseline_cer": 0.053,
+  "inventory_coverage": {
+   "feasible_fragments": 6,
+   "skipped_fragments": 86,
+   "syllables": 305,
+   "renderable_syllables": 160,
+   "rate": 0.5246,
+   "skipped_examples": [
+    "還記",
+    "當天",
+    "館",
+    "門牌",
+    "還",
+    "態"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "text": "忘掉天地",
+   "ref": "忘掉天地",
+   "n_syl": 4,
+   "base_f0": 364.4,
+   "dur_dss_s": 1.35,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "iu",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "t",
+     "i:u"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "t",
+     "ei"
+    ]
+   ],
+   "t0": 85.002,
+   "t1": 86.779,
+   "dur_real_s": 1.776,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "忘掉天地",
+    "n_hyp": 4,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 1,
+   "text": "看漫天黃",
+   "ref": "看漫天黄",
+   "n_syl": 4,
+   "base_f0": 417.4,
+   "dur_dss_s": 1.535,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "o",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "w",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɔ:",
+     "n"
+    ],
+    [
+     "m",
+     "a:",
+     "n"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "w",
+     "ɔ:",
+     "ŋ"
+    ]
+   ],
+   "t0": 92.77,
+   "t1": 94.232,
+   "dur_real_s": 1.463,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "看漫天黄",
+    "n_hyp": 4,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 2,
+   "text": "仍未忘跟你",
+   "ref": "仍未忘跟你",
+   "n_syl": 5,
+   "base_f0": 369.7,
+   "dur_dss_s": 1.795,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "k",
+     "ɐ",
+     "n"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "t0": 115.165,
+   "t1": 116.686,
+   "dur_real_s": 1.521,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "仍未忘跟你",
+    "n_hyp": 5,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 3,
+   "text": "忘掉天地",
+   "ref": "忘掉天地",
+   "n_syl": 4,
+   "base_f0": 363.4,
+   "dur_dss_s": 1.35,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "iu",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "t",
+     "i:u"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "t",
+     "ei"
+    ]
+   ],
+   "t0": 186.973,
+   "t1": 188.726,
+   "dur_real_s": 1.753,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "忘掉天地",
+    "n_hyp": 4,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 4,
+   "text": "看漫天黃",
+   "ref": "看漫天黄",
+   "n_syl": 4,
+   "base_f0": 417.4,
+   "dur_dss_s": 1.535,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "o",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "w",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɔ:",
+     "n"
+    ],
+    [
+     "m",
+     "a:",
+     "n"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "w",
+     "ɔ:",
+     "ŋ"
+    ]
+   ],
+   "t0": 194.728,
+   "t1": 196.18,
+   "dur_real_s": 1.451,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "看漫天黄",
+    "n_hyp": 4,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 5,
+   "text": "仍未忘跟你",
+   "ref": "仍未忘跟你",
+   "n_syl": 5,
+   "base_f0": 371.9,
+   "dur_dss_s": 1.795,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "k",
+     "ɐ",
+     "n"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "t0": 217.101,
+   "t1": 218.691,
+   "dur_real_s": 1.591,
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "real": {
+    "hyp": "仍未忘跟你",
+    "n_hyp": 5,
+    "len_ratio": 1.0,
+    "cer": 0.0,
+    "collapsed": false
+   },
+   "text_info_gain": 0.0
+  }
+ ],
+ "caveats": [
+  "Diagnostic only; not an acceptance gate and not a substitute for the owner's ear (2026-10-30 ASR retirement, PERCEPTUAL AUTHORITY).",
+  "Restricted to the renderer's supported inventory: affricates (z/c), fricatives (s/f), lateral l, final stops (p/t/k) and the finals yu/oe are excluded, so this is a floor-friendly subset.",
+  "Tone is held at 1 for every syllable; melody and tone are not being measured here."
+ ]
+}

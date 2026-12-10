@@ -1,0 +1,3021 @@
+{
+ "schema": "meas/dss-gword/1",
+ "experiment": "MEAS-2026-12 diagnosis — lyric-corpus battery (no real audio)",
+ "date": "2026-12-10T20:42:09",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "instrument": {
+  "gate_verdict": "VALID",
+  "gate_real_singing_cer": 0.053,
+  "asr_model": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B"
+ },
+ "battery": {
+  "source": "cls",
+  "source_ref": "D:\\Docs\\CLS\\**\\*.txt",
+  "lexicon": "D:\\Docs\\SOFA\\dictionary\\cv19_val_lexicon_v3_sofa.dict",
+  "wav": null,
+  "ds_sha256_16": null,
+  "min_syllables": 4,
+  "gap_break_s": 0.25,
+  "seed": 20261210,
+  "n_lines": 40,
+  "tone": "all syllables rendered with tone=1 (dataset has no tone labels here): this battery tests articulation/content, not tone",
+  "register": "base_f0 = 220.0 Hz (fixed; no real audio)",
+  "inventory": "render_sentence_runtime.build_sentence only (onsets b p d t g k m n ng h w j; finals a aau ai au e ei eoi i iu o ou u ui; codas m n ng)"
+ },
+ "summary": {
+  "real_reference": null,
+  "dss": {
+   "n": 40,
+   "cer_micro": 1.0,
+   "cer_mean": 1.0,
+   "collapsed": "39/40",
+   "len_ratio_mean": 0.233
+  },
+  "dss_permuted": {
+   "n": 40,
+   "cer_micro": 1.0,
+   "cer_mean": 1.0,
+   "collapsed": "40/40",
+   "len_ratio_mean": 0.23
+  },
+  "text_information_gain_mean": 0.0,
+  "real_singing_baseline_cer": 0.053,
+  "inventory_coverage": {
+   "feasible_fragments": 147,
+   "skipped_fragments": 4617,
+   "syllables": 19134,
+   "renderable_syllables": 7723,
+   "rate": 0.4036,
+   "skipped_examples": [
+    "許多",
+    "往",
+    "夢",
+    "每點緊",
+    "腦",
+    "可"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "text": "今天仍感悲痛",
+   "ref": "今天仍感悲痛",
+   "n_syl": 6,
+   "base_f0": 220.0,
+   "dur_dss_s": 2.18,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "p",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "ɐ",
+     "m"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "k",
+     "ɐ",
+     "m"
+    ],
+    [
+     "p",
+     "ei"
+    ],
+    [
+     "tʰ",
+     "ʊ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 1,
+   "text": "當天無限",
+   "ref": "当天无限",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.425,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "m",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "h",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "t",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "m",
+     "ou"
+    ],
+    [
+     "h",
+     "a:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 2,
+   "text": "期望到到有",
+   "ref": "期望到到有",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.445,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "kʰ",
+     "ei"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "t",
+     "ou"
+    ],
+    [
+     "t",
+     "ou"
+    ],
+    [
+     "j",
+     "ɐu"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 3,
+   "text": "去起舞琴",
+   "ref": "去起舞琴",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.125,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "eoi",
+     "tone": 1
+    },
+    {
+     "onset": "h",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɵy"
+    ],
+    [
+     "h",
+     "ei"
+    ],
+    [
+     "m",
+     "ou"
+    ],
+    [
+     "kʰ",
+     "ɐ",
+     "m"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 4,
+   "text": "看但看到",
+   "ref": "看但看到",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.34,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "o",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "o",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɔ:",
+     "n"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ],
+    [
+     "h",
+     "ɔ:",
+     "n"
+    ],
+    [
+     "t",
+     "ou"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 5,
+   "text": "茫茫然到",
+   "ref": "茫茫然到",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.495,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "j",
+     "i:",
+     "n"
+    ],
+    [
+     "t",
+     "ou"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 6,
+   "text": "無言地問",
+   "ref": "无言地问",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.365,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "ou"
+    ],
+    [
+     "j",
+     "i:",
+     "n"
+    ],
+    [
+     "t",
+     "ei"
+    ],
+    [
+     "m",
+     "ɐ",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 7,
+   "text": "未變異但",
+   "ref": "未变异但",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.32,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "p",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "p",
+     "i:",
+     "n"
+    ],
+    [
+     "j",
+     "i:"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 8,
+   "text": "你偷偷輕輕",
+   "ref": "你偷偷轻轻",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.51,
+   "specs": [
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "au",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "au",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "h",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "h",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "tʰ",
+     "ɐu"
+    ],
+    [
+     "tʰ",
+     "ɐu"
+    ],
+    [
+     "h",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "h",
+     "ɪ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 9,
+   "text": "天空天空",
+   "ref": "天空天空",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.46,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "h",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "h",
+     "ʊ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 10,
+   "text": "凝望你輕",
+   "ref": "凝望你轻",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.44,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "h",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "h",
+     "ɪ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 11,
+   "text": "點點講通透",
+   "ref": "点点讲通透",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.82,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "k",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "au",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "t",
+     "i:",
+     "m"
+    ],
+    [
+     "t",
+     "i:",
+     "m"
+    ],
+    [
+     "k",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "ɐu"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "哦",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 12,
+   "text": "去未淡忘",
+   "ref": "去未淡忘",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.35,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "eoi",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɵy"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "t",
+     "a:",
+     "m"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 13,
+   "text": "悶氣佈滿",
+   "ref": "闷气布满",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.345,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "p",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "u:",
+     "n"
+    ],
+    [
+     "h",
+     "ei"
+    ],
+    [
+     "p",
+     "ou"
+    ],
+    [
+     "m",
+     "u:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 14,
+   "text": "腰共舞忘",
+   "ref": "腰共舞忘",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.36,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "iu",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "m",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "o",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "i:u"
+    ],
+    [
+     "k",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "m",
+     "ou"
+    ],
+    [
+     "m",
+     "ɔ:",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 15,
+   "text": "孤單緩緩",
+   "ref": "孤单缓缓",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.37,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "w",
+     "final": "u",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "w",
+     "final": "u",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "u:"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ],
+    [
+     "w",
+     "u:",
+     "n"
+    ],
+    [
+     "w",
+     "u:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 16,
+   "text": "然後你又",
+   "ref": "然后你又",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.105,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "au",
+     "tone": 1
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "i:",
+     "n"
+    ],
+    [
+     "h",
+     "ɐu"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "j",
+     "ɐu"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 17,
+   "text": "天地每天",
+   "ref": "天地每天",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.345,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "ei",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "ui",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "t",
+     "ei"
+    ],
+    [
+     "m",
+     "u:i"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 18,
+   "text": "看微微燈",
+   "ref": "看微微灯",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.35,
+   "specs": [
+    {
+     "onset": "h",
+     "final": "o",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "h",
+     "ɔ:",
+     "n"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "t",
+     "ɐ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 19,
+   "text": "更彎今天起",
+   "ref": "更弯今天起",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.74,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "w",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "h",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "ɐ",
+     "ŋ"
+    ],
+    [
+     "w",
+     "a:",
+     "n"
+    ],
+    [
+     "k",
+     "ɐ",
+     "m"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "h",
+     "ei"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 20,
+   "text": "今天你好嗎你",
+   "ref": "今天你好吗你",
+   "n_syl": 6,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.905,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "h",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "ɐ",
+     "m"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "h",
+     "ou"
+    ],
+    [
+     "m",
+     "a:"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 21,
+   "text": "擁抱萬個夢兒",
+   "ref": "拥抱万个梦儿",
+   "n_syl": 6,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.98,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "p",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "k",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "pʰ",
+     "ou"
+    ],
+    [
+     "m",
+     "a:",
+     "n"
+    ],
+    [
+     "k",
+     "ɔ:"
+    ],
+    [
+     "m",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "j",
+     "i:"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.167,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 22,
+   "text": "孤單背影",
+   "ref": "孤单背影",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.27,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "p",
+     "final": "ui",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "u:"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ],
+    [
+     "p",
+     "u:i"
+    ],
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 23,
+   "text": "到今天還要共你",
+   "ref": "到今天还要共你",
+   "n_syl": 7,
+   "base_f0": 220.0,
+   "dur_dss_s": 2.325,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "w",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "iu",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "t",
+     "ou"
+    ],
+    [
+     "k",
+     "ɐ",
+     "m"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "w",
+     "a:",
+     "n"
+    ],
+    [
+     "j",
+     "i:u"
+    ],
+    [
+     "k",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.143,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.143,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 24,
+   "text": "天又能共你",
+   "ref": "天又能共你",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.75,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    },
+    {
+     "onset": "n",
+     "final": "a",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ],
+    [
+     "j",
+     "ɐu"
+    ],
+    [
+     "n",
+     "ɐ",
+     "ŋ"
+    ],
+    [
+     "k",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 25,
+   "text": "有他跟他",
+   "ref": "有他跟他",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.14,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɐu"
+    ],
+    [
+     "tʰ",
+     "a:"
+    ],
+    [
+     "k",
+     "ɐ",
+     "n"
+    ],
+    [
+     "tʰ",
+     "a:"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 26,
+   "text": "人已擁有",
+   "ref": "人已拥有",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.18,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɐ",
+     "n"
+    ],
+    [
+     "j",
+     "i:"
+    ],
+    [
+     "j",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "j",
+     "ɐu"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 27,
+   "text": "恭喜有他跟你今",
+   "ref": "恭喜有他跟你今",
+   "n_syl": 7,
+   "base_f0": 220.0,
+   "dur_dss_s": 2.175,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "h",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "h",
+     "ei"
+    ],
+    [
+     "j",
+     "ɐu"
+    ],
+    [
+     "tʰ",
+     "a:"
+    ],
+    [
+     "k",
+     "ɐ",
+     "n"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "k",
+     "ɐ",
+     "m"
+    ]
+   ],
+   "dss": {
+    "hyp": "但系",
+    "n_hyp": 2,
+    "len_ratio": 0.286,
+    "cer": 1.0,
+    "collapsed": false
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.143,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 28,
+   "text": "也許孤單",
+   "ref": "也许孤单",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.09,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "a",
+     "tone": 1
+    },
+    {
+     "onset": "h",
+     "final": "eoi",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "a:"
+    ],
+    [
+     "h",
+     "ɵy"
+    ],
+    [
+     "k",
+     "u:"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 29,
+   "text": "晚無故變",
+   "ref": "晚无故变",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.395,
+   "specs": [
+    {
+     "onset": "m",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "m",
+     "final": "ou",
+     "tone": 1
+    },
+    {
+     "onset": "k",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "p",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "m",
+     "a:",
+     "n"
+    ],
+    [
+     "m",
+     "ou"
+    ],
+    [
+     "k",
+     "u:"
+    ],
+    [
+     "p",
+     "i:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 30,
+   "text": "個他每夜",
+   "ref": "个他每夜",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.055,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "m",
+     "final": "ui",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "e",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "ɔ:"
+    ],
+    [
+     "tʰ",
+     "a:"
+    ],
+    [
+     "m",
+     "u:i"
+    ],
+    [
+     "j",
+     "ɛ:"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 31,
+   "text": "同幻變皆空",
+   "ref": "同幻变皆空",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.74,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "w",
+     "final": "a",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "p",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "k",
+     "final": "ai",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "h",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "tʰ",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "w",
+     "a:",
+     "n"
+    ],
+    [
+     "p",
+     "i:",
+     "n"
+    ],
+    [
+     "k",
+     "a:i"
+    ],
+    [
+     "h",
+     "ʊ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 32,
+   "text": "夜到永恆",
+   "ref": "夜到永恒",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.19,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "e",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "w",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "h",
+     "final": "a",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɛ:"
+    ],
+    [
+     "t",
+     "ou"
+    ],
+    [
+     "w",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "h",
+     "ɐ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 33,
+   "text": "部你也會",
+   "ref": "部你也会",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.025,
+   "specs": [
+    {
+     "onset": "p",
+     "final": "ou",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "a",
+     "tone": 1
+    },
+    {
+     "onset": "w",
+     "final": "ui",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "p",
+     "ou"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "j",
+     "a:"
+    ],
+    [
+     "w",
+     "u:i"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 34,
+   "text": "回味你夢",
+   "ref": "回味你梦",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.275,
+   "specs": [
+    {
+     "onset": "w",
+     "final": "ui",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "m",
+     "final": "u",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "w",
+     "u:i"
+    ],
+    [
+     "m",
+     "ei"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "m",
+     "ʊ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 35,
+   "text": "意義當天",
+   "ref": "意义当天",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.24,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "i:"
+    ],
+    [
+     "j",
+     "i:"
+    ],
+    [
+     "t",
+     "ɔ:",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "i:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 36,
+   "text": "已淡你永",
+   "ref": "已淡你永",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.285,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "m"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "w",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "i:"
+    ],
+    [
+     "t",
+     "a:",
+     "m"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "w",
+     "ɪ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 37,
+   "text": "見你但有你",
+   "ref": "见你但有你",
+   "n_syl": 5,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.62,
+   "specs": [
+    {
+     "onset": "k",
+     "final": "i",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    },
+    {
+     "onset": "t",
+     "final": "a",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "n"
+    },
+    {
+     "onset": "j",
+     "final": "au",
+     "tone": 1
+    },
+    {
+     "onset": "n",
+     "final": "ei",
+     "tone": 1
+    }
+   ],
+   "phones": [
+    [
+     "k",
+     "i:",
+     "n"
+    ],
+    [
+     "n",
+     "ei"
+    ],
+    [
+     "t",
+     "a:",
+     "n"
+    ],
+    [
+     "j",
+     "ɐu"
+    ],
+    [
+     "n",
+     "ei"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.2,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 38,
+   "text": "太多年年",
+   "ref": "太多年年",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.39,
+   "specs": [
+    {
+     "onset": "t",
+     "final": "ai",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "t",
+     "final": "o",
+     "tone": 1,
+     "aspirated": true
+    },
+    {
+     "onset": "n",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "n",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    }
+   ],
+   "phones": [
+    [
+     "tʰ",
+     "a:i"
+    ],
+    [
+     "t",
+     "ɔ:"
+    ],
+    [
+     "n",
+     "i:",
+     "n"
+    ],
+    [
+     "n",
+     "i:",
+     "n"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  },
+  {
+   "i": 39,
+   "text": "仍然疼痛",
+   "ref": "仍然疼痛",
+   "n_syl": 4,
+   "base_f0": 220.0,
+   "dur_dss_s": 1.5,
+   "specs": [
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "j",
+     "final": "i",
+     "tone": 1,
+     "coda": "n"
+    },
+    {
+     "onset": "t",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    },
+    {
+     "onset": "t",
+     "final": "u",
+     "tone": 1,
+     "aspirated": true,
+     "coda": "ŋ"
+    }
+   ],
+   "phones": [
+    [
+     "j",
+     "ɪ",
+     "ŋ"
+    ],
+    [
+     "j",
+     "i:",
+     "n"
+    ],
+    [
+     "tʰ",
+     "ʊ",
+     "ŋ"
+    ],
+    [
+     "tʰ",
+     "ʊ",
+     "ŋ"
+    ]
+   ],
+   "dss": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "perm": {
+    "hyp": "嗯",
+    "n_hyp": 1,
+    "len_ratio": 0.25,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "text_info_gain": 0.0
+  }
+ ],
+ "caveats": [
+  "Diagnostic only; not an acceptance gate and not a substitute for the owner's ear (2026-10-30 ASR retirement, PERCEPTUAL AUTHORITY).",
+  "Restricted to the renderer's supported inventory: affricates (z/c), fricatives (s/f), lateral l, final stops (p/t/k) and the finals yu/oe are excluded, so this is a floor-friendly subset.",
+  "Tone is held at 1 for every syllable; melody and tone are not being measured here."
+ ]
+}
