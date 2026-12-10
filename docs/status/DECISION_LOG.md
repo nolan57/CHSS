@@ -8,6 +8,38 @@
 
 ## Entries
 
+## 2026-12-10 — The `CER 1.000` is explained one layer below the renderer: the certified area functions carry the **zh** vowel space (283 Hz of F2), not the Cantonese one (1798 Hz)
+
+**What was tested.** `DSS_project/measure_vowel_identity.py` measures formants at three levels with separately validated instruments, read-only, no engine change:
+
+| Level | Instrument | Validation |
+|:--|:--|:--|
+| geometry | FDTD reference transfer on the exact 44-seg array the runtime feeds the waveguide (`a44_of`) | exact on the uniform-tube closed form: 491.4 / 1474.3 / 2457.1 Hz → 491 / 1474 / 2457 |
+| real singing | LPC 16 kHz / order 18 / 25 ms | synthetic pulse-train vowels at F0=220: mean \|ΔF1\| 34 Hz, \|ΔF2\| 55 Hz |
+| render | 200-Hz band energy only | LPC is **not** applied to the render — at F0=220 the harmonic spacing (220 Hz) exceeds the F1–F2 separation, so the estimate tracks F0 (704 Hz at 220 Hz → 501 Hz at 120 Hz). An earlier 0/10 LPC identity number on the render was this artefact and is withdrawn. |
+
+**Result 1 — the inversion is faithful.** `a44_of()` reproduces the frozen geo-lib **zh** anchors `yue_identity.LEGACY_ZH_VOWELS` to **8 Hz max absolute error** (a 637/1494 vs 645/1494; i 493/1593 vs 490/1593; u 459/1310 vs 462/1305; e 552/1483 vs 548/1481; o 583/1333 vs 580/1329). So the target→area→tract channel is not broken.
+
+**Result 2 — the targets are the wrong language's vowel space.** Against the D-YUE-01 normative **PolyU** medians (`yue_identity.vowel_anchor`):
+
+| vowel | tract F1/F2 | PolyU F1/F2 | ΔF1 | ΔF2 | pulled inward |
+|:--|:--|:--|--:|--:|:--:|
+| a | 637 / 1494 | 1037 / 1469 | −400 | +25 | no |
+| e | 552 / 1483 | 642 / 1874 | −90 | **−391** | yes |
+| i | 493 / 1593 | 259 / 2670 | +234 | **−1077** | yes |
+| o | 583 / 1333 | 598 / 936 | −15 | **+397** | yes |
+| u | 459 / 1310 | 313 / 872 | +146 | **+438** | yes |
+
+**F2 span across the five anchored vowels: tract 283 Hz vs PolyU 1798 Hz — a 6.4× compression** (mean |ΔF2| 466 Hz). This is the registered limitation in `pcf1_yue.json` (`a/i/u/o keep the B-b-04 archetype blends … pending future pilot rounds`), now with a measured cost. `oe` and `yu` have anchors but **no runtime inventory at all**.
+
+**Result 3 — the renderer is not the defect at this level.** All **13/13** rendered finals place their dominant 300–2600 Hz band within 300 Hz of their own geometry's F1, i.e. the rendered audio faithfully reproduces the (compressed) geometry. Against one real Cantonese singer (`yueding`), Lobanov-normalised F1/F2 nearest-neighbour identity is **3/11** (chance 0.091), F2 Spearman 0.57, F1 0.67.
+
+**Consequence for the `1.000` CER.** With 283 Hz of F2 separation the five anchored vowels are one acoustic class; an ASR reader cannot recover text from them regardless of timing, onsets or codas. The content battery's collapse to a single filler is therefore **upstream of the renderer**, at the vowel-identity targets — which also explains why the pre-render battery (nuclei only, 450 ms steady) failed the same way.
+
+**Open question (recorded, not answered).** A textbook /i/ tube in the same solver (17.5 cm, 3 cm², 0.3 cm² constriction at 13 cm) yields 285 / 1535 / 2477 vs the PolyU 259 / 2670 — F2 still ~700 Hz low. One configuration is not a ceiling proof, but the gap is large enough that a **structural** cause (tract-length/constriction model, not just targets) must be ruled out before any target re-derivation is claimed to close it.
+
+**Not changed:** no engine code, no gate, no render; the instrument stays diagnostic-only; SRC-B REJECT and the `LF_TEMPORAL_STRUCTURE_DEFICIT` falsification stand. Evidence: `DSS_project/measure_vowel_identity_out.json`.
+
 ## 2026-12-10 — Owner goal ruling: **overall pleasantness is the goal, an extreme physical basis is the path**
 
 **Decision (owner, verbatim):** 「物理优先和整体好听不是矛盾，极致的物理基础上可以建立起整体好听，整体好听依然是目标，但保持项目架构，并不完全排斥架构外的构件。」
