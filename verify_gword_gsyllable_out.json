@@ -1,0 +1,56 @@
+{
+ "schema": "meas/gword-gate/1",
+ "experiment": "MEAS-2026-12 Step 2 (frozen gate)",
+ "date": "2026-12-10T19:22:18",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "calibration_source": {
+  "path": "D:\\Docs\\SS\\DSS_project\\measure_gword_calibration_out.json",
+  "file_sha256_16": "246f64838d9ce978",
+  "battery_sha256_16": "c58a4e25d55db18d",
+  "asr_model": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B",
+  "asr_manifest_sha256_16": "459b644786d14baa"
+ },
+ "authority": "diagnostic only — not an acceptance gate; does not override the owner's ear (2026-10-30 ASR retirement, PERCEPTUAL AUTHORITY)",
+ "verdict": "VALID",
+ "G_word_instrument": "PASS",
+ "measured": {
+  "cer_real_micro": 0.053,
+  "cer_perm_micro": 0.7739,
+  "cer_other_micro": 1.3852,
+  "n_lines": 42,
+  "n_chars": 283,
+  "det_rate": 1.0
+ },
+ "frozen_thresholds": {
+  "V1_min_relative_improvement": 3.0,
+  "V1_min_absolute_improvement": 0.15,
+  "V2_max_real_cer": 0.2,
+  "V3_min_determinism": 0.95
+ },
+ "checks": {
+  "V1_discriminability": {
+   "pass": true,
+   "relative_improvement": 14.6,
+   "absolute_improvement": 0.7209,
+   "detail": "perm/real=14.6x (need >=3.0x), perm-real=0.721 (need >=0.15)"
+  },
+  "V2_headroom": {
+   "pass": true,
+   "detail": "real CER=0.053 (need <=0.2); distance to random=1.0 is 0.947"
+  },
+  "V3_determinism": {
+   "pass": true,
+   "detail": "det_rate=1.0 (need >=0.95)"
+  },
+  "V4_alignment_tier": {
+   "pass": null,
+   "tier": "DEGRADED_EVENT_LEVEL",
+   "detail": "No independent boundary reference for Cantonese singing is available locally: MFA ships no Cantonese acoustic model (mfa model download acoustic cantonese fails, MFA 3.3.9); the only Cantonese aligner present is the local SOFA checkpoint (ckpt/cantonese), and the existing yueding TextGrid/transcriptions.csv is SOFA-derived, so it cannot serve as a reference for itself. Per DR §5 V4 the instrument degrades to event/syllable level: use CER + syllable-count/error-type analysis, not boundary MAE."
+  },
+  "V0_noise_floor": {
+   "pass": true,
+   "detail": "white noise must not be transcribed as the lyrics; min noise CER=1.0"
+  }
+ },
+ "permission": "DSS G_word numbers MAY be issued as diagnostics (not acceptance)."
+}

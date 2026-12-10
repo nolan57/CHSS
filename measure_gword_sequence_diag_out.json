@@ -1,0 +1,305 @@
+{
+ "schema": "meas/gword-sequence-diag/1",
+ "experiment": "MEAS-2026-12 diagnosis (read-only, existing renders)",
+ "date": "2026-12-10T19:25:20",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "instrument": {
+  "gate": "D:\\Docs\\SS\\DSS_project\\verify_gword_gsyllable_out.json",
+  "verdict": "VALID",
+  "real_singing_cer_baseline": 0.053,
+  "asr_model": "D:/Docs/SoulX-Singer/pretrained_models/SoulX-Singer-Preprocess/Qwen3-ASR-1.7B"
+ },
+ "battery_sha256": "998da942394520e69dd34e58ed31c51bde46df9c1ea8e4138ce688c6d38b54fb",
+ "summary_phase_b_sequence": {
+  "A": {
+   "n": 7,
+   "cer_mean": 1.0,
+   "cer_min": 1.0,
+   "len_ratio_mean": 0.333,
+   "collapsed": "7/7"
+  },
+  "B": {
+   "n": 7,
+   "cer_mean": 1.0,
+   "cer_min": 1.0,
+   "len_ratio_mean": 0.333,
+   "collapsed": "7/7"
+  }
+ },
+ "summary_other_groups": {
+  "A": {
+   "n": 4,
+   "cer_mean": 1.0,
+   "cer_min": 1.0,
+   "len_ratio_mean": 1.0,
+   "collapsed": "4/4"
+  },
+  "B": {
+   "n": 4,
+   "cer_mean": 1.0,
+   "cer_min": 1.0,
+   "len_ratio_mean": 1.0,
+   "collapsed": "4/4"
+  }
+ },
+ "rows": [
+  {
+   "item_id": "PB-0-回拋兆",
+   "ref": "回抛兆",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "我",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "我",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-1-回拋侶",
+   "ref": "回抛侣",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "我",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "我",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-2-得不拋",
+   "ref": "得不抛",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-3-回做侶",
+   "ref": "回做侣",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "哦",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "哦",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-4-兆不地",
+   "ref": "兆不地",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-5-回波不",
+   "ref": "回波不",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "PB-6-地拋做",
+   "ref": "地抛做",
+   "group": "phase_b_sequence",
+   "battery_domain": "DR-2 s12 P2 harness (constant F0, 3 vowel units, no onset/coda) -- the material that produced the 'uniform sustained vowel' percept",
+   "duration_s": 1.47,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 3,
+    "n_hyp": 1,
+    "len_ratio": 0.333,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "RV-220-a",
+   "ref": "",
+   "group": "register_vowel",
+   "battery_domain": "isolates vowel identity and register; level tone",
+   "duration_s": 0.31,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "RV-340-i",
+   "ref": "",
+   "group": "register_vowel",
+   "battery_domain": "isolates vowel identity and register; level tone",
+   "duration_s": 0.31,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "T3-i",
+   "ref": "",
+   "group": "tone",
+   "battery_domain": "Cantonese tone contour on a sustained final",
+   "duration_s": 0.31,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  },
+  {
+   "item_id": "C-ŋ",
+   "ref": "",
+   "group": "coda",
+   "battery_domain": "coda inventory on /a/",
+   "duration_s": 0.44,
+   "A": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   },
+   "B": {
+    "hyp": "嗯",
+    "n_ref": 0,
+    "n_hyp": 1,
+    "len_ratio": 1.0,
+    "cer": 1.0,
+    "collapsed": true
+   }
+  }
+ ],
+ "interpretation": [
+  "phase_b_sequence rows are DR-2 §12 P2 material: final-vowel units only, constant F0, no onset/coda phonemes. The intended lyric is therefore not identifiable from the audio by construction, so a high CER here is a statement about the battery domain, not a measurement of the renderer's sequence intelligibility.",
+  "The A/B comparison is still valid as a comparison: both arms carry the same phoneme domain, so 'no difference' stands.",
+  "G_word numbers are diagnostic only (2026-10-30 ASR retirement, PERCEPTUAL AUTHORITY)."
+ ]
+}
