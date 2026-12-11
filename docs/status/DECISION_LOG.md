@@ -8,6 +8,36 @@
 
 ## Entries
 
+## 2026-12-11 — Audit step 3 executed: the five male PolyU vowels are hit to **1.6 Hz** at the runtime 0.175 m — and the formants do **not** identify the tract
+
+**What ran.** `DSS_project/analyze_vowel_retarget.py` (evidence `analyze_vowel_retarget_out.json`): acoustic-sensitivity retarget of the five certified `a44_of()` areas onto the **male** D-YUE-01 anchors, with `dF/dlnA` by central differences on `tract.ref_fd_solver.reference_tract_transfer`, Gauss–Newton in log-area space, curvature penalty `‖D2·u‖²`, 44 free segments, tract length fixed at the runtime 0.175 m, final verification on 2001 frequency points. λ is swept from smoothest to least smooth; all five vowels already pass at the smoothest setting λ=0.1, so the fit is not achieved by large unfettered steps. Two complete runs reproduce every fitted number to the printed precision (only the `date` field differs).
+
+**Result (male, 0.175 m).** Target / certified / retargeted, F1–F2–F3 in Hz:
+
+| vowel | target | certified | retargeted | max abs Δ |
+|:--|:--|:--|:--|--:|
+| a | 890 / 1328 / 2599 | 637 / 1494 / 2646 | 890 / 1328 / 2599 | 0.1 |
+| e | 440 / 1807 / 2665 | 552 / 1483 / 2769 | 440 / 1807 / 2665 | 0.1 |
+| i | 243 / 2219 / 3119 | 493 / 1593 / 2738 | 243 / 2219 / 3119 | 0.1 |
+| o | 457 / 773 / 2683 | 583 / 1334 / 2710 | 457 / 774 / 2683 | 0.4 |
+| u | 315 / 884 / 2580 | 459 / 1310 / 2768 | 315 / 884 / 2581 | 1.6 |
+
+Max relative error **0.064 %**; the achieved F2 span is 1445.7 Hz against the male target span 1445.8 Hz (bookkeeping, not independent validation).
+
+**Two reachability caveats are now retired — as family limits.** F3 is also matched (max |ΔF3| 1.6 Hz), so the F3 residuals of the reachability arms were a limit of their 10-parameter family, not of the lattice. And with 44 free segments every male anchor — including /a/ — is reached at the **runtime** 0.175 m, so tract length is **not a formant-reachability constraint**; the earlier "male /a/ needs 0.150 m" was the family's limit. That is *not* a licence to keep 0.175 m for anatomical reasons: the /a/ solution at 0.175 m buys F1 with a **0.47 cm² glottal-end constriction**, which is a different (and less physiological) way to get the same formants than an actual 0.150 m tract. Length is now an articulation/perception and engine question, not a formant one.
+
+**The formants are cheap; the anatomy is the constraint.** The retargeted shapes sit inside the runtime area bounds (no segment at floor or ceiling) but their max/min area ratio is **17–25** against 3.3–6.9 for the certified shapes: /a/ constricts at the glottal end (0.47 cm² @ 0.6 cm) and opens to 7.9 cm² in the mouth; /i/ is a large pharynx (8.6 cm² @ 6.6 cm) feeding a long narrow front tube with its minimum at 12.9 cm; /u/ is monotone from 9.7 cm² to a 0.39 cm² lip constriction. Only /e/ is mild (2.59 `du_l2`). These are acoustically valid and articulatorily borderline — exactly the audit R-B warning, now measured.
+
+**R-B is now a fact, not a caveat.** Three formant equations against 44 areas leave rank 3 and a **41-dimensional null space**; a 15 % area perturbation along that space moves the formants by ≤ 0.03 %. Re-solving /i/ from three structurally different starts (certified, ±22 % smooth bump, flat geometric-mean tube) returns the **same 243 / 2219 / 3119** from all three, with pairwise log-area separation up to **2.35** (≈ 10× RMS area) and the minimum area moving between 0.38 and 0.51 cm². Therefore **F1–F3 do not identify the area function**, and a formant match cannot certify a geometry. Audit step 3's deliverable is a *solution family*; picking a member needs an external articulatory prior plus the owner's ear (step 4), not a formant-error minimum.
+
+**Consequences.**
+1. The retarget is **executed as evidence**, but **no profile is adopted**: no pcf1 edit, no engine/render change, no golden re-bless, no listening claim. `analyze_vowel_retarget_out.json` is a proposal/family record.
+2. The owner-facing decision is now **which prior selects a family member** (and whether any member is worth a geometric proposal), not "can we reach the anchors" — that question is closed for the male set at 1.6 Hz.
+3. Length policy is decoupled from formant reachability; if a length change is ever made it is an engine change with its own decision, and it must be argued on articulation/perception, not on F1/F2 error.
+4. The female arm has not been run: it needs its own 0.145 m pass (and its own anchors) before any female-voice statement.
+
+**Not changed:** no engine code, `kl_renderer.py` untouched, no gate, no render, no golden re-bless, no pcf1 edit; `PHN_DIM=58`, 19→44 geometry, A12, Zbio and D-YUE-01 untouched; SRC-B REJECT and `LF_TEMPORAL_STRUCTURE_DEFICIT` stand; SRC-C/S2.0 still not started; the instrument stays diagnostic-only. Evidence: `DSS_project/analyze_vowel_retarget.py`, `DSS_project/analyze_vowel_retarget_out.json`; audit `docs/reports/DSS_Research_Audit_Vowel_Area_Retarget_2026-12-10.md` §8.1.
+
 ## 2026-12-11 — The Cantonese F1/F2 space is **inside** the certified lattice; the 283 Hz F2 span is a property of the zh area functions, not a capacity limit
 
 **Question inherited from 2026-12-10.** The vowel diagnosis left one open item: a textbook /i/ tube in the same solver landed ~700 Hz low on F2, so a **structural** cause (tract-length / constriction model) had to be excluded before a target re-derivation could be credited. Two measurement defects had to be fixed to ask that question at all:
