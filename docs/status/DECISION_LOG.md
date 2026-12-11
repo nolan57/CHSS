@@ -8,6 +8,43 @@
 
 ## Entries
 
+## 2026-12-11 — The Cantonese F1/F2 space is **inside** the certified lattice; the 283 Hz F2 span is a property of the zh area functions, not a capacity limit
+
+**Question inherited from 2026-12-10.** The vowel diagnosis left one open item: a textbook /i/ tube in the same solver landed ~700 Hz low on F2, so a **structural** cause (tract-length / constriction model) had to be excluded before a target re-derivation could be credited. Two measurement defects had to be fixed to ask that question at all:
+
+| defect | fix in this round |
+|:--|:--|
+| targets were `yue_identity.vowel_anchor` = `prototype.median`, whose `n` is **2** — one male + one female recording. /i/ F2: male 2219, female 3121, median **2670**. No single tract has F2 2670 Hz at F1 259 Hz. | per-sex anchors, each paired with its own tract length (male 0.175 m, female 0.145 m) |
+| the earlier free-44 ES never left its starting point on /a/ and /e/, so those arms measured the optimiser, not the lattice | 10-parameter smooth family (3 cm² neutral tube × global scale × 8 Gaussian constrictions on a shared width), Powell, 3 starts, 201-point search grid; every finalist re-measured on 2001 points |
+
+**Instrument.** `tract.ref_fd_solver.reference_tract_transfer`, the same solver the renderer is validated against; the 201-point search grid agrees with the 2001-point reading on all five certified areas to **≤ 0.4 Hz**. The control arm fits the frozen **zh** targets from a far start (`front` + `back` heuristics, not the answer) and lands within **≤ 18 Hz on F1/F2** (F3 ≤ 56 Hz) for 5/5 vowels — so a miss elsewhere is not the optimiser.
+
+**Result.** Signed errors to the per-sex PolyU anchors, best of three starts, verified at 2001 points:
+
+| arm | length | F1/F2 within 60 Hz | worst F1 | worst F2 |
+|:--|--:|:--|--:|--:|
+| control (frozen zh) | 0.175 m | **5/5** | −7 (/o/) | −18 (/i/) |
+| pooled medians (what the docs compared) | 0.175 m | 3/5 | **−285** (/a/) | **−282** (/i/) |
+| male anchors | 0.175 m | 4/5 | −65 (/a/) | +19 (/u/) |
+| male anchors, /a/ at **0.150 m** | 0.150 m | **5/5** | −1 | 0 |
+| female anchors | 0.145 m | **5/5** | −50 (/a/) | +19 (/a/) |
+
+The remaining male /a/ miss is a **length** effect, not a shape limit: the same fitted profile probed at 0.150–0.175 m only moves F1 by 19 Hz, but re-optimising at 0.150 m gives **889.1 / 1328.1 / 2598.2 Hz** against **890 / 1328 / 2599** — 1 Hz on all three formants. So every one of the five anchored vowels is reachable at a length inside the adult range; `summary.reachable_f1f2_all = true`.
+
+**F2 is not the ceiling.** Fixing F1 to within 50 Hz of target and maximising F2 reaches **1990–3581 Hz** across the five categories, against a largest target of 2670 Hz. Two runs sharing the same penalty-free F1 window report 1990 vs 3581 Hz, which shows the spread is optimiser basin variance, not physics — these are lower bounds, and any target below the largest value is inside the family's image.
+
+**Length alone does not close it** (`analyze_vowel_length_scaling_out.json`): holding the certified shape fixed, F2 tracks 1/L exactly (0.175 → 0.125 m: observed ratio **1.400**, pure 1/L **1.400**), but the lengths that would put F2 on the anchors are 0.126 m for male /i/ (which would push F1 to 687 Hz against a 243 Hz target) and 0.26–0.30 m for /u/, /o/ — i.e. outside any adult tract. **Shape is the missing degree of freedom, and shape is reachable.**
+
+**What this does NOT license.** The winning profiles are physiologically extreme — the male /i/ fit runs 3.4 → 0.089 → 9.2 cm² monotonically down the tract — which is exactly the non-uniqueness of Aktosun (audit R-B). This is a **reachability** result, not a retarget: do not ship these areas, and do not treat "hit 2670 Hz" as an acceptance number (audit R-D, `n = 2` anchors). The deliverable remains the audit's step 3: sensitivity-function retarget (Story 2004/2006, Kaburagi 2013, Panchapagesan & Alwan 2011) regularised towards the **certified** areas, with the unconstrained degrees of freedom reported. F3 is the residual in every arm (male /i/ −243, female /e/ −233, pooled /o/ −831) except male /a/ at 0.150 m (0 Hz), so nothing here establishes an F3 limit either — that is the next one-factor test, not a conclusion.
+
+**Consequences.**
+1. The audit's step-2 branch — "the 44-segment plane-wave lattice cannot express Cantonese point vowels" — is **not taken**. No geometry-family change, no architecture change, no frozen-contract change is implied by this round.
+2. The gap is a **calibration/retarget** problem, now bounded from both sides: the zh shapes are the cause of the 283 Hz span, and the same lattice expresses a 1446 Hz (male) / 2261 Hz (female) F2 span.
+3. Tract length becomes an explicit delivery parameter (0.145–0.175 m, 0.150 m for male /a/). Changing the runtime length is an **engine** change and needs its own decision — it is not part of a target retune.
+4. Third independent record of the same gap: the 2025 P1.0 gate evidence already stored it as `vowel_anchor_check` — `AcousticState` vs M+F anchor e2 max **1112 Hz** (/i/) in `DSS_project/verify_p1_0_primitive_out.json`. It was never read as a finding.
+
+**Not changed:** no engine code, `kl_renderer.py` untouched, no gate, no render, no golden re-bless; `PHN_DIM=58`, 19→44 geometry, A12, Zbio and D-YUE-01 all untouched; SRC-B REJECT and the `LF_TEMPORAL_STRUCTURE_DEFICIT` falsification stand; the instrument stays diagnostic-only (not a gate, not a substitute for the ear). Evidence: `DSS_project/analyze_vowel_f2_reachability_out.json`, `DSS_project/analyze_vowel_length_scaling_out.json`; mandatory pre-read: `docs/reports/DSS_Research_Audit_Vowel_Area_Retarget_2026-12-10.md`.
+
 ## 2026-12-10 — The `CER 1.000` is explained one layer below the renderer: the certified area functions carry the **zh** vowel space (283 Hz of F2), not the Cantonese one (1798 Hz)
 
 **What was tested.** `DSS_project/measure_vowel_identity.py` measures formants at three levels with separately validated instruments, read-only, no engine change:
