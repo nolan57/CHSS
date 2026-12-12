@@ -8,6 +8,25 @@
 
 ## Entries
 
+## 2026-12-12 — Owner chose **audition**; A/B package built for the five retargeted areas (verdict pending the ear)
+
+**Decision.** Faced with the step-3 result — all five male anchors hit to ≤1.6 Hz, but the area function not identified (rank 3 / 41 free dims, pairwise `du_l2` up to 2.35) — the owner chose to **listen** rather than add an articulatory prior or park the branch. That matches the standing authority order: the family cannot be closed by formant arithmetic, so the cheapest informative datum is the ear.
+
+**What was built.** `DSS_project/audition_vowel_retarget.py` → `audition_vowel_retarget_out.json` + `audition/retarget_2026-12-12/` (30 wav + `listen.html`; audio dir is git-ignored like the other listening dumps). Same production runtime, same `build_sentence`, same F0 and envelope; the **only** difference is the 44-segment area function that the runtime looks up for the final. `_a44_cache[v]` is overridden inside the process and dies with it — `pcf1`, the engine, `kl_renderer.py` and the golden render are untouched.
+
+| element | choice | why |
+|:--|:--|:--|
+| token | bare syllable, onset none, tone 1 → 40 stable frames (200 ms) | the token *is* the steady-state vowel; no onset/coda/transition confound |
+| registers | F0 150 Hz and 300 Hz | 150 Hz resolves F1 for all five targets; 300 Hz is the register the owner hears elsewhere |
+| repeats | 3 tokens, 90 ms gaps; plus `*_ABAB.wav` (current, retarget, current, retarget) | enough duration to judge; immediate alternation for A/B |
+| gain | shared peak gain per vowel/register across both arms | the A/B must not be a loudness test |
+
+**Instrument check (diagnostic, not acceptance).** The arms are clearly distinguishable — mean |Δ| 5.9–17.9 dB over 400–4200 Hz bands — and, more importantly, the *direction* is right: the rendered band change correlates with the band change predicted by the FDTD transfer functions of the two geometries at **r = 0.748–0.977** across all 10 stimuli. So the audio really carries the new tract rather than re-tinting the old one. Absolute band-shape-vs-transfer correlation is **not** used (source harmonics and tilt dominate band energy at these F0s; it is near zero for both arms and carries no information) — only the difference between arms is meaningful.
+
+**Status.** Listening aid only: the arms are labelled, not blinded, and the question is *direction* (closer to Cantonese?) not a preference threshold. Verdict is the owner's: ACCEPT / REJECT / UNDECIDED with `level: matched | not matched`. **No canonical change**: no pcf1 edit, no engine/render change, no golden re-bless, nothing adopted. The problems already documented for these shapes stand — max/min area ratio 17–25, /a/ constricted at the glottal end, /i/ an 8.6 cm² pharynx feeding a 0.38 cm² front tube — so an ACCEPT would licence a *proposal*, not a geometry adoption, and a REJECT closes the smoothest member of this family, not the family itself. The female arm still needs its own 0.145 m run.
+
+**Not changed:** `PHN_DIM=58`, 19→44 geometry, A12, Zbio, D-YUE-01; SRC-B REJECT / `LF_TEMPORAL_STRUCTURE_DEFICIT` stand; SRC-C and S2.1 not started; the instrument stays diagnostic-only. Evidence: `DSS_project/audition_vowel_retarget.py`, `DSS_project/audition_vowel_retarget_out.json`; audit `docs/reports/DSS_Research_Audit_Vowel_Area_Retarget_2026-12-10.md` §8.2; DR `docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md` §8g.
+
 ## 2026-12-11 — Audit step 3 executed: the five male PolyU vowels are hit to **1.6 Hz** at the runtime 0.175 m — and the formants do **not** identify the tract
 
 **What ran.** `DSS_project/analyze_vowel_retarget.py` (evidence `analyze_vowel_retarget_out.json`): acoustic-sensitivity retarget of the five certified `a44_of()` areas onto the **male** D-YUE-01 anchors, with `dF/dlnA` by central differences on `tract.ref_fd_solver.reference_tract_transfer`, Gauss–Newton in log-area space, curvature penalty `‖D2·u‖²`, 44 free segments, tract length fixed at the runtime 0.175 m, final verification on 2001 frequency points. λ is swept from smoothest to least smooth; all five vowels already pass at the smoothest setting λ=0.1, so the fit is not achieved by large unfettered steps. Two complete runs reproduce every fitted number to the printed precision (only the `date` field differs).

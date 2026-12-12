@@ -792,3 +792,13 @@ Verification scripts (top-level, M5.5 round): `verify_m55_engine_link.py` (M5.5-
 | `analyze_listening_agreement_out.json` (regenerated) | Gate↔listener agreement on REAL data (was `SYNTHETIC_SELFTEST`); 4 of 6 dimensions agree = 0 with opposite direction | same §12.2 |
 | `docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md` | SRC-2026-12 execution checklist (Phase 0 done; Phase 1 blocked on the pressed-axis ruling) | same |
 | `yueding_012_render/sample_learner_store.json` (existing) | Sample-Learner theta store, schema `dss-sample-learner-store/1`; thetas still dated to the pre-te-step mapping — refit is a separately registered prerequisite | `docs/design/DSS_Source_Layer_Unfreeze_DR_2026-12-06.md` §5.3 |
+
+## 2026-12-11/12 vowel-identity measurement + retarget chain (evidence only, nothing adopted)
+
+| Artifact | Role | Governing doc |
+|:--|:--|:--|
+| `measure_vowel_identity.py` + `measure_vowel_identity_out.json` | Three-layer vowel diagnosis (real LPC / render band energy / geometry FDTD): renders reproduce frozen zh anchors to ≤8 Hz, F2 span 283 Hz vs 1798 Hz PolyU, render follows its own geometry 13/13 | decision log 2026-12-10; `docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md` §8d |
+| `analyze_vowel_f2_reachability.py` + `analyze_vowel_f2_reachability_out.json` | Per-sex reachability arm (10-parameter smooth family, matched lengths): zh control 5/5 ≤18 Hz, `reachable_f1f2_all = true`, F2 headroom 1990–3581 Hz vs max target 2670 Hz | audit `docs/reports/DSS_Research_Audit_Vowel_Area_Retarget_2026-12-10.md` §8.1 (0/1) |
+| `analyze_vowel_length_scaling.py` + `analyze_vowel_length_scaling_out.json` | 1/L length-axis answer: F2 tracks 1/L exactly (ratio 1.400) but the required lengths are outside the adult range | same §8.1 |
+| `analyze_vowel_retarget.py` + `analyze_vowel_retarget_out.json` | Audit step 3: sensitivity-function retarget (`dF/dlnA`, Gauss–Newton in log-area, curvature penalty, 44 free segments, 0.175 m). All five male PolyU anchors hit to ≤1.6 Hz including F3; rank 3 / 41 null dims; three starts return identical formants with `du_l2` up to 2.35; per-vowel `shape_*` anatomy metrics (max/min 17–25) | audit §8.1; DR §8f |
+| `audition_vowel_retarget.py` + `audition_vowel_retarget_out.json` + `audition/retarget_2026-12-12/` (git-ignored wavs + `listen.html`) | A/B listening package: certified areas vs the five retargeted areas, same runtime/`build_sentence`/F0/envelope, only the process-local `_a44_cache` differs; 150/300 Hz, 3 tokens, shared gain, `*_ABAB.wav`; diagnostic check: arms differ 5.9–17.9 dB and render band change tracks the FDTD transfer change at r = 0.748–0.977. Verdict pending the owner's ear | audit §8.2; DR §8g; decision log 2026-12-12 |

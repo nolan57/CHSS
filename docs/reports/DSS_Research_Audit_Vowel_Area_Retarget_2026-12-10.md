@@ -123,7 +123,7 @@
 | 3 | 若可达 → 用敏感度函数 + 正则化重推，认证面积函数为基线；报告未约束自由度 | R-A/R-B |
 | 4 | 任何改变 canonical 渲染的落地都必须重 bless 黄金基线 + owner 试听 | PERCEPTUAL AUTHORITY |
 
-**执行状态（2026-12-11）**：0、1、3 已完成；2 **未触发**；4 尚未发生（未改 canonical 渲染）。0/1 证据 `DSS_project/analyze_vowel_f2_reachability_out.json`、`analyze_vowel_length_scaling_out.json`；3 证据 `DSS_project/analyze_vowel_retarget.py` + `analyze_vowel_retarget_out.json`（结果见 §8.1）。登记见 §8。
+**执行状态（2026-12-12）**：0、1、3 已完成；2 **未触发**；4 的**试听包**已建但 canonical 未改（§8.2，判定待 owner 耳朵）。0/1 证据 `DSS_project/analyze_vowel_f2_reachability_out.json`、`analyze_vowel_length_scaling_out.json`；3 证据 `DSS_project/analyze_vowel_retarget.py` + `analyze_vowel_retarget_out.json`（结果见 §8.1）；试听包 `DSS_project/audition_vowel_retarget.py` + `audition_vowel_retarget_out.json`（见 §8.2）。登记见 §8。
 
 ---
 
@@ -203,3 +203,20 @@
 - ⇒ **F1–F3 不识别声道**；共振峰匹配**不能**认证一个几何（R-B 由「理论告诫」升级为「实测事实」）。第 3 步的产物是一个**解族**，族内选点必须依赖外部发音先验 + owner 试听（第 4 步），不能靠共振峰误差。
 
 **状态**：仅证据与提案；未改引擎/渲染/golden/pcf1，未 bless，未试听；女声组未跑（需 0.145 m 单独一轮）。下一步是 owner 对该表的审阅 → 决定长度策略（已非共振峰驱动）与是否有任何剖面值得进入几何提案；任何改变 canonical 声音的落地都必须走第 4 步。
+
+### 8.2 第 4 步的前置：A/B 试听包（2026-12-12）
+
+**owner 决定**：面对「1.6 Hz 命中但 41 维不识别」，不先加发音先验、也不搁置，而是**先听**。理由与权威顺序一致：共振峰算术无法关闭这个解族，最便宜的信息量在耳朵上。
+
+**包**（`DSS_project/audition_vowel_retarget.py` → `audition_vowel_retarget_out.json` + `audition/retarget_2026-12-12/`，30 个 wav + `listen.html`；音频目录与其它试听 dump 一样被 `.gitignore` 覆盖）：同一套生产运行时、同一个 `build_sentence`、同一 F0 与包络，**唯一差异是运行时为韵母查表所得的 44 段面积函数**。覆盖只存在于进程内的 `_a44_cache[v]`，进程结束即消失，`pcf1`/引擎/`kl_renderer.py`/golden 均未触碰。
+
+| 设计项 | 取值 | 理由 |
+|:--|:--|:--|
+| 音节 | 裸韵母，onset=none，tone=1 → 40 个 stable 帧（200 ms） | token 本身就是稳态元音，无 onset/coda/过渡混杂 |
+| 音区 | F0 150 Hz 与 300 Hz | 150 Hz 能让五个目标的 F1 可分辨；300 Hz 是 owner 在其他地方听到的歌唱音区 |
+| 重复 | 3 个 token、间隔 90 ms；另有 `*_ABAB.wav`（当前→重推→当前→重推） | 足够长的判断时长 + 即时交替 |
+| 增益 | 每对元音/音区共用峰值增益 | A/B 不能变成响度测试 |
+
+**乐器检查（诊断，非验收）**：两臂在 400–4200 Hz 的 200 Hz 频带能量上平均相差 5.9–17.9 dB，可分辨；更重要的是方向对——渲染频带**变化量**与两个几何的 FDTD 传递函数频带变化量相关 **r = 0.748–0.977**（10/10 刺激）。即音频确实携带新声道，而不是给旧声道换音色。绝对频带形状对传递函数形状的相关**不**作为检查：在这些 F0 下频带能量由谐波结构与源倾斜主导，两臂都接近 0，无信息量。
+
+**状态**：仅试听辅助；未盲听（文件名标注两臂），问题是**方向**（更像粤语？）而非偏好阈值。判定属 owner：ACCEPT / REJECT / UNDECIDED 并写 `level: matched | not matched`。**未改 canonical**：无 pcf1 编辑、无引擎/渲染改动、无 golden 重 bless、未采纳任何剖面。§8.1 记录的生理代价仍然成立（max/min 17–25、/a/ 声门端收缩、/i/ 大咽腔+前腔），因此 ACCEPT 只授权一个**提案**、不授权几何采纳；REJECT 关闭的是这一族里最平滑的成员，不是整个族。女声组仍需自己的 0.145 m 一轮。
