@@ -105,17 +105,17 @@ def resonances(areas_m2, n_freq, tract_len=TRACT_LEN, n_peaks=3):
 
 
 # --------------------------------------------------------------- sensitivity
-def jacobian_logarea(areas_m2, n_freq, mask):
+def jacobian_logarea(areas_m2, n_freq, mask, tract_len=TRACT_LEN):
     """d F / d log A, shape (n_kept_formants, 44), central differences."""
-    base = resonances(areas_m2, n_freq)
+    base = resonances(areas_m2, n_freq, tract_len=tract_len)
     cols = []
     for i in range(N_SEG):
         up = areas_m2.copy()
         dn = areas_m2.copy()
         up[i] *= np.exp(FD_STEP)
         dn[i] *= np.exp(-FD_STEP)
-        fu = resonances(up, n_freq)
-        fd = resonances(dn, n_freq)
+        fu = resonances(up, n_freq, tract_len=tract_len)
+        fd = resonances(dn, n_freq, tract_len=tract_len)
         col = []
         for k in range(3):
             if not mask[k]:
@@ -194,21 +194,20 @@ def rel_error(formants, target, mask):
 def retarget(a0, target, mask, lam, n_iter=8, tol=1e-4):
     """Gauss-Newton with a curvature penalty; returns areas + history."""
     a = a0.copy()
-    w = np.asarray([WEIGHTS[k] if mask[k] else 0.0 for k in range(3)])
     idx = [k for k in range(3) if mask[k]]
+    w = np.asarray([WEIGHTS[k] for k in idx])
     hist = []
     for it in range(n_iter):
         J, base = jacobian_logarea(a, N_FIT, mask)
         if any(base[k] is None for k in idx):
             hist.append({"iter": it, "note": "peak lost"})
             break
-        resid = np.asarray([(base[k] - target[k]) / target[k]
-                            if mask[k] else 0.0 for k in range(3)])
+        resid = np.asarray([(base[k] - target[k]) / target[k] for k in idx])
         du = solve_step(J, resid, w, lam)
         a = np.clip(a * np.exp(du), AREA_FLOOR, AREA_CEIL)
         hist.append({"iter": it,
                      "du_max": round(float(np.max(np.abs(du))), 4),
-                     "rel_err": [round(float(resid[k]), 5) for k in idx]})
+                     "rel_err": [round(float(x), 5) for x in resid]})
         if float(np.max(np.abs(resid))) < tol:
             break
     return a, hist

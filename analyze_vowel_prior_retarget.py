@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""analyze_vowel_prior_retarget: fit the male PolyU vowel anchors under an
+"""analyze_vowel_prior_retarget: fit one sex's PolyU vowel anchors under an
 explicit anatomical prior ladder, and report what plausibility costs in Hz.
 
 Why
@@ -30,9 +30,10 @@ throughout, which is why the pharyngeal FLOOR below matters.
 
 The ladder (each level adds one assumption)
 -------------------------------------------
-L0  unconstrained 44 segments. Read from `analyze_vowel_retarget_out.json` --
-    same instrument, same targets, same seeds, so the comparison is
-    like-for-like and costs no recomputation.
+L0  unconstrained 44 segments. Male: read from `analyze_vowel_retarget_out.json`
+    -- same instrument, same targets, same seeds, so the comparison is
+    like-for-like and costs no recomputation. Female: refitted here at 0.145 m
+    (no female L0 file exists; the male file's targets are male).
 
 L1  anatomical envelope. Segments 5-22 (2.0-9.1 cm, the pharynx) are held to
     [0.6, 5.5] cm^2 and the whole tract to 8 cm^2 (certified max 6.23). This is
@@ -64,14 +65,19 @@ What the ladder is not
   levels are ordered assumptions, and the residual at each level is the point.
 * Not an adoption path. Areas live in the evidence JSON only; no pcf1 edit, no
   engine/render change, no golden re-bless.
-* Not a length study. The tract is the runtime 0.175 m at every level; length
-  is decoupled from formant reachability (audit step 3).
+* Not a length study. The tract is the runtime length for the sex (male
+  0.175 m, female 0.145 m) at every level; length is decoupled from formant
+  reachability (audit step 3).
 * Not a listening claim. The next step after this table is an A/B at 300 Hz.
+* The female /i/ F3 anchor is missing in the registry (NaN), so /i/ is a
+  two-formant fit (F1, F2) and its row reports a null F3. Nothing is imputed.
 
-Run:  python -X utf8 analyze_vowel_prior_retarget.py    (~10-20 min CPU)
+Run:  python -X utf8 analyze_vowel_prior_retarget.py
+      python -X utf8 analyze_vowel_prior_retarget.py --sex female   (~10-20 min CPU)
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -83,8 +89,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from analyze_vowel_retarget import (  # noqa: E402
-    AREA_FLOOR, D2, FD_STEP, N_FINE, N_FIT, N_SEG, SEED, TRACT_LEN, VOWELS,
-    WEIGHTS, jacobian_logarea, profile_metrics, rel_error, resonances,
+    AREA_CEIL, AREA_FLOOR, D2, FD_STEP, N_FINE, N_FIT, N_SEG, SEED, TRACT_LEN,
+    VOWELS, WEIGHTS, jacobian_logarea, profile_metrics, rel_error, resonances,
     solve_step,
 )
 
@@ -114,6 +120,10 @@ _avr.reference_tract_transfer = _chunked_transfer
 
 OUT = ROOT / "analyze_vowel_prior_retarget_out.json"
 L0_JSON = ROOT / "analyze_vowel_retarget_out.json"
+
+# Runtime tract length per sex (audit step 3 / reachability pairing).
+SEX_LEN = {"male": 0.175, "female": 0.145}
+SEX = "male"
 
 REGISTRY_KEY = {"a": "aa"}
 LAMBDAS = (1e-1, 3e-2, 1e-2)      # smoothest first, same rule as step 3
@@ -162,9 +172,19 @@ def allowed_segments(vowel):
     return sorted(out)
 
 
+def _r1(x):
+    """Round for JSON, keeping the registry's missing anchor as null."""
+    return None if x is None or x != x else round(float(x), 1)
+
+
 def project(a, level, vowel, a0):
     """Clamp to the level's constraint set (index 0 = glottis)."""
-    a = np.clip(a, AREA_FLOOR, CEIL_GLOBAL)
+    if level >= 1:
+        a = np.clip(a, AREA_FLOOR, CEIL_GLOBAL)
+    else:
+        # L0 is the unconstrained reference: use the step-3 area bounds
+        # (0.3-20 cm^2) so the female L0 and the male L0 are the same family.
+        a = np.clip(a, AREA_FLOOR, AREA_CEIL)
     if level >= 1:
         p = np.clip(a[PHARYNX_LO:PHARYNX_HI], FLOOR_PHARYNX, CEIL_PHARYNX)
         a[PHARYNX_LO:PHARYNX_HI] = p
@@ -190,25 +210,27 @@ def retarget_level(a0, start, target, mask, lam, level, vowel,
                    n_iter=6, tol=1e-4):
     """Gauss-Newton with the level's prior applied after every step."""
     a = project(np.asarray(start, dtype=float).copy(), level, vowel, a0)
-    w = np.asarray([WEIGHTS[k] if mask[k] else 0.0 for k in range(3)])
     idx = [k for k in range(3) if mask[k]]
+    # J has one row per CONSTRAINED formant, so the weights must be the kept
+    # ones; a 3-long w is only accidentally right when all three are masked
+    # (the female /i/ row has no F3 anchor and blew up on the 3x3 diag).
+    w = np.asarray([WEIGHTS[k] for k in idx])
     hist = []
     for it in range(n_iter):
-        J, base = jacobian_logarea(a, N_FIT, mask)
+        J, base = jacobian_logarea(a, N_FIT, mask, tract_len=TRACT_LEN)
         if any(base[k] is None for k in idx):
             hist.append({"iter": it, "note": "peak lost"})
             break
         if level >= 4:
             J[:, :GLOTTIS_SEGS] = 0.0      # frozen variables contribute nothing
-        resid = np.asarray([(base[k] - target[k]) / target[k]
-                            if mask[k] else 0.0 for k in range(3)])
+        resid = np.asarray([(base[k] - target[k]) / target[k] for k in idx])
         du = solve_step(J, resid, w, lam)
         if level >= 4:
             du[:GLOTTIS_SEGS] = 0.0
         a = project(a * np.exp(du), level, vowel, a0)
         hist.append({"iter": it,
                      "du_max": round(float(np.max(np.abs(du))), 4),
-                     "rel_err": [round(float(resid[k]), 5) for k in idx]})
+                     "rel_err": [round(float(x), 5) for x in resid]})
         if float(np.max(np.abs(resid))) < tol:
             break
     return a, hist
@@ -228,7 +250,7 @@ def fit_level(a0, starts, target, mask, level, vowel):
             t = time.time()
             cand, hist = retarget_level(a0, start, target, mask, lam,
                                         level, vowel)
-            f = resonances(cand, N_FINE)
+            f = resonances(cand, N_FINE, tract_len=TRACT_LEN)
             err = rel_error(f, target, mask)
             rec = {"start": start_name, "lam": lam,
                    "rel_err_max": round(err, 5),
@@ -263,11 +285,11 @@ def site_ok(a, vowel):
 
 def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
             attempts, hist):
-    f = resonances(areas, N_FINE)
+    f = resonances(areas, N_FINE, tract_len=TRACT_LEN)
     ok, imin = site_ok(areas, vowel)
     seg_cm = TRACT_LEN / N_SEG * 100.0
     du = np.log(areas) - np.log(a0)
-    J, _ = jacobian_logarea(areas, N_FINE, mask)
+    J, _ = jacobian_logarea(areas, N_FINE, mask, tract_len=TRACT_LEN)
     n_frozen = GLOTTIS_SEGS if level >= 4 else 0
     Jf = J[:, n_frozen:]
     sv = np.linalg.svd(Jf, compute_uv=False)
@@ -289,7 +311,7 @@ def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
         "level": level,
         "level_name": LEVEL_NAME[level],
         "tract_len_m": TRACT_LEN,
-        "target_hz": [round(x, 1) for x in target],
+        "target_hz": [_r1(x) for x in target],
         "achieved_hz": [None if x is None else round(x, 1) for x in f],
         "delta_vs_target_hz": d,
         "max_abs_delta_hz": round(max(abs(x) for x in d if x is not None), 1),
@@ -302,7 +324,8 @@ def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
         "change": {
             "du_l2": round(float(np.linalg.norm(du)), 4),
             "segments_at_floor": int(np.sum(areas <= AREA_FLOOR * 1.0001)),
-            "segments_at_ceil": int(np.sum(areas >= CEIL_GLOBAL * 0.9999)),
+            "segments_at_ceil": int(np.sum(
+                areas >= (AREA_CEIL if level == 0 else CEIL_GLOBAL) * 0.9999)),
             "segments_at_pharynx_ceil": int(
                 np.sum(areas[PHARYNX_LO:PHARYNX_HI] >= CEIL_PHARYNX * 0.9999)),
             "glottis_max_rel_dev_from_certified": round(glottis_dev, 4),
@@ -313,7 +336,7 @@ def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
             "unconstrained_dimensions": int(N_SEG - n_frozen - rank),
             "glottis_authority_fraction": round(glottis_share, 4),
         },
-        "shape": {**profile_metrics(areas),
+        "shape": {**profile_metrics(areas, tract_len=TRACT_LEN),
                   "narrow_run_cm": round(run * seg_cm, 2)},
         "constriction": {
             "site_index": imin,
@@ -329,50 +352,86 @@ def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
 
 
 def main() -> int:
+    global TRACT_LEN, SEX, OUT
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--sex", choices=("male", "female"), default="male")
+    ap.add_argument("--tract-len", type=float, default=None,
+                    help="override the sex's runtime length (m)")
+    ap.add_argument("--out", type=Path, default=None)
+    args = ap.parse_args()
+    SEX = args.sex
+    TRACT_LEN = float(args.tract_len or SEX_LEN[SEX])
+    OUT = (Path(args.out) if args.out else
+           ROOT / ("analyze_vowel_prior_retarget_female_out.json"
+                   if SEX == "female" else
+                   "analyze_vowel_prior_retarget_out.json"))
+
     import render_sentence_runtime as R
     import yue_identity as Y
 
     reg = Y.load_registry()["entries"]
 
     def anchors(v):
-        e = reg[f"yue.vowel.{REGISTRY_KEY.get(v, v)}"]["speakers"]["male"]
+        e = reg[f"yue.vowel.{REGISTRY_KEY.get(v, v)}"]["speakers"][SEX]
         return (float(e["f1"]), float(e["f2"]), float(e["f3"]))
 
     targets = {v: anchors(v) for v in VOWELS}
-    targets = {v: t for v, t in targets.items()}
 
     rows = []
     proposals = {}
 
-    # ---- L0: read the unconstrained fit (same script, same instrument) ----
-    l0 = json.loads(L0_JSON.read_text(encoding="utf-8"))
-    l0_rows = {r["vowel"]: r for r in l0["rows"]}
-    for v in VOWELS:
-        r = l0_rows[v]
-        d = r["delta_vs_target_hz"]
-        rows.append({
-            "vowel": v,
-            "level": 0,
-            "level_name": LEVEL_NAME[0],
-            "tract_len_m": r["tract_len_m"],
-            "target_hz": r["target_hz"],
-            "achieved_hz": r["retargeted_formants_hz"],
-            "delta_vs_target_hz": d,
-            "max_abs_delta_hz": round(max(abs(x) for x in d
-                                          if x is not None), 1),
-            "rel_err_max": r["rel_err_max"],
-            "within_1pct": bool(r["rel_err_max"] <= TOL_REL),
-            "lam": r["lam"],
-            "warm_start": None,
-            "iters": None,
-            "change": r["change"],
-            "sensitivity_free": r["sensitivity"],
-            "shape": r["shape_proposed"],
-            "constriction": None,
-            "cm2": r["proposed_cm2"],
-            "m2": r["proposed_m2"],
-            "source": "analyze_vowel_retarget_out.json (L0, 44 free)",
-        })
+    if SEX == "male":
+        # ---- L0: read the unconstrained fit (same script, same instrument) ----
+        l0 = json.loads(L0_JSON.read_text(encoding="utf-8"))
+        l0_rows = {r["vowel"]: r for r in l0["rows"]}
+        for v in VOWELS:
+            r = l0_rows[v]
+            d = r["delta_vs_target_hz"]
+            rows.append({
+                "vowel": v,
+                "level": 0,
+                "level_name": LEVEL_NAME[0],
+                "tract_len_m": r["tract_len_m"],
+                "target_hz": r["target_hz"],
+                "achieved_hz": r["retargeted_formants_hz"],
+                "delta_vs_target_hz": d,
+                "max_abs_delta_hz": round(max(abs(x) for x in d
+                                              if x is not None), 1),
+                "rel_err_max": r["rel_err_max"],
+                "within_1pct": bool(r["rel_err_max"] <= TOL_REL),
+                "lam": r["lam"],
+                "warm_start": None,
+                "iters": None,
+                "change": r["change"],
+                "sensitivity_free": r["sensitivity"],
+                "shape": r["shape_proposed"],
+                "constriction": None,
+                "cm2": r["proposed_cm2"],
+                "m2": r["proposed_m2"],
+                "source": "analyze_vowel_retarget_out.json (L0, 44 free)",
+            })
+    else:
+        # ---- L0 for the female set: no female L0 file exists, so fit it here.
+        # Two starts (certified, flat geometric-mean tube) with the same
+        # regulariser as step 3; the row is the unconstrained reference.
+        for v in VOWELS:
+            tgt = targets[v]
+            mask = [x == x for x in tgt]
+            a0 = np.asarray(R.a44_of(v), dtype=float)
+            gm = float(np.exp(np.mean(np.log(a0))))
+            starts = (("certified", a0), ("flat", np.full(N_SEG, gm)))
+            ta = time.time()
+            areas, hist, lam, start_name, attempts = fit_level(
+                a0, starts, tgt, mask, 0, v)
+            row = row_for(v, 0, areas, a0, tgt, mask, lam, start_name,
+                          attempts, hist)
+            row["source"] = "female L0 refit (44 free, 0.145 m)"
+            rows.append(row)
+            print(f"L0 /{v}/ target {[_r1(x) for x in tgt]}  "
+                  f"got {[_r1(x) for x in row['achieved_hz']]}  "
+                  f"max|d| {row['max_abs_delta_hz']:5.1f} Hz  "
+                  f"ratio {row['shape']['max_over_min']:5.1f}  "
+                  f"start {start_name}  ({time.time() - ta:.0f}s)")
 
     t0 = time.time()
     prev = {v: np.asarray(R.a44_of(v), dtype=float) for v in VOWELS}
@@ -432,12 +491,14 @@ def main() -> int:
 
     payload = {
         "schema": "analyze/vowel-prior-retarget/1",
-        "experiment": "Fit the five male PolyU vowel anchors under an ordered "
+        "experiment": f"Fit the five {SEX} PolyU vowel anchors under an ordered "
                       "anatomical prior ladder and report the formant residual "
-                      "each level costs. Tract length fixed at the runtime "
-                      "0.175 m at every level.",
+                      f"each level costs. Tract length fixed at {TRACT_LEN} m "
+                      "at every level.",
         "authority": "Diagnostic evidence only. Not an acceptance gate, not a "
                      "geometry adoption, not a listening result.",
+        "sex": SEX,
+        "tract_len_m": TRACT_LEN,
         "instrument": {
             "solver": "tract.ref_fd_solver.reference_tract_transfer",
             "fit_grid_points": N_FIT,
@@ -472,7 +533,7 @@ def main() -> int:
                          "and is left free.",
         },
         "summary": {
-            "targets_hz": {v: [round(x, 1) for x in targets[v]] for v in VOWELS},
+            "targets_hz": {v: [_r1(x) for x in targets[v]] for v in VOWELS},
             "ladder": ladder,
             "max_abs_delta_hz_by_level": {
                 f"L{level}": max(by(v, level)["max_abs_delta_hz"] for v in VOWELS)
@@ -494,9 +555,11 @@ def main() -> int:
         "proposal_a44_m2_L3": proposals,
         "rows": rows,
         "notes": [
-            "L0 is read from analyze_vowel_retarget_out.json, not refitted: "
-            "same instrument, targets and seeds, so L0 vs L1-L4 is "
-            "like-for-like.",
+            ("L0 is read from analyze_vowel_retarget_out.json, not refitted: "
+             "same instrument, targets and seeds, so L0 vs L1-L4 is "
+             "like-for-like." if SEX == "male" else
+             "L0 is refitted here at the female runtime 0.145 m (no female L0 "
+             "file exists); it is the unconstrained reference for the ladder."),
             "L1-L4 are nested prior sets and each level is fit from two starts "
             "(certified and the previous level's fit), keeping the best; the "
             "fit is non-convex, so residuals are not guaranteed monotone and "
