@@ -1,0 +1,6206 @@
+{
+ "schema": "analyze/vowel-prior-retarget/1",
+ "experiment": "Fit the five female PolyU vowel anchors under an ordered anatomical prior ladder and report the formant residual each level costs. Tract length fixed at 0.145 m at every level.",
+ "authority": "Diagnostic evidence only. Not an acceptance gate, not a geometry adoption, not a listening result.",
+ "sex": "female",
+ "tract_len_m": 0.145,
+ "instrument": {
+  "solver": "tract/ref_fd_solver.reference_tract_transfer",
+  "fit_grid_points": 501,
+  "verification_grid_points": 2001,
+  "fd_step": 0.01,
+  "weights_f1_f2_f3": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "lambdas_tried_smoothest_first": [
+   0.1,
+   0.03,
+   0.01,
+   0.003
+  ],
+  "tolerance_rel": 0.01,
+  "stop_rules": {
+   "max_iter": 80,
+   "converged_rel": 0.001,
+   "stall_iter": 12,
+   "stall_gain": 0.02,
+   "returns": "best iterate seen, not the last"
+  }
+ },
+ "prior": {
+  "orientation": "index 0 = glottis end, index 43 = lip end (tract/ref_fd_solver.py docstring + R_LIP)",
+  "level_names": {
+   "0": "L0 unconstrained (44 free segments)",
+   "1": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "2": "L2 + glottal aperture within 0.5x-2x certified",
+   "3": "L3 + oral constriction site in the vowel's place band",
+   "4": "L4 + glottis frozen (strict variant)"
+  },
+  "glottis_segments": [
+   0,
+   4
+  ],
+  "glottis_cm": [
+   0.0,
+   1.65
+  ],
+  "glottis_band_L2": [
+   0.5,
+   2.0
+  ],
+  "ceil_global_cm2": 8.0,
+  "ceil_pharynx_cm2": 5.5,
+  "floor_pharynx_cm2": 0.6,
+  "pharynx_segments": [
+   5,
+   22
+  ],
+  "place_bands_segments": {
+   "labial": [
+    39,
+    43
+   ],
+   "alveolar": [
+    31,
+    36
+   ],
+   "velar": [
+    16,
+    22
+   ]
+  },
+  "site_by_vowel": {
+   "a": [],
+   "e": [
+    "alveolar"
+   ],
+   "i": [
+    "alveolar"
+   ],
+   "o": [
+    "velar",
+    "labial"
+   ],
+   "u": [
+    "velar",
+    "labial"
+   ]
+  },
+  "rationale": "Real pharynges are ~1-4 cm^2, so L1 keeps them in [0.6, 5.5] and the tract under 8 (certified max 6.23). The glottal aperture changes with phonation/register, so L2 bounds it to [0.5x, 2x] certified instead of freezing it; L4 shows the frozen limit. Vowel constrictions sit where the engine already places consonants (its own PLACE_BAND), so L3 constrains the site above the glottis -- /a/ has no oral constriction and is left free."
+ },
+ "summary": {
+  "targets_hz": {
+   "a": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "e": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "i": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "o": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "u": [
+    311.1,
+    859.4,
+    3062.5
+   ]
+  },
+  "ladder": [
+   {
+    "vowel": "a",
+    "target_hz": [
+     1183.8,
+     1610.2,
+     3233.0
+    ],
+    "levels": {
+     "L0": {
+      "max_abs_delta_hz": 1.8,
+      "delta_f1_f2_f3_hz": [
+       -0.2,
+       0.1,
+       1.8
+      ],
+      "within_1pct": true,
+      "max_over_min": 29.41,
+      "min_at_cm": 0.49,
+      "min_cm2": 0.339,
+      "max_cm2": 9.974,
+      "narrow_run_cm": 4.61,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 1.1798,
+      "du_l2": 6.1883,
+      "start": "certified"
+     },
+     "L1": {
+      "max_abs_delta_hz": 103.0,
+      "delta_f1_f2_f3_hz": [
+       -60.3,
+       6.4,
+       103.0
+      ],
+      "within_1pct": false,
+      "max_over_min": 26.67,
+      "min_at_cm": 1.15,
+      "min_cm2": 0.3,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 1.32,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 1.6333,
+      "du_l2": 5.5693,
+      "start": "certified"
+     },
+     "L2": {
+      "max_abs_delta_hz": 104.9,
+      "delta_f1_f2_f3_hz": [
+       -104.9,
+       -39.0,
+       76.5
+      ],
+      "within_1pct": false,
+      "max_over_min": 17.85,
+      "min_at_cm": 0.16,
+      "min_cm2": 0.448,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 3.62,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 5.0812,
+      "start": "certified"
+     },
+     "L3": {
+      "max_abs_delta_hz": 104.9,
+      "delta_f1_f2_f3_hz": [
+       -104.9,
+       -39.0,
+       76.5
+      ],
+      "within_1pct": false,
+      "max_over_min": 17.85,
+      "min_at_cm": 0.16,
+      "min_cm2": 0.448,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 3.62,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 5.0812,
+      "start": "L2"
+     },
+     "L4": {
+      "max_abs_delta_hz": 200.4,
+      "delta_f1_f2_f3_hz": [
+       -200.4,
+       -131.4,
+       -101.1
+      ],
+      "within_1pct": false,
+      "max_over_min": 13.33,
+      "min_at_cm": 2.14,
+      "min_cm2": 0.6,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 3.3,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.0,
+      "du_l2": 4.9289,
+      "start": "certified"
+     }
+    }
+   },
+   {
+    "vowel": "e",
+    "target_hz": [
+     844.1,
+     1941.3,
+     3301.0
+    ],
+    "levels": {
+     "L0": {
+      "max_abs_delta_hz": 0.7,
+      "delta_f1_f2_f3_hz": [
+       -0.2,
+       -0.0,
+       0.7
+      ],
+      "within_1pct": true,
+      "max_over_min": 11.52,
+      "min_at_cm": 0.49,
+      "min_cm2": 0.596,
+      "max_cm2": 6.87,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": false,
+      "glottis_max_rel_dev": 0.7851,
+      "du_l2": 2.5921,
+      "start": "certified"
+     },
+     "L1": {
+      "max_abs_delta_hz": 0.7,
+      "delta_f1_f2_f3_hz": [
+       -0.2,
+       -0.0,
+       0.7
+      ],
+      "within_1pct": true,
+      "max_over_min": 11.52,
+      "min_at_cm": 0.49,
+      "min_cm2": 0.596,
+      "max_cm2": 6.87,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": false,
+      "glottis_max_rel_dev": 0.7851,
+      "du_l2": 2.5921,
+      "start": "certified"
+     },
+     "L2": {
+      "max_abs_delta_hz": 2.6,
+      "delta_f1_f2_f3_hz": [
+       -0.8,
+       -1.7,
+       -2.6
+      ],
+      "within_1pct": true,
+      "max_over_min": 11.05,
+      "min_at_cm": 0.49,
+      "min_cm2": 0.63,
+      "max_cm2": 6.962,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": false,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 2.5682,
+      "start": "certified"
+     },
+     "L3": {
+      "max_abs_delta_hz": 149.4,
+      "delta_f1_f2_f3_hz": [
+       -100.0,
+       149.4,
+       27.3
+      ],
+      "within_1pct": false,
+      "max_over_min": 11.05,
+      "min_at_cm": 0.49,
+      "min_cm2": 0.63,
+      "max_cm2": 6.962,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 2.8553,
+      "start": "L2"
+     },
+     "L4": {
+      "max_abs_delta_hz": 114.7,
+      "delta_f1_f2_f3_hz": [
+       -114.7,
+       74.8,
+       -65.8
+      ],
+      "within_1pct": false,
+      "max_over_min": 6.35,
+      "min_at_cm": 0.49,
+      "min_cm2": 1.261,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.0,
+      "du_l2": 4.2462,
+      "start": "certified"
+     }
+    }
+   },
+   {
+    "vowel": "i",
+    "target_hz": [
+     275.2,
+     3120.8,
+     null
+    ],
+    "levels": {
+     "L0": {
+      "max_abs_delta_hz": 1.2,
+      "delta_f1_f2_f3_hz": [
+       -0.0,
+       -1.2,
+       null
+      ],
+      "within_1pct": true,
+      "max_over_min": 44.59,
+      "min_at_cm": 0.16,
+      "min_cm2": 0.3,
+      "max_cm2": 13.378,
+      "narrow_run_cm": 1.32,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.8664,
+      "du_l2": 6.3478,
+      "start": "certified"
+     },
+     "L1": {
+      "max_abs_delta_hz": 2.3,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       -2.3,
+       null
+      ],
+      "within_1pct": true,
+      "max_over_min": 25.53,
+      "min_at_cm": 0.16,
+      "min_cm2": 0.3,
+      "max_cm2": 7.66,
+      "narrow_run_cm": 2.97,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 1.5009,
+      "du_l2": 7.2799,
+      "start": "certified"
+     },
+     "L2": {
+      "max_abs_delta_hz": 2.7,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       -2.7,
+       null
+      ],
+      "within_1pct": true,
+      "max_over_min": 26.67,
+      "min_at_cm": 9.06,
+      "min_cm2": 0.3,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 2.97,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 7.1006,
+      "start": "certified"
+     },
+     "L3": {
+      "max_abs_delta_hz": 2.7,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       -2.7,
+       null
+      ],
+      "within_1pct": true,
+      "max_over_min": 26.67,
+      "min_at_cm": 9.06,
+      "min_cm2": 0.3,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 2.97,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 7.1006,
+      "start": "certified"
+     },
+     "L4": {
+      "max_abs_delta_hz": 2.5,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       -2.5,
+       null
+      ],
+      "within_1pct": true,
+      "max_over_min": 26.03,
+      "min_at_cm": 8.07,
+      "min_cm2": 0.307,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 3.3,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.0,
+      "du_l2": 7.327,
+      "start": "certified"
+     }
+    }
+   },
+   {
+    "vowel": "o",
+    "target_hz": [
+     738.1,
+     1098.1,
+     3275.9
+    ],
+    "levels": {
+     "L0": {
+      "max_abs_delta_hz": 1.4,
+      "delta_f1_f2_f3_hz": [
+       -0.1,
+       0.2,
+       1.4
+      ],
+      "within_1pct": true,
+      "max_over_min": 22.94,
+      "min_at_cm": 5.11,
+      "min_cm2": 0.371,
+      "max_cm2": 8.511,
+      "narrow_run_cm": 1.32,
+      "site_in_allowed_band": false,
+      "glottis_max_rel_dev": 0.5606,
+      "du_l2": 4.6793,
+      "start": "certified"
+     },
+     "L1": {
+      "max_abs_delta_hz": 3.2,
+      "delta_f1_f2_f3_hz": [
+       0.2,
+       1.2,
+       -3.2
+      ],
+      "within_1pct": true,
+      "max_over_min": 13.33,
+      "min_at_cm": 2.8,
+      "min_cm2": 0.6,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 4.94,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.5004,
+      "du_l2": 4.9469,
+      "start": "certified"
+     },
+     "L2": {
+      "max_abs_delta_hz": 3.2,
+      "delta_f1_f2_f3_hz": [
+       0.2,
+       1.2,
+       -3.2
+      ],
+      "within_1pct": true,
+      "max_over_min": 13.33,
+      "min_at_cm": 2.8,
+      "min_cm2": 0.6,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 4.94,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.5004,
+      "du_l2": 4.9469,
+      "start": "certified"
+     },
+     "L3": {
+      "max_abs_delta_hz": 3.2,
+      "delta_f1_f2_f3_hz": [
+       0.2,
+       1.2,
+       -3.2
+      ],
+      "within_1pct": true,
+      "max_over_min": 13.33,
+      "min_at_cm": 2.8,
+      "min_cm2": 0.6,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 4.94,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.4991,
+      "du_l2": 4.9459,
+      "start": "certified"
+     },
+     "L4": {
+      "max_abs_delta_hz": 3.0,
+      "delta_f1_f2_f3_hz": [
+       0.1,
+       1.2,
+       -3.0
+      ],
+      "within_1pct": true,
+      "max_over_min": 13.33,
+      "min_at_cm": 3.46,
+      "min_cm2": 0.6,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 4.94,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.0,
+      "du_l2": 4.9989,
+      "start": "certified"
+     }
+    }
+   },
+   {
+    "vowel": "u",
+    "target_hz": [
+     311.1,
+     859.4,
+     3062.5
+    ],
+    "levels": {
+     "L0": {
+      "max_abs_delta_hz": 0.5,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       0.5,
+       0.4
+      ],
+      "within_1pct": true,
+      "max_over_min": 26.67,
+      "min_at_cm": 13.68,
+      "min_cm2": 0.3,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 0.99,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 1.2004,
+      "du_l2": 5.6086,
+      "start": "certified"
+     },
+     "L1": {
+      "max_abs_delta_hz": 0.5,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       0.5,
+       0.3
+      ],
+      "within_1pct": true,
+      "max_over_min": 26.67,
+      "min_at_cm": 13.68,
+      "min_cm2": 0.3,
+      "max_cm2": 8.0,
+      "narrow_run_cm": 1.32,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 1.2004,
+      "du_l2": 5.699,
+      "start": "certified"
+     },
+     "L2": {
+      "max_abs_delta_hz": 0.6,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       0.6,
+       0.3
+      ],
+      "within_1pct": true,
+      "max_over_min": 19.9,
+      "min_at_cm": 13.35,
+      "min_cm2": 0.3,
+      "max_cm2": 5.971,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 6.0106,
+      "start": "certified"
+     },
+     "L3": {
+      "max_abs_delta_hz": 0.6,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       0.6,
+       0.3
+      ],
+      "within_1pct": true,
+      "max_over_min": 19.9,
+      "min_at_cm": 13.35,
+      "min_cm2": 0.3,
+      "max_cm2": 5.971,
+      "narrow_run_cm": 1.65,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.6931,
+      "du_l2": 6.0106,
+      "start": "certified"
+     },
+     "L4": {
+      "max_abs_delta_hz": 0.3,
+      "delta_f1_f2_f3_hz": [
+       0.3,
+       0.3,
+       0.2
+      ],
+      "within_1pct": true,
+      "max_over_min": 23.52,
+      "min_at_cm": 12.69,
+      "min_cm2": 0.3,
+      "max_cm2": 7.056,
+      "narrow_run_cm": 1.98,
+      "site_in_allowed_band": true,
+      "glottis_max_rel_dev": 0.0,
+      "du_l2": 6.7409,
+      "start": "certified"
+     }
+    }
+   }
+  ],
+  "max_abs_delta_hz_by_level": {
+   "L0": 1.8,
+   "L1": 103.0,
+   "L2": 104.9,
+   "L3": 149.4,
+   "L4": 200.4
+  },
+  "all_within_1pct_by_level": {
+   "L0": true,
+   "L1": false,
+   "L2": false,
+   "L3": false,
+   "L4": false
+  },
+  "all_sites_in_band_at_L3": true,
+  "max_ratio_by_level": {
+   "L0": 44.59,
+   "L1": 26.67,
+   "L2": 26.67,
+   "L3": 26.67,
+   "L4": 26.03
+  },
+  "glottis_authority_fraction_L3": {
+   "a": 0.4234,
+   "e": 0.1924,
+   "i": 0.1029,
+   "o": 0.5415,
+   "u": 0.3613
+  },
+  "fit_stop_by_level": {
+   "L0": {
+    "a": "converged",
+    "e": "converged",
+    "i": "converged",
+    "o": "converged",
+    "u": "converged"
+   },
+   "L1": {
+    "a": "stalled_no_gain",
+    "e": "converged",
+    "i": "converged",
+    "o": "converged",
+    "u": "converged"
+   },
+   "L2": {
+    "a": "stalled_no_gain",
+    "e": "converged",
+    "i": "converged",
+    "o": "converged",
+    "u": "converged"
+   },
+   "L3": {
+    "a": "stalled_no_gain",
+    "e": "stalled_no_gain",
+    "i": "converged",
+    "o": "converged",
+    "u": "converged"
+   },
+   "L4": {
+    "a": "stalled_no_gain",
+    "e": "stalled_no_gain",
+    "i": "converged",
+    "o": "converged",
+    "u": "converged"
+   }
+  },
+  "n_rows_boundary_limited": 6,
+  "runtime_s": 10749.2
+ },
+ "proposal_a44_m2_L3": {
+  "a": [
+   4.482386281831825e-05,
+   4.6758349232436605e-05,
+   5.913337391802992e-05,
+   7.123740358462126e-05,
+   7.681199853170458e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6.444779864471396e-05,
+   7.595468950218108e-05,
+   8.44548036301288e-05,
+   9.18487065966909e-05,
+   0.00010652733526613102,
+   0.00013778197774538535,
+   0.00018509851018196479,
+   0.00024385989276694766,
+   0.0003098725343409866,
+   0.0003800447436358012,
+   0.00044929974113841085,
+   0.000515591705180447,
+   0.0005786830504270257,
+   0.0006420183435649116,
+   0.0007213462045753035,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008
+  ],
+  "e": [
+   6.901748103131117e-05,
+   6.303234242192369e-05,
+   6.47365309037564e-05,
+   7.125434841869089e-05,
+   8.279605557087349e-05,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.00023266355431421267,
+   0.0002474494714434008,
+   0.0002766734268622695,
+   0.00028640698275284596,
+   0.0002794425142441881,
+   0.0002617546772436955,
+   0.00024192928361949895,
+   0.00023266355431421267,
+   0.00024762818657561944,
+   0.000284150022743176,
+   0.0003282727057989692,
+   0.000370033367725664,
+   0.0004209059139987329,
+   0.0004976053482386873,
+   0.000594265633164891,
+   0.0006724760879119103,
+   0.0006962199961304036,
+   0.0006800976035533622,
+   0.0006691692054937092
+  ],
+  "i": [
+   3.398184674776324e-05,
+   3.118007789701852e-05,
+   4.170951421466148e-05,
+   6.728732119034493e-05,
+   0.00010403003127900516,
+   0.00012168458680393714,
+   0.00025671579324410335,
+   0.00043342764328871023,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.00055,
+   0.0005389895084053319,
+   0.00027670500902373887,
+   0.00015071676407869217,
+   8.802194388091618e-05,
+   5.692645114058686e-05,
+   4.167957459475738e-05,
+   3.3594522225968785e-05,
+   3e-05,
+   3e-05,
+   3e-05,
+   3e-05,
+   3e-05,
+   3e-05,
+   3.057295847956181e-05,
+   4.553353988889503e-05,
+   6.804913861106487e-05,
+   9.880176104330455e-05,
+   0.00014045841303680782,
+   0.0001974194652186022,
+   0.0002720341761303864,
+   0.0003588225430665456,
+   0.00044792721314945976,
+   0.0005693646904507521,
+   0.0008
+  ],
+  "o": [
+   0.0002511356347096475,
+   0.00017657988525424448,
+   0.00013253689121989982,
+   0.00011010744796767533,
+   9.88920010826151e-05,
+   8.763058019915279e-05,
+   7.147001102601474e-05,
+   6.069545807498066e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   7.08712612864594e-05,
+   0.00010310308261605367,
+   0.0001488739684772173,
+   0.0002277910774191592,
+   0.0003652183293743501,
+   0.0005746895546805232,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0008,
+   0.0007865365603169123,
+   0.0006517286450936031,
+   0.0005554306907854879,
+   0.00048304648836904756,
+   0.00041722453315039894,
+   0.00034784689568227283,
+   0.0002853846506929316,
+   0.0002518994900134044,
+   0.00025384184593261913,
+   0.00026649695897931004,
+   0.0002633724529465091
+  ],
+  "u": [
+   0.0005157258858497274,
+   0.0004817340811775595,
+   0.0005435525850649961,
+   0.0005970985854358997,
+   0.0005884827496656409,
+   0.00055,
+   0.00055,
+   0.0005198883760806399,
+   0.0002573598096770195,
+   0.0001438669726108241,
+   8.939975779585176e-05,
+   6.002351927002862e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6e-05,
+   6.927620550292347e-05,
+   0.00011719224835555342,
+   0.00018349741637337547,
+   0.0002524070122460263,
+   0.0003049867510487621,
+   0.0003335747326480742,
+   0.00034098948384878426,
+   0.0003314852603607023,
+   0.0003098697707476997,
+   0.00028279071582293965,
+   0.00026135123023949994,
+   0.00025350396230120896,
+   0.0002627778025767674,
+   0.0002878135304745655,
+   0.00032231922587242884,
+   0.00034215963025461393,
+   0.0003154381950435098,
+   0.00023875921665722039,
+   0.00014889721193459278,
+   7.854269419808252e-05,
+   3.497333759914962e-05,
+   3e-05,
+   3e-05,
+   3e-05,
+   3e-05
+  ]
+ },
+ "rows": [
+  {
+   "vowel": "a",
+   "level": 0,
+   "level_name": "L0 unconstrained (44 free segments)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    1183.6,
+    1610.4,
+    3234.8
+   ],
+   "delta_vs_target_hz": [
+    -0.2,
+    0.1,
+    1.8
+   ],
+   "max_abs_delta_hz": 1.8,
+   "rel_err_max": 0.00055,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00055,
+     "iters": 6,
+     "stop": "converged",
+     "formants_fine_hz": [
+      1183.6,
+      1610.4,
+      3234.8
+     ],
+     "runtime_s": 46.1
+    }
+   ],
+   "iters": 6,
+   "fit_stop": "converged",
+   "fit_best_iter": 6,
+   "fit_best_rel_seen": 0.000554,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 6.1883,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 1.1798
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.136,
+     0.097,
+     0.053
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.4152
+   },
+   "shape": {
+    "glottis_cm2": 0.345,
+    "lips_cm2": 9.886,
+    "min_cm2": 0.339,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 9.974,
+    "max_at_segment": 37,
+    "max_at_cm_from_glottis": 12.36,
+    "max_over_min": 29.41,
+    "n_interior_extrema": 7,
+    "max_adjacent_area_ratio": 1.372,
+    "narrow_run_cm": 4.61
+   },
+   "constriction": {
+    "site_index": 8,
+    "site_cm": 2.8,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "cm2": [
+    0.345,
+    0.339,
+    0.404,
+    0.461,
+    0.472,
+    0.453,
+    0.418,
+    0.384,
+    0.367,
+    0.381,
+    0.412,
+    0.443,
+    0.461,
+    0.482,
+    0.531,
+    0.611,
+    0.694,
+    0.746,
+    0.792,
+    0.909,
+    1.185,
+    1.626,
+    2.198,
+    2.857,
+    3.554,
+    4.22,
+    4.827,
+    5.381,
+    5.937,
+    6.663,
+    7.776,
+    9.114,
+    9.961,
+    9.659,
+    8.753,
+    8.402,
+    9.158,
+    9.974,
+    9.753,
+    8.624,
+    7.861,
+    8.29,
+    9.313,
+    9.886
+   ],
+   "m2": [
+    3.450853250755575e-05,
+    3.391668940760296e-05,
+    4.0449538988086366e-05,
+    4.607469853516666e-05,
+    4.721328326089796e-05,
+    4.5279088235582474e-05,
+    4.178855020698939e-05,
+    3.836109064051342e-05,
+    3.670964654979206e-05,
+    3.805466765314655e-05,
+    4.1242869719798203e-05,
+    4.427304130257136e-05,
+    4.608615049440394e-05,
+    4.8248744780474614e-05,
+    5.3146643327418364e-05,
+    6.111559426121626e-05,
+    6.943518766728124e-05,
+    7.462941424613427e-05,
+    7.915666517049716e-05,
+    9.09239247063487e-05,
+    0.00011852203746227996,
+    0.0001625885663451713,
+    0.00021980530044431082,
+    0.00028570405295261475,
+    0.0003554248543964792,
+    0.0004220413106922698,
+    0.000482691718049927,
+    0.0005380892600765887,
+    0.0005936672367713116,
+    0.0006662736372179583,
+    0.0007776467764081765,
+    0.0009113757335081114,
+    0.0009960837705035052,
+    0.0009659315723804942,
+    0.0008753380089048735,
+    0.0008401680185421213,
+    0.0009158278146248678,
+    0.000997440661619415,
+    0.0009752645920926917,
+    0.0008624095867886607,
+    0.0007860676166358112,
+    0.0008290171395981174,
+    0.000931257649833445,
+    0.0009886201258069698
+   ],
+   "source": "L0 refit here (44 free, 0.145 m, converged)"
+  },
+  {
+   "vowel": "e",
+   "level": 0,
+   "level_name": "L0 unconstrained (44 free segments)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    843.9,
+    1941.2,
+    3301.7
+   ],
+   "delta_vs_target_hz": [
+    -0.2,
+    -0.0,
+    0.7
+   ],
+   "max_abs_delta_hz": 0.7,
+   "rel_err_max": 0.00022,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00022,
+     "iters": 4,
+     "stop": "converged",
+     "formants_fine_hz": [
+      843.9,
+      1941.2,
+      3301.7
+     ],
+     "runtime_s": 32.8
+    }
+   ],
+   "iters": 4,
+   "fit_stop": "converged",
+   "fit_best_iter": 4,
+   "fit_best_rel_seen": 0.000231,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 2.5921,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.7851
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.118,
+     0.098,
+     0.09
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.2667
+   },
+   "shape": {
+    "glottis_cm2": 0.63,
+    "lips_cm2": 6.567,
+    "min_cm2": 0.596,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.87,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.52,
+    "n_interior_extrema": 8,
+    "max_adjacent_area_ratio": 1.244,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": false,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.63,
+    0.596,
+    0.635,
+    0.719,
+    0.834,
+    1.002,
+    1.247,
+    1.516,
+    1.685,
+    1.634,
+    1.43,
+    1.227,
+    1.142,
+    1.147,
+    1.183,
+    1.225,
+    1.288,
+    1.387,
+    1.522,
+    1.688,
+    1.859,
+    1.972,
+    1.968,
+    1.894,
+    1.904,
+    2.125,
+    2.474,
+    2.767,
+    2.865,
+    2.796,
+    2.62,
+    2.422,
+    2.329,
+    2.478,
+    2.841,
+    3.279,
+    3.692,
+    4.192,
+    4.946,
+    5.894,
+    6.653,
+    6.87,
+    6.692,
+    6.567
+   ],
+   "m2": [
+    6.295591024342746e-05,
+    5.9633799292535224e-05,
+    6.354731623489326e-05,
+    7.187248484815039e-05,
+    8.338998073687292e-05,
+    0.00010021338171949726,
+    0.0001246837085631629,
+    0.00015161759423894226,
+    0.0001684653606431581,
+    0.00016340538397643223,
+    0.00014299245553915904,
+    0.00012272215358626835,
+    0.00011424991003293206,
+    0.00011472246602279878,
+    0.00011829403444198284,
+    0.00012251867723669357,
+    0.00012883039212525685,
+    0.00013872877925660365,
+    0.0001522411760271913,
+    0.00016875126968443857,
+    0.00018586093498667447,
+    0.00019722943621245756,
+    0.00019678264417229529,
+    0.00018938043187969163,
+    0.0001903650008738504,
+    0.00021254196382661188,
+    0.00024744076668575056,
+    0.0002767094022492093,
+    0.0002865133961266082,
+    0.000279620284371556,
+    0.0002619796090307017,
+    0.00024216419749539816,
+    0.00023287320048446882,
+    0.00024777282975981587,
+    0.0002841399364438638,
+    0.000327945366436865,
+    0.0003691756835462965,
+    0.00041922677844427467,
+    0.0004946296191329755,
+    0.0005893686268887894,
+    0.0006652752123757745,
+    0.0006869504016899727,
+    0.0006692208565176664,
+    0.0006566609936297622
+   ],
+   "source": "L0 refit here (44 free, 0.145 m, converged)"
+  },
+  {
+   "vowel": "i",
+   "level": 0,
+   "level_name": "L0 unconstrained (44 free segments)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.2,
+    3119.7,
+    null
+   ],
+   "delta_vs_target_hz": [
+    -0.0,
+    -1.2,
+    null
+   ],
+   "max_abs_delta_hz": 1.2,
+   "rel_err_max": 0.00037,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00037,
+     "iters": 9,
+     "stop": "converged",
+     "formants_fine_hz": [
+      275.2,
+      3119.7,
+      null
+     ],
+     "runtime_s": 67.1
+    }
+   ],
+   "iters": 9,
+   "fit_stop": "converged",
+   "fit_best_iter": 9,
+   "fit_best_rel_seen": 0.000333,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 6.3478,
+    "segments_at_floor": 2,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 12,
+    "glottis_max_rel_dev_from_certified": 0.8664
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.181,
+     0.078
+    ],
+    "rank": 2,
+    "unconstrained_dimensions": 42,
+    "glottis_authority_fraction": 0.0807
+   },
+   "shape": {
+    "glottis_cm2": 0.3,
+    "lips_cm2": 5.459,
+    "min_cm2": 0.3,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 13.378,
+    "max_at_segment": 16,
+    "max_at_cm_from_glottis": 5.44,
+    "max_over_min": 44.59,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 2.112,
+    "narrow_run_cm": 1.32
+   },
+   "constriction": {
+    "site_index": 31,
+    "site_cm": 10.38,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.3,
+    0.3,
+    0.351,
+    0.741,
+    1.505,
+    2.653,
+    4.018,
+    5.394,
+    6.61,
+    7.455,
+    7.807,
+    7.816,
+    7.955,
+    8.795,
+    10.741,
+    12.847,
+    13.378,
+    11.657,
+    9.005,
+    6.719,
+    5.152,
+    3.992,
+    3.043,
+    2.291,
+    1.761,
+    1.419,
+    1.174,
+    0.955,
+    0.738,
+    0.555,
+    0.432,
+    0.376,
+    0.381,
+    0.45,
+    0.579,
+    0.761,
+    0.988,
+    1.28,
+    1.666,
+    2.157,
+    2.702,
+    3.229,
+    3.945,
+    5.459
+   ],
+   "m2": [
+    3e-05,
+    3e-05,
+    3.5074832252205374e-05,
+    7.408517561272502e-05,
+    0.00015053046589498826,
+    0.00026532626084378215,
+    0.0004018245301948918,
+    0.0005393892909361352,
+    0.0006610312548577289,
+    0.0007454574194392555,
+    0.0007806544892693,
+    0.0007816328502138906,
+    0.0007954501279693043,
+    0.0008795365700852484,
+    0.0010741465399215701,
+    0.001284735263128429,
+    0.001337776615340666,
+    0.0011656572541521104,
+    0.0009005329818681332,
+    0.0006719263529731426,
+    0.0005151841109362778,
+    0.0003991671419740977,
+    0.0003042666658360568,
+    0.0002291096020504693,
+    0.0001760908904458934,
+    0.00014189288609775956,
+    0.00011741825530236854,
+    9.553001113522396e-05,
+    7.383877626882428e-05,
+    5.549208592279466e-05,
+    4.315305200692416e-05,
+    3.756531521696502e-05,
+    3.8108463399964304e-05,
+    4.4992293880648514e-05,
+    5.793565073576088e-05,
+    7.608678008598122e-05,
+    9.88443189225758e-05,
+    0.00012801189057669654,
+    0.00016664848766825076,
+    0.00021571085010663502,
+    0.0002702408601449137,
+    0.0003228736750626686,
+    0.00039454459946059557,
+    0.0005459033226337835
+   ],
+   "source": "L0 refit here (44 free, 0.145 m, converged)"
+  },
+  {
+   "vowel": "o",
+   "level": 0,
+   "level_name": "L0 unconstrained (44 free segments)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.0,
+    1098.3,
+    3277.3
+   ],
+   "delta_vs_target_hz": [
+    -0.1,
+    0.2,
+    1.4
+   ],
+   "max_abs_delta_hz": 1.4,
+   "rel_err_max": 0.00042,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00042,
+     "iters": 6,
+     "stop": "converged",
+     "formants_fine_hz": [
+      738.0,
+      1098.3,
+      3277.3
+     ],
+     "runtime_s": 48.4
+    }
+   ],
+   "iters": 6,
+   "fit_stop": "converged",
+   "fit_best_iter": 6,
+   "fit_best_rel_seen": 0.000436,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.6793,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.5606
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.183,
+     0.114,
+     0.049
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.5849
+   },
+   "shape": {
+    "glottis_cm2": 2.671,
+    "lips_cm2": 2.363,
+    "min_cm2": 0.371,
+    "min_at_segment": 15,
+    "min_at_cm_from_glottis": 5.11,
+    "max_cm2": 8.511,
+    "max_at_segment": 29,
+    "max_at_cm_from_glottis": 9.72,
+    "max_over_min": 22.94,
+    "n_interior_extrema": 6,
+    "max_adjacent_area_ratio": 1.561,
+    "narrow_run_cm": 1.32
+   },
+   "constriction": {
+    "site_index": 15,
+    "site_cm": 5.11,
+    "site_in_allowed_band": false,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    2.671,
+    1.711,
+    1.179,
+    0.918,
+    0.798,
+    0.716,
+    0.621,
+    0.539,
+    0.516,
+    0.568,
+    0.634,
+    0.645,
+    0.574,
+    0.47,
+    0.391,
+    0.371,
+    0.425,
+    0.572,
+    0.79,
+    1.022,
+    1.219,
+    1.451,
+    1.86,
+    2.559,
+    3.56,
+    4.811,
+    6.177,
+    7.415,
+    8.239,
+    8.511,
+    8.205,
+    7.452,
+    6.53,
+    5.723,
+    5.105,
+    4.634,
+    4.234,
+    3.783,
+    3.216,
+    2.657,
+    2.339,
+    2.336,
+    2.423,
+    2.363
+   ],
+   "m2": [
+    0.0002670530912418321,
+    0.00017105944176664534,
+    0.00011790651066510626,
+    9.178855142776015e-05,
+    7.98498342534313e-05,
+    7.159461812718413e-05,
+    6.209840874996987e-05,
+    5.39179807362586e-05,
+    5.1627533881375116e-05,
+    5.6759252444153495e-05,
+    6.336091681866087e-05,
+    6.44638950672486e-05,
+    5.736183834564592e-05,
+    4.6991218479040114e-05,
+    3.911003497081535e-05,
+    3.710098698714797e-05,
+    4.2519311653018283e-05,
+    5.7214246462926556e-05,
+    7.903805788782055e-05,
+    0.00010216190875246502,
+    0.00012189503075191711,
+    0.0001451085110020693,
+    0.0001860040374961599,
+    0.0002559324025697494,
+    0.0003559796861638817,
+    0.0004810858834135098,
+    0.0006177212320859358,
+    0.000741524531064791,
+    0.0008238534127130311,
+    0.0008510642913719739,
+    0.0008205130407571383,
+    0.0007452017110525308,
+    0.0006530064851694011,
+    0.0005722647092755089,
+    0.0005105365333988643,
+    0.00046343543844492164,
+    0.00042336150605065215,
+    0.0003783336016501072,
+    0.0003216162060484142,
+    0.00026569568880998825,
+    0.00023391403132651018,
+    0.00023364904485345678,
+    0.0002423421598033808,
+    0.00023634274908428736
+   ],
+   "source": "L0 refit here (44 free, 0.145 m, converged)"
+  },
+  {
+   "vowel": "u",
+   "level": 0,
+   "level_name": "L0 unconstrained (44 free segments)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    859.9,
+    3062.9
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.5,
+    0.4
+   ],
+   "max_abs_delta_hz": 0.5,
+   "rel_err_max": 0.00104,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00104,
+     "iters": 36,
+     "stop": "converged",
+     "formants_fine_hz": [
+      311.4,
+      859.9,
+      3062.9
+     ],
+     "runtime_s": 250.7
+    }
+   ],
+   "iters": 36,
+   "fit_stop": "converged",
+   "fit_best_iter": 36,
+   "fit_best_rel_seen": 0.000949,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 5.6086,
+    "segments_at_floor": 3,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 1,
+    "glottis_max_rel_dev_from_certified": 1.2004
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.216,
+     0.136,
+     0.096
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.4536
+   },
+   "shape": {
+    "glottis_cm2": 8.0,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 41,
+    "min_at_cm_from_glottis": 13.68,
+    "max_cm2": 8.0,
+    "max_at_segment": 0,
+    "max_at_cm_from_glottis": 0.16,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 4,
+    "max_adjacent_area_ratio": 1.784,
+    "narrow_run_cm": 0.99
+   },
+   "constriction": {
+    "site_index": 41,
+    "site_cm": 13.68,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    6.792,
+    4.063,
+    2.616,
+    1.837,
+    1.411,
+    1.155,
+    0.968,
+    0.809,
+    0.677,
+    0.576,
+    0.506,
+    0.479,
+    0.523,
+    0.673,
+    0.977,
+    1.467,
+    2.084,
+    2.686,
+    3.155,
+    3.473,
+    3.663,
+    3.713,
+    3.597,
+    3.33,
+    3.024,
+    2.787,
+    2.675,
+    2.691,
+    2.816,
+    2.922,
+    2.821,
+    2.438,
+    1.9,
+    1.364,
+    0.887,
+    0.497,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "m2": [
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0006792293197182298,
+    0.00040631090119003184,
+    0.0002615503077817572,
+    0.00018368957806190432,
+    0.00014113962909197361,
+    0.00011545815768269316,
+    9.676367380340983e-05,
+    8.087676966489257e-05,
+    6.774955653657207e-05,
+    5.755887099691486e-05,
+    5.0598895223604535e-05,
+    4.794336128163747e-05,
+    5.232311334750793e-05,
+    6.730536241299891e-05,
+    9.771108331690855e-05,
+    0.00014673673136001718,
+    0.00020842998407403197,
+    0.00026861539401330206,
+    0.0003155482067742379,
+    0.0003472989414676112,
+    0.0003663103613266689,
+    0.00037130849635112664,
+    0.0003596997682823245,
+    0.00033297850876977354,
+    0.00030242535001494123,
+    0.0002787210462008261,
+    0.0002675228169926461,
+    0.00026914834486236634,
+    0.000281636733325636,
+    0.0002921620327029006,
+    0.00028214922204957365,
+    0.00024375206607329367,
+    0.00018999856114644767,
+    0.00013638788496155433,
+    8.872321183562215e-05,
+    4.9730718363373317e-05,
+    3e-05,
+    3e-05,
+    3e-05
+   ],
+   "source": "L0 refit here (44 free, 0.145 m, converged)"
+  },
+  {
+   "vowel": "a",
+   "level": 1,
+   "level_name": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    1123.5,
+    1616.7,
+    3336.0
+   ],
+   "delta_vs_target_hz": [
+    -60.3,
+    6.4,
+    103.0
+   ],
+   "max_abs_delta_hz": 103.0,
+   "rel_err_max": 0.05093,
+   "within_1pct": false,
+   "lam": 0.003,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.05297,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1121.1,
+      1622.4,
+      3391.0
+     ],
+     "runtime_s": 109.1
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.05336,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1120.7,
+      1612.5,
+      3351.2
+     ],
+     "runtime_s": 106.6
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.05243,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1121.8,
+      1613.6,
+      3341.9
+     ],
+     "runtime_s": 105.9
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.05093,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1123.5,
+      1616.7,
+      3336.0
+     ],
+     "runtime_s": 106.2
+    },
+    {
+     "start": "L0",
+     "lam": 0.1,
+     "rel_err_max": 0.05297,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1121.1,
+      1622.4,
+      3391.0
+     ],
+     "runtime_s": 107.1
+    },
+    {
+     "start": "L0",
+     "lam": 0.03,
+     "rel_err_max": 0.05336,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1120.7,
+      1612.5,
+      3351.2
+     ],
+     "runtime_s": 106.1
+    },
+    {
+     "start": "L0",
+     "lam": 0.01,
+     "rel_err_max": 0.05243,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1121.8,
+      1613.6,
+      3341.9
+     ],
+     "runtime_s": 105.6
+    },
+    {
+     "start": "L0",
+     "lam": 0.003,
+     "rel_err_max": 0.05093,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1123.5,
+      1616.7,
+      3336.0
+     ],
+     "runtime_s": 105.8
+    }
+   ],
+   "iters": 17,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 10,
+   "fit_best_rel_seen": 0.050844,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 5.5693,
+    "segments_at_floor": 2,
+    "segments_at_ceil": 15,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 1.6333
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.137,
+     0.097,
+     0.054
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.42
+   },
+   "shape": {
+    "glottis_cm2": 0.553,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.3,
+    "min_at_segment": 3,
+    "min_at_cm_from_glottis": 1.15,
+    "max_cm2": 8.0,
+    "max_at_segment": 29,
+    "max_at_cm_from_glottis": 9.72,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 0,
+    "max_adjacent_area_ratio": 2.0,
+    "narrow_run_cm": 1.32
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "cm2": [
+    0.553,
+    0.396,
+    0.345,
+    0.3,
+    0.3,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.707,
+    0.844,
+    1.029,
+    1.345,
+    1.77,
+    2.238,
+    2.713,
+    3.205,
+    3.743,
+    4.412,
+    5.333,
+    6.696,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    5.528651929263502e-05,
+    3.958668338905406e-05,
+    3.4460898621983444e-05,
+    3e-05,
+    3e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    7.067419465401161e-05,
+    8.436177936649208e-05,
+    0.00010287763299298997,
+    0.0001345121768464228,
+    0.00017699992400576513,
+    0.0002238137945741042,
+    0.0002712824256831601,
+    0.00032045991847506753,
+    0.00037431056910814287,
+    0.00044118533117300305,
+    0.0005333143386010215,
+    0.000669605681166458,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L1"
+  },
+  {
+   "vowel": "e",
+   "level": 1,
+   "level_name": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    843.9,
+    1941.2,
+    3301.7
+   ],
+   "delta_vs_target_hz": [
+    -0.2,
+    -0.0,
+    0.7
+   ],
+   "max_abs_delta_hz": 0.7,
+   "rel_err_max": 0.00022,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00022,
+     "iters": 4,
+     "stop": "converged",
+     "formants_fine_hz": [
+      843.9,
+      1941.2,
+      3301.7
+     ],
+     "runtime_s": 30.8
+    }
+   ],
+   "iters": 4,
+   "fit_stop": "converged",
+   "fit_best_iter": 4,
+   "fit_best_rel_seen": 0.000231,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 2.5921,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.7851
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.118,
+     0.098,
+     0.09
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.2667
+   },
+   "shape": {
+    "glottis_cm2": 0.63,
+    "lips_cm2": 6.567,
+    "min_cm2": 0.596,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.87,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.52,
+    "n_interior_extrema": 8,
+    "max_adjacent_area_ratio": 1.244,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": false,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.63,
+    0.596,
+    0.635,
+    0.719,
+    0.834,
+    1.002,
+    1.247,
+    1.516,
+    1.685,
+    1.634,
+    1.43,
+    1.227,
+    1.142,
+    1.147,
+    1.183,
+    1.225,
+    1.288,
+    1.387,
+    1.522,
+    1.688,
+    1.859,
+    1.972,
+    1.968,
+    1.894,
+    1.904,
+    2.125,
+    2.474,
+    2.767,
+    2.865,
+    2.796,
+    2.62,
+    2.422,
+    2.329,
+    2.478,
+    2.841,
+    3.279,
+    3.692,
+    4.192,
+    4.946,
+    5.894,
+    6.653,
+    6.87,
+    6.692,
+    6.567
+   ],
+   "m2": [
+    6.295591024342746e-05,
+    5.9633799292535224e-05,
+    6.354731623489326e-05,
+    7.187248484815039e-05,
+    8.338998073687292e-05,
+    0.00010021338171949726,
+    0.0001246837085631629,
+    0.00015161759423894226,
+    0.0001684653606431581,
+    0.00016340538397643223,
+    0.00014299245553915904,
+    0.00012272215358626835,
+    0.00011424991003293206,
+    0.00011472246602279878,
+    0.00011829403444198284,
+    0.00012251867723669357,
+    0.00012883039212525685,
+    0.00013872877925660365,
+    0.0001522411760271913,
+    0.00016875126968443857,
+    0.00018586093498667447,
+    0.00019722943621245756,
+    0.00019678264417229529,
+    0.00018938043187969163,
+    0.0001903650008738504,
+    0.00021254196382661188,
+    0.00024744076668575056,
+    0.0002767094022492093,
+    0.0002865133961266082,
+    0.000279620284371556,
+    0.0002619796090307017,
+    0.00024216419749539816,
+    0.00023287320048446882,
+    0.00024777282975981587,
+    0.0002841399364438638,
+    0.000327945366436865,
+    0.0003691756835462965,
+    0.00041922677844427467,
+    0.0004946296191329755,
+    0.0005893686268887894,
+    0.0006652752123757745,
+    0.0006869504016899727,
+    0.0006692208565176664,
+    0.0006566609936297622
+   ],
+   "source": "prior ladder L1"
+  },
+  {
+   "vowel": "i",
+   "level": 1,
+   "level_name": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.5,
+    3118.5,
+    null
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    -2.3,
+    null
+   ],
+   "max_abs_delta_hz": 2.3,
+   "rel_err_max": 0.00103,
+   "within_1pct": true,
+   "lam": 0.03,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00177,
+     "iters": 80,
+     "stop": "budget",
+     "formants_fine_hz": [
+      275.7,
+      3115.5,
+      null
+     ],
+     "runtime_s": 470.5
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.00103,
+     "iters": 38,
+     "stop": "converged",
+     "formants_fine_hz": [
+      275.5,
+      3118.5,
+      null
+     ],
+     "runtime_s": 232.9
+    }
+   ],
+   "iters": 38,
+   "fit_stop": "converged",
+   "fit_best_iter": 38,
+   "fit_best_rel_seen": 0.000983,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 7.2799,
+    "segments_at_floor": 11,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 13,
+    "glottis_max_rel_dev_from_certified": 1.5009
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.177,
+     0.12
+    ],
+    "rank": 2,
+    "unconstrained_dimensions": 42,
+    "glottis_authority_fraction": 0.067
+   },
+   "shape": {
+    "glottis_cm2": 0.3,
+    "lips_cm2": 7.66,
+    "min_cm2": 0.3,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 7.66,
+    "max_at_segment": 43,
+    "max_at_cm_from_glottis": 14.34,
+    "max_over_min": 25.53,
+    "n_interior_extrema": 0,
+    "max_adjacent_area_ratio": 2.222,
+    "narrow_run_cm": 2.97
+   },
+   "constriction": {
+    "site_index": 27,
+    "site_cm": 9.06,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.641,
+    1.424,
+    2.837,
+    4.511,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    2.947,
+    1.637,
+    0.965,
+    0.625,
+    0.454,
+    0.361,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.426,
+    0.633,
+    0.915,
+    1.299,
+    1.825,
+    2.519,
+    3.33,
+    4.168,
+    5.315,
+    7.66
+   ],
+   "m2": [
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    6.411927958618085e-05,
+    0.00014244180267061223,
+    0.00028374028393765934,
+    0.0004510653136691601,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00029468325750097287,
+    0.00016373129593058686,
+    9.653598913975208e-05,
+    6.246090236869479e-05,
+    4.5411023868025486e-05,
+    3.613295677234484e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    4.2639719487088325e-05,
+    6.328595617716796e-05,
+    9.151248722704743e-05,
+    0.00012986791357085615,
+    0.00018254199370150141,
+    0.0002518742618520044,
+    0.0003329763358238488,
+    0.0004168235271279753,
+    0.0005314613490594312,
+    0.0007660376814850383
+   ],
+   "source": "prior ladder L1"
+  },
+  {
+   "vowel": "o",
+   "level": 1,
+   "level_name": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.3,
+    1099.3,
+    3272.7
+   ],
+   "delta_vs_target_hz": [
+    0.2,
+    1.2,
+    -3.2
+   ],
+   "max_abs_delta_hz": 3.2,
+   "rel_err_max": 0.0011,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.0011,
+     "iters": 39,
+     "stop": "converged",
+     "formants_fine_hz": [
+      738.3,
+      1099.3,
+      3272.7
+     ],
+     "runtime_s": 239.1
+    }
+   ],
+   "iters": 39,
+   "fit_stop": "converged",
+   "fit_best_iter": 39,
+   "fit_best_rel_seen": 0.000974,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.9469,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 8,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.5004
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.179,
+     0.114,
+     0.053
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.5419
+   },
+   "shape": {
+    "glottis_cm2": 2.515,
+    "lips_cm2": 2.635,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 2.8,
+    "max_cm2": 8.0,
+    "max_at_segment": 25,
+    "max_at_cm_from_glottis": 8.4,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.603,
+    "narrow_run_cm": 4.94
+   },
+   "constriction": {
+    "site_index": 8,
+    "site_cm": 2.8,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    2.515,
+    1.767,
+    1.325,
+    1.1,
+    0.988,
+    0.875,
+    0.713,
+    0.606,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.711,
+    1.035,
+    1.494,
+    2.286,
+    3.665,
+    5.765,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.868,
+    6.518,
+    5.555,
+    4.83,
+    4.172,
+    3.478,
+    2.854,
+    2.519,
+    2.539,
+    2.666,
+    2.635
+   ],
+   "m2": [
+    0.0002514620874550977,
+    0.0001766888158311736,
+    0.00013252975057416195,
+    0.00011003040614225789,
+    9.876284586782283e-05,
+    8.746820928527137e-05,
+    7.130461880641352e-05,
+    6.063709409160716e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    7.112092880793015e-05,
+    0.0001034915059710439,
+    0.00014944412312302785,
+    0.0002286423352464453,
+    0.000366505159950682,
+    0.0005765434569541541,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.000786792993431946,
+    0.0006518363777469146,
+    0.0005554569193990238,
+    0.0004830321918554301,
+    0.00041719675229770975,
+    0.0003478239283714217,
+    0.00028537573635849456,
+    0.0002519076808737383,
+    0.00025387179495440197,
+    0.000266554628194838,
+    0.000263456676137629
+   ],
+   "source": "prior ladder L1"
+  },
+  {
+   "vowel": "u",
+   "level": 1,
+   "level_name": "L1 anatomical envelope: pharynx 0.6-5.5 cm^2, tract <= 8 cm^2",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    859.9,
+    3062.8
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.5,
+    0.3
+   ],
+   "max_abs_delta_hz": 0.5,
+   "rel_err_max": 0.00101,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00101,
+     "iters": 49,
+     "stop": "converged",
+     "formants_fine_hz": [
+      311.4,
+      859.9,
+      3062.8
+     ],
+     "runtime_s": 298.0
+    }
+   ],
+   "iters": 49,
+   "fit_stop": "converged",
+   "fit_best_iter": 49,
+   "fit_best_rel_seen": 0.000921,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 5.699,
+    "segments_at_floor": 3,
+    "segments_at_ceil": 5,
+    "segments_at_pharynx_ceil": 1,
+    "glottis_max_rel_dev_from_certified": 1.2004
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.215,
+     0.135,
+     0.095
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.4597
+   },
+   "shape": {
+    "glottis_cm2": 8.0,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 41,
+    "min_at_cm_from_glottis": 13.68,
+    "max_cm2": 8.0,
+    "max_at_segment": 0,
+    "max_at_cm_from_glottis": 0.16,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 3,
+    "max_adjacent_area_ratio": 1.898,
+    "narrow_run_cm": 1.32
+   },
+   "constriction": {
+    "site_index": 41,
+    "site_cm": 13.68,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    5.5,
+    4.393,
+    2.694,
+    1.813,
+    1.345,
+    1.071,
+    0.88,
+    0.728,
+    0.609,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.645,
+    0.952,
+    1.452,
+    2.088,
+    2.712,
+    3.197,
+    3.518,
+    3.702,
+    3.74,
+    3.616,
+    3.349,
+    3.054,
+    2.837,
+    2.751,
+    2.796,
+    2.948,
+    3.061,
+    2.932,
+    2.484,
+    1.875,
+    1.288,
+    0.794,
+    0.418,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "m2": [
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.00055,
+    0.0004393185445493518,
+    0.00026940262236064,
+    0.00018133692589438548,
+    0.00013449961540274775,
+    0.00010706260599658107,
+    8.804948941558984e-05,
+    7.282911411866251e-05,
+    6.0860337443709534e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.448531649797884e-05,
+    9.524372971590476e-05,
+    0.00014522675893819138,
+    0.00020876475557718405,
+    0.00027116320339487293,
+    0.0003196801098446789,
+    0.00035181411806615217,
+    0.00037015241566525336,
+    0.0003740135180818149,
+    0.0003615725751454581,
+    0.0003349089861804156,
+    0.0003054476053427208,
+    0.00028368858846218755,
+    0.0002750658525941787,
+    0.00027960620936364844,
+    0.0002947576869490543,
+    0.0003061182881449196,
+    0.00029320418420467564,
+    0.0002483544474533549,
+    0.0001874782380966206,
+    0.00012880159160775053,
+    7.937904711988385e-05,
+    4.182484888916259e-05,
+    3e-05,
+    3e-05,
+    3e-05
+   ],
+   "source": "prior ladder L1"
+  },
+  {
+   "vowel": "a",
+   "level": 2,
+   "level_name": "L2 + glottal aperture within 0.5x-2x certified",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    1078.9,
+    1571.2,
+    3309.5
+   ],
+   "delta_vs_target_hz": [
+    -104.9,
+    -39.0,
+    76.5
+   ],
+   "max_abs_delta_hz": 104.9,
+   "rel_err_max": 0.08863,
+   "within_1pct": false,
+   "lam": 0.003,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.08966,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1077.7,
+      1567.7,
+      3317.7
+     ],
+     "runtime_s": 106.3
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.08941,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.0,
+      1560.7,
+      3315.4
+     ],
+     "runtime_s": 106.3
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.08909,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.4,
+      1569.7,
+      3312.7
+     ],
+     "runtime_s": 107.1
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.08863,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 106.4
+    },
+    {
+     "start": "L1",
+     "lam": 0.1,
+     "rel_err_max": 0.08941,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.0,
+      1566.8,
+      3309.9
+     ],
+     "runtime_s": 83.2
+    },
+    {
+     "start": "L1",
+     "lam": 0.03,
+     "rel_err_max": 0.08917,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.3,
+      1567.9,
+      3306.6
+     ],
+     "runtime_s": 82.4
+    },
+    {
+     "start": "L1",
+     "lam": 0.01,
+     "rel_err_max": 0.08915,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.3,
+      1568.3,
+      3306.0
+     ],
+     "runtime_s": 83.6
+    },
+    {
+     "start": "L1",
+     "lam": 0.003,
+     "rel_err_max": 0.08907,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.4,
+      1564.2,
+      3310.6
+     ],
+     "runtime_s": 90.8
+    }
+   ],
+   "iters": 17,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 5,
+   "fit_best_rel_seen": 0.088546,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 5.0812,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 14,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.138,
+     0.092,
+     0.054
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.4234
+   },
+   "shape": {
+    "glottis_cm2": 0.448,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.448,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 8.0,
+    "max_at_segment": 30,
+    "max_at_cm_from_glottis": 10.05,
+    "max_over_min": 17.85,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 1.343,
+    "narrow_run_cm": 3.62
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "cm2": [
+    0.448,
+    0.468,
+    0.591,
+    0.712,
+    0.768,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.644,
+    0.76,
+    0.845,
+    0.918,
+    1.065,
+    1.378,
+    1.851,
+    2.439,
+    3.099,
+    3.8,
+    4.493,
+    5.156,
+    5.787,
+    6.42,
+    7.213,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    4.482386281831825e-05,
+    4.6758349232436605e-05,
+    5.913337391802992e-05,
+    7.123740358462126e-05,
+    7.681199853170458e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.444779864471396e-05,
+    7.595468950218108e-05,
+    8.44548036301288e-05,
+    9.18487065966909e-05,
+    0.00010652733526613102,
+    0.00013778197774538535,
+    0.00018509851018196479,
+    0.00024385989276694766,
+    0.0003098725343409866,
+    0.0003800447436358012,
+    0.00044929974113841085,
+    0.000515591705180447,
+    0.0005786830504270257,
+    0.0006420183435649116,
+    0.0007213462045753035,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L2"
+  },
+  {
+   "vowel": "e",
+   "level": 2,
+   "level_name": "L2 + glottal aperture within 0.5x-2x certified",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    843.3,
+    1939.6,
+    3298.3
+   ],
+   "delta_vs_target_hz": [
+    -0.8,
+    -1.7,
+    -2.6
+   ],
+   "max_abs_delta_hz": 2.6,
+   "rel_err_max": 0.00092,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00092,
+     "iters": 4,
+     "stop": "converged",
+     "formants_fine_hz": [
+      843.3,
+      1939.6,
+      3298.3
+     ],
+     "runtime_s": 32.7
+    }
+   ],
+   "iters": 4,
+   "fit_stop": "converged",
+   "fit_best_iter": 4,
+   "fit_best_rel_seen": 0.000875,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 2.5682,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.118,
+     0.098,
+     0.089
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.2777
+   },
+   "shape": {
+    "glottis_cm2": 0.69,
+    "lips_cm2": 6.692,
+    "min_cm2": 0.63,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.962,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.05,
+    "n_interior_extrema": 8,
+    "max_adjacent_area_ratio": 1.246,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": false,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.69,
+    0.63,
+    0.647,
+    0.713,
+    0.828,
+    0.996,
+    1.241,
+    1.511,
+    1.681,
+    1.632,
+    1.429,
+    1.227,
+    1.142,
+    1.147,
+    1.182,
+    1.224,
+    1.287,
+    1.386,
+    1.521,
+    1.686,
+    1.857,
+    1.971,
+    1.967,
+    1.893,
+    1.904,
+    2.126,
+    2.474,
+    2.767,
+    2.864,
+    2.794,
+    2.618,
+    2.419,
+    2.327,
+    2.476,
+    2.842,
+    3.283,
+    3.7,
+    4.209,
+    4.976,
+    5.943,
+    6.725,
+    6.962,
+    6.801,
+    6.692
+   ],
+   "m2": [
+    6.901748103131117e-05,
+    6.303234242192369e-05,
+    6.47365309037564e-05,
+    7.125434841869089e-05,
+    8.279605557087349e-05,
+    9.963955338456056e-05,
+    0.00012412996044591386,
+    0.00015111790241880023,
+    0.0001680753010206475,
+    0.00016315655919080197,
+    0.00014285876638526495,
+    0.000122653583341157,
+    0.00011420591568420276,
+    0.00011467827841922957,
+    0.00011823344455904835,
+    0.00012243196311075363,
+    0.00012871306837205539,
+    0.0001385809216540815,
+    0.00015206886455980444,
+    0.00016856776109065464,
+    0.0001856872179948517,
+    0.00019709161243753175,
+    0.0001966990725778071,
+    0.0001893485487017269,
+    0.0001903679744374527,
+    0.000212560684652498,
+    0.0002474494714434008,
+    0.0002766734268622695,
+    0.00028640698275284596,
+    0.0002794425142441881,
+    0.0002617546772436955,
+    0.00024192928361949895,
+    0.00023266355431421267,
+    0.00024762818657561944,
+    0.000284150022743176,
+    0.0003282727057989692,
+    0.000370033367725664,
+    0.0004209059139987329,
+    0.0004976053482386873,
+    0.000594265633164891,
+    0.0006724760879119103,
+    0.0006962199961304036,
+    0.0006800976035533622,
+    0.0006691692054937092
+   ],
+   "source": "prior ladder L2"
+  },
+  {
+   "vowel": "i",
+   "level": 2,
+   "level_name": "L2 + glottal aperture within 0.5x-2x certified",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.4,
+    3118.1,
+    null
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    -2.7,
+    null
+   ],
+   "max_abs_delta_hz": 2.7,
+   "rel_err_max": 0.00098,
+   "within_1pct": true,
+   "lam": 0.03,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.0266,
+     "iters": 45,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      281.1,
+      3037.8,
+      null
+     ],
+     "runtime_s": 277.6
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.00098,
+     "iters": 44,
+     "stop": "converged",
+     "formants_fine_hz": [
+      275.4,
+      3118.1,
+      null
+     ],
+     "runtime_s": 267.6
+    }
+   ],
+   "iters": 44,
+   "fit_stop": "converged",
+   "fit_best_iter": 44,
+   "fit_best_rel_seen": 0.000928,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 7.1006,
+    "segments_at_floor": 6,
+    "segments_at_ceil": 1,
+    "segments_at_pharynx_ceil": 12,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.177,
+     0.117
+    ],
+    "rank": 2,
+    "unconstrained_dimensions": 42,
+    "glottis_authority_fraction": 0.1029
+   },
+   "shape": {
+    "glottis_cm2": 0.34,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.3,
+    "min_at_segment": 27,
+    "min_at_cm_from_glottis": 9.06,
+    "max_cm2": 8.0,
+    "max_at_segment": 43,
+    "max_at_cm_from_glottis": 14.34,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.11,
+    "narrow_run_cm": 2.97
+   },
+   "constriction": {
+    "site_index": 27,
+    "site_cm": 9.06,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.34,
+    0.312,
+    0.417,
+    0.673,
+    1.04,
+    1.217,
+    2.567,
+    4.334,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.39,
+    2.767,
+    1.507,
+    0.88,
+    0.569,
+    0.417,
+    0.336,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.306,
+    0.455,
+    0.68,
+    0.988,
+    1.405,
+    1.974,
+    2.72,
+    3.588,
+    4.479,
+    5.694,
+    8.0
+   ],
+   "m2": [
+    3.398184674776324e-05,
+    3.118007789701852e-05,
+    4.170951421466148e-05,
+    6.728732119034493e-05,
+    0.00010403003127900516,
+    0.00012168458680393714,
+    0.00025671579324410335,
+    0.00043342764328871023,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.0005389895084053319,
+    0.00027670500902373887,
+    0.00015071676407869217,
+    8.802194388091618e-05,
+    5.692645114058686e-05,
+    4.167957459475738e-05,
+    3.3594522225968785e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3.057295847956181e-05,
+    4.553353988889503e-05,
+    6.804913861106487e-05,
+    9.880176104330455e-05,
+    0.00014045841303680782,
+    0.0001974194652186022,
+    0.0002720341761303864,
+    0.0003588225430665456,
+    0.00044792721314945976,
+    0.0005693646904507521,
+    0.0008
+   ],
+   "source": "prior ladder L2"
+  },
+  {
+   "vowel": "o",
+   "level": 2,
+   "level_name": "L2 + glottal aperture within 0.5x-2x certified",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.3,
+    1099.3,
+    3272.7
+   ],
+   "delta_vs_target_hz": [
+    0.2,
+    1.2,
+    -3.2
+   ],
+   "max_abs_delta_hz": 3.2,
+   "rel_err_max": 0.0011,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.0011,
+     "iters": 39,
+     "stop": "converged",
+     "formants_fine_hz": [
+      738.3,
+      1099.3,
+      3272.7
+     ],
+     "runtime_s": 262.9
+    }
+   ],
+   "iters": 39,
+   "fit_stop": "converged",
+   "fit_best_iter": 39,
+   "fit_best_rel_seen": 0.000974,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.9469,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 8,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.5004
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.179,
+     0.114,
+     0.053
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.5419
+   },
+   "shape": {
+    "glottis_cm2": 2.515,
+    "lips_cm2": 2.635,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 2.8,
+    "max_cm2": 8.0,
+    "max_at_segment": 25,
+    "max_at_cm_from_glottis": 8.4,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.603,
+    "narrow_run_cm": 4.94
+   },
+   "constriction": {
+    "site_index": 8,
+    "site_cm": 2.8,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    2.515,
+    1.767,
+    1.325,
+    1.1,
+    0.988,
+    0.875,
+    0.713,
+    0.606,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.711,
+    1.035,
+    1.494,
+    2.286,
+    3.665,
+    5.765,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.868,
+    6.518,
+    5.555,
+    4.83,
+    4.172,
+    3.478,
+    2.854,
+    2.519,
+    2.539,
+    2.666,
+    2.635
+   ],
+   "m2": [
+    0.0002514620874550977,
+    0.0001766888158311736,
+    0.00013252975057416195,
+    0.00011003040614225789,
+    9.876284586782283e-05,
+    8.746820928527137e-05,
+    7.130461880641352e-05,
+    6.063709409160716e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    7.112092880793015e-05,
+    0.0001034915059710439,
+    0.00014944412312302785,
+    0.0002286423352464453,
+    0.000366505159950682,
+    0.0005765434569541541,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.000786792993431946,
+    0.0006518363777469146,
+    0.0005554569193990238,
+    0.0004830321918554301,
+    0.00041719675229770975,
+    0.0003478239283714217,
+    0.00028537573635849456,
+    0.0002519076808737383,
+    0.00025387179495440197,
+    0.000266554628194838,
+    0.000263456676137629
+   ],
+   "source": "prior ladder L2"
+  },
+  {
+   "vowel": "u",
+   "level": 2,
+   "level_name": "L2 + glottal aperture within 0.5x-2x certified",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    860.0,
+    3062.7
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "max_abs_delta_hz": 0.6,
+   "rel_err_max": 0.00103,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00103,
+     "iters": 72,
+     "stop": "converged",
+     "formants_fine_hz": [
+      311.4,
+      860.0,
+      3062.7
+     ],
+     "runtime_s": 490.4
+    }
+   ],
+   "iters": 72,
+   "fit_stop": "converged",
+   "fit_best_iter": 72,
+   "fit_best_rel_seen": 0.000942,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 6.0106,
+    "segments_at_floor": 4,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 2,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.207,
+     0.141,
+     0.097
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.3613
+   },
+   "shape": {
+    "glottis_cm2": 5.157,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 40,
+    "min_at_cm_from_glottis": 13.35,
+    "max_cm2": 5.971,
+    "max_at_segment": 3,
+    "max_at_cm_from_glottis": 1.15,
+    "max_over_min": 19.9,
+    "n_interior_extrema": 5,
+    "max_adjacent_area_ratio": 2.246,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 40,
+    "site_cm": 13.35,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    5.157,
+    4.817,
+    5.436,
+    5.971,
+    5.885,
+    5.5,
+    5.5,
+    5.199,
+    2.574,
+    1.439,
+    0.894,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.693,
+    1.172,
+    1.835,
+    2.524,
+    3.05,
+    3.336,
+    3.41,
+    3.315,
+    3.099,
+    2.828,
+    2.614,
+    2.535,
+    2.628,
+    2.878,
+    3.223,
+    3.422,
+    3.154,
+    2.388,
+    1.489,
+    0.785,
+    0.35,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "m2": [
+    0.0005157258858497274,
+    0.0004817340811775595,
+    0.0005435525850649961,
+    0.0005970985854358997,
+    0.0005884827496656409,
+    0.00055,
+    0.00055,
+    0.0005198883760806399,
+    0.0002573598096770195,
+    0.0001438669726108241,
+    8.939975779585176e-05,
+    6.002351927002862e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.927620550292347e-05,
+    0.00011719224835555342,
+    0.00018349741637337547,
+    0.0002524070122460263,
+    0.0003049867510487621,
+    0.0003335747326480742,
+    0.00034098948384878426,
+    0.0003314852603607023,
+    0.0003098697707476997,
+    0.00028279071582293965,
+    0.00026135123023949994,
+    0.00025350396230120896,
+    0.0002627778025767674,
+    0.0002878135304745655,
+    0.00032231922587242884,
+    0.00034215963025461393,
+    0.0003154381950435098,
+    0.00023875921665722039,
+    0.00014889721193459278,
+    7.854269419808252e-05,
+    3.497333759914962e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05
+   ],
+   "source": "prior ladder L2"
+  },
+  {
+   "vowel": "a",
+   "level": 3,
+   "level_name": "L3 + oral constriction site in the vowel's place band",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    1078.9,
+    1571.2,
+    3309.5
+   ],
+   "delta_vs_target_hz": [
+    -104.9,
+    -39.0,
+    76.5
+   ],
+   "max_abs_delta_hz": 104.9,
+   "rel_err_max": 0.08863,
+   "within_1pct": false,
+   "lam": 0.003,
+   "warm_start": "L2",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.08966,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1077.7,
+      1567.7,
+      3317.7
+     ],
+     "runtime_s": 115.2
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.08941,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.0,
+      1560.7,
+      3315.4
+     ],
+     "runtime_s": 116.4
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.08909,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.4,
+      1569.7,
+      3312.7
+     ],
+     "runtime_s": 112.8
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.08863,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 111.0
+    },
+    {
+     "start": "L2",
+     "lam": 0.1,
+     "rel_err_max": 0.08863,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 79.3
+    },
+    {
+     "start": "L2",
+     "lam": 0.03,
+     "rel_err_max": 0.08863,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 80.9
+    },
+    {
+     "start": "L2",
+     "lam": 0.01,
+     "rel_err_max": 0.08863,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 81.7
+    },
+    {
+     "start": "L2",
+     "lam": 0.003,
+     "rel_err_max": 0.08863,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      1078.9,
+      1571.2,
+      3309.5
+     ],
+     "runtime_s": 82.1
+    }
+   ],
+   "iters": 12,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 0,
+   "fit_best_rel_seen": 0.088546,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 5.0812,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 14,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.138,
+     0.092,
+     0.054
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.4234
+   },
+   "shape": {
+    "glottis_cm2": 0.448,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.448,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 8.0,
+    "max_at_segment": 30,
+    "max_at_cm_from_glottis": 10.05,
+    "max_over_min": 17.85,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 1.343,
+    "narrow_run_cm": 3.62
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "cm2": [
+    0.448,
+    0.468,
+    0.591,
+    0.712,
+    0.768,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.644,
+    0.76,
+    0.845,
+    0.918,
+    1.065,
+    1.378,
+    1.851,
+    2.439,
+    3.099,
+    3.8,
+    4.493,
+    5.156,
+    5.787,
+    6.42,
+    7.213,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    4.482386281831825e-05,
+    4.6758349232436605e-05,
+    5.913337391802992e-05,
+    7.123740358462126e-05,
+    7.681199853170458e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.444779864471396e-05,
+    7.595468950218108e-05,
+    8.44548036301288e-05,
+    9.18487065966909e-05,
+    0.00010652733526613102,
+    0.00013778197774538535,
+    0.00018509851018196479,
+    0.00024385989276694766,
+    0.0003098725343409866,
+    0.0003800447436358012,
+    0.00044929974113841085,
+    0.000515591705180447,
+    0.0005786830504270257,
+    0.0006420183435649116,
+    0.0007213462045753035,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L3"
+  },
+  {
+   "vowel": "e",
+   "level": 3,
+   "level_name": "L3 + oral constriction site in the vowel's place band",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    744.1,
+    2090.7,
+    3328.2
+   ],
+   "delta_vs_target_hz": [
+    -100.0,
+    149.4,
+    27.3
+   ],
+   "max_abs_delta_hz": 149.4,
+   "rel_err_max": 0.11846,
+   "within_1pct": false,
+   "lam": 0.003,
+   "warm_start": "L2",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.12928,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      735.0,
+      2037.5,
+      3339.9
+     ],
+     "runtime_s": 82.3
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.12883,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      735.4,
+      2038.9,
+      3343.3
+     ],
+     "runtime_s": 78.6
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.12865,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      735.5,
+      2042.0,
+      3347.5
+     ],
+     "runtime_s": 78.6
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.1303,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      734.1,
+      2047.9,
+      3348.4
+     ],
+     "runtime_s": 79.3
+    },
+    {
+     "start": "L2",
+     "lam": 0.1,
+     "rel_err_max": 0.11846,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      744.1,
+      2090.7,
+      3328.2
+     ],
+     "runtime_s": 79.4
+    },
+    {
+     "start": "L2",
+     "lam": 0.03,
+     "rel_err_max": 0.11846,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      744.1,
+      2090.7,
+      3328.2
+     ],
+     "runtime_s": 79.1
+    },
+    {
+     "start": "L2",
+     "lam": 0.01,
+     "rel_err_max": 0.11846,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      744.1,
+      2090.7,
+      3328.2
+     ],
+     "runtime_s": 79.6
+    },
+    {
+     "start": "L2",
+     "lam": 0.003,
+     "rel_err_max": 0.11846,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      744.1,
+      2090.7,
+      3328.2
+     ],
+     "runtime_s": 80.0
+    }
+   ],
+   "iters": 12,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 0,
+   "fit_best_rel_seen": 0.118422,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 2.8553,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.114,
+     0.11,
+     0.087
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.1924
+   },
+   "shape": {
+    "glottis_cm2": 0.69,
+    "lips_cm2": 6.692,
+    "min_cm2": 0.63,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.962,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.05,
+    "n_interior_extrema": 4,
+    "max_adjacent_area_ratio": 2.81,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.69,
+    0.63,
+    0.647,
+    0.713,
+    0.828,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.327,
+    2.474,
+    2.767,
+    2.864,
+    2.794,
+    2.618,
+    2.419,
+    2.327,
+    2.476,
+    2.842,
+    3.283,
+    3.7,
+    4.209,
+    4.976,
+    5.943,
+    6.725,
+    6.962,
+    6.801,
+    6.692
+   ],
+   "m2": [
+    6.901748103131117e-05,
+    6.303234242192369e-05,
+    6.47365309037564e-05,
+    7.125434841869089e-05,
+    8.279605557087349e-05,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.00023266355431421267,
+    0.0002474494714434008,
+    0.0002766734268622695,
+    0.00028640698275284596,
+    0.0002794425142441881,
+    0.0002617546772436955,
+    0.00024192928361949895,
+    0.00023266355431421267,
+    0.00024762818657561944,
+    0.000284150022743176,
+    0.0003282727057989692,
+    0.000370033367725664,
+    0.0004209059139987329,
+    0.0004976053482386873,
+    0.000594265633164891,
+    0.0006724760879119103,
+    0.0006962199961304036,
+    0.0006800976035533622,
+    0.0006691692054937092
+   ],
+   "source": "prior ladder L3"
+  },
+  {
+   "vowel": "i",
+   "level": 3,
+   "level_name": "L3 + oral constriction site in the vowel's place band",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.4,
+    3118.1,
+    null
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    -2.7,
+    null
+   ],
+   "max_abs_delta_hz": 2.7,
+   "rel_err_max": 0.00098,
+   "within_1pct": true,
+   "lam": 0.03,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.0266,
+     "iters": 45,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      281.1,
+      3037.8,
+      null
+     ],
+     "runtime_s": 291.4
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.00098,
+     "iters": 44,
+     "stop": "converged",
+     "formants_fine_hz": [
+      275.4,
+      3118.1,
+      null
+     ],
+     "runtime_s": 281.5
+    }
+   ],
+   "iters": 44,
+   "fit_stop": "converged",
+   "fit_best_iter": 44,
+   "fit_best_rel_seen": 0.000928,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 7.1006,
+    "segments_at_floor": 6,
+    "segments_at_ceil": 1,
+    "segments_at_pharynx_ceil": 12,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.177,
+     0.117
+    ],
+    "rank": 2,
+    "unconstrained_dimensions": 42,
+    "glottis_authority_fraction": 0.1029
+   },
+   "shape": {
+    "glottis_cm2": 0.34,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.3,
+    "min_at_segment": 27,
+    "min_at_cm_from_glottis": 9.06,
+    "max_cm2": 8.0,
+    "max_at_segment": 43,
+    "max_at_cm_from_glottis": 14.34,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.11,
+    "narrow_run_cm": 2.97
+   },
+   "constriction": {
+    "site_index": 27,
+    "site_cm": 9.06,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.34,
+    0.312,
+    0.417,
+    0.673,
+    1.04,
+    1.217,
+    2.567,
+    4.334,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.39,
+    2.767,
+    1.507,
+    0.88,
+    0.569,
+    0.417,
+    0.336,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.306,
+    0.455,
+    0.68,
+    0.988,
+    1.405,
+    1.974,
+    2.72,
+    3.588,
+    4.479,
+    5.694,
+    8.0
+   ],
+   "m2": [
+    3.398184674776324e-05,
+    3.118007789701852e-05,
+    4.170951421466148e-05,
+    6.728732119034493e-05,
+    0.00010403003127900516,
+    0.00012168458680393714,
+    0.00025671579324410335,
+    0.00043342764328871023,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.0005389895084053319,
+    0.00027670500902373887,
+    0.00015071676407869217,
+    8.802194388091618e-05,
+    5.692645114058686e-05,
+    4.167957459475738e-05,
+    3.3594522225968785e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3.057295847956181e-05,
+    4.553353988889503e-05,
+    6.804913861106487e-05,
+    9.880176104330455e-05,
+    0.00014045841303680782,
+    0.0001974194652186022,
+    0.0002720341761303864,
+    0.0003588225430665456,
+    0.00044792721314945976,
+    0.0005693646904507521,
+    0.0008
+   ],
+   "source": "prior ladder L3"
+  },
+  {
+   "vowel": "o",
+   "level": 3,
+   "level_name": "L3 + oral constriction site in the vowel's place band",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.3,
+    1099.3,
+    3272.7
+   ],
+   "delta_vs_target_hz": [
+    0.2,
+    1.2,
+    -3.2
+   ],
+   "max_abs_delta_hz": 3.2,
+   "rel_err_max": 0.00108,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00108,
+     "iters": 39,
+     "stop": "converged",
+     "formants_fine_hz": [
+      738.3,
+      1099.3,
+      3272.7
+     ],
+     "runtime_s": 246.2
+    }
+   ],
+   "iters": 39,
+   "fit_stop": "converged",
+   "fit_best_iter": 39,
+   "fit_best_rel_seen": 0.000958,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.9459,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 8,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.4991
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.179,
+     0.115,
+     0.053
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.5415
+   },
+   "shape": {
+    "glottis_cm2": 2.511,
+    "lips_cm2": 2.634,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 2.8,
+    "max_cm2": 8.0,
+    "max_at_segment": 25,
+    "max_at_cm_from_glottis": 8.4,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.603,
+    "narrow_run_cm": 4.94
+   },
+   "constriction": {
+    "site_index": 8,
+    "site_cm": 2.8,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    2.511,
+    1.766,
+    1.325,
+    1.101,
+    0.989,
+    0.876,
+    0.715,
+    0.607,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.709,
+    1.031,
+    1.489,
+    2.278,
+    3.652,
+    5.747,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.865,
+    6.517,
+    5.554,
+    4.83,
+    4.172,
+    3.478,
+    2.854,
+    2.519,
+    2.538,
+    2.665,
+    2.634
+   ],
+   "m2": [
+    0.0002511356347096475,
+    0.00017657988525424448,
+    0.00013253689121989982,
+    0.00011010744796767533,
+    9.88920010826151e-05,
+    8.763058019915279e-05,
+    7.147001102601474e-05,
+    6.069545807498066e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    7.08712612864594e-05,
+    0.00010310308261605367,
+    0.0001488739684772173,
+    0.0002277910774191592,
+    0.0003652183293743501,
+    0.0005746895546805232,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0007865365603169123,
+    0.0006517286450936031,
+    0.0005554306907854879,
+    0.00048304648836904756,
+    0.00041722453315039894,
+    0.00034784689568227283,
+    0.0002853846506929316,
+    0.0002518994900134044,
+    0.00025384184593261913,
+    0.00026649695897931004,
+    0.0002633724529465091
+   ],
+   "source": "prior ladder L3"
+  },
+  {
+   "vowel": "u",
+   "level": 3,
+   "level_name": "L3 + oral constriction site in the vowel's place band",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    860.0,
+    3062.7
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "max_abs_delta_hz": 0.6,
+   "rel_err_max": 0.00103,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00103,
+     "iters": 72,
+     "stop": "converged",
+     "formants_fine_hz": [
+      311.4,
+      860.0,
+      3062.7
+     ],
+     "runtime_s": 452.7
+    }
+   ],
+   "iters": 72,
+   "fit_stop": "converged",
+   "fit_best_iter": 72,
+   "fit_best_rel_seen": 0.000942,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 6.0106,
+    "segments_at_floor": 4,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 2,
+    "glottis_max_rel_dev_from_certified": 0.6931
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.207,
+     0.141,
+     0.097
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 41,
+    "glottis_authority_fraction": 0.3613
+   },
+   "shape": {
+    "glottis_cm2": 5.157,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 40,
+    "min_at_cm_from_glottis": 13.35,
+    "max_cm2": 5.971,
+    "max_at_segment": 3,
+    "max_at_cm_from_glottis": 1.15,
+    "max_over_min": 19.9,
+    "n_interior_extrema": 5,
+    "max_adjacent_area_ratio": 2.246,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 40,
+    "site_cm": 13.35,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    5.157,
+    4.817,
+    5.436,
+    5.971,
+    5.885,
+    5.5,
+    5.5,
+    5.199,
+    2.574,
+    1.439,
+    0.894,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.693,
+    1.172,
+    1.835,
+    2.524,
+    3.05,
+    3.336,
+    3.41,
+    3.315,
+    3.099,
+    2.828,
+    2.614,
+    2.535,
+    2.628,
+    2.878,
+    3.223,
+    3.422,
+    3.154,
+    2.388,
+    1.489,
+    0.785,
+    0.35,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "m2": [
+    0.0005157258858497274,
+    0.0004817340811775595,
+    0.0005435525850649961,
+    0.0005970985854358997,
+    0.0005884827496656409,
+    0.00055,
+    0.00055,
+    0.0005198883760806399,
+    0.0002573598096770195,
+    0.0001438669726108241,
+    8.939975779585176e-05,
+    6.002351927002862e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.927620550292347e-05,
+    0.00011719224835555342,
+    0.00018349741637337547,
+    0.0002524070122460263,
+    0.0003049867510487621,
+    0.0003335747326480742,
+    0.00034098948384878426,
+    0.0003314852603607023,
+    0.0003098697707476997,
+    0.00028279071582293965,
+    0.00026135123023949994,
+    0.00025350396230120896,
+    0.0002627778025767674,
+    0.0002878135304745655,
+    0.00032231922587242884,
+    0.00034215963025461393,
+    0.0003154381950435098,
+    0.00023875921665722039,
+    0.00014889721193459278,
+    7.854269419808252e-05,
+    3.497333759914962e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05
+   ],
+   "source": "prior ladder L3"
+  },
+  {
+   "vowel": "a",
+   "level": 4,
+   "level_name": "L4 + glottis frozen (strict variant)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    983.5,
+    1478.8,
+    3132.0
+   ],
+   "delta_vs_target_hz": [
+    -200.4,
+    -131.4,
+    -101.1
+   ],
+   "max_abs_delta_hz": 200.4,
+   "rel_err_max": 0.16924,
+   "within_1pct": false,
+   "lam": 0.003,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.17583,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      975.7,
+      1453.2,
+      3204.5
+     ],
+     "runtime_s": 110.5
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.17305,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      979.0,
+      1493.4,
+      3148.5
+     ],
+     "runtime_s": 110.8
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.17075,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      981.7,
+      1499.0,
+      3113.6
+     ],
+     "runtime_s": 111.1
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.16924,
+     "iters": 17,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      983.5,
+      1478.8,
+      3132.0
+     ],
+     "runtime_s": 112.2
+    },
+    {
+     "start": "L3",
+     "lam": 0.1,
+     "rel_err_max": 0.17584,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      975.7,
+      1439.4,
+      3223.5
+     ],
+     "runtime_s": 86.6
+    },
+    {
+     "start": "L3",
+     "lam": 0.03,
+     "rel_err_max": 0.17541,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      976.2,
+      1444.8,
+      3213.5
+     ],
+     "runtime_s": 85.9
+    },
+    {
+     "start": "L3",
+     "lam": 0.01,
+     "rel_err_max": 0.1751,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      976.5,
+      1437.9,
+      3215.0
+     ],
+     "runtime_s": 86.8
+    },
+    {
+     "start": "L3",
+     "lam": 0.003,
+     "rel_err_max": 0.17478,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      976.9,
+      1439.1,
+      3211.3
+     ],
+     "runtime_s": 86.1
+    }
+   ],
+   "iters": 17,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 7,
+   "fit_best_rel_seen": 0.169218,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.9289,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 13,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.0
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.121,
+     0.084,
+     0.043
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 36,
+    "glottis_authority_fraction": 0.5574
+   },
+   "shape": {
+    "glottis_cm2": 0.896,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.6,
+    "min_at_segment": 6,
+    "min_at_cm_from_glottis": 2.14,
+    "max_cm2": 8.0,
+    "max_at_segment": 31,
+    "max_at_cm_from_glottis": 10.38,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.301,
+    "narrow_run_cm": 3.3
+   },
+   "constriction": {
+    "site_index": 6,
+    "site_cm": 2.14,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "cm2": [
+    0.896,
+    0.935,
+    1.183,
+    1.425,
+    1.536,
+    0.667,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.642,
+    0.698,
+    0.729,
+    0.761,
+    0.836,
+    0.967,
+    1.121,
+    1.243,
+    1.358,
+    1.576,
+    2.02,
+    2.662,
+    3.421,
+    4.234,
+    5.055,
+    5.802,
+    6.416,
+    6.853,
+    7.13,
+    7.424,
+    7.976,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    8.96477256366365e-05,
+    9.351669846487321e-05,
+    0.00011826674783605984,
+    0.00014247480716924251,
+    0.00015362399706340916,
+    6.674988813767077e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.421378703395048e-05,
+    6.982312850095739e-05,
+    7.286017359148444e-05,
+    7.606357025982076e-05,
+    8.360271385470877e-05,
+    9.67138730734213e-05,
+    0.00011208204322024862,
+    0.00012429538762734007,
+    0.00013578412231649904,
+    0.00015764558458172584,
+    0.000202002103630408,
+    0.0002661741181569624,
+    0.00034206119730947383,
+    0.00042335919606986753,
+    0.0005055151004513674,
+    0.0005802089949406864,
+    0.0006415533337767199,
+    0.0006852955755470283,
+    0.0007130440459332539,
+    0.0007423575304501104,
+    0.0007976141834449823,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L4"
+  },
+  {
+   "vowel": "e",
+   "level": 4,
+   "level_name": "L4 + glottis frozen (strict variant)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    729.4,
+    2016.1,
+    3235.2
+   ],
+   "delta_vs_target_hz": [
+    -114.7,
+    74.8,
+    -65.8
+   ],
+   "max_abs_delta_hz": 114.7,
+   "rel_err_max": 0.13591,
+   "within_1pct": false,
+   "lam": 0.01,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.13722,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      728.3,
+      2028.2,
+      3235.5
+     ],
+     "runtime_s": 81.2
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.1361,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      729.2,
+      2015.6,
+      3227.6
+     ],
+     "runtime_s": 79.5
+    },
+    {
+     "start": "certified",
+     "lam": 0.01,
+     "rel_err_max": 0.13591,
+     "iters": 13,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      729.4,
+      2016.1,
+      3235.2
+     ],
+     "runtime_s": 85.8
+    },
+    {
+     "start": "certified",
+     "lam": 0.003,
+     "rel_err_max": 0.13855,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      727.2,
+      2029.9,
+      3249.4
+     ],
+     "runtime_s": 79.6
+    },
+    {
+     "start": "L3",
+     "lam": 0.1,
+     "rel_err_max": 0.14058,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      725.4,
+      2036.2,
+      3214.3
+     ],
+     "runtime_s": 79.7
+    },
+    {
+     "start": "L3",
+     "lam": 0.03,
+     "rel_err_max": 0.13951,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      726.3,
+      2033.3,
+      3225.9
+     ],
+     "runtime_s": 80.0
+    },
+    {
+     "start": "L3",
+     "lam": 0.01,
+     "rel_err_max": 0.13968,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      726.2,
+      2030.3,
+      3233.9
+     ],
+     "runtime_s": 79.9
+    },
+    {
+     "start": "L3",
+     "lam": 0.003,
+     "rel_err_max": 0.14134,
+     "iters": 12,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      724.8,
+      2029.6,
+      3238.9
+     ],
+     "runtime_s": 79.6
+    }
+   ],
+   "iters": 13,
+   "fit_stop": "stalled_no_gain",
+   "fit_best_iter": 5,
+   "fit_best_rel_seen": 0.135875,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.2462,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 5,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.0
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.111,
+     0.109,
+     0.079
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 36,
+    "glottis_authority_fraction": 0.2472
+   },
+   "shape": {
+    "glottis_cm2": 1.38,
+    "lips_cm2": 8.0,
+    "min_cm2": 1.261,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 8.0,
+    "max_at_segment": 39,
+    "max_at_cm_from_glottis": 13.02,
+    "max_over_min": 6.35,
+    "n_interior_extrema": 3,
+    "max_adjacent_area_ratio": 2.053,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    1.38,
+    1.261,
+    1.295,
+    1.41,
+    1.571,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.225,
+    3.759,
+    4.195,
+    4.281,
+    4.095,
+    3.759,
+    3.41,
+    3.225,
+    3.389,
+    3.866,
+    4.493,
+    5.181,
+    6.147,
+    7.739,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    0.00013803496206262234,
+    0.00012606468484384738,
+    0.0001294730618075128,
+    0.00014097508759244447,
+    0.0001571411352377314,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.0003225463036052355,
+    0.00037593791764084327,
+    0.00041952800778462257,
+    0.0004280653912184295,
+    0.00040953212778083924,
+    0.00037592431340103687,
+    0.00034098942994623604,
+    0.0003225463036052355,
+    0.000338877191454123,
+    0.00038657434731260006,
+    0.0004493281722854237,
+    0.000518084607769852,
+    0.0006146825137311623,
+    0.0007738966433628192,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L4"
+  },
+  {
+   "vowel": "i",
+   "level": 4,
+   "level_name": "L4 + glottis frozen (strict variant)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.5,
+    3118.3,
+    3565.5
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    -2.5,
+    null
+   ],
+   "max_abs_delta_hz": 2.5,
+   "rel_err_max": 0.00103,
+   "within_1pct": true,
+   "lam": 0.03,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.03683,
+     "iters": 46,
+     "stop": "stalled_no_gain",
+     "formants_fine_hz": [
+      284.9,
+      3005.9,
+      null
+     ],
+     "runtime_s": 288.8
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.00103,
+     "iters": 70,
+     "stop": "converged",
+     "formants_fine_hz": [
+      275.5,
+      3118.3,
+      3565.5
+     ],
+     "runtime_s": 434.8
+    }
+   ],
+   "iters": 70,
+   "fit_stop": "converged",
+   "fit_best_iter": 70,
+   "fit_best_rel_seen": 0.000977,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 7.327,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 3,
+    "segments_at_pharynx_ceil": 13,
+    "glottis_max_rel_dev_from_certified": 0.0
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.178,
+     0.11
+    ],
+    "rank": 2,
+    "unconstrained_dimensions": 37,
+    "glottis_authority_fraction": 0.1557
+   },
+   "shape": {
+    "glottis_cm2": 0.68,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.307,
+    "min_at_segment": 24,
+    "min_at_cm_from_glottis": 8.07,
+    "max_cm2": 8.0,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 26.03,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.223,
+    "narrow_run_cm": 3.3
+   },
+   "constriction": {
+    "site_index": 24,
+    "site_cm": 8.07,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "cm2": [
+    0.68,
+    0.624,
+    0.834,
+    1.346,
+    2.081,
+    2.898,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    4.387,
+    2.278,
+    1.025,
+    0.6,
+    0.332,
+    0.307,
+    0.307,
+    0.307,
+    0.307,
+    0.307,
+    0.307,
+    0.307,
+    0.307,
+    0.418,
+    0.633,
+    1.001,
+    1.546,
+    2.273,
+    3.225,
+    4.48,
+    6.066,
+    7.839,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "m2": [
+    6.796369349552648e-05,
+    6.236015579403705e-05,
+    8.341902842932296e-05,
+    0.00013457464238068986,
+    0.00020806006255801032,
+    0.0002897564304498271,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.00055,
+    0.0004386646102230747,
+    0.00022775327736559439,
+    0.00010246892871832795,
+    6e-05,
+    3.315359258940218e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    3.073933416407284e-05,
+    4.176240245917216e-05,
+    6.33196266262162e-05,
+    0.00010011436304459902,
+    0.00015463061724363625,
+    0.00022732261336633777,
+    0.00032247292046625175,
+    0.0004479527765758458,
+    0.0006065666300747271,
+    0.0007838918659999197,
+    0.0008,
+    0.0008,
+    0.0008
+   ],
+   "source": "prior ladder L4"
+  },
+  {
+   "vowel": "o",
+   "level": 4,
+   "level_name": "L4 + glottis frozen (strict variant)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.3,
+    1099.3,
+    3273.0
+   ],
+   "delta_vs_target_hz": [
+    0.1,
+    1.2,
+    -3.0
+   ],
+   "max_abs_delta_hz": 3.0,
+   "rel_err_max": 0.00107,
+   "within_1pct": true,
+   "lam": 0.1,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00107,
+     "iters": 32,
+     "stop": "converged",
+     "formants_fine_hz": [
+      738.3,
+      1099.3,
+      3273.0
+     ],
+     "runtime_s": 201.9
+    }
+   ],
+   "iters": 32,
+   "fit_stop": "converged",
+   "fit_best_iter": 32,
+   "fit_best_rel_seen": 0.000946,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 4.9989,
+    "segments_at_floor": 0,
+    "segments_at_ceil": 7,
+    "segments_at_pharynx_ceil": 0,
+    "glottis_max_rel_dev_from_certified": 0.0
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.16,
+     0.108,
+     0.051
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 36,
+    "glottis_authority_fraction": 0.4159
+   },
+   "shape": {
+    "glottis_cm2": 1.525,
+    "lips_cm2": 1.976,
+    "min_cm2": 0.6,
+    "min_at_segment": 10,
+    "min_at_cm_from_glottis": 3.46,
+    "max_cm2": 8.0,
+    "max_at_segment": 27,
+    "max_at_cm_from_glottis": 9.06,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.735,
+    "narrow_run_cm": 4.94
+   },
+   "constriction": {
+    "site_index": 10,
+    "site_cm": 3.46,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    1.525,
+    1.235,
+    1.072,
+    1.042,
+    1.115,
+    1.191,
+    1.005,
+    0.831,
+    0.693,
+    0.601,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.641,
+    1.048,
+    1.817,
+    3.124,
+    5.084,
+    7.626,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.469,
+    6.376,
+    5.457,
+    4.565,
+    3.636,
+    2.82,
+    2.335,
+    2.197,
+    2.149,
+    1.976
+   ],
+   "m2": [
+    0.00015245365006267016,
+    0.0001234713953869967,
+    0.00010722808017788604,
+    0.0001042238210259263,
+    0.00011147630022301275,
+    0.00011912749004459625,
+    0.00010052300652270046,
+    8.310454913993346e-05,
+    6.930177813850154e-05,
+    6.007126564560207e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.410802648807821e-05,
+    0.00010475439460139531,
+    0.00018171617833904796,
+    0.00031241207094118183,
+    0.000508437714586439,
+    0.0007626479269695617,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0008,
+    0.0007469497410208306,
+    0.0006375977122124275,
+    0.0005456975894517367,
+    0.00045650204767546927,
+    0.00036364089815179115,
+    0.0002820287111922514,
+    0.00023354503942437364,
+    0.000219745379684971,
+    0.00021487212644325353,
+    0.00019760479908292517
+   ],
+   "source": "prior ladder L4"
+  },
+  {
+   "vowel": "u",
+   "level": 4,
+   "level_name": "L4 + glottis frozen (strict variant)",
+   "tract_len_m": 0.145,
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    859.7,
+    3062.7
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.3,
+    0.2
+   ],
+   "max_abs_delta_hz": 0.3,
+   "rel_err_max": 0.001,
+   "within_1pct": true,
+   "lam": 0.03,
+   "warm_start": "certified",
+   "lam_attempts": [
+    {
+     "start": "certified",
+     "lam": 0.1,
+     "rel_err_max": 0.00353,
+     "iters": 80,
+     "stop": "budget",
+     "formants_fine_hz": [
+      312.2,
+      860.4,
+      3066.8
+     ],
+     "runtime_s": 510.8
+    },
+    {
+     "start": "certified",
+     "lam": 0.03,
+     "rel_err_max": 0.001,
+     "iters": 74,
+     "stop": "converged",
+     "formants_fine_hz": [
+      311.4,
+      859.7,
+      3062.7
+     ],
+     "runtime_s": 465.2
+    }
+   ],
+   "iters": 74,
+   "fit_stop": "converged",
+   "fit_best_iter": 74,
+   "fit_best_rel_seen": 0.000909,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "change": {
+    "du_l2": 6.7409,
+    "segments_at_floor": 6,
+    "segments_at_ceil": 0,
+    "segments_at_pharynx_ceil": 1,
+    "glottis_max_rel_dev_from_certified": 0.0
+   },
+   "sensitivity_free": {
+    "singular_values": [
+     0.198,
+     0.167,
+     0.13
+    ],
+    "rank": 3,
+    "unconstrained_dimensions": 36,
+    "glottis_authority_fraction": 0.2481
+   },
+   "shape": {
+    "glottis_cm2": 2.579,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 38,
+    "min_at_cm_from_glottis": 12.69,
+    "max_cm2": 7.056,
+    "max_at_segment": 24,
+    "max_at_cm_from_glottis": 8.07,
+    "max_over_min": 23.52,
+    "n_interior_extrema": 7,
+    "max_adjacent_area_ratio": 2.757,
+    "narrow_run_cm": 1.98
+   },
+   "constriction": {
+    "site_index": 38,
+    "site_cm": 12.69,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "cm2": [
+    2.579,
+    2.409,
+    2.718,
+    2.985,
+    2.942,
+    5.5,
+    4.185,
+    2.672,
+    1.677,
+    1.067,
+    0.693,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.601,
+    0.62,
+    0.653,
+    0.713,
+    0.824,
+    1.717,
+    3.246,
+    5.123,
+    6.59,
+    7.056,
+    6.558,
+    5.532,
+    4.447,
+    3.598,
+    3.133,
+    3.076,
+    3.414,
+    4.071,
+    4.762,
+    4.769,
+    3.572,
+    1.852,
+    0.672,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "m2": [
+    0.0002578629429248637,
+    0.00024086704058877976,
+    0.00027177629253249806,
+    0.00029854929271794987,
+    0.0002942413748328204,
+    0.00055,
+    0.00041851077210959135,
+    0.00026721723757803395,
+    0.00016770765394633622,
+    0.00010667562107591588,
+    6.93216251825308e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6e-05,
+    6.0088758430287694e-05,
+    6.198717806830545e-05,
+    6.531511694160002e-05,
+    7.132958652298844e-05,
+    8.241576459546647e-05,
+    0.000171674630736229,
+    0.00032462816387667876,
+    0.0005123363279589254,
+    0.0006589562448045657,
+    0.0007055644273299246,
+    0.0006558327341888009,
+    0.0005531973725026844,
+    0.00044471211082424913,
+    0.00035983902908842333,
+    0.00031331984281322595,
+    0.0003075686409165309,
+    0.00034144844693114113,
+    0.00040709587828306076,
+    0.0004762110528822639,
+    0.00047687827633629724,
+    0.00035721217536025755,
+    0.00018520214542673276,
+    6.71675672423622e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    3e-05
+   ],
+   "source": "prior ladder L4"
+  }
+ ],
+ "notes": [
+  "L0 is refitted here for both sexes at the sex's runtime length with one converged protocol; audit step 3's own L0 file is not reused because its 8-iteration budget is not converged for every vowel.",
+  "L1-L4 are nested prior sets and each level is fit from two starts (certified and the previous level's fit), keeping the best; the fit is non-convex, so residuals are not guaranteed monotone and that is reported, not hidden.",
+  "`fit_stop` separates two very different residuals: `converged` (the constraint set reaches the anchors, residual is noise) and `stalled_no_gain`/`budget` (a constraint boundary -- the residual is the answer). A 6-iteration budget was previously read as anatomy when it was arithmetic: the female /u/ L0 fit needs ~50 iterations, so a small budget left it 159 Hz off.",
+  "The residual at each level is the answer to 'can a plausible tract reach these anchors' -- reported in Hz and as a percentage, never as a pass.",
+  "proposal_a44_m2_L3 is the candidate worth listening to (anatomical envelope + bounded glottal aperture + oral constriction site); L4 is the strict variant kept only to show what freezing the glottis costs.",
+  "Anchors are per-sex single recordings (n=2, audit R-D); the target itself carries that uncertainty and this script adds none.",
+  "Nothing is adopted: no pcf1 edit, no engine/render change, no golden re-bless. The next step is an A/B at 300 Hz."
+ ]
+}
