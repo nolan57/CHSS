@@ -284,6 +284,26 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 
 耳朵无法分辨 41 维零空间成员（沿零空间 15 % 扰动改 F1–F3 ≤0.03 %），所以未解问题不变：**生理合理的声道能否到达这些锚点、残差多大**。这使此前被否决的发音先验臂重新成立（此前没有证据说明方向对）。若先验约束后残差小 → 得到一个耳朵认可的合理解，可作为几何提案；若残差大 → 落在审计 §6 的证伪条件（可达集由非平面波成分决定），是要单独裁决的架构层结论，不是调参。证据 `audition_vowel_retarget_out.json`；审计 §8.2。
 
+### 8h 生理先验阶梯与复听判定（2026-12-12，`analyze_vowel_prior_retarget.py`）
+
+§8g 只授权**目标方向**；未解问题是「生理合理的声道能否到达这些锚点、残差多大」。本轮把 44 段全自由的 L0（§8f）逐步加上发音先验，每级从认证形与上一级两起点拟合取最优（同一乐器、同一目标、同一 0.175 m）：
+
+| 级 | 假设 |
+|:--|:--|
+| L0 | 44 段全自由（§8f） |
+| L1 | 解剖包络：咽腔 index 5–22 ∈ [0.6, 5.5] cm²，全管 ≤ 8 cm²（认证最大 6.23） |
+| L2 | L1 + 声门孔径 ∈ [0.5×, 2×] 认证值（声门随发声/音区变化，冻结不合理；设界合理） |
+| L3 | L2 + 声门以上最窄点落在该元音发音带（e,i→31–36；o,u→16–22 或 39–43；a 无口腔收缩，不约束） |
+| L4 | L3 + 声门完全冻结（严格对照，**非候选**） |
+
+**结果（max |ΔF1,F2,F3| Hz）**：L0 1.6 / L1 75.2 / L2 16.4 / **L3 16.4** / L4 100.8；L3 五元音全部 **≤1 %**（/a/ 的 F3 2615.1 vs 2598.7 是最大者；/e/、/u/ 0.1，/i/ 3.6，/o/ 4.4）。**一个生理合理的声道就能到达全部五个男声锚点**，L0 的 1.6 Hz 不是必需的。
+
+**代价（必须写明的限制）**：L4 冻结声门把 /a/ 推到 **+100.8 Hz**、/o/ **+85.9 Hz** ⇒ 低/后元音的 F1 仍部分由喉部参数承担；/a/、/o/ 顶到 8 cm² 口腔上限，故 /a/ 的 16.4 Hz 是**包络边界**而非晶格边界。L3 ratio 13–19 仍高于认证 3.4–6.9，但现在是「窄口腔收缩 + 宽咽腔」（/i/ 咽腔 5.5 → 齿龈 0.30；/u/ 咽腔 5.97 → 唇 0.32；/o/ 咽–软腭 0.60 宽槽 + 圆唇 0.74；/a/ 声门 0.46 + 咽腔 0.60 + 口腔 8.0），是真实元音的比例，不再是 L0 的「塌咽腔 + 爆口腔」或单调长管。朝向已核实：`tract/ref_fd_solver.py` 写明 index 0 = 声门端，故 §8f 的位置标签正确。
+
+**复听（F0 300 Hz，三臂 current / L0 / L3，同一运行时，只换进程内 44 段面积）**：prior vs retarget 平均差 0.66–2.85 dB（/o/ 最大），prior vs current 6.1–18.3 dB。**owner 判定：ACCEPT / `level: matched` ——「L3 和 retarget 几乎一样，但都比 current 更像」**，无反向 SIGNAL 门。即**生理合理化的代价在耳朵分辨率之下**。
+
+**状态**：L3 是**候选**，不是采纳的几何——低/后元音仍用受限声门孔径，/a/、/o/ 仍顶口腔上限，锚点 `n=2` 精度未改善。未改 pcf1/引擎/渲染/golden，未 bless；女声组仍需自己的 0.145 m 一轮。把它写进 canonical 并改变出货声音是另一层决定，需独立 DR + golden 重 bless + 相应门。审计第 3/4 步闭环，走的是「残差小 → 耳朵认可的合理解」分支，不是架构层证伪。证据 `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior_out.json`；审计 §8.3。
+
 ---
 
 ## 9. 登记
@@ -294,5 +314,7 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 - 诊断 3（元音层）：2026-12-10，`measure_vowel_identity.py` → `measure_vowel_identity_out.json`；结论见 §8d。几何反演对 zh 锚点忠实（≤8 Hz），但对 PolyU 粤语锚点 F2 跨度压缩 6.4×；渲染器 13/13 跟随自身几何。DECISION_LOG 同日第三条。
 - 诊断 4（F2 可达性）：2026-12-11，`analyze_vowel_f2_reachability.py` → `analyze_vowel_f2_reachability_out.json`，长度轴 `analyze_vowel_length_scaling.py` → `analyze_vowel_length_scaling_out.json`；结论见 §8e。粤语 F1/F2 在配对长度下 **5/5 可达**（对照臂 5/5 命中 zh，网格 ≤0.4 Hz），F2 上限实验 1990–3581 Hz 高于最大目标 2670 Hz ⇒ 283 Hz 跨度是 zh 形状的性质，不是晶格能力上限。DECISION_LOG 2026-12-11 条。**不改变**几何族/冻结契约。
 - 诊断 5（审计第 3 步重推）：2026-12-11，`analyze_vowel_retarget.py` → `analyze_vowel_retarget_out.json`；结论见 §8f。五男声锚点在 **0.175 m** 全部命中（max |ΔF| 1.6 Hz，F3 亦命中），故长度与 F3 的残余都是 10 参数族的限制；但解族 41 维、三个起点给出同一组共振峰而 `du_l2` 相差至 2.35 ⇒ 共振峰不识别声道。**提案未采纳**，未改 pcf1/引擎/渲染/golden；下一步是 owner 审阅。DECISION_LOG 2026-12-11 第二条。
+- 复听 1（诊断 5 的方向）：2026-12-12，`audition_vowel_retarget.py` → `audition_vowel_retarget_out.json`；结论见 §8g。owner **ACCEPT / matched**（retarget 更像粤语元音；300 Hz 更清晰），只授权目标方向。DECISION_LOG 2026-12-12 (b)。
+- 先验阶梯 + 复听 2：2026-12-12，`analyze_vowel_prior_retarget.py` → `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior.py` → `audition_vowel_prior_out.json`；结论见 §8h。L3（解剖包络 + 受限声门 + 口腔收缩位）五男声锚点 **≤16.4 Hz / ≤1 %**，代价是低/后元音仍用声门孔径；owner **ACCEPT / matched**（L3 与 L0 几乎一样，都比 current 更像）。**候选，未采纳**；未改 pcf1/引擎/渲染/golden。审计 §8.3；DECISION_LOG 2026-12-12 (c)。
 - 与 SRC-2026-12 的关系：S2.0 / SRC-C **不启动**；SRC-B 的 REJECT 与 `LF_TEMPORAL_STRUCTURE_DEFICIT` 证伪不变。
 - 相关：`docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`、`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`。
