@@ -71,6 +71,27 @@ PEAK = 0.85
 BAND_W = 200
 BAND_TOP = 4200
 
+# ---------------------------------------------------------------- verdict
+# The owner's ear, recorded 2026-12-12 on this labelled A/B. Scope is the
+# direction of the TARGET at the steady-state vowel layer -- nothing here
+# says the area functions are adoptable: they are one member of a 41-dim
+# solution family with max/min area ratios 17-25 (analyze_vowel_retarget).
+OWNER_VERDICT = {
+    "date": "2026-12-12",
+    "by": "owner",
+    "decision": "ACCEPT",
+    "level": "matched",
+    "question": "does the retargeted tract sound more like the Cantonese "
+                "vowel than the certified one?",
+    "answer": "retarget sounds more like a Cantonese vowel than current",
+    "register_note": "F0 300 Hz is clearer and more vowel-like than F0 150 Hz",
+    "blinding": "none - labelled A/B, direction question only",
+    "inverted_signal_gates": [],
+    "scope": "target direction at the steady-state vowel layer; no claim on "
+             "syllable/word identity or on the render register; no area "
+             "function adopted by this verdict",
+}
+
 
 def write_wav(path: Path, y: np.ndarray, sr: int = SR) -> None:
     with wave.open(str(path), "wb") as w:
@@ -310,14 +331,17 @@ def main() -> int:
                  if r["render"]["corr_delta"] is not None] or [None]),
         },
         "rows": results,
+        "owner_verdict": OWNER_VERDICT,
         "caveats": [
             "Listening aid, not evidence of correctness: the retargeted "
             "profiles are one member of a 41-dimensional solution family, not "
             "an identified tract.",
-            "The A/B is not blinded: the files are labelled. The question is "
-            "direction (closer to Cantonese?), not a preference threshold.",
-            "Verdict stays with the owner (PERCEPTUAL AUTHORITY): ACCEPT / "
-            "REJECT / UNDECIDED with level matched/not matched.",
+            "The A/B was not blinded: the files are labelled. The verdict is "
+            "about direction (closer to Cantonese?), not a preference "
+            "threshold.",
+            "The registered verdict is directional: it endorses the PolyU "
+            "anchor as a perceptual goal at the vowel layer, not the area "
+            "functions that implement it.",
             "No canonical change: the a44 cache override lives and dies in "
             "this process; pcf1/engine/golden are untouched.",
             "corr_delta is a coarse 200-Hz-band check; band quantisation and "
