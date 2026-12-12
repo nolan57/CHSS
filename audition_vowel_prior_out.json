@@ -1,0 +1,441 @@
+{
+ "schema": "audition/vowel-prior/1",
+ "experiment": "Three-arm audition (current / L0 retarget / L3 prior) of the five male Cantonese vowels at F0 300 Hz, same runtime and syllable.",
+ "authority": "PERCEPTUAL AUTHORITY - owner listening is the verdict; the measurements here are diagnostic only.",
+ "proposals": {
+  "retarget_L0": "DSS_project/analyze_vowel_retarget_out.json",
+  "prior_L3": "DSS_project/analyze_vowel_prior_retarget_out.json"
+ },
+ "audio_dir": "audition/prior_2026-12-12",
+ "design": {
+  "arms": [
+   "current",
+   "retarget",
+   "prior"
+  ],
+  "syllable": {
+   "onset": null,
+   "final": "<vowel>",
+   "tone": 1
+  },
+  "frames": "40 stable frames, 200 ms, no onset/coda/transition",
+  "tokens_per_stimulus": 3,
+  "gap_ms": 90,
+  "f0_hz": [
+   300
+  ],
+  "normalisation": "shared peak gain across all three arms",
+  "measurement": "200-Hz band energy (render instrument from measure_vowel_identity); LPC not applied to render",
+  "change_check": "Pearson corr between the rendered band change and the FDTD transfer band change, bands >= 400 Hz"
+ },
+ "summary": {
+  "n_stimuli": 5,
+  "prior_vs_retarget_mean_abs_db": {
+   "a": 0.77,
+   "e": 0.66,
+   "i": 1.28,
+   "o": 2.85,
+   "u": 1.69
+  },
+  "prior_vs_current_mean_abs_db": {
+   "a": 6.09,
+   "e": 7.81,
+   "i": 14.62,
+   "o": 12.77,
+   "u": 18.27
+  },
+  "prior_max_residual_hz": 16.4,
+  "prior_max_residual_hz_by_vowel": {
+   "a": 16.4,
+   "e": 0.1,
+   "i": 3.6,
+   "o": 4.4,
+   "u": 0.1
+  }
+ },
+ "rows": [
+  {
+   "vowel": "a",
+   "f0_hz": 300,
+   "files": {
+    "current": "a_300hz_current.wav",
+    "retarget": "a_300hz_retarget.wav",
+    "prior": "a_300hz_prior.wav",
+    "abab_prior_vs_current": "a_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "a_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "a_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     636.8,
+     1494.0,
+     2646.2
+    ],
+    "retarget": [
+     890.0,
+     1328.0,
+     2598.6
+    ],
+    "prior": [
+     882.7,
+     1327.0,
+     2615.1
+    ],
+    "target": [
+     890.1,
+     1327.9,
+     2598.7
+    ]
+   },
+   "prior_residual_hz": [
+    -7.4,
+    -0.9,
+    16.4
+   ],
+   "prior_shape": {
+    "glottis_cm2": 0.459,
+    "lips_cm2": 7.132,
+    "min_cm2": 0.459,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.2,
+    "max_cm2": 8.0,
+    "max_at_segment": 32,
+    "max_at_cm_from_glottis": 12.93,
+    "max_over_min": 17.44,
+    "n_interior_extrema": 3,
+    "max_adjacent_area_ratio": 1.309,
+    "narrow_run_cm": 3.98
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 6.09,
+     "max_abs_db": 18.1,
+     "bands_above_2db": 16,
+     "corr_delta": 0.952
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 0.77,
+     "max_abs_db": 2.9,
+     "bands_above_2db": 2,
+     "corr_delta": 0.8
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 5.98,
+     "max_abs_db": 18.0,
+     "bands_above_2db": 15,
+     "corr_delta": 0.961
+    }
+   }
+  },
+  {
+   "vowel": "e",
+   "f0_hz": 300,
+   "files": {
+    "current": "e_300hz_current.wav",
+    "retarget": "e_300hz_retarget.wav",
+    "prior": "e_300hz_prior.wav",
+    "abab_prior_vs_current": "e_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "e_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "e_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     552.3,
+     1483.2,
+     2768.9
+    ],
+    "retarget": [
+     440.1,
+     1806.6,
+     2664.9
+    ],
+    "prior": [
+     440.1,
+     1806.6,
+     2664.9
+    ],
+    "target": [
+     440.1,
+     1806.6,
+     2664.9
+    ]
+   },
+   "prior_residual_hz": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "prior_shape": {
+    "glottis_cm2": 1.665,
+    "lips_cm2": 3.737,
+    "min_cm2": 1.133,
+    "min_at_segment": 32,
+    "min_at_cm_from_glottis": 12.93,
+    "max_cm2": 3.852,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 16.51,
+    "max_over_min": 3.4,
+    "n_interior_extrema": 8,
+    "max_adjacent_area_ratio": 1.215,
+    "narrow_run_cm": 5.57
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.81,
+     "max_abs_db": 25.3,
+     "bands_above_2db": 12,
+     "corr_delta": 0.92
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 0.66,
+     "max_abs_db": 4.1,
+     "bands_above_2db": 2,
+     "corr_delta": 0.934
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 7.99,
+     "max_abs_db": 25.4,
+     "bands_above_2db": 14,
+     "corr_delta": 0.919
+    }
+   }
+  },
+  {
+   "vowel": "i",
+   "f0_hz": 300,
+   "files": {
+    "current": "i_300hz_current.wav",
+    "retarget": "i_300hz_retarget.wav",
+    "prior": "i_300hz_prior.wav",
+    "abab_prior_vs_current": "i_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "i_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "i_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     493.4,
+     1592.9,
+     2737.6
+    ],
+    "retarget": [
+     242.8,
+     2219.2,
+     3118.7
+    ],
+    "prior": [
+     243.1,
+     2215.6,
+     3118.7
+    ],
+    "target": [
+     242.7,
+     2219.2,
+     3118.7
+    ]
+   },
+   "prior_residual_hz": [
+    0.5,
+    -3.6,
+    -0.0
+   ],
+   "prior_shape": {
+    "glottis_cm2": 0.34,
+    "lips_cm2": 3.23,
+    "min_cm2": 0.305,
+    "min_at_segment": 32,
+    "min_at_cm_from_glottis": 12.93,
+    "max_cm2": 5.5,
+    "max_at_segment": 8,
+    "max_at_cm_from_glottis": 3.38,
+    "max_over_min": 18.04,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 2.006,
+    "narrow_run_cm": 1.99
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 14.62,
+     "max_abs_db": 28.9,
+     "bands_above_2db": 18,
+     "corr_delta": 0.922
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 1.28,
+     "max_abs_db": 10.7,
+     "bands_above_2db": 3,
+     "corr_delta": 0.507
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 14.78,
+     "max_abs_db": 29.0,
+     "bands_above_2db": 17,
+     "corr_delta": 0.909
+    }
+   }
+  },
+  {
+   "vowel": "o",
+   "f0_hz": 300,
+   "files": {
+    "current": "o_300hz_current.wav",
+    "retarget": "o_300hz_retarget.wav",
+    "prior": "o_300hz_prior.wav",
+    "abab_prior_vs_current": "o_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "o_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "o_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     582.9,
+     1333.5,
+     2709.5
+    ],
+    "retarget": [
+     456.9,
+     773.5,
+     2683.2
+    ],
+    "prior": [
+     457.2,
+     774.9,
+     2678.4
+    ],
+    "target": [
+     457.0,
+     773.4,
+     2682.8
+    ]
+   },
+   "prior_residual_hz": [
+    0.2,
+    1.5,
+    -4.4
+   ],
+   "prior_shape": {
+    "glottis_cm2": 3.049,
+    "lips_cm2": 0.744,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 3.38,
+    "max_cm2": 8.0,
+    "max_at_segment": 29,
+    "max_at_cm_from_glottis": 11.73,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.457,
+    "narrow_run_cm": 5.57
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 12.77,
+     "max_abs_db": 22.5,
+     "bands_above_2db": 18,
+     "corr_delta": 0.72
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 2.85,
+     "max_abs_db": 18.3,
+     "bands_above_2db": 5,
+     "corr_delta": 0.707
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 12.63,
+     "max_abs_db": 22.7,
+     "bands_above_2db": 18,
+     "corr_delta": 0.811
+    }
+   }
+  },
+  {
+   "vowel": "u",
+   "f0_hz": 300,
+   "files": {
+    "current": "u_300hz_current.wav",
+    "retarget": "u_300hz_retarget.wav",
+    "prior": "u_300hz_prior.wav",
+    "abab_prior_vs_current": "u_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "u_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "u_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     459.2,
+     1309.9,
+     2767.8
+    ],
+    "retarget": [
+     314.8,
+     883.9,
+     2581.4
+    ],
+    "prior": [
+     314.8,
+     883.9,
+     2579.7
+    ],
+    "target": [
+     314.8,
+     883.8,
+     2579.7
+    ]
+   },
+   "prior_residual_hz": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "prior_shape": {
+    "glottis_cm2": 5.157,
+    "lips_cm2": 0.321,
+    "min_cm2": 0.321,
+    "min_at_segment": 43,
+    "min_at_cm_from_glottis": 17.3,
+    "max_cm2": 5.971,
+    "max_at_segment": 3,
+    "max_at_cm_from_glottis": 1.39,
+    "max_over_min": 18.59,
+    "n_interior_extrema": 4,
+    "max_adjacent_area_ratio": 1.547,
+    "narrow_run_cm": 0.8
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 18.27,
+     "max_abs_db": 31.6,
+     "bands_above_2db": 19,
+     "corr_delta": 0.771
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 1.69,
+     "max_abs_db": 8.2,
+     "bands_above_2db": 4,
+     "corr_delta": 0.792
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 17.86,
+     "max_abs_db": 26.0,
+     "bands_above_2db": 19,
+     "corr_delta": 0.785
+    }
+   }
+  }
+ ],
+ "owner_verdict": {
+  "date": "2026-12-12",
+  "by": "owner",
+  "decision": "ACCEPT",
+  "level": "matched",
+  "question": "does the prior-constrained (L3) tract still sound as much like a Cantonese vowel as the ear-endorsed retarget, or does physiological plausibility cost the gain?",
+  "answer": "L3 and retarget sound almost the same; both sound more like a Cantonese vowel than current",
+  "register_note": "F0 300 Hz (shipping register); the 150 Hz muddiness noted in the first audition was not re-tested here",
+  "blinding": "none - labelled A/B, direction question only",
+  "inverted_signal_gates": [],
+  "scope": "the plausibility cost is below the ear's resolution at the steady-state vowel layer: L3 carries the same target direction as L0 at a physiological tract. It is a CANDIDATE, not an adopted geometry: the match still uses the bounded glottal aperture for four vowels (freezing it, L4, costs /a/ +101 Hz and /o/ +86 Hz) and, for /a/ and /o/, the 8 cm^2 oral ceiling. No area function is adopted by this verdict."
+ },
+ "caveats": [
+  "Listening aid, not evidence of correctness: L3 is one plausible member of a non-identified solution family, not the tract.",
+  "Labelled, not blinded; the verdict is about direction and about whether plausibility costs the perceptual gain, not about a preference threshold.",
+  "L3 still runs the certified runtime; no pcf1/engine/golden change.",
+  "corr_delta is a coarse 200-Hz-band check; only the difference between arms is used, not absolute band shape."
+ ]
+}
