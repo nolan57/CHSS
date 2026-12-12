@@ -296,11 +296,13 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 | L3 | L2 + 声门以上最窄点落在该元音发音带（e,i→31–36；o,u→16–22 或 39–43；a 无口腔收缩，不约束） |
 | L4 | L3 + 声门完全冻结（严格对照，**非候选**） |
 
-**结果（max |ΔF1,F2,F3| Hz）**：L0 1.6 / L1 75.2 / L2 16.4 / **L3 16.4** / L4 100.8；L3 五元音全部 **≤1 %**（/a/ 的 F3 2615.1 vs 2598.7 是最大者；/e/、/u/ 0.1，/i/ 3.6，/o/ 4.4）。**一个生理合理的声道就能到达全部五个男声锚点**，L0 的 1.6 Hz 不是必需的。
+**结果（收敛判据，2026-12-12 修正后；max |ΔF1,F2,F3| Hz）**：L0 2.2 / L1 2.6 / L2 2.6 / **L3 2.5** / L4 90.1；L3 五元音全部 **≤1 %**，相对残差实际全部 **≤0.13 %**（最差 /i/ 0.127 %，其次 /a/ 0.11 %、/o/ 0.094 %、/u/ 0.051 %、/e/ 0.033 %；最大绝对残差 /o/ F3 2.5 Hz）。**一个生理合理的声道就能到达全部五个男声锚点**，L0 的 1.6 Hz 不是必需的。
 
-**代价（必须写明的限制）**：L4 冻结声门把 /a/ 推到 **+100.8 Hz**、/o/ **+85.9 Hz** ⇒ 低/后元音的 F1 仍部分由喉部参数承担；/a/、/o/ 顶到 8 cm² 口腔上限，故 /a/ 的 16.4 Hz 是**包络边界**而非晶格边界。L3 ratio 13–19 仍高于认证 3.4–6.9，但现在是「窄口腔收缩 + 宽咽腔」（/i/ 咽腔 5.5 → 齿龈 0.30；/u/ 咽腔 5.97 → 唇 0.32；/o/ 咽–软腭 0.60 宽槽 + 圆唇 0.74；/a/ 声门 0.46 + 咽腔 0.60 + 口腔 8.0），是真实元音的比例，不再是 L0 的「塌咽腔 + 爆口腔」或单调长管。朝向已核实：`tract/ref_fd_solver.py` 写明 index 0 = 声门端，故 §8f 的位置标签正确。
+**修正（同日、采纳之前）：旧数字是迭代预算，不是解剖**。首轮固定 **6 步**，而步长在 log-area 上被 `MAX_STEP = 0.30` 限制，难行只能爬（女声 `/u/` L0 要约 50 步才到自身最优，6 步时差 **159 Hz**）。因此旧记录的 L1 75.2 / L2 16.4 / L3 16.4 / L4 100.8 Hz（含「/o/ +85.9」）**撤回**。脚本改为**停止判据**：`converged`（相对残差 <1e-3）、`stalled_no_gain`（12 步内相对改善 <2 % ⇒ 约束边界）、`budget`（80 步上限，如实上报，不静默接受），并返回**最佳迭代**；每行带 `fit_stop`。此判据下 **25 行中 24 行收敛**，唯一边界行是 L4 `/a/`。
 
-**复听（F0 300 Hz，三臂 current / L0 / L3，同一运行时，只换进程内 44 段面积）**：prior vs retarget 平均差 0.66–2.85 dB（/o/ 最大），prior vs current 6.1–18.3 dB。**owner 判定：ACCEPT / `level: matched` ——「L3 和 retarget 几乎一样，但都比 current 更像」**，无反向 SIGNAL 门。即**生理合理化的代价在耳朵分辨率之下**。
+**代价（必须写明的限制）**：冻结声门（L4）只把 **/a/** 推到 **+90.1 Hz** 并让 15/44 段顶到 8 cm² 口腔上限、判 `stalled_no_gain` ⇒ **/a/** 的 F1 仍部分由喉部参数承担，这一行是阶梯里唯一的真边界；「/o/ 也依赖冻结声门」的说法**撤回**——收敛后 /o/ 冻结也只差 2.3 Hz。L3 的 /a/、/o/ 只轻触 8 cm² 上限，最大残差是 /o/ F3 2.5 Hz。L3 ratio 13–19 仍高于认证 3.4–6.9，但现在是「窄口腔收缩 + 宽咽腔」（/i/ 咽腔 5.5 → 齿龈 0.30；/u/ 咽腔 5.97 → 唇 0.32；/o/ 咽–软腭 0.60 宽槽 + 圆唇 0.74；/a/ 声门 0.46 + 咽腔 0.60 + 口腔 8.0），是真实元音的比例，不再是 L0 的「塌咽腔 + 爆口腔」或单调长管。朝向已核实：`tract/ref_fd_solver.py` 写明 index 0 = 声门端，故 §8f 的位置标签正确。**女声对照**：0.145 m 下 `/u/` L0 需 ~36–52 步收敛（6 步 158.9 Hz 是纯预算假象），`/a/` L1 在第 15–17 步判 `stalled_no_gain`、残差锁在 **5.3 %**（步长 ~0.22 振荡）——那是短声道的真解剖边界，不是算术。
+
+**复听（F0 300 Hz，三臂 current / L0 / L3，同一运行时，只换进程内 44 段面积）**：prior vs retarget 平均差 0.66–2.85 dB（/o/ 最大），prior vs current 6.1–18.3 dB。**owner 判定：ACCEPT / `level: matched` ——「L3 和 retarget 几乎一样，但都比 current 更像」**，无反向 SIGNAL 门。即**生理合理化的代价在耳朵分辨率之下**。该包用首轮（6 步）L3 构建；修正后的 L3 是同族另一迭代，最大声学差 14.0 Hz（/a/ F3）、其余 ≤2 Hz，JSON 保留实际听到的剖面与残差，判定不重开。
 
 **状态**：L3 是**候选**，不是采纳的几何——低/后元音仍用受限声门孔径，/a/、/o/ 仍顶口腔上限，锚点 `n=2` 精度未改善。未改 pcf1/引擎/渲染/golden，未 bless；女声组仍需自己的 0.145 m 一轮。把它写进 canonical 并改变出货声音是另一层决定，需独立 DR + golden 重 bless + 相应门。审计第 3/4 步闭环，走的是「残差小 → 耳朵认可的合理解」分支，不是架构层证伪。证据 `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior_out.json`；审计 §8.3。
 
@@ -313,7 +315,7 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 1. 女声 L1–L4 阶梯 @ 0.145 m（`analyze_vowel_prior_retarget.py --sex female`；女声 `/i/` 的 F3 锚点在 registry 中缺失，故 `/i/` 只拟合 F1/F2，不做插补）。
 2. 女声三臂试听 @ 300 Hz（current / 无约束 / L3），owner 判定 ACCEPT/REJECT/UNDECIDED + `level`；判定写入证据 JSON。
 3. 一次性的采纳提交：
-   - 女声 L3 的 44 段面积写入 yue 元音载体（按既有 D-YUE-02 通道；不动 `pcf1_canonical_phonemes.json` 的 geo-lib 身份与冻结字段）。**可行性已证（男声）**：`analyze_l3_a19_representability.py` 在 19 节点 B 样条空间内做有界对数最小二乘投影，重建 `a44 = clip(B @ a19, 5e-6, 2e-3)` 后五元音仍全部 ≤1% 目标（最大 16.8 Hz，/a/ F3；逐段最差 1.10×）——冻结的 D6/D7 19→44 契约与 Amendment-1 载体检查不需要改，也不需要 schema 决定；女声阶梯产出后同法复核；
+   - 女声 L3 的 44 段面积写入 yue 元音载体（按既有 D-YUE-02 通道；不动 `pcf1_canonical_phonemes.json` 的 geo-lib 身份与冻结字段）。**可行性已证（男声，收敛修正后）**：`analyze_l3_a19_representability.py` 在 19 节点 B 样条空间内做有界对数最小二乘投影，重建 `a44 = clip(B @ a19, 5e-6, 2e-3)` 后五元音仍全部 ≤1% 目标（最大 **6.2 Hz**，/i/ F2；逐段最差投影比 **1.225×**，/i/）——冻结的 D6/D7 19→44 契约与 Amendment-1 载体检查不需要改，也不需要 schema 决定；女声阶梯产出后同法复核；
    - canonical 运行时声道长度 0.145 m（`kl_renderer` 的 `tract_len` 默认 / 运行时传参路径，二选一按最小契约改动定；C++ 镜像若有同一常量则同步）；
    - `verify_render_golden.py --bless` 记录**有意的声音变化**，提交 `golden/render_baseline.json`；
    - 受影响门：`verify_contract`、`verify_render_golden`、`verify_smoke`，以及 yue 身份门（`verify_yue_p1` §21 / P1-0，若锚点或几何读数受影响）。
@@ -338,7 +340,7 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 - 诊断 4（F2 可达性）：2026-12-11，`analyze_vowel_f2_reachability.py` → `analyze_vowel_f2_reachability_out.json`，长度轴 `analyze_vowel_length_scaling.py` → `analyze_vowel_length_scaling_out.json`；结论见 §8e。粤语 F1/F2 在配对长度下 **5/5 可达**（对照臂 5/5 命中 zh，网格 ≤0.4 Hz），F2 上限实验 1990–3581 Hz 高于最大目标 2670 Hz ⇒ 283 Hz 跨度是 zh 形状的性质，不是晶格能力上限。DECISION_LOG 2026-12-11 条。**不改变**几何族/冻结契约。
 - 诊断 5（审计第 3 步重推）：2026-12-11，`analyze_vowel_retarget.py` → `analyze_vowel_retarget_out.json`；结论见 §8f。五男声锚点在 **0.175 m** 全部命中（max |ΔF| 1.6 Hz，F3 亦命中），故长度与 F3 的残余都是 10 参数族的限制；但解族 41 维、三个起点给出同一组共振峰而 `du_l2` 相差至 2.35 ⇒ 共振峰不识别声道。**提案未采纳**，未改 pcf1/引擎/渲染/golden；下一步是 owner 审阅。DECISION_LOG 2026-12-11 第二条。
 - 复听 1（诊断 5 的方向）：2026-12-12，`audition_vowel_retarget.py` → `audition_vowel_retarget_out.json`；结论见 §8g。owner **ACCEPT / matched**（retarget 更像粤语元音；300 Hz 更清晰），只授权目标方向。DECISION_LOG 2026-12-12 (b)。
-- 先验阶梯 + 复听 2：2026-12-12，`analyze_vowel_prior_retarget.py` → `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior.py` → `audition_vowel_prior_out.json`；结论见 §8h。L3（解剖包络 + 受限声门 + 口腔收缩位）五男声锚点 **≤16.4 Hz / ≤1 %**，代价是低/后元音仍用声门孔径；owner **ACCEPT / matched**（L3 与 L0 几乎一样，都比 current 更像）。**候选，未采纳**；未改 pcf1/引擎/渲染/golden。审计 §8.3；DECISION_LOG 2026-12-12 (c)。
+- 先验阶梯 + 复听 2：2026-12-12，`analyze_vowel_prior_retarget.py` → `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior.py` → `audition_vowel_prior_out.json`；结论见 §8h。L3（解剖包络 + 受限声门 + 口腔收缩位）五男声锚点 **≤2.5 Hz（相对残差 ≤0.13 %）**（收敛修正后；旧「≤16.4 Hz」撤回），唯一真代价是冻结声门下的 /a/（+90.1 Hz，非候选对照）；owner **ACCEPT / matched**（L3 与 L0 几乎一样，都比 current 更像）。**候选，未采纳**；未改 pcf1/引擎/渲染/golden。审计 §8.3；DECISION_LOG 2026-12-12 (c)。
 - 采纳裁决：2026-12-12，owner 定 **L3 为正式方案、女声组为项目默认发声**；计划见 §8i，女声阶梯已启动。D-YUE-01 仍为粤语优先；女声默认属实现层裁决，按「女声拟合 → 试听 → 一次性采纳 + golden 重 bless」执行。DECISION_LOG 2026-12-12 (d)。
 - 与 SRC-2026-12 的关系：S2.0 / SRC-C **不启动**；SRC-B 的 REJECT 与 `LF_TEMPORAL_STRUCTURE_DEFICIT` 证伪不变。
 - 相关：`docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`、`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`。
