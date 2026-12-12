@@ -157,6 +157,7 @@ def main() -> int:
                                                     if x is not None), 1),
             "max_rel_delta_vs_target": round(float(rel_target), 5),
             "within_1pct_of_target": bool(rel_target <= TOL_REL),
+            "source_fit_stop": row.get("fit_stop"),
             "a19_at_floor": int(np.sum(a19 <= A19_FLOOR * 1.0001)),
             "a19_at_ceil": int(np.sum(a19 >= A44_CLIP_HI * 0.9999)),
             "optimizer": {"nfev": int(sol.nfev), "status": int(sol.status)},
@@ -201,6 +202,8 @@ def main() -> int:
                 r["projection_worst_ratio"] for r in out_rows),
             "n_at_floor": sum(r["a19_at_floor"] for r in out_rows),
             "n_at_ceil": sum(r["a19_at_ceil"] for r in out_rows),
+            "source_fit_stop": {r["vowel"]: r["source_fit_stop"]
+                                for r in out_rows},
             "runtime_s": round(time.time() - t0, 1),
         },
         "proposal_a19_m2": proposals,

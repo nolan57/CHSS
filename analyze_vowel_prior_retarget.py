@@ -30,10 +30,11 @@ throughout, which is why the pharyngeal FLOOR below matters.
 
 The ladder (each level adds one assumption)
 -------------------------------------------
-L0  unconstrained 44 segments. Male: read from `analyze_vowel_retarget_out.json`
-    -- same instrument, same targets, same seeds, so the comparison is
-    like-for-like and costs no recomputation. Female: refitted here at 0.145 m
-    (no female L0 file exists; the male file's targets are male).
+L0  unconstrained 44 segments, refitted here for BOTH sexes at the sex's
+    runtime length (male 0.175 m, female 0.145 m) with one protocol. Audit
+    step 3's own L0 file is not reused: its 8-iteration budget is not converged
+    for every vowel (see "Iteration budget" below), and the ladder must be
+    like-for-like within itself.
 
 L1  anatomical envelope. Segments 5-22 (2.0-9.1 cm, the pharynx) are held to
     [0.6, 5.5] cm^2 and the whole tract to 8 cm^2 (certified max 6.23). This is
@@ -59,6 +60,26 @@ L4  L3 + glottis frozen at its certified values. The strict variant: it shows
     what the same anchors cost when the glottal aperture is not allowed to move
     at all, which is the limit the L2 band is protecting.
 
+Iteration budget (why this is not cosmetic)
+------------------------------------------
+The step is capped at MAX_STEP = 0.30 in log-area per iterate, so a hard row
+crawls: the female /u/ L0 fit needs ~50 iterations to reach its own optimum.
+With a 6-iteration budget it stopped 159 Hz off and the residual looked like an
+anatomical verdict when it was arithmetic. The fit therefore runs to a stop
+test, not to a small number of steps:
+
+  converged        relative residual < 1e-3  (0.1 %, ~1 Hz at 900 Hz: the
+                   constraint set can hit the anchors; residual is noise)
+  stalled_no_gain  less than 2 % relative improvement over 12 iterations --
+                   a constraint boundary, i.e. a REAL residual
+  budget           the 80-iteration cap was reached with no stall (reported,
+                   never silently accepted)
+
+The returned tract is the best iterate seen, not the last: at a boundary the
+iterate limit-cycles around the optimum, so the last one is arbitrary. Every
+row carries `fit_stop`, so "converged" and "boundary-limited" residuals are
+never confused in the JSON.
+
 What the ladder is not
 ----------------------
 * Not an acceptance gate and not a claim that L3 is "correct anatomy". The
@@ -73,7 +94,9 @@ What the ladder is not
   two-formant fit (F1, F2) and its row reports a null F3. Nothing is imputed.
 
 Run:  python -X utf8 analyze_vowel_prior_retarget.py
-      python -X utf8 analyze_vowel_prior_retarget.py --sex female   (~10-20 min CPU)
+      python -X utf8 analyze_vowel_prior_retarget.py --sex female
+      (converged budget: ~1-2 h CPU per sex; the 6-iteration version that
+      needed 10-20 min was under-converged -- see "Iteration budget")
 """
 from __future__ import annotations
 
@@ -119,15 +142,26 @@ import analyze_vowel_retarget as _avr  # noqa: E402
 _avr.reference_tract_transfer = _chunked_transfer
 
 OUT = ROOT / "analyze_vowel_prior_retarget_out.json"
-L0_JSON = ROOT / "analyze_vowel_retarget_out.json"
 
 # Runtime tract length per sex (audit step 3 / reachability pairing).
 SEX_LEN = {"male": 0.175, "female": 0.145}
 SEX = "male"
 
 REGISTRY_KEY = {"a": "aa"}
-LAMBDAS = (1e-1, 3e-2, 1e-2)      # smoothest first, same rule as step 3
+LAMBDAS = (1e-1, 3e-2, 1e-2, 3e-3)  # smoothest first, same rule as step 3
 TOL_REL = 0.01
+
+# ---- iteration budget ------------------------------------------------------
+# MAX_STEP caps the log-area step at 0.30, so hard rows crawl (the female /u/
+# L0 fit needs ~50 iterations). A 6-iteration budget reported an arithmetic
+# artefact as a physiological residual; these three settings replace it.
+N_ITER = 80                        # hard cap; never reached by a converged row
+TOL_STOP = 1e-3                    # relative residual that counts as converged
+                                   # (0.1 % ~= 1 Hz at 900 Hz: below the 1 %
+                                   #  bar and far below the n=2 anchor spread)
+STALL_ITER = 12                    # window over which progress is measured
+STALL_GAIN = 0.02                  # < 2 % relative gain over the window = a
+                                   # constraint boundary, i.e. a REAL residual
 
 # ---- prior definition ------------------------------------------------------
 # The solver documents `index 0 = glottis end, index 43 = lip end`
@@ -207,8 +241,16 @@ def project(a, level, vowel, a0):
 
 
 def retarget_level(a0, start, target, mask, lam, level, vowel,
-                   n_iter=6, tol=1e-4):
-    """Gauss-Newton with the level's prior applied after every step."""
+                   n_iter=N_ITER, tol=TOL_STOP, stall_iter=STALL_ITER,
+                   stall_gain=STALL_GAIN):
+    """Gauss-Newton with the level's prior applied after every step.
+
+    Stops on convergence (relative residual < `tol`) or on a stall (less than
+    `stall_gain` relative improvement over `stall_iter` iterations -- a
+    constraint boundary), and returns the BEST iterate, not the last: at a
+    boundary the iterate limit-cycles around the optimum. `info["stop"]` says
+    which test fired, so a boundary residual is never mistaken for arithmetic.
+    """
     a = project(np.asarray(start, dtype=float).copy(), level, vowel, a0)
     idx = [k for k in range(3) if mask[k]]
     # J has one row per CONSTRAINED formant, so the weights must be the kept
@@ -216,24 +258,41 @@ def retarget_level(a0, start, target, mask, lam, level, vowel,
     # (the female /i/ row has no F3 anchor and blew up on the 3x3 diag).
     w = np.asarray([WEIGHTS[k] for k in idx])
     hist = []
+    rel_trace = []
+    best_err, best_a, best_it = np.inf, a.copy(), 0
+    stop = "budget"
     for it in range(n_iter):
         J, base = jacobian_logarea(a, N_FIT, mask, tract_len=TRACT_LEN)
         if any(base[k] is None for k in idx):
-            hist.append({"iter": it, "note": "peak lost"})
+            stop = "peak_lost"
             break
         if level >= 4:
             J[:, :GLOTTIS_SEGS] = 0.0      # frozen variables contribute nothing
         resid = np.asarray([(base[k] - target[k]) / target[k] for k in idx])
+        r = float(np.max(np.abs(resid)))
+        rel_trace.append(r)
+        if r < best_err:
+            best_err, best_a, best_it = r, a.copy(), it
+        if r < tol:
+            stop = "converged"
+            break
+        if (len(rel_trace) > stall_iter
+                and r > rel_trace[-1 - stall_iter] * (1.0 - stall_gain)):
+            stop = "stalled_no_gain"
+            break
         du = solve_step(J, resid, w, lam)
         if level >= 4:
             du[:GLOTTIS_SEGS] = 0.0
         a = project(a * np.exp(du), level, vowel, a0)
         hist.append({"iter": it,
                      "du_max": round(float(np.max(np.abs(du))), 4),
-                     "rel_err": [round(float(x), 5) for x in resid]})
-        if float(np.max(np.abs(resid))) < tol:
-            break
-    return a, hist
+                     "rel_err": [round(float(x), 6) for x in resid]})
+    info = {"stop": stop,
+            "n_steps": len(hist),
+            "best_iter": best_it,
+            "best_rel_seen": (None if not np.isfinite(best_err)
+                              else round(best_err, 6))}
+    return best_a, hist, info
 
 
 def fit_level(a0, starts, target, mask, level, vowel):
@@ -243,28 +302,33 @@ def fit_level(a0, starts, target, mask, level, vowel):
     each row must report the best this constraint set can do, not the basin a
     particular warm start happened to find. The fit is non-convex, so level
     residuals are not guaranteed monotone -- that is reported, not hidden.
+    Each attempt carries `stop`, so "converged" is distinguishable from
+    "boundary" in the JSON.
     """
     attempts, best = [], None
     for start_name, start in starts:
         for lam in LAMBDAS:
             t = time.time()
-            cand, hist = retarget_level(a0, start, target, mask, lam,
-                                        level, vowel)
+            cand, hist, info = retarget_level(a0, start, target, mask, lam,
+                                              level, vowel)
             f = resonances(cand, N_FINE, tract_len=TRACT_LEN)
             err = rel_error(f, target, mask)
             rec = {"start": start_name, "lam": lam,
                    "rel_err_max": round(err, 5),
-                   "iters": len(hist),
+                   "iters": info["n_steps"],
+                   "stop": info["stop"],
                    "formants_fine_hz": [None if x is None else round(x, 1)
                                         for x in f],
                    "runtime_s": round(time.time() - t, 1)}
             attempts.append(rec)
             if best is None or err < best["rel_err_max"]:
-                best = dict(rec, areas=cand, hist=hist)
-            if err <= TOL_REL:
-                return cand, hist, lam, start_name, attempts
+                best = dict(rec, areas=cand, hist=hist, info=info)
+            if info["stop"] == "converged":
+                # A converged fit sits at the anchors (residual < 1e-3), so no
+                # other lambda can do better; return the smoothest one.
+                return cand, hist, lam, start_name, attempts, info
     return (best["areas"], best["hist"], best["lam"], best["start"],
-            attempts)
+            attempts, best["info"])
 
 
 def site_ok(a, vowel):
@@ -284,7 +348,7 @@ def site_ok(a, vowel):
 
 
 def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
-            attempts, hist):
+            attempts, hist, info):
     f = resonances(areas, N_FINE, tract_len=TRACT_LEN)
     ok, imin = site_ok(areas, vowel)
     seg_cm = TRACT_LEN / N_SEG * 100.0
@@ -321,6 +385,11 @@ def row_for(vowel, level, areas, a0, target, mask, lam, start_name,
         "warm_start": start_name,
         "lam_attempts": attempts,
         "iters": len(hist),
+        "fit_stop": info["stop"],
+        "fit_best_iter": info["best_iter"],
+        "fit_best_rel_seen": info["best_rel_seen"],
+        "fit_budget": {"max_iter": N_ITER, "tol_rel": TOL_STOP,
+                       "stall_iter": STALL_ITER, "stall_gain": STALL_GAIN},
         "change": {
             "du_l2": round(float(np.linalg.norm(du)), 4),
             "segments_at_floor": int(np.sum(areas <= AREA_FLOOR * 1.0001)),
@@ -380,58 +449,28 @@ def main() -> int:
     rows = []
     proposals = {}
 
-    if SEX == "male":
-        # ---- L0: read the unconstrained fit (same script, same instrument) ----
-        l0 = json.loads(L0_JSON.read_text(encoding="utf-8"))
-        l0_rows = {r["vowel"]: r for r in l0["rows"]}
-        for v in VOWELS:
-            r = l0_rows[v]
-            d = r["delta_vs_target_hz"]
-            rows.append({
-                "vowel": v,
-                "level": 0,
-                "level_name": LEVEL_NAME[0],
-                "tract_len_m": r["tract_len_m"],
-                "target_hz": r["target_hz"],
-                "achieved_hz": r["retargeted_formants_hz"],
-                "delta_vs_target_hz": d,
-                "max_abs_delta_hz": round(max(abs(x) for x in d
-                                              if x is not None), 1),
-                "rel_err_max": r["rel_err_max"],
-                "within_1pct": bool(r["rel_err_max"] <= TOL_REL),
-                "lam": r["lam"],
-                "warm_start": None,
-                "iters": None,
-                "change": r["change"],
-                "sensitivity_free": r["sensitivity"],
-                "shape": r["shape_proposed"],
-                "constriction": None,
-                "cm2": r["proposed_cm2"],
-                "m2": r["proposed_m2"],
-                "source": "analyze_vowel_retarget_out.json (L0, 44 free)",
-            })
-    else:
-        # ---- L0 for the female set: no female L0 file exists, so fit it here.
-        # Two starts (certified, flat geometric-mean tube) with the same
-        # regulariser as step 3; the row is the unconstrained reference.
-        for v in VOWELS:
-            tgt = targets[v]
-            mask = [x == x for x in tgt]
-            a0 = np.asarray(R.a44_of(v), dtype=float)
-            gm = float(np.exp(np.mean(np.log(a0))))
-            starts = (("certified", a0), ("flat", np.full(N_SEG, gm)))
-            ta = time.time()
-            areas, hist, lam, start_name, attempts = fit_level(
-                a0, starts, tgt, mask, 0, v)
-            row = row_for(v, 0, areas, a0, tgt, mask, lam, start_name,
-                          attempts, hist)
-            row["source"] = "female L0 refit (44 free, 0.145 m)"
-            rows.append(row)
-            print(f"L0 /{v}/ target {[_r1(x) for x in tgt]}  "
-                  f"got {[_r1(x) for x in row['achieved_hz']]}  "
-                  f"max|d| {row['max_abs_delta_hz']:5.1f} Hz  "
-                  f"ratio {row['shape']['max_over_min']:5.1f}  "
-                  f"start {start_name}  ({time.time() - ta:.0f}s)")
+    # ---- L0: unconstrained reference, refitted for both sexes --------
+    # Audit step 3's own L0 file is not reused: its 8-iteration budget is not
+    # converged for every vowel, and the ladder must share one protocol.
+    for v in VOWELS:
+        tgt = targets[v]
+        mask = [x == x for x in tgt]
+        a0 = np.asarray(R.a44_of(v), dtype=float)
+        gm = float(np.exp(np.mean(np.log(a0))))
+        starts = (("certified", a0), ("flat", np.full(N_SEG, gm)))
+        ta = time.time()
+        areas, hist, lam, start_name, attempts, info = fit_level(
+            a0, starts, tgt, mask, 0, v)
+        row = row_for(v, 0, areas, a0, tgt, mask, lam, start_name,
+                      attempts, hist, info)
+        row["source"] = f"L0 refit here (44 free, {TRACT_LEN} m, converged)"
+        rows.append(row)
+        print(f"L0 /{v}/ target {[None if x != x else round(float(x)) for x in tgt]}  "
+              f"got {[None if x is None else round(float(x)) for x in row['achieved_hz']]}  "
+              f"max|d| {row['max_abs_delta_hz']:5.1f} Hz  "
+              f"ratio {row['shape']['max_over_min']:5.1f}  "
+              f"start {start_name}  stop {row['fit_stop']}  "
+              f"({time.time() - ta:.0f}s)", flush=True)
 
     t0 = time.time()
     prev = {v: np.asarray(R.a44_of(v), dtype=float) for v in VOWELS}
@@ -442,21 +481,22 @@ def main() -> int:
             a0 = np.asarray(R.a44_of(v), dtype=float)
             ta = time.time()
             starts = (("certified", a0), (f"L{level - 1}", prev[v]))
-            areas, hist, lam, start_name, attempts = fit_level(
+            areas, hist, lam, start_name, attempts, info = fit_level(
                 a0, starts, tgt, mask, level, v)
             row = row_for(v, level, areas, a0, tgt, mask, lam, start_name,
-                          attempts, hist)
+                          attempts, hist, info)
             row["source"] = f"prior ladder L{level}"
             rows.append(row)
             prev[v] = areas
-            print(f"L{level} /{v}/ target {[round(x) for x in tgt]}  "
-                  f"got {[round(x) if x else None for x in row['achieved_hz']]}  "
+            print(f"L{level} /{v}/ target {[None if x != x else round(float(x)) for x in tgt]}  "
+                  f"got {[None if x is None else round(float(x)) for x in row['achieved_hz']]}  "
                   f"max|d| {row['max_abs_delta_hz']:5.1f} Hz  "
                   f"ratio {row['shape']['max_over_min']:5.1f}  "
                   f"min@ {row['shape']['min_at_cm_from_glottis']:5.2f}cm  "
                   f"glottis dev {row['change']['glottis_max_rel_dev_from_certified']:.2f}  "
                   f"site_ok {row['constriction']['site_in_allowed_band']}  "
-                  f"start {start_name}  ({time.time() - ta:.0f}s)")
+                  f"stop {row['fit_stop']}  "
+                  f"start {start_name}  ({time.time() - ta:.0f}s)", flush=True)
 
     proposals = {v: next(r for r in rows
                          if r["vowel"] == v and r["level"] == 3)["m2"]
@@ -500,13 +540,20 @@ def main() -> int:
         "sex": SEX,
         "tract_len_m": TRACT_LEN,
         "instrument": {
-            "solver": "tract.ref_fd_solver.reference_tract_transfer",
+            "solver": "tract/ref_fd_solver.reference_tract_transfer",
             "fit_grid_points": N_FIT,
             "verification_grid_points": N_FINE,
             "fd_step": FD_STEP,
             "weights_f1_f2_f3": list(WEIGHTS),
             "lambdas_tried_smoothest_first": list(LAMBDAS),
             "tolerance_rel": TOL_REL,
+            "stop_rules": {
+                "max_iter": N_ITER,
+                "converged_rel": TOL_STOP,
+                "stall_iter": STALL_ITER,
+                "stall_gain": STALL_GAIN,
+                "returns": "best iterate seen, not the last",
+            },
         },
         "prior": {
             "orientation": "index 0 = glottis end, index 43 = lip end "
@@ -550,20 +597,30 @@ def main() -> int:
             "glottis_authority_fraction_L3": {
                 v: by(v, 3)["sensitivity_free"]["glottis_authority_fraction"]
                 for v in VOWELS},
+            "fit_stop_by_level": {
+                f"L{level}": {v: by(v, level)["fit_stop"] for v in VOWELS}
+                for level in (0, *LEVELS)},
+            "n_rows_boundary_limited": int(sum(
+                1 for r in rows if r["fit_stop"] != "converged")),
             "runtime_s": round(time.time() - t0, 1),
         },
         "proposal_a44_m2_L3": proposals,
         "rows": rows,
         "notes": [
-            ("L0 is read from analyze_vowel_retarget_out.json, not refitted: "
-             "same instrument, targets and seeds, so L0 vs L1-L4 is "
-             "like-for-like." if SEX == "male" else
-             "L0 is refitted here at the female runtime 0.145 m (no female L0 "
-             "file exists); it is the unconstrained reference for the ladder."),
+            "L0 is refitted here for both sexes at the sex's runtime length "
+            "with one converged protocol; audit step 3's own L0 file is not "
+            "reused because its 8-iteration budget is not converged for every "
+            "vowel.",
             "L1-L4 are nested prior sets and each level is fit from two starts "
             "(certified and the previous level's fit), keeping the best; the "
             "fit is non-convex, so residuals are not guaranteed monotone and "
             "that is reported, not hidden.",
+            "`fit_stop` separates two very different residuals: `converged` "
+            "(the constraint set reaches the anchors, residual is noise) and "
+            "`stalled_no_gain`/`budget` (a constraint boundary -- the residual "
+            "is the answer). A 6-iteration budget was previously read as "
+            "anatomy when it was arithmetic: the female /u/ L0 fit needs ~50 "
+            "iterations, so a small budget left it 159 Hz off.",
             "The residual at each level is the answer to 'can a plausible tract "
             "reach these anchors' -- reported in Hz and as a percentage, never "
             "as a pass.",
@@ -577,6 +634,16 @@ def main() -> int:
             "golden re-bless. The next step is an A/B at 300 Hz.",
         ],
     }
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
+    print("\nmax |dF| by level:", payload["summary"]["max_abs_delta_hz_by_level"])
+    print("all within 1% by level:",
+          payload["summary"]["all_within_1pct_by_level"])
+    print("max ratio by level:", payload["summary"]["max_ratio_by_level"])
+    print("rows not converged:",
+          payload["summary"]["n_rows_boundary_limited"], "/", len(rows))
+    print(f"\nwrote {OUT}")
+    return 0
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print("\nmax |dF| by level:", payload["summary"]["max_abs_delta_hz_by_level"])

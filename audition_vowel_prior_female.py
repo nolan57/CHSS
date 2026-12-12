@@ -201,6 +201,7 @@ def main() -> int:
                 },
                 "prior_residual_hz": l3[v]["delta_vs_target_hz"],
                 "prior_max_abs_residual_hz": l3[v]["max_abs_delta_hz"],
+                "prior_fit_stop": l3[v].get("fit_stop"),
                 "prior_shape": l3[v]["shape"],
                 "pairs": pair_stats,
             })
@@ -303,6 +304,8 @@ def main() -> int:
                 for r in results},
             "prior_max_residual_hz_by_vowel": {
                 r["vowel"]: r["prior_max_abs_residual_hz"] for r in results},
+            "prior_fit_stop_by_vowel": {
+                r["vowel"]: r["prior_fit_stop"] for r in results},
         },
         "rows": results,
         "owner_verdict": OWNER_VERDICT,
@@ -317,6 +320,9 @@ def main() -> int:
             "source layer renders at 0.16 m; the two are separate axes (DR "
             "section 8i) and this audition does not merge them.",
             "L3 still runs the certified runtime; no pcf1/engine/golden change.",
+            "`prior_fit_stop` per row: `converged` = the constraint set reaches "
+            "the anchors, `stalled_no_gain`/`budget` = a boundary, so the "
+            "residual shown is anatomical rather than arithmetic.",
         ],
     }
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
