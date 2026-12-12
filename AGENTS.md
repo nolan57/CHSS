@@ -20,9 +20,12 @@ Verification-driven research monorepo. There is no package manager, pytest suite
 ## Authority order (when docs disagree)
 
 1. Executable: gate scripts, evidence `*_out.json` / `v40_*_results.json`
-2. README decision log (root `README.md`)
-3. Consolidating reports in `docs/reports/`
-4. Checklists / WBS / index prose
+2. Decision log (`docs/status/DECISION_LOG.md`; the root `README.md` keeps only the summary)
+3. The development charter — `docs/rulings/DSS_Development_Charter.md` (owner-approved 2026-12-12)
+4. Consolidating reports in `docs/reports/`
+5. Checklists / WBS / index prose
+
+**Read the charter before any development work.** It fixes the goal (整体好听, judged by the owner's ear), the ten principles that must not be deviated from, what the 2026-12-12 direction opened (L3 physics implementation, source layer, solvers, neural assistants, A12's numeric cap), and the old rules that are superseded (charter §6). The owner's rulings are in `DECISION_LOG` 2026-12-12 (e).
 
 Indices (do not re-derive from memory):
 
@@ -84,7 +87,7 @@ The full 156-gate acceptance suite is unchanged and still governs research resul
 - **M6B GAN track TERMINATED** (2026-09-15) — negative evidence only; primary path is physics-first flow-match (`m6_flowmatch.py`).
 - **B-b-04 Stage-2 corpus build TERMINATED + re-targeted** to real geometry (`DSS Route-B Improvement Guidance — …md`).
 
-**Joint compute graph** (`joint_graph_v42.py`): L1 frozen 6-D controls → M5 `BioLatentVAE` (Zbio 32-D) → L3 frozen `DirectControlMap` + v6 LF + Kelly–Lochbaum `TractWaveguide` → `y_dsp` → L4 flow-M6, residual `y_final = y_dsp + α·v` with **A12 hard bound α ∈ [0, 0.3]**.
+**Joint compute graph** (`joint_graph_v42.py`): L1 frozen 6-D controls → M5 `BioLatentVAE` (Zbio 32-D) → L3 frozen `DirectControlMap` + v6 LF + Kelly–Lochbaum `TractWaveguide` → `y_dsp` → L4 flow-M6, residual `y_final = y_dsp + α·v`. `ALPHA_MAX` currently caps α at 0.3 in code (engine-contract C3), but **A12's numeric cap is no longer a policy hard lock** (owner 2026-12-12 — charter §7 item 3); code, contract and checks change together in the Phase-0 commit.
 
 **Geometry contract (D6 frozen, D7 locked):** always 19-node / B-spline → `GeometryAdapter` → 44-seg L3. No alternate geometry representation.
 
@@ -94,7 +97,7 @@ The full 156-gate acceptance suite is unchanged and still governs research resul
 
 ## Hard locks (agents break these)
 
-- **Stage-2 seams:** `PHN_DIM = 58`; the **only** permitted Stage-2 edit is the conditioning seam at `m6_flowmatch.py:334`. Geometry 19→44 and the L3 physics family stay unchanged unless a new decision record says so.
+- **Stage-2 seams:** `PHN_DIM = 58`; the **only** permitted Stage-2 edit is the conditioning seam at `m6_flowmatch.py:334`. Geometry 19→44 stays unchanged unless a new decision record says so. The L3 **physics implementation** and the **source layer** are open since 2026-12-12 (charter §3.2); a change still lands as a decision record + log entry, with the geometry contract as the frozen interface.
 - **KAN ensemble:** production `EnsembledKANResp.area` uses adopted **`arith_u`** (mean in A-space + unified clamp [−6, −0.9]). Do **not** revert to log-space mean without re-running P1 + A4 re-cert.
 - **Frozen Zbio identity:** `bio_latent_final.pth` sha256_16 `7fbbc64d3ae38b54` (v1.1). Training scripts assert this; do not replace casually.
 - **Cantonese-primary identity (D-YUE-01, 2026-10-09):** default `target_language` is `yue` — `dss_runtime.py` and `cpp/runtime_contract.h` are a mirrored pair, keep both in sync. The 7 vowel identity anchors come from `yue_identity.py` → `data_pipeline/yue_identity_registry.json` (authority `polyu_clc_reference_yue_v1`); `yue_identity.LEGACY_ZH_VOWELS` are the frozen geo-lib zh oracle — never edit those tuples, never use PolyU as a Mandarin target. Any identity/anchor change → regen registry + `polyu_calibrate_vowels.py` + P1-0 + `verify_yue_p1.py` + EP-13 (gates index §21).
@@ -112,8 +115,8 @@ The full 156-gate acceptance suite is unchanged and still governs research resul
 
 ## Workflow reminders
 
-- **Perceptual acceptance is the owner's ear** (2026-12-06, PERCEPTUAL AUTHORITY in `docs/status/DECISION_LOG.md`). A listening decision is recorded as ACCEPT / REJECT / UNDECIDED with `level: matched | not matched` and any inverted SIGNAL gate listed. Do **not** re-introduce an N≥5 panel, EP-15 MOS bar, or pre-registered-anchor requirement as a blocker without a new principal ruling. STOP gates (geometry, PHN_DIM, A12, Zbio, determinism, golden render) still stop.
+- **Perceptual acceptance is the owner's ear** (2026-12-06, PERCEPTUAL AUTHORITY in `docs/status/DECISION_LOG.md`). A listening decision is recorded as ACCEPT / REJECT / UNDECIDED with `level: matched | not matched` and any inverted SIGNAL gate listed. Do **not** re-introduce an N≥5 panel, EP-15 MOS bar, or pre-registered-anchor requirement as a blocker without a new principal ruling. STOP gates (geometry, PHN_DIM, Zbio, determinism, golden render) still stop; A12's numeric cap left the STOP list on 2026-12-12 (owner — charter §7 item 3).
 - Prefer **editing evidence + README/checklist status** over inventing new top-level markdown reports.
 - Gate recalibrations are normal (oracle-relative windows, evidence-based). Record the recalibration in the gate suite and the report; do not silently loosen thresholds.
 - Failed / falsified arms are first-class results — keep the negative evidence JSON and the decision-log line.
-- When starting a multi-step change, re-read the relevant section of `docs/checklists/Project_Causality_V4_Execution_Checklist.md` (or the Route-B improvement guidance) for current task state before coding.
+- When starting a multi-step change, read the development charter first, then re-read the relevant section of `docs/checklists/Project_Causality_V4_Execution_Checklist.md` (or the Route-B improvement guidance) for current task state before coding.

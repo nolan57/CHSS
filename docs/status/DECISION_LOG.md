@@ -8,6 +8,36 @@
 
 ## Entries
 
+## 2026-12-12 (e) — Owner rulings: **development charter approved**; standard samples named; "one step" = every physical model; **A12's numeric cap is no longer a hard lock**; self-oscillating glottis allowed; fifteen supersessions confirmed
+
+**Rulings (owner, verbatim, 2026-12-12, answering questions 1–8 of the charter's §7):**
+
+1. 「标准样本，粤语音素发音：D:\Docs\SS\DSS_project\data_pipeline\polyu_daily D:\Docs\SS\DSS_project\data_pipeline\polyu_initial D:\Docs\SS\DSS_project\data_pipeline\polyu_vowel；歌手人声：D:\Docs\DiffSinger\data」
+2. 「一步到位的范围是指物理发声涉及所有可能模型」
+3. 「A12不维持硬锁」
+4. 「允许自激振荡的物理声门替代 LF-RD」
+5. 「十五项旧规则的取代，逐项确认」
+6. 「排除两个引擎各出一段声音再混接，把物理机制移植进 L3 层不算合并」
+7. 「我的耳朵是唯一裁决者，机器仪器只做诊断和排序」
+8. 「批准后让 AGENTS.md 指向这份文档」
+
+**Confirmed by the owner, same day (verbatim):** 「「残差而非替代」和「神经不拥有身份」仍作为设计原则保留」；「音素身份的规范参数从粤语音素发音求解，歌手声部的参数从歌手人声求解，并且不得改动音素身份（但音素发音部分也可以作为逐例学习改动的构件）」；「LF-RD 保留为回退和对照」。
+
+**What is adopted.** The development charter `docs/rulings/DSS_Development_Charter.md` (rev 1.0), and `AGENTS.md` now points to it. The charter consolidates the goal (整体好听, judged by the owner's ear — 2026-12-10, 2026-12-06), ten non-deviable principles, what stays (four-layer stack, Route-B, the 19→44 geometry contract, layer ownership, D-YUE-01, the remaining STOP locks), what the 2026-12-12 direction opens (charter §3.2), and the old rules it supersedes (charter §6).
+
+**The direction (owner, 2026-12-12, in session; paraphrased, not verbatim).** Development method references CHIMERA; not constrained by overly rigorous audit process; the architecture stays and out-of-architecture components are not excluded; overall pleasantness on an extreme-physics basis, built in one step on currently known technology; no pursuit of generalization or real time; per-case learning; canonical parameters solved from standard Cantonese samples as the base; first-principles self-development; neural systems added as assistants until it sounds good.
+
+**Operational reading (agent's).**
+
+- **Standard samples, two sets.** Cantonese phoneme pronunciation: `data_pipeline/polyu_daily` (255 sentence clips + inventories), `polyu_initial` (20 initials, female/male), `polyu_vowel` (9 vowels, female/male, `l2_anchors.json`). Singer vocals: `D:\Docs\DiffSinger\data` — the material is `data\cantonese\` (CLS: 1657 aligned sung clips, 44.1 kHz, one singer, phone alignments and GAME notes, per that folder's README). Reading, confirmed by the owner: phoneme-identity parameters are solved from the first set, singer parameters from the second, under the identity constraint; the phoneme-pronunciation part may itself be revised by per-case learning (charter principle 5).
+- **"One step"** = every model that physical sound production can involve, built at once — not a fixed list. Ablation-based attribution and "parameters before sequences" are unchanged.
+- **A12.** The numeric cap α ∈ [0, 0.3] is no longer a hard lock or STOP gate. A12's intent (residual, not replacement; neural never owns identity) stays as a design principle, with the 2026-10-08 WHAT/HOW boundary as the neural permission line — reading confirmed by the owner. `ALPHA_MAX`, engine-contract C3 and its checks still run in code until the Phase-0 commit updates code, contract and checks together.
+- **Source layer.** A self-oscillating physical glottis may replace LF-RD; LF-RD is kept as fallback and control (owner-confirmed). Black-box vocoder or diffusion sources remain excluded. RED-list item B5 of `Sample_Learner_Implementation_Ruling.md` gets a wording amendment at Phase 0.
+
+**Superseded, confirmed item by item (charter §6, S1–S15; S16 follows from ruling 3).** S1 "no CHIMERA code, port or FDTD work" (2026-12-06 entry + Source Layer Unfreeze DR §5.4); S2 mandatory Research Audit; S3 "stop optimizing KL" / neural-primary renderer must carry vowel contrast; S4 L4 as primary perceptual completion that carries vowel identity; S5 "L3 cannot carry vowel identity" / renderer "exonerated"; S6 arm-by-arm SRC-B → SRC-C; S7 Entry-Spec ASR block, formal panel, EP-15; S8 "independent FDTD reference" naming; S9 RED B5 / L-BFGS wording; S10 D-A9 existential gate; S11 "normative pronunciation object" as the goal statement; S12 RTF hierarchy and statistical listening; S13 held-out generalization evaluation; S14 the E0–E5 roadmap; S15 B-a "falsified" wording; S16 A12 as a hard lock. The CHIMERA *swap* stays deferred; the *merge* stays excluded in the owner's sense (two engines each producing a stretch of sound, then mixing); porting physical mechanisms into L3 is not a merge.
+
+**Not changed by this entry.** No engine code, no check, no renderer, no pcf1 edit, no render, no golden re-bless. `PHN_DIM = 58`, the 19→44 geometry contract, Zbio `7fbbc64d3ae38b54`, D-YUE-01, determinism, the golden render and repo hygiene stay frozen; the female-default sequencing of entry (d) is unchanged; SRC-B REJECT stands. Remaining Phase-0 work: `DSS_Engine_Contract.md` (C3, C5 wording) with the matching checks in one commit, the README summary line, the Sample Learner RED B5 wording, a version note on the three architecture diagrams, and the location of the experiment log.
+
 ## 2026-12-12 (d) — Owner ruling: **L3 is the official vowel-geometry scheme; the female voice becomes the project default**
 
 **Ruling.** The owner made L3 (the prior-constrained fit of §8.3 / entry (c)) the **official scheme**, and set the **female group as the project's default voice**. This upgrades L3 from "candidate for a geometric proposal" to the adopted design direction, and changes the shipping target from the male 0.175 m voice to the female 0.145 m voice.
