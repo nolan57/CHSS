@@ -327,7 +327,19 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 
 **回滚**：采纳提交可整体 revert（pcf1/yue 载体、长度默认、golden baseline 同时回到上一版）；无冻结契约变更，回滚不需要新 DR。**不改**：`PHN_DIM=58`、19→44、A12、Zbio、D-YUE-01、SRC-B 结论。
 
-**证据**：`analyze_l3_a19_representability_out.json`（19 节点可表达性，男声已出、女声待出）；**待补**：`analyze_vowel_prior_retarget_female_out.json`、女声试听 JSON、采纳提交 + 重 bless 的 `golden/render_baseline.json`。DECISION_LOG 2026-12-12 (d)。
+**证据**：`analyze_l3_a19_representability_out.json`（19 节点可表达性，男声已出、女声待出）；**待补**：`analyze_vowel_prior_retarget_female_out.json`、女声试听 JSON、采纳提交 + 重 bless 的 `golden/render_baseline.json`。DECISION_LOG 2026-12-12 (d)。（三项均已于同日补齐，见下。）
+
+**执行结果（2026-12-12，D-YUE-03；DECISION_LOG (f)）**：已采纳，落在规范句子路径上。
+
+- **女声阶梯 + 19 节点可表示性**：L0 命中全部五个女声锚点（max 1.8 Hz）；L3 下 `/i o u/` ≤3.2 Hz，`/a/` 差 **104.9 Hz**、`/e/` 差 **149.4 Hz**，均判 `stalled_no_gain`——L3 先验下的约束边界，与男声臂（只有 L4 `/a/` 是边界）不同；25 行中 6 行未收敛。19 节点载体可承载（`analyze_l3_a19_representability_female_out.json`）。
+- **试听**（F0 300 Hz、0.145 m，三臂 current / L0 / L3）：**owner ACCEPT / `level: matched`** ——「L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像」。
+- **采纳内容**：`pcf1_yue_l3_female.json`（schema `pcf1-yue-l3-female/1.0`；a/e/i/o/u 的 19 节点 `a19_cm2` 与 `a44_cm2 = clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3)`，由 `adopt_l3_female_carriers.py` 从阶梯、可表示性和试听证据生成，没有 ACCEPT 判定就拒绝写出）；`render_sentence_runtime.py` 的 `canonical_a44_of`（已采纳载体优先，其余韵母回落 zh geo-lib 剖面）、`CANONICAL_TRACT_LEN = 0.145`、元通道与爆破音在该格点上合成。
+- **`/e/` 也按 L3 采纳**。这偏离上面「(a) a/i/u/o 加入、e 保持认证」的写法：认证的 `/e/` 是 0.175 m 下求解的，从未在 0.145 m 听过，而 owner 的判定指名 L3 的 `/e/` 更像。`pcf1_yue.json` 原样未动，句子路径从未读过它。
+- **落点与计划的差别（对上面 (b)(c) 的修订）**：没有翻 `kl_renderer.DEFAULT_PARAMS["tract_len"]`，也没有把 `a44_of` 改成 yue 优先。消费方扫描显示二者被研究路径共用：约 40 个脚本以默认长度渲染、参考值都在 0.175 m 下测得；十处把 0.175 m 格点率写死（`event_node_t` 长度不匹配会直接抛错）；`a44_of` 同时供 CV 路径与歌路径取形状，改了就会让 0.145 m 的形状在 0.175 / 0.16 m 上渲染（共振峰低 17 %）。所以采纳只落在规范句子路径（golden、播放器、句子试听），`a44_of`、`LAT_RATE`、`kl_renderer.py` 保持 0.175 m。已验证而非推定：采纳前的模块（`3bca335`，临时 worktree 检出）与现模块在五组代表性时间线上元通道哈希逐位相同，`a44_of` 对全部 13 个韵母仍等于冻结包；这些哈希冻结在新门 G8。
+- **听到的与出货的距离**：试听放的是 44 段 L3 声道，契约只存 19 节点。`audition_yue_l3_female_carrier.py` 在 300 Hz / 0.145 m 下测得频带能量平均差 **0.03 / 0.24 / 0.40 / 0.11 / 0.05 dB**（a/e/i/o/u；最大单带 0.8 dB），共振峰差 ≤10 Hz，低于 owner 判为「几乎一样」的 L3 对 retarget（0.5–3.5 dB）。同一脚本把采纳前的声音钉在 0.175 m 重渲 golden 句，逐位复现旧哈希。
+- **golden**：`29ca16351a9506c0` → **`df02d6d4485a6872`**（祝福时两次渲染逐位一致）。有意的声音变化：规范句子路径把 zh `/a/` @0.175 m 换成女声 L3 `/a/` @0.145 m；句中的 `ei`/`ou` 变为短声道上的 zh 剖面。基线新增 `canonical_voice` 块（决定编号、长度、载体哈希）。
+- **门**：smoke 8/8、contract 7/7（改以规范长度渲染）、golden PASS、`verify_yue_l3_female_carriers`（新）10/10、nasal 8/8、`verify_yue_p1` 12/12、P1-0 26/26、认证集门见 DECISION_LOG (f)。
+- **登记的缺口（不随本步闭合）**：① 八个韵母（ei ai ui aau eoi ou au iu）仍是 zh 剖面，从未在 0.145 m 听过（golden 句里就有两个）——下一步对它们跑同一 L3 阶梯并试听，并在女声长度上重认证 `oe`/`e`；② `/a/`、`/e/` 距女声锚点 105 / 149 Hz；③ 渲染器默认仍是 0.175 m，把 0.145 m 推到 `DEFAULT_PARAMS`、`TractWaveguide` 和写死的格点处，需要逐个钉扎历史实验到各自证据的长度并重跑；**更正**：上面「长度改动无需 C++ 镜像」只对 `runtime_contract.h` 成立——C++ 引擎自己写死了 0.175 m / 86,491 Hz（`cpp/waveguide_core.h` 的 `kWgTractLen`、`cpp/voice_engine.h` 的 `sr_lat_`、`eng_b3_main.cpp`、`eng_voice_main.cpp`、`eng_l3_bench.cpp`、`fdtd_webster.cpp`），所以 C++ 引擎目前渲染的是 0.175 m 的研究声音，放不出规范女声；④ R6/R7 女声 source 层仍是 0.16 m（同上「未决」）；⑤ 尚未在新声音上听过整句，A/B 已备好（`audition_yue_l3_female_carrier_out.json`，裁决字段为空）。
 
 ---
 
@@ -342,5 +354,6 @@ V4 降级理由（已实测，不是没做）：MFA 3.3.9 官方模型仓**不�
 - 复听 1（诊断 5 的方向）：2026-12-12，`audition_vowel_retarget.py` → `audition_vowel_retarget_out.json`；结论见 §8g。owner **ACCEPT / matched**（retarget 更像粤语元音；300 Hz 更清晰），只授权目标方向。DECISION_LOG 2026-12-12 (b)。
 - 先验阶梯 + 复听 2：2026-12-12，`analyze_vowel_prior_retarget.py` → `analyze_vowel_prior_retarget_out.json`、`audition_vowel_prior.py` → `audition_vowel_prior_out.json`；结论见 §8h。L3（解剖包络 + 受限声门 + 口腔收缩位）五男声锚点 **≤2.5 Hz（相对残差 ≤0.13 %）**（收敛修正后；旧「≤16.4 Hz」撤回），唯一真代价是冻结声门下的 /a/（+90.1 Hz，非候选对照）；owner **ACCEPT / matched**（L3 与 L0 几乎一样，都比 current 更像）。**候选，未采纳**；未改 pcf1/引擎/渲染/golden。审计 §8.3；DECISION_LOG 2026-12-12 (c)。
 - 采纳裁决：2026-12-12，owner 定 **L3 为正式方案、女声组为项目默认发声**；计划见 §8i，女声阶梯已启动。D-YUE-01 仍为粤语优先；女声默认属实现层裁决，按「女声拟合 → 试听 → 一次性采纳 + golden 重 bless」执行。DECISION_LOG 2026-12-12 (d)。
+- 采纳执行：2026-12-12，女声 L3 载波成为规范句子路径的默认声音（**D-YUE-03**）。`pcf1_yue_l3_female.json`（`adopt_l3_female_carriers.py`）+ `render_sentence_runtime.canonical_a44_of` / `CANONICAL_TRACT_LEN = 0.145`；owner 女声试听 **ACCEPT / matched**；golden `29ca16351a9506c0` → `df02d6d4485a6872`；新门 `verify_yue_l3_female_carriers.py` 10/10。落点、与计划的差别和登记的缺口见 §8i「执行结果」。DECISION_LOG 2026-12-12 (f)。
 - 与 SRC-2026-12 的关系：S2.0 / SRC-C **不启动**；SRC-B 的 REJECT 与 `LF_TEMPORAL_STRUCTURE_DEFICIT` 证伪不变。
 - 相关：`docs/reports/DSS_Research_Audit_Sequence_Intelligibility_2026-12-09.md`、`docs/checklists/Source_Layer_Unfreeze_SRC-2026-12_Checklist.md`。
