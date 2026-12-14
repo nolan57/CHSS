@@ -464,7 +464,7 @@ def main() -> int:
                      "naturalness = LISTENER class, no signal gate (spec 3.1).",
                      "lexical tone labels: jyutping readings of 月定012 "
                      "lyric, PENDING re-anchor to yue_identity registry."]}
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"wrote {OUT}")
     for g in gates_out:

@@ -13,6 +13,7 @@ Frozen triple (must never be collapsed):
 NSF renderer FAIL != Component FAIL.
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 from dataclasses import dataclass, field, asdict
@@ -121,7 +122,7 @@ def certificate_to_json(cert: ComponentCertificate) -> dict:
 
 
 def write_certificate(path: str, cert: ComponentCertificate) -> None:
-    (path).write_text(json.dumps(asdict(cert), indent=1, ensure_ascii=False), 'utf-8')
+    Path(path).write_text(json.dumps(asdict(cert), indent=1, ensure_ascii=False), 'utf-8')
 
 def format_certificate(cert: ComponentCertificate) -> str:
     """Human-readable certificate — the /a/ form from the PCA-2 brief."""

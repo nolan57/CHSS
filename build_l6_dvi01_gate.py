@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from pathlib import Path
 """L6-DVI-01 Dimension-Isolation ABX — stimulus construction + M-gate + package.
 
 Executes DR docs/design/DSS_L6_DVI01_Dimension_Isolation_ABX_DR_2026-10-06.md
@@ -820,7 +821,7 @@ function exportJSON(){{
 }}
 </script>
 </body></html>"""
-        (os.path.join(sdir, f"{sid}.html")).write_text(html, 'utf-8')
+        Path(os.path.join(sdir, f"{sid}.html")).write_text(html, 'utf-8')
         krec = {"session": sid, "pair": pair, "direction": f"{tv}_to_{fv}",
                 "core": core, "seed": BASE_SEED + si,
                 "governing_dr": DR, "registered_at_head": "dc31420",
@@ -837,7 +838,7 @@ function exportJSON(){{
                 "dss_probes": dss_probes, "trials": trials,
                 "completeness_identity_max_err_db": comp,
                 "completeness_identity_max_err_db_linear_grid_recorded_only": comp_linear}
-        (os.path.join(KEYS_DIR, f"{sid}_keys.json")).write_text(json.dumps(krec, ensure_ascii=False, indent=1, cls=NpEncoder), 'utf-8')
+        Path(os.path.join(KEYS_DIR, f"{sid}_keys.json")).write_text(json.dumps(krec, ensure_ascii=False, indent=1, cls=NpEncoder), 'utf-8')
         low = html.lower()
         leaks = sorted({tok for tok in ("m_d1", "m_d2", "m_d3", "lambda", "bw", "tilt",
                                         "dim_", "morph", "even", "odd", "0.25", "0.75")

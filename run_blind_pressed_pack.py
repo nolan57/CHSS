@@ -132,12 +132,12 @@ def package(items, rng) -> None:
         key_rows.append({"code": code, "config": it["name"],
                          "params": it["params"], "sha16": it["sha16"]})
         sheet_rows.append(f"| {code} |  |  |  |  |  |  |")
-    (OUT / "pressed_axis_key.json").write_text(
+    Path(OUT / "pressed_axis_key.json").write_text(
         json.dumps({"package": "pressed_axis", "seed": SEED,
                     "note": "OWNER: judge first, open after the sheet "
                             "is complete", "key": key_rows},
                    ensure_ascii=False, indent=1), encoding="utf-8")
-    (pkg / "listening_sheet.md").write_text(
+    Path(pkg / "listening_sheet.md").write_text(
         SHEET.format(layer="声源 te 阶跃修复 ± 词尾释放（几何固定正典）",
                      rows="\n".join(sheet_rows)), encoding="utf-8")
     print("pressed_axis: 4 items ->", pkg)
@@ -173,7 +173,7 @@ def main() -> int:
         "p4_tefix_tail": (with_gain(True), {}),
     }
     renders = {k: render_variant(t, k, pu) for k, (t, pu) in arms.items()}
-    (WAVDIR / "render_manifest.json").write_text(
+    Path(WAVDIR / "render_manifest.json").write_text(
         json.dumps({"date": datetime.now(timezone.utc).isoformat(),
                     "factorial": "te-repair x tail-release (2x2)",
                     "tail": {"span_s": TAIL_S, "end_gain": TAIL_GAIN},

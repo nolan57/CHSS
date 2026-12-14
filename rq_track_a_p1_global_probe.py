@@ -20,6 +20,7 @@ Writes rq_track_a_p1_global_probe_out.json
 Run:  python -X utf8 rq_track_a_p1_global_probe.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -196,7 +197,7 @@ def main() -> int:
             "shows material recoverable gain without collateral damage."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("spread GT", round(gt_spread, 1), "cur", round(fd_base, 1),
           "best", round(fd_best, 1), "gain", round(fd_best - fd_base, 1))
     print("e2 base", round(e2_base, 1), "best", round(e2_best, 1),

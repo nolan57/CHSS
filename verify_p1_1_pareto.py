@@ -21,6 +21,7 @@ Writes verify_p1_1_pareto_out.json
 Run:  python -X utf8 verify_p1_1_pareto.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -146,7 +147,7 @@ def main() -> int:
             "P1-6 is a separate decision — do not auto-enter 19→44."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("P1-1 status:")
     for k, v in status.items():
         print(f"  {k}: {v}")

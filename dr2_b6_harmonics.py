@@ -36,6 +36,7 @@ Run:  python -X utf8 dr2_b6_harmonics.py   (~1-2 min CPU)
 Out:  dr2_b6_harmonics_out.json
 """
 from __future__ import annotations
+from pathlib import Path
 
 import hashlib
 import json
@@ -366,7 +367,7 @@ def main() -> int:
             "must restore (v2.1 §6.9 primary learning target).",
         ],
     }
-    (OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
+    Path(OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
     # console summary
     print("B6 three-node harmonic tracking — summary")
     print(f"double-render bit checks: {dcheck}")

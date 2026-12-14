@@ -7,6 +7,7 @@ records G1-C perceptual results. Does not change Component identity.
 Run:  python -X utf8 rq_g1c_score.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -143,7 +144,7 @@ def main() -> int:
         "scope": "realization quality only; Component identity unchanged",
         "note": "single-listener package; unsure counted as miss (conservative)",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     # fill results schema
     for i, row in enumerate(scored):
         if i < len(RESULTS_PLACEHOLDER):
@@ -167,7 +168,7 @@ def main() -> int:
         },
         "note": "G1-C judges realization quality only; IG-3 remains machine acceptance",
     }
-    (RESULTS).write_text(json.dumps(results, indent=1, ensure_ascii=False), 'utf-8')
+    Path(RESULTS).write_text(json.dumps(results, indent=1, ensure_ascii=False), 'utf-8')
     print("which_is_real", n_real_ok, "/", n_real, f"{real_rate:.0%}")
     print("vowel_identity", n_id_ok, "/", n_id, f"{id_rate:.0%}")
     print("unsure", unsure, "overall", n_all_ok, "/", n_all, f"{overall:.0%}")

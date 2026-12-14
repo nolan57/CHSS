@@ -154,9 +154,9 @@ def main() -> int:
         "dimensions": [{"key": k, "label": zh} for k, zh in DIMS],
         "items": manifest_items,
     }
-    (OUT / "session_manifest.json").write_text(
+    Path(OUT / "session_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    (OUT / "session_key_DO_NOT_PEEK.json").write_text(
+    Path(OUT / "session_key_DO_NOT_PEEK.json").write_text(
         json.dumps({"session_id": SESSION_ID, "seed": SEED,
                     "note": "OWNER: listen and fill response.json BEFORE opening this key.",
                     "key": key_rows}, ensure_ascii=False, indent=2),
@@ -182,7 +182,7 @@ def main() -> int:
         "inverted_signal_gates_ack": [],
         "overall_note": None,
     }
-    (OUT / "response_template.json").write_text(
+    Path(OUT / "response_template.json").write_text(
         json.dumps(resp, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # human-readable sheet
@@ -206,7 +206,7 @@ def main() -> int:
     lines += ["- overall_level: matched / not matched"]
     lines += ["- inverted_signal_gates_ack（通常为空；仅当 ACCEPT 且与 G-SRC-10 / G-SRC-11 冲突时列出）:"]
     lines += ["- overall_note:", ""]
-    (OUT / "listening_sheet.md").write_text("\n".join(lines), encoding="utf-8")
+    Path(OUT / "listening_sheet.md").write_text("\n".join(lines), encoding="utf-8")
 
     print(f"session: {SESSION_ID}")
     print(f"items: {len(manifest_items)} (pairs={len(manifest_items)}) -> {OUT}")

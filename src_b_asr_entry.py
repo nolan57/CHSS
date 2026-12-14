@@ -313,7 +313,7 @@ def main() -> int:
         if isinstance(obj, np.floating):
             return float(obj)
         return obj
-    OUT.write_text(json.dumps(_plain(evidence), indent=1,
+    Path(OUT).write_text(json.dumps(_plain(evidence), indent=1,
                               ensure_ascii=False), encoding="utf-8")
 
     for c in checks:

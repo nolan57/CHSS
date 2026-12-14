@@ -26,6 +26,7 @@ Run:  python -X utf8 build_certified_realization_set.py [--out PATH]
 Out:  certified_realization_set.json
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import json
@@ -372,7 +373,7 @@ def main() -> int:
         "runtime_s": round(time.time() - t0, 1),
     }
 
-    (args.out).write_text(json.dumps(artifact, indent=1, ensure_ascii=False), 'utf-8')
+    Path(args.out).write_text(json.dumps(artifact, indent=1, ensure_ascii=False), 'utf-8')
     # ---- console summary ---------------------------------------------------
     print("PCF-1 sha16:", pcf1_sha, "(stage-1 freeze",
           PCF1_SHA16_STAGE1_FREEZE + ")")

@@ -73,7 +73,7 @@ def main() -> int:
     html = html.replace("__SESSION__", manifest["session_id"])
     html = html.replace("__SEED__", str(manifest["seed"]))
     html = html.replace("__N__", str(manifest["n_items"]))
-    (SESSION / "rating_page.html").write_text(html, encoding="utf-8")
+    Path(SESSION / "rating_page.html").write_text(html, encoding="utf-8")
     print(f"wrote {SESSION / 'rating_page.html'} ({len(items)} items, audio embedded)")
     return 0
 

@@ -273,7 +273,7 @@ def main() -> int:
     lines += ["## Verdict fields (owner)", "",
               "ACCEPT / REJECT / UNDECIDED, `level: matched | not matched`, "
               "and any inverted SIGNAL gate.", ""]
-    (AUDIO_DIR / "listen.md").write_text("\n".join(lines), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.md").write_text("\n".join(lines), encoding="utf-8")
 
     html = ["<!doctype html><meta charset='utf-8'>",
             "<title>DSS vowel retarget audition</title>",
@@ -299,7 +299,7 @@ def main() -> int:
                 f"<td><audio controls src='{r['files']['abab']}'></audio></td>"
                 "</tr>")
         html.append("</table>")
-    (AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
 
     payload = {
         "schema": "audition/vowel-retarget/1",
@@ -361,7 +361,7 @@ def main() -> int:
             "between the two arms is used.",
         ],
     }
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT_JSON).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     print(f"\nwrote {OUT_JSON}")
     print(f"audio + listen.html -> {AUDIO_DIR}")

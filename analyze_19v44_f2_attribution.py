@@ -48,6 +48,7 @@ Run:   python -X utf8 analyze_19v44_f2_attribution.py
 Out:   analyze_19v44_f2_attribution_out.json
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -513,7 +514,7 @@ def main() -> int:
     report["PASS"] = bool(n_det == len(rows))
     report["runtime_s"] = round(time.time() - t0, 1)
 
-    (OUT).write_text(json.dumps(report, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(report, indent=1, ensure_ascii=False), 'utf-8')
     # ---- console summary ----------------------------------------------------
     print("formants_meas F2:",
           {v: round(float(fm[v][1]), 1) for v in VOWELS})

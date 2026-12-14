@@ -67,6 +67,7 @@ Writes:
 Run:  python -X utf8 build_real_syl_ax.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -392,10 +393,10 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_real_syl_ax.html")
-    (sheet_path).write_text(html, 'utf-8')
+    Path(sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATE directory (SS12 audit requirement) ----
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_ax_keys.json")
-    (keys_path).write_text(json.dumps({
+    Path(keys_path).write_text(json.dumps({
     "seed": SEED,
     "semantic_label": "SYLLABLE_AX_RUN",
     "keys_separated_from_sheet": True,
@@ -561,7 +562,7 @@ function exportJSON(){{
                         "scorer (score_g1c_real_syl_120.py --package ax) "
                         "computes the pinned bands"),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", groups)
     print("real register split:", payload["real_register_split"])

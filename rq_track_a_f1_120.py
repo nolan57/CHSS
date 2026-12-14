@@ -32,6 +32,7 @@ Writes rq_track_a_f1_120_out.json
 Run:  python -X utf8 rq_track_a_f1_120.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -521,7 +522,7 @@ def main() -> int:
             "(4) G1-C@120 human re-listen after residual contrast is raised."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("FD spread", round(fd_spread, 1), "IR spread", round(ir_spread, 1))
     print("120 spreads", {k: round(v, 1) for k, v in c120["f1_spreads"].items()})
     print("385 spreads", {k: round(v, 1) for k, v in c385["f1_spreads"].items()})

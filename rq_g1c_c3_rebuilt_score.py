@@ -6,6 +6,7 @@ Writes rq_g1c_c3_rebuilt_score_out.json.
 Run:  python -X utf8 rq_g1c_c3_rebuilt_score.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -154,7 +155,7 @@ def main() -> int:
         "semantic_label": SEMANTIC_LABEL,
         "PASS": bool(prod_385 and prod_120),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for p in packs:
         s = p.get("score") or {}
         print(p.get("tag"), s.get("ok"), "/", s.get("n"),

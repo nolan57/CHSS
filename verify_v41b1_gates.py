@@ -621,7 +621,7 @@ def main():
             torch.sigmoid(torch.tensor(float(ctrl["model"]["alpha_raw"]))).item())
     except Exception:                                    # noqa: BLE001
         pass
-    (BASE / args.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
+    Path(BASE / args.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"[gates] -> {args.out}  elapsed={out['elapsed_s']}s", flush=True)
     return 0 if all(gate_bool.values()) else 1
 

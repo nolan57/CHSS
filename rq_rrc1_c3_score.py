@@ -6,6 +6,7 @@ Writes rq_rrc1_c3_score_out.json
 Run:  python -X utf8 rq_rrc1_c3_score.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -136,7 +137,7 @@ def main() -> int:
         },
         "PASS": bool(nat["PASS"] and n120["PASS"] and c1_pass),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for p in packs:
         print(p["tag"], p["score"])
         for r in p["rows"]:

@@ -21,6 +21,7 @@ Writes verify_c3syl_stimulus_f0_out.json.
 Run:  python -X utf8 verify_c3syl_stimulus_f0.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -104,7 +105,7 @@ def main() -> int:
                 "here; single-listener/directional conventions unchanged",
         "PASS": all_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in rows:
         print(" ", r["trial_id"], "target", r["f0_target_hz"],
               "measured", r["f0_measured_hz"],

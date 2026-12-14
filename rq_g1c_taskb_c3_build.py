@@ -25,6 +25,7 @@ Writes:
 Run:  python -X utf8 rq_g1c_taskb_c3_build.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -227,7 +228,7 @@ def main() -> int:
         })
 
     keys = {"seed": SEED, "layer": "C3", "matched": True, "trials": trials}
-    (os.path.join(C3, "g1c_c3_keys.json")).write_text(json.dumps(keys, indent=1, ensure_ascii=False), 'utf-8')
+    Path(os.path.join(C3, "g1c_c3_keys.json")).write_text(json.dumps(keys, indent=1, ensure_ascii=False), 'utf-8')
     # HTML
     parts = [
         "<!DOCTYPE html><html><head><meta charset='utf-8'>",
@@ -260,7 +261,7 @@ def main() -> int:
         "a.download='g1c_c3_answers.json';a.click();}"
         "</script></body></html>" % len(trials)
     )
-    (os.path.join(C3, "g1c_c3.html")).write_text("\n".join(parts), 'utf-8')
+    Path(os.path.join(C3, "g1c_c3.html")).write_text("\n".join(parts), 'utf-8')
     all_matched = all(r["matched_ok"] for r in pair_rows)
     payload = {
         "gate": "G1-C Task B — C3 matched realism stimuli",
@@ -284,7 +285,7 @@ def main() -> int:
             "Only this C3 package may feed production realism."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("all_matched_ok", all_matched)
     for r in pair_rows:
         print(r["vowel"], "f0", r["f0_target_hz"],

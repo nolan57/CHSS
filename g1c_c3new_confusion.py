@@ -18,6 +18,7 @@ centroid / peak-pick formant measures used by the RQD gate).
 Run:  python -X utf8 g1c_c3new_confusion.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -165,7 +166,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("confusion:", cm)
     print("Q1:", json.dumps(q1))
     print("Q1 findings: masking", masking, "| dark_wrong", dark_wrong)

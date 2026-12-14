@@ -104,7 +104,7 @@ def main() -> int:
            "authority_per_term": auth,
            "gate_status": "G0 CLOSED; P1/P2 landed; G1 first-instance "
                           "acceptance next (V2 decoupling + V3 legality)"}
-    (OUT / "sample_learner_p1_p2_out.json").write_text(
+    Path(OUT / "sample_learner_p1_p2_out.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("out ->", OUT / "sample_learner_p1_p2_out.json")
     return 0

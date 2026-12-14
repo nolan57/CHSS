@@ -397,7 +397,7 @@ def main() -> int:
             "separately, not optimised away.",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
 
     print()

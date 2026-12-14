@@ -14,6 +14,7 @@ Hard rule: diagnostic only — do not modify formants_meas / P0 / P1 / C3 bars.
 Run:  python -X utf8 rq_hf_attrib.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -269,7 +270,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("finding: radiation_flat", radiation_flat,
           "| execution_ok", execution_ok, "| shifts", shift_counts)
     print("first HF shifts:")

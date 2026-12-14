@@ -163,7 +163,7 @@ def main() -> int:
             "PERCEPTUAL AUTHORITY).",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(json.dumps({k: payload[k] for k in
                       ("summary_phase_b_sequence", "summary_other_groups")},

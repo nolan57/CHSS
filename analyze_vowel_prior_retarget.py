@@ -634,7 +634,7 @@ def main() -> int:
             "golden re-bless. The next step is an A/B at 300 Hz.",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print("\nmax |dF| by level:", payload["summary"]["max_abs_delta_hz_by_level"])
     print("all within 1% by level:",
@@ -644,7 +644,7 @@ def main() -> int:
           payload["summary"]["n_rows_boundary_limited"], "/", len(rows))
     print(f"\nwrote {OUT}")
     return 0
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print("\nmax |dF| by level:", payload["summary"]["max_abs_delta_hz_by_level"])
     print("all within 1% by level:",

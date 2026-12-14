@@ -26,6 +26,7 @@ Writes rq_p1_6_voi_challenger_out.json
 Run:  python -X utf8 rq_p1_6_voi_challenger.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -351,7 +352,7 @@ def main() -> int:
             "architectural migration — that is a separate decision."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for arm in (arm_A, arm_B, arm_C):
         print(arm["arm"],
               "e1", round(arm["mean_e1"], 2), "e2", round(arm["mean_e2"], 2),

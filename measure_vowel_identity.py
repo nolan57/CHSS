@@ -418,7 +418,7 @@ def main() -> int:
             "The PolyU anchors are medians of two speakers (M/F) per vowel.",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
 
     print(json.dumps({k: payload[k] for k in

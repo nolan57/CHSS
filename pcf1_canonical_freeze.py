@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from pathlib import Path
 """pcf1_canonical_freeze: PCF-1/PCF-2 — package geo-lib into CanonicalPhoneme
 components and lock geo-lib as the identity authority.
 
@@ -227,7 +228,7 @@ def main():
             "note": "PCF-6 personalization; long-term architecture goal",
         },
     }
-    (OUT_PKG).write_text(json.dumps(pkg, ensure_ascii=False, indent=1), 'utf-8')
+    Path(OUT_PKG).write_text(json.dumps(pkg, ensure_ascii=False, indent=1), 'utf-8')
     ev = {
         "gate": "PCF-1/2 Canonical Freeze + Geo-lib Target Lock",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -266,7 +267,7 @@ def main():
             "personalization": "DEFERRED",
         },
     }
-    (OUT_EV).write_text(json.dumps(ev, ensure_ascii=False, indent=1), 'utf-8')
+    Path(OUT_EV).write_text(json.dumps(ev, ensure_ascii=False, indent=1), 'utf-8')
     print("package ->", OUT_PKG)
     print("evidence ->", OUT_EV)
     print("G1-B pilot", g1b_pilot, "inventory", g1b_inventory)

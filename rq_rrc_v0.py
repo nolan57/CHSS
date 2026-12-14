@@ -19,6 +19,7 @@ C1 + matched C3 re-run only after a candidate arm is selected.
 Run:  python -X utf8 rq_rrc_v0.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -278,7 +279,7 @@ def main() -> int:
         },
         "PASS": True,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("RANKING")
     for s, n, a in ranking:
         print(f"  {n:22s} score={s:7.2f} HF={a['mean_d_hf_3_8k_db']} "

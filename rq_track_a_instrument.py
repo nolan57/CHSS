@@ -24,6 +24,7 @@ Identity remains FROZEN on geo-lib formants_meas. Renderer FAIL ⇏ Component FA
 Run:  python -X utf8 rq_track_a_instrument.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -130,7 +131,7 @@ def main() -> int:
         ),
         "invariant": "Renderer FAIL does not collapse to Component FAIL",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("verdict", payload["classification"]["verdict"])
     print("mid GT spread", round(gt_spread, 1), "FD", round(fd_spread, 1),
           "bias", round(mid_bias, 1))

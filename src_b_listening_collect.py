@@ -136,7 +136,7 @@ def main() -> int:
         "overall_note": resp.get("overall_note"),
     }
     out_path = session / "src_b_listening_out.json"
-    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2),
+    Path(out_path).write_text(json.dumps(out, ensure_ascii=False, indent=2),
                         encoding="utf-8")
     print(f"wrote {out_path}")
     print(f"complete={complete} verdict={verdict} level={level}")

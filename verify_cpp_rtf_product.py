@@ -16,6 +16,7 @@ writes verify_cpp_rtf_product_out.json. Closes decision D-RTF.
 Run:  python -X utf8 verify_cpp_rtf_product.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -241,7 +242,7 @@ def main() -> int:
             "offline reference (verify_eng_f0), not the product bar."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("D-RTF", d_rtf, "hard_ok", hard_ok)
     for r in rows:
         print(" ", r["bar"], r.get("measured"), r.get("status", "PASS" if r.get("PASS") else "FAIL"))

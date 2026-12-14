@@ -19,6 +19,7 @@ Writes:
   component_migration_v1/regression_report.json
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -104,7 +105,7 @@ def main() -> int:
             },
         }
         path = os.path.join(OUT_DIR, f"{v}.json")
-        (path).write_text(json.dumps(out_json, indent=1, ensure_ascii=False), 'utf-8')
+        Path(path).write_text(json.dumps(out_json, indent=1, ensure_ascii=False), 'utf-8')
         # register (mandatory validation)
         result = registry.register(comp, validator=validator)
         migration_rows.append({
@@ -182,7 +183,7 @@ def main() -> int:
         "registry_size": len(registry.list()),
         "all_registered": all(r["registered"] for r in migration_rows),
     }
-    (os.path.join(OUT_DIR, "migration_report.json")).write_text(json.dumps(migration_report, indent=1, ensure_ascii=False), 'utf-8')
+    Path(os.path.join(OUT_DIR, "migration_report.json")).write_text(json.dumps(migration_report, indent=1, ensure_ascii=False), 'utf-8')
     regression_report = {
         "gate": "C1 regression — old == component",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -194,7 +195,7 @@ def main() -> int:
         "note": "structural/state regression only; audio bit-equality is a "
                 "renderer-certification concern (not required for C1 architecture refactor)",
     }
-    (os.path.join(OUT_DIR, "regression_report.json")).write_text(json.dumps(regression_report, indent=1, ensure_ascii=False), 'utf-8')
+    Path(os.path.join(OUT_DIR, "regression_report.json")).write_text(json.dumps(regression_report, indent=1, ensure_ascii=False), 'utf-8')
     print(json.dumps({
         "migration_all_registered": migration_report["all_registered"],
         "regression_PASS": regression_report["PASS"],

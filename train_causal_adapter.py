@@ -1,3 +1,4 @@
+from pathlib import Path
 """Project Causality — Causal Graph Adapter training (P1-06 / P1-07).
 
 Three-phase curriculum per Action Guide §6 (D-03: the model must learn "how
@@ -311,7 +312,7 @@ def main():
             "args": vars(args), "boundaries": list(sched.b)}
     torch.save(ckpt, os.path.join(BASE, "checkpoints",
                                   f"{args.out_prefix}_final.pth"))
-    (os.path.join(BASE, f"{args.out_prefix}_train_log.json")).write_text(json.dumps(log, indent=1, default=float), 'utf-8')
+    Path(os.path.join(BASE, f"{args.out_prefix}_train_log.json")).write_text(json.dumps(log, indent=1, default=float), 'utf-8')
     ct = measure_cross_talk(adapter)
     ident = identity_metrics(adapter)
     print("\n[CGA] FINAL cross-talk ->f0 (cents):",

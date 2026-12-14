@@ -468,7 +468,7 @@ def main() -> int:
         html.append(f"<p>dss:  <audio controls src='clips/{r['id']}_dss.wav'></audio></p>")
         html.append(f"<pre>{json.dumps({k: r[k] for k in r if k.startswith('RS_')}, ensure_ascii=False)}</pre>")
     html.append("</body></html>")
-    (OUT_DIR / "listen_rs.html").write_text("\n".join(html), encoding="utf-8")
+    Path(OUT_DIR / "listen_rs.html").write_text("\n".join(html), encoding="utf-8")
 
     payload = {
         "gate": "Real-Singing Benchmark v0 (SING-1→SING-2 baseline)",
@@ -487,7 +487,7 @@ def main() -> int:
             "representation", "runtime", "acoustic", "perceptual",
         ],
     }
-    (OUT_DIR / "bench_out.json").write_text(
+    Path(OUT_DIR / "bench_out.json").write_text(
         json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
     print("clips", len(rows), "RS_C1", rs_c1, "RS_C5", rs_c5)
     for r in rows:

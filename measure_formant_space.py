@@ -116,7 +116,7 @@ def main() -> int:
                  "singing formant drill (vibrato-adjacent); the certified "
                  "side uses steady phonation at the same note"),
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     for d in deltas:
         print(f"{d['hanzi']} {d['final']:4}: real {d['real']}  "

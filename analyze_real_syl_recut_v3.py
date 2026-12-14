@@ -54,6 +54,7 @@ Writes (v2 manifest + wavs untouched):
 Run: python -X utf8 analyze_real_syl_recut_v3.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -447,7 +448,7 @@ def main() -> int:
         "natural_x": nat_x,
         "instrument": man2["instrument"],
     }
-    (MANIFEST_V3).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
+    Path(MANIFEST_V3).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     all_feasible = all(pc["triple_match_feasible"]
                        for pc in pair_check.values())
     payload = {
@@ -471,7 +472,7 @@ def main() -> int:
         "PASS": bool(all_feasible and len(anchors) == 10
                      and len(nat_x) == 10),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for e in anchors + nat_x:
         print(f"{e['cut_id']:28s} {e['role'][:8]:8s} {e['pair_id']} "
               f"{e['side']} v={e['vowel']} ons={e['onset']} "

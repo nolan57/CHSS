@@ -14,6 +14,7 @@ Writes rq_p1_1_u_retarget2_out.json
 Run:  python -X utf8 rq_p1_1_u_retarget2.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -198,7 +199,7 @@ def main() -> int:
             "order": "PASS" if order_ok else "FAIL",
         },
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("u geo   ", [round(m_orig[k], 1) for k in ("F1", "F2", "F3")],
           "e", round(m_orig["e1"], 1), round(m_orig["e2"], 1))
     print("u new   ", [round(m1[k], 1) for k in ("F1", "F2", "F3")],

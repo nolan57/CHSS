@@ -17,6 +17,7 @@ This script does NOT train. It:
 Run:  python -X utf8 rq_g1c_abx.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -147,10 +148,10 @@ function save(){
 </script>
 """ % len(trials))
     parts.append("</body></html>")
-    (ABX_HTML).write_text("\n".join(parts), 'utf-8')
+    Path(ABX_HTML).write_text("\n".join(parts), 'utf-8')
     # results schema (empty until human fills)
     if not os.path.exists(RESULTS):
-        (RESULTS).write_text(json.dumps({
+        Path(RESULTS).write_text(json.dumps({
     "schema": "g1c-results-v1",
     "filled_by": "human listener",
     "trials": [
@@ -181,7 +182,7 @@ function save(){
         "PASS_READINESS": ready,
         "next_human_action": "Open listen_rq_compare/g1c_abx.html, answer trials, export JSON, record in g1c_results.json",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print(f"rq_g1c_abx readiness: {'PASS' if ready else 'FAIL'} "
           f"{sum(c['ok'] for c in checks)}/{len(checks)} trials={len(trials)}")
     print("Open:", ABX_HTML)

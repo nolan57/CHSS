@@ -24,6 +24,7 @@ phoneme targets, or C3 bars.
 Run:  python -X utf8 rq_rqd_v0.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -338,7 +339,7 @@ def main() -> int:
         },
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("AGGREGATE")
     for tag, a in agg.items():
         print(tag, a)

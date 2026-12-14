@@ -28,6 +28,7 @@ Directional finding (computed, not asserted):
 Run:  python -X utf8 analyze_real_syl_v2_df2.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -278,7 +279,7 @@ def main() -> int:
         "claim_bound": (f"directional, n={summary['n_cuts']}; no gate verdict; "
                         "human floor measured later via the listening package"),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in rows:
         if "error" in r:
             print("MISS", r["vowel"], r["error"])

@@ -33,6 +33,7 @@ Hard rules:
 Run:  python -X utf8 rq_recal_loop.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -397,7 +398,7 @@ def main() -> int:
         ),
         "audio_dir": "rq_recal_audio/",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("baseline total", round(base_total, 1), "→ best", round(best["total"], 1))
     print("params", best["params"])
     print("mean |e1|", round(summary["mean_abs_e1_before"], 1), "→",

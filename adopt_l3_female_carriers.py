@@ -273,7 +273,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     payload = build_payload()
-    args.out.write_text(render(payload), encoding="utf-8", newline="\n")
+    Path(args.out).write_text(render(payload), encoding="utf-8", newline="\n")
     s = payload["summary"]
     print(f"wrote {args.out}")
     for v in VOWELS:

@@ -9,6 +9,7 @@ the @120 e-attraction is stimulus-side, register/task-side, or unreproduced.
 Run:  python -X utf8 g1c_c3_120_anchor_score.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -97,7 +98,7 @@ def main() -> int:
                 "pre-registered, directional",
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("real_120:", real, "| render_120:", render)
     print("READING:", reading, "—", meaning)
     print("execution_ok", execution_ok)

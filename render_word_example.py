@@ -18,6 +18,7 @@ Writes:
 Run:  python -X utf8 render_word_example.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -157,7 +158,7 @@ def main() -> int:
         "syllables_rendered": events,
         "P0_P1_context": "identity via AcousticState; formants_meas frozen",
     }
-    (os.path.join(OUT_DIR, "manifest.json")).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
+    Path(os.path.join(OUT_DIR, "manifest.json")).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     print("wrote", name, "dur", manifest["duration_s"], "s")
     for e in events:
         print(" ", e)

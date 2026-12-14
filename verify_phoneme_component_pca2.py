@@ -19,6 +19,7 @@ Writes phoneme_component_pca2_out.json.
 Run:  python -X utf8 certify_components.py && python -X utf8 verify_phoneme_component_pca2.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -173,7 +174,7 @@ def _write(checks, passed: bool):
         "n_pass": sum(1 for c in checks if c["ok"]),
         "n_total": len(checks),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
 
 if __name__ == "__main__":
     raise SystemExit(main())

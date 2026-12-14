@@ -179,7 +179,7 @@ def main() -> int:
                          "response_template.json (0-100 per dimension) -> "
                          "listening_collect.py -> analyze_listening_agreement.py"
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"\nwrote {OUT}")
     return 0

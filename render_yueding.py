@@ -386,7 +386,7 @@ def main() -> int:
         "peak": round(float(np.abs(y).max()), 3),
         "meta_keys": sorted(traj.meta.keys()),
     }
-    (OUT_DIR / "render_report.json").write_text(
+    Path(OUT_DIR / "render_report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"render {y.size/44100:.2f}s finite={report['finite']} "
           f"peak={report['peak']}")

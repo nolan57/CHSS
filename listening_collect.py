@@ -146,7 +146,7 @@ def main() -> int:
     out = collect(Path(args.session_dir), Path(args.response),
                   Path(args.retest) if args.retest else None)
     dst = Path(args.session_dir) / "listening_collect_out.json"
-    dst.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(dst).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"wrote {dst}")
     print(f"  status={out['status']} complete={out['completeness']['complete']}"

@@ -6,6 +6,7 @@ Writes verify_p1_1_merge_u_out.json
 Run:  python -X utf8 verify_p1_1_merge_u.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -84,7 +85,7 @@ def main() -> int:
         ),
         "P1_6": "HOLD — 5-vowel GREEN ≠ 19→44",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("mid spread", round(spread, 1), "mean e1", round(payload["mean_e1"], 2),
           "mean e2", round(payload["mean_e2"], 2))
     print("NSE", nse_ok, "/", len(nse_rows), payload["P1_4"])

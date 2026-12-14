@@ -386,7 +386,7 @@ def main():
                     "steps": len(log), "results": ok,
                     "final": log[-1] if log else None,
                     "passed": passed}
-        (BASE / "train_m6_flow_smoke.json").write_text(
+        Path(BASE / "train_m6_flow_smoke.json").write_text(
             json.dumps(out_json, indent=1), encoding="utf-8")
         print(f"[v41-SMOKE] {ok}", flush=True)
         print(f"[v41-SMOKE] {'PASS 0' if passed else 'FAIL'} -> "
@@ -397,7 +397,7 @@ def main():
         "opt": opt.state_dict(), "step": args.steps - 1, "log": log,
         "args": vars(args), "bands": BANDS, "branch_names": BRANCH_NAMES},
         BASE / "checkpoints" / f"{args.out_prefix}_final.pth")
-    (BASE / f"{args.out_prefix}_train_log.json").write_text(
+    Path(BASE / f"{args.out_prefix}_train_log.json").write_text(
         json.dumps(log, indent=1), encoding="utf-8")
     if tb is not None:
         tb.close()

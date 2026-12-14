@@ -14,6 +14,7 @@ Writes rq_p1_1_collateral_out.json
 Run:  python -X utf8 rq_p1_1_collateral.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -219,7 +220,7 @@ def main() -> int:
             "Then P1-5 regressions. P1-6 ≠ auto 19→44."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("path:")
     for r in rows:
         print("  λ", r["lambda"], "spread", round(r["mid_F1_spread_hz"], 1),

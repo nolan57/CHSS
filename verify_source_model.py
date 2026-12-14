@@ -37,7 +37,9 @@ GOLDEN = ROOT / "golden" / "render_baseline.json"
 #: sha256_float32 of the canonical render, as blessed 2026-12-06 (do not edit
 #: without an intended-sound change and a `--bless` re-run of
 #: verify_render_golden.py).
-GOLDEN_SHA256 = "29ca16351a9506c0ce397b132026ca7ab27efbfebaa079b26d95838eee4ba09c"
+#: History: 29ca1635... (2026-12-06, pre D-YUE-03) -> df02d6d4... (2026-12-12,
+#: D-YUE-03 female L3 carriers; the canonical sentence path, not the source).
+GOLDEN_SHA256 = "df02d6d4485a6872e0386b143728ef486883826f5aeaf4a7207fdd71e467e722"
 
 #: Pinned canonical source waveforms (FE-SRC-01 / SRC-2026-12 Phase 0).
 PINS = {
@@ -189,7 +191,7 @@ def main() -> int:
         "n_pass": n_pass,
         "checks": checks,
     }
-    OUT.write_text(json.dumps(evidence, indent=1, ensure_ascii=False), encoding="utf-8")
+    Path(OUT).write_text(json.dumps(evidence, indent=1, ensure_ascii=False), encoding="utf-8")
 
     for c in checks:
         print("%s %s" % ("PASS" if c["pass"] else "FAIL", c["check"]))

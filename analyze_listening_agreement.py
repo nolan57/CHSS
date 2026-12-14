@@ -251,7 +251,7 @@ def write_readout(session_dir: Path, gates_path: Path, out_path: Path) -> int:
             lines.append(f"- 协音方向一致性 {co.get('direction_consistency')} "
                          f"（{co.get('n_tokens')} token）")
         lines.append("")
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    Path(out_path).write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {out_path} (POST-JUDGING readout)")
     return 0
 
@@ -282,7 +282,7 @@ def selftest(session_dir: Path, gates_path: Path) -> dict:
             "listener_id": "SYNTHETIC", "ratings": ratings,
             "status": "COLLECTED"}
     # separate file: the real session directory stays clean
-    (session_dir / "listening_collect_out_synthetic.json").write_text(
+    Path(session_dir / "listening_collect_out_synthetic.json").write_text(
         json.dumps(fake, ensure_ascii=False, indent=1), encoding="utf-8")
     return analyze(session_dir, gates_path, synthetic=True,
                    collect_file="listening_collect_out_synthetic.json")
@@ -303,7 +303,7 @@ def main() -> int:
     out = (selftest(sd, gp) if args.selftest
            else analyze(sd, gp, synthetic=False))
     dst = Path("analyze_listening_agreement_out.json")
-    dst.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(dst).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"wrote {dst}  data_status={out['data_status']}")
     for rd, s in out["per_dimension"].items():

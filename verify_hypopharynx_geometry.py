@@ -310,7 +310,7 @@ def main() -> int:
     out_path = (BASE / "verify_hypopharynx_geometry_out.json").resolve()
     if out_path.parent != BASE:
         raise RuntimeError("evidence path escapes the project directory")
-    out_path.write_text(json.dumps(out, indent=1, ensure_ascii=False),
+    Path(out_path).write_text(json.dumps(out, indent=1, ensure_ascii=False),
                         encoding="utf-8")
     print("verify_hypopharynx_geometry",
           "PASS" if ok else "FAIL",

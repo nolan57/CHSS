@@ -26,6 +26,7 @@ Writes rq_track_a_contrast_out.json
 Run:  python -X utf8 rq_track_a_contrast.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import itertools
 import json
@@ -291,7 +292,7 @@ def main() -> int:
             key=lambda r: -r["score"]["score"],
         )[:5],
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("baseline", base_sc)
     if best:
         print("best", best["params"], best["lf"])

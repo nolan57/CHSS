@@ -220,7 +220,7 @@ def main() -> int:
             "precision evidence about the speakers.",
         ],
     }
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(out_path).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     print(f"\nwrote {out_path}")
     print(f"all within 1%: {payload['summary']['all_within_1pct_of_target']}")

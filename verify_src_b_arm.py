@@ -273,7 +273,7 @@ def main() -> int:
         "n_pass": n_pass,
         "checks": checks,
     }
-    OUT.write_text(json.dumps(evidence, indent=1, ensure_ascii=False),
+    Path(OUT).write_text(json.dumps(evidence, indent=1, ensure_ascii=False),
                    encoding="utf-8")
 
     for c in checks:

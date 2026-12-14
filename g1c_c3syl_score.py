@@ -8,6 +8,7 @@ Diagnostic_2026-10-04.md.
 Run:  python -X utf8 g1c_c3syl_score.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -84,7 +85,7 @@ def main() -> int:
                 "pre-registered; renders only (no real-syllable anchors in v1)",
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("syl@120:", r120, "| syl@385:", r385)
     print("per-vowel @120:", per_vowel_120)
     print("READING:", reading, "—", meaning)

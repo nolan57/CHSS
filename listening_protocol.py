@@ -286,10 +286,10 @@ def build_session(out_dir: Path, session_id: str, title: str,
         "unblinding_rule": "open session_key.json only after the response "
                            "file is complete",
     }
-    (out_dir / "session_manifest.json").write_text(
+    Path(out_dir / "session_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    (out_dir / "session_key.json").write_text(
+    Path(out_dir / "session_key.json").write_text(
         json.dumps({"session_id": session_id, "seed": seed,
                     "note": "OWNER: judge first, open this file only after "
                             "the response file is complete",
@@ -321,7 +321,7 @@ def build_session(out_dir: Path, session_id: str, title: str,
 
 （压喉、气泡音、clicks、字音变形、截尾……逐条记代码）
 """
-    (out_dir / "listening_sheet.md").write_text(sheet, encoding="utf-8")
+    Path(out_dir / "listening_sheet.md").write_text(sheet, encoding="utf-8")
 
     template = {"session_id": session_id,
                 "listener_id": None,
@@ -331,7 +331,7 @@ def build_session(out_dir: Path, session_id: str, title: str,
                             for r in sheet_rows},
                 "ranking": None,
                 "notes": None}
-    (out_dir / "response_template.json").write_text(
+    Path(out_dir / "response_template.json").write_text(
         json.dumps(template, ensure_ascii=False, indent=1), encoding="utf-8")
 
     return manifest

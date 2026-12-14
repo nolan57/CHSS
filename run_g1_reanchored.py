@@ -103,7 +103,7 @@ def main() -> int:
           "comb_shape_dist_db": best["shape_dist_db"],
           "note": "G1 first-instance acceptance under the re-anchored "
                   "target (Amendment 01); G2/G3 remain locked in order"}
-    (OUT / "sample_learner_g1_reanchored_out.json").write_text(
+    Path(OUT / "sample_learner_g1_reanchored_out.json").write_text(
         json.dumps({"instance": f"w{WORD_IDX}_{s['hanzi']}",
                     "reanchored": True, **mi,
                     "shape_scores": [{k: v for k, v in sc.items()

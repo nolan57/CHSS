@@ -147,7 +147,7 @@ def main() -> int:
         "best": {"params": best, "J": round(best_J, 3)},
         "trace": trace,
     }
-    (OUT_DIR / "female_voice_tune_out.json").write_text(
+    Path(OUT_DIR / "female_voice_tune_out.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"BEST J={best_J:.2f} params={best}")
     print("out ->", OUT_DIR / "female_voice_tune_out.json")

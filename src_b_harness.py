@@ -225,7 +225,7 @@ def main(argv=None) -> int:
     if args.freeze_heldout:
         payload["frozen_utc"] = _dt.datetime.now(_dt.timezone.utc).isoformat()
         payload["status"] = "FROZEN"
-        OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False),
+        Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False),
                        encoding="utf-8")
         print("frozen %d items -> %s" % (len(battery), OUT.name))
         print("battery_sha256", payload["battery_sha256"])

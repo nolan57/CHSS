@@ -169,7 +169,7 @@ def main() -> int:
         "pass": bool(finite and not violations
                      and buf_off.sha16() != buf_geo.sha16()),
     }
-    (OUT / "full_dfts_manifest.json").write_text(
+    Path(OUT / "full_dfts_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print("manifest:", json.dumps(manifest["renders"], ensure_ascii=False))
     print("V13 legal:", "PASS" if not violations else violations,

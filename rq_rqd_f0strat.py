@@ -9,6 +9,7 @@ Diagnostic only — production bars unchanged.
 Run:  python -X utf8 rq_rqd_f0strat.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -146,7 +147,7 @@ def main() -> int:
         },
         "PASS": True,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("curve_by_f0:")
     for c in curve:
         print(c)

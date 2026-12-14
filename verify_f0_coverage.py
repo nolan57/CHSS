@@ -23,6 +23,7 @@ Writes verify_f0_coverage_out.json
 Run:  python -X utf8 verify_f0_coverage.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -284,7 +285,7 @@ def main() -> int:
             "Human G1-C remains perceptual acceptance on Domain B audio."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("Gate_A", payload["summary"]["Gate_A_PASS"],
           "Gate_B", payload["summary"]["Gate_B_PASS"],
           f"{n_b_ok}/{n_b}")

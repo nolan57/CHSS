@@ -23,6 +23,7 @@ bundle, DR 2026-10-05) — fail-closed if missing. The SCHEMA_DEMO bundle
 (evidence_bundle_demo/) is no longer EP-15's input.
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -869,7 +870,7 @@ def main(bundle_dir: Optional[str] = None) -> int:
         "note": "Cross-layer compensation forbidden. Failure names its layer."
     }
     
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     print(f"\nEvidence written to: {OUT}")
     
     return 0 if final_go else 1

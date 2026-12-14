@@ -314,7 +314,7 @@ def main() -> int:
         ev["bands"]["on"]["2000-4000Hz"] + ev["bands"]["on"]["4000-8000Hz"]
         - ev["bands"]["off"]["2000-4000Hz"] - ev["bands"]["off"]["4000-8000Hz"],
         2)
-    (OUT_DIR / f"female_layer_ab_r{rnd}_evidence.json").write_text(
+    Path(OUT_DIR / f"female_layer_ab_r{rnd}_evidence.json").write_text(
         json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # --- sheet ---
@@ -374,7 +374,7 @@ function ex(){{
  document.getElementById('o').textContent='exported';}}
 </script>
 """
-    (OUT_DIR / f"sheet_layer_ab_r{rnd}.html").write_text(sheet,
+    Path(OUT_DIR / f"sheet_layer_ab_r{rnd}.html").write_text(sheet,
                                                          encoding="utf-8")
 
     print("bands OFF:", ev["bands"]["off"])

@@ -120,7 +120,7 @@ def main() -> int:
            "store": str(OUT / "sample_learner_store.json"),
            "status": "G2 evidence recorded; V10 (A/B listen) pending; "
                      "G3 next"}
-    (OUT / "sample_learner_g2_batch_out.json").write_text(
+    Path(OUT / "sample_learner_g2_batch_out.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("out ->", OUT / "sample_learner_g2_batch_out.json")
     return 0

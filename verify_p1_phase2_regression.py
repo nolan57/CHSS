@@ -17,6 +17,7 @@ Writes verify_p1_phase2_regression_out.json
 Run:  python -X utf8 verify_p1_phase2_regression.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -205,7 +206,7 @@ def main() -> int:
             "polish o. P1 retarget CLOSED ≠ 19→44 approved."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("phase2_green", phase2_green)
     print("PCA-R", pca_ok, "KL", kl_ok, "FD/WG", fdwg_ok, "geom", geom_ok,
           "acoustic", acoustic_ok)

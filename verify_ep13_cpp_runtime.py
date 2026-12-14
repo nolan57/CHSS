@@ -15,6 +15,7 @@ Writes verify_ep13_cpp_runtime_out.json
 Run:  python -X utf8 verify_ep13_cpp_runtime.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -380,7 +381,7 @@ def main() -> int:
         "next": "EP-14 Evidence Bundle Contract" if overall_pass else "Fix alignment failures"
     }
     
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     print(f"\n=== EP-13 Overall: {'PASS' if overall_pass else 'FAIL'} ===")
     print(f"Evidence written to: {OUT}")
     

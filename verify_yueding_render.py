@@ -144,7 +144,7 @@ def main() -> int:
         "results": results,
         "verdict": "YUEDING_RENDER_PASS" if ok else "YUEDING_RENDER_FAIL",
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print("pitch cents err per word:", pitch_err)
     print(f"clicks {clicks}  register {reg_lo:.0f}-{reg_hi:.0f} Hz")

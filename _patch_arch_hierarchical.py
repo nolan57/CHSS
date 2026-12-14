@@ -187,7 +187,7 @@ def main():
             "*This document represents the consolidated, final architecture of the DSS v3.0",
             ADD3,
         )
-        V3.write_text(t3, encoding="utf-8")
+        Path(V3).write_text(t3, encoding="utf-8")
         print("V3 ok", len(t3))
     else:
         print("V3 skip")
@@ -199,7 +199,7 @@ def main():
             "*This document is a planning artifact.",
             ADD4,
         )
-        V4.write_text(t4, encoding="utf-8")
+        Path(V4).write_text(t4, encoding="utf-8")
         print("V4 ok", len(t4))
     else:
         print("V4 skip")

@@ -16,6 +16,7 @@ PASS = every re-derived decision field matches the recorded verdict block.
 Run:  python -X utf8 verify_voi_provenance.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -104,7 +105,7 @@ def main() -> int:
         ),
         "PASS": passed,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for r in ok_rows:
         print(("OK  " if r["match"] else "MISMATCH  "),
               r["field"], "recorded", r["recorded"], "rederived", r["rederived"])

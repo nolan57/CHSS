@@ -131,13 +131,13 @@ def package(pkg_name: str, title: str, layer: str, items, rng) -> None:
                          "params": it["params"], "sha16": it["sha16"],
                          "source_wav": it["wav"]})
         sheet_rows.append(f"| {code} |  |  |  |  |  |  |")
-    (OUT / f"{pkg_name}_key.json").write_text(
+    Path(OUT / f"{pkg_name}_key.json").write_text(
         json.dumps({"package": pkg_name, "title": title, "seed": SEED,
                     "note": "OWNER: judge first, open this file only "
                             "after the sheet is complete",
                     "key": key_rows}, ensure_ascii=False, indent=1),
         encoding="utf-8")
-    (pkg / "listening_sheet.md").write_text(
+    Path(pkg / "listening_sheet.md").write_text(
         SHEET.format(title=title, layer=layer,
                      rows="\n".join(sheet_rows)), encoding="utf-8")
     print(f"{pkg_name}: {len(rows)} items -> {pkg}")
@@ -155,7 +155,7 @@ def main() -> int:
     for name, params in PHASE_B:
         renders[f"b_{name}"] = render_variant(traj, f"blind_b_{name}",
                                               params)
-    (WAVDIR / "render_manifest.json").write_text(
+    Path(WAVDIR / "render_manifest.json").write_text(
         json.dumps({"date": datetime.now(timezone.utc).isoformat(),
                     "chain": "render_dfts_full.build_song_controls "
                              "(G2 store rd/asp) + render_traj song path",

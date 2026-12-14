@@ -125,7 +125,7 @@ def main() -> int:
            "ab_sheet": str(OUT / "sheet_g3_ab.html"),
            "g1_g2_g3_note": "G0 CLOSED / G1 PASS (re-anchored) / G2 "
                             "CLUSTERED / G3 V10 pending listener"}
-    (OUT / "sample_learner_g3_delivery_out.json").write_text(
+    Path(OUT / "sample_learner_g3_delivery_out.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("out ->", OUT / "sample_learner_g3_delivery_out.json")
     return 0

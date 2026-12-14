@@ -69,6 +69,7 @@ deleted; the re-pilot uses a fresh seed (no answer-file collision).
 Prior packages are NOT touched.  Run:  python -X utf8 build_layer6_ax_gate.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import hashlib
@@ -584,10 +585,10 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_layer6_ax.html")
-    (sheet_path).write_text(html, 'utf-8')
+    Path(sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATED directory ----
     keys_path = os.path.join(KEYS_DIR, "g1c_layer6_ax_keys.json")
-    (keys_path).write_text(json.dumps({
+    Path(keys_path).write_text(json.dumps({
     "seed": seed,
     "semantic_label": "LAYER6_AX_RUN",
     "keys_separated_from_sheet": True,
@@ -828,7 +829,7 @@ function exportJSON(){{
                         "first as PILOT_SINGLE_LISTENER (directional)"),
         "prior_packages_untouched": True,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", cell_counts)
     print("keys (separated dir) ->", keys_path)

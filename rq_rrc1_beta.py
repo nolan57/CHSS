@@ -15,6 +15,7 @@ Hard rule: no formants_meas / AcousticState / P1 / C3 bar edits.
 Run:  python -X utf8 rq_rrc1_beta.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -306,7 +307,7 @@ def main() -> int:
         },
         "PASS": calibration_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("BEST β", best["aggregate"]["beta"], "obj", best["aggregate"]["objective"])
     print("interval", interval)
     print("calibration_ok", calibration_ok,

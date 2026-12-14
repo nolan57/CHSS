@@ -418,7 +418,7 @@ def main() -> int:
     else:
         html = html.replace("__AUDIO_JSON__", "{}")
     out = session_dir / "rating_page.html"
-    out.write_text(html, encoding="utf-8")
+    Path(out).write_text(html, encoding="utf-8")
     # blinding guard: the page must never carry config-revealing names
     # (checked on the final html; base64 of our wavs cannot contain the
     # underscore-bearing tokens, and letter-tokens are re-scanned too)

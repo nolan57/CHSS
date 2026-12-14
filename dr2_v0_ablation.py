@@ -56,6 +56,7 @@ Run:  python -X utf8 dr2_v0_ablation.py   (~5-10 min CPU incl. ASR model load)
 Out:  dr2_v0_ablation_out.json; wavs sf_audit_dr2v0/v0b_*.wav (local only)
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -468,7 +469,7 @@ def main() -> int:
         "p2_prod_any_positive": p2_prod_any,
         "verdict": verdict,
     }
-    (OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
+    Path(OUT_JSON).write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
     print("DR-2 v0 ablation — summary")
     print(f"P0 instrument continuity: {json.dumps(cont)}")
     for v in vowels:

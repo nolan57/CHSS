@@ -447,7 +447,7 @@ def _finalize(t0, checks, verdict):
                       "renderer default are read-only here",
         "runtime_s": round(time.time() - t0, 1),
     }
-    OUT.write_text(json.dumps(report, indent=1, ensure_ascii=False),
+    Path(OUT).write_text(json.dumps(report, indent=1, ensure_ascii=False),
                    encoding="utf-8", newline="\n")
     return report
 

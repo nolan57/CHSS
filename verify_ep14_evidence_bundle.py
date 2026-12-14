@@ -23,6 +23,7 @@ A positional bundle_dir still works to validate any other directory (e.g.
 evidence_bundle_demo).
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -189,7 +190,7 @@ def main(bundle_dir: Optional[str] = None, rebuild_demo: bool = False) -> int:
         }
     
     # Write evidence
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')    
     # Print summary
     print(f"\nValidation: {'PASS' if ok else 'FAIL'}")
     if bundle_loaded:

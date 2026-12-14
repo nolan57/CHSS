@@ -118,7 +118,7 @@ def main() -> int:
             "The male and female anchors are single recordings each.",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
 
     print(f"{'vowel':>6} " + " ".join(f"{L:>16.3f}" for L in LENGTHS))

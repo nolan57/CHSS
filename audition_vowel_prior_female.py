@@ -246,7 +246,7 @@ def main() -> int:
               f"- {vd['date']}: **{vd['decision']}**, level `{vd['level']}`",
               f"- {vd['answer']}",
               f"- 原话：{vd['answer_original']}", ""]
-    (AUDIO_DIR / "listen.md").write_text("\n".join(lines), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.md").write_text("\n".join(lines), encoding="utf-8")
 
     html = ["<!doctype html><meta charset='utf-8'>",
             "<title>DSS female prior audition</title>",
@@ -278,7 +278,7 @@ def main() -> int:
                 f"src='{r['files']['abab_prior_vs_retarget']}'></audio></td>"
                 "</tr>")
         html.append("</table>")
-    (AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
 
     payload = {
         "schema": "audition/vowel-prior-female/1",
@@ -339,7 +339,7 @@ def main() -> int:
             "residual shown is anatomical rather than arithmetic.",
         ],
     }
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT_JSON).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     print(f"\nwrote {OUT_JSON}")
     print(f"audio + listen.html -> {AUDIO_DIR}")

@@ -83,7 +83,7 @@ def main() -> int:
                                   "(verified 2026-11-03)",
         "reblind_reason": "old pack code->config chain surfaced during "
                           "handover; fresh seed keeps new codes blind"}
-    mp.write_text(json.dumps(m, ensure_ascii=False, indent=1),
+    Path(mp).write_text(json.dumps(m, ensure_ascii=False, indent=1),
                   encoding="utf-8")
     print(f"session {SESSION_ID}: {len(ITEMS)} items -> {OUT}")
     print(f"  codes: {manifest['codes']}")

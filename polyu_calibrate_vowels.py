@@ -13,6 +13,7 @@ Writes:
 Run:  python -X utf8 polyu_calibrate_vowels.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -156,7 +157,7 @@ def main() -> int:
             }
         anchors[letter] = row
 
-    (OUT_ANCHOR).write_text(json.dumps({
+    Path(OUT_ANCHOR).write_text(json.dumps({
     "role": DATA_LAYERS["L2_minimal_acoustic_anchors"],
     "principle": PRINCIPLE,
     "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -202,7 +203,7 @@ def main() -> int:
             "P1_0": p1_0_gates(prim),
         }
 
-    (OUT_PRIM).write_text(json.dumps({
+    Path(OUT_PRIM).write_text(json.dumps({
     "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "layers": "L1 phonological + L2 PolyU vowel nucleus anchors",
     "corpus_required": False,

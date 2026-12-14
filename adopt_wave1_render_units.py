@@ -20,6 +20,7 @@ Run:  python -X utf8 adopt_wave1_render_units.py [--apply]
 Without --apply: dry run (writes nothing, prints the planned adoption).
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import collections
@@ -215,7 +216,7 @@ def main() -> int:
 
     pcf["components"].update(new_components)
     pcf["adoption"]["extensions"] = [ext]
-    (PCF1).write_text(json.dumps(pcf, indent=1, ensure_ascii=False), 'utf-8')
+    Path(PCF1).write_text(json.dumps(pcf, indent=1, ensure_ascii=False), 'utf-8')
     post_sha = sha16_file(PCF1)
     print(f"pcf1 post-adoption sha16: {post_sha}")
 

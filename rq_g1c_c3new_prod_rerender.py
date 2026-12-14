@@ -16,6 +16,7 @@ Outputs:
 Run:  python -X utf8 rq_g1c_c3new_prod_rerender.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -211,7 +212,7 @@ def main() -> int:
                 "rq_g1c_c3new_score.py --suffix _p1 (acceptance per DR §5)",
         "PASS": execution_ok,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("AGG (before -> after):")
     for old, new in (("c3_re", "c3_re_p1"), ("c3_120", "c3_120_p1")):
         print(f"  {old}: HF {agg[old]['mean_hf_3_8k_delta_db']} "

@@ -252,7 +252,7 @@ def main() -> int:
         ],
     }
     out_path = Path(args.out)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(out_path).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     print(f"wrote {out_path}")

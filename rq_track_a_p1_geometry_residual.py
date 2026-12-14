@@ -17,6 +17,7 @@ Writes rq_track_a_p1_geometry_residual_out.json
 Run:  python -X utf8 rq_track_a_p1_geometry_residual.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -159,7 +160,7 @@ def main() -> int:
             "identity + multi-cue realization; do not retune instruments."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("mid spread GT", payload["midvowel_F1_spread_hz"]["gt"],
           "FD", payload["midvowel_F1_spread_hz"]["fd_baseline"],
           "-> refined", payload["midvowel_F1_spread_hz"]["fd_refined"])

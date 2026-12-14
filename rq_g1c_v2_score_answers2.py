@@ -7,6 +7,7 @@ rq_g1c_v2_answers2_out.json.
 Run:  python -X utf8 rq_g1c_v2_score_answers2.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -117,7 +118,7 @@ def main() -> int:
         "invariant": "Renderer quality pass does not redefine Component identity",
         "note": "Single-listener re-listen after Track-A re-render. Multi-cue @120.",
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("overall", n_ok, "/", n, "unsure", n_unsure, rate({"ok": n_ok, "n": n}))
     print("id385", id385, rate(id385))
     print("real385", real385, rate(real385))

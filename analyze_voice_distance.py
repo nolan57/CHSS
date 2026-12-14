@@ -304,7 +304,7 @@ def main() -> int:
     mm = voice_metrics(rend, SR)
     out = {"real": mr, "render": mm,
            "render_file": str(render), "distance": distance(mr, mm)}
-    out_p.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+    Path(out_p).write_text(json.dumps(out, ensure_ascii=False, indent=1),
                      encoding="utf-8")
     print(json.dumps(out["distance"], ensure_ascii=False, indent=1))
     for side in ("real", "render"):

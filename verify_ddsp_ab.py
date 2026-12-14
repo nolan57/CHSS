@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from pathlib import Path
 """D-A9 existential gate: DDSP-SVC vs real-reference objective metrics.
 
 Registered protocol (DSS_Architecture_Shift_Decision_Record.md, D-A9):
@@ -172,7 +173,7 @@ def main():
         },
         "verdict": "RECORDED" if ok else "FAILED",
     }
-    ("ddsp_ab_out.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
+    Path("ddsp_ab_out.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf-8')
     print(json.dumps(out["summary"], indent=1))
     for p in per:
         print(f"{p['pair']}: F0 r={p['f0_pearson_r']} cents={p['f0_cents_rmse']}"

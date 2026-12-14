@@ -297,7 +297,7 @@ def main():
     out = {"steps": args.steps, "elapsed_s": round(time.time() - t0, 1),
            "n_skipped": n_skipped, "log": log[-8:],
            "final": log[-1] if log else {}, "n_train_params": n_train}
-    (BASE / f"{args.out_prefix}_train_log.json").write_text(
+    Path(BASE / f"{args.out_prefix}_train_log.json").write_text(
         json.dumps(out, indent=1), encoding="utf-8")
     if args.smoke:
         chk = {
@@ -310,7 +310,7 @@ def main():
             "ckpt_roundtrip": bool((BASE / f"{args.out_prefix}_ckpt.pt"
                                      ).exists()),
         }
-        (BASE / "train_v42_c2_smoke.json").write_text(
+        Path(BASE / "train_v42_c2_smoke.json").write_text(
             json.dumps(chk, indent=1), encoding="utf-8")
         print(f"[c2s1-SMOKE] {sum(chk.values())}/{len(chk)} PASS -> "
               f"train_v42_c2_smoke.json", flush=True)

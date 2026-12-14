@@ -22,6 +22,7 @@ Writes phoneme_component_c0_out.json.
 Run:  python -X utf8 verify_phoneme_component_c0.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import os
@@ -239,7 +240,7 @@ def _write(checks, passed: bool, extra: dict | None = None):
     }
     if extra:
         payload.update(extra)
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
 
 if __name__ == "__main__":
     raise SystemExit(main())

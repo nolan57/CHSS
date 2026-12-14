@@ -62,6 +62,7 @@ Prior packages are NOT touched (the executed pilot remains archived in git
 at 7408a40).  Run: python -X utf8 build_layer6_abx_gate.py [--seed N]
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import hashlib
@@ -697,10 +698,10 @@ function exportJSON(){{
 </script>
 </body></html>"""
     sheet_path = os.path.join(PKG, "g1c_layer6_abx.html")
-    (sheet_path).write_text(html, 'utf-8')
+    Path(sheet_path).write_text(html, 'utf-8')
     # ---- keys in a SEPARATED directory ----
     keys_path = os.path.join(KEYS_DIR, "g1c_layer6_abx_keys.json")
-    (keys_path).write_text(json.dumps({
+    Path(keys_path).write_text(json.dumps({
     "seed": seed,
     "semantic_label": "LAYER6_ABX_RUN",
     "keys_separated_from_sheet": True,
@@ -1022,7 +1023,7 @@ function exportJSON(){{
                         "first as PILOT_SINGLE_LISTENER (directional)"),
         "prior_packages_untouched": True,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("trials", len(trials), "->", payload["sheet"])
     print("unique stims:", len(stims), "groups:", cell_counts)
     print("side balance (measured cells):", side_counts)

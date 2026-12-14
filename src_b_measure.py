@@ -545,7 +545,7 @@ def main() -> int:
         "items": rows,
         "elapsed_s": round(time.perf_counter() - t_start, 2),
     }
-    OUT.write_text(json.dumps(_plain(evidence), indent=1, ensure_ascii=False),
+    Path(OUT).write_text(json.dumps(_plain(evidence), indent=1, ensure_ascii=False),
                    encoding="utf-8")
 
     for c in checks:

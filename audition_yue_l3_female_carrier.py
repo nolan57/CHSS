@@ -259,7 +259,7 @@ def main() -> int:
                f"- ABAB: `{r['files']['abab']}`", ""]
     md += ["## Verdict (owner)", "", "ACCEPT / REJECT / UNDECIDED, "
            "`level: matched | not matched`.", ""]
-    (AUDIO_DIR / "listen.md").write_text("\n".join(md), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.md").write_text("\n".join(md), encoding="utf-8")
 
     html = ["<!doctype html><meta charset='utf-8'>",
             "<title>DSS adopted carrier</title>",
@@ -286,7 +286,7 @@ def main() -> int:
             f"<td><audio controls src='{r['files']['after']}'></audio></td>"
             f"<td><audio controls src='{r['files']['abab']}'></audio></td></tr>")
     html.append("</table>")
-    (AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
+    Path(AUDIO_DIR / "listen.html").write_text("\n".join(html), encoding="utf-8")
 
     d = [r["heard_vs_adopted"]["mean_abs_db"] for r in rows]
     payload = {
@@ -330,7 +330,7 @@ def main() -> int:
             "profile at the identity length and was never heard at 0.145 m.",
         ],
     }
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT_JSON).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     print(f"\nwrote {OUT_JSON.name}")
     print(f"audio + listen.html -> {AUDIO_DIR}")

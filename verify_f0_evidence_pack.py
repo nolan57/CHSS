@@ -13,6 +13,7 @@ Writes verify_f0_evidence_pack_out.json
 Run:  python -X utf8 verify_f0_evidence_pack.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -296,7 +297,7 @@ def main() -> int:
             "GEOMETRY OPEN (non-blocking to dual-domain)."
         ),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("inv", payload["summary"]["AcousticState_F0_invariance"])
     print("track", n_track_ok, "/", len(track_rows), "octave_err", n_oct)
     print("unstable", n_unstable)

@@ -25,6 +25,7 @@ Run:  python -X utf8 adopt_yue_certified_carriers.py [--out PATH]
 Out:  pcf1_yue.json
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import hashlib
@@ -125,7 +126,7 @@ def main() -> int:
         "components": comps,
     }
 
-    (args.out).write_text(json.dumps(pkg, indent=1, ensure_ascii=False), 'utf-8')
+    Path(args.out).write_text(json.dumps(pkg, indent=1, ensure_ascii=False), 'utf-8')
     print("adopted certified pair ->", args.out)
     for v in VOWELS:
         c = comps[v]

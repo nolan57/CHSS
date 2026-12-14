@@ -33,6 +33,7 @@ Writes:
 Run:  python -X utf8 analyze_real_syl_cuts.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -289,7 +290,7 @@ def main() -> int:
         },
     }
     man_path = os.path.join(OUTDIR, "real_syl_manifest.json")
-    (man_path).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
+    Path(man_path).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), 'utf-8')
     payload = {
         "gate": "real CV-syllable cut set readiness (measurement only; "
                 "directional, no human verdict)",
@@ -304,7 +305,7 @@ def main() -> int:
                        f"{manifest['n_cuts']}",
         "PASS": manifest["n_cuts"] >= 5,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     for c in cuts:
         if "error" in c:
             print("MISS", c["vowel"], c["error"])

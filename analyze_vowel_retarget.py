@@ -492,7 +492,7 @@ def main() -> int:
             "'the' Cantonese tract.",
         ],
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
+    Path(OUT).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                    encoding="utf-8")
 
     print(f"\nF2 span of the proposal: {span} Hz "

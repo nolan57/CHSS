@@ -34,6 +34,7 @@ Writes:
 Run:  python -X utf8 build_real_syl_120_package.py
 """
 from __future__ import annotations
+from pathlib import Path
 
 import json
 import math
@@ -251,10 +252,10 @@ function exportJSON(){{
 }}
 </script>
 </body></html>"""
-    (os.path.join(PKG, "g1c_real_syl_120.html")).write_text(html, 'utf-8')
+    Path(os.path.join(PKG, "g1c_real_syl_120.html")).write_text(html, 'utf-8')
     # keys in a SEPARATE directory (SS12 audit requirement)
     keys_path = os.path.join(KEYS_DIR, "g1c_real_syl_120_keys.json")
-    (keys_path).write_text(json.dumps({
+    Path(keys_path).write_text(json.dumps({
     "seed": SEED,
     "semantic_label": "REAL_SYL_120_FLOOR",
     "keys_separated_from_sheet": True,
@@ -307,7 +308,7 @@ function exportJSON(){{
         "claim_bound": ("floor measurement for the syllable-level gate "
                         "semantics DR; directional; no gate verdict"),
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
     print("package trials", len(trials), "->", payload["sheet"])
     print("keys (separate dir) ->", payload["keys"])
     print("ready-out ->", OUT)
