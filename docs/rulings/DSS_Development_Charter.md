@@ -384,7 +384,9 @@ owner 对草案提出的八件事逐项裁决。下面第二列是原话，第�
 - **L4 是否承载元音身份，两张图说法相反。** `DSS_End_to_End_Flow_Diagram.svg` 写 L4 只做质感，「L4 carries no phone identity」；`DSS_Complete_Architecture_Diagram*.svg` 的 L4 框写「Carries vowel identity per voice」。同一张总架构图的指引目标一行又写「vowels = geometry … L4 = texture」。本文件按 owner 的裁决处理：元音身份归物理几何，L4 只补余下的部分（原则 3、4，§6 的 S4）。
 - **图中的「FDTD 交叉验证」只验证实现**，不验证物理充分性（§6 的 S8）。
 
-Phase 0 剩余的工作里，给三张图加一行版本说明，指向本文件。
+Phase 0 剩余的工作里，给三张图加一行版本说明，指向本文件。**已执行（2026-12-14）**：三张 SVG 各加了指向本文件的一行版本说明（L4 只辅助、元音身份归物理几何；规范音色 = 女性 L3 载波 @0.145 m）。
+
+**Phase 0 关闭（2026-12-14）。** 除上图注外，本次提交还做了：`DSS_Engine_Contract.md` C3 改写为「余项形式 + 已声明的上限」（数值是组件参数，不是策略锁），C5 扩展到「载波 + 身份长度」对，`verify_smoke.py` / `verify_contract.py` 的 `A12_RESIDUAL` 检查一并改；`Sample_Learner_Implementation_Ruling.md` 的 B5 与方法学条目按 §6 S9 改写；实验记录位置定为 `docs/status/EXPERIMENT_LOG.md`（裁决索引 R-1…R-8，一条裁决一个块）。无声音变化，golden 不变。
 
 ---
 

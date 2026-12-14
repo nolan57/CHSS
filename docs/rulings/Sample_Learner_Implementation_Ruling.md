@@ -27,8 +27,14 @@ parameter inverter* operating under three coupled axioms:
   trajectories, voiced/voiceless excitation type, plosive silence+burst
   structure). This is the *prior*, not a learned model.
 - **Sample Learner = per-instance AbsS solver.** Each instance is an
-  independent L-BFGS inversion that recovers real source parameters
+  independent inversion that recovers real source parameters
   (Rd, open quotient, airflow, gain, aspiration) *inside* the legal domain.
+  *Amended 2026-12-14 (charter 1.0 §6 S9, §7 item 4):* the method is **not
+  prescribed** — L-BFGS is one option; Gauss–Newton, evolution strategies,
+  hybrids and a learned proposer are equally admissible. What the axioms
+  require is an independent solve per sample, frozen physical quantities only,
+  and the result landing inside the legality domain. (The L-BFGS mentions in
+  R-3 and R-5 below are read the same way: "the inversion loop".)
 - **Per-instance parameters are knowledge assets.** They must be clustered
   into a "phoneme -> physical-parameter distribution" store, not discarded.
 
@@ -68,7 +74,7 @@ are load-bearing and may never be waived.
 | B2 | F0 is a **frozen buffer**, never a gradient target | Constrains pitch by construction, not by claim |
 | B3 | Duration / syllable boundaries are frozen | Timing must not be back-propagated |
 | B4 | Tone / pitch-contour is a fixed input | Contour integrity cannot be gradient-tampered |
-| B5 | Source layer remains LF-RD three-phase flow (traceable to Fant / LF) | No black-box vocoder / diffusion replacing the source |
+| B5 | Source layer is a **physically described** source behind the `SourceModel` seam (`tract/source_model.py`, FE-SRC-01): the LF-RD pulse family stays as the fallback **and the reference**; a self-oscillating physical glottis (mass–spring, mucosal wave, glottal area coupled to the pressure) **may replace it** (owner 2026-12-12, charter 1.0 §3.2). *Amended 2026-12-14 from the literal "remains LF-RD three-phase flow" (charter 1.0 §6 S9); F0 remains a specified input.* | No black-box vocoder / diffusion replacing the source |
 | **N4** | **Realization / output-EQ layer is permanently frozen at the canonical config and never enters the gradient** | R6->R8 proved realization is a *net-negative* asset: "naturalness must come from the source, not from output EQ." Letting the learner fit LTAS-alignment / RMS / dynamic-swell / aspiration-level would reproduce the "more-real-looking, processed-sounding" failure |
 | **N5** | **The REAL reference used to anchor constraints must be proven the same take/alignment as the rendered target** | AbsS freezes F0/Duration/Tone against the REAL baseline; if the baseline itself is time-drifted, the frozen constraints are anchored to a misaligned target |
 

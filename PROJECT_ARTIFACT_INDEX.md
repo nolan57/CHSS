@@ -819,3 +819,14 @@ Verification scripts (top-level, M5.5 round): `verify_m55_engine_link.py` (M5.5-
 | `golden/render_baseline.json` (re-blessed) + `verify_render_golden_out.json` | `29ca16351a9506c0` → `df02d6d4485a6872`; the baseline carries a `canonical_voice` block (D-YUE-03, 0.145 m, carrier sha16) | decision log 2026-12-12 (f) |
 | `analyze_vowel_prior_retarget_female_out.json`, `analyze_l3_a19_representability_female_out.json` | Female ladder (0.145 m) and 19-node representability — the adopted carriers' sources | DR §8h/§8i; decision log 2026-12-12 (c)(d) |
 | `verify_yue_p1.py`, `verify_yue_certified_realization_set.py`, `build_yue_certified_realization_set.py` (repaired) | Evidence write un-crashed (`Path(...)` on a str path, a leftover of the `7291e2c` write-open remediation); certified-set G5 PCF-1 lineage made explicit (live == current freeze; the pilot's build-time record may be the pre-wave-1 sha) | gates index §21/§23 |
+
+## 2026-12-14 charter 1.0 Phase 0 — contract checks, rulings cleanup, experiment record (no sound change)
+
+| Artifact | Role | Governing doc |
+|:--|:--|:--|
+| `verify_smoke.py` (changed: `A12_ALPHA` → `A12_RESIDUAL`) | Now checks the residual **form**: `y_final = y_dsp + alpha*dy`, `alpha = ALPHA_MAX * sigmoid(...)`, a numeric ceiling in (0, 1], and that `m6_resnet.ALPHA_MAX` == `phoneme_component.A12_ALPHA_MAX`. The value is no longer compared against 0.3 | `docs/engineering/DSS_Engine_Contract.md` C3; charter 1.0 §7 item 3 |
+| `verify_contract.py` (changed: `A12_BOUND` → `A12_RESIDUAL`) | Same rule at runtime: `y_final = y_dsp + alpha*v`, declared ceiling ≤ 1, both declarations equal, initial alpha in [0, ceiling] | same C3 |
+| `m6_resnet.py`, `phoneme_component.py` (comments only) | Ceiling documented as a component parameter, not a policy lock; two declarations must stay equal | same C3 |
+| `docs/status/EXPERIMENT_LOG.md` (new, docs repo) | Charter Phase-0 experiment-record location: verdict index R-1…R-8 + one block per listening verdict (stimuli, loudness, STOP/SIGNAL gates, verdict + `level`). R-8 = the pending sentence-level listen on the adopted voice | charter 1.0 §4.1, §5 phase 0 |
+| `docs/rulings/Sample_Learner_Implementation_Ruling.md` (B5 + solver axiom amended) | Source layer may be a physically-described self-oscillating glottis behind the `SourceModel` seam (LF-RD stays fallback + reference); inversion method is not prescribed | charter 1.0 §6 S9 |
+| `Diagrams_and_Visuals/*.svg` (three files, version note) | One-line note: L4 = assist only (no identity), canonical voice = female L3 @0.145 m; defer to the charter | `docs/rulings/DSS_Development_Charter.md` |

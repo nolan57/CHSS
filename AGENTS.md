@@ -72,7 +72,7 @@ python -X utf8 tools/player_server.py --open          # local playable surface (
 | `tract/source_model.py` (source seam, FE-SRC-01) | `verify_source_model.py` then `verify_render_golden.py` |
 | any canonical sound path (`render_sentence_runtime.py`, LF source, geometry, posture) | `verify_render_golden.py`; re-bless only for an intended change and say why in the commit |
 | canonical voice carrier (`pcf1_yue_l3_female.json`, `canonical_a44_of`, `CANONICAL_TRACT_LEN`, `_finalize_timeline`) | `verify_yue_l3_female_carriers.py` then `verify_render_golden.py`; a new carrier needs a new ladder + audition with an owner ACCEPT |
-| `stg2_cloud_prep.py` (PHN_DIM/vocab), `m6_resnet.py` (ALPHA_MAX) | `verify_smoke.py` + the owning gate (do not edit without a DR) |
+| `stg2_cloud_prep.py` (PHN_DIM/vocab), `m6_resnet.py` (ALPHA_MAX, the declared residual ceiling) | `verify_smoke.py` + the owning gate (do not edit without a DR) |
 | docs / indices | nothing (docs live in the parent `D:\Docs\SS` git repo) |
 | `tools/player_*` | `python -X utf8 tools/player_server.py` and render one example end-to-end |
 
@@ -88,7 +88,7 @@ The full 156-gate acceptance suite is unchanged and still governs research resul
 - **M6B GAN track TERMINATED** (2026-09-15) — negative evidence only; primary path is physics-first flow-match (`m6_flowmatch.py`).
 - **B-b-04 Stage-2 corpus build TERMINATED + re-targeted** to real geometry (`DSS Route-B Improvement Guidance — …md`).
 
-**Joint compute graph** (`joint_graph_v42.py`): L1 frozen 6-D controls → M5 `BioLatentVAE` (Zbio 32-D) → L3 frozen `DirectControlMap` + v6 LF + Kelly–Lochbaum `TractWaveguide` → `y_dsp` → L4 flow-M6, residual `y_final = y_dsp + α·v`. `ALPHA_MAX` currently caps α at 0.3 in code (engine-contract C3), but **A12's numeric cap is no longer a policy hard lock** (owner 2026-12-12 — charter §7 item 3); code, contract and checks change together in the Phase-0 commit.
+**Joint compute graph** (`joint_graph_v42.py`): L1 frozen 6-D controls → M5 `BioLatentVAE` (Zbio 32-D) → L3 frozen `DirectControlMap` + v6 LF + Kelly–Lochbaum `TractWaveguide` → `y_dsp` → L4 flow-M6, residual `y_final = y_dsp + α·v`. Contract C3 freezes the residual **form** and a **declared** ceiling, not a value: `ALPHA_MAX` is 0.3 today and must equal `phoneme_component.A12_ALPHA_MAX` (`A12_RESIDUAL` in `verify_smoke.py` / `verify_contract.py`); raising it is an L4 component decision (owner 2026-12-12 — charter §7 item 3), and code, contract and checks always change together.
 
 **Geometry contract (D6 frozen, D7 locked):** always 19-node / B-spline → `GeometryAdapter` → 44-seg L3. No alternate geometry representation.
 

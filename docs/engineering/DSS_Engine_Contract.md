@@ -1,9 +1,12 @@
 # DSS Engine Contract (engineering baseline)
 
-> **Status:** current (2026-12-06). Companion to `docs/architecture/` and the
-> gate suites. This file states only what is enforced by an executable check;
-> prose that is not backed by `verify_contract.py` / `verify_smoke.py` /
-> `verify_render_golden.py` does not belong here.
+> **Status:** current (revised 2026-12-14: C3 restated as the residual FORM with
+> a declared ceiling, C5 extended to the canonical carrier/length pair — charter
+> 1.0 §3.2, §7 item 3). Companion to `docs/architecture/` and the gate suites.
+> This file states only what is enforced by an executable check; prose that is
+> not backed by `verify_contract.py` / `verify_smoke.py` /
+> `verify_render_golden.py` / `verify_yue_l3_female_carriers.py` does not belong
+> here.
 >
 > Model: CHIMERA's `docs/rust-engine.md` (real-time contract, determinism,
 > sample-rate robustness, block-size independence). DSS cannot copy its
@@ -16,9 +19,9 @@
 |:--|:--|:--|:--|
 | C1 | The renderer holds at 16 / 22.05 / 44.1 / 48 kHz: finite output, audible peak, duration within 15% of the trajectory | `verify_contract.py` | a device-rate change can silence or NaN the voice |
 | C2 | Two identical renders are bit-identical | `verify_contract.py`, `verify_render_golden.py` | no evidence can be reproduced; stop and fix determinism first |
-| C3 | Flow-M6 residual `alpha in [0, 0.3]` by construction (`ALPHA_MAX`) | `verify_contract.py`, `verify_smoke.py` | A12 budget violated (identity owned by physics, not the residual) |
+| C3 | Flow-M6 residual **form**: `y_final = y_dsp + alpha * dy`, `alpha = ceiling * sigmoid(alpha_raw)` so the neural contribution is an additive residual inside a **declared** ceiling — never an override. The ceiling's **value is a component parameter, not a policy lock** (charter 1.0 §7 item 3, 2026-12-12): `m6_resnet.ALPHA_MAX` must equal `phoneme_component.A12_ALPHA_MAX`, and raising it is an L4 component decision that moves the constant, the component default and this row together | `verify_contract.py`, `verify_smoke.py` (`A12_RESIDUAL`) | the residual became a compensatory override, or two different ceilings are declared in the code |
 | C4 | `PHN_DIM = 58` (Stage-2 vocabulary, SP=56 / AP=57) | `verify_smoke.py` | the only permitted Stage-2 edit (conditioning seam) no longer type-checks |
-| C5 | Geometry contract: 44x19 B-spline, 44-seg areas floored at 0.3e-4 m² | `verify_contract.py`, `verify_smoke.py` | 19→44 / L3 physics family changed |
+| C5 | Geometry contract: 44x19 B-spline, 44-seg areas floored at 0.3e-4 m²; **on the canonical sentence path the adopted vowel carrier is rendered at its own identity length** (`pcf1_yue_l3_female.json` at `render_sentence_runtime.CANONICAL_TRACT_LEN` = 0.145 m, D-YUE-03) — areas and length travel together | `verify_contract.py`, `verify_smoke.py`, `verify_yue_l3_female_carriers.py` | 19→44 / L3 physics family changed, or a carrier is played at a length it was not solved for |
 | C6 | Runtime defaults: `yue` primary, 44100 Hz, `kl44` | `verify_contract.py`, `verify_smoke.py` | D-YUE-01 identity profile or runtime ABI drift |
 | C7 | One continuous float32 buffer per sentence (no per-phoneme wav concat) | `verify_contract.py` | Runtime model rule broken |
 | G1 | Canonical render hash matches `golden/render_baseline.json` | `verify_render_golden.py` | the canonical sound changed without a re-bless |
@@ -38,6 +41,9 @@ python -X utf8 verify_contract.py
 # after ANY intended sound change: re-bless twice, then verify
 python -X utf8 verify_render_golden.py --bless
 python -X utf8 verify_render_golden.py
+
+# the canonical voice identity pair (carrier + identity length, C5)
+python -X utf8 verify_yue_l3_female_carriers.py
 ```
 
 Evidence files: `verify_smoke_out.json`, `verify_contract_out.json`,
@@ -51,8 +57,9 @@ Evidence files: `verify_smoke_out.json`, `verify_contract_out.json`,
 - A re-bless is allowed only for an intended canonical change. The commit
   message must name what changed and why (the two-run determinism check is
   mandatory, exactly as CHIMERA's `CHIMERA_BLESS=1`).
-- Perceptual acceptance is **not** covered here. `EP-15` / case A/B/C remain
-  the authority; this contract only prevents silent engineering drift.
+- Perceptual acceptance is **not** covered here. The owner's ear is the verdict
+  (PERCEPTUAL AUTHORITY, 2026-12-06); `EP-15` / case A/B/C are advisory inputs to
+  it, not a gate over it. This contract only prevents silent engineering drift.
 
 ## 4. Deliberate non-goals
 

@@ -1,0 +1,120 @@
+# Experiment log — one block per listening verdict
+
+- **Location fixed 2026-12-14** (development charter 1.0 §4.1, §5 phase 0: "每次试听裁决记一个块 … 实验记录集中放在一个文件里，位置在 Phase 0 确定").
+- **What this file is.** The forward record of every owner listening verdict and every experiment that produced one. The `DECISION_LOG` carries the *decisions* (what was adopted, what was falsified); this file carries the *blocks* — the problem, the exact stimuli, whether loudness was matched, the STOP failures and inverted SIGNAL gates, the verdict, the date and the listener. One verdict = one commit-visible JSON in `DSS_project/` **plus** one block here.
+- **Judgment tier.** Under PERCEPTUAL AUTHORITY (2026-12-06) the owner's ear is the verdict. Machine instruments are diagnostic and ranking only; a machine number never overrides a verdict and a verdict never overrides a STOP gate.
+- **Blinding is not required.** Labelled A/B is acceptable; a blind or forced-choice package is an option the owner may ask for, not a precondition.
+
+## Block template
+
+```
+### R-N · <experiment id> · <question in one line>
+- Date / listener:
+- Decision: ACCEPT | REJECT | UNDECIDED        (verdict tier: JUDGMENT)
+- Level: matched | not matched                 (playback-level claim; required)
+- Loudness: normalised how / to what target
+- Stimuli: evidence JSON + audio dir (git-ignored waves are reproducible by script)
+- STOP gates: which ran, any failure (a STOP failure blocks regardless of the ear)
+- SIGNAL gates: which inverted against the listener
+- Answer (owner, verbatim where available):
+- Scope / limits:
+```
+
+## Verdict index
+
+| # | Date | Experiment | Verdict | Level | Evidence |
+|:--|:--|:--|:--|:--|:--|
+| R-1 | 2026-10-31 | Stop-acceptance deployment A/B + alveolar retune rescoring (30 trials) | deploy HEAD stack + alveolar retune | — (ranking signal only, 0/30 "cannot tell") | `docs/reports/` DR-2 arc; `DSS_project/` stop-acceptance evidence |
+| R-2 | 2026-11-02 | Epilarynx / aperiodic-source full-song blind pack | epilarynx-only = candidate canonical (gain 1.0); source knobs falsified a second time; piriform negative | — | hypopharynx DR §8/§9 evidence |
+| R-3 | 2026-12-06 | `pressed_axis_p1` 2×2 pack (te-step × tail release) | four arms indistinguishable → **axis OPEN**, nothing promoted | matched (and the instrument did not resolve a 20 dB change — see caveat) | `DSS_project/listening_sessions/pressed_axis_p1/` (`listening_collect_out.json`, `response.json`, `listening_sheet.md`) |
+| R-4 | 2026-12-09 | SRC-B single-mechanism A/B on the frozen 40-item battery | **REJECT** — `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified, no knob revival | not matched | `DSS_project/listening_sessions/src_b_s1_13/src_b_listening_out.json` |
+| R-5 | 2026-12-12 | Vowel areas: certified vs sensitivity-retargeted (150 / 300 Hz) | **ACCEPT** — retarget is more Cantonese; 300 Hz clearer than 150 Hz (target direction only, no area function adopted) | matched | `DSS_project/audition_vowel_retarget_out.json` |
+| R-6 | 2026-12-12 | Prior ladder: current / L0 free / L3 physiological @300 Hz | **ACCEPT** — "L3 and retarget almost the same; both more Cantonese than current" (plausibility costs nothing audible) | matched | `DSS_project/audition_vowel_prior_out.json` |
+| R-7 | 2026-12-12 | Female L3 @0.145 m: current / L0 / L3 @300 Hz → **D-YUE-03** | **ACCEPT** — "L3 and retarget both more like a Cantonese vowel than current; for /e/ L3 is closer than retarget" | matched | `DSS_project/audition_vowel_prior_female_out.json` |
+| R-8 | pending | Sentence A/B on the adopted voice (before / after the D-YUE-03 adoption) | *verdict fields empty* | — | `DSS_project/audition_yue_l3_female_carrier_out.json` |
+
+## Blocks
+
+### R-1 · stop acceptance (DR-2) · does the deployed stop stack beat the previous one?
+- Date / listener: 2026-10-31 / owner.
+- Decision: **deploy HEAD stack + alveolar retune** (a deployment ruling, not a PASS/FAIL verdict).
+- Level: declared at the session level; ratings were a ranking signal only (0/30 "cannot tell" responses, so no difference was resolved).
+- Stimuli: frozen formal sets B1f / B2f (shas in the DR-2 arc) plus the alveolar retune pairs.
+- STOP gates: protocol v0.2 frozen before the session; A8 band composite FAIL decomposed as stale bookkeeping (all failures flip inside the 10-27 compromise bands; genuine residue = polyu 3/6 + B3c 4/12).
+- SIGNAL gates: none inverted.
+- Answer: deploy; rescore 10/10 (daa1 fixed, taa1 gap narrowed).
+- Scope / limits: 30 trials, single listener; the 20–30-participant formal panel remains the decisive instrument and must be rebuilt on the r2 HEAD stack. Full report: `docs/reports/` DR-2 arc.
+
+### R-2 · source layer · does any source-layer mechanism beat the canonical source?
+- Date / listener: 2026-11-02 / owner, full songs, blind.
+- Decision: **epilarynx-only = candidate canonical** (`epilarynx_gain = 1.0`); aspiration/jitter/shimmer source knobs falsified a **second** time; piriform branch negative.
+- Level: pack-level loudness matching recorded in the DR.
+- Stimuli: hypopharynx DR §9 blind pack (builder, keys, sheets, manifests committed; waves reproducible).
+- STOP gates: gates 7/7 (hypopharynx) and 6/6 (source) in the same commit; all default-off knobs byte-invariant.
+- SIGNAL gates: none inverted.
+- Answer: "epilarynx-only is the only Phase-B item preferred over baseline" (naturalness 5 on the sheet).
+- Scope / limits: the R12-style **formal promotion package** is still outstanding; C++ port authorization follows per DR §1.
+
+### R-3 · pressed axis · which of te-step / tail release causes the pressed percept?
+- Date / listener: 2026-12-06 / owner.
+- Decision: **UNDECIDED — axis OPEN.** No arm promoted, canonical unchanged.
+- Level: **matched**, with a registered caveat — the same session rated a **20 dB** 1–16 kHz change as identical, so the instrument, not the arms, is the bottleneck (audibility re-analysis: te-fix arms sit 9–21 dB below legacy across 1–16 kHz; the only perceptible axis was local level).
+- Stimuli: `DSS_project/listening_sessions/pressed_axis_p1/` (A–G waves, sheet, key, response).
+- STOP gates: determinism / loudness registration PASS (reliability duplicate mean |Δ| 0.07).
+- SIGNAL gates: **4 of 6 invert against the listener** (pressed fn=4, breathiness fn=4, tail fp=4, coda fp=4) — recorded, not used to argue the outcome.
+- Answer: the four arms tie on 5/7 dimensions and the ranking contradicts its own scores.
+- Scope / limits: the pressed percept survives both the te-step repair and the tail release, so its cause is neither. Not a code task until a hypothesis is registered (no source-side compensation per DR-2 §1; no stacking).
+
+### R-4 · SRC-202-12 Phase 1 (SRC-B) · does per-cycle closure/energy envelope improve the frozen battery?
+- Date / listener: 2026-12-09 / owner.
+- Decision: **REJECT** — first-class negative result. `LF_TEMPORAL_STRUCTURE_DEFICIT` falsified; no wiring, no knob revival.
+- Level: **not matched** (S1.1b calibration optional under PERCEPTUAL AUTHORITY, not run).
+- Loudness: loudness-normalised with peak guard per the DR; the ~40 dB SPL caveat is registered in the verdict record.
+- Stimuli: blinded 11-pair A/B, `listening_sessions/src_b_s1_13/` (final seed 20262510; manifest, key, sheet, `response.json`).
+- STOP gates: G-SRC-1a/1b (solver picks identical, d_id 0), G-SRC-1c flagged 6/40 for attribution, determinism PASS.
+- SIGNAL gates: none inverted — G-SRC-2 PASS and G-SRC-10/11 aligned with REJECT.
+- Answer: 11/11 pairs identical (preference = same on all 11; mean delta B−A 0/0/0).
+- Scope / limits: **battery-domain correction (2026-12-10)** — the Phase-B battery is final-vowel nuclei only (450 ms, 60 ms transitions, constant F0 385 Hz, no onset/coda), so the lyric was unidentifiable by construction for *any* renderer. The A/B negative stands (both arms share the domain); "the renderer cannot produce intelligible sequences" was never measured.
+
+### R-5 · vowel target direction · do PolyU anchors beat the certified zh targets?
+- Date / listener: 2026-12-12 / owner.
+- Decision: **ACCEPT** — the target **direction** is perceptual (the PolyU male anchors are a valid vowel-layer goal). **No area function adopted**: the retargeted tracts are one member of a 41-dim null-space family with max/min 17–25.
+- Level: matched.
+- Loudness: shared gain across arms; A/B plus ABAB alternation files in the package.
+- Stimuli: `audition/retarget_2026-12-12/` (git-ignored, re-renderable), `audition_vowel_retarget_out.json`. Same production runtime, same `build_sentence`, same F0/envelope; only the process-local `_a44_cache` differs. Instrument check: rendered band **change** tracks the FDTD transfer change at r = 0.748–0.977, 10/10.
+- STOP gates: pcf1 / engine / `kl_renderer.py` / golden untouched by construction.
+- SIGNAL gates: none inverted.
+- Answer: "retarget sounds more like a Cantonese vowel than current; 300 Hz is clearer than 150 Hz."
+- Scope / limits: canonical register is ~340 Hz ⇒ future vowel auditions default to **300 Hz**.
+
+### R-6 · physiological prior ladder · what does plausibility cost at the ear?
+- Date / listener: 2026-12-12 / owner.
+- Decision: **ACCEPT** — plausibility is inaudible (`level: matched`); L3 becomes a candidate geometry, not yet adopted.
+- Level: matched.
+- Loudness: shared gain; three arms × two registers, 30 waves + `listen.html`.
+- Stimuli: `audition/prior_2026-12-12/` (git-ignored), `audition_vowel_prior_out.json`, F0 300 Hz.
+- STOP gates: none touched (in-process `_a44_cache` override only).
+- SIGNAL gates: none inverted.
+- Answer: "L3 and retarget are almost the same, both more Cantonese than current."
+- Scope / limits: the package was built on the first-pass (6-step) L3 tracts; the convergence-corrected L3 differs by ≤14.0 Hz (a F3), ≤2 Hz elsewhere — the JSON keeps the tracts that were actually heard and the verdict is not re-opened. Prior vs retarget 0.66–2.85 dB; prior vs current 6.1–18.3 dB.
+
+### R-7 · female default voice · is the female L3 tract the better Cantonese voice at 0.145 m?
+- Date / listener: 2026-12-12 / owner.
+- Decision: **ACCEPT → adopted (D-YUE-03).** `pcf1_yue_l3_female.json` is the canonical voice of the sentence path; `/e/` is adopted as L3 too.
+- Level: matched.
+- Loudness: shared gain; three arms (current / L0 / L3) at F0 300 Hz, 0.145 m.
+- Stimuli: `audition/prior_female_2026-12-12/` (git-ignored), `audition_vowel_prior_female_out.json`. The adoption record `adopt_l3_female_carriers.py` refuses to write without this verdict, and hashes the file it read.
+- STOP gates: none touched by the audition; the adoption then re-blessed the golden (`29ca16351a9506c0` → `df02d6d4485a6872`) as an intended change and passed smoke 8/8, contract 7/7, golden, `verify_yue_l3_female_carriers` 10/10, nasal 8/8, `verify_yue_p1` 12/12, P1-0 26/26, certified realization set 8/8.
+- SIGNAL gates: none inverted.
+- Answer (verbatim): 「L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像」.
+- Scope / limits: what was heard are the 44-segment L3 tracts; what ships are their 19-node carriers, 0.03–0.40 dB and ≤10 Hz away (inside the band the owner called "几乎一样"). Registered gaps: eight finals unheard at 0.145 m, `/a/` `/e/` 105/149 Hz off their female anchors, no sentence heard on the new voice yet.
+
+### R-8 · adopted voice at sentence level · pending
+- Question: does the adopted 19-node carrier sound like the L3 that was accepted, per vowel; and does a whole sentence built on it hold up against the voice before the adoption?
+- Stimuli: `DSS_project/audition_yue_l3_female_carrier_out.json` → `audition/prior_female_2026-12-12/adopted/` (block 1 per-vowel heard/adopted/ABAB; block 2 golden + smoke sentences, before/after/ABAB).
+- Expected content: block 1 is a *distance* check (0.03–0.40 dB, ≤10 Hz); block 2 is the first sentence-level listen on the new voice, where `ei` / `ou` are zh profiles at 0.145 m and were never heard at that length.
+- Verdict fields empty; nothing to record until the owner listens.
+
+## Maintenance
+
+Append a block when a verdict arrives; add the index row in the same commit. Do not edit an existing block to match a later reading — a re-listen is a new block (R-N+1) that cites the old one, exactly as the Sample Learner ruling's method rule M1 requires.
