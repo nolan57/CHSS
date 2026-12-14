@@ -36,6 +36,10 @@ GEOMETRY_CONTRACT = "D6/D7 19-node B-spline -> GeometryAdapter 44-seg"
 N_A19 = 19
 N_A44 = 44
 MIN_AREA_CM2 = 0.3e-4
+# A12: the residual-form bound. The ceiling is a PER-COMPONENT declared
+# parameter (`ArticulationSpec.a12_alpha_max`); its default is not a policy
+# lock since 2026-12-12 (charter 1.0 §7 item 3). It must equal
+# m6_resnet.ALPHA_MAX — `verify_smoke.py` / `verify_contract.py` (A12_RESIDUAL).
 A12_ALPHA_MAX = 0.3
 IDENTITY_SAFE_ALPHA_OBS = 0.1
 FORBIDDEN_IDENTITY_AUTHORITY = "CoreArtic conditional-mean targets"

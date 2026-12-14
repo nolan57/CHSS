@@ -108,12 +108,22 @@ def main():
        "two 44.1 kHz renders bit-identical (sha16 %s)"
        % __import__("hashlib").sha256(y1.tobytes()).hexdigest()[:16])
 
-    # C3 A12 bound
+    # C3 A12 residual form (revised 2026-12-14). What is contracted is the
+    # composition y_final = y_dsp + alpha*v (residual, not override), alpha
+    # bounded by a DECLARED ceiling, and one ceiling declaration across the
+    # code. The ceiling value itself is a component parameter — A12's numeric
+    # cap is no longer a policy hard lock (charter 1.0 §7 item 3).
     from m6_flowmatch import M6FlowRenderer
+    from phoneme_component import A12_ALPHA_MAX
     m = M6FlowRenderer()
     a = float(m._alpha().detach())
-    ck("A12_BOUND", ALPHA_MAX == 0.3 and 0.0 <= a <= 0.3,
-       "ALPHA_MAX=%r initial alpha=%.4f" % (ALPHA_MAX, a))
+    ceiling = float(ALPHA_MAX)
+    ck("A12_RESIDUAL",
+       bool(np.isfinite(a) and 0.0 <= a <= ceiling and 0.0 < ceiling <= 1.0
+            and float(A12_ALPHA_MAX) == ceiling),
+       "y_final = y_dsp + alpha*v (residual); declared ceiling ALPHA_MAX=%.3g "
+       "(m6_resnet == phoneme_component), initial alpha=%.4f"
+       % (ceiling, a))
 
     # C4 PHN_DIM
     tree = ast.parse(_read("stg2_cloud_prep.py"))

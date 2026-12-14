@@ -7,7 +7,9 @@ and the repository hygiene that the full gate suites assume.
 
 Checks
   PHN_DIM          frozen Stage-2 vocabulary = 58 (stg2_cloud_prep.py)
-  A12_ALPHA        residual hard bound ALPHA_MAX = 0.3 (m6_resnet.py)
+  A12_RESIDUAL     residual form y = y_dsp + alpha*dy with a declared ceiling
+                   (m6_resnet.ALPHA_MAX == phoneme_component.A12_ALPHA_MAX;
+                   the value is a component parameter, not a policy lock)
   GEOMETRY_19_44   data_pipeline/bspline_44x19.npy shape/sums/non-negativity
   RUNTIME_DEFAULTS dss_runtime.RuntimeContext: sample_rate 44100, yue primary
   DETERMINISM      the project RNG convention is bit-reproducible
@@ -77,9 +79,27 @@ def check_phn_dim():
 
 
 def check_alpha():
-    tree = ast.parse(_read("m6_resnet.py"))
-    val = _literal_assign(tree, "ALPHA_MAX")
-    ck("A12_ALPHA", val == 0.3, "ALPHA_MAX=%r (hard bound 0.3)" % (val,))
+    """C3, revised 2026-12-14 (charter 1.0 §7 item 3: A12's numeric cap is no
+    longer a hard lock; the residual form is).
+
+    What is frozen is the composition — `y_final = y_dsp + alpha * dy`, a true
+    residual, not a compensatory override — and that alpha is bounded by a
+    ceiling the component DECLARES. The ceiling's value is a component
+    parameter: it may move with the L4 component decision, as long as the two
+    declarations agree and the parameterisation keeps alpha inside it.
+    """
+    src = _read("m6_resnet.py")
+    val = _literal_assign(ast.parse(src), "ALPHA_MAX")
+    decl = _literal_assign(ast.parse(_read("phoneme_component.py")), "A12_ALPHA_MAX")
+    numeric = (isinstance(val, (int, float)) and isinstance(decl, (int, float)))
+    bounded = ("ALPHA_MAX * torch.sigmoid" in src
+               and "y_final = y_dsp + alpha * dy" in src)
+    ok = (numeric and bounded and 0.0 < float(val) <= 1.0
+          and float(decl) == float(val))
+    ck("A12_RESIDUAL", ok,
+       "y_final=y_dsp+alpha*dy, bounded sigmoid, declared ceiling "
+       "m6_resnet.ALPHA_MAX=%r == phoneme_component.A12_ALPHA_MAX=%r "
+       "(component parameter, not a policy lock)" % (val, decl))
 
 
 def check_geometry():

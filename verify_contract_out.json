@@ -1,8 +1,8 @@
 {
  "gate": "engine contract (sample-rate / determinism / A12 / PHN_DIM / geometry / runtime)",
  "schema": 1,
- "generated_utc": "2026-12-14T12:15:59.813989+00:00",
- "elapsed_s": 61.737,
+ "generated_utc": "2026-12-14T12:28:50.069780+00:00",
+ "elapsed_s": 41.135,
  "checks": [
   {
    "id": "SAMPLE_RATE_ROBUSTNESS",
@@ -15,9 +15,9 @@
    "detail": "two 44.1 kHz renders bit-identical (sha16 689e5251167b66b3)"
   },
   {
-   "id": "A12_BOUND",
+   "id": "A12_RESIDUAL",
    "ok": true,
-   "detail": "ALPHA_MAX=0.3 initial alpha=0.1000"
+   "detail": "y_final = y_dsp + alpha*v (residual); declared ceiling ALPHA_MAX=0.3 (m6_resnet == phoneme_component), initial alpha=0.1000"
   },
   {
    "id": "PHN_DIM",

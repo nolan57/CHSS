@@ -1,8 +1,8 @@
 {
  "gate": "engineering smoke tier (fast contract + hygiene)",
  "schema": 1,
- "generated_utc": "2026-12-14T12:16:46.543372+00:00",
- "elapsed_s": 0.535,
+ "generated_utc": "2026-12-14T12:27:29.377083+00:00",
+ "elapsed_s": 0.397,
  "checks": [
   {
    "id": "PHN_DIM",
@@ -10,9 +10,9 @@
    "detail": "derived PHN_DIM=58 (frozen contract = 58)"
   },
   {
-   "id": "A12_ALPHA",
+   "id": "A12_RESIDUAL",
    "ok": true,
-   "detail": "ALPHA_MAX=0.3 (hard bound 0.3)"
+   "detail": "y_final=y_dsp+alpha*dy, bounded sigmoid, declared ceiling m6_resnet.ALPHA_MAX=0.3 == phoneme_component.A12_ALPHA_MAX=0.3 (component parameter, not a policy lock)"
   },
   {
    "id": "GEOMETRY_19_44",

@@ -12,8 +12,12 @@ Architecture per docs/architecture/DSS_Architecture_v3.0.md §8 (M6.0-01/02/03):
               Δy = Σ branch_i ;  y_final = y_dsp + α·Δy
 
 A12 (Residual Positivity + Bounded Strength, v4.1): α = α_max·sigmoid(α_raw),
-α_max = 0.3 → α ∈ [0, 0.3] BY CONSTRUCTION (architectural hard bound, not
-monitored). This supersedes the earlier softplus α ≥ 0 (Plan §A12, V4.1-02):
+α_max = 0.3 today → α ∈ [0, α_max] BY CONSTRUCTION (bounded, not monitored).
+The bound is on the FORM and on the declared ceiling; the ceiling's value is a
+component parameter since 2026-12-12 (charter 1.0 §7 item 3 — A12's numeric cap
+is no longer a policy hard lock), so raising it is an L4 component decision that
+moves this constant, phoneme_component.A12_ALPHA_MAX and the checks together.
+This supersedes the earlier softplus α ≥ 0 (Plan §A12, V4.1-02):
 the renderer may only ADD a bounded "humanity gap", never re-learn physics.
 
 Band separation strategy (M6.0-02): each branch is trained against a
@@ -42,8 +46,9 @@ Z_DIM = 32
 CONTROL_DIM = 6
 COND_DIM = Z_DIM + CONTROL_DIM            # 38
 
-# A12 (v4.1): bounded-strength residual — hard cap, architectural per
-# DSS_Architecture_v4.0_Plan.md §A12 / V4.1-02. α = α_max·sigmoid(α_raw).
+# A12 (v4.1): bounded-strength residual. The bound is the FORM (residual add,
+# bounded sigmoid); the ceiling below is a component parameter, not a policy
+# lock (charter 1.0 §7 item 3). α = α_max·sigmoid(α_raw).
 ALPHA_MAX = 0.3
 
 
@@ -106,8 +111,9 @@ class ResidualRenderer(nn.Module):
         self.heads = nn.ModuleList(
             [CausalConv1d(channels, 1, kernel_size=k)
              for k in head_kernels])
-        # A12 (v4.1): α = α_max·sigmoid(α_raw) ∈ [0, 0.3] by construction —
-        # hard bound, not monitored. Init α_raw so α ≈ 0.1 (sigmoid ≈ 1/3).
+        # A12 (v4.1): α = α_max·sigmoid(α_raw) ∈ [0, ALPHA_MAX] by construction.
+        # The ceiling is a declared component parameter (charter 1.0 §7 item 3).
+        # Init α_raw so α ≈ 0.1 (sigmoid ≈ 1/3).
         self.alpha_raw = nn.Parameter(torch.tensor(-0.6931472))  # α ≈ 0.1
 
     def forward(self, y_dsp, zbio, controls):
