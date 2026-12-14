@@ -1,0 +1,288 @@
+{
+ "schema": "audition/yue-l3-female-carrier/1",
+ "experiment": "Distance between the heard 44-segment female L3 tracts and the adopted 19-node carriers at F0 300 Hz and 0.145 m, plus the sentence voice before / after the adoption (D-YUE-03).",
+ "authority": "PERCEPTUAL AUTHORITY - owner listening is the verdict; the measurements here are diagnostic only.",
+ "carrier": "pcf1_yue_l3_female.json",
+ "carrier_sha16": "aadd5fa4ed714545",
+ "audio_dir": "audition/prior_female_2026-12-12/adopted",
+ "reference_resolution_mean_abs_db": {
+  "a": 1.97,
+  "e": 3.53,
+  "i": 0.51,
+  "o": 0.8,
+  "u": 0.78
+ },
+ "summary": {
+  "heard_vs_adopted_mean_abs_db": {
+   "a": 0.03,
+   "e": 0.24,
+   "i": 0.4,
+   "o": 0.11,
+   "u": 0.05
+  },
+  "max_mean_abs_db": 0.4,
+  "all_within_reference": true,
+  "max_formant_delta_hz": 10.0,
+  "golden_before_reproduced": true,
+  "golden_after_matches_blessed": true
+ },
+ "block1_vowels": [
+  {
+   "vowel": "a",
+   "files": {
+    "heard": "a_300hz_heard.wav",
+    "adopted": "a_300hz_adopted.wav",
+    "abab": "a_300hz_ABAB_heard_vs_adopted.wav"
+   },
+   "heard_vs_adopted": {
+    "mean_abs_db": 0.03,
+    "max_abs_db": 0.1,
+    "bands_above_2db": 0,
+    "corr_delta": 0.518
+   },
+   "reference_l3_vs_retarget_mean_abs_db": 1.97,
+   "formants_hz": {
+    "heard_l3": [
+     1078.9,
+     1571.2,
+     3309.5
+    ],
+    "adopted": [
+     1079.2357140491727,
+     1571.639281904427,
+     3310.4206436884238
+    ],
+    "target": [
+     1183.8,
+     1610.2,
+     3233.0
+    ]
+   },
+   "formant_delta_hz": [
+    0.3,
+    0.4,
+    0.9
+   ],
+   "area_worst_ratio_adopted_over_heard": 0.078,
+   "adopted_fit_stop": "stalled_no_gain"
+  },
+  {
+   "vowel": "e",
+   "files": {
+    "heard": "e_300hz_heard.wav",
+    "adopted": "e_300hz_adopted.wav",
+    "abab": "e_300hz_ABAB_heard_vs_adopted.wav"
+   },
+   "heard_vs_adopted": {
+    "mean_abs_db": 0.24,
+    "max_abs_db": 0.7,
+    "bands_above_2db": 0,
+    "corr_delta": 0.726
+   },
+   "reference_l3_vs_retarget_mean_abs_db": 3.53,
+   "formants_hz": {
+    "heard_l3": [
+     744.1,
+     2090.7,
+     3328.2
+    ],
+    "adopted": [
+     746.7399220185264,
+     2097.6882225397558,
+     3338.1836621429043
+    ],
+    "target": [
+     844.1,
+     1941.3,
+     3301.0
+    ]
+   },
+   "formant_delta_hz": [
+    2.6,
+    7.0,
+    10.0
+   ],
+   "area_worst_ratio_adopted_over_heard": 0.343,
+   "adopted_fit_stop": "stalled_no_gain"
+  },
+  {
+   "vowel": "i",
+   "files": {
+    "heard": "i_300hz_heard.wav",
+    "adopted": "i_300hz_adopted.wav",
+    "abab": "i_300hz_ABAB_heard_vs_adopted.wav"
+   },
+   "heard_vs_adopted": {
+    "mean_abs_db": 0.4,
+    "max_abs_db": 0.8,
+    "bands_above_2db": 0,
+    "corr_delta": 0.655
+   },
+   "reference_l3_vs_retarget_mean_abs_db": 0.51,
+   "formants_hz": {
+    "heard_l3": [
+     275.4,
+     3118.1,
+     null
+    ],
+    "adopted": [
+     277.7747288433823,
+     3127.0551935045114,
+     null
+    ],
+    "target": [
+     275.2,
+     3120.8,
+     null
+    ]
+   },
+   "formant_delta_hz": [
+    2.4,
+    9.0,
+    null
+   ],
+   "area_worst_ratio_adopted_over_heard": 0.223,
+   "adopted_fit_stop": "converged"
+  },
+  {
+   "vowel": "o",
+   "files": {
+    "heard": "o_300hz_heard.wav",
+    "adopted": "o_300hz_adopted.wav",
+    "abab": "o_300hz_ABAB_heard_vs_adopted.wav"
+   },
+   "heard_vs_adopted": {
+    "mean_abs_db": 0.11,
+    "max_abs_db": 0.7,
+    "bands_above_2db": 0,
+    "corr_delta": 0.927
+   },
+   "reference_l3_vs_retarget_mean_abs_db": 0.8,
+   "formants_hz": {
+    "heard_l3": [
+     738.3,
+     1099.3,
+     3272.7
+    ],
+    "adopted": [
+     738.8792239227741,
+     1100.188437788944,
+     3274.124681996059
+    ],
+    "target": [
+     738.1,
+     1098.1,
+     3275.9
+    ]
+   },
+   "formant_delta_hz": [
+    0.6,
+    0.9,
+    1.4
+   ],
+   "area_worst_ratio_adopted_over_heard": 0.141,
+   "adopted_fit_stop": "converged"
+  },
+  {
+   "vowel": "u",
+   "files": {
+    "heard": "u_300hz_heard.wav",
+    "adopted": "u_300hz_adopted.wav",
+    "abab": "u_300hz_ABAB_heard_vs_adopted.wav"
+   },
+   "heard_vs_adopted": {
+    "mean_abs_db": 0.05,
+    "max_abs_db": 0.1,
+    "bands_above_2db": 0,
+    "corr_delta": 0.552
+   },
+   "reference_l3_vs_retarget_mean_abs_db": 0.78,
+   "formants_hz": {
+    "heard_l3": [
+     311.4,
+     860.0,
+     3062.7
+    ],
+    "adopted": [
+     311.7884039412487,
+     860.2705758973972,
+     3060.8154424573613
+    ],
+    "target": [
+     311.1,
+     859.4,
+     3062.5
+    ]
+   },
+   "formant_delta_hz": [
+    0.4,
+    0.3,
+    -1.9
+   ],
+   "area_worst_ratio_adopted_over_heard": 0.217,
+   "adopted_fit_stop": "converged"
+  }
+ ],
+ "block2_sentences": [
+  {
+   "sentence": "golden",
+   "text": "ma / nei / hou (the golden script)",
+   "base_f0_hz": 340.0,
+   "finals": [
+    "a",
+    "ei",
+    "ou"
+   ],
+   "files": {
+    "before": "sentence_golden_before.wav",
+    "after": "sentence_golden_after.wav",
+    "abab": "sentence_golden_ABAB_before_vs_after.wav"
+   },
+   "duration_s": 0.825,
+   "before_sha16": "29ca16351a9506c0",
+   "after_sha16": "df02d6d4485a6872",
+   "before_rms_dbfs": -15.97,
+   "after_rms_dbfs": -15.16,
+   "before_equals_old_golden": true,
+   "after_equals_blessed_golden": true
+  },
+  {
+   "sentence": "smoke",
+   "text": "ngo / tang / tou / ma / ma (the runtime smoke sentence)",
+   "base_f0_hz": 340.0,
+   "finals": [
+    "o",
+    "e",
+    "ou",
+    "a",
+    "a"
+   ],
+   "files": {
+    "before": "sentence_smoke_before.wav",
+    "after": "sentence_smoke_after.wav",
+    "abab": "sentence_smoke_ABAB_before_vs_after.wav"
+   },
+   "duration_s": 1.57,
+   "before_sha16": "b8de9f50983a9ea8",
+   "after_sha16": "16f2606b673ec9a9",
+   "before_rms_dbfs": -16.55,
+   "after_rms_dbfs": -15.88
+  }
+ ],
+ "owner_verdict": {
+  "date": null,
+  "by": "owner",
+  "decision": null,
+  "level": null,
+  "question": "does the adopted 19-node carrier sound like the L3 you accepted, per vowel; and does the sentence voice built from it hold up against the voice before the adoption?",
+  "answer": null,
+  "blinding": "none - labelled A/B, direction question only",
+  "inverted_signal_gates": [],
+  "scope": "steady-state vowel layer for block 1; whole sentences for block 2, where the eight finals not adopted (ei, ou here) are zh profiles at the identity length and were never heard at 0.145 m"
+ },
+ "caveats": [
+  "Listening aid, not evidence of correctness. Labelled, not blinded; the question is direction, not a preference threshold.",
+  "The adopted carrier is a 19-node projection of the heard tract: close by the band measure, not the same area function.",
+  "In block 2 every final outside a/e/i/o/u (ei, ou here) is a zh profile at the identity length and was never heard at 0.145 m."
+ ]
+}

@@ -139,12 +139,19 @@ def corr(a, b):
     return round(float(np.corrcoef(a, b)[0, 1]), 3)
 
 
+# The male passes (retarget / prior) solve and hear their areas on the
+# 0.175 m tract. The sentence path's default voice became female (0.145 m)
+# on 2026-12-12 (D-YUE-03), so this pass pins the length it was heard at.
+MALE_TRACT_LEN = 0.175
+
+
 def render_token(R, vowel: str, areas, f0: float) -> np.ndarray:
     R._a44_cache[vowel] = np.asarray(areas, dtype=float)
     traj = R.build_sentence(
         [{"onset": None, "final": vowel, "tone": 1}],
-        base_f0=f0, sentence_id=f"AUD_{vowel.upper()}")
-    y, _buf, _state = R.render_sentence(traj)
+        base_f0=f0, sentence_id=f"AUD_{vowel.upper()}",
+        tract_len=MALE_TRACT_LEN)
+    y, _buf, _state = R.render_sentence(traj, tract_len=MALE_TRACT_LEN)
     return np.asarray(y, dtype=np.float64)
 
 

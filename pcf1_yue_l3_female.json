@@ -1,0 +1,820 @@
+{
+ "schema": "pcf1-yue-l3-female/1.0",
+ "decision": "D-YUE-03",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "decision_log": "docs/status/DECISION_LOG.md 2026-12-12 (d) (f)",
+ "dr_stage": "adoption (2026-12-12)",
+ "scheme": "L3 (anatomical envelope + bounded glottal aperture + oral constriction site)",
+ "sex": "female",
+ "identity_tract_len_m": 0.145,
+ "render_rule": "valid only when rendered at identity_tract_len_m; areas and length travel together (render_sentence_runtime.CANONICAL_TRACT_LEN)",
+ "a44_derivation": "a44_cm2 = clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3) (verify_g1c Amendment-1)",
+ "units_note": "the fields are NAMED a19_cm2/a44_cm2 but STORE m^2 (pcf1 convention, verify_dA9a A2-MISNOMER)",
+ "bounds_m2": {
+  "a19_fit_floor": 3e-05,
+  "a44_clip": [
+   5e-06,
+   0.002
+  ],
+  "runtime_floor": 3e-05
+ },
+ "sources": {
+  "ladder": {
+   "path": "analyze_vowel_prior_retarget_female_out.json",
+   "sha16": "d6c6e1e36dd5e40d"
+  },
+  "representability": {
+   "path": "analyze_l3_a19_representability_female_out.json",
+   "sha16": "64862c4fc8128934"
+  },
+  "audition": {
+   "path": "audition_vowel_prior_female_out.json",
+   "sha16": "4d41bcde3a06e823"
+  },
+  "canonical_package": {
+   "path": "pcf1_canonical_phonemes.json",
+   "sha16": "61a2cc3b5a2fbb58",
+   "role": "fallback for every final not adopted here; read-only"
+  },
+  "b_spline": {
+   "path": "data_pipeline/bspline_44x19.npy",
+   "sha16": "72ff52b047006c5e"
+  }
+ },
+ "listening": {
+  "evidence": "audition_vowel_prior_female_out.json",
+  "owner_verdict": {
+   "date": "2026-12-12",
+   "by": "owner",
+   "decision": "ACCEPT",
+   "level": "matched",
+   "question": "does the plausible female (L3) tract still sound as much like a Cantonese vowel as the unconstrained female fit, and more than the certified shape?",
+   "answer": "L3 and retarget both sound more like a Cantonese vowel than current; L3 and retarget sound almost the same, but for /e/ L3 sounds more like it than retarget",
+   "answer_original": "L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像",
+   "register_note": "F0 300 Hz (the register the owner found clearer in the male pass); female identity tract 0.145 m",
+   "blinding": "none - labelled A/B, direction question only",
+   "inverted_signal_gates": [],
+   "scope": "steady-state vowel layer at the female identity length; no claim on syllable/word identity. The verdict accepts the direction (L3 over retarget over current) for all five vowels and names /e/ for L3 over retarget. The 44-segment L3 tracts heard here are then written as 19-node carriers by the adoption (DECISION_LOG 2026-12-12 (f)); the acoustic distance between the heard tracts and those carriers is recorded in audition_yue_l3_female_carrier_out.json"
+  }
+ },
+ "coverage": {
+  "adopted": [
+   "a",
+   "e",
+   "i",
+   "o",
+   "u"
+  ],
+  "canonical_fallback": [
+   "aau",
+   "ai",
+   "au",
+   "ei",
+   "eoi",
+   "iu",
+   "ou",
+   "ui"
+  ],
+  "canonical_fallback_note": "these finals keep their zh geo-lib shapes and are rendered at the identity length; none of them was heard at 0.145 m (registered gap)",
+  "certified_not_routed": [
+   "oe",
+   "e"
+  ],
+  "certified_not_routed_note": "pcf1_yue.json stays the D-YUE-02 certified pair, solved at 0.175 m; the sentence path does not read it"
+ },
+ "summary": {
+  "fit_stop": {
+   "a": "stalled_no_gain",
+   "e": "stalled_no_gain",
+   "i": "converged",
+   "o": "converged",
+   "u": "converged"
+  },
+  "max_abs_delta_vs_target_hz": {
+   "a": 104.9,
+   "e": 149.4,
+   "i": 2.7,
+   "o": 3.2,
+   "u": 0.6
+  },
+  "projected_formants_hz": {
+   "a": [
+    1079.2357140491727,
+    1571.639281904427,
+    3310.4206436884238
+   ],
+   "e": [
+    746.7399220185264,
+    2097.6882225397558,
+    3338.1836621429043
+   ],
+   "i": [
+    277.7747288433823,
+    3127.0551935045114,
+    null
+   ],
+   "o": [
+    738.8792239227741,
+    1100.188437788944,
+    3274.124681996059
+   ],
+   "u": [
+    311.7884039412487,
+    860.2705758973972,
+    3060.8154424573613
+   ]
+  },
+  "n_a19_at_floor": 9
+ },
+ "components": {
+  "a": {
+   "candidate_id": "yue.l3f.a",
+   "a19_cm2": [
+    4.50003457e-05,
+    3.41557917e-05,
+    8.97061771e-05,
+    5.53594436e-05,
+    6.03473471e-05,
+    6.21554815e-05,
+    5.42460557e-05,
+    7.63327922e-05,
+    9.21671227e-05,
+    0.000188167502,
+    0.000412047703,
+    0.000546805269,
+    0.000803445078,
+    0.000806744176,
+    0.000795258103,
+    0.000802992689,
+    0.000797708087,
+    0.000801206608,
+    0.000799919502
+   ],
+   "a44_cm2": [
+    4.50003457e-05,
+    4.59358201e-05,
+    6.09536223e-05,
+    7.2187229e-05,
+    7.10694708e-05,
+    6.42756851e-05,
+    5.94761009e-05,
+    5.86632956e-05,
+    5.97374891e-05,
+    6.07629559e-05,
+    6.10325363e-05,
+    6.0215544e-05,
+    5.87320124e-05,
+    5.84602214e-05,
+    6.13300602e-05,
+    6.72480713e-05,
+    7.44015384e-05,
+    8.16282613e-05,
+    9.18861205e-05,
+    0.00010962277,
+    0.000138740508,
+    0.000181875707,
+    0.000241202657,
+    0.000312363013,
+    0.000384462173,
+    0.000448290396,
+    0.000508633236,
+    0.00057632664,
+    0.000655108642,
+    0.000729024272,
+    0.000779183826,
+    0.000800580733,
+    0.00080456499,
+    0.000802685935,
+    0.000800045556,
+    0.000798423245,
+    0.000798889596,
+    0.00080025296,
+    0.000800877719,
+    0.000800271623,
+    0.000799530801,
+    0.000799722911,
+    0.000800341801,
+    0.000799920106
+   ],
+   "a44_vs_proposal_max_rel": 1.2490932594717971e-09,
+   "ladder_level": 3,
+   "ladder_level_name": "L3 + oral constriction site in the vowel's place band",
+   "target_hz": [
+    1183.8,
+    1610.2,
+    3233.0
+   ],
+   "achieved_hz": [
+    1078.9,
+    1571.2,
+    3309.5
+   ],
+   "delta_vs_target_hz": [
+    -104.9,
+    -39.0,
+    76.5
+   ],
+   "max_abs_delta_hz": 104.9,
+   "rel_err_max": 0.08863,
+   "within_1pct": false,
+   "fit_stop": "stalled_no_gain",
+   "iters": 12,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "shape": {
+    "glottis_cm2": 0.448,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.448,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 8.0,
+    "max_at_segment": 30,
+    "max_at_cm_from_glottis": 10.05,
+    "max_over_min": 17.85,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 1.343,
+    "narrow_run_cm": 3.62
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": []
+   },
+   "projected_formants_hz": [
+    1079.2357140491727,
+    1571.639281904427,
+    3310.4206436884238
+   ],
+   "projection_log_rms": 0.022,
+   "projection_worst_ratio": 1.081,
+   "a19_at_floor": 0,
+   "a19_at_ceil": 0,
+   "n_a44_below_runtime_floor": 0,
+   "authority": "polyu_clc_reference_yue_v1 female speaker anchors (data_pipeline/yue_identity_registry.json)",
+   "authority_registry_key": "yue.vowel.aa"
+  },
+  "e": {
+   "candidate_id": "yue.l3f.e",
+   "a19_cm2": [
+    6.86886569e-05,
+    7.01378611e-05,
+    3e-05,
+    0.000201062157,
+    0.000269691489,
+    0.000211631138,
+    0.000243394296,
+    0.000228707375,
+    0.000231472298,
+    0.000239703311,
+    0.000215958596,
+    0.000275438383,
+    0.000294237249,
+    0.000190391237,
+    0.00033710378,
+    0.000419362735,
+    0.000773750934,
+    0.000662556996,
+    0.000669202608
+   ],
+   "a44_cm2": [
+    6.86886569e-05,
+    6.4462976e-05,
+    6.09273062e-05,
+    7.64650431e-05,
+    0.000116713625,
+    0.000166418832,
+    0.000209038199,
+    0.000236834887,
+    0.000248419198,
+    0.000244244363,
+    0.000232985663,
+    0.000225749167,
+    0.000227916064,
+    0.00023374449,
+    0.000236519862,
+    0.000234859559,
+    0.000231911476,
+    0.000230531314,
+    0.000231025914,
+    0.000232777667,
+    0.000234807589,
+    0.000235304136,
+    0.000232502097,
+    0.00022840307,
+    0.000228777693,
+    0.000238460432,
+    0.000254467341,
+    0.000270429553,
+    0.000280474286,
+    0.000280137605,
+    0.000265523686,
+    0.000243031787,
+    0.000231191247,
+    0.000246738328,
+    0.000284716787,
+    0.000328992534,
+    0.000370037246,
+    0.000420575209,
+    0.000497436034,
+    0.00059429043,
+    0.000672643145,
+    0.00069632726,
+    0.000679964693,
+    0.000669199407
+   ],
+   "a44_vs_proposal_max_rel": 8.567979851848637e-09,
+   "ladder_level": 3,
+   "ladder_level_name": "L3 + oral constriction site in the vowel's place band",
+   "target_hz": [
+    844.1,
+    1941.3,
+    3301.0
+   ],
+   "achieved_hz": [
+    744.1,
+    2090.7,
+    3328.2
+   ],
+   "delta_vs_target_hz": [
+    -100.0,
+    149.4,
+    27.3
+   ],
+   "max_abs_delta_hz": 149.4,
+   "rel_err_max": 0.11846,
+   "within_1pct": false,
+   "fit_stop": "stalled_no_gain",
+   "iters": 12,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "shape": {
+    "glottis_cm2": 0.69,
+    "lips_cm2": 6.692,
+    "min_cm2": 0.63,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.962,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.05,
+    "n_interior_extrema": 4,
+    "max_adjacent_area_ratio": 2.81,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 5,
+    "site_cm": 1.81,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "projected_formants_hz": [
+    746.7399220185264,
+    2097.6882225397558,
+    3338.1836621429043
+   ],
+   "projection_log_rms": 0.0773,
+   "projection_worst_ratio": 1.41,
+   "a19_at_floor": 1,
+   "a19_at_ceil": 0,
+   "n_a44_below_runtime_floor": 0,
+   "authority": "polyu_clc_reference_yue_v1 female speaker anchors (data_pipeline/yue_identity_registry.json)",
+   "authority_registry_key": "yue.vowel.e"
+  },
+  "i": {
+   "candidate_id": "yue.l3f.i",
+   "a19_cm2": [
+    3.30973435e-05,
+    3e-05,
+    5.02605252e-05,
+    0.000113223833,
+    0.000624852491,
+    0.00051092758,
+    0.000602720511,
+    0.000458533122,
+    0.000738206252,
+    0.000126303686,
+    3.95197314e-05,
+    3e-05,
+    3e-05,
+    3e-05,
+    4.1704344e-05,
+    0.000173097385,
+    0.000355680885,
+    0.00056021869,
+    0.000794378212
+   ],
+   "a44_cm2": [
+    3.30973435e-05,
+    3.47322199e-05,
+    4.49447071e-05,
+    6.14454813e-05,
+    9.04455343e-05,
+    0.000152088668,
+    0.00026468715,
+    0.000404144227,
+    0.00051579585,
+    0.000557779588,
+    0.000553302951,
+    0.000545015042,
+    0.000554909772,
+    0.000564845543,
+    0.000553749984,
+    0.000529891681,
+    0.000526470215,
+    0.000566122504,
+    0.000605140968,
+    0.000575947193,
+    0.000449575854,
+    0.000286418149,
+    0.000157457989,
+    8.76661734e-05,
+    5.5974795e-05,
+    4.10611657e-05,
+    3.40316866e-05,
+    3.13758024e-05,
+    3.0311975e-05,
+    3.00145713e-05,
+    3.00083988e-05,
+    3.0298325e-05,
+    3.14548321e-05,
+    3.44291733e-05,
+    4.3207343e-05,
+    6.33389347e-05,
+    9.85722227e-05,
+    0.000146628261,
+    0.000204042464,
+    0.000270250673,
+    0.000348718042,
+    0.000444861522,
+    0.000581973706,
+    0.000794265659
+   ],
+   "a44_vs_proposal_max_rel": 6.819967599453625e-09,
+   "ladder_level": 3,
+   "ladder_level_name": "L3 + oral constriction site in the vowel's place band",
+   "target_hz": [
+    275.2,
+    3120.8,
+    null
+   ],
+   "achieved_hz": [
+    275.4,
+    3118.1,
+    null
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    -2.7,
+    null
+   ],
+   "max_abs_delta_hz": 2.7,
+   "rel_err_max": 0.00098,
+   "within_1pct": true,
+   "fit_stop": "converged",
+   "iters": 44,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "shape": {
+    "glottis_cm2": 0.34,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.3,
+    "min_at_segment": 27,
+    "min_at_cm_from_glottis": 9.06,
+    "max_cm2": 8.0,
+    "max_at_segment": 43,
+    "max_at_cm_from_glottis": 14.34,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.11,
+    "narrow_run_cm": 2.97
+   },
+   "constriction": {
+    "site_index": 27,
+    "site_cm": 9.06,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      10.22,
+      12.19
+     ]
+    ]
+   },
+   "projected_formants_hz": [
+    277.7747288433823,
+    3127.0551935045114,
+    null
+   ],
+   "projection_log_rms": 0.0656,
+   "projection_worst_ratio": 1.25,
+   "a19_at_floor": 4,
+   "a19_at_ceil": 0,
+   "n_a44_below_runtime_floor": 0,
+   "authority": "polyu_clc_reference_yue_v1 female speaker anchors (data_pipeline/yue_identity_registry.json)",
+   "authority_registry_key": "yue.vowel.i"
+  },
+  "o": {
+   "candidate_id": "yue.l3f.o",
+   "a19_cm2": [
+    0.000253206513,
+    0.000155015138,
+    0.00011663273,
+    7.59581304e-05,
+    5.37812334e-05,
+    6.30182506e-05,
+    5.85287034e-05,
+    6.09062259e-05,
+    5.63635989e-05,
+    0.000128072059,
+    0.000587435965,
+    0.00096704355,
+    0.000687463354,
+    0.000913561566,
+    0.000524702622,
+    0.000382057394,
+    0.000187805906,
+    0.000292849981,
+    0.000262746485
+   ],
+   "a44_cm2": [
+    0.000253206513,
+    0.000172486805,
+    0.000133844682,
+    0.000113852317,
+    9.75052997e-05,
+    8.36060531e-05,
+    7.22606485e-05,
+    6.38972196e-05,
+    5.91760328e-05,
+    5.83518492e-05,
+    5.96968902e-05,
+    6.0894625e-05,
+    6.06952309e-05,
+    5.99213975e-05,
+    5.95815269e-05,
+    5.97682382e-05,
+    5.97960108e-05,
+    5.95119717e-05,
+    6.20198403e-05,
+    7.16154926e-05,
+    9.58248734e-05,
+    0.000149638448,
+    0.000248263727,
+    0.000387688752,
+    0.000544671309,
+    0.000694616797,
+    0.000809267769,
+    0.000858809544,
+    0.000834613905,
+    0.000786647703,
+    0.00077328005,
+    0.0008011856,
+    0.00081613206,
+    0.000767557934,
+    0.000667368204,
+    0.000559657776,
+    0.000476873577,
+    0.000411881924,
+    0.000349656592,
+    0.000289544634,
+    0.000250856203,
+    0.000250889931,
+    0.000269302968,
+    0.000262760943
+   ],
+   "a44_vs_proposal_max_rel": 3.80574061266958e-09,
+   "ladder_level": 3,
+   "ladder_level_name": "L3 + oral constriction site in the vowel's place band",
+   "target_hz": [
+    738.1,
+    1098.1,
+    3275.9
+   ],
+   "achieved_hz": [
+    738.3,
+    1099.3,
+    3272.7
+   ],
+   "delta_vs_target_hz": [
+    0.2,
+    1.2,
+    -3.2
+   ],
+   "max_abs_delta_hz": 3.2,
+   "rel_err_max": 0.00108,
+   "within_1pct": true,
+   "fit_stop": "converged",
+   "iters": 39,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "shape": {
+    "glottis_cm2": 2.511,
+    "lips_cm2": 2.634,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 2.8,
+    "max_cm2": 8.0,
+    "max_at_segment": 25,
+    "max_at_cm_from_glottis": 8.4,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.603,
+    "narrow_run_cm": 4.94
+   },
+   "constriction": {
+    "site_index": 8,
+    "site_cm": 2.8,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "projected_formants_hz": [
+    738.8792239227741,
+    1100.188437788944,
+    3274.124681996059
+   ],
+   "projection_log_rms": 0.0368,
+   "projection_worst_ratio": 1.152,
+   "a19_at_floor": 0,
+   "a19_at_ceil": 0,
+   "n_a44_below_runtime_floor": 0,
+   "authority": "polyu_clc_reference_yue_v1 female speaker anchors (data_pipeline/yue_identity_registry.json)",
+   "authority_registry_key": "yue.vowel.o"
+  },
+  "u": {
+   "candidate_id": "yue.l3f.u",
+   "a19_cm2": [
+    0.000509379358,
+    0.000508989526,
+    0.000487840383,
+    0.000777785197,
+    0.000169296998,
+    4.39823448e-05,
+    6.25825734e-05,
+    6.59487883e-05,
+    3.78677615e-05,
+    0.000206923134,
+    0.000389879858,
+    0.000306533805,
+    0.000239298473,
+    0.000276095001,
+    0.000415394518,
+    3e-05,
+    3e-05,
+    3e-05,
+    3.00000017e-05
+   ],
+   "a44_cm2": [
+    0.000509379358,
+    0.000508000519,
+    0.000517880211,
+    0.000558317803,
+    0.000619177534,
+    0.000642077379,
+    0.000569614897,
+    0.000418422908,
+    0.000258497543,
+    0.000148842241,
+    8.96954737e-05,
+    6.36076812e-05,
+    5.60488628e-05,
+    5.81676279e-05,
+    6.19835334e-05,
+    6.33234456e-05,
+    6.12492511e-05,
+    5.6332987e-05,
+    5.7368799e-05,
+    7.61049966e-05,
+    0.000118468827,
+    0.000176918632,
+    0.000241910947,
+    0.000301509313,
+    0.000341382965,
+    0.000349685637,
+    0.000332967928,
+    0.000305743374,
+    0.000280194602,
+    0.000261970676,
+    0.00025553672,
+    0.000263334636,
+    0.000285422655,
+    0.000319458603,
+    0.000343379288,
+    0.000324961532,
+    0.000247701392,
+    0.000147595328,
+    7.09420063e-05,
+    3.7488509e-05,
+    3.01013743e-05,
+    2.99999999e-05,
+    3.00000004e-05,
+    3.00000012e-05
+   ],
+   "a44_vs_proposal_max_rel": 3.817221100681422e-09,
+   "ladder_level": 3,
+   "ladder_level_name": "L3 + oral constriction site in the vowel's place band",
+   "target_hz": [
+    311.1,
+    859.4,
+    3062.5
+   ],
+   "achieved_hz": [
+    311.4,
+    860.0,
+    3062.7
+   ],
+   "delta_vs_target_hz": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "max_abs_delta_hz": 0.6,
+   "rel_err_max": 0.00103,
+   "within_1pct": true,
+   "fit_stop": "converged",
+   "iters": 72,
+   "fit_budget": {
+    "max_iter": 80,
+    "tol_rel": 0.001,
+    "stall_iter": 12,
+    "stall_gain": 0.02
+   },
+   "shape": {
+    "glottis_cm2": 5.157,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 40,
+    "min_at_cm_from_glottis": 13.35,
+    "max_cm2": 5.971,
+    "max_at_segment": 3,
+    "max_at_cm_from_glottis": 1.15,
+    "max_over_min": 19.9,
+    "n_interior_extrema": 5,
+    "max_adjacent_area_ratio": 2.246,
+    "narrow_run_cm": 1.65
+   },
+   "constriction": {
+    "site_index": 40,
+    "site_cm": 13.35,
+    "site_in_allowed_band": true,
+    "allowed_bands_cm": [
+     [
+      5.27,
+      7.58
+     ],
+     [
+      12.85,
+      14.5
+     ]
+    ]
+   },
+   "projected_formants_hz": [
+    311.7884039412487,
+    860.2705758973972,
+    3060.8154424573613
+   ],
+   "projection_log_rms": 0.0557,
+   "projection_worst_ratio": 1.242,
+   "a19_at_floor": 4,
+   "a19_at_ceil": 0,
+   "n_a44_below_runtime_floor": 1,
+   "authority": "polyu_clc_reference_yue_v1 female speaker anchors (data_pipeline/yue_identity_registry.json)",
+   "authority_registry_key": "yue.vowel.u"
+  }
+ },
+ "notes": [
+  "The owner heard the 44-segment L3 tracts. The 19-node carriers here are their bounded projections; the formants of clip(B @ a19) are in projected_formants_hz and the acoustic distance between the heard tracts and these carriers is recorded in audition_yue_l3_female_carrier_out.json.",
+  "/a/ and /e/ are constraint-boundary results (stalled_no_gain): the residual is anatomical under the L3 prior, not arithmetic, and the owner's verdict accepts the direction anyway.",
+  "The female /i/ F3 anchor is missing in the registry; /i/ is fitted on F1/F2 only and no value is imputed.",
+  "Anchors stay n=2 per sex (audit R-D); Hz agreement is not precision evidence about the speakers."
+ ]
+}

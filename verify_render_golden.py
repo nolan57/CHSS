@@ -42,6 +42,22 @@ BASE_F0 = 340.0
 SENTENCE_ID = "GOLDEN_CANONICAL"
 
 
+def _canonical_voice():
+    """The voice the baseline blesses, named so that a re-bless states its
+    intended change (D-YUE-03: female L3 carriers, identity tract 0.145 m)."""
+    import hashlib
+    from pathlib import Path
+    import render_sentence_runtime as R
+    carrier = Path(ROOT) / R.L3F_CARRIER
+    return {
+        "decision": "D-YUE-03",
+        "tract_len_m": R.CANONICAL_TRACT_LEN,
+        "carrier": R.L3F_CARRIER,
+        "carrier_sha16": (hashlib.sha256(carrier.read_bytes()).hexdigest()[:16]
+                          if carrier.exists() else None),
+    }
+
+
 def render_once():
     from render_sentence_runtime import build_sentence, render_sentence
     import numpy as np
@@ -86,6 +102,7 @@ def main():
             "base_f0": BASE_F0,
             "sentence_id": SENTENCE_ID,
             "determinism": "two-run bit-identical at bless time",
+            "canonical_voice": _canonical_voice(),
             **s1,
         }
         with open(GOLDEN, "w", encoding="utf-8", newline="\n") as f:
@@ -100,6 +117,8 @@ def main():
         ok = got["sha256_float32"] == base["sha256_float32"]
         detail = ("%s vs golden %s" % (got["sha256_float32"][:16],
                                        base["sha256_float32"][:16]))
+        voice_live = _canonical_voice()
+        voice_named = base.get("canonical_voice") == voice_live
         payload = {
             "schema": 1,
             "gate": "canonical render golden baseline",
@@ -107,8 +126,13 @@ def main():
             "golden_blessed_utc": base.get("blessed_utc"),
             "expected": base,
             "got": got,
+            "canonical_voice_live": voice_live,
+            "canonical_voice_matches_blessed": voice_named,
             "PASS": ok,
         }
+        if not voice_named:
+            detail += (" | canonical voice differs from the blessed one "
+                       "(carrier or length changed)")
         if not ok:
             detail += " | intended change? re-bless with --bless and say why in the commit"
 

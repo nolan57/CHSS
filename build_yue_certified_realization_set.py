@@ -35,6 +35,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Sequence
 
 import numpy as np
@@ -431,7 +432,8 @@ def main() -> int:
         "runtime_s": round(time.time() - t0, 1),
     }
 
-    (args.out).write_text(json.dumps(artifact, indent=1, ensure_ascii=False), 'utf-8')
+    Path(args.out).write_text(
+        json.dumps(artifact, indent=1, ensure_ascii=False), encoding="utf-8")
     # ---- console summary ---------------------------------------------------
     print("read-only shas: registry", reg_sha, "ext", ext_sha,
           "pcf1", pcf1_sha)

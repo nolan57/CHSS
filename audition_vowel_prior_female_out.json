@@ -1,0 +1,466 @@
+{
+ "schema": "audition/vowel-prior-female/1",
+ "experiment": "Three-arm audition (current / female L0 / female L3) of the five Cantonese vowels at F0 300 Hz and 0.145 m; same runtime, syllable and gain.",
+ "authority": "PERCEPTUAL AUTHORITY - owner listening is the verdict; the measurements here are diagnostic only.",
+ "sex": "female",
+ "tract_len_m": 0.145,
+ "proposals": {
+  "ladder": "DSS_project/analyze_vowel_prior_retarget_female_out.json"
+ },
+ "audio_dir": "audition/prior_female_2026-12-12",
+ "design": {
+  "arms": [
+   "current",
+   "retarget",
+   "prior"
+  ],
+  "syllable": {
+   "onset": null,
+   "final": "<vowel>",
+   "tone": 1
+  },
+  "frames": "40 stable frames, 200 ms, no onset/coda/transition",
+  "tokens_per_stimulus": 3,
+  "gap_ms": 90,
+  "f0_hz": [
+   300
+  ],
+  "normalisation": "shared peak gain across all three arms",
+  "measurement": "200-Hz band energy (render instrument from measure_vowel_identity); LPC not applied to render",
+  "change_check": "Pearson corr between the rendered band change and the FDTD transfer band change at 0.145 m, bands >= 400 Hz"
+ },
+ "summary": {
+  "n_stimuli": 5,
+  "prior_vs_retarget_mean_abs_db": {
+   "a": 1.97,
+   "e": 3.53,
+   "i": 0.51,
+   "o": 0.8,
+   "u": 0.78
+  },
+  "prior_vs_current_mean_abs_db": {
+   "a": 5.45,
+   "e": 7.68,
+   "i": 17.66,
+   "o": 7.35,
+   "u": 25.28
+  },
+  "prior_max_residual_hz_by_vowel": {
+   "a": 104.9,
+   "e": 149.4,
+   "i": 2.7,
+   "o": 3.2,
+   "u": 0.6
+  },
+  "prior_fit_stop_by_vowel": {
+   "a": "stalled_no_gain",
+   "e": "stalled_no_gain",
+   "i": "converged",
+   "o": "converged",
+   "u": "converged"
+  }
+ },
+ "rows": [
+  {
+   "vowel": "a",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "a_300hz_current.wav",
+    "retarget": "a_300hz_retarget.wav",
+    "prior": "a_300hz_prior.wav",
+    "abab_prior_vs_current": "a_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "a_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "a_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     768.3264395452816,
+     1803.199618884601,
+     3193.4965856102854
+    ],
+    "retarget": [
+     1183.6,
+     1610.4,
+     3234.8
+    ],
+    "prior": [
+     1078.9,
+     1571.2,
+     3309.5
+    ],
+    "target": [
+     1183.8,
+     1610.2,
+     3233.0
+    ]
+   },
+   "prior_residual_hz": [
+    -104.9,
+    -39.0,
+    76.5
+   ],
+   "prior_max_abs_residual_hz": 104.9,
+   "prior_fit_stop": "stalled_no_gain",
+   "prior_shape": {
+    "glottis_cm2": 0.448,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.448,
+    "min_at_segment": 0,
+    "min_at_cm_from_glottis": 0.16,
+    "max_cm2": 8.0,
+    "max_at_segment": 30,
+    "max_at_cm_from_glottis": 10.05,
+    "max_over_min": 17.85,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 1.343,
+    "narrow_run_cm": 3.62
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 5.45,
+     "max_abs_db": 15.1,
+     "bands_above_2db": 12,
+     "corr_delta": 0.883
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 1.97,
+     "max_abs_db": 3.5,
+     "bands_above_2db": 10,
+     "corr_delta": 0.852
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 5.93,
+     "max_abs_db": 18.6,
+     "bands_above_2db": 15,
+     "corr_delta": 0.896
+    }
+   }
+  },
+  {
+   "vowel": "e",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "e_300hz_current.wav",
+    "retarget": "e_300hz_retarget.wav",
+    "prior": "e_300hz_prior.wav",
+    "abab_prior_vs_current": "e_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "e_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "e_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     666.4280254849916,
+     1790.1656552627553,
+     3341.303203278862
+    ],
+    "retarget": [
+     843.9,
+     1941.2,
+     3301.7
+    ],
+    "prior": [
+     744.1,
+     2090.7,
+     3328.2
+    ],
+    "target": [
+     844.1,
+     1941.3,
+     3301.0
+    ]
+   },
+   "prior_residual_hz": [
+    -100.0,
+    149.4,
+    27.3
+   ],
+   "prior_max_abs_residual_hz": 149.4,
+   "prior_fit_stop": "stalled_no_gain",
+   "prior_shape": {
+    "glottis_cm2": 0.69,
+    "lips_cm2": 6.692,
+    "min_cm2": 0.63,
+    "min_at_segment": 1,
+    "min_at_cm_from_glottis": 0.49,
+    "max_cm2": 6.962,
+    "max_at_segment": 41,
+    "max_at_cm_from_glottis": 13.68,
+    "max_over_min": 11.05,
+    "n_interior_extrema": 4,
+    "max_adjacent_area_ratio": 2.81,
+    "narrow_run_cm": 1.65
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.68,
+     "max_abs_db": 22.6,
+     "bands_above_2db": 18,
+     "corr_delta": 0.919
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 3.53,
+     "max_abs_db": 10.1,
+     "bands_above_2db": 8,
+     "corr_delta": 0.939
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 8.06,
+     "max_abs_db": 15.3,
+     "bands_above_2db": 19,
+     "corr_delta": 0.789
+    }
+   }
+  },
+  {
+   "vowel": "i",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "i_300hz_current.wav",
+    "retarget": "i_300hz_retarget.wav",
+    "prior": "i_300hz_prior.wav",
+    "abab_prior_vs_current": "i_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "i_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "i_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     595.5284034148659,
+     1922.4531463511921,
+     3303.6686780270243
+    ],
+    "retarget": [
+     275.2,
+     3119.7,
+     null
+    ],
+    "prior": [
+     275.4,
+     3118.1,
+     null
+    ],
+    "target": [
+     275.2,
+     3120.8,
+     null
+    ]
+   },
+   "prior_residual_hz": [
+    0.3,
+    -2.7,
+    null
+   ],
+   "prior_max_abs_residual_hz": 2.7,
+   "prior_fit_stop": "converged",
+   "prior_shape": {
+    "glottis_cm2": 0.34,
+    "lips_cm2": 8.0,
+    "min_cm2": 0.3,
+    "min_at_segment": 27,
+    "min_at_cm_from_glottis": 9.06,
+    "max_cm2": 8.0,
+    "max_at_segment": 43,
+    "max_at_cm_from_glottis": 14.34,
+    "max_over_min": 26.67,
+    "n_interior_extrema": 1,
+    "max_adjacent_area_ratio": 2.11,
+    "narrow_run_cm": 2.97
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 17.66,
+     "max_abs_db": 34.8,
+     "bands_above_2db": 17,
+     "corr_delta": 0.922
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 0.51,
+     "max_abs_db": 2.6,
+     "bands_above_2db": 1,
+     "corr_delta": 0.882
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 17.63,
+     "max_abs_db": 35.2,
+     "bands_above_2db": 16,
+     "corr_delta": 0.93
+    }
+   }
+  },
+  {
+   "vowel": "o",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "o_300hz_current.wav",
+    "retarget": "o_300hz_retarget.wav",
+    "prior": "o_300hz_prior.wav",
+    "abab_prior_vs_current": "o_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "o_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "o_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     703.2066906850063,
+     1609.7910159057035,
+     3269.4994394378045
+    ],
+    "retarget": [
+     738.0,
+     1098.3,
+     3277.3
+    ],
+    "prior": [
+     738.3,
+     1099.3,
+     3272.7
+    ],
+    "target": [
+     738.1,
+     1098.1,
+     3275.9
+    ]
+   },
+   "prior_residual_hz": [
+    0.2,
+    1.2,
+    -3.2
+   ],
+   "prior_max_abs_residual_hz": 3.2,
+   "prior_fit_stop": "converged",
+   "prior_shape": {
+    "glottis_cm2": 2.511,
+    "lips_cm2": 2.634,
+    "min_cm2": 0.6,
+    "min_at_segment": 8,
+    "min_at_cm_from_glottis": 2.8,
+    "max_cm2": 8.0,
+    "max_at_segment": 25,
+    "max_at_cm_from_glottis": 8.4,
+    "max_over_min": 13.33,
+    "n_interior_extrema": 2,
+    "max_adjacent_area_ratio": 1.603,
+    "narrow_run_cm": 4.94
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.35,
+     "max_abs_db": 15.2,
+     "bands_above_2db": 15,
+     "corr_delta": 0.895
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 0.8,
+     "max_abs_db": 9.7,
+     "bands_above_2db": 2,
+     "corr_delta": 0.768
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 7.04,
+     "max_abs_db": 15.1,
+     "bands_above_2db": 15,
+     "corr_delta": 0.925
+    }
+   }
+  },
+  {
+   "vowel": "u",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "u_300hz_current.wav",
+    "retarget": "u_300hz_retarget.wav",
+    "prior": "u_300hz_prior.wav",
+    "abab_prior_vs_current": "u_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_retarget": "u_300hz_ABAB_prior_vs_retarget.wav",
+    "abab_retarget_vs_current": "u_300hz_ABAB_retarget_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     554.1845469464065,
+     1581.152850356059,
+     3339.6964296790384
+    ],
+    "retarget": [
+     311.4,
+     859.9,
+     3062.9
+    ],
+    "prior": [
+     311.4,
+     860.0,
+     3062.7
+    ],
+    "target": [
+     311.1,
+     859.4,
+     3062.5
+    ]
+   },
+   "prior_residual_hz": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "prior_max_abs_residual_hz": 0.6,
+   "prior_fit_stop": "converged",
+   "prior_shape": {
+    "glottis_cm2": 5.157,
+    "lips_cm2": 0.3,
+    "min_cm2": 0.3,
+    "min_at_segment": 40,
+    "min_at_cm_from_glottis": 13.35,
+    "max_cm2": 5.971,
+    "max_at_segment": 3,
+    "max_at_cm_from_glottis": 1.15,
+    "max_over_min": 19.9,
+    "n_interior_extrema": 5,
+    "max_adjacent_area_ratio": 2.246,
+    "narrow_run_cm": 1.65
+   },
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 25.28,
+     "max_abs_db": 44.0,
+     "bands_above_2db": 18,
+     "corr_delta": 0.889
+    },
+    "prior_vs_retarget": {
+     "mean_abs_db": 0.78,
+     "max_abs_db": 3.5,
+     "bands_above_2db": 2,
+     "corr_delta": 0.852
+    },
+    "retarget_vs_current": {
+     "mean_abs_db": 24.56,
+     "max_abs_db": 41.9,
+     "bands_above_2db": 18,
+     "corr_delta": 0.889
+    }
+   }
+  }
+ ],
+ "owner_verdict": {
+  "date": "2026-12-12",
+  "by": "owner",
+  "decision": "ACCEPT",
+  "level": "matched",
+  "question": "does the plausible female (L3) tract still sound as much like a Cantonese vowel as the unconstrained female fit, and more than the certified shape?",
+  "answer": "L3 and retarget both sound more like a Cantonese vowel than current; L3 and retarget sound almost the same, but for /e/ L3 sounds more like it than retarget",
+  "answer_original": "L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像",
+  "register_note": "F0 300 Hz (the register the owner found clearer in the male pass); female identity tract 0.145 m",
+  "blinding": "none - labelled A/B, direction question only",
+  "inverted_signal_gates": [],
+  "scope": "steady-state vowel layer at the female identity length; no claim on syllable/word identity. The verdict accepts the direction (L3 over retarget over current) for all five vowels and names /e/ for L3 over retarget. The 44-segment L3 tracts heard here are then written as 19-node carriers by the adoption (DECISION_LOG 2026-12-12 (f)); the acoustic distance between the heard tracts and those carriers is recorded in audition_yue_l3_female_carrier_out.json"
+ },
+ "caveats": [
+  "Listening aid, not evidence of correctness: L3 is one plausible member of a non-identified solution family, not the tract.",
+  "Labelled, not blinded; the verdict is about direction, not a preference threshold.",
+  "The female /i/ F3 anchor is missing in the registry, so /i/ is fitted on F1/F2 only; no value is imputed.",
+  "This pass renders at 0.145 m. The existing R6/R7 female-variant source layer renders at 0.16 m; the two are separate axes (DR section 8i) and this audition does not merge them.",
+  "The audition itself adopts nothing: L3 runs through the runtime with a process-local area override. The carrier adoption is a separate step (DECISION_LOG 2026-12-12 (f)).",
+  "`prior_fit_stop` per row: `converged` = the constraint set reaches the anchors, `stalled_no_gain`/`budget` = a boundary, so the residual shown is anatomical rather than arithmetic."
+ ]
+}

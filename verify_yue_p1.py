@@ -31,6 +31,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
@@ -211,7 +212,8 @@ def main() -> int:
         "checks": checks,
         "PASS": all_pass,
     }
-    (OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False), 'utf-8')
+    Path(OUT).write_text(json.dumps(payload, indent=1, ensure_ascii=False),
+                         encoding="utf-8")
     for name, c in checks.items():
         print("[yue-p1]", "PASS" if c["ok"] else "FAIL", name)
     print("YUE-P1", "PASS" if all_pass else "FAIL",

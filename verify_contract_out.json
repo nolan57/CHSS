@@ -1,8 +1,8 @@
 {
  "gate": "engine contract (sample-rate / determinism / A12 / PHN_DIM / geometry / runtime)",
  "schema": 1,
- "generated_utc": "2026-12-06T00:43:33.867646+00:00",
- "elapsed_s": 36.72,
+ "generated_utc": "2026-12-14T12:15:59.813989+00:00",
+ "elapsed_s": 61.737,
  "checks": [
   {
    "id": "SAMPLE_RATE_ROBUSTNESS",
@@ -12,7 +12,7 @@
   {
    "id": "DETERMINISM",
    "ok": true,
-   "detail": "two 44.1 kHz renders bit-identical (sha16 0e6bbbe958f040ae)"
+   "detail": "two 44.1 kHz renders bit-identical (sha16 689e5251167b66b3)"
   },
   {
    "id": "A12_BOUND",
@@ -40,5 +40,9 @@
    "detail": "one mono float32 buffer, n=13671 (no per-phoneme wav concatenation)"
   }
  ],
+ "canonical_voice": {
+  "decision": "D-YUE-03",
+  "tract_len_m": 0.145
+ },
  "PASS": true
 }

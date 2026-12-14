@@ -77,25 +77,33 @@ ARMS = ("current", "retarget", "prior")
 PAIRS = (("prior", "current"), ("prior", "retarget"), ("retarget", "current"))
 
 # ---------------------------------------------------------------- verdict
-# Left empty: this is the owner's ear on the female default candidate, a
-# separate listening decision from the male pass. Fill the same way as the
-# male evidence (decision, level, inverted SIGNAL gates) after listening.
+# The owner's ear, recorded 2026-12-12 on this labelled A/B (female pass), a
+# separate listening decision from the male pass.
 OWNER_VERDICT = {
-    "date": None,
+    "date": "2026-12-12",
     "by": "owner",
-    "decision": None,
-    "level": None,
+    "decision": "ACCEPT",
+    "level": "matched",
     "question": "does the plausible female (L3) tract still sound as much like "
                 "a Cantonese vowel as the unconstrained female fit, and more "
                 "than the certified shape?",
-    "answer": None,
+    "answer": "L3 and retarget both sound more like a Cantonese vowel than "
+              "current; L3 and retarget sound almost the same, but for /e/ L3 "
+              "sounds more like it than retarget",
+    "answer_original": "L3和retarget都比current更像，L3和retarget几乎一样，"
+                       "但/e/的发音，L3比retarget更像",
     "register_note": "F0 300 Hz (the register the owner found clearer in the "
                      "male pass); female identity tract 0.145 m",
     "blinding": "none - labelled A/B, direction question only",
     "inverted_signal_gates": [],
     "scope": "steady-state vowel layer at the female identity length; no claim "
-             "on syllable/word identity; no area function adopted by this "
-             "verdict",
+             "on syllable/word identity. The verdict accepts the direction "
+             "(L3 over retarget over current) for all five vowels and names "
+             "/e/ for L3 over retarget. The 44-segment L3 tracts heard here "
+             "are then written as 19-node carriers by the adoption "
+             "(DECISION_LOG 2026-12-12 (f)); the acoustic distance between "
+             "the heard tracts and those carriers is recorded in "
+             "audition_yue_l3_female_carrier_out.json",
 }
 
 
@@ -233,9 +241,11 @@ def main() -> int:
                       f"`{r['files']['abab_prior_vs_current']}`",
                       f"- ABAB prior/retarget: "
                       f"`{r['files']['abab_prior_vs_retarget']}`", ""]
-    lines += ["## Verdict fields (owner)", "",
-              "ACCEPT / REJECT / UNDECIDED, `level: matched | not matched`, "
-              "and any inverted SIGNAL gate.", ""]
+    vd = OWNER_VERDICT
+    lines += ["## Verdict (owner)", "",
+              f"- {vd['date']}: **{vd['decision']}**, level `{vd['level']}`",
+              f"- {vd['answer']}",
+              f"- 原话：{vd['answer_original']}", ""]
     (AUDIO_DIR / "listen.md").write_text("\n".join(lines), encoding="utf-8")
 
     html = ["<!doctype html><meta charset='utf-8'>",
@@ -246,7 +256,9 @@ def main() -> int:
             "<h1>Female vowel areas - prior / retarget / current</h1>",
             f"<p>0.145 m, F0 300 Hz. Only the areas change. <small>current = "
             "certified zh; retarget = female L0 (unconstrained); prior = "
-            "female L3. Nothing adopted.</small></p>"]
+            "female L3.</small></p>",
+            f"<p>Owner verdict {vd['date']}: <b>{vd['decision']}</b> "
+            f"(level {vd['level']}) - {vd['answer']}</p>"]
     for f0 in F0S:
         html.append(f"<h2>F0 {int(f0)} Hz</h2>")
         html.append("<table><tr><th>vowel</th><th>current</th>"
@@ -319,7 +331,9 @@ def main() -> int:
             "This pass renders at 0.145 m. The existing R6/R7 female-variant "
             "source layer renders at 0.16 m; the two are separate axes (DR "
             "section 8i) and this audition does not merge them.",
-            "L3 still runs the certified runtime; no pcf1/engine/golden change.",
+            "The audition itself adopts nothing: L3 runs through the runtime "
+            "with a process-local area override. The carrier adoption is a "
+            "separate step (DECISION_LOG 2026-12-12 (f)).",
             "`prior_fit_stop` per row: `converged` = the constraint set reaches "
             "the anchors, `stalled_no_gain`/`budget` = a boundary, so the "
             "residual shown is anatomical rather than arithmetic.",

@@ -21,6 +21,13 @@ rate.  meta carries: event_source, event_node_t, source_gain_t, f0_t_hz,
 nasal_areas_t.  A channel absent from meta => the renderer path for it is
 byte-identical to the pre-extension behaviour.
 
+Canonical voice (DECISION_LOG 2026-12-12 (f), D-YUE-03): female, identity
+tract 0.145 m.  Final areas come from `canonical_a44_of` — the adopted L3
+carriers (pcf1_yue_l3_female.json) for a/e/i/o/u, the zh geo-lib profile for
+every other final — and `render_sentence` renders them at
+CANONICAL_TRACT_LEN.  `a44_of`, LAT_RATE and the KL renderer default keep the
+0.175 m research length for the CV / song paths.
+
 Usage:
   from render_sentence_runtime import build_sentence, render_sentence
   traj = build_sentence([{"onset": "m", "final": "a", "tone": 4}, ...],
@@ -55,7 +62,18 @@ from render_audition_runtime import (
 from phoneme_component import component_from_pcf1, P13IdentityContract
 
 FRAME_MS = 5.0
+# Research lattice (0.175 m, 86.5 kHz): the CV and song paths build their meta
+# channels here and `kl_renderer.DEFAULT_PARAMS["tract_len"]` still renders
+# here, so every stored research reference keeps its length.
 LAT_RATE = 44 * 344.0 / 0.175          # 86.5 kHz lattice
+# Canonical voice (owner ruling 2026-12-12 (d); adoption DECISION_LOG
+# 2026-12-12 (f), D-YUE-03): female, identity tract 0.145 m. It lives on the
+# sentence path. The carriers in L3F_CARRIER were solved and auditioned at
+# this length, so areas and length travel together: a carrier rendered at
+# another length is not the heard voice.
+CANONICAL_TRACT_LEN = 0.145
+CANONICAL_LAT_RATE = 44 * 344.0 / CANONICAL_TRACT_LEN
+L3F_CARRIER = "pcf1_yue_l3_female.json"
 N_NASAL = 28
 VELUM_IDX = 22
 NASAL_PORT_OPEN = 3.0e-5              # m^2 (0.3 cm^2 velar port)
@@ -116,6 +134,39 @@ def a44_of(key):
     return _a44_cache[key]
 
 
+_L3F = None
+
+
+def _l3f():
+    global _L3F
+    if _L3F is None:
+        _L3F = json.load(open(os.path.join(BASE, L3F_CARRIER),
+                              encoding="utf-8"))
+    return _L3F
+
+
+def canonical_a44_of(key):
+    """Canonical sentence-path carrier (44,) in m^2 (raw, no posture).
+
+    The female L3 member at the identity length when `key` is covered by the
+    adopted carrier, else the zh geo-lib profile (`a44_of`). A value already
+    in `_a44_cache` wins: the audition scripts inject the arm under test
+    there. Valid only when rendered at CANONICAL_TRACT_LEN.
+    """
+    if key in _a44_cache:
+        return _a44_cache[key]
+    comps = _l3f()["components"]
+    if key not in comps:
+        return a44_of(key)
+    _a44_cache[key] = np.clip(
+        np.asarray(comps[key]["a44_cm2"], dtype=np.float64), 0.3e-4, None)
+    return _a44_cache[key]
+
+
+def _lat_rate_of(tract_len):
+    return 44 * 344.0 / float(tract_len)
+
+
 def _with_posture(geom, place):
     posture = PLACE_POSTURE.get(place) if place else None
     if posture is None:
@@ -141,10 +192,12 @@ def _node_of(place):
     return node
 
 
-def _make_burst(place, aspirated, n_b):
+def _make_burst(place, aspirated, n_b, lat_rate=None):
     """Place-shaped, band-limited burst with dB-linear attack (same shaping
     law as build_cv_trajectory: deterministic seed per place, current
-    registered bands). Returns (n_b,) float64 normalized to peak 1."""
+    registered bands). Returns (n_b,) float64 normalized to peak 1.
+
+    lat_rate: the lattice the burst is synthesized on; None = LAT_RATE."""
     n_b = max(1, int(n_b))
     seed = PLACE_BAND_SEED.get(place, 11)
     rng = np.random.default_rng(seed)
@@ -152,11 +205,12 @@ def _make_burst(place, aspirated, n_b):
     band_key = place + ("_asp" if aspirated else "")
     band = PLACE_BURST_BAND_HZ.get(
         band_key, PLACE_BURST_BAND_HZ.get(place, (400.0, 3000.0)))
-    return _shape_burst(noise, band, n_b, aspirated)
+    return _shape_burst(noise, band, n_b, aspirated, lat_rate)
 
 
-def _burst_attack(n_b):
-    n_a = max(1, min(int(round(BURST_ATTACK_MS / 1000.0 * LAT_RATE)), n_b))
+def _burst_attack(n_b, lat_rate=None):
+    lr = LAT_RATE if lat_rate is None else lat_rate
+    n_a = max(1, min(int(round(BURST_ATTACK_MS / 1000.0 * lr)), n_b))
     att = np.ones(n_b, dtype=np.float64)
     u = np.arange(n_a, dtype=np.float64) / max(n_a - 1, 1)
     att[:n_a] = 10.0 ** (BURST_START_DB * (1.0 - u) / 20.0)
@@ -165,15 +219,16 @@ def _burst_attack(n_b):
     # below L185); in a near-silent closure that first sample alone trips
     # the click detector (3161/3162). One millisecond of linear fade to
     # the -6 dB start: below the perceptual floor, kills the step.
-    n_f = max(1, min(int(round(0.001 * LAT_RATE)), n_b // 4))
+    n_f = max(1, min(int(round(0.001 * lr)), n_b // 4))
     att[:n_f] *= np.arange(n_f, dtype=np.float64) / n_f
     return att
 
 
-def _shape_burst(noise, band, n_b, aspirated):
+def _shape_burst(noise, band, n_b, aspirated, lat_rate=None):
+    lr = LAT_RATE if lat_rate is None else lat_rate
     nfft = 1 << int(np.ceil(np.log2(max(n_b, 16) * 4)))
     F = np.fft.rfft(noise, nfft)
-    f = np.fft.rfftfreq(nfft, d=1.0 / LAT_RATE)
+    f = np.fft.rfftfreq(nfft, d=1.0 / lr)
     lo, hi = band
     gain = np.zeros_like(f)
     gain[(f >= lo) & (f <= hi)] = 1.0
@@ -187,12 +242,12 @@ def _shape_burst(noise, band, n_b, aspirated):
     pk = float(np.max(np.abs(shaped)))
     if pk > 1e-12:
         shaped = shaped / pk
-    att = _burst_attack(n_b)
+    att = _burst_attack(n_b, lr)
     # release-open fade (2026-10-31 click fix): the registered attack starts
-    # at BURST_START_DB (-6 dB) INSTANTLY — a step from silence, audible as
-    # a tick in sentence context (measured at 1.605 s). A 2 ms raised-cosine
+    # at BURST_START_DB (-6 dB) INSTANTLY — a step from silence, audible as a
+    # tick in sentence context (measured at 1.605 s). A 2 ms raised-cosine
     # fade-in precedes the registered attack without touching it.
-    n_f = max(1, min(int(0.002 * LAT_RATE), n_b))
+    n_f = max(1, min(int(0.002 * lr), n_b))
     att = att * np.concatenate([0.5 * (1 - np.cos(np.pi * np.arange(n_f) / n_f)),
                                 np.ones(n_b - n_f)])
     burst = att * shaped
@@ -200,10 +255,11 @@ def _shape_burst(noise, band, n_b, aspirated):
     return burst / bpk if bpk > 1e-12 else burst
 
 
-def _band_noise(noise, lo, hi):
+def _band_noise(noise, lo, hi, lat_rate=None):
+    lr = LAT_RATE if lat_rate is None else lat_rate
     nfft = 1 << int(np.ceil(np.log2(max(noise.size, 16) * 4)))
     F = np.fft.rfft(noise, nfft)
-    f = np.fft.rfftfreq(nfft, d=1.0 / LAT_RATE)
+    f = np.fft.rfftfreq(nfft, d=1.0 / lr)
     gain = ((f >= lo) & (f <= hi)).astype(np.float64)
     shaped = np.fft.irfft(F * gain, nfft)[:noise.size]
     pk = float(np.max(np.abs(shaped)))
@@ -253,7 +309,7 @@ class _Timeline:
 
 
 def build_sentence(syllables, base_f0=340.0, sentence_id="S",
-                   template=None):
+                   template=None, tract_len=None):
     """Assemble one sentence trajectory.
 
     syllables: list of dicts:
@@ -266,9 +322,17 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
     REAL native clip. When given, ALL prosody (durations, F0 contour,
     amplitude envelope) comes from the sample; base_f0/tone registers
     are ignored. Without a template the parametric path (gates) runs.
+
+    tract_len: the identity tract length the meta channels are built for;
+    None = CANONICAL_TRACT_LEN (the female voice). Render the trajectory at
+    the same length (`render_sentence(traj, tract_len=...)`): the renderer
+    refuses an `event_node_t` sized for another lattice.
     """
+    lat_rate = (CANONICAL_LAT_RATE if tract_len is None
+                else _lat_rate_of(tract_len))
     if template is not None:
-        return _build_from_template(syllables, template, sentence_id)
+        return _build_from_template(syllables, template, sentence_id,
+                                    lat_rate)
     tl = _Timeline(base_f0, sentence_id)
     tl.specs = [dict(s) for s in syllables]
     prev_geom = None            # geometry of the last frame of prev syllable
@@ -279,7 +343,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
         tone = int(syl.get("tone", 1))
         coda = syl.get("coda")
         asp = bool(syl.get("aspirated", False))
-        a_v_raw = a44_of(final)
+        a_v_raw = canonical_a44_of(final)
         reg0, reg1 = TONE_REGISTERS[tone]
         i_syl0 = tl.n_frames
 
@@ -376,7 +440,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
         elif onset in ("w", "j"):
             a_v = a_v_raw
             src_final = "u" if onset == "w" else "i"
-            a_g = a44_of(src_final)
+            a_g = canonical_a44_of(src_final)
             n_g = tl.nfr(50.0)
             for i in range(n_g):
                 u = (i + 1) / n_g
@@ -413,23 +477,33 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
             u = (k - i0) / max(1, n - 1)
             tl.f0_frames[k] = tl.base_f0 * (reg0 + u * (reg1 - reg0))
 
-    return _finalize_timeline(tl, envelope_base=None)
+    return _finalize_timeline(tl, envelope_base=None, lat_rate=lat_rate,
+                              shape_rate=lat_rate)
 
 
 def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
-                       lat_rate=None):
+                       lat_rate=None, shape_rate=None):
     """Lattice-rate meta channels + trajectory (shared by the parametric
     and template paths).
 
     envelope_base: per-frame amplitude targets (template mode — measured
     from the native sample). None (parametric/gate path) keeps the
     committed v2 semantics: unit gain, stop closures floored.
-    lat_rate: the lattice rate for the meta-channel index math — the
-    default LAT_RATE (86.5 kHz) for the certified 0.175 m tract; the
-    female-variant path passes the 0.16 m rate (94600).
+    lat_rate: the lattice rate for the meta-channel index math. None =
+        LAT_RATE (the 0.175 m research lattice); the female-variant song
+        path passes the 0.16 m rate (94600); the canonical sentence path
+        passes CANONICAL_LAT_RATE.
+    shape_rate: the lattice the burst and noise waveforms are synthesized
+        on. None = LAT_RATE, which is what every caller had before the
+        female voice adoption (the song path's variant included), so those
+        renders stay byte-identical. The canonical sentence path passes
+        CANONICAL_LAT_RATE: its waveforms are synthesized on the lattice
+        that plays them.
     """
     if lat_rate is None:
         lat_rate = LAT_RATE
+    if shape_rate is None:
+        shape_rate = LAT_RATE
     # ---- lattice-rate meta channels ----
     duration_ms = tl.frames_ms()
     n_lat = int(round(duration_ms / 1000.0 * lat_rate))
@@ -607,7 +681,7 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
         s0 = int(round(rel_ms / 1000.0 * lat_rate))
         n_b = max(1, int((BURST_ATTACK_MS + BURST_HOLD_MS) / 1000.0 * lat_rate))
         s1 = min(n_lat, s0 + n_b)
-        burst = _make_burst(place, asp, n_b)[: s1 - s0]
+        burst = _make_burst(place, asp, n_b, shape_rate)[: s1 - s0]
         ev[s0:s1] = EVENT_GAIN * ev_scale * burst
         node_t[s0:s1] = node
         # burst-tail RELEASE (2026-10-31 clicks 专项 fix): the injection
@@ -637,7 +711,7 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
         # white 500-5000 Hz at 0.8 — read as harsh/strained; real [h] is
         # low-frequency-dominant turbulent flow) — lowpass 2 kHz, softer
         noise = _band_noise(rng.standard_normal(n_b), band[0],
-                            min(band[1], 2000.0))
+                            min(band[1], 2000.0), shape_rate)
         from scipy.signal import butter as _butter, filtfilt as _filtfilt
         b_, a_ = _butter(2, 2000.0 / (lat_rate / 2), btype="low")
         noise = _filtfilt(b_, a_, noise)
@@ -690,7 +764,8 @@ def _finalize_timeline(tl, envelope_base=None, extra_meta=None,
     return traj
 
 
-def _build_from_template(syllables, template, sentence_id):
+def _build_from_template(syllables, template, sentence_id,
+                         lat_rate=CANONICAL_LAT_RATE):
     """Template-driven assembly (principal ruling 2026-10-30): EVERY prosodic
     quantity is measured from the native clip — per-syllable spans
     (ForcedAligner), F0(t) (pyin), RMS envelope. Our contribution is the
@@ -715,7 +790,7 @@ def _build_from_template(syllables, template, sentence_id):
         final = syl["final"]
         coda = syl.get("coda")
         asp = bool(syl.get("aspirated", False))
-        a_v_raw = a44_of(final)
+        a_v_raw = canonical_a44_of(final)
 
         i0 = int(round(float(sp["t0"]) * 1000.0 / fms))
         i1 = int(round(float(sp["t1"]) * 1000.0 / fms))
@@ -819,7 +894,7 @@ def _build_from_template(syllables, template, sentence_id):
             if onset == "h":
                 tl.noise_events.append((s0_ms, s0_ms + n_on * fms,
                                         "laryngeal", _node_of("velar")))
-            a_g = a_v * 0.9 if onset == "h" else a44_of(
+            a_g = a_v * 0.9 if onset == "h" else canonical_a44_of(
                 "u" if onset == "w" else "i")
             for k in range(n_on):
                 u = (k + 1) / n_on
@@ -892,12 +967,22 @@ def _build_from_template(syllables, template, sentence_id):
                                  "text": template.get("text"),
                                  "jyutping": template.get("jyutping"),
                                  "f0_median": template.get("f0_median"),
-                                 "source": template.get("source")}})
+                                 "source": template.get("source")}},
+        lat_rate=lat_rate, shape_rate=lat_rate)
+
+
+def _render_at(traj, f0_regime, tract_len):
+    """Render through `render_traj` at the canonical voice length (or the
+    length the caller built the trajectory for)."""
+    return rar.render_traj(
+        traj, f0_regime=f0_regime,
+        params_update={"tract_len": CANONICAL_TRACT_LEN if tract_len is None
+                       else float(tract_len)})
 
 
 def render_sentence_calibrated(syllables, template, sentence_id,
                                f0_regime="sentence", max_iters=4,
-                               tol_db=1.5):
+                               tol_db=1.5, tract_len=None):
     """Closed-loop loudness-contour equalization against the template
     (2026-10-31 diagnosis): the KL waveguide's per-vowel transfer differs
     by up to ~20 dB (steady-state: /i/@263 Hz vs /ei/@220 Hz), so the
@@ -915,10 +1000,11 @@ def render_sentence_calibrated(syllables, template, sentence_id,
     values.
     """
     traj = build_sentence(syllables, template=template,
-                          sentence_id=sentence_id)
+                          sentence_id=sentence_id, tract_len=tract_len)
     spans = template["syllables"]
     sr = 44100.0
-    lat = 44 * 344.0 / 0.175
+    lat = (CANONICAL_LAT_RATE if tract_len is None
+           else _lat_rate_of(tract_len))
     n_sp = len(spans)
 
     def rms_seg(sig, a, b):
@@ -944,7 +1030,7 @@ def render_sentence_calibrated(syllables, template, sentence_id,
     history = []
     y = None
     for it in range(max_iters):
-        y, buf, st = render_traj(traj, f0_regime=f0_regime)
+        y, buf, st = _render_at(traj, f0_regime, tract_len)
         y = np.asarray(y, dtype=np.float64)
         render_rms = np.array([
             max(rms_seg(y, a + 0.2 * (b - a), a + 0.8 * (b - a)), 1e-9)
@@ -988,7 +1074,7 @@ def render_sentence_calibrated(syllables, template, sentence_id,
 
 
 def render_sentence_template_final(syllables, template, sentence_id,
-                                   f0_regime="sentence"):
+                                   f0_regime="sentence", tract_len=None):
     """Feedforward + ONE measured correction pass (2026-10-31): the steady
     transfer table predicts the in-sentence per-vowel transfer to ~±7 dB
     (coarticulation/coda context the table cannot see). After the
@@ -999,12 +1085,13 @@ def render_sentence_template_final(syllables, template, sentence_id,
     BEFORE applying... the residual global scale is re-fit after render).
     Deterministic; target = the native clip's own contour."""
     traj = build_sentence(syllables, template=template,
-                          sentence_id=sentence_id)
-    y1, _b, _s = render_traj(traj, f0_regime=f0_regime)
+                          sentence_id=sentence_id, tract_len=tract_len)
+    y1, _b, _s = _render_at(traj, f0_regime, tract_len)
     y1 = np.asarray(y1, dtype=np.float64)
     spans = template["syllables"]
     sr = 44100.0
-    lat = 44 * 344.0 / 0.175
+    lat = (CANONICAL_LAT_RATE if tract_len is None
+           else _lat_rate_of(tract_len))
 
     def rms_seg(sig, a, b):
         i0 = max(0, int(a * sr)); i1 = min(sig.size, int(b * sr))
@@ -1033,7 +1120,7 @@ def render_sentence_template_final(syllables, template, sentence_id,
         "per_syllable_gain": [round(float(g), 4) for g in corr],
         "render1_rms_dbfs": [round(20 * np.log10(r), 2) for r in render1],
     }
-    y2, buf, st = render_traj(traj, f0_regime=f0_regime)
+    y2, buf, st = _render_at(traj, f0_regime, tract_len)
     # global least-squares refit of the absolute scale to the template
     y2 = np.asarray(y2, dtype=np.float64)
     r2 = np.array([max(rms_seg(y2, a + 0.25 * (b - a), a + 0.75 * (b - a)),
@@ -1046,9 +1133,10 @@ def render_sentence_template_final(syllables, template, sentence_id,
     return y2, buf, st, corr
 
 
-def render_sentence(traj, f0_regime="sentence"):
-    """Render one sentence trajectory through the KL renderer."""
-    return rar.render_traj(traj, f0_regime=f0_regime)
+def render_sentence(traj, f0_regime="sentence", tract_len=None):
+    """Render one sentence trajectory through the KL renderer, at the
+    canonical voice length unless the caller built it for another."""
+    return _render_at(traj, f0_regime, tract_len)
 
 
 def smoke() -> int:

@@ -1,0 +1,32 @@
+L0 /a/ target [890, 1328, 2599]  got [890, 1328, 2600]  max|d|   1.4 Hz  ratio  16.8  start certified  stop converged  (66s)
+L0 /e/ target [440, 1807, 2665]  got [440, 1806, 2667]  max|d|   2.2 Hz  ratio   3.8  start certified  stop converged  (54s)
+L0 /i/ target [243, 2219, 3119]  got [243, 2218, 3119]  max|d|   0.9 Hz  ratio  22.6  start certified  stop converged  (66s)
+L0 /o/ target [457, 773, 2683]  got [457, 774, 2685]  max|d|   1.9 Hz  ratio  19.3  start certified  stop converged  (72s)
+L0 /u/ target [315, 884, 2580]  got [315, 884, 2580]  max|d|   0.7 Hz  ratio  21.1  start certified  stop converged  (84s)
+L1 /a/ target [890, 1328, 2599]  got [890, 1328, 2601]  max|d|   2.3 Hz  ratio  16.3  min@  0.60cm  glottis dev 0.99  site_ok True  stop converged  start certified  (115s)
+L1 /e/ target [440, 1807, 2665]  got [440, 1806, 2667]  max|d|   2.2 Hz  ratio   3.8  min@  9.74cm  glottis dev 0.24  site_ok False  stop converged  start certified  (54s)
+L1 /i/ target [243, 2219, 3119]  got [243, 2217, 3119]  max|d|   1.9 Hz  ratio  18.3  min@  0.20cm  glottis dev 0.82  site_ok True  stop converged  start certified  (162s)
+L1 /o/ target [457, 773, 2683]  got [457, 774, 2680]  max|d|   2.6 Hz  ratio  13.3  min@  4.97cm  glottis dev 1.44  site_ok True  stop converged  start certified  (102s)
+L1 /u/ target [315, 884, 2580]  got [315, 884, 2580]  max|d|   0.7 Hz  ratio  21.1  min@ 17.30cm  glottis dev 1.15  site_ok True  stop converged  start certified  (84s)
+L2 /a/ target [890, 1328, 2599]  got [889, 1328, 2601]  max|d|   2.4 Hz  ratio  17.9  min@  0.20cm  glottis dev 0.69  site_ok True  stop converged  start certified  (194s)
+L2 /e/ target [440, 1807, 2665]  got [440, 1806, 2667]  max|d|   2.2 Hz  ratio   3.8  min@  9.74cm  glottis dev 0.24  site_ok False  stop converged  start certified  (54s)
+L2 /i/ target [243, 2219, 3119]  got [243, 2217, 3119]  max|d|   2.0 Hz  ratio  17.6  min@  0.60cm  glottis dev 0.69  site_ok True  stop converged  start certified  (160s)
+L2 /o/ target [457, 773, 2683]  got [457, 774, 2680]  max|d|   2.6 Hz  ratio  13.3  min@  3.78cm  glottis dev 0.69  site_ok True  stop converged  start certified  (142s)
+L2 /u/ target [315, 884, 2580]  got [315, 884, 2580]  max|d|   0.3 Hz  ratio  19.3  min@ 17.30cm  glottis dev 0.69  site_ok True  stop converged  start certified  (97s)
+L3 /a/ target [890, 1328, 2599]  got [889, 1328, 2601]  max|d|   2.4 Hz  ratio  17.9  min@  0.20cm  glottis dev 0.69  site_ok True  stop converged  start certified  (192s)
+L3 /e/ target [440, 1807, 2665]  got [440, 1806, 2666]  max|d|   0.9 Hz  ratio   3.4  min@ 12.93cm  glottis dev 0.23  site_ok True  stop converged  start certified  (53s)
+L3 /i/ target [243, 2219, 3119]  got [243, 2217, 3119]  max|d|   2.0 Hz  ratio  17.6  min@  0.60cm  glottis dev 0.69  site_ok True  stop converged  start certified  (175s)
+L3 /o/ target [457, 773, 2683]  got [457, 774, 2680]  max|d|   2.5 Hz  ratio  13.3  min@  3.78cm  glottis dev 0.69  site_ok True  stop converged  start certified  (157s)
+L3 /u/ target [315, 884, 2580]  got [315, 884, 2580]  max|d|   0.3 Hz  ratio  19.3  min@ 17.30cm  glottis dev 0.69  site_ok True  stop converged  start certified  (96s)
+L4 /a/ target [890, 1328, 2599]  got [819, 1238, 2572]  max|d|  90.1 Hz  ratio  13.3  min@  2.19cm  glottis dev 0.00  site_ok True  stop stalled_no_gain  start certified  (932s)
+L4 /e/ target [440, 1807, 2665]  got [440, 1806, 2666]  max|d|   0.7 Hz  ratio   3.2  min@ 12.93cm  glottis dev 0.00  site_ok True  stop converged  start certified  (53s)
+L4 /i/ target [243, 2219, 3119]  got [243, 2217, 3119]  max|d|   2.0 Hz  ratio  17.9  min@ 12.53cm  glottis dev 0.00  site_ok True  stop converged  start certified  (297s)
+L4 /o/ target [457, 773, 2683]  got [457, 774, 2681]  max|d|   2.3 Hz  ratio  13.7  min@  9.35cm  glottis dev 0.00  site_ok True  stop converged  start certified  (189s)
+L4 /u/ target [315, 884, 2580]  got [315, 884, 2580]  max|d|   0.3 Hz  ratio  10.7  min@ 15.71cm  glottis dev 0.00  site_ok True  stop converged  start certified  (260s)
+
+max |dF| by level: {'L0': np.float64(2.2), 'L1': np.float64(2.6), 'L2': np.float64(2.6), 'L3': np.float64(2.5), 'L4': np.float64(90.1)}
+all within 1% by level: {'L0': True, 'L1': True, 'L2': True, 'L3': True, 'L4': False}
+max ratio by level: {'L0': 22.63, 'L1': 21.08, 'L2': 19.29, 'L3': 19.29, 'L4': 17.93}
+rows not converged: 1 / 25
+
+wrote D:\Docs\SS\DSS_project\analyze_vowel_prior_retarget_out.json

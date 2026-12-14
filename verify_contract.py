@@ -60,17 +60,21 @@ def main():
     from dss_runtime import RuntimeContext, RuntimeState
     from kl_renderer import KLRenderer, DEFAULT_PARAMS
     from render_audition_runtime import LF
-    from render_sentence_runtime import build_sentence
+    import render_sentence_runtime as rsr
     from m6_resnet import ALPHA_MAX
 
-    traj = build_sentence([{"onset": "m", "final": "a", "tone": 1}], base_f0=220.0,
-                          sentence_id="CONTRACT")
+    # The trajectory is built for the canonical voice length (its meta
+    # channels live on that lattice), so it is rendered at that length —
+    # the same pairing `render_sentence` uses.
+    traj = rsr.build_sentence([{"onset": "m", "final": "a", "tone": 1}],
+                              base_f0=220.0, sentence_id="CONTRACT")
     dur_s = traj.duration_ms / 1000.0
 
     def render(sr):
         ctx = RuntimeContext(sample_rate=sr, renderer_id="kl44")
         st = RuntimeState()
-        r = KLRenderer(params=dict(DEFAULT_PARAMS), lf_controls=dict(LF))
+        params = {**DEFAULT_PARAMS, "tract_len": rsr.CANONICAL_TRACT_LEN}
+        r = KLRenderer(params=params, lf_controls=dict(LF))
         r.prepare(ctx, st)
         buf = r.render(traj, ctx, st)
         r.finalize()
@@ -150,6 +154,8 @@ def main():
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_s": round(time.time() - t0, 3),
         "checks": CHECKS,
+        "canonical_voice": {"decision": "D-YUE-03",
+                            "tract_len_m": rsr.CANONICAL_TRACT_LEN},
         "PASS": passed,
     }
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:

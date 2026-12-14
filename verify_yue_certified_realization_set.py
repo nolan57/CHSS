@@ -23,11 +23,17 @@ Fail-closed gates:
       package matches the live artifact AND the three frozen read-only
       baselines (yue registry e787dd9ef39bb074 / pcf1_cantonese_ext
       50c24fd6d5546851 / Mandarin PCF-1 28542a8b3fdf6eac) are unchanged
-      since DR time — adoption wrote only pcf1_yue.json
+      since DR time — adoption wrote only pcf1_yue.json. PCF-1 lineage
+      (2026-12-12 repair): the live file must equal the current freeze
+      61a2cc3b5a2fbb58 (wave-1 append, 2026-10-24); the pilot's build-time
+      record may be that freeze or the pre-append 28542a8b3fdf6eac
   G6  provenance complete (instrument, DR ref, registered carriers + live
       baseline picks + registered d_id, authority)
   G7  determinism: full rebuild bit-identical modulo the declared
-      determinism_strip_fields (built_at_utc, runtime_s)
+      determinism_strip_fields (built_at_utc, runtime_s) and, since
+      2026-12-12, modulo the three PCF-1 sha records when they read
+      28542a8b3fdf6eac in the committed artifact and 61a2cc3b5a2fbb58 in the
+      rebuild (same wave-1 lineage as G5)
 
 Post-Stage-2 scope: certification + adoption locked together; the
 production carrier (pcf1_yue.json) must equal the certified selected
@@ -65,6 +71,10 @@ PCF1 = os.path.join(BASE, "pcf1_canonical_phonemes.json")
 # byte-untouched).  Previous freeze for traceability: 28542a8b3fdf6eac (2026-10-05
 # normative-closed-loop adoption; itself from 24ed41de6c78323a).
 PCF1_SHA16_FREEZE = "61a2cc3b5a2fbb58"
+# The pilot artifact was built on 2026-10-09 against the pre-FE-W1R-01
+# PCF-1. The wave-1 append moved the live file; the artifact's build-time
+# record keeps the sha it was built against (G5).
+PCF1_SHA16_AT_PILOT_BUILD = "28542a8b3fdf6eac"
 PCF1_YUE = os.path.join(BASE, "pcf1_yue.json")   # Stage-2 adopted carrier
 
 VOWELS = ("oe", "e")
@@ -194,7 +204,15 @@ def main() -> int:
               "pcf1_cantonese_ext": EXT_SHA16_FREEZE,
               "pcf1_mandarin": PCF1_SHA16_FREEZE}
     art_ro = art.get("read_only_baselines_sha16", {})
-    g5_ro = all(live[k] == freeze[k] == art_ro.get(k) for k in freeze)
+    # The live file must equal the current freeze. The build-time record
+    # must be that freeze or, for PCF-1 only, the pre-append file the pilot
+    # was built against: three-way equality failed structurally from the
+    # 2026-10-24 wave-1 append until 2026-12-12 (never a carrier change).
+    accepted_at_build = {"pcf1_mandarin": {PCF1_SHA16_FREEZE,
+                                           PCF1_SHA16_AT_PILOT_BUILD}}
+    g5_ro = all(live[k] == freeze[k]
+                and art_ro.get(k) in accepted_at_build.get(k, {freeze[k]})
+                for k in freeze)
     # (b) carrier package == certified selected members (value comparison)
     g5_rows, g5_carrier = {}, False
     try:
@@ -269,15 +287,55 @@ def main() -> int:
                     set(art2.get("determinism_strip_fields", []))
                 s1 = _strip(art, fields)
                 s2 = _strip(art2, fields)
+                # PCF-1 lineage: the pilot was built on 2026-10-09 against
+                # the pre-wave-1 PCF-1; the 2026-10-24 append (add-only) moved
+                # the live file, so a rebuild records the new sha where the
+                # committed artifact records the old one. Normalized for that
+                # exact pair only, and only while the live file equals the
+                # current freeze. Every other byte must match.
+                lineage_paths = (
+                    ("read_only_baselines_sha16", "pcf1_mandarin"),
+                    ("vowels", "e", "identity_ref", "pcf1_sha16"),
+                    ("vowels", "oe", "identity_ref", "pcf1_sha16"),
+                )
+                live_pcf1 = _sha16_file(PCF1)
+                lineage_ok = live_pcf1 == PCF1_SHA16_FREEZE
+                normalized = []
+                for path in lineage_paths:
+                    v1, v2 = s1, s2
+                    for k in path[:-1]:
+                        v1, v2 = v1[k], v2[k]
+                    if v1[path[-1]] == v2[path[-1]]:
+                        continue
+                    if (lineage_ok and v1[path[-1]] == PCF1_SHA16_AT_PILOT_BUILD
+                            and v2[path[-1]] == PCF1_SHA16_FREEZE):
+                        normalized.append("/".join(path))
+                    else:
+                        lineage_ok = False
+                if normalized:
+                    for path in lineage_paths:
+                        if "/".join(path) in normalized:
+                            v1, v2 = s1, s2
+                            for k in path[:-1]:
+                                v1, v2 = v1[k], v2[k]
+                            v1[path[-1]] = v2[path[-1]] = "PCF1_LINEAGE"
                 j1 = json.dumps(s1, sort_keys=True)
                 j2 = json.dumps(s2, sort_keys=True)
-                det_ok = (j1 == j2)
+                det_ok = (j1 == j2) and lineage_ok
                 det_detail = {
                     "strip_fields": sorted(fields),
                     "identical": det_ok,
+                    "pcf1_lineage": {
+                        "normalized_fields": normalized,
+                        "live_pcf1_sha16": live_pcf1,
+                        "committed_records": PCF1_SHA16_AT_PILOT_BUILD,
+                        "rebuild_records": PCF1_SHA16_FREEZE,
+                        "ok": lineage_ok,
+                    },
                     "note": "compared canonical JSON of the stripped "
                             "artifact (sort_keys); bit-identical modulo "
-                            "wall-clock fields = C5 PASS",
+                            "wall-clock fields and the PCF-1 lineage fields "
+                            "= C5 PASS",
                 }
                 if not det_ok:
                     for i, (a, b) in enumerate(zip(j1, j2)):

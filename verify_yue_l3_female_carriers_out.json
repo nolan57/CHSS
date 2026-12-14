@@ -1,0 +1,384 @@
+{
+ "phase": "Yue L3 female carrier gate (D-YUE-03): the adopted carriers, their listening evidence, and the sentence path that plays them",
+ "dr": "docs/design/DSS_Word_Syllable_Instrument_DR_2026-12-10.md",
+ "date": "2026-12-14T12:14:52Z",
+ "artifact": "pcf1_yue_l3_female.json",
+ "checks": {
+  "G1_artifact_loadable": {
+   "ok": true,
+   "computed": true,
+   "detail": "D:\\Docs\\SS\\DSS_project\\pcf1_yue_l3_female.json"
+  },
+  "G1_schema_complete": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "schema": "pcf1-yue-l3-female/1.0",
+    "decision": "D-YUE-03",
+    "dr_match": true,
+    "identity_tract_len_m": 0.145,
+    "adopted": [
+     "a",
+     "e",
+     "i",
+     "o",
+     "u"
+    ]
+   }
+  },
+  "G2_carrier_formula": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "formula": "a44_cm2 == clip(GeometryAdapter.B @ a19_cm2, 5e-6, 2e-3)",
+    "B_equals_bspline_npy": true,
+    "per_vowel": {
+     "a": {
+      "n_a19": 19,
+      "n_a44": 44,
+      "max_rel_dev": 3.1348004492321213e-09,
+      "a19_min_m2": 3.41557917e-05,
+      "a19_max_m2": 0.000806744176,
+      "ok": true
+     },
+     "e": {
+      "n_a19": 19,
+      "n_a44": 44,
+      "max_rel_dev": 2.816673195745044e-09,
+      "a19_min_m2": 3e-05,
+      "a19_max_m2": 0.000773750934,
+      "ok": true
+     },
+     "i": {
+      "n_a19": 19,
+      "n_a44": 44,
+      "max_rel_dev": 2.7099137980946223e-09,
+      "a19_min_m2": 3e-05,
+      "a19_max_m2": 0.000794378212,
+      "ok": true
+     },
+     "o": {
+      "n_a19": 19,
+      "n_a44": 44,
+      "max_rel_dev": 3.2981311709220426e-09,
+      "a19_min_m2": 5.37812334e-05,
+      "a19_max_m2": 0.00096704355,
+      "ok": true
+     },
+     "u": {
+      "n_a19": 19,
+      "n_a44": 44,
+      "max_rel_dev": 1.7945014394400717e-09,
+      "a19_min_m2": 3e-05,
+      "a19_max_m2": 0.000777785197,
+      "ok": true
+     }
+    }
+   }
+  },
+  "G3_anchors_from_registry": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "registry_sha16": "e787dd9ef39bb074",
+    "freeze": "e787dd9ef39bb074",
+    "per_vowel": {
+     "a": {
+      "registry_key": "yue.vowel.aa",
+      "registry_female_hz": [
+       1183.8,
+       1610.2,
+       3233.0
+      ],
+      "carrier_target_hz": [
+       1183.8,
+       1610.2,
+       3233.0
+      ],
+      "match": true,
+      "key_named_by_carrier": true
+     },
+     "e": {
+      "registry_key": "yue.vowel.e",
+      "registry_female_hz": [
+       844.1,
+       1941.3,
+       3301.0
+      ],
+      "carrier_target_hz": [
+       844.1,
+       1941.3,
+       3301.0
+      ],
+      "match": true,
+      "key_named_by_carrier": true
+     },
+     "i": {
+      "registry_key": "yue.vowel.i",
+      "registry_female_hz": [
+       275.2,
+       3120.8,
+       null
+      ],
+      "carrier_target_hz": [
+       275.2,
+       3120.8,
+       null
+      ],
+      "match": true,
+      "key_named_by_carrier": true
+     },
+     "o": {
+      "registry_key": "yue.vowel.o",
+      "registry_female_hz": [
+       738.1,
+       1098.1,
+       3275.9
+      ],
+      "carrier_target_hz": [
+       738.1,
+       1098.1,
+       3275.9
+      ],
+      "match": true,
+      "key_named_by_carrier": true
+     },
+     "u": {
+      "registry_key": "yue.vowel.u",
+      "registry_female_hz": [
+       311.1,
+       859.4,
+       3062.5
+      ],
+      "carrier_target_hz": [
+       311.1,
+       859.4,
+       3062.5
+      ],
+      "match": true,
+      "key_named_by_carrier": true
+     }
+    }
+   }
+  },
+  "G4_listened_before_canonical": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "audition": "audition_vowel_prior_female_out.json",
+    "audition_sha16_live": "4d41bcde3a06e823",
+    "audition_sha16_in_carrier": "4d41bcde3a06e823",
+    "verdict": {
+     "date": "2026-12-12",
+     "decision": "ACCEPT",
+     "level": "matched",
+     "answer": "L3 and retarget both sound more like a Cantonese vowel than current; L3 and retarget sound almost the same, but for /e/ L3 sounds more like it than retarget",
+     "answer_original": "L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像",
+     "inverted_signal_gates": []
+    },
+    "per_vowel": {
+     "a": {
+      "heard_fit_stop": "stalled_no_gain",
+      "heard_formants_hz": [
+       1078.9,
+       1571.2,
+       3309.5
+      ],
+      "heard_target_hz": [
+       1183.8,
+       1610.2,
+       3233.0
+      ],
+      "match": true
+     },
+     "e": {
+      "heard_fit_stop": "stalled_no_gain",
+      "heard_formants_hz": [
+       744.1,
+       2090.7,
+       3328.2
+      ],
+      "heard_target_hz": [
+       844.1,
+       1941.3,
+       3301.0
+      ],
+      "match": true
+     },
+     "i": {
+      "heard_fit_stop": "converged",
+      "heard_formants_hz": [
+       275.4,
+       3118.1,
+       null
+      ],
+      "heard_target_hz": [
+       275.2,
+       3120.8,
+       null
+      ],
+      "match": true
+     },
+     "o": {
+      "heard_fit_stop": "converged",
+      "heard_formants_hz": [
+       738.3,
+       1099.3,
+       3272.7
+      ],
+      "heard_target_hz": [
+       738.1,
+       1098.1,
+       3275.9
+      ],
+      "match": true
+     },
+     "u": {
+      "heard_fit_stop": "converged",
+      "heard_formants_hz": [
+       311.4,
+       860.0,
+       3062.7
+      ],
+      "heard_target_hz": [
+       311.1,
+       859.4,
+       3062.5
+      ],
+      "match": true
+     }
+    }
+   }
+  },
+  "G5_source_chain": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "live_sha16": {
+     "ladder": "d6c6e1e36dd5e40d",
+     "representability": "64862c4fc8128934"
+    },
+    "per_vowel": {
+     "a": {
+      "a19_equals_proposal": true,
+      "a44_max_rel_vs_proposal": 1.2490932594717971e-09,
+      "ladder_fields_equal": true,
+      "ok": true
+     },
+     "e": {
+      "a19_equals_proposal": true,
+      "a44_max_rel_vs_proposal": 8.567979851848637e-09,
+      "ladder_fields_equal": true,
+      "ok": true
+     },
+     "i": {
+      "a19_equals_proposal": true,
+      "a44_max_rel_vs_proposal": 6.819967599453625e-09,
+      "ladder_fields_equal": true,
+      "ok": true
+     },
+     "o": {
+      "a19_equals_proposal": true,
+      "a44_max_rel_vs_proposal": 3.80574061266958e-09,
+      "ladder_fields_equal": true,
+      "ok": true
+     },
+     "u": {
+      "a19_equals_proposal": true,
+      "a44_max_rel_vs_proposal": 3.817221100681422e-09,
+      "ladder_fields_equal": true,
+      "ok": true
+     }
+    }
+   }
+  },
+  "G6_runtime_adoption_semantics": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "canonical_tract_len_m": 0.145,
+    "per_vowel": {
+     "a": true,
+     "e": true,
+     "i": true,
+     "o": true,
+     "u": true
+    },
+    "fallback": {
+     "aau": true,
+     "ai": true,
+     "au": true,
+     "ei": true,
+     "eoi": true,
+     "iu": true,
+     "ou": true,
+     "ui": true
+    },
+    "lattice_hz_meta": 104386.20689655172,
+    "lattice_hz_renderer_at_identity_len": 104386.20689655172,
+    "meta_channel_sizes": {
+     "event_node_t": 74114,
+     "event_source": 74114,
+     "source_gain_t": 74114
+    },
+    "expected_size": 74114,
+    "lattice_coupled": true,
+    "research_lattice_hz_unchanged": true,
+    "renderer_default_tract_len": 0.175
+   }
+  },
+  "G7_golden_names_the_voice": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "golden": "render_baseline.json",
+    "golden_canonical_voice": {
+     "decision": "D-YUE-03",
+     "tract_len_m": 0.145,
+     "carrier": "pcf1_yue_l3_female.json",
+     "carrier_sha16": "aadd5fa4ed714545"
+    },
+    "carrier_sha16_live": "aadd5fa4ed714545",
+    "golden_sha256_float32": "df02d6d4485a6872e0386b143728ef486883826f5aeaf4a7207fdd71e467e722"
+   }
+  },
+  "G8_legacy_lattices_unchanged": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "reference_commit": "3bca335",
+    "live": {
+     "parametric_default": "3a831e070f847b8c",
+     "yueding_variant_016": "935644890e0fee55",
+     "template_default": "bc64631652a53824",
+     "template_variant_016": "0963ee90bcc4f54d"
+    },
+    "reference": {
+     "parametric_default": "3a831e070f847b8c",
+     "yueding_variant_016": "935644890e0fee55",
+     "template_default": "bc64631652a53824",
+     "template_variant_016": "0963ee90bcc4f54d"
+    },
+    "a44_of_equals_canonical_package": true,
+    "canonical_package_sha16": "61a2cc3b5a2fbb58"
+   }
+  },
+  "G9_determinism_rebuild_identical": {
+   "ok": true,
+   "computed": true,
+   "detail": {
+    "identical": true,
+    "chars": [
+     18944,
+     18944
+    ],
+    "note": "the carrier carries no wall-clock field; the rebuild is in-process from the source evidence"
+   }
+  }
+ },
+ "n_checks": 10,
+ "n_pass": 10,
+ "verdict": "PASS",
+ "scope_note": "post-adoption (DECISION_LOG 2026-12-12 (f)): the canonical sentence path plays the female L3 carriers at 0.145 m; a/e/i/o/u are adopted, every other final keeps its zh profile at the identity length (registered gap: not heard at 0.145 m); pcf1_yue.json, pcf1_canonical_phonemes.json, a44_of and the KL renderer default are read-only here",
+ "runtime_s": 11.3
+}
