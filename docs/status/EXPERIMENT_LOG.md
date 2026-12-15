@@ -31,7 +31,8 @@
 | R-5 | 2026-12-12 | Vowel areas: certified vs sensitivity-retargeted (150 / 300 Hz) | **ACCEPT** — retarget is more Cantonese; 300 Hz clearer than 150 Hz (target direction only, no area function adopted) | matched | `DSS_project/audition_vowel_retarget_out.json` |
 | R-6 | 2026-12-12 | Prior ladder: current / L0 free / L3 physiological @300 Hz | **ACCEPT** — "L3 and retarget almost the same; both more Cantonese than current" (plausibility costs nothing audible) | matched | `DSS_project/audition_vowel_prior_out.json` |
 | R-7 | 2026-12-12 | Female L3 @0.145 m: current / L0 / L3 @300 Hz → **D-YUE-03** | **ACCEPT** — "L3 and retarget both more like a Cantonese vowel than current; for /e/ L3 is closer than retarget" | matched | `DSS_project/audition_vowel_prior_female_out.json` |
-| R-8 | pending | Sentence A/B on the adopted voice (before / after the D-YUE-03 adoption) | *verdict fields empty* | — | `DSS_project/audition_yue_l3_female_carrier_out.json` |
+| R-8 | 2026-12-15 | Sentence A/B on the adopted voice (before / after D-YUE-03) | **MIXED** — block 1 vowels ACCEPT/matched ("L3 and adopted no difference; vowel pronunciation is clear and accurate"); block 2 sentences UNDECIDED/not matched ("before and after no difference, but sentences hard to distinguish") | mixed | `DSS_project/audition_yue_l3_female_carrier_out.json` |
+| R-9 | pending | Eight compound finals (ei/ai/ui/aau/eoi/ou/au/iu) L0 vs L2-L3 vs current @0.145 m | *verdict fields empty* | — | `DSS_project/audition_finals_l3_female_out.json` (when built) |
 
 ## Blocks
 
@@ -107,12 +108,19 @@
 - STOP gates: none touched by the audition; the adoption then re-blessed the golden (`29ca16351a9506c0` → `df02d6d4485a6872`) as an intended change and passed smoke 8/8, contract 7/7, golden, `verify_yue_l3_female_carriers` 10/10, nasal 8/8, `verify_yue_p1` 12/12, P1-0 26/26, certified realization set 8/8.
 - SIGNAL gates: none inverted.
 - Answer (verbatim): 「L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像」.
-- Scope / limits: what was heard are the 44-segment L3 tracts; what ships are their 19-node carriers, 0.03–0.40 dB and ≤10 Hz away (inside the band the owner called "几乎一样"). Registered gaps: eight finals unheard at 0.145 m, `/a/` `/e/` 105/149 Hz off their female anchors, no sentence heard on the new voice yet.
+- Scope / limits: what was heard are the 44-segment L3 tracts; what ships are their 19-node carriers, 0.03–0.40 dB and ≤10 Hz away (inside the band the owner called "几乎一样"). Registered gaps (at the time): eight finals unheard at 0.145 m, `/a/` `/e/` 105/149 Hz off their female anchors, no sentence heard on the new voice yet (R-8 below closes the sentence question).
 
-### R-8 · adopted voice at sentence level · pending
+### R-8 · adopted voice at sentence level (D-YUE-03 carrier) · first sentence listen
+- Date / listener: 2026-12-15 / owner.
 - Question: does the adopted 19-node carrier sound like the L3 that was accepted, per vowel; and does a whole sentence built on it hold up against the voice before the adoption?
 - Stimuli: `DSS_project/audition_yue_l3_female_carrier_out.json` → `audition/prior_female_2026-12-12/adopted/` (block 1 per-vowel heard/adopted/ABAB; block 2 golden + smoke sentences, before/after/ABAB).
-- Expected content: block 1 is a *distance* check (0.03–0.40 dB, ≤10 Hz); block 2 is the first sentence-level listen on the new voice, where `ei` / `ou` are zh profiles at 0.145 m and were never heard at that length.
+- Block 1 (vowels, heard L3 vs adopted 19-node): **ACCEPT, level `matched`.** Answer (verbatim): "L3和adopted没有差别，元音发声清晰准确". Confirms the 19-node projection is perceptually transparent (consistent with the 0.03–0.40 dB / ≤10 Hz distance).
+- Block 2 (sentences, before vs after D-YUE-03): **UNDECIDED, level `not matched`.** Answer (verbatim): "before和after没有差别，但句子难以辨别". No regression from the D-YUE-03 voice change; but sentence intelligibility is not established by this listen (a ceiling/clarity problem, not a before/after difference).
+- Scope / limits: block 2 is the first sentence-level listen on the new voice; `ei` / `ou` in the golden sentence are zh profiles at 0.145 m and were never heard at that length. The "no difference" on block 2 means the D-YUE-03 carrier did not harm sentences, not that sentences are good.
+
+### R-9 · eight compound finals at 0.145 m · pending
+- Question: for each of `ei ai ui aau eoi ou au iu`, does the plausible L2/L3 refit at 0.145 m sound as much like the Cantonese final as the unconstrained L0, and more than the shipped zh profile (solved at 0.175 m)?
+- Stimuli: `DSS_project/audition_finals_l3_female_out.json` → `DSS_project/audition/finals_female_2026-12-14/` (built from `analyze_finals_l3_ladder_out.json`; static nucleus token, 300 Hz, three arms current/L0/prior). Evidence only, not adopted.
 - Verdict fields empty; nothing to record until the owner listens.
 
 ## Maintenance
