@@ -1,0 +1,589 @@
+{
+ "schema": "audition/finals-l3-female/1",
+ "experiment": "Three-arm audition (current / L0 / L2-L3) of the eight un-adopted yue compound finals at F0 300 Hz and 0.145 m; same runtime, syllable and gain.",
+ "authority": "PERCEPTUAL AUTHORITY - owner listening is the verdict; the measurements here are diagnostic only.",
+ "tract_len_m": 0.145,
+ "finals": [
+  "ei",
+  "ai",
+  "ui",
+  "aau",
+  "eoi",
+  "ou",
+  "au",
+  "iu"
+ ],
+ "proposals": {
+  "ladder": "DSS_project/analyze_finals_l3_ladder_out.json"
+ },
+ "audio_dir": "audition/finals_female_2026-12-14",
+ "design": {
+  "arms": [
+   "current",
+   "l0",
+   "prior"
+  ],
+  "syllable": {
+   "onset": null,
+   "final": "<final>",
+   "tone": 1
+  },
+  "frames": "static steady-state nucleus token, no onset/coda",
+  "tokens_per_stimulus": 3,
+  "gap_ms": 90,
+  "f0_hz": [
+   300
+  ],
+  "normalisation": "shared peak gain across all three arms",
+  "measurement": "200-Hz band energy; LPC not applied to render",
+  "change_check": "Pearson corr between the rendered band change and the FDTD transfer band change at 0.145 m, bands >= 400 Hz"
+ },
+ "summary": {
+  "n_stimuli": 8,
+  "prior_vs_current_mean_abs_db": {
+   "ei": 4.03,
+   "ai": 8.62,
+   "ui": 7.98,
+   "aau": 7.99,
+   "eoi": 9.38,
+   "ou": 8.18,
+   "au": 6.66,
+   "iu": 7.03
+  },
+  "prior_vs_l0_mean_abs_db": {
+   "ei": 1.94,
+   "ai": 1.37,
+   "ui": 0.99,
+   "aau": 0.56,
+   "eoi": 0.29,
+   "ou": 1.45,
+   "au": 0.42,
+   "iu": 1.42
+  },
+  "prior_max_residual_hz": {
+   "ei": 1.1,
+   "ai": 2.4,
+   "ui": 1.5,
+   "aau": 3.4,
+   "eoi": 0.4,
+   "ou": 1.9,
+   "au": 0.3,
+   "iu": 1.5
+  }
+ },
+ "results": [
+  {
+   "final": "ei",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "ei_300hz_current.wav",
+    "l0": "ei_300hz_l0.wav",
+    "prior": "ei_300hz_prior.wav",
+    "abab_prior_vs_current": "ei_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "ei_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "ei_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     541.8558403682136,
+     2735.087905958612,
+     3007.3707109433994
+    ],
+    "l0": [
+     455.0,
+     2493.5,
+     3321.7
+    ],
+    "prior": [
+     455.3,
+     2493.3,
+     3323.7
+    ],
+    "target": [
+     455.0,
+     2493.5,
+     3324.8
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.3,
+    -0.2,
+    -1.1
+   ],
+   "prior_max_abs_residual_hz": 1.1,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 4.03,
+     "max_abs_db": 14.5,
+     "bands_above_2db": 10,
+     "corr_delta": 0.847
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 1.94,
+     "max_abs_db": 9.3,
+     "bands_above_2db": 8,
+     "corr_delta": 0.791
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 4.58,
+     "max_abs_db": 16.1,
+     "bands_above_2db": 11,
+     "corr_delta": 0.77
+    }
+   }
+  },
+  {
+   "final": "ai",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "ai_300hz_current.wav",
+    "l0": "ai_300hz_l0.wav",
+    "prior": "ai_300hz_prior.wav",
+    "abab_prior_vs_current": "ai_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "ai_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "ai_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     700.1088015136311,
+     2254.2527603310537,
+     null
+    ],
+    "l0": [
+     580.5,
+     1866.0,
+     3149.8
+    ],
+    "prior": [
+     581.0,
+     1866.2,
+     3153.2
+    ],
+    "target": [
+     580.5,
+     1866.0,
+     3150.8
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.5,
+    0.2,
+    2.4
+   ],
+   "prior_max_abs_residual_hz": 2.4,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 8.62,
+     "max_abs_db": 20.7,
+     "bands_above_2db": 16,
+     "corr_delta": 0.89
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 1.37,
+     "max_abs_db": 5.4,
+     "bands_above_2db": 5,
+     "corr_delta": 0.612
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 9.38,
+     "max_abs_db": 26.1,
+     "bands_above_2db": 17,
+     "corr_delta": 0.911
+    }
+   }
+  },
+  {
+   "final": "ui",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "ui_300hz_current.wav",
+    "l0": "ui_300hz_l0.wav",
+    "prior": "ui_300hz_prior.wav",
+    "abab_prior_vs_current": "ui_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "ui_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "ui_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     713.1295288167144,
+     1527.8813554582698,
+     null
+    ],
+    "l0": [
+     593.0,
+     1273.0,
+     3434.9
+    ],
+    "prior": [
+     593.3,
+     1273.8,
+     3438.2
+    ],
+    "target": [
+     593.0,
+     1273.0,
+     3436.7
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.3,
+    0.8,
+    1.5
+   ],
+   "prior_max_abs_residual_hz": 1.5,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.98,
+     "max_abs_db": 27.6,
+     "bands_above_2db": 18,
+     "corr_delta": 0.897
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 0.99,
+     "max_abs_db": 6.4,
+     "bands_above_2db": 1,
+     "corr_delta": 0.966
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 7.98,
+     "max_abs_db": 21.2,
+     "bands_above_2db": 18,
+     "corr_delta": 0.873
+    }
+   }
+  },
+  {
+   "final": "aau",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "aau_300hz_current.wav",
+    "l0": "aau_300hz_l0.wav",
+    "prior": "aau_300hz_prior.wav",
+    "abab_prior_vs_current": "aau_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "aau_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "aau_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     1023.8903786558876,
+     2060.5050168374764,
+     3083.010087499328
+    ],
+    "l0": [
+     845.4,
+     1714.9,
+     3622.0
+    ],
+    "prior": [
+     845.4,
+     1714.9,
+     3620.4
+    ],
+    "target": [
+     845.5,
+     1715.0,
+     3623.8
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    -0.1,
+    -0.1,
+    -3.4
+   ],
+   "prior_max_abs_residual_hz": 3.4,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.99,
+     "max_abs_db": 26.4,
+     "bands_above_2db": 12,
+     "corr_delta": 0.913
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 0.56,
+     "max_abs_db": 3.6,
+     "bands_above_2db": 2,
+     "corr_delta": 0.887
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 8.42,
+     "max_abs_db": 26.6,
+     "bands_above_2db": 14,
+     "corr_delta": 0.916
+    }
+   }
+  },
+  {
+   "final": "eoi",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "eoi_300hz_current.wav",
+    "l0": "eoi_300hz_l0.wav",
+    "prior": "eoi_300hz_prior.wav",
+    "abab_prior_vs_current": "eoi_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "eoi_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "eoi_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     520.2735081506661,
+     2384.574221501757,
+     3701.420730436997
+    ],
+    "l0": [
+     432.0,
+     1978.3,
+     3075.2
+    ],
+    "prior": [
+     432.4,
+     1978.6,
+     3073.0
+    ],
+    "target": [
+     432.0,
+     1978.5,
+     3072.6
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.4,
+    0.1,
+    0.4
+   ],
+   "prior_max_abs_residual_hz": 0.4,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 9.38,
+     "max_abs_db": 29.5,
+     "bands_above_2db": 16,
+     "corr_delta": 0.915
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 0.29,
+     "max_abs_db": 2.9,
+     "bands_above_2db": 1,
+     "corr_delta": 0.919
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 9.26,
+     "max_abs_db": 29.6,
+     "bands_above_2db": 15,
+     "corr_delta": 0.911
+    }
+   }
+  },
+  {
+   "final": "ou",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "ou_300hz_current.wav",
+    "l0": "ou_300hz_l0.wav",
+    "prior": "ou_300hz_prior.wav",
+    "abab_prior_vs_current": "ou_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "ou_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "ou_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     565.6287191352221,
+     1486.891206658114,
+     null
+    ],
+    "l0": [
+     466.0,
+     1233.0,
+     3175.1
+    ],
+    "prior": [
+     466.5,
+     1234.0,
+     3177.5
+    ],
+    "target": [
+     466.0,
+     1233.0,
+     3175.6
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.5,
+    1.0,
+    1.9
+   ],
+   "prior_max_abs_residual_hz": 1.9,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 8.18,
+     "max_abs_db": 25.7,
+     "bands_above_2db": 16,
+     "corr_delta": 0.839
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 1.45,
+     "max_abs_db": 15.6,
+     "bands_above_2db": 2,
+     "corr_delta": 0.979
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 8.28,
+     "max_abs_db": 22.8,
+     "bands_above_2db": 16,
+     "corr_delta": 0.811
+    }
+   }
+  },
+  {
+   "final": "au",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "au_300hz_current.wav",
+    "l0": "au_300hz_l0.wav",
+    "prior": "au_300hz_prior.wav",
+    "abab_prior_vs_current": "au_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "au_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "au_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     989.4597290037159,
+     1976.4308331813313,
+     3151.004467981775
+    ],
+    "l0": [
+     823.6,
+     1639.3,
+     3144.1
+    ],
+    "prior": [
+     823.9,
+     1639.6,
+     3145.2
+    ],
+    "target": [
+     824.0,
+     1639.5,
+     3145.5
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    -0.1,
+    0.1,
+    -0.3
+   ],
+   "prior_max_abs_residual_hz": 0.3,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 6.66,
+     "max_abs_db": 17.6,
+     "bands_above_2db": 18,
+     "corr_delta": 0.853
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 0.42,
+     "max_abs_db": 1.7,
+     "bands_above_2db": 0,
+     "corr_delta": 0.944
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 6.52,
+     "max_abs_db": 17.7,
+     "bands_above_2db": 18,
+     "corr_delta": 0.857
+    }
+   }
+  },
+  {
+   "final": "iu",
+   "f0_hz": 300,
+   "tract_len_m": 0.145,
+   "files": {
+    "current": "iu_300hz_current.wav",
+    "l0": "iu_300hz_l0.wav",
+    "prior": "iu_300hz_prior.wav",
+    "abab_prior_vs_current": "iu_300hz_ABAB_prior_vs_current.wav",
+    "abab_prior_vs_l0": "iu_300hz_ABAB_prior_vs_l0.wav",
+    "abab_l0_vs_current": "iu_300hz_ABAB_l0_vs_current.wav"
+   },
+   "formants_hz": {
+    "current": [
+     671.5364102062338,
+     2186.4396973128064,
+     3653.9233939734618
+    ],
+    "l0": [
+     560.5,
+     1809.9,
+     3533.4
+    ],
+    "prior": [
+     560.6,
+     1810.4,
+     3531.7
+    ],
+    "target": [
+     560.5,
+     1810.0,
+     3533.2
+    ]
+   },
+   "prior_delta_vs_target_hz": [
+    0.1,
+    0.4,
+    -1.5
+   ],
+   "prior_max_abs_residual_hz": 1.5,
+   "prior_fit_stop": "converged",
+   "pairs": {
+    "prior_vs_current": {
+     "mean_abs_db": 7.03,
+     "max_abs_db": 19.1,
+     "bands_above_2db": 14,
+     "corr_delta": 0.882
+    },
+    "prior_vs_l0": {
+     "mean_abs_db": 1.42,
+     "max_abs_db": 7.1,
+     "bands_above_2db": 4,
+     "corr_delta": 0.937
+    },
+    "l0_vs_current": {
+     "mean_abs_db": 7.42,
+     "max_abs_db": 19.2,
+     "bands_above_2db": 17,
+     "corr_delta": 0.85
+    }
+   }
+  }
+ ],
+ "owner_verdict": {
+  "date": null,
+  "by": "owner",
+  "decision": null,
+  "level": null,
+  "question": "For each of the eight compound finals, does the plausible L2/L3 refit at 0.145 m sound as much like the Cantonese final as the unconstrained L0, and more than the shipped zh profile (which was solved at 0.175 m)?",
+  "answer": null,
+  "blinding": "none - labelled A/B, direction question only",
+  "inverted_signal_gates": [],
+  "scope": "static steady-state token for each compound final (its certified LPC nucleus median formants), not a claim on the full diphthong trajectory or on word/sentence identity."
+ },
+ "evidence_only": true,
+ "not_adopted": true,
+ "notes": [
+  "Static-nucleus approximation: each compound final is rendered as one steady-state token at its certified LPC nucleus median formants; the full diphthong trajectory is not claimed.",
+  "This package is not an adoption: owner_verdict is empty and no pcf1 file, carrier, renderer default or golden is changed."
+ ]
+}
