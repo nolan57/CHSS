@@ -820,6 +820,14 @@ Verification scripts (top-level, M5.5 round): `verify_m55_engine_link.py` (M5.5-
 | `analyze_vowel_prior_retarget_female_out.json`, `analyze_l3_a19_representability_female_out.json` | Female ladder (0.145 m) and 19-node representability — the adopted carriers' sources | DR §8h/§8i; decision log 2026-12-12 (c)(d) |
 | `verify_yue_p1.py`, `verify_yue_certified_realization_set.py`, `build_yue_certified_realization_set.py` (repaired) | Evidence write un-crashed (`Path(...)` on a str path, a leftover of the `7291e2c` write-open remediation); certified-set G5 PCF-1 lineage made explicit (live == current freeze; the pilot's build-time record may be the pre-wave-1 sha) | gates index §21/§23 |
 
+
+## 2026-12-15（Phase 3 证据：八个复合韵母 @0.145 m，未采纳）
+
+| 产物 | 路径 | 说明 |
+|:--|:--|:--|
+| 梯子 + 19 节点可表示性 | `DSS_project/analyze_finals_l3_ladder.py` / `DSS_project/analyze_finals_l3_ladder_out.json` | 对 `ei ai ui aau eoi ou au iu` 在 0.145 m 跑 L0–L4 + L3→19 节点投影；目标=`pcf1_canonical_phonemes.json` `formants_meas_hz`（ext1 权威）；起点=现有 `a44_of`。8/8 L0/L3 收敛（L3 max|Δ| 0.3–3.4 Hz），投影后 8/8 仍在目标 1% 内（max|Δ| 1.8–9.7 Hz，aau F3 -9.7 Hz）。证据 only，未采纳。 |
+| 试听包（R-9，待裁决） | `DSS_project/audition_finals_l3_female.py` / `DSS_project/audition_finals_l3_female_out.json` / `DSS_project/audition/finals_female_2026-12-14/`（48 wav，git-ignored） | 三臂 current/L0/prior，300 Hz，静态核近似；`owner_verdict` 空。 |
+| R-8 裁决记录 | `DSS_project/audition_yue_l3_female_carrier_out.json`，`docs/status/EXPERIMENT_LOG.md` R-8 | owner 2026-12-15：block1 元音 ACCEPT/matched（L3 与 adopted 无差别）；block2 句子 UNDECIDED/not matched（前后无差别，但句子难辨）= 无 D-YUE-03 回归、可懂度未确立。 |
 ## 2026-12-14 charter 1.0 Phase 0 — contract checks, rulings cleanup, experiment record (no sound change)
 
 | Artifact | Role | Governing doc |

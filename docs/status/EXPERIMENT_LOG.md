@@ -32,7 +32,7 @@
 | R-6 | 2026-12-12 | Prior ladder: current / L0 free / L3 physiological @300 Hz | **ACCEPT** — "L3 and retarget almost the same; both more Cantonese than current" (plausibility costs nothing audible) | matched | `DSS_project/audition_vowel_prior_out.json` |
 | R-7 | 2026-12-12 | Female L3 @0.145 m: current / L0 / L3 @300 Hz → **D-YUE-03** | **ACCEPT** — "L3 and retarget both more like a Cantonese vowel than current; for /e/ L3 is closer than retarget" | matched | `DSS_project/audition_vowel_prior_female_out.json` |
 | R-8 | 2026-12-15 | Sentence A/B on the adopted voice (before / after D-YUE-03) | **MIXED** — block 1 vowels ACCEPT/matched ("L3 and adopted no difference; vowel pronunciation is clear and accurate"); block 2 sentences UNDECIDED/not matched ("before and after no difference, but sentences hard to distinguish") | mixed | `DSS_project/audition_yue_l3_female_carrier_out.json` |
-| R-9 | pending | Eight compound finals (ei/ai/ui/aau/eoi/ou/au/iu) L0 vs L2-L3 vs current @0.145 m | *verdict fields empty* | — | `DSS_project/audition_finals_l3_female_out.json` (when built) |
+| R-9 | pending | Eight compound finals (ei/ai/ui/aau/eoi/ou/au/iu) L0 vs L2-L3 vs current @0.145 m | *verdict fields empty* (package built 2026-12-15) | — | `DSS_project/analyze_finals_l3_ladder_out.json`, `DSS_project/audition_finals_l3_female_out.json` |
 
 ## Blocks
 
@@ -120,7 +120,8 @@
 
 ### R-9 · eight compound finals at 0.145 m · pending
 - Question: for each of `ei ai ui aau eoi ou au iu`, does the plausible L2/L3 refit at 0.145 m sound as much like the Cantonese final as the unconstrained L0, and more than the shipped zh profile (solved at 0.175 m)?
-- Stimuli: `DSS_project/audition_finals_l3_female_out.json` → `DSS_project/audition/finals_female_2026-12-14/` (built from `analyze_finals_l3_ladder_out.json`; static nucleus token, 300 Hz, three arms current/L0/prior). Evidence only, not adopted.
+- Evidence (2026-12-15, built; no verdict): `DSS_project/analyze_finals_l3_ladder_out.json` + `DSS_project/audition_finals_l3_female_out.json` → `DSS_project/audition/finals_female_2026-12-14/` (48 wavs, static nucleus token, 300 Hz, three arms current/L0/prior). L0 and L3 both converge for all 8 (max|delta| L3 0.3–3.4 Hz); 19-node projection of L3 stays within 1% of target for all 8 (max|delta| 1.8–9.7 Hz, worst aau F3 -9.7 Hz, proj ratio 1.041–1.196). Evidence only, not adopted.
+- Caveat: static-nucleus approximation of a compound/diphthong final; no single place band asserted (SITE empty), so L2/L3 share the same prior set; `ei/ou` also appear in the golden sentence but this package is isolated tokens only.
 - Verdict fields empty; nothing to record until the owner listens.
 
 ## Maintenance
