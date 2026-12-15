@@ -32,7 +32,7 @@
 | R-6 | 2026-12-12 | Prior ladder: current / L0 free / L3 physiological @300 Hz | **ACCEPT** — "L3 and retarget almost the same; both more Cantonese than current" (plausibility costs nothing audible) | matched | `DSS_project/audition_vowel_prior_out.json` |
 | R-7 | 2026-12-12 | Female L3 @0.145 m: current / L0 / L3 @300 Hz → **D-YUE-03** | **ACCEPT** — "L3 and retarget both more like a Cantonese vowel than current; for /e/ L3 is closer than retarget" | matched | `DSS_project/audition_vowel_prior_female_out.json` |
 | R-8 | 2026-12-15 | Sentence A/B on the adopted voice (before / after D-YUE-03) | **MIXED** — block 1 vowels ACCEPT/matched ("L3 and adopted no difference; vowel pronunciation is clear and accurate"); block 2 sentences UNDECIDED/not matched ("before and after no difference, but sentences hard to distinguish") | mixed | `DSS_project/audition_yue_l3_female_carrier_out.json` |
-| R-9 | pending | Eight compound finals (ei/ai/ui/aau/eoi/ou/au/iu) L0 vs L2-L3 vs current @0.145 m | *verdict fields empty* (package built 2026-12-15) | — | `DSS_project/analyze_finals_l3_ladder_out.json`, `DSS_project/audition_finals_l3_female_out.json` |
+| R-9 | 2026-12-15 | Eight compound finals (ei/ai/ui/aau/eoi/ou/au/iu) L0 vs L2-L3 vs current @0.145 m (static nucleus) | **MIXED / no blanket adoption** ("L0和Prior相近") — current better: ei,ai,aau; L0/Prior better: eoi,ou,au; none like it (L0/Prior relatively closer): ui; none like it: iu | mixed (per-final) | `DSS_project/analyze_finals_l3_ladder_out.json`, `DSS_project/audition_finals_l3_female_out.json` |
 
 ## Blocks
 
@@ -118,11 +118,14 @@
 - Block 2 (sentences, before vs after D-YUE-03): **UNDECIDED, level `not matched`.** Answer (verbatim): "before和after没有差别，但句子难以辨别". No regression from the D-YUE-03 voice change; but sentence intelligibility is not established by this listen (a ceiling/clarity problem, not a before/after difference).
 - Scope / limits: block 2 is the first sentence-level listen on the new voice; `ei` / `ou` in the golden sentence are zh profiles at 0.145 m and were never heard at that length. The "no difference" on block 2 means the D-YUE-03 carrier did not harm sentences, not that sentences are good.
 
-### R-9 · eight compound finals at 0.145 m · pending
+### R-9 · eight compound finals at 0.145 m (static nucleus) — MIXED, no blanket adoption
+- Date / listener: 2026-12-15 / owner.
 - Question: for each of `ei ai ui aau eoi ou au iu`, does the plausible L2/L3 refit at 0.145 m sound as much like the Cantonese final as the unconstrained L0, and more than the shipped zh profile (solved at 0.175 m)?
-- Evidence (2026-12-15, built; no verdict): `DSS_project/analyze_finals_l3_ladder_out.json` + `DSS_project/audition_finals_l3_female_out.json` → `DSS_project/audition/finals_female_2026-12-14/` (48 wavs, static nucleus token, 300 Hz, three arms current/L0/prior). L0 and L3 both converge for all 8 (max|delta| L3 0.3–3.4 Hz); 19-node projection of L3 stays within 1% of target for all 8 (max|delta| 1.8–9.7 Hz, worst aau F3 -9.7 Hz, proj ratio 1.041–1.196). Evidence only, not adopted.
-- Caveat: static-nucleus approximation of a compound/diphthong final; no single place band asserted (SITE empty), so L2/L3 share the same prior set; `ei/ou` also appear in the golden sentence but this package is isolated tokens only.
-- Verdict fields empty; nothing to record until the owner listens.
+- Evidence: `DSS_project/analyze_finals_l3_ladder_out.json` + `DSS_project/audition_finals_l3_female_out.json` → `DSS_project/audition/finals_female_2026-12-14/` (48 wavs, static nucleus token, 300 Hz, three arms current/L0/prior). L0 and L3 both converge for all 8 (max|delta| L3 0.3–3.4 Hz); 19-node projection of L3 stays within 1% of target for all 8 (max|delta| 1.8–9.7 Hz, worst aau F3 -9.7 Hz, proj ratio 1.041–1.196). Evidence only.
+- Verdict (verbatim): "L0和Prior相近，1、current更像；2、current更像；3、都不像，L0/Prior比current相对更像；4、current更像；5、L0/Prior更像；6、L0/Prior更像；7、L0/Prior更像；8、都不像".
+- Per-final (1=ei,2=ai,3=ui,4=aau,5=eoi,6=ou,7=au,8=iu): current better = `ei, ai, aau`; L0/Prior better = `eoi, ou, au`; none like it (L0/Prior relatively closer than current) = `ui`; none like it = `iu`. L0 and Prior perceived similar overall.
+- Decision consequence: **no adoption, no carrier/pcf1 change.** The result splits by final (not a uniform "refit helps" or "current wins"), and two finals (`ui, iu`) are rejected in all arms. Because the stimuli are static-nucleus approximations of compound/diphthong finals (and SITE was empty, so L2/L3 = same prior set), this does NOT falsify the L3 method; it shows this static-nucleus @0.145 m refit is not a safe blanket carrier source for these finals. Next step requires a per-final decision (keep current vs. a dynamic/trajectory treatment vs. rework `ui/iu`) — not a bulk adopt.
+- Scope / limits: static nucleus only, no onset/coda/tone glide, no sentence context; `ei/ou` appear in the golden sentence but this was isolated-token evidence.
 
 ## Maintenance
 
