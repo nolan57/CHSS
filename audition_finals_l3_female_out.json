@@ -570,12 +570,84 @@
   }
  ],
  "owner_verdict": {
-  "date": null,
+  "date": "2026-12-15",
   "by": "owner",
-  "decision": null,
-  "level": null,
+  "decision": "MIXED_NO_ADOPTION",
+  "level": "mixed",
   "question": "For each of the eight compound finals, does the plausible L2/L3 refit at 0.145 m sound as much like the Cantonese final as the unconstrained L0, and more than the shipped zh profile (which was solved at 0.175 m)?",
-  "answer": null,
+  "global_note": "L0 and Prior sound similar.",
+  "global_note_original": "L0和Prior相近",
+  "per_final": {
+   "ei": {
+    "rank": [
+     "current"
+    ],
+    "note": "current more like it",
+    "note_original": "current更像",
+    "adopt_candidate": "current"
+   },
+   "ai": {
+    "rank": [
+     "current"
+    ],
+    "note": "current more like it",
+    "note_original": "current更像",
+    "adopt_candidate": "current"
+   },
+   "ui": {
+    "rank": [
+     "l0",
+     "prior",
+     "current"
+    ],
+    "note": "none sound like it; L0/Prior relatively more like it than current",
+    "note_original": "都不像，L0/Prior比current相对更像",
+    "adopt_candidate": "none (rework)"
+   },
+   "aau": {
+    "rank": [
+     "current"
+    ],
+    "note": "current more like it",
+    "note_original": "current更像",
+    "adopt_candidate": "current"
+   },
+   "eoi": {
+    "rank": [
+     "l0",
+     "prior"
+    ],
+    "note": "L0/Prior more like it",
+    "note_original": "L0/Prior更像",
+    "adopt_candidate": "l0_or_prior (needs disambiguation)"
+   },
+   "ou": {
+    "rank": [
+     "l0",
+     "prior"
+    ],
+    "note": "L0/Prior more like it",
+    "note_original": "L0/Prior更像",
+    "adopt_candidate": "l0_or_prior (needs disambiguation)"
+   },
+   "au": {
+    "rank": [
+     "l0",
+     "prior"
+    ],
+    "note": "L0/Prior more like it",
+    "note_original": "L0/Prior更像",
+    "adopt_candidate": "l0_or_prior (needs disambiguation)"
+   },
+   "iu": {
+    "rank": [],
+    "note": "none sound like it",
+    "note_original": "都不像",
+    "adopt_candidate": "none (rework)"
+   }
+  },
+  "answer": "L0 and Prior similar overall. Per final: 1 ei current better; 2 ai current better; 3 ui none like it but L0/Prior relatively closer than current; 4 aau current better; 5 eoi L0/Prior better; 6 ou L0/Prior better; 7 au L0/Prior better; 8 iu none like it. No blanket adoption.",
+  "answer_original": "L0和Prior相近，1、current更像；2、current更像；3、都不像，L0/Prior比current相对更像；4、current更像；5、L0/Prior更像；6、L0/Prior更像；7、L0/Prior更像；8、都不像",
   "blinding": "none - labelled A/B, direction question only",
   "inverted_signal_gates": [],
   "scope": "static steady-state token for each compound final (its certified LPC nucleus median formants), not a claim on the full diphthong trajectory or on word/sentence identity."
