@@ -270,12 +270,24 @@
   }
  ],
  "owner_verdict": {
-  "date": null,
+  "date": "2026-12-15",
   "by": "owner",
-  "decision": null,
-  "level": null,
+  "decision": "MIXED",
+  "level": "mixed",
   "question": "does the adopted 19-node carrier sound like the L3 you accepted, per vowel; and does the sentence voice built from it hold up against the voice before the adoption?",
-  "answer": null,
+  "block1_vowels": {
+   "decision": "ACCEPT",
+   "level": "matched",
+   "answer": "L3 and adopted have no difference; vowel pronunciation is clear and accurate.",
+   "answer_original": "L3和adopted没有差别，元音发声清晰准确"
+  },
+  "block2_sentences": {
+   "decision": "UNDECIDED",
+   "level": "not matched",
+   "answer": "Before and after have no difference (no regression from D-YUE-03), but the sentences are hard to distinguish/intelligible.",
+   "answer_original": "before和after没有差别，但句子难以辨别"
+  },
+  "answer": "Block 1 (vowels): L3 vs adopted no difference, vowels clear and accurate. Block 2 (sentences): before vs after no difference, but sentences hard to distinguish.",
   "blinding": "none - labelled A/B, direction question only",
   "inverted_signal_gates": [],
   "scope": "steady-state vowel layer for block 1; whole sentences for block 2, where the eight finals not adopted (ei, ou here) are zh profiles at the identity length and were never heard at 0.145 m"
