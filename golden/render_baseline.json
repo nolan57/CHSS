@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "gate": "canonical render golden baseline",
- "blessed_utc": "2026-12-12T11:50:29.378725+00:00",
+ "blessed_utc": "2026-12-16T13:44:26.382061+00:00",
  "script": [
   {
    "onset": "m",
@@ -28,10 +28,11 @@
   "carrier": "pcf1_yue_l3_female.json",
   "carrier_sha16": "aadd5fa4ed714545"
  },
- "sha256_float32": "df02d6d4485a6872e0386b143728ef486883826f5aeaf4a7207fdd71e467e722",
+ "sound_change": "C1 compound-final dynamic trajectories (R-10 owner ACCEPT 2026-12-16; ei/ou in this script; 8-final declaration in render_sentence_runtime.C1_COMPOUND_FINALS)",
+ "sha256_float32": "1efb985abe9a6de8af6b85be7299c8ec81203c4ec301c116dfb018dea283b80a",
  "n_samples": 36382,
  "sample_rate": 44100,
  "duration_s": 0.824989,
- "peak": 0.8,
- "rms": 0.174645
+ "peak": 0.359306,
+ "rms": 0.085259
 }

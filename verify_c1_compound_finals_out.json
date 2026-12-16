@@ -1,0 +1,95 @@
+{
+  "schema": "dss_c1_compound_finals_v1",
+  "date": "2026-12-16",
+  "decision": "R-10 owner ACCEPT 2026-12-16 (all C1 most like/most accurate)",
+  "dr": "docs/design/DSS_Compound_Final_Dynamic_Trajectory_DR_2026-12-16.md",
+  "evidence": "audition_compound_final_trajectory_out.json",
+  "scope": "adopted rendering method; not a listening test; R-8 block 2 open",
+  "verdict": true,
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "check": "C1_DECLARE_FROZEN",
+      "pass": true,
+      "detail": "8 finals, onset/offset/shape/hold exactly as pre-registered"
+    },
+    {
+      "check": "C1_ENDPOINTS",
+      "pass": true,
+      "detail": {
+        "ei": true,
+        "ai": true,
+        "au": true,
+        "ou": true,
+        "iu": true,
+        "ui": true,
+        "aau": true,
+        "eoi": true
+      }
+    },
+    {
+      "check": "C1_DYNAMIC_SHAPE",
+      "pass": true,
+      "detail": {
+        "ei": true,
+        "ai": true,
+        "au": true,
+        "ou": true,
+        "iu": true,
+        "ui": true,
+        "aau_hold": true,
+        "aau_glides": true
+      }
+    },
+    {
+      "check": "C1_EOI_PROXY_DECLARED",
+      "pass": true,
+      "detail": "offset = 0.5*i_L3+0.5*u_L3 (declared proxy; not an adopted carrier)"
+    },
+    {
+      "check": "C1_NON_C1_UNCHANGED",
+      "pass": true,
+      "detail": {
+        "a": true,
+        "e": true,
+        "i": true,
+        "o": true,
+        "u": true,
+        "oe": true,
+        "m": true,
+        "ŋ": true
+      }
+    },
+    {
+      "check": "C1_PARAMETRIC_MOVES",
+      "pass": true,
+      "detail": "ei stable frames=40"
+    },
+    {
+      "check": "C1_MONOPHTHONG_CONSTANT",
+      "pass": true,
+      "detail": "a stable frames=40"
+    },
+    {
+      "check": "C1_DETERMINISTIC",
+      "pass": true,
+      "detail": "two build_sentence runs identical"
+    },
+    {
+      "check": "C1_BOTH_BUILDERS",
+      "pass": true,
+      "detail": "parametric uses add_stable_vowel; template uses _vowel_frame_geom"
+    },
+    {
+      "check": "C1_GOLDEN_NAMED",
+      "pass": true,
+      "detail": "sound_change + hash 1efb985abe9a6de8"
+    },
+    {
+      "check": "C1_CARRIER_UNTOUCHED",
+      "pass": true,
+      "detail": "female L3 carrier sha16 aadd5fa4ed714545, 0.145 m, D-YUE-03 intact"
+    }
+  ]
+}

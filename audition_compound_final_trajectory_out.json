@@ -1,0 +1,751 @@
+{
+  "schema": "dss_compound_final_trajectory_audition_v1",
+  "date": "2026-12-16",
+  "evidence_only": true,
+  "not_adopted": true,
+  "dr": "docs/design/DSS_Compound_Final_Dynamic_Trajectory_DR_2026-12-16.md",
+  "baseline": "docs/status/DSS_Phase1_Baseline_Conflict_List_2026-12-16.md",
+  "question": "Does C1 two-anchor dynamic geometry trajectory improve/clarify compound-final identity vs static controls at 0.145 m?",
+  "method": {
+    "candidate_set": "C1 only (C0 controls + l0/l3 static references)",
+    "tract_len_m": 0.145,
+    "f0_hz": 300.0,
+    "duration_ms": 240.0,
+    "frame_ms": 5.0,
+    "normalisation": "shared peak gain per final across all arms",
+    "render": "render_audition_runtime.render_traj, f0_regime=sentence, tract_len=0.145",
+    "no_changes": [
+      "pcf1",
+      "carrier",
+      "renderer_default",
+      "canonical_runtime",
+      "golden",
+      "contract"
+    ]
+  },
+  "anchors": {
+    "ei": {
+      "onset": "e",
+      "offset": "i",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [ei]: adopted e_L3 -> i_L3"
+    },
+    "ai": {
+      "onset": "a",
+      "offset": "i",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [ai]: adopted a_L3 -> i_L3"
+    },
+    "au": {
+      "onset": "a",
+      "offset": "u",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [au]: adopted a_L3 -> u_L3"
+    },
+    "ou": {
+      "onset": "o",
+      "offset": "u",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [ou]: adopted o_L3 -> u_L3"
+    },
+    "iu": {
+      "onset": "i",
+      "offset": "u",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [iu]: adopted i_L3 -> u_L3; R-9 none-like -> trajectory rework hypothesis"
+    },
+    "ui": {
+      "onset": "u",
+      "offset": "i",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "transparent diphthong [ui]: adopted u_L3 -> i_L3; R-9 none-like -> trajectory rework hypothesis"
+    },
+    "aau": {
+      "onset": "a",
+      "offset": "u",
+      "shape": "hold_glide",
+      "hold_ratio": 0.55,
+      "rationale": "long [a:] nucleus then [u] glide: adopted a_L3 hold 55% -> u_L3; timing declared (not swept)"
+    },
+    "eoi": {
+      "onset": "eoi_l3_static",
+      "offset": "iu_front_round_proxy",
+      "shape": "linear",
+      "hold_ratio": 0.0,
+      "rationale": "Jyutping eoi [ɵy]: onset = l3_static_eoi nucleus (solved from eoi targets, best available [ɵ]-like anchor); offset = 0.5*i_L3+0.5*u_L3 as front-rounded close proxy for [y]. PROXY — endpoint not an adopted carrier; declared before render, not tuned."
+    }
+  },
+  "source_files": {
+    "ladder": "analyze_finals_l3_ladder_out.json",
+    "female_carriers": "pcf1_yue_l3_female.json"
+  },
+  "results": [
+    {
+      "final": "ei",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "e",
+        "offset": "i",
+        "onset_source": "adopted_female_l3:e",
+        "offset_source": "adopted_female_l3:i",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [ei]: adopted e_L3 -> i_L3"
+      },
+      "formants_hz": {
+        "current": [
+          541.8558403682136,
+          2735.087905958612,
+          3007.3707109433994
+        ],
+        "l0_static": [
+          455.02082124995115,
+          2493.4761378968647,
+          3321.6693303481343
+        ],
+        "l3_static": [
+          455.2738411286037,
+          2493.349325321316,
+          3323.7049360922992
+        ],
+        "c1_diph_onset": [
+          746.7399221886496,
+          2097.688222913094,
+          3338.1836614597064
+        ],
+        "c1_diph_mid": [
+          545.9472429800134,
+          2516.129079271496,
+          3437.9282685050844
+        ],
+        "c1_diph_offset": [
+          277.77472884975487,
+          3127.0551930282345,
+          null
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 7.126,
+          "max_abs_db": 22.7,
+          "bands_above_2db": 13,
+          "corr_delta_render_vs_transfer_mid": 0.941
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 4.411,
+          "max_abs_db": 13.4,
+          "bands_above_2db": 11,
+          "corr_delta_render_vs_transfer_mid": 0.725
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 4.8,
+          "max_abs_db": 16.1,
+          "bands_above_2db": 12,
+          "corr_delta_render_vs_transfer_mid": 0.942
+        }
+      },
+      "files": {
+        "current": "ei_300hz_current.wav",
+        "l0_static": "ei_300hz_l0_static.wav",
+        "l3_static": "ei_300hz_l3_static.wav",
+        "c1_diph": "ei_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "ei_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "ei_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "ei_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "ai",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "a",
+        "offset": "i",
+        "onset_source": "adopted_female_l3:a",
+        "offset_source": "adopted_female_l3:i",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [ai]: adopted a_L3 -> i_L3"
+      },
+      "formants_hz": {
+        "current": [
+          700.1088015136311,
+          2254.2527603310537,
+          null
+        ],
+        "l0_static": [
+          580.504087074773,
+          1866.037628148635,
+          3149.8288262344718
+        ],
+        "l3_static": [
+          580.9530843395356,
+          1866.232214450377,
+          3153.2482468576627
+        ],
+        "c1_diph_onset": [
+          1079.2357139493838,
+          1571.6392817049198,
+          3310.4206440134444
+        ],
+        "c1_diph_mid": [
+          756.358071812453,
+          2096.130821528527,
+          3360.770698415151
+        ],
+        "c1_diph_offset": [
+          277.77472884975487,
+          3127.0551930282345,
+          null
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 7.616,
+          "max_abs_db": 20.1,
+          "bands_above_2db": 17,
+          "corr_delta_render_vs_transfer_mid": 0.929
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 7.032,
+          "max_abs_db": 17.3,
+          "bands_above_2db": 16,
+          "corr_delta_render_vs_transfer_mid": 0.731
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 8.932,
+          "max_abs_db": 24.6,
+          "bands_above_2db": 16,
+          "corr_delta_render_vs_transfer_mid": 0.949
+        }
+      },
+      "files": {
+        "current": "ai_300hz_current.wav",
+        "l0_static": "ai_300hz_l0_static.wav",
+        "l3_static": "ai_300hz_l3_static.wav",
+        "c1_diph": "ai_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "ai_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "ai_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "ai_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "ui",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "u",
+        "offset": "i",
+        "onset_source": "adopted_female_l3:u",
+        "offset_source": "adopted_female_l3:i",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [ui]: adopted u_L3 -> i_L3; R-9 none-like -> trajectory rework hypothesis"
+      },
+      "formants_hz": {
+        "current": [
+          713.1295288167144,
+          1527.8813554582698,
+          null
+        ],
+        "l0_static": [
+          592.9711859648028,
+          1272.9980944000345,
+          3434.900252256178
+        ],
+        "l3_static": [
+          593.319165178704,
+          1273.8220118899353,
+          3438.1683810213804
+        ],
+        "c1_diph_onset": [
+          311.78840397437375,
+          860.2705761088948,
+          3060.8154413329735
+        ],
+        "c1_diph_mid": [
+          479.4976636411824,
+          1975.4918262911915,
+          3035.644464699013
+        ],
+        "c1_diph_offset": [
+          277.77472884975487,
+          3127.0551930282345,
+          null
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 19.784,
+          "max_abs_db": 46.0,
+          "bands_above_2db": 18,
+          "corr_delta_render_vs_transfer_mid": 0.91
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 15.489,
+          "max_abs_db": 35.0,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.902
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 9.789,
+          "max_abs_db": 28.8,
+          "bands_above_2db": 18,
+          "corr_delta_render_vs_transfer_mid": 0.957
+        }
+      },
+      "files": {
+        "current": "ui_300hz_current.wav",
+        "l0_static": "ui_300hz_l0_static.wav",
+        "l3_static": "ui_300hz_l3_static.wav",
+        "c1_diph": "ui_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "ui_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "ui_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "ui_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "aau",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "a",
+        "offset": "u",
+        "onset_source": "adopted_female_l3:a",
+        "offset_source": "adopted_female_l3:u",
+        "shape": "hold_glide",
+        "hold_ratio": 0.55,
+        "rationale": "long [a:] nucleus then [u] glide: adopted a_L3 hold 55% -> u_L3; timing declared (not swept)"
+      },
+      "formants_hz": {
+        "current": [
+          1023.8903786558876,
+          2060.5050168374764,
+          3083.010087499328
+        ],
+        "l0_static": [
+          845.4105067362027,
+          1714.9472211564625,
+          3621.999365744177
+        ],
+        "l3_static": [
+          845.3551916577684,
+          1714.885594672266,
+          3620.3924315976833
+        ],
+        "c1_diph_onset": [
+          1079.2357139493838,
+          1571.6392817049198,
+          3310.4206440134444
+        ],
+        "c1_diph_mid": [
+          1079.2357139493838,
+          1571.6392817049198,
+          3310.4206440134444
+        ],
+        "c1_diph_offset": [
+          311.78840397437375,
+          860.2705761088948,
+          3060.8154413329735
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 27.353,
+          "max_abs_db": 46.7,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.982
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 20.742,
+          "max_abs_db": 28.2,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.962
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 8.421,
+          "max_abs_db": 23.9,
+          "bands_above_2db": 16,
+          "corr_delta_render_vs_transfer_mid": 0.979
+        }
+      },
+      "files": {
+        "current": "aau_300hz_current.wav",
+        "l0_static": "aau_300hz_l0_static.wav",
+        "l3_static": "aau_300hz_l3_static.wav",
+        "c1_diph": "aau_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "aau_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "aau_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "aau_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "eoi",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "eoi_l3_static",
+        "offset": "iu_front_round_proxy",
+        "onset_source": "l3_static_refit:eoi@0.145m",
+        "offset_source": "proxy:0.5*i_L3+0.5*u_L3(front-rounded-close)",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "Jyutping eoi [ɵy]: onset = l3_static_eoi nucleus (solved from eoi targets, best available [ɵ]-like anchor); offset = 0.5*i_L3+0.5*u_L3 as front-rounded close proxy for [y]. PROXY — endpoint not an adopted carrier; declared before render, not tuned."
+      },
+      "formants_hz": {
+        "current": [
+          520.2735081506661,
+          2384.574221501757,
+          3701.420730436997
+        ],
+        "l0_static": [
+          432.0478306706827,
+          1978.2740591754257,
+          3075.1776825893985
+        ],
+        "l3_static": [
+          432.3635474544218,
+          1978.5967221665137,
+          3072.9773176458802
+        ],
+        "c1_diph_onset": [
+          432.3635474544218,
+          1978.5967221665137,
+          3072.9773176458802
+        ],
+        "c1_diph_mid": [
+          485.394251685619,
+          2021.683987702561,
+          3056.0954997486015
+        ],
+        "c1_diph_offset": [
+          480.611051360642,
+          1956.1319187158672,
+          3030.283137961362
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 10.032,
+          "max_abs_db": 28.9,
+          "bands_above_2db": 17,
+          "corr_delta_render_vs_transfer_mid": 0.98
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 1.584,
+          "max_abs_db": 5.7,
+          "bands_above_2db": 4,
+          "corr_delta_render_vs_transfer_mid": 0.958
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 9.363,
+          "max_abs_db": 27.3,
+          "bands_above_2db": 16,
+          "corr_delta_render_vs_transfer_mid": 0.978
+        }
+      },
+      "files": {
+        "current": "eoi_300hz_current.wav",
+        "l0_static": "eoi_300hz_l0_static.wav",
+        "l3_static": "eoi_300hz_l3_static.wav",
+        "c1_diph": "eoi_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "eoi_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "eoi_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "eoi_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "ou",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "o",
+        "offset": "u",
+        "onset_source": "adopted_female_l3:o",
+        "offset_source": "adopted_female_l3:u",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [ou]: adopted o_L3 -> u_L3"
+      },
+      "formants_hz": {
+        "current": [
+          565.6287191352221,
+          1486.891206658114,
+          null
+        ],
+        "l0_static": [
+          465.9790383897928,
+          1233.0286774799536,
+          3175.1313435857915
+        ],
+        "l3_static": [
+          466.45965593590927,
+          1233.9782727411355,
+          3177.5032777514
+        ],
+        "c1_diph_onset": [
+          738.8792238040047,
+          1100.1884375683785,
+          3274.1246812794825
+        ],
+        "c1_diph_mid": [
+          516.0324074271364,
+          989.9685162600682,
+          3432.2070634655224
+        ],
+        "c1_diph_offset": [
+          311.78840397437375,
+          860.2705761088948,
+          3060.8154413329735
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 18.742,
+          "max_abs_db": 44.5,
+          "bands_above_2db": 18,
+          "corr_delta_render_vs_transfer_mid": 0.951
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 16.626,
+          "max_abs_db": 36.0,
+          "bands_above_2db": 18,
+          "corr_delta_render_vs_transfer_mid": 0.933
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 9.379,
+          "max_abs_db": 24.9,
+          "bands_above_2db": 15,
+          "corr_delta_render_vs_transfer_mid": 0.966
+        }
+      },
+      "files": {
+        "current": "ou_300hz_current.wav",
+        "l0_static": "ou_300hz_l0_static.wav",
+        "l3_static": "ou_300hz_l3_static.wav",
+        "c1_diph": "ou_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "ou_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "ou_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "ou_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "au",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "a",
+        "offset": "u",
+        "onset_source": "adopted_female_l3:a",
+        "offset_source": "adopted_female_l3:u",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [au]: adopted a_L3 -> u_L3"
+      },
+      "formants_hz": {
+        "current": [
+          989.4597290037159,
+          1976.4308331813313,
+          3151.004467981775
+        ],
+        "l0_static": [
+          823.6442726430477,
+          1639.3176368617458,
+          3144.1248723035037
+        ],
+        "l3_static": [
+          823.8770586438651,
+          1639.5577572777731,
+          3145.179005770939
+        ],
+        "c1_diph_onset": [
+          1079.2357139493838,
+          1571.6392817049198,
+          3310.4206440134444
+        ],
+        "c1_diph_mid": [
+          608.8664891241401,
+          1306.6834017316778,
+          3304.1073829267893
+        ],
+        "c1_diph_offset": [
+          311.78840397437375,
+          860.2705761088948,
+          3060.8154413329735
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 37.626,
+          "max_abs_db": 54.0,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.981
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 31.768,
+          "max_abs_db": 44.5,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.981
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 6.879,
+          "max_abs_db": 18.2,
+          "bands_above_2db": 17,
+          "corr_delta_render_vs_transfer_mid": 0.968
+        }
+      },
+      "files": {
+        "current": "au_300hz_current.wav",
+        "l0_static": "au_300hz_l0_static.wav",
+        "l3_static": "au_300hz_l3_static.wav",
+        "c1_diph": "au_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "au_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "au_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "au_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    },
+    {
+      "final": "iu",
+      "f0_hz": 300.0,
+      "tract_len_m": 0.145,
+      "duration_ms": 240.0,
+      "anchor_declaration": {
+        "onset": "i",
+        "offset": "u",
+        "onset_source": "adopted_female_l3:i",
+        "offset_source": "adopted_female_l3:u",
+        "shape": "linear",
+        "hold_ratio": 0.0,
+        "rationale": "transparent diphthong [iu]: adopted i_L3 -> u_L3; R-9 none-like -> trajectory rework hypothesis"
+      },
+      "formants_hz": {
+        "current": [
+          671.5364102062338,
+          2186.4396973128064,
+          3653.9233939734618
+        ],
+        "l0_static": [
+          560.5240685808759,
+          1809.925307350044,
+          3533.412111217745
+        ],
+        "l3_static": [
+          560.5875284067072,
+          1810.4098410985362,
+          3531.6612995306414
+        ],
+        "c1_diph_onset": [
+          277.77472884975487,
+          3127.0551930282345,
+          null
+        ],
+        "c1_diph_mid": [
+          481.6082513049749,
+          1936.822775872389,
+          3025.2329843096277
+        ],
+        "c1_diph_offset": [
+          311.78840397437375,
+          860.2705761088948,
+          3060.8154413329735
+        ]
+      },
+      "pairs": {
+        "c1_diph_vs_current": {
+          "mean_abs_db": 27.337,
+          "max_abs_db": 45.0,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.857
+        },
+        "c1_diph_vs_l3_static": {
+          "mean_abs_db": 24.126,
+          "max_abs_db": 44.0,
+          "bands_above_2db": 19,
+          "corr_delta_render_vs_transfer_mid": 0.877
+        },
+        "l3_static_vs_current": {
+          "mean_abs_db": 7.284,
+          "max_abs_db": 20.0,
+          "bands_above_2db": 13,
+          "corr_delta_render_vs_transfer_mid": 0.944
+        }
+      },
+      "files": {
+        "current": "iu_300hz_current.wav",
+        "l0_static": "iu_300hz_l0_static.wav",
+        "l3_static": "iu_300hz_l3_static.wav",
+        "c1_diph": "iu_300hz_c1_diph.wav",
+        "abab_c1_diph_vs_current": "iu_300hz_ABAB_c1_diph_vs_current.wav",
+        "abab_c1_diph_vs_l3_static": "iu_300hz_ABAB_c1_diph_vs_l3_static.wav",
+        "abab_l0_static_vs_current": "iu_300hz_ABAB_l0_static_vs_current.wav"
+      }
+    }
+  ],
+  "owner_verdict": {
+    "status": "RECORDED",
+    "date": "2026-12-16",
+    "by": "owner",
+    "decision": "ACCEPT",
+    "level": "matched",
+    "answer_original": "所有C1发音最像最准！",
+    "answer": "All C1 pronunciations are the most like / most accurate.",
+    "scope": "all 8 compound finals (ei,ai,ui,aau,eoi,ou,au,iu), C1 two-anchor dynamic trajectory vs static controls; evidence package audition/compound_finals_trajectory_2026-12-16/listen.html",
+    "per_final": {
+      "ei": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "ai": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "ui": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "aau": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "eoi": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "ou": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "au": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      },
+      "iu": {
+        "decision": "ACCEPT",
+        "level": "matched",
+        "preferred": "c1_diph"
+      }
+    },
+    "notes": "Blanket owner ACCEPT for C1 across all 8. eoi C1 used declared proxy offset 0.5*i_L3+0.5*u_L3 (non-adopted carrier) — accepted as heard. aau used declared hold_glide 55%. Adoption requires separate named runtime/golden change; no silent retune."
+  }
+}

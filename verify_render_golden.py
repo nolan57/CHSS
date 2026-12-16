@@ -103,6 +103,10 @@ def main():
             "sentence_id": SENTENCE_ID,
             "determinism": "two-run bit-identical at bless time",
             "canonical_voice": _canonical_voice(),
+            "sound_change": ("C1 compound-final dynamic trajectories "
+                             "(R-10 owner ACCEPT 2026-12-16; ei/ou in this "
+                             "script; 8-final declaration in "
+                             "render_sentence_runtime.C1_COMPOUND_FINALS)"),
             **s1,
         }
         with open(GOLDEN, "w", encoding="utf-8", newline="\n") as f:

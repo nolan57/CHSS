@@ -162,6 +162,85 @@ def canonical_a44_of(key):
         np.asarray(comps[key]["a44_cm2"], dtype=np.float64), 0.3e-4, None)
     return _a44_cache[key]
 
+# --- C1 compound-final trajectories (R-10 owner ACCEPT, 2026-12-16) ----------
+# Evidence: DSS_project/audition_compound_final_trajectory_out.json
+# DR: docs/design/DSS_Compound_Final_Dynamic_Trajectory_DR_2026-12-16.md
+# Two-anchor geometry trajectories over the vowel portion; no parameter sweep.
+# eoi offset is a declared proxy (0.5*i_L3+0.5*u_L3), accepted as heard by owner;
+# it is NOT an adopted carrier. Do not silently retune.
+
+_EOI_L3_STATIC_M2 = np.array([
+    0.00015967431383063954, 0.00018490368167832936, 0.00023505117494884755,
+    0.0003637812696244795, 0.0005469201414654686, 0.00055, 0.00055, 0.00055,
+    0.00055, 0.0004729085299488055, 0.0003430993041063046, 0.0002628148317657609,
+    0.00024042727384210723, 0.00023637633555248486, 0.00021193646895141006,
+    0.00016328734071893698, 0.00011553151294172183, 9.136015546997856e-05,
+    8.766659905561433e-05, 9.124263931539224e-05, 9.23563615599612e-05,
+    9.052688688707445e-05, 8.687313569118285e-05, 8.322256767559124e-05,
+    8.180378304263085e-05, 8.43150223350376e-05, 9.078824613746948e-05,
+    0.00010079531009678096, 0.00011309783443085852, 0.00012378553885728327,
+    0.00012857516895170616, 0.00012805987411992453, 0.00012881583749810058,
+    0.00013839409319690236, 0.00016902467611368326, 0.00023346377182558575,
+    0.0003355336747681315, 0.0004605229468204679, 0.0005339325914722197,
+    0.000459320125646188, 0.0003832802453630488, 0.00031291533394173487,
+    0.0002522959419511364, 0.0002024893459753108,
+], dtype=np.float64)
+
+C1_COMPOUND_FINALS = {
+    "ei":  {"onset": "e", "offset": "i", "shape": "linear", "hold_ratio": 0.0},
+    "ai":  {"onset": "a", "offset": "i", "shape": "linear", "hold_ratio": 0.0},
+    "au":  {"onset": "a", "offset": "u", "shape": "linear", "hold_ratio": 0.0},
+    "ou":  {"onset": "o", "offset": "u", "shape": "linear", "hold_ratio": 0.0},
+    "iu":  {"onset": "i", "offset": "u", "shape": "linear", "hold_ratio": 0.0},
+    "ui":  {"onset": "u", "offset": "i", "shape": "linear", "hold_ratio": 0.0},
+    "aau": {"onset": "a", "offset": "u", "shape": "hold_glide", "hold_ratio": 0.55},
+    "eoi": {"onset": "eoi_l3_static", "offset": "iu_front_round_proxy", "shape": "linear", "hold_ratio": 0.0},
+}
+
+
+def _c1_anchor(name):
+    if name == "eoi_l3_static":
+        return _EOI_L3_STATIC_M2.copy()
+    if name == "iu_front_round_proxy":
+        return (0.5 * canonical_a44_of("i") + 0.5 * canonical_a44_of("u")).astype(np.float64)
+    return np.asarray(canonical_a44_of(name), dtype=np.float64).copy()
+
+
+def c1_final_geom(final, u):
+    spec = C1_COMPOUND_FINALS.get(final)
+    if spec is None:
+        return None
+    u = float(np.clip(u, 0.0, 1.0))
+    if spec["shape"] == "hold_glide":
+        hr = float(spec["hold_ratio"])
+        t = 0.0 if u <= hr else (u - hr) / max(1e-9, 1.0 - hr)
+    else:
+        t = u
+    t = float(np.clip(t, 0.0, 1.0))
+    a0 = _c1_anchor(spec["onset"])
+    a1 = _c1_anchor(spec["offset"])
+    return (1.0 - t) * a0 + t * a1
+
+
+def c1_final_endpoints(final):
+    spec = C1_COMPOUND_FINALS.get(final)
+    if spec is None:
+        return None
+    return _c1_anchor(spec["onset"]), _c1_anchor(spec["offset"])
+
+
+def _vowel_frame_geom(final, a_v, u):
+    """Geometry of the vowel at normalized position u in [0,1].
+
+    Returns the declared C1 trajectory geometry for a C1 compound final, else
+    the static vowel geometry `a_v`. Used by both the parametric and the
+    template-driven sentence builders so the adopted sound change is
+    identical on both paths.
+    """
+    g = c1_final_geom(final, u)
+    return a_v if g is None else g
+
+
 
 def _lat_rate_of(tract_len):
     return 44 * 344.0 / float(tract_len)
@@ -300,6 +379,17 @@ class _Timeline:
             self.velum_frames.append(float(velum_port))
         return n
 
+    def add_stable_vowel(self, final, a_v, ms, energy, f0, velum_port):
+        """Add the stable vowel phase: static `a_v`, or the declared C1
+        trajectory for a compound final (R-10 owner ACCEPT 2026-12-16)."""
+        n = self.nfr(ms)
+        c1 = final in C1_COMPOUND_FINALS
+        for i in range(n):
+            u = (i + 1) / n
+            g = c1_final_geom(final, u) if c1 else a_v
+            self.add(g, Phase.STABLE, FRAME_MS, energy, f0, velum_port)
+        return n
+
     @property
     def n_frames(self):
         return len(self.frames)
@@ -344,6 +434,13 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
         coda = syl.get("coda")
         asp = bool(syl.get("aspirated", False))
         a_v_raw = canonical_a44_of(final)
+        # C1 adoption (R-10): a compound final's vowel geometry is the
+        # declared trajectory. The onset anchor drives incoming coarticulation
+        # / closure geometry; the offset anchor drives coda coarticulation.
+        _c1_on, _c1_off = (c1_final_endpoints(final)
+                           if final in C1_COMPOUND_FINALS else (None, None))
+        if _c1_on is not None:
+            a_v_raw = _c1_on
         reg0, reg1 = TONE_REGISTERS[tone]
         i_syl0 = tl.n_frames
 
@@ -356,7 +453,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
                     tl.add(prev_geom * (1.0 - u) + a_v * u,
                            Phase.TRANSITION, FRAME_MS, 0.5,
                            tl.base_f0 * reg0, 0.0)
-            tl.add(a_v, Phase.STABLE, 200.0, 0.85, tl.base_f0 * reg1, 0.0)
+            tl.add_stable_vowel(final, a_v, 200.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         elif onset in STOP_PLACE:
             place = STOP_PLACE[onset]
@@ -383,7 +480,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
                 u = (i + 1) / n_rel
                 tl.add(a_c * (1.0 - u) + a_v * u, Phase.TRANSITION,
                        FRAME_MS, 0.5, tl.base_f0 * reg0, 0.0)
-            tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
+            tl.add_stable_vowel(final, a_v, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         elif onset in NASAL_PLACE:
             place = NASAL_PLACE[onset]
@@ -417,7 +514,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
                 port = NASAL_PORT_OPEN * max(0.0, 1.0 - u * 3.0)
                 tl.add(a_c * (1.0 - u) + a_v * u, Phase.TRANSITION,
                        FRAME_MS, 0.6, tl.base_f0 * reg0, port)
-            tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
+            tl.add_stable_vowel(final, a_v, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         elif onset == "h":
             a_v = a_v_raw
@@ -435,7 +532,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
             h1_ms = tl.frames_ms()
             tl.noise_events.append((h0_ms, h1_ms, "laryngeal",
                                     _node_of("velar")))
-            tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
+            tl.add_stable_vowel(final, a_v, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         elif onset in ("w", "j"):
             a_v = a_v_raw
@@ -446,7 +543,7 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
                 u = (i + 1) / n_g
                 tl.add(a_g * (1.0 - u) + a_v * u, Phase.TRANSITION,
                        FRAME_MS, 0.5, tl.base_f0 * reg0, 0.0)
-            tl.add(a_v, Phase.STABLE, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
+            tl.add_stable_vowel(final, a_v, 180.0, 0.85, tl.base_f0 * reg1, 0.0)
 
         else:
             raise ValueError(f"unsupported onset: {onset!r}")
@@ -454,13 +551,15 @@ def build_sentence(syllables, base_f0=340.0, sentence_id="S",
         # ---- coda nasal (voiced, velum open, no burst) ----
         if coda in NASAL_PLACE:
             place = NASAL_PLACE[coda]
+            a_v_out = _c1_off if _c1_off is not None else a_v
+            a_coda_base = _c1_off if _c1_off is not None else a_v_raw
             a_coda = _with_posture(
-                _constriction(a_v_raw, place, NASAL_CLOSURE_FLOOR), place)
+                _constriction(a_coda_base, place, NASAL_CLOSURE_FLOOR), place)
             n_bl = tl.nfr(60.0)
             for i in range(n_bl):
                 u = (i + 1) / n_bl
                 port = NASAL_PORT_OPEN * min(1.0, u * 1.8)
-                tl.add(a_v * (1.0 - u) + a_coda * u, Phase.TRANSITION,
+                tl.add(a_v_out * (1.0 - u) + a_coda * u, Phase.TRANSITION,
                        FRAME_MS, 0.6, tl.base_f0 * reg1, port)
             tl.add(a_coda, Phase.ONSET, 70.0, 0.3, tl.base_f0 * reg1,
                    NASAL_PORT_OPEN)
@@ -791,6 +890,10 @@ def _build_from_template(syllables, template, sentence_id,
         coda = syl.get("coda")
         asp = bool(syl.get("aspirated", False))
         a_v_raw = canonical_a44_of(final)
+        _c1_on, _c1_off = (c1_final_endpoints(final)
+                           if final in C1_COMPOUND_FINALS else (None, None))
+        if _c1_on is not None:
+            a_v_raw = _c1_on
 
         i0 = int(round(float(sp["t0"]) * 1000.0 / fms))
         i1 = int(round(float(sp["t1"]) * 1000.0 / fms))
@@ -865,7 +968,9 @@ def _build_from_template(syllables, template, sentence_id,
                 u = (k + 1) / n_rel
                 blocks.append((a_c * (1.0 - u) + a_v * u,
                                Phase.TRANSITION, 0.5, 0.0))
-            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+            blocks.extend([(_vowel_frame_geom(final, a_v, (k + 1) / n_vow),
+                           Phase.STABLE, 0.85, 0.0)
+                          for k in range(n_vow)])
         elif onset in NASAL_PLACE:
             a_c = _with_posture(
                 _constriction(a_v_raw, place, NASAL_CLOSURE_FLOOR), place)
@@ -886,7 +991,9 @@ def _build_from_template(syllables, template, sentence_id,
                 blocks.append((a_c * (1.0 - u) + a_v * u,
                                Phase.TRANSITION, 0.6,
                                NASAL_PORT_OPEN * max(0.0, 1.0 - u * 3.0)))
-            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+            blocks.extend([(_vowel_frame_geom(final, a_v, (k + 1) / n_vow),
+                           Phase.STABLE, 0.85, 0.0)
+                          for k in range(n_vow)])
         elif onset in ("h", "w", "j"):
             n_on = max(1, min(int(round(n * 0.15)),
                               int(0.080 / (fms / 1000))))
@@ -901,15 +1008,20 @@ def _build_from_template(syllables, template, sentence_id,
                 g = a_g if prev_geom is None else \
                     prev_geom * (1.0 - u) + a_g * u
                 blocks.append((g, Phase.TRANSITION, 0.4, 0.0))
-            blocks.extend([(a_v, Phase.STABLE, 0.85, 0.0)] * n_vow)
+            blocks.extend([(_vowel_frame_geom(final, a_v, (k + 1) / n_vow),
+                           Phase.STABLE, 0.85, 0.0)
+                          for k in range(n_vow)])
         else:
-            blocks = [(a_v, Phase.STABLE, 0.85, 0.0)] * n
+            blocks = [(_vowel_frame_geom(final, a_v, (k + 1) / n),
+                   Phase.STABLE, 0.85, 0.0) for k in range(n)]
 
         # ---- coda nasal occupies the tail of the span ----
         if coda in NASAL_PLACE:
             cplace = NASAL_PLACE[coda]
+            a_v_out = _c1_off if _c1_off is not None else a_v
+            a_coda_base = _c1_off if _c1_off is not None else a_v_raw
             a_coda = _with_posture(
-                _constriction(a_v_raw, cplace, NASAL_CLOSURE_FLOOR), cplace)
+                _constriction(a_coda_base, cplace, NASAL_CLOSURE_FLOOR), cplace)
             n_cod = max(2, min(int(round(n * 0.35)),
                                int(0.180 / (fms / 1000))))
             n_vow_free = len(blocks) - n_cod
@@ -919,7 +1031,7 @@ def _build_from_template(syllables, template, sentence_id,
             n_bl = max(1, int(n_cod * 0.4))
             for k in range(n_bl):
                 u = (k + 1) / n_bl
-                blocks.append((a_v * (1.0 - u) + a_coda * u,
+                blocks.append((a_v_out * (1.0 - u) + a_coda * u,
                                Phase.TRANSITION, 0.6,
                                NASAL_PORT_OPEN * min(1.0, u * 1.8)))
             blocks.extend([(a_coda, Phase.ONSET, 0.3, NASAL_PORT_OPEN)]
