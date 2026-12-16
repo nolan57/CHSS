@@ -8,6 +8,20 @@
 
 ## Entries
 
+## 2026-12-16 — **Adopted: the eight compound finals render as declared C1 dynamic geometry trajectories on the canonical sentence path** (R-10); golden re-blessed for the intended sound change
+
+**Owner ear (verbatim).** 「所有C1发音最像最准！」 Recorded in `DSS_project/audition_compound_final_trajectory_out.json` → `owner_verdict`: **ACCEPT / `level: matched`**, blanket across all eight finals (`ei, ai, ui, aau, eoi, ou, au, iu`), 0.145 m / 300 Hz / 240 ms, shared per-final peak gain, HTML listening package `DSS_project/audition/compound_finals_trajectory_2026-12-16/listen.html` (56 wavs). This supersedes R-9's static-nucleus split by a **method change** (trajectory instead of refit), not by a threshold move.
+
+**Pre-registered method (no parameter sweep).** DR `docs/design/DSS_Compound_Final_Dynamic_Trajectory_DR_2026-12-16.md` §4.1: transparent finals use the adopted female-L3 endpoint pairs `ei=e→i, ai=a→i, au=a→u, ou=o→u, iu=i→u, ui=u→i` (linear); `aau=a→u` holds 55 % then glides; `eoi=eoi_l3_static→0.5*i_L3+0.5*u_L3`, an explicitly declared front-rounded-close **proxy** accepted as heard, not an adopted carrier. Endpoints were declared in the manifest before render; no retuning after the verdict.
+
+**What was adopted.** `render_sentence_runtime.py`: `C1_COMPOUND_FINALS`, `c1_final_geom`, `c1_final_endpoints`, `_vowel_frame_geom` and `_Timeline.add_stable_vowel`. Both the parametric and the template-driven sentence builders now interpolate the declared geometry over the stable vowel phase; incoming coarticulation / closure uses the onset anchor and nasal coda coarticulation uses the offset anchor, so the trajectory is continuous. Monophthongs `a/e/i/o/u` and every other final are unchanged. `a44_of`, `CANONICAL_LAT_RATE`, `kl_renderer.DEFAULT_PARAMS`, `TractWaveguide`, all pcf1/carrier files, the 19→44 geometry contract, `PHN_DIM=58`, Zbio and D-YUE-01/02/03 are untouched. The C++ engine remains at 0.175 m and is not part of this change.
+
+**Golden re-bless — the intended sound change.** `golden/render_baseline.json`: `29ca16351a9506c0` → `df02d6d4485a6872` → **`1efb985abe9a6de8af6b85be7299c8ec81203c4ec301c116dfb018dea283b80a`**, two renders bit-identical at bless time. In the golden script (`m a`, `n ei`, `h ou`) `/ei/` and `/ou/` now render their declared C1 trajectories; the baseline carries a named `sound_change` field.
+
+**Gates (all re-run for this entry).** `verify_smoke` 8/8 · `verify_contract` 7/7 · `verify_render_golden` PASS · `verify_yue_l3_female_carriers` 10/10 (G8 legacy 0.175 m / 0.16 m lattices still hash-frozen and unchanged) · `verify_c1_compound_finals` **11/11** (new gate: freezes the pre-registered anchor declaration, endpoints, `aau` hold, `eoi` proxy, both builders, named golden and untouched carrier — so the method cannot be silently retuned).
+
+**Scope / registered gaps.** The evidence was isolated 240 ms tokens, not sentence context: the runtime generalizes the same declared anchors to sentence-path vowel portions. R-8 block-2 sentence intelligibility remains the separate open problem (this change does not claim to fix it). `eoi` remains a declared proxy hypothesis — rejection later is a negative result for that proxy, not license to silently retune. `oe`/`e` re-certification at 0.145 m is still open. Rollback = revert the adoption commit (runtime + golden return together; no frozen contract changed). Evidence: `DSS_project/analyze_compound_final_trajectory.py`, `audition_compound_final_trajectory_out.json`, `verify_render_golden_out.json`, `docs/status/EXPERIMENT_LOG.md` R-10.
+
 ## 2026-12-12 (f) — **Adopted: the female L3 vowel carriers are the canonical voice of the sentence path** (D-YUE-03); golden re-blessed for the intended change
 
 **Owner ear (female audition, verbatim).** 「L3和retarget都比current更像，L3和retarget几乎一样，但/e/的发音，L3比retarget更像」. Recorded in `audition_vowel_prior_female_out.json` → `owner_verdict`: **ACCEPT / `level: matched`**, F0 300 Hz, 0.145 m, labelled A/B, no inverted SIGNAL gate. Regenerating that evidence reproduced the 30 heard wav files bit for bit, before and after the runtime change.
